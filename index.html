@@ -19528,7 +19528,9 @@ function tabVisCard(X) {
 /**
  * Mode Ascension
  *
- * 10 000 questions toujours dans le même ordre, de la plus simple à la plus difficile.
+ * 500 questions toujours dans le même ordre, de la plus simple à la plus difficile :
+ * 10 niveaux de 50, 20 % de vrai/faux (moitié vrais, moitié faux), surtout des QCM,
+ * des thèmes et des formes de questions qui varient sans cesse.
  */
 
 function mulberry32(a) {
@@ -19549,11 +19551,13 @@ function withSeed(seed, fn) {
     Math.random = o;
   }
 }
-const ASC_TARGET = 10000;
+const ASC_TARGET = 500; // questions de l'Ascension
+const ASC_POOL = 10000; // réservoir dans lequel on les choisit
+const ASC_PAL = 50; // un palier (et un niveau) tous les 50 étages
 let ASC_N = ASC_TARGET;
 let ASC = null;
 const strip = s => s.replace(/\*\*/g, '').replace(/\*/g, '').trim();
-const ASC_V = 3,
+const ASC_V = 4,
   ASC_GCAP = 400;
 const GCAP = { moy: 60, serie: 120, idAval: 150, diagGen: 90, ipCode: 120, conformite: 120 };
 const MT = {
@@ -19862,6 +19866,87 @@ function numToQcm(it) {
   if (ds.length < 3) return null;
   return { ...q(it.t, [good, ...ds], it.x), g: it.g };
 }
+/**
+ * Choisit les 500 questions dans le réservoir P (trié du plus simple au plus dur).
+ * Chaque niveau de 50 prend sa tranche de difficulté et respecte des quotas :
+ * 10 vrai/faux (5 vrais, 5 faux), des calculs, trous, erreurs, symboles, multimètre,
+ * le reste en QCM pris tour à tour dans des formes différentes.
+ */
+function ascPick(P) {
+  const NL = 10,
+    per = ASC_TARGET / NL,
+    used = new Set(),
+    genUse = {},
+    modUse = {};
+  const QUOTA = { vfT: 5, vfF: 5, num: 5, trou: 2, err: 2, sym: 2, multi: 1 };
+  const QSRC = ['qcmS', 'cloze', 'glossTD', 'gen', 'table', 'glossDT', 'tableR'];
+  const QCAP = { qcmS: 12, cloze: 8, glossTD: 5, gen: 8, table: 4, glossDT: 3, tableR: 2 };
+  const slot = x => (x.k === 'vf' ? (x.v ? 'vfT' : 'vfF') : x.k === 'symq' || x.k === 'symf' ? 'sym' : x.k);
+  const ok = (x, lvMod, strict = true) =>
+    !used.has(x) &&
+    (lvMod[x.m.id] || 0) < (strict ? 3 : 5) &&
+    (!strict || (modUse[x.m.id] || 0) < 30) &&
+    !(x.g && (genUse[x.g] || 0) >= (strict ? 3 : 6));
+  const take = (x, lvMod, out) => {
+    used.add(x);
+    out.push(x);
+    lvMod[x.m.id] = (lvMod[x.m.id] || 0) + 1;
+    modUse[x.m.id] = (modUse[x.m.id] || 0) + 1;
+    if (x.g) genUse[x.g] = (genUse[x.g] || 0) + 1;
+  };
+  const all = shuf(P.slice());
+  const L = [];
+  for (let lv = 0; lv < NL; lv++) {
+    const a = Math.floor((lv * P.length) / NL),
+      b = Math.floor(((lv + 1) * P.length) / NL),
+      w = b - a;
+    // zones de recherche : la tranche de difficulté du niveau, ses voisines, puis tout le réservoir
+    const zones = [P.slice(a, b), P.slice(Math.max(0, a - w), a), P.slice(b, b + w), P.slice(0, a), all].map(
+      z => shuf(z.slice())
+    );
+    const out = [],
+      lvMod = {};
+    const fill = (pred, n, strict = true) => {
+      let got = 0;
+      for (const z of zones)
+        for (const x of z) {
+          if (got >= n || out.length >= per) return got;
+          if (pred(x) && ok(x, lvMod, strict)) {
+            take(x, lvMod, out);
+            got++;
+          }
+        }
+      return got;
+    };
+    // 1. les quotas de formes (dont 10 vrai/faux : 5 vrais, 5 faux)
+    for (const [sl, n] of Object.entries(QUOTA)) fill(x => slot(x) === sl, n);
+    // 2. les QCM, une forme après l'autre pour varier
+    const qc = {};
+    for (let round = 0, progress = true; out.length < per && progress; round++) {
+      progress = false;
+      for (const src of QSRC) {
+        if (out.length >= per || (qc[src] || 0) >= QCAP[src]) continue;
+        if (fill(x => x.k === 'qcm' && x.src === src, 1)) {
+          qc[src] = (qc[src] || 0) + 1;
+          progress = true;
+        }
+      }
+    }
+    // 3. si ça ne suffit pas : n'importe quelle question hors vrai/faux, contraintes assouplies
+    fill(x => x.k !== 'vf', per, false);
+    // ordre : du plus simple au plus dur, sans deux fois de suite le même thème ni la même forme
+    out.sort((x, y) => x.key - y.key);
+    let prev = null;
+    while (out.length) {
+      let i = out.findIndex(x => !prev || (x.m.id !== prev.m.id && slot(x) !== slot(prev)));
+      if (i < 0) i = out.findIndex(x => x.m.id !== prev.m.id);
+      if (i < 0) i = 0;
+      prev = out.splice(i, 1)[0];
+      L.push(prev);
+    }
+  }
+  return L;
+}
 function buildAsc() {
   return withSeed(20261212, () => {
     const P = [],
@@ -19919,10 +20004,10 @@ function buildAsc() {
     );
     let live = gm.slice(),
       round = 0;
-    while (P.length < ASC_TARGET && live.length && round < ASC_GCAP) {
+    while (P.length < ASC_POOL && live.length && round < ASC_GCAP) {
       const next = [];
       for (const [g, m] of live) {
-        if (P.length >= ASC_TARGET) break;
+        if (P.length >= ASC_POOL) break;
         if (round >= (GCAP[g] || 360)) continue;
         let got = false;
         for (let t = 0; t < 40 && !got; t++) {
@@ -19945,21 +20030,9 @@ function buildAsc() {
     Object.values(byM).forEach(a => a.forEach((x, i) => (x.lr = i / a.length)));
     P.forEach(x => (x.key = 0.6 * x.gr + 0.4 * x.lr));
     P.sort((a, b) => a.key - b.key);
-    // dans chaque tranche de 40 étages, on alterne les thèmes
-    const L = [];
-    for (let i = 0; i < P.length; i += 100) {
-      const blk = P.slice(i, i + 100),
-        by = new Map();
-      blk.forEach(x => {
-        const k = x.g || x.m.id;
-        if (!by.has(k)) by.set(k, []);
-        by.get(k).push(x);
-      });
-      const gs = [...by.values()];
-      while (gs.some(g => g.length)) for (const g of gs) if (g.length) L.push(g.shift());
-    }
-    ASC_N = Math.min(ASC_TARGET, L.length);
-    return L.slice(0, ASC_N);
+    const L = ascPick(P);
+    ASC_N = L.length;
+    return L;
   });
 }
 function ascData() {
@@ -19978,17 +20051,17 @@ function ascHome(back = home) {
   ascData();
   const A = ascState();
   const pals = [];
-  for (let p = 0; p <= A.pal; p += 100) pals.push(p);
+  for (let p = 0; p <= A.pal; p += ASC_PAL) pals.push(p);
   app.innerHTML = `<div class="wrap" style="--c:#e65100;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead asc-h"><h2>L'Ascension</h2><p style="margin:6px 0 0;font-weight:700">Grimpe le pylône : ${ASC_N.toLocaleString('fr-FR')} questions classées de la plus simple à la plus dure, tous les thèmes mélangés. L'ordre ne change jamais : idéal pour bachoter.</p>
  <div class="ascstats"><div><b>${A.best.toLocaleString('fr-FR')}</b><small>record (étage)</small></div><div><b>${A.pal.toLocaleString('fr-FR')}</b><small>dernier palier</small></div><div><b>${A.chrono}</b><small>record chrono</small></div></div></header>
  <div class="games" style="margin-top:16px">
-  <button class="game big" id="g1"><span class="gi">${ic('flame')}</span><span><b>Ascension · 3 fusibles</b><small>chaque erreur grille un fusible ; à 0, la montée s'arrête. Un palier tous les 100 étages.</small></span></button>
+  <button class="game big" id="g1"><span class="gi">${ic('flame')}</span><span><b>Ascension · 3 fusibles</b><small>chaque erreur grille un fusible ; à 0, la montée s'arrête. Un palier tous les ${ASC_PAL} étages.</small></span></button>
   <button class="game" id="g2"><span class="gi">${ic('book')}</span><span><b>Bachotage libre</b><small>sans fusibles, reprends là où tu t'étais arrêté (étage ${(A.pos + 1).toLocaleString('fr-FR')} · ${lvl(A.pos)})</small></span></button>
-  <button class="game" id="g3"><span class="gi">${ic('bolt')}</span><span><b>Contre-la-montre · 60 s</b><small>un maximum de bonnes réponses en une minute (questions des 3 premiers niveaux, au hasard)</small></span></button>
+  <button class="game" id="g3"><span class="gi">${ic('bolt')}</span><span><b>Contre-la-montre · 60 s</b><small>un maximum de bonnes réponses en une minute (questions des 6 premiers niveaux, au hasard)</small></span></button>
  </div>
  <div class="note" style="margin-top:12px"><label style="font-weight:800">Partir du palier <select id="pal">${pals.map(p => `<option value="${p}">${p === 0 ? 'Sol (question 1)' : 'Étage ' + p.toLocaleString('fr-FR') + ' · ' + lvl(p)}</option>`).join('')}</select></label>
- <p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Chaque palier de 100 étages atteint pendant une ascension est débloqué : tu pourras repartir de là.</p></div>
+ <p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Chaque palier de ${ASC_PAL} étages atteint pendant une ascension est débloqué : tu pourras repartir de là.</p></div>
  <h3 class="sec" style="font-size:24px">Les 10 niveaux</h3><div class="note route">${ascRoute()}</div></div>`;
   $('#bk').onclick = () => go(back);
   $('#g1').onclick = () => go(() => ascRun(+$('#pal').value, true, () => ascHome(back)));
@@ -20017,7 +20090,7 @@ function ascRoute() {
 function ascChrono(back) {
   const A = ascState(),
     pool = ascData()
-      .slice(0, 3000)
+      .slice(0, Math.ceil(ASC_N * 0.6))
       .filter(x => x.k === 'qcm' || x.k === 'vf');
   const T = 60,
     t0 = Date.now();
@@ -20087,7 +20160,7 @@ function ascRun(start, lives, back) {
     if (lives) {
       A.runs++;
       A.best = Math.max(A.best, reached);
-      A.pal = Math.max(A.pal, Math.floor(reached / 100) * 100);
+      A.pal = Math.max(A.pal, Math.floor(reached / ASC_PAL) * ASC_PAL);
     }
     save();
     topbar();
@@ -20110,7 +20183,10 @@ function ascRun(start, lives, back) {
     const pc = (i / L.length) * 100;
     app.innerHTML = `<div class="wrap player" style="--c:${(it.m && it.m.col) || '#e65100'}">
   <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Étage ${(i + 1).toLocaleString('fr-FR')}</b><small>/ ${L.length.toLocaleString('fr-FR')} · ${lvl(i)}${lives ? ` · record ${A.best.toLocaleString('fr-FR')}` : ' · bachotage'}</small></div>${lives ? `<div class="fuses" style="margin:0">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" fill="none" stroke="${k < fuses ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" style="opacity:${k < fuses ? 1 : 0.35}">${IC.fuse}${k < fuses ? '' : '<path d="M10 9l4 6"/>'}</svg>`).join('')}</div>` : ''}</div>
-  <div class="altbar"><i style="width:${Math.max(0.5, pc)}%"></i>${[1000, 2500, 5000, 7500].map(v => `<span style="left:${(v / L.length) * 100}%"></span>`).join('')}</div>
+  <div class="altbar"><i style="width:${Math.max(0.5, pc)}%"></i>${[1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .map(k => k * ASC_PAL)
+    .map(v => `<span style="left:${(v / L.length) * 100}%"></span>`)
+    .join('')}</div>
   <div class="card"><div class="kind">${ic(ki)} ${kn}${it.m ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div></div>`;
     $('#quit').onclick = () => {
       if (!lives) {
@@ -20129,7 +20205,7 @@ function ascRun(start, lives, back) {
           okRun++;
           i++;
           if (!lives) A.pos = i;
-          if (i % 100 === 0) {
+          if (i % ASC_PAL === 0) {
             if (lives) {
               A.pal = Math.max(A.pal, i);
               A.best = Math.max(A.best, i);

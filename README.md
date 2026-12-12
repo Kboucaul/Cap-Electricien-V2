@@ -24,7 +24,7 @@ src/
   40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
                          simulateur de dépannage, tableaux, mots croisés, consignation, devis,
                          diagnostic express, NF C 15-100 en 3D
-  50-modes/              Ascension (10 000 questions), Cerveau d'électricien, espace détente, lecteur YouTube
+  50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente, lecteur YouTube
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
   99-demarrage/          premier affichage, une fois tout chargé
   styles/style.css       toute la mise en page (papier de cahier, clair et sombre)
@@ -67,7 +67,7 @@ La première réponse d'un QCM est toujours la bonne (l'ordre est mélangé à l
 Mets toujours une explication : elle s'affiche dans la correction, avec le passage du cours retrouvé automatiquement.
 
 **L'Ascension garde toujours le même ordre** : un exercice ajouté après coup va dans
-`19e_complements.js`, qui le marque `_new` pour qu'il n'entre pas dans les 10 000 questions.
+`19e_complements.js`, qui le marque `_new` pour ne pas changer les 500 questions.
 
 ## Mise en ligne
 
