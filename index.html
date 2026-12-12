@@ -585,6 +585,13 @@ th{background:var(--volt2);font-weight:800}
 .ytacct{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}
 .ytacct input{width:22px;height:22px;margin-top:2px;flex:none}
 .ytacct small{font-weight:600;color:var(--ink2)}
+.todaybrain{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:8px 10px;border-radius:14px;border:2px dashed #00897b;background:color-mix(in srgb,#00897b 8%,var(--paper2))}
+.todaybrain .tbi svg{width:26px;height:26px;color:#00897b;display:block}
+.todaybrain .tbt{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.todaybrain .tbt b{font-size:15px}
+.todaybrain .tbt small{font-weight:700;color:var(--ink2);font-size:12.5px}
+.todaybrain .btn{padding:6px 12px;font-size:14px;min-height:38px}
+.todaybrain .btn svg{width:18px;height:18px;margin:0}
 
 </style>
 </head>
@@ -6161,6 +6168,8 @@ function home() {
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
  </section>
+ ${(() => { const B = S.brainS || {}, dn = (B.days || {})[today()], lastA = (B.hist || []).slice(-1)[0], doneA = lastA && lastA.d === today();
+  return `<div class="todaybrain"><span class="tbi">${ic('brain')}</span><span class="tbt"><b>Le test du jour</b><small>${dn != null ? `programme fait ✓ ${fr(dn)}/20` : dayPlan().map(x => ACT[x].n).slice(0, 3).join(' · ') + '…'}${lastA ? ` · âge du cerveau : ${lastA.age} ans${doneA ? '' : ' (dernier test)'}` : ''}</small></span><button class="btn ${dn != null ? 'ghost' : 'y'}" id="tb-day">${dn != null ? 'Refaire' : 'Go'}</button><button class="btn ghost" id="tb-more" aria-label="Cerveau d'électricien">${ic('brain')}</button></div>`; })()}
  <div class="htabs">${[['prep', 'book', 'Préparation CAP'], ['work', 'wrench', 'Exercices et ateliers'], ['relax', 'coffee', 'Détente']].map(([k, i, n]) => `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
  ${tab === 'work' ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
@@ -6216,6 +6225,8 @@ function home() {
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
  $('#avc').onclick = () => go(() => avatarEditor(home));
+ $('#tb-day').onclick = () => go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home));
+ $('#tb-more').onclick = () => go(brainHome);
  $$('[data-htab]').forEach(b => b.onclick = () => { S.htab = b.dataset.htab; save(); const y = scrollY; home(); scrollTo(0, Math.min(y, document.querySelector('.htabs').offsetTop - 70)); });
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
@@ -8331,7 +8342,10 @@ function ytParse(s) {
  if ((m = s.match(/@([\w.\-]{3,})/))) return { type: 'handle', id: '@' + m[1] };
  return null;
 }
-const ytHost = () => S.ytAcct ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
+const ytHost = () => 'https://www.youtube-nocookie.com';
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ytApp = it => isIOS() && it.type !== 'handle' ? ytUrl(it).replace('https://', 'youtube://') : ytUrl(it);
+const ytOpen = it => { const u = ytApp(it); if (u.startsWith('youtube://')) { location.href = u; setTimeout(() => { if (document.visibilityState === 'visible') window.open(ytUrl(it), '_blank', 'noopener'); }, 1500); } else window.open(u, '_blank', 'noopener'); };
 const ytSrc = it => it.type === 'chan' ? `${ytHost()}/embed/videoseries?list=UU${it.id.slice(2)}` : it.type === 'list' ? `${ytHost()}/embed/videoseries?list=${it.id}` : `${ytHost()}/embed/${it.id}?rel=0`;
 const ytUrl = it => it.type === 'chan' ? `https://www.youtube.com/channel/${it.id}` : it.type === 'list' ? `https://www.youtube.com/playlist?list=${it.id}` : it.type === 'handle' ? `https://www.youtube.com/${it.id}` : `https://www.youtube.com/watch?v=${it.id}`;
 function lecteur(back = home, start) {
@@ -8343,8 +8357,8 @@ function lecteur(back = home, start) {
   app.innerHTML = `<div class="wrap" style="--c:#c62828;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
   <header class="mhead"><h2>Espace lecteur</h2><p style="margin:6px 0 0;font-weight:700">Des vidéos de chantier pour voir en vrai ce que tu révises. Ajoute tes chaînes YouTube préférées.</p></header>
   <div class="ytplayer"><div class="ytframe"><iframe src="${ytSrc(cur)}" title="${esc(cur.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-   <div class="ytbar"><b>${esc(cur.n)}</b><a class="btn ghost" href="${ytUrl(cur)}" target="_blank" rel="noopener">Ouvrir dans YouTube</a></div></div>
-  <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytAcct ? 'checked' : ''}><span><b>Utiliser mon compte YouTube</b><br><small>Si tu as YouTube Premium et que tu es connecté à YouTube dans ce navigateur, le lecteur peut reconnaître ton compte et ne plus afficher de pub. Sur iPhone, Safari bloque souvent cette connexion : le plus sûr est « Ouvrir dans YouTube », qui lance l'appli avec ton compte.</small></span></label>
+   <div class="ytbar"><b>${esc(cur.n)}</b><a class="btn ghost" id="yo" href="${ytUrl(cur)}" target="_blank" rel="noopener">Ouvrir dans l'appli YouTube</a></div></div>
+  <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytApp ? 'checked' : ''}><span><b>J'ai YouTube Premium : ouvrir les vidéos dans l'appli YouTube</b><br><small>Le lecteur intégré ne peut pas se connecter à ton compte (YouTube et l'iPhone l'interdisent). En cochant, chaque vidéo s'ouvre directement dans l'appli YouTube, avec ton compte et sans pub.</small></span></label>
   <p style="font-size:13px;color:var(--ink2);font-weight:700;margin:6px 2px">Pour une chaîne, le lecteur affiche ses vidéos les unes après les autres : utilise la liste en haut à droite de la vidéo pour choisir. Si rien ne s'affiche ici, touche « Ouvrir dans YouTube ».</p>
   <h3 class="sec" style="font-size:24px">Les Disjonctés</h3>
   <div class="ytgrid">${card(YT_DEF[0], 0, false)}${YT_LISTS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-l="${k}"><span class="ytic">${ic('play')}</span><span><b>${esc(n)}</b><small>playlist</small></span></button></div>`).join('')}${YT_PICKS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-v="${k}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(n)}</b><small>vidéo</small></span></button></div>`).join('')}</div>
@@ -8361,8 +8375,9 @@ function lecteur(back = home, start) {
     <li><b>Toutes les vidéos d'une chaîne</b> : sur la page de la chaîne, touche la description (« … plus ») → Partager la chaîne → <b>Copier l'ID de la chaîne</b> (il commence par UC).</li>
     <li>Un lien en <b>@nom</b> fonctionne aussi, mais s'ouvrira dans l'appli YouTube.</li></ul></details></div></div>`;
   $('#bk').onclick = () => go(back);
-  $('#acct').onchange = e => { S.ytAcct = e.target.checked; save(); draw(); };
-  const play = it => { if (it.type === 'handle') { window.open(ytUrl(it), '_blank', 'noopener'); return; } cur = it; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('#acct').onchange = e => { S.ytApp = e.target.checked; save(); draw(); };
+  $('#yo').onclick = e => { e.preventDefault(); ytOpen(cur); };
+  const play = it => { if (it.type === 'handle' || S.ytApp) { ytOpen(it); return; } cur = it; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   $$('[data-p]').forEach(b => b.onclick = () => { const k = b.dataset.p, it = k[0] === 'm' ? mine[+k.slice(1)] : YT_DEF[+k.slice(1)]; play(it.type === 'chan' && it.def ? { ...it, n: 'Les Disjonctés · toutes les vidéos' } : it); });
   $$('[data-v]').forEach(b => b.onclick = () => { const [id, n] = YT_PICKS[+b.dataset.v]; play({ n, type: 'vid', id }); });
   $$('[data-l]').forEach(b => b.onclick = () => { const [id, n] = YT_LISTS[+b.dataset.l]; play({ n, type: 'list', id }); });

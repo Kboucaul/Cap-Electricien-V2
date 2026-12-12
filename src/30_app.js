@@ -145,6 +145,8 @@ function home() {
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
  </section>
+ ${(() => { const B = S.brainS || {}, dn = (B.days || {})[today()], lastA = (B.hist || []).slice(-1)[0], doneA = lastA && lastA.d === today();
+  return `<div class="todaybrain"><span class="tbi">${ic('brain')}</span><span class="tbt"><b>Le test du jour</b><small>${dn != null ? `programme fait ✓ ${fr(dn)}/20` : dayPlan().map(x => ACT[x].n).slice(0, 3).join(' · ') + '…'}${lastA ? ` · âge du cerveau : ${lastA.age} ans${doneA ? '' : ' (dernier test)'}` : ''}</small></span><button class="btn ${dn != null ? 'ghost' : 'y'}" id="tb-day">${dn != null ? 'Refaire' : 'Go'}</button><button class="btn ghost" id="tb-more" aria-label="Cerveau d'électricien">${ic('brain')}</button></div>`; })()}
  <div class="htabs">${[['prep', 'book', 'Préparation CAP'], ['work', 'wrench', 'Exercices et ateliers'], ['relax', 'coffee', 'Détente']].map(([k, i, n]) => `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
  ${tab === 'work' ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
@@ -200,6 +202,8 @@ function home() {
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
  $('#avc').onclick = () => go(() => avatarEditor(home));
+ $('#tb-day').onclick = () => go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home));
+ $('#tb-more').onclick = () => go(brainHome);
  $$('[data-htab]').forEach(b => b.onclick = () => { S.htab = b.dataset.htab; save(); const y = scrollY; home(); scrollTo(0, Math.min(y, document.querySelector('.htabs').offsetTop - 70)); });
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
