@@ -22,7 +22,7 @@ src/
   30-application/        socle de l'appli : état et sauvegarde, accueil, vue module, moteurs de jeux,
                          correction expliquée, page du jour, examen blanc, fiches, avatar, icônes
   40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
-                         simulateur de dépannage, tableaux, mots croisés, consignation, devis,
+                         simulateur de dépannage, tableaux, mots croisés, bulles de mots, consignation, devis,
                          diagnostic express, NF C 15-100 en 3D
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente, lecteur YouTube
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier

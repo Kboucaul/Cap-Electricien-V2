@@ -3621,3 +3621,168 @@ mark {
 .bkage.late {
   color: var(--ko);
 }
+
+/* ---------- Bulles de mots ---------- */
+.bul-h {
+  background: linear-gradient(160deg, #1565c0, #0d47a1);
+}
+.bulp .hearts {
+  display: flex;
+  gap: 2px;
+}
+.bulp .hearts svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ko);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+.bulp .hearts svg.on {
+  fill: var(--ko);
+  opacity: 1;
+}
+.bub-box {
+  position: relative;
+  height: min(60vh, 560px);
+  min-height: 380px;
+  margin-top: 10px;
+  border-radius: 18px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  touch-action: manipulation;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, #4fc3f7 30%, var(--paper)),
+    var(--paper2) 75%
+  );
+}
+.bub {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 2px solid hsl(var(--h) 60% 35%);
+  background:
+    radial-gradient(circle at 32% 28%, #fff9 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 50%, hsl(var(--h) 75% 62%), hsl(var(--h) 70% 42%));
+  color: #fff;
+  font-family: Nunito, sans-serif;
+  font-weight: 900;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 1px 2px #0007;
+  overflow: hidden;
+  overflow-wrap: normal;
+  hyphens: none;
+  cursor: pointer;
+  will-change: transform;
+  box-shadow: 0 3px 8px #0003;
+}
+.bub.thb {
+  border-width: 3px;
+  border-color: #1d2b4f;
+  background: radial-gradient(circle at 32% 28%, #fff9 0 12%, transparent 13%), #ffcf1a;
+  color: #1d2b4f;
+  text-shadow: none;
+}
+.bub .th {
+  font-size: 0.95em;
+}
+.bub.grp .th {
+  font-size: 0.9em;
+  border-bottom: 1px solid #fff8;
+  padding-bottom: 2px;
+  margin-bottom: 1px;
+}
+.bub .ws {
+  font-weight: 800;
+}
+.bub small {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+.bub.sel {
+  outline: 4px solid #ffcf1a;
+  outline-offset: 2px;
+}
+.bub.shake {
+  animation: bubShake 0.4s;
+}
+.bub.hint {
+  animation: bubHint 0.5s 3;
+}
+.bub.pop {
+  animation: bubPop 0.42s forwards;
+  pointer-events: none;
+}
+@keyframes bubShake {
+  25% {
+    margin-left: -7px;
+  }
+  50% {
+    margin-left: 7px;
+  }
+  75% {
+    margin-left: -4px;
+  }
+}
+@keyframes bubHint {
+  50% {
+    outline: 5px solid #fff;
+    outline-offset: 3px;
+  }
+}
+@keyframes bubPop {
+  60% {
+    opacity: 1;
+    scale: 1.25;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+.bub-acts {
+  justify-content: center;
+}
+.bub-found {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.bf {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid hsl(var(--h) 55% 40%);
+  background: color-mix(in srgb, hsl(var(--h) 70% 55%) 16%, var(--paper));
+}
+.bf b {
+  font-size: 15px;
+}
+.bf span {
+  font-weight: 700;
+  font-size: 14px;
+}
+.bf small {
+  color: var(--ink2);
+  font-size: 13px;
+}
+.bstars {
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: var(--line2);
+}
+.bstars .on {
+  color: #ffb300;
+}

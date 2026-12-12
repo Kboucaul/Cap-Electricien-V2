@@ -114,6 +114,7 @@ function home() {
   <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
+  <button class="tool" id="t-bul">${ic('bubbles')}<span>Bulles de mots<small>regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes du CAP</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
   <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
@@ -210,6 +211,7 @@ function home() {
   on('#t-sim', () => go(simHome));
   on('#t-asc', () => go(ascHome));
   on('#t-cwx', () => go(cwxHome));
+  on('#t-bul', () => go(() => bulHome(home)));
   on('#t-diag', () => go(diagHome));
   on('#t-norme', () => go(normeHome));
   on('#t-brain', () => go(brainHome));
