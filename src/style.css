@@ -554,3 +554,17 @@ th{background:var(--volt2);font-weight:800}
 .ytx{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-weight:900;cursor:pointer}
 .ytadd{display:grid;gap:8px;margin-top:12px}
 .ytadd input{font:700 15px Nunito,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+/* --- correction systématique --- */
+.fb .corr{display:block;margin-top:8px;font-weight:700;color:var(--ink)}
+.fb .corr b{color:inherit}
+.fb .corrl{margin:4px 0 0;padding-left:20px;font-weight:600}
+.fb .ex.course{border-left:3px solid #0d47a1;padding-left:8px;margin-top:8px}
+.fb .ex.course small{color:var(--ink2)}
+/* --- onglets de l'accueil --- */
+.htabs{position:sticky;top:58px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0 4px;padding:6px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink)}
+.htabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:11px;border:0;background:transparent;font:800 13px Nunito,sans-serif;color:var(--ink);cursor:pointer;line-height:1.15;text-align:center}
+.htabs button svg{width:22px;height:22px}
+.htabs button.on{background:var(--volt);box-shadow:inset 0 0 0 2px var(--ink)}
+.ytacct{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}
+.ytacct input{width:22px;height:22px;margin-top:2px;flex:none}
+.ytacct small{font-weight:600;color:var(--ink2)}

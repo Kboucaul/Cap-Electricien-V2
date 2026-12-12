@@ -27,11 +27,11 @@ function coursQs(m) {
    const ds = [...new Set(rows.map(x => x[c]).filter(x => x && x !== a))];
    if (ds.length < 2) continue;
    const dd = shuf(ds).slice(0, 3);
-   out.push(tag(q(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} ?`, [a, ...dd], `Tableau du cours : ${m.t}`), 'table', tbPos, dig(a) ? .3 : 0));
+   out.push(tag(q(`Dans le tableau « ${tbH} » du cours, pour la ligne « ${r[0]} », que trouve-t-on dans la colonne « ${head[c]} » ?`, [a, ...dd], `Tableau du cours : ${m.t}`), 'table', tbPos, dig(a) ? .3 : 0));
    const col = rows.map(x => x[c]);
-   if (col.filter(x => x === a).length === 1) { const rs = shuf([...new Set(firsts)].filter(x => x !== r[0])).slice(0, 3); if (rs.length >= 2) out.push(tag(q(`${tbH} — quel ${head[0].toLowerCase()} a pour ${head[c].toLowerCase()} « ${a} » ?`, [r[0], ...rs], `Tableau du cours : ${m.t}`), 'tableR', tbPos, .2)); }
-   out.push(tag(vf(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} = ${a}.`, true, `Tableau du cours : ${m.t}`), 'vfTab', tbPos, 0));
-   out.push(tag(vf(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} = ${dd[0]}.`, false, `Faux : c'est ${a}. Tableau du cours : ${m.t}`), 'vfTabF', tbPos, dig(a) ? .3 : 0));
+   if (col.filter(x => x === a).length === 1) { const rs = shuf([...new Set(firsts)].filter(x => x !== r[0])).slice(0, 3); if (rs.length >= 2) out.push(tag(q(`Dans le tableau « ${tbH} » du cours, quelle ligne a « ${a} » dans la colonne « ${head[c]} » ?`, [r[0], ...rs], `Tableau du cours : ${m.t}`), 'tableR', tbPos, .2)); }
+   out.push(tag(vf(`Dans le tableau « ${tbH} », pour « ${r[0]} », la colonne « ${head[c]} » indique : ${a}.`, true, `Tableau du cours : ${m.t}`), 'vfTab', tbPos, 0));
+   out.push(tag(vf(`Dans le tableau « ${tbH} », pour « ${r[0]} », la colonne « ${head[c]} » indique : ${dd[0]}.`, false, `Faux : c'est ${a}. Tableau du cours : ${m.t}`), 'vfTabF', tbPos, dig(a) ? .3 : 0));
   }
   tb = null;
  };
@@ -48,13 +48,13 @@ function coursQs(m) {
    const cand = pool.filter(x => x !== b && dig(x) === dig(b) && !body.includes('**' + x + '**'));
    if (cand.length < 3) continue;
    const txt = body.replace('**' + b + '**', '_____').replace(/\*\*/g, '').replace(/\*/g, '');
-   if (txt.length < 15) continue;
+   if (txt.length < 30 || /:\s*_____\s*$/.test(txt)) continue;
    const near = shuf(cand).sort((x, y) => Math.abs(x.length - b.length) - Math.abs(y.length - b.length)).slice(0, 6);
    const ds = shuf(near).slice(0, 3), src = `Cours : ${m.t} › ${h}`, d = dig(b) ? .3 : 0;
-   out.push(tag(q(`Complète : ${txt}`, [b, ...ds], src), 'cloze', pos, d));
+   out.push(tag(q(`Complète la phrase du cours (${h || m.t}) : ${txt}`, [b, ...ds], src), 'cloze', pos, d));
    const full = strip(body);
-   if (full.length <= 220 && !seenT.has(full)) { seenT.add(full); out.push(tag(vf(full, true, src), 'vfT', pos, 0)); }
-   if (txt.length <= 220) ds.slice(0, 2).forEach(w => out.push(tag(vf(txt.replace('_____', w), false, `Faux : il fallait « ${b} ». ${src}`), 'vfF', pos, d)));
+   if (full.length <= 220 && !seenT.has(full)) { seenT.add(full); out.push(tag(vf(`${h || m.t} : ${full}`, true, src), 'vfT', pos, 0)); }
+   if (txt.length <= 220) ds.slice(0, 2).forEach(w => out.push(tag(vf(`${h || m.t} : ${txt.replace('_____', w)}`, false, `Faux : il ne fallait pas « ${w} » mais « ${b} ». La phrase juste : ${full}`), 'vfF', pos, d)));
   }
  });
  flushT();
@@ -89,7 +89,7 @@ function buildAsc() {
    });
    m.ex.forEach((e, ei) => { const src = { qcm: 'qcmS', vf: 'vfS', trou: 'trouS', err: 'errS', num: 'numS', multi: 'multi' }[e.k]; if (src) add({ ...e, pos: ei / m.ex.length }, m, src); });
    m.ex.filter(e => e.k === 'qcm' && e.t.length < 200).forEach((e, ei) => { const pos = ei / m.ex.length, ok = Math.random() < .5, w = ok ? e.a[0] : pick(e.a.slice(1));
-    add({ ...vf(`${e.t.replace(/\s*[?:]\s*$/, '')} → réponse : « ${w} »`, ok, ok ? e.x : `Faux : la bonne réponse est « ${e.a[0]} ». ${e.x || ''}`), pos }, m, 'qvf'); });
+    add({ ...vf(`Question : « ${e.t.replace(/\s*[?:]\s*$/, '')} ? » Réponse proposée : « ${w} ». Est-ce la bonne réponse ?`, ok, ok ? (e.x || `Oui, la bonne réponse est « ${e.a[0]} ».`) : `Non : la bonne réponse est « ${e.a[0]} ». ${e.x || ''}`), _m: m.id, pos }, m, 'qvf'); });
   }
   const sch = MODS.find(m => m.id === 'schemas') || MODS[0];
   SYM.forEach(sy => { add({ k: 'symq', s: sy, t: 'Symbole : ' + sy.n, x: `Symbole : ${sy.n}` }, sch, 'symq'); add({ k: 'symf', s: sy, t: 'Trouve : ' + sy.n, x: `Symbole : ${sy.n}` }, sch, 'symf'); });
@@ -208,10 +208,10 @@ function ascRun(start, lives, back) {
    if (done) return; done = true;
    bump(ok, ok ? 2 : 0);
    if (ok) { okRun++; i++; if (!lives) A.pos = i; if (i % 100 === 0) { if (lives) { A.pal = Math.max(A.pal, i); A.best = Math.max(A.best, i); } save(); toast(i % (ASC_N / 10) === 0 ? `Niveau « ${lvl(i)} » atteint !` : `Palier ${i.toLocaleString('fr-FR')} atteint !`); }
-    $('#fb').innerHTML = `<div class="fb ok">${pick(BRAVO)}${it.x ? `<span class="ex">${esc(it.x)}</span>` : ''}</div>`; setTimeout(step, it.x && it.k !== 'qcm' ? 1300 : 650); return; }
+    $('#fb').innerHTML = `<div class="fb ok">${pick(BRAVO)}${explainHTML(it, true, extra)}</div><div class="acts"><button class="btn y" id="nx2">Continuer →</button></div>`; $('#nx2').onclick = step; return; }
    koRun++; if (lives) fuses--;
-   const x = [extra, it.x].filter(Boolean).map(esc).join('<br>');
-   $('#fb').innerHTML = `<div class="fb ko">${lives ? (fuses ? `Un fusible grillé ! Il en reste ${fuses}.` : 'Dernier fusible grillé…') : 'Raté, retiens bien la bonne réponse :'}${x ? `<span class="ex">${x}</span>` : ''}</div><div class="acts"><button class="btn y" id="nx">${lives && !fuses ? 'Voir mon score' : 'Continuer'} →</button></div>`;
+   const x = explainHTML(it, false, extra);
+   $('#fb').innerHTML = `<div class="fb ko">${lives ? (fuses ? `Un fusible grillé ! Il en reste ${fuses}.` : 'Dernier fusible grillé…') : 'Raté, retiens bien la bonne réponse :'}${x}</div><div class="acts"><button class="btn y" id="nx">${lives && !fuses ? 'Voir mon score' : 'Continuer'} →</button></div>`;
    $('#nx').onclick = () => { if (lives && !fuses) return over(); i++; if (!lives) { A.pos = i; save(); } step(); };
    $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }));

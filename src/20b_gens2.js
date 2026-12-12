@@ -50,7 +50,20 @@ Object.assign(GENS, {
    [`L'ID saute de temps en temps sans raison, il protège la box, la TV, deux ordinateurs, une console et l'éclairage LED de ${room}.`, "Fuites cumulées d'appareils électroniques", ["Court-circuit franc", "Surcharge", "Dépassement de puissance"]],
    [`En appuyant sur le bouton test de l'ID, rien ne se passe.`, "ID défectueux à remplacer", ["Fonctionnement normal", "Surcharge", "Court-circuit"]],
   ]);
-  return q(c[0] + ' Diagnostic le plus probable ?', [c[1], ...c[2]], '');
+  const DX = {
+   "Court-circuit dans l'appareil": "Le disjoncteur déclenche tout de suite à cause d'un seul appareil : son déclencheur magnétique a vu un très fort courant, donc un court-circuit dans l'appareil (ou son cordon). Sans lui, le circuit tient.",
+   "Défaut d'isolement de l'appareil": "C'est l'interrupteur différentiel qui saute, et seulement avec cet appareil : une partie du courant fuit vers la terre par sa carcasse. Le défaut est dans l'appareil, pas dans l'installation.",
+   "Surcharge du circuit": "Le déclenchement arrive au bout de plusieurs minutes, quand plusieurs gros appareils fonctionnent ensemble : c'est le déclencheur thermique qui protège le câble contre une surcharge.",
+   "Neutre croisé entre deux rangées": "Deux différentiels qui sautent ensemble : le courant part par la phase d'un circuit et revient par le neutre d'un autre circuit. Chaque différentiel voit un déséquilibre.",
+   "Défaut d'isolement par humidité sur le circuit extérieur": "Le lien avec la pluie montre une fuite à la terre causée par l'eau, typiquement dans un appareillage extérieur mal étanche.",
+   "Connexion desserrée ou coupée au point de repiquage": "En repiquage, chaque prise alimente la suivante : si une connexion lâche, toutes les prises situées après sont coupées, sans qu'aucune protection ne déclenche.",
+   "Court-circuit sur le câble ou un récepteur fixe": "Tout est débranché et le disjoncteur déclenche quand même immédiatement : le défaut est dans l'installation fixe (câble abîmé, boîte, luminaire).",
+   "Dépassement de la puissance souscrite": "C'est le disjoncteur d'abonné (ou le Linky) qui coupe tout le logement quand trop d'appareils puissants fonctionnent en même temps.",
+   "Défaut d'isolement de l'appareil avec conducteur de protection coupé": "La carcasse est sous tension mais le courant de défaut ne peut pas partir à la terre : le différentiel ne voit rien tant qu'une personne ne touche pas l'appareil. Danger !",
+   "Fuites cumulées d'appareils électroniques": "Chaque appareil électronique fuit de quelques mA vers la terre ; additionnées sur un même différentiel, ces fuites approchent les 30 mA et provoquent des déclenchements aléatoires.",
+   "ID défectueux à remplacer": "Le bouton test simule un défaut de 30 mA : si l'ID ne déclenche pas, il ne protège plus personne et doit être remplacé.",
+  };
+  return q(c[0] + ' Diagnostic le plus probable ?', [c[1], ...c[2]], DX[c[1]] || '');
  },
  mesureGen() {
   const c = pick([[230, 230, 0, 'Prise normale'], [0, 230, 230, 'Neutre coupé en amont'], [230, 0, 0, 'Conducteur de protection coupé ou absent'], [0, 0, 0, 'Phase coupée ou circuit non alimenté'], [230, 0, 230, 'Phase et neutre inversés à la prise']]);
@@ -151,10 +164,10 @@ Object.assign(GENS, {
  },
  irveSec() {
   const L = [
-   q("Prise renforcée pour la voiture : protection et section ?", ["Disjoncteur 20 A, 2,5 mm²", "Disjoncteur 16 A, 1,5 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 10 A, 1,5 mm²"], "Circuit dédié 2,5 mm² / 20 A."),
+   q("Prise renforcée pour la voiture : protection et section ?", ["Disjoncteur 20 A, 2,5 mm²", "Disjoncteur 16 A, 1,5 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 10 A, 1,5 mm²"], "La prise renforcée charge à 16 A pendant des heures : circuit dédié 2,5 mm² protégé par 20 A."),
    q("Wallbox 7,4 kW à 15 m du tableau : protection et section les plus courantes ?", ["Disjoncteur 32 A, 6 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 20 A, 1,5 mm²", "Disjoncteur 16 A, 10 mm²"], "32 A en 6 mm² ; 10 mm² si la longueur l'impose."),
    q("La borne intègre la détection 6 mA DC. Quel différentiel 30 mA ?", ["Type A", "Type AC", "Aucun", "Type B obligatoirement"], "Avec détection DC dans la borne, un type A suffit."),
-   q("La borne n'intègre PAS la détection des fuites continues. Quel différentiel 30 mA ?", ["Type B", "Type AC", "Type A", "Aucun"], ""),
+   q("La borne n'intègre PAS la détection des fuites continues. Quel différentiel 30 mA ?", ["Type B", "Type AC", "Type A", "Aucun"], "Sans détection des fuites continues dans la borne, seul un différentiel de type B voit ces fuites ; un type A pourrait être aveuglé."),
    q("Pourquoi une borne de 7,4 kW peut faire sauter le disjoncteur d'abonné le soir ?", ["La puissance souscrite est dépassée", "Le câble est trop gros", "La borne est en courant continu", "Le Linky n'aime pas les voitures"], "On délestera ou on pilotera la charge."),
   ];
   return pick(L);

@@ -21,7 +21,8 @@ function ytParse(s) {
  if ((m = s.match(/@([\w.\-]{3,})/))) return { type: 'handle', id: '@' + m[1] };
  return null;
 }
-const ytSrc = it => it.type === 'chan' ? `https://www.youtube-nocookie.com/embed/videoseries?list=UU${it.id.slice(2)}` : it.type === 'list' ? `https://www.youtube-nocookie.com/embed/videoseries?list=${it.id}` : `https://www.youtube-nocookie.com/embed/${it.id}?rel=0`;
+const ytHost = () => S.ytAcct ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
+const ytSrc = it => it.type === 'chan' ? `${ytHost()}/embed/videoseries?list=UU${it.id.slice(2)}` : it.type === 'list' ? `${ytHost()}/embed/videoseries?list=${it.id}` : `${ytHost()}/embed/${it.id}?rel=0`;
 const ytUrl = it => it.type === 'chan' ? `https://www.youtube.com/channel/${it.id}` : it.type === 'list' ? `https://www.youtube.com/playlist?list=${it.id}` : it.type === 'handle' ? `https://www.youtube.com/${it.id}` : `https://www.youtube.com/watch?v=${it.id}`;
 function lecteur(back = home, start) {
  const mine = S.yt || (S.yt = []);
@@ -33,6 +34,7 @@ function lecteur(back = home, start) {
   <header class="mhead"><h2>Espace lecteur</h2><p style="margin:6px 0 0;font-weight:700">Des vidéos de chantier pour voir en vrai ce que tu révises. Ajoute tes chaînes YouTube préférées.</p></header>
   <div class="ytplayer"><div class="ytframe"><iframe src="${ytSrc(cur)}" title="${esc(cur.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
    <div class="ytbar"><b>${esc(cur.n)}</b><a class="btn ghost" href="${ytUrl(cur)}" target="_blank" rel="noopener">Ouvrir dans YouTube</a></div></div>
+  <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytAcct ? 'checked' : ''}><span><b>Utiliser mon compte YouTube</b><br><small>Si tu as YouTube Premium et que tu es connecté à YouTube dans ce navigateur, le lecteur peut reconnaître ton compte et ne plus afficher de pub. Sur iPhone, Safari bloque souvent cette connexion : le plus sûr est « Ouvrir dans YouTube », qui lance l'appli avec ton compte.</small></span></label>
   <p style="font-size:13px;color:var(--ink2);font-weight:700;margin:6px 2px">Pour une chaîne, le lecteur affiche ses vidéos les unes après les autres : utilise la liste en haut à droite de la vidéo pour choisir. Si rien ne s'affiche ici, touche « Ouvrir dans YouTube ».</p>
   <h3 class="sec" style="font-size:24px">Les Disjonctés</h3>
   <div class="ytgrid">${card(YT_DEF[0], 0, false)}${YT_LISTS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-l="${k}"><span class="ytic">${ic('play')}</span><span><b>${esc(n)}</b><small>playlist</small></span></button></div>`).join('')}${YT_PICKS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-v="${k}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(n)}</b><small>vidéo</small></span></button></div>`).join('')}</div>
@@ -49,6 +51,7 @@ function lecteur(back = home, start) {
     <li><b>Toutes les vidéos d'une chaîne</b> : sur la page de la chaîne, touche la description (« … plus ») → Partager la chaîne → <b>Copier l'ID de la chaîne</b> (il commence par UC).</li>
     <li>Un lien en <b>@nom</b> fonctionne aussi, mais s'ouvrira dans l'appli YouTube.</li></ul></details></div></div>`;
   $('#bk').onclick = () => go(back);
+  $('#acct').onchange = e => { S.ytAcct = e.target.checked; save(); draw(); };
   const play = it => { if (it.type === 'handle') { window.open(ytUrl(it), '_blank', 'noopener'); return; } cur = it; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   $$('[data-p]').forEach(b => b.onclick = () => { const k = b.dataset.p, it = k[0] === 'm' ? mine[+k.slice(1)] : YT_DEF[+k.slice(1)]; play(it.type === 'chan' && it.def ? { ...it, n: 'Les Disjonctés · toutes les vidéos' } : it); });
   $$('[data-v]').forEach(b => b.onclick = () => { const [id, n] = YT_PICKS[+b.dataset.v]; play({ n, type: 'vid', id }); });

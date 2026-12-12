@@ -24,8 +24,7 @@ function runItems(ctx, title, items, end) {
   let done = false;
   R[it.k](it, $('#ex'), (good, extra) => {
    if (done) return; done = true; if (good) ok++; bump(good, good ? 5 : 1);
-   const x = [extra, it.x].filter(Boolean).map(esc).join('<br>');
-   $('#fb').innerHTML = `<div class="fb ${good ? 'ok' : 'ko'}">${good ? pick(BRAVO) : pick(OUPS)}${x ? `<span class="ex">${x}</span>` : ''}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`;
+   $('#fb').innerHTML = `<div class="fb ${good ? 'ok' : 'ko'}">${good ? pick(BRAVO) : pick(OUPS)}${explainHTML(it, good, extra)}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`;
    $('#nx').onclick = () => { i++; step(); };
    $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });

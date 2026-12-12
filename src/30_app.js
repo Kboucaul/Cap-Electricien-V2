@@ -132,6 +132,7 @@ const PLAN = [
 ];
 function monthIdx() { const a = new Date(S.start), b = new Date(); return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1); }
 function home() {
+ const tab = S.htab || 'prep', on = (q, f) => { const e = $(q); if (e) e.onclick = f; };
  const p = totPct(), [l, t] = level(), mi = monthIdx();
  const modCard = m => { const pc = modPct(m); return `<button class="mod" style="--c:${m.col};--on:${onC(m.col)}" data-m="${m.id}"><span class="badge">${ic(m.ic)}</span><span style="flex:1"><h3>${esc(m.t)}</h3><span class="meta">${esc(m.ep)} · ${m.ex.length} exercices</span><span class="bar"><i style="width:${Math.round(pc * 100)}%"></i></span><span class="meta">${starsH(nStars(pc))} ${Math.round(pc * 100)} % maîtrisé</span></span></button>`; };
  const pro = MODS.filter(m => !['pse', 'maths', 'general'].includes(m.id)), gen = MODS.filter(m => ['pse', 'maths', 'general'].includes(m.id));
@@ -144,24 +145,32 @@ function home() {
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
  </section>
- <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
+ <div class="htabs">${[['prep', 'book', 'Préparation CAP'], ['work', 'wrench', 'Exercices et ateliers'], ['relax', 'coffee', 'Détente']].map(([k, i, n]) => `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
+ ${tab === 'work' ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
-  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
-  <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
-  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>${ANEC.length} anecdotes sur l'électricité</small></span></button>
-  <button class="tool" id="t-yt">${ic('play')}<span>Espace lecteur<small>vidéos des Disjonctés et tes chaînes YouTube</small></span></button>
-  <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
+  <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
+  <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
+  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
-  <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
+  <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
-  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
-  <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
-  <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
+  <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
   <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
+  <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
+ </div>` : ''}
+ ${tab === 'relax' ? `<h2 class="sec">Détente <small>pour souffler sans arrêter d'apprendre</small></h2>
+ <div class="tools">
+  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>${ANEC.length} anecdotes sur l'électricité</small></span></button>
+  <button class="tool" id="t-yt">${ic('play')}<span>Espace lecteur<small>vidéos des Disjonctés et tes chaînes YouTube</small></span></button>
+ </div>` : ''}
+ ${tab === 'prep' ? `<h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
+ <div class="tools">
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-errs">${ic('err')}<span>Mes erreurs<small>${ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok).length} exercices à retravailler</small></span></button>
  </div>
+
  <h2 class="sec">Le programme pro <small>EP1 · EP2 · EP3</small></h2>
  <div class="grid">${pro.map(modCard).join('')}</div>
  <h2 class="sec">Les matières générales <small>PSE, maths-sciences, français, HG, anglais</small></h2>
@@ -181,6 +190,7 @@ function home() {
   </tbody></table></div>
   <p style="margin:10px 0 0">Pour avoir le CAP : au moins <b>10/20 de moyenne générale</b> et <b>10/20 de moyenne aux épreuves professionnelles</b>. Si tu as déjà un diplôme (CAP, BEP, bac…), tu peux être dispensé des matières générales : vérifie-le au moment de ton inscription. Les modalités exactes figurent sur ta convocation.</p>
  </div>
+ ` : ''}
  <h2 class="sec">Ma sauvegarde</h2>
  <div class="note"><p style="margin:0 0 10px">Ta progression est gardée dans ce navigateur. Pour la transférer sur un autre appareil, copie ton code de sauvegarde puis colle-le là-bas.</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost" id="exp">${ic('save')} Copier mon code</button><button class="btn ghost" id="imp">Coller un code</button></div>
@@ -190,24 +200,25 @@ function home() {
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
  $('#avc').onclick = () => go(() => avatarEditor(home));
+ $$('[data-htab]').forEach(b => b.onclick = () => { S.htab = b.dataset.htab; save(); const y = scrollY; home(); scrollTo(0, Math.min(y, document.querySelector('.htabs').offsetTop - 70)); });
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
  $('#flash').onclick = () => go(() => flashView());
- $('#t-wire').onclick = () => go(wireList);
- $('#t-sim').onclick = () => go(simHome);
- $('#t-asc').onclick = () => go(ascHome);
- $('#t-cwx').onclick = () => go(cwxHome);
- $('#t-diag').onclick = () => go(diagHome);
- $('#t-norme').onclick = () => go(normeHome);
- $('#t-brain').onclick = () => go(brainHome);
- $('#t-zen').onclick = () => go(zen);
- $('#t-yt').onclick = () => go(lecteur);
- $('#t-cons').onclick = () => go(consHome);
- $('#t-devis').onclick = () => go(devis);
- $('#t-tab').onclick = () => go(tabHome);
- $('#t-sym').onclick = () => go(symView);
- $('#t-calc').onclick = () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home }));
- $('#t-errs').onclick = () => { const w = ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok); if (!w.length) return toast("Aucune erreur à retravailler pour l'instant !"); go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home })); };
+ on('#t-wire', () => go(wireList));
+ on('#t-sim', () => go(simHome));
+ on('#t-asc', () => go(ascHome));
+ on('#t-cwx', () => go(cwxHome));
+ on('#t-diag', () => go(diagHome));
+ on('#t-norme', () => go(normeHome));
+ on('#t-brain', () => go(brainHome));
+ on('#t-zen', () => go(zen));
+ on('#t-yt', () => go(lecteur));
+ on('#t-cons', () => go(consHome));
+ on('#t-devis', () => go(devis));
+ on('#t-tab', () => go(tabHome));
+ on('#t-sym', () => go(symView));
+ on('#t-calc', () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home })));
+ on('#t-errs', () => { const w = ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok); if (!w.length) return toast("Aucune erreur à retravailler pour l'instant !"); go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home })); });
  $('#exp').onclick = () => { const code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); navigator.clipboard.writeText(code).then(() => toast('Code copié !'), () => { $('#impbox').innerHTML = `<p style="font-weight:700">Copie ce code à la main :</p><textarea style="width:100%;min-height:90px;font-size:12px" readonly>${code}</textarea>`; }); };
  $('#imp').onclick = () => { $('#impbox').innerHTML = `<p style="font-weight:700;margin:12px 0 6px">Colle ton code ici :</p><textarea id="code" style="width:100%;min-height:90px;font-size:14px"></textarea><button class="btn y" id="doimp" style="margin-top:8px">Restaurer ma progression</button>`; $('#doimp').onclick = () => { try { const v = JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim())))); S = Object.assign(fresh(), v); save(); topbar(); toast('Progression restaurée !'); home(); } catch (e) { toast('Code invalide'); } }; };
 }
@@ -303,8 +314,7 @@ function play(items, o) {
   let answered = false;
   R[it.k](it, $('#ex'), (ok, extra) => {
    if (answered) return; answered = true; res[i] = ok; rec(it, ok);
-   const x = [extra, it.x].filter(Boolean).map(esc).join('<br>');
-   $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? pick(BRAVO) : pick(OUPS)}${x ? `<span class="ex">${x}</span>` : ''}</div><div class="acts"><button class="btn y" id="nx">${i + 1 < items.length ? 'Suivant' : 'Voir mon score'} →</button></div>`;
+   $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? pick(BRAVO) : pick(OUPS)}${explainHTML(it, ok, extra)}</div><div class="acts"><button class="btn y" id="nx">${i + 1 < items.length ? 'Suivant' : 'Voir mon score'} →</button></div>`;
    $('#nx').onclick = () => { i++; step(); }; $('#nx').focus({ preventScroll: true });
    $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
@@ -381,7 +391,7 @@ R.err = (it, h, done) => {
   const t = toks[+b.dataset.k]; $$('.w', h).forEach(x => x.disabled = true);
   $$('.w', h).forEach((x, k) => { if (toks[k].g) x.classList.add('ok'); });
   if (!t.g) b.classList.add('ko');
-  $('#fx', h).innerHTML = `<p class="fix">Correction : ${esc(m[1])}<u>${esc(m[3])}</u>${esc(m[4])}</p>`;
+
   done(!!t.g);
  });
 };
