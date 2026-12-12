@@ -19553,7 +19553,7 @@ const ASC_TARGET = 10000;
 let ASC_N = ASC_TARGET;
 let ASC = null;
 const strip = s => s.replace(/\*\*/g, '').replace(/\*/g, '').trim();
-const ASC_V = 2,
+const ASC_V = 3,
   ASC_GCAP = 400;
 const GCAP = { moy: 60, serie: 120, idAval: 150, diagGen: 90, ipCode: 120, conformite: 120 };
 const MT = {
@@ -19713,30 +19713,22 @@ function coursQs(m) {
               )
             );
         }
-        out.push(
-          tag(
-            vf(
-              `Dans le tableau « ${tbH} », pour « ${r[0]} », la colonne « ${head[c]} » indique : ${a}.`,
-              true,
-              `Tableau du cours : ${m.t}`
-            ),
-            'vfTab',
-            tbPos,
-            0
-          )
-        );
-        out.push(
-          tag(
-            vf(
-              `Dans le tableau « ${tbH} », pour « ${r[0]} », la colonne « ${head[c]} » indique : ${dd[0]}.`,
-              false,
-              `Faux : c'est ${a}. Tableau du cours : ${m.t}`
-            ),
-            'vfTabF',
-            tbPos,
-            dig(a) ? 0.3 : 0
-          )
-        );
+        // un vrai/faux de temps en temps (1 case sur 5), plus souvent faux que vrai, pour équilibrer avec les vrai/faux écrits à la main (surtout vrais)
+        if (Math.random() < 0.2) {
+          const ok = Math.random() < 0.35;
+          out.push(
+            tag(
+              vf(
+                `Dans le tableau « ${tbH} », pour « ${r[0]} », la colonne « ${head[c]} » indique : ${ok ? a : dd[0]}.`,
+                ok,
+                ok ? `Vrai. Tableau du cours : ${m.t}` : `Faux : c'est ${a}. Tableau du cours : ${m.t}`
+              ),
+              ok ? 'vfTab' : 'vfTabF',
+              tbPos,
+              dig(a) ? 0.3 : 0
+            )
+          );
+        }
       }
     tb = null;
   };
@@ -19785,26 +19777,26 @@ function coursQs(m) {
       out.push(
         tag(q(`Complète la phrase du cours (${h || m.t}) : ${txt}`, [b, ...ds], src), 'cloze', pos, d)
       );
+      // un vrai/faux de temps en temps (1 phrase sur 5), plus souvent faux que vrai, pour équilibrer avec les vrai/faux écrits à la main (surtout vrais)
       const full = strip(body);
-      if (full.length <= 220 && !seenT.has(full)) {
+      if (full.length <= 220 && txt.length <= 220 && !seenT.has(full) && Math.random() < 0.2) {
         seenT.add(full);
-        out.push(tag(vf(`${h || m.t} : ${full}`, true, src), 'vfT', pos, 0));
-      }
-      if (txt.length <= 220)
-        ds.slice(0, 2).forEach(w =>
-          out.push(
-            tag(
-              vf(
-                `${h || m.t} : ${txt.replace('_____', w)}`,
-                false,
-                `Faux : il ne fallait pas « ${w} » mais « ${b} ». La phrase juste : ${full}`
-              ),
-              'vfF',
-              pos,
-              d
-            )
+        const ok = Math.random() < 0.35;
+        out.push(
+          tag(
+            ok
+              ? vf(`${h || m.t} : ${full}`, true, `Vrai. ${src}`)
+              : vf(
+                  `${h || m.t} : ${txt.replace('_____', ds[0])}`,
+                  false,
+                  `Faux : il ne fallait pas « ${ds[0]} » mais « ${b} ». La phrase juste : ${full}`
+                ),
+            ok ? 'vfT' : 'vfF',
+            pos,
+            d
           )
         );
+      }
     }
   });
   flushT();
@@ -19814,9 +19806,6 @@ const KB = {
   tableR: 1.8,
   vfTab: 0.3,
   vfTabF: 1.2,
-  glossVT: 0.4,
-  glossVF: 0.8,
-  qvf: 1,
   vfT: 0,
   glossTD: 0.6,
   vfS: 0.6,
@@ -19842,6 +19831,36 @@ function ascScore(it, m) {
   if (L > 150) s += 0.3;
   if (L > 250) s += 0.3;
   return s;
+}
+/**
+ * Transforme un calcul (num) en QCM : la bonne valeur + 3 erreurs classiques
+ * (facteur 2, facteur 10, √3 ou √2 oublié). Renvoie null si on ne trouve pas 3 leurres nets.
+ */
+function numToQcm(it) {
+  const r = +it.r;
+  if (!isFinite(r) || r <= 0) return null;
+  const dec = Number.isInteger(r) ? 0 : Math.abs(r) < 1 ? 3 : 2;
+  const fmt = v => v.toLocaleString('fr-FR', { maximumFractionDigits: dec }) + (it.u ? ' ' + it.u : '');
+  const good = fmt(r),
+    tol = Math.max(it.tol || 0.02, 0.02);
+  const seen = new Set([good]),
+    ds = [];
+  // conversions : erreurs de puissance de 10 ; calculs : erreurs de formule
+  const conv = /convert/i.test(it.t) || ['conv', 'convL'].includes(it.g);
+  const facts = conv
+    ? [10, 0.1, 100, 0.01, 1000, 0.001]
+    : [2, 0.5, 10, 0.1, Math.sqrt(3), 1 / Math.sqrt(3), Math.SQRT2, 1 / Math.SQRT2, 1.5, 0.75];
+  for (const f of shuf(facts)) {
+    const v = r * f;
+    if (Math.abs(v - r) / r <= tol * 2) continue;
+    const t = fmt(Number.isInteger(r) && v >= 1 ? Math.round(v) : v);
+    if (seen.has(t) || /^0( |$)/.test(t)) continue;
+    seen.add(t);
+    ds.push(t);
+    if (ds.length === 3) break;
+  }
+  if (ds.length < 3) return null;
+  return { ...q(it.t, [good, ...ds], it.x), g: it.g };
 }
 function buildAsc() {
   return withSeed(20261212, () => {
@@ -19883,33 +19902,10 @@ function buildAsc() {
           m,
           'glossDT'
         );
-        add({ ...vf(`${t} : ${d}`, true, `Vocabulaire : ${m.t}`), pos }, m, 'glossVT');
-        const od = pick(ds);
-        add({ ...vf(`${t} : ${od}`, false, `Faux. ${t} : ${d}`), pos }, m, 'glossVF');
       });
       mx.forEach((e, ei) => {
         const src = { qcm: 'qcmS', vf: 'vfS', trou: 'trouS', err: 'errS', num: 'numS', multi: 'multi' }[e.k];
         if (src) add({ ...e, pos: ei / mx.length }, m, src);
-      });
-      mx.filter(e => e.k === 'qcm' && e.t.length < 200).forEach((e, ei) => {
-        const pos = ei / mx.length,
-          ok = Math.random() < 0.5,
-          w = ok ? e.a[0] : pick(e.a.slice(1));
-        add(
-          {
-            ...vf(
-              `Question : « ${e.t.replace(/\s*[?:]\s*$/, '')} ? » Réponse proposée : « ${w} ». Est-ce la bonne réponse ?`,
-              ok,
-              ok
-                ? e.x || `Oui, la bonne réponse est « ${e.a[0]} ».`
-                : `Non : la bonne réponse est « ${e.a[0]} ». ${e.x || ''}`
-            ),
-            _m: m.id,
-            pos
-          },
-          m,
-          'qvf'
-        );
       });
     }
     const sch = MODS.find(m => m.id === 'schemas') || MODS[0];
@@ -19927,11 +19923,13 @@ function buildAsc() {
       const next = [];
       for (const [g, m] of live) {
         if (P.length >= ASC_TARGET) break;
-        if (round >= (GCAP[g] || 260)) continue;
+        if (round >= (GCAP[g] || 360)) continue;
         let got = false;
         for (let t = 0; t < 40 && !got; t++) {
-          const it = GENS[g]();
+          let it = GENS[g]();
           it.g = g;
+          // 7 calculs sur 10 deviennent des QCM (les autres restent à taper)
+          if (it.k === 'num' && Math.random() < 0.7) it = numToQcm(it) || it;
           got = add(it, m, 'gen');
         }
         if (got) next.push([g, m]);
