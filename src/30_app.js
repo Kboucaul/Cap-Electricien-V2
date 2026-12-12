@@ -145,6 +145,8 @@ function home() {
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
+  <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
+  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>des anecdotes sur l'électricité</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
@@ -189,6 +191,8 @@ function home() {
  $('#t-sim').onclick = () => go(simHome);
  $('#t-asc').onclick = () => go(ascHome);
  $('#t-cwx').onclick = () => go(cwxHome);
+ $('#t-brain').onclick = () => go(brainHome);
+ $('#t-zen').onclick = () => go(zen);
  $('#t-cons').onclick = () => go(consHome);
  $('#t-devis').onclick = () => go(devis);
  $('#t-tab').onclick = () => go(tabHome);
