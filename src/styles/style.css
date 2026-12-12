@@ -3685,22 +3685,6 @@ mark {
   will-change: transform;
   box-shadow: 0 3px 8px #0003;
 }
-.bub.thb {
-  border-width: 3px;
-  border-color: #1d2b4f;
-  background: radial-gradient(circle at 32% 28%, #fff9 0 12%, transparent 13%), #ffcf1a;
-  color: #1d2b4f;
-  text-shadow: none;
-}
-.bub .th {
-  font-size: 0.95em;
-}
-.bub.grp .th {
-  font-size: 0.9em;
-  border-bottom: 1px solid #fff8;
-  padding-bottom: 2px;
-  margin-bottom: 1px;
-}
 .bub .ws {
   font-weight: 800;
 }
@@ -3786,30 +3770,7 @@ mark {
 .bstars .on {
   color: #ffb300;
 }
-/* Bulles : choix du mode, mondes, niveaux, chrono */
-.seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 14px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-}
-.seg button {
-  min-height: 44px;
-  border-radius: 10px;
-  border: 0;
-  background: transparent;
-  font:
-    800 15px Nunito,
-    sans-serif;
-  color: var(--ink);
-}
-.seg button.on {
-  background: #1565c0;
-  color: #fff;
-}
+/* Bulles : mondes, niveaux, chrono */
 .bworlds {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));

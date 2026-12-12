@@ -3702,22 +3702,6 @@ mark {
   will-change: transform;
   box-shadow: 0 3px 8px #0003;
 }
-.bub.thb {
-  border-width: 3px;
-  border-color: #1d2b4f;
-  background: radial-gradient(circle at 32% 28%, #fff9 0 12%, transparent 13%), #ffcf1a;
-  color: #1d2b4f;
-  text-shadow: none;
-}
-.bub .th {
-  font-size: 0.95em;
-}
-.bub.grp .th {
-  font-size: 0.9em;
-  border-bottom: 1px solid #fff8;
-  padding-bottom: 2px;
-  margin-bottom: 1px;
-}
 .bub .ws {
   font-weight: 800;
 }
@@ -3803,30 +3787,7 @@ mark {
 .bstars .on {
   color: #ffb300;
 }
-/* Bulles : choix du mode, mondes, niveaux, chrono */
-.seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 14px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-}
-.seg button {
-  min-height: 44px;
-  border-radius: 10px;
-  border: 0;
-  background: transparent;
-  font:
-    800 15px Nunito,
-    sans-serif;
-  color: var(--ink);
-}
-.seg button.on {
-  background: #1565c0;
-  color: #fff;
-}
+/* Bulles : mondes, niveaux, chrono */
 .bworlds {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
@@ -27641,9 +27602,9 @@ BUL_THEMES.push(
  * on touche deux bulles qui vont ensemble pour les fusionner, et un groupe complet
  * éclate en révélant son thème.
  *
- * Deux modes (avec les bulles des thèmes / thèmes cachés), chacun avec 10 mondes
- * de 20 niveaux : 400 niveaux en tout. Niveaux 5, 10, 15 = chrono, niveau 20 = boss.
- * Plus un défi du jour et une partie libre.
+ * Les thèmes restent cachés jusqu'à ce que le groupe soit complet.
+ * 10 mondes de 40 niveaux : 400 niveaux. Tous les 5 niveaux un chrono,
+ * niveaux 20 et 40 = boss. Plus un défi du jour et une partie libre.
  */
 
 // Thèmes trop proches pour être dans la même partie
@@ -27690,15 +27651,14 @@ const BUL_WORLDS = [
   { n: 'Le métier', f: ['doc', 'mai', 'gen'] },
   { n: 'Le grand mélange', f: null }
 ];
-const BUL_PER = 20; // niveaux par monde
+const BUL_PER = 40; // niveaux par monde
 
 /** Forme d'un niveau d'un monde : nombre de groupes, mots par groupe, chrono, boss. */
-function bulShape(L, themes) {
-  const boss = L === BUL_PER,
+function bulShape(L) {
+  const boss = L % 20 === 0,
     chrono = L % 5 === 0 && !boss;
-  let g = L <= 3 ? 3 : L <= 7 ? 4 : L <= 15 ? (L <= 11 ? 4 : 5) : 6;
-  const w = L <= 7 ? 3 : 4;
-  if (themes) g = Math.min(g, 5);
+  const g = L <= 3 ? 3 : L <= 16 ? 4 : L <= 30 ? 5 : 6;
+  const w = L <= 8 ? 3 : 4;
   return { g, w, boss, chrono };
 }
 
@@ -27739,18 +27699,17 @@ function bulPick(g, w, fams, use, trap) {
   return shuf(out).map(t => ({ t, words: shuf(t.w.slice()).slice(0, w) }));
 }
 
-/** Les 200 niveaux d'un mode, calculés une fois (toujours les mêmes). */
-const BUL_PLANS = {};
-function bulPlan(themes) {
-  const key = themes ? 'T' : 'H';
-  if (BUL_PLANS[key]) return BUL_PLANS[key];
-  return (BUL_PLANS[key] = withSeed(themes ? 7101 : 7202, () => {
+/** Les 400 niveaux, calculés une fois (toujours les mêmes). */
+let BUL_PLAN = null;
+function bulPlan() {
+  if (BUL_PLAN) return BUL_PLAN;
+  return (BUL_PLAN = withSeed(7202, () => {
     const use = new Map();
     return BUL_WORLDS.map((W, wi) =>
       Array.from({ length: BUL_PER }, (_, i) => {
         const L = i + 1,
-          sh = bulShape(L, themes),
-          trap = sh.boss ? 2 : L >= 8 ? 1 : 0;
+          sh = bulShape(L),
+          trap = sh.boss ? 2 : L >= 9 ? 1 : 0;
         return { ...sh, world: wi, L, groups: bulPick(sh.g, sh.w, W.f, use, trap) };
       })
     );
@@ -27758,101 +27717,97 @@ function bulPlan(themes) {
 }
 
 function bulState() {
-  if (!S.bul || !S.bul.v) S.bul = { v: 2, T: {}, H: {}, daily: {} };
+  if (!S.bul || S.bul.v !== 3) {
+    // version 3 : un seul mode ; les niveaux déjà réussis sont gardés
+    const o = S.bul || {};
+    S.bul = { v: 3, done: { ...(o.T || {}), ...(o.H || {}) }, daily: o.daily || {} };
+  }
   return S.bul;
 }
-const bulDone = (m, w) => Object.keys(bulState()[m]).filter(k => k.startsWith(w + '-')).length;
-const bulStars = (m, w) =>
-  Object.entries(bulState()[m])
+const bulDone = w => Object.keys(bulState().done).filter(k => k.startsWith(w + '-')).length;
+const bulStars = w =>
+  Object.entries(bulState().done)
     .filter(([k]) => w == null || k.startsWith(w + '-'))
     .reduce((a, [, s]) => a + s, 0);
-const bulWorldOpen = (m, w) => w === 0 || bulDone(m, w - 1) >= 10;
-const bulLevelOpen = (m, w, L) => bulWorldOpen(m, w) && (L === 1 || bulState()[m][`${w}-${L - 1}`] != null);
+const bulWorldOpen = w => w === 0 || bulDone(w - 1) >= 10;
+const bulLevelOpen = (w, L) => bulWorldOpen(w) && (L === 1 || bulState().done[`${w}-${L - 1}`] != null);
 
 // ---------- Accueil du jeu ----------
 function bulHome(back = home) {
   const B = bulState(),
-    m = B.mode || 'T',
-    themes = m === 'T',
     nW = BUL_THEMES.reduce((a, t) => a + t.w.length, 0),
     total = BUL_WORLDS.length * BUL_PER,
-    done = Object.keys(B[m]).length,
+    done = Object.keys(B.done).length,
     d = today(),
     dd = B.daily[d];
   app.innerHTML = `<div class="wrap" style="--c:#1565c0;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead bul-h"><h2>Bulles de mots</h2><p style="margin:6px 0 0;font-weight:700">Des bulles tombent : touche deux mots qui vont ensemble pour les fusionner. Un groupe complet éclate et révèle son thème.</p>
- <div class="ascstats"><div><b>${done}/${total}</b><small>niveaux</small></div><div><b>${bulStars(m)}</b><small>étoiles / ${total * 3}</small></div><div><b>${BUL_THEMES.length}</b><small>thèmes · ${nW} mots</small></div></div></header>
- <div class="seg" role="tablist" style="margin-top:14px"><button class="${themes ? 'on' : ''}" data-m="T">Avec les thèmes</button><button class="${themes ? '' : 'on'}" data-m="H">Thèmes cachés</button></div>
- <p class="muted" style="margin:6px 2px 0">${themes ? 'Les bulles jaunes des thèmes tombent avec les mots : relie chaque mot à son thème.' : 'Pour les experts : trouve seul les mots qui vont ensemble, le thème se révèle à la fin du groupe.'}</p>
+ <div class="ascstats"><div><b>${done}/${total}</b><small>niveaux</small></div><div><b>${bulStars()}</b><small>étoiles / ${total * 3}</small></div><div><b>${BUL_THEMES.length}</b><small>thèmes · ${nW} mots</small></div></div></header>
  <div class="games" style="margin-top:12px">
   <button class="game big" id="gD"><span class="gi">${ic('sun')}</span><span><b>Défi du jour${dd != null ? ' · fait ' + '★'.repeat(dd) : ''}</b><small>5 thèmes cachés, les mêmes pour tout le monde aujourd'hui</small></span></button>
  </div>
  <h3 class="sec" style="font-size:24px">Les 10 mondes</h3>
  <div class="bworlds">${BUL_WORLDS.map((W, wi) => {
-   const open = bulWorldOpen(m, wi),
-     n = bulDone(m, wi);
-   return `<button class="bworld${open ? '' : ' lock'}" data-w="${wi}" ${open ? '' : 'disabled'}><b>${wi + 1}. ${esc(W.n)}</b><span class="bar"><i style="width:${(n / BUL_PER) * 100}%"></i></span><small>${open ? `${n}/${BUL_PER} niveaux · ${bulStars(m, wi)} ★` : `finis 10 niveaux du monde ${wi} pour ouvrir`}</small></button>`;
+   const open = bulWorldOpen(wi),
+     n = bulDone(wi);
+   return `<button class="bworld${open ? '' : ' lock'}" data-w="${wi}" ${open ? '' : 'disabled'}><b>${wi + 1}. ${esc(W.n)}</b><span class="bar"><i style="width:${(n / BUL_PER) * 100}%"></i></span><small>${open ? `${n}/${BUL_PER} niveaux · ${bulStars(wi)} ★` : `finis 10 niveaux du monde ${wi} pour ouvrir`}</small></button>`;
  }).join('')}</div>
  <div class="games" style="margin-top:12px"><button class="game" id="gF"><span class="gi">${ic('shuffle')}</span><span><b>Partie libre</b><small>des thèmes au hasard parmi les ${BUL_THEMES.length}, à l'infini</small></span></button></div>
- <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Touche une bulle, puis une autre du même thème : elles fusionnent.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Niveaux 5, 10 et 15 : contre la montre. Niveau 20 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
+ <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Touche une bulle, puis une autre du même thème : elles fusionnent.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Tous les 5 niveaux : contre la montre. Niveaux 20 et 40 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
   $('#bk').onclick = () => go(back);
-  $$('[data-m]').forEach(b => (b.onclick = () => ((B.mode = b.dataset.m), save(), bulHome(back))));
-  $$('[data-w]').forEach(b => (b.onclick = () => go(() => bulWorld(m, +b.dataset.w, () => bulHome(back)))));
+  $$('[data-w]').forEach(b => (b.onclick = () => go(() => bulWorld(+b.dataset.w, () => bulHome(back)))));
   $('#gD').onclick = () => go(() => bulDaily(() => bulHome(back)));
   $('#gF').onclick = () =>
     go(() => {
       const play = () =>
-        bulPlay(
-          { themes, title: 'Partie libre', groups: bulPick(themes ? 4 : 5, 4, null, new Map(), 1) },
-          () => bulHome(back),
-          { again: play }
-        );
+        bulPlay({ title: 'Partie libre', groups: bulPick(5, 4, null, new Map(), 1) }, () => bulHome(back), {
+          again: play
+        });
       play();
     });
 }
 
-function bulWorld(m, wi, back) {
+function bulWorld(wi, back) {
   const W = BUL_WORLDS[wi],
-    plan = bulPlan(m === 'T')[wi],
+    plan = bulPlan()[wi],
     B = bulState();
   app.innerHTML = `<div class="wrap" style="--c:#1565c0;--on:#fff"><button class="back" id="bk">${ic('back')} Les mondes</button>
- <header class="mhead bul-h"><h2>Monde ${wi + 1} · ${esc(W.n)}</h2><p style="margin:6px 0 0;font-weight:700">${m === 'T' ? 'Avec les thèmes' : 'Thèmes cachés'} · ${bulDone(m, wi)}/${BUL_PER} niveaux · ${bulStars(m, wi)} ★</p></header>
+ <header class="mhead bul-h"><h2>Monde ${wi + 1} · ${esc(W.n)}</h2><p style="margin:6px 0 0;font-weight:700">${bulDone(wi)}/${BUL_PER} niveaux · ${bulStars(wi)} ★</p></header>
  <div class="blevels">${plan
    .map(lv => {
-     const st = B[m][`${wi}-${lv.L}`],
-       open = bulLevelOpen(m, wi, lv.L);
+     const st = B.done[`${wi}-${lv.L}`],
+       open = bulLevelOpen(wi, lv.L);
      return `<button class="blv${st != null ? ' done' : ''}${lv.boss ? ' boss' : ''}${lv.chrono ? ' chrono' : ''}" data-l="${lv.L}" ${open ? '' : 'disabled'}><b>${lv.L}</b><small>${lv.boss ? 'BOSS' : lv.chrono ? 'chrono' : lv.groups.length + '×' + lv.w}</small><i>${st != null ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</i></button>`;
    })
    .join('')}</div></div>`;
   $('#bk').onclick = () => go(back);
-  $$('[data-l]').forEach(b => (b.onclick = () => go(() => bulPlayLevel(m, wi, +b.dataset.l, back))));
+  $$('[data-l]').forEach(b => (b.onclick = () => go(() => bulPlayLevel(wi, +b.dataset.l, back))));
 }
 
-function bulPlayLevel(m, wi, L, back) {
-  const lv = bulPlan(m === 'T')[wi][L - 1],
+function bulPlayLevel(wi, L, back) {
+  const lv = bulPlan()[wi][L - 1],
     B = bulState();
   bulPlay(
     {
-      themes: m === 'T',
       title: `Niveau ${L}`,
       sub: `Monde ${wi + 1}`,
       groups: lv.groups,
-      chrono: lv.chrono ? 12 * lv.groups.length * (lv.w + (m === 'T' ? 1 : 0)) : 0,
+      chrono: lv.chrono ? 12 * lv.groups.length * lv.w : 0,
       boss: lv.boss
     },
-    () => bulWorld(m, wi, back),
+    () => bulWorld(wi, back),
     {
       win: stars => {
         const k = `${wi}-${L}`;
-        B[m][k] = Math.max(B[m][k] || 0, stars);
+        B.done[k] = Math.max(B.done[k] || 0, stars);
       },
       next:
         L < BUL_PER
-          ? () => bulPlayLevel(m, wi, L + 1, back)
+          ? () => bulPlayLevel(wi, L + 1, back)
           : wi + 1 < BUL_WORLDS.length
-            ? () => bulWorld(m, wi + 1, back)
+            ? () => bulWorld(wi + 1, back)
             : null,
-      again: () => bulPlayLevel(m, wi, L, back)
+      again: () => bulPlayLevel(wi, L, back)
     }
   );
 }
@@ -27862,7 +27817,7 @@ function bulDaily(back) {
     seed = +d.replace(/\D/g, ''),
     groups = withSeed(seed, () => bulPick(5, 4, null, new Map(), 1)),
     B = bulState();
-  bulPlay({ themes: false, title: 'Défi du jour', groups }, back, {
+  bulPlay({ title: 'Défi du jour', groups }, back, {
     win: stars => (B.daily[d] = Math.max(B.daily[d] || 0, stars)),
     again: () => bulDaily(back)
   });
@@ -27885,7 +27840,7 @@ function bulPlay(opt, back, hooks = {}) {
 
   app.innerHTML = `<div class="wrap player bulp" style="--c:#1565c0">
   <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>
-   <div class="alt"><b>${esc(opt.title)}</b><small>${opt.sub ? opt.sub + ' · ' : ''}${opt.boss ? 'BOSS · ' : ''}${opt.themes ? 'avec les thèmes' : 'thèmes cachés'} · ${groups.length} groupes de ${W}</small></div>
+   <div class="alt"><b>${esc(opt.title)}</b><small>${opt.sub ? opt.sub + ' · ' : ''}${opt.boss ? 'BOSS · ' : ''}${groups.length} groupes de ${W}</small></div>
    <div class="hearts" id="hearts"></div></div>
   ${opt.chrono ? `<div class="altbar bub-time"><i id="tbar" style="width:100%"></i></div>` : ''}
   <div class="bub-box" id="box" aria-label="Bulles de mots"></div>
@@ -27897,43 +27852,37 @@ function bulPlay(opt, back, hooks = {}) {
 
   // --- les bulles ---
   const nodes = [];
-  const total = groups.length * (W + (opt.themes ? 1 : 0));
+  const total = groups.length * W;
   const r0 = Math.max(32, Math.min(58, Math.sqrt((0.5 * BW * BH) / (total * Math.PI))));
-  const radius = n => {
-    const k = n.ws.length + (n.th ? 1 : 0);
-    if (k === 1) return n.th ? r0 * 1.18 : r0;
-    return Math.min(r0 * (1 + 0.2 * (k - 1)), BW / 2.6);
-  };
-  const label = n => {
-    const g = groups[n.g];
-    if (n.ws.length + (n.th ? 1 : 0) === 1)
-      return n.th ? `<b class="th">${esc(g.t.n)}</b>` : `<span>${esc(n.ws[0])}</span>`;
-    const need = W + (opt.themes ? 1 : 0),
-      have = n.ws.length + (n.th ? 1 : 0);
-    return `${n.th ? `<b class="th">${esc(g.t.n)}</b>` : ''}<span class="ws">${n.ws.map(esc).join('<br>')}</span><small>${have}/${need}</small>`;
-  };
+  const radius = n => (n.ws.length === 1 ? r0 : Math.min(r0 * (1 + 0.2 * (n.ws.length - 1)), BW / 2.6));
+  const label = n =>
+    n.ws.length === 1
+      ? `<span>${esc(n.ws[0])}</span>`
+      : `<span class="ws">${n.ws.map(esc).join('<br>')}</span><small>${n.ws.length}/${W}</small>`;
   const draw = n => {
     n.r = radius(n);
     n.el.style.width = n.el.style.height = 2 * n.r + 'px';
     // taille du texte : assez grande, mais le mot le plus long doit tenir sur une ligne
-    const multi = n.ws.length + (n.th ? 1 : 0) > 1,
-      txt = (n.th ? groups[n.g].t.n + ' ' : '') + n.ws.join(' '),
-      longest = Math.max(...txt.split(/\s+/).map(w => w.length)),
+    const grp = n.ws.length > 1,
+      longest = Math.max(
+        ...n.ws
+          .join(' ')
+          .split(/\s+/)
+          .map(w => w.length)
+      ),
       fit = (n.r * 2 * 0.8) / (longest * 0.6);
-    n.el.style.fontSize = Math.max(8.5, Math.min(multi ? 13 : 16, n.r * (multi ? 0.22 : 0.31), fit)) + 'px';
+    n.el.style.fontSize = Math.max(8.5, Math.min(grp ? 13 : 16, n.r * (grp ? 0.22 : 0.31), fit)) + 'px';
     n.el.innerHTML = label(n);
-    const grp = n.ws.length + (n.th ? 1 : 0) > 1;
     n.el.classList.toggle('grp', grp);
     // une bulle seule est toujours bleue : la couleur ne doit pas trahir le thème
     n.el.style.setProperty('--h', grp ? groups[n.g].hue : 205);
-    n.el.classList.toggle('thb', !!n.th && n.ws.length === 0);
   };
   const place = n =>
     (n.el.style.transform = `translate(${Math.round(n.x - n.r)}px, ${Math.round(n.y - n.r)}px)`);
-  const make = (g, ws, th) => {
+  const make = (g, ws) => {
     const el = document.createElement('button');
     el.className = 'bub';
-    const n = { id: nid++, g, ws, th, el, x: 0, y: 0, vx: 0, vy: 0, r: r0 };
+    const n = { id: nid++, g, ws, el, x: 0, y: 0, vx: 0, vy: 0, r: r0 };
     el.onclick = () => tap(n);
     el.onanimationend = e => e.animationName === 'bubHint' && el.classList.remove('hint');
     box.append(el);
@@ -27942,11 +27891,9 @@ function bulPlay(opt, back, hooks = {}) {
     return n;
   };
   groups.forEach((g, i) => (g.hue = Math.round((i * 360) / groups.length + 200) % 360));
-  const start = shuf(
-    groups.flatMap((g, i) => [...g.words.map(w => [i, [w], false]), ...(opt.themes ? [[i, [], true]] : [])])
-  );
-  start.forEach(([g, ws, th], k) => {
-    const n = make(g, ws, th);
+  const start = shuf(groups.flatMap((g, i) => g.words.map(w => [i, [w]])));
+  start.forEach(([g, ws], k) => {
+    const n = make(g, ws);
     n.x = n.r + Math.random() * (BW - 2 * n.r);
     n.y = -n.r - k * (BH / start.length) * 0.9 - Math.random() * 30;
     place(n);
@@ -28021,7 +27968,7 @@ function bulPlay(opt, back, hooks = {}) {
     nodes.splice(nodes.indexOf(n), 1);
     n.el.remove();
   };
-  const complete = n => n.ws.length === W && (!opt.themes || n.th);
+  const complete = n => n.ws.length === W;
   const tap = n => {
     if (over || n.done) return;
     if (!sel) {
@@ -28040,7 +27987,6 @@ function bulPlay(opt, back, hooks = {}) {
     if (a.g === n.g) {
       // fusion : la bulle touchée en dernier absorbe la première
       n.ws = [...n.ws, ...a.ws];
-      n.th = n.th || a.th;
       n.vy -= 3;
       remove(a);
       draw(n);
