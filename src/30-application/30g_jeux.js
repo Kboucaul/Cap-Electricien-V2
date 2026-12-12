@@ -492,7 +492,6 @@ R.cw = (it, h, done) => {
       prev = i.value;
       if (!cells[k].ws.includes(cur)) cur = cells[k].ws[0];
       hl();
-      setTimeout(() => i.setSelectionRange(0, i.value.length), 0);
     };
     i.onclick = () => {
       const ws = cells[k].ws;
