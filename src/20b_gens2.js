@@ -57,3 +57,25 @@ Object.assign(GENS, {
   return q(`Mesures à une prise (appareils branchés sur le circuit) : L-N = ${c[0]} V, L-PE = ${c[1]} V, N-PE = ${c[2]} V. Conclusion ?`, [c[3], ...['Prise normale', 'Neutre coupé en amont', 'Conducteur de protection coupé ou absent', 'Phase coupée ou circuit non alimenté', 'Phase et neutre inversés à la prise'].filter(x => x !== c[3]).sort(() => Math.random() - .5).slice(0, 3)], 'Sain : L-N 230, L-PE 230, N-PE ≈ 0.');
  },
 });
+// ----- Industrie / départ moteur -----
+const MOTEURS = [[0.75, 1.8], [1.1, 2.6], [1.5, 3.4], [2.2, 4.8], [3, 6.5], [4, 8.3], [5.5, 11], [7.5, 14.8], [11, 21], [15, 28]];
+const AM = [2, 4, 6, 8, 10, 12, 16, 20, 25, 32, 40], AC3 = [9, 12, 18, 25, 32, 38, 40, 50], TH = [[1, 1.6], [1.6, 2.5], [2.5, 4], [4, 6], [5.5, 8], [7, 10], [9, 13], [12, 18], [16, 24], [23, 32]];
+const IZ = [['1,5', 16], ['2,5', 21], ['4', 28], ['6', 36], ['10', 50]];
+const thR = i => TH.find(([a, b]) => i >= a && i <= b);
+Object.assign(GENS, {
+ iMoteur() { const [p, i] = pick(MOTEURS); return num(`Repère de chantier : environ combien d'ampères absorbe un moteur asynchrone de ${String(p).replace('.', ',')} kW en 400 V triphasé ? (règle des 2 A/kW, arrondi)`, p * 2, 'A', 0.25, `≈ 2 A par kW : ${String(p * 2).replace('.', ',')} A. La plaque indique environ ${String(i).replace('.', ',')} A.`); },
+ aMcal() { const [p, i] = pick(MOTEURS); const r = AM.find(x => x >= i); return q(`Moteur ${String(p).replace('.', ',')} kW, In = ${String(i).replace('.', ',')} A en 400 V. Quel calibre de fusibles aM ?`, [r + ' A', ...shuf(AM.filter(x => x !== r)).slice(0, 3).map(x => x + ' A')], `Calibre aM normalisé juste au-dessus de In : ${r} A.`); },
+ ac3() { const [p, i] = pick(MOTEURS); const r = AC3.find(x => x >= i); return q(`Moteur à cage ${String(p).replace('.', ',')} kW, In = ${String(i).replace('.', ',')} A en 400 V. Quel contacteur (calibre AC-3) au minimum ?`, [r + ' A', ...shuf(AC3.filter(x => x !== r)).slice(0, 3).map(x => x + ' A')], `Calibre AC-3 ≥ In : ${r} A.`); },
+ thermiqueRange() { const [p, i] = pick(MOTEURS); const plq = pick(['230/400', '400/690']); const In = plq === '230/400' ? i : i; const r = thR(In); const lab = x => `${String(x[0]).replace('.', ',')} – ${String(x[1]).replace('.', ',')} A`; return q(`Plaque : ${String(p).replace('.', ',')} kW · ${plq} V · ${plq === '230/400' ? `${String(Math.round(i * 1.732 * 10) / 10).replace('.', ',')} / ${String(i).replace('.', ',')} A` : `${String(i).replace('.', ',')} / ${String(Math.round(i / 1.732 * 10) / 10).replace('.', ',')} A`}. Réseau 400 V. Quelle plage de relais thermique choisir ?`, [lab(r), ...shuf(TH.filter(x => x !== r)).slice(0, 3).map(lab)], `Sur 400 V, l'In à retenir est ${String(i).replace('.', ',')} A (couplage ${plq === '230/400' ? 'étoile' : 'triangle'}). On règle le relais sur cette valeur.`); },
+ cosRel() { const P = pick([50, 80, 100, 150]), c1 = pick([0.7, 0.75, 0.8]); const I1 = P * 1000 / (Math.sqrt(3) * 400 * c1), I2 = P * 1000 / (Math.sqrt(3) * 400 * 0.93); return num(`Une usine consomme ${P} kW en 400 V avec cos φ = ${String(c1).replace('.', ',')}. De combien d'ampères le courant de ligne baisse-t-il si on remonte le cos φ à 0,93 ?`, I1 - I2, 'A', 0.03, `I = P / (√3 × U × cos φ) : ${Math.round(I1)} A → ${Math.round(I2)} A, soit environ ${Math.round(I1 - I2)} A de moins.`); },
+ dimSection() {
+  const [n, I, lim] = pick([['prises du garage (20 A)', 20, 5], ['éclairage du jardin (10 A)', 10, 3], ['éclairage de l\'allée (16 A)', 16, 3], ['atelier (prises 20 A)', 20, 5], ['pompe de puits (16 A)', 16, 5]]);
+  const L = pick([20, 30, 40, 50, 60]);
+  const minS = I > 20 ? 4 : I > 16 ? 2.5 : 1.5;
+  const sections = [1.5, 2.5, 4, 6, 10];
+  const du = s => 2 * 0.0225 * L * I / s / 230 * 100;
+  const r = sections.find(s => s >= minS && du(s) <= lim);
+  const f = x => String(x).replace('.', ',');
+  return q(`Liaison de ${L} m (monophasé 230 V, cos φ = 1) pour ${n}. Chute de tension max ${lim} %. Quelle section minimale ?`, [f(r) + ' mm²', ...sections.filter(s => s !== r).slice(0, 3).map(s => f(s) + ' mm²')], `ΔU % = 2 × 0,0225 × ${L} × ${I} / S / 230 × 100 → ${sections.filter(s => s >= minS).map(s => `${f(s)} mm² : ${f(Math.round(du(s) * 10) / 10)} %`).join(' ; ')}. La plus petite section qui respecte ${lim} % (et le calibre) : ${f(r)} mm².`);
+ },
+});

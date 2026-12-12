@@ -1,6 +1,6 @@
 M({
 id: 'moteurs', t: "Moteurs et commande", ic: 'motor', col: '#2e7d32', ep: 'EP1 · EP2 · EP3',
-gens: ['vitesse', 'thermique'], wiring: ['auto', 'volet'],
+gens: ['vitesse', 'thermique', 'aMcal', 'ac3'], wiring: ['auto', 'inv', 'volet'], dm: true,
 cours: `
 # 1. Le moteur asynchrone triphasé
 Le moteur le plus utilisé dans l'industrie et le bâtiment (pompes, ventilateurs, compresseurs, CTA…).

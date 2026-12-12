@@ -89,10 +89,18 @@ function tabHome(back = home) {
  <header class="mhead"><h2>Atelier tableau</h2><p style="margin:6px 0 0;font-weight:700">Des logements générés à l'infini : compose le tableau complet (sections, calibres, différentiels, coffret) ou débusque les erreurs d'un tableau piégé.</p><div class="prog"><span>${sd.ok} tableau${sd.ok > 1 ? 'x' : ''} réussi${sd.ok > 1 ? 's' : ''} · ${sd.f} erreur${sd.f > 1 ? 's' : ''} débusquée${sd.f > 1 ? 's' : ''}</span></div></header>
  <div class="games" style="margin-top:16px"><button class="game big" id="g1"><span class="gi">${ic('tab')}</span><span><b>Compose le tableau</b><small>cahier des charges → tableau conforme NF C 15-100</small></span></button>
  <button class="game" id="g2"><span class="gi">${ic('err')}</span><span><b>Trouve les erreurs</b><small>tableau piégé, 2 à 4 erreurs cachées</small></span></button>
+ <button class="game" id="g4"><span class="gi">${ic('schema')}</span><span><b>Lis le tableau</b><small>schéma unifilaire : qui protège quoi ?</small></span></button>
+ <button class="game" id="g5"><span class="gi">${ic('cable')}</span><span><b>Dimensionne la liaison</b><small>section, calibre et chute de tension</small></span></button>
+ <button class="game" id="g6"><span class="gi">${ic('sine')}</span><span><b>Équilibre les phases</b><small>tableau triphasé : répartis L1, L2, L3</small></span></button>
+ <button class="game" id="g7"><span class="gi">${ic('motor')}</span><span><b>Départ moteur</b><small>industrie : plaque → fusibles, contacteur, thermique</small></span></button>
  <button class="game" id="g3"><span class="gi">${ic('calc')}</span><span><b>Calibre des différentiels</b><small>règle de l'amont et de l'aval, à l'infini</small></span></button></div></div>`;
  $('#bk').onclick = () => go(back);
  $('#g1').onclick = () => go(() => compose(mkBrief(), () => tabHome(back)));
  $('#g2').onclick = () => go(() => hunt(() => tabHome(back)));
+ $('#g4').onclick = () => go(() => readTab(() => tabHome(back)));
+ $('#g5').onclick = () => go(() => play(genItems(['dimSection', 'dimSection', 'chute', 'calibreDj', 'sectionChoix'], 10), { title: 'Dimensionner', c: '#0d47a1', back: () => tabHome(back) }));
+ $('#g6').onclick = () => go(() => balance(() => tabHome(back)));
+ $('#g7').onclick = () => go(() => departMoteur(() => tabHome(back)));
  $('#g3').onclick = () => go(() => play(genItems(['idCal', 'idAval', 'idAval', 'modules', 'conformite'], 10), { title: 'Calibre des ID', c: '#0d47a1', back: () => tabHome(back) }));
 }
 function briefH(B) {

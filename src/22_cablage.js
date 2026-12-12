@@ -13,6 +13,7 @@ const DEV = {
  prise: { w: 120, h: 64, t: ['L', 'N', 'PE'], tx: [22, 60, 98] },
  tl: { w: 150, h: 64, t: ['A1', 'A2', '1', '2'], tx: [20, 56, 94, 130] },
  km: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '1', '2'], tx: [18, 52, 86, 118, 150, 182] },
+ kmi: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '21', '22'], tx: [18, 52, 86, 118, 150, 182] },
  rt: { w: 100, h: 64, t: ['95', '96'], tx: [24, 76] },
  inv: { w: 130, h: 64, t: ['L', '▲', '▼'], tx: [22, 65, 108], act: 'toggle3' },
  mvol: { w: 160, h: 64, t: ['N', '▲', '▼', 'PE'], tx: [20, 60, 100, 140] },
@@ -98,6 +99,24 @@ const CIRCUITS = {
    s.press('S1'); if (s.coil('K')) return s.fail("Un appui sur Arrêt (S1) doit couper la bobine.");
    s.release('S1'); if (s.coil('K')) return s.fail("Après l'arrêt, KM1 doit rester arrêté.");
    s.expect('H', 0, "Après l'arrêt, le voyant doit être éteint."); } },
+ inv: { t: "Inversion du sens de marche", but: "Deux contacteurs KM1 (avant, poussoir S2) et KM2 (arrière, poussoir S3), arrêt S1, relais thermique F1, auto-maintien 13-14 et verrouillage électrique par les contacts NC 21-22 : KM1 et KM2 ne doivent JAMAIS être enclenchés ensemble.", dev: [
+   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Protection commande + terre' },
+   { id: 'F', ty: 'rt', x: 10, y: 130, side: 't', lab: 'Thermique F1' },
+   { id: 'S1', ty: 'bpnc', x: 125, y: 130, side: 't', lab: 'Arrêt S1' },
+   { id: 'S2', ty: 'bp', x: 245, y: 130, side: 't', lab: 'Avant S2' },
+   { id: 'K1', ty: 'kmi', x: 10, y: 260, side: 't', lab: 'KM1 avant' },
+   { id: 'S3', ty: 'bp', x: 245, y: 250, side: 't', lab: 'Arrière S3' },
+   { id: 'K2', ty: 'kmi', x: 145, y: 380, side: 't', lab: 'KM2 arrière' }],
+  nets: [['Q.L', 'F.95', 'L'], ['F.96', 'S1.1', 'R'], ['S1.2', 'S2.1', 'K1.13', 'S3.1', 'K2.13', 'R'], ['S2.2', 'K1.14', 'K2.21', 'R'], ['K2.22', 'K1.A1', 'R'], ['S3.2', 'K2.14', 'K1.21', 'R'], ['K1.22', 'K2.A1', 'R'], ['K1.A2', 'K2.A2', 'Q.N', 'N']],
+  test(s) { if (s.coil('K1') || s.coil('K2')) return s.fail("Une bobine est alimentée sans aucun appui.");
+   s.press('S2'); if (!s.coil('K1')) return s.fail("Un appui sur Avant (S2) doit enclencher KM1.");
+   s.release('S2'); if (!s.coil('K1')) return s.fail("KM1 doit rester enclenché après avoir relâché S2 : il manque l'auto-maintien (KM1 13-14 en parallèle sur S2).");
+   s.press('S3'); if (s.coil('K2')) return s.fail("DANGER : KM2 s'enclenche alors que KM1 est déjà enclenché. Il manque le verrouillage (KM1 21-22 en série avec la bobine de KM2) : court-circuit entre phases !"); s.release('S3');
+   s.press('S1'); if (s.coil('K1')) return s.fail("Un appui sur Arrêt (S1) doit couper KM1."); s.release('S1');
+   s.press('S3'); if (!s.coil('K2')) return s.fail("Un appui sur Arrière (S3) doit enclencher KM2.");
+   s.release('S3'); if (!s.coil('K2')) return s.fail("KM2 doit rester enclenché : il manque son auto-maintien (KM2 13-14 en parallèle sur S3).");
+   s.press('S2'); if (s.coil('K1')) return s.fail("DANGER : KM1 s'enclenche alors que KM2 est enclenché. Il manque le verrouillage (KM2 21-22 en série avec la bobine de KM1)."); s.release('S2');
+   s.press('S1'); if (s.coil('K2')) return s.fail("Arrêt (S1) doit aussi couper KM2."); s.release('S1'); } },
  volet: { t: "Volet roulant", but: "Un inverseur Montée / Arrêt / Descente commande le moteur tubulaire d'un volet.", dev: [
    { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
    { id: 'S', ty: 'inv', x: 30, y: 200, side: 't', lab: 'Inverseur de volet' },
@@ -127,6 +146,7 @@ function makeSim(circ, wires) {
     case 'rt': e.push([i + '.95', i + '.96']); break;
     case 'tl': if (s) e.push([i + '.1', i + '.2']); break;
     case 'km': if (s) { e.push([i + '.13', i + '.14']); e.push([i + '.1', i + '.2']); } break;
+    case 'kmi': if (s) e.push([i + '.13', i + '.14']); else e.push([i + '.21', i + '.22']); break;
     case 'inv': if (s === 1) e.push([i + '.L', i + '.▲']); if (s === 2) e.push([i + '.L', i + '.▼']); break;
    }
   }
@@ -141,7 +161,7 @@ function makeSim(circ, wires) {
   for (let it = 0; it < 8; it++) {
    F = uf(edges()); let ch = false;
    for (const d of circ.dev) {
-    if (d.ty === 'km') { const en = pow2(d.id + '.A1', d.id + '.A2') ? 1 : 0; if (en !== st[d.id]) { st[d.id] = en; ch = true; } }
+    if (d.ty === 'km' || d.ty === 'kmi') { const en = pow2(d.id + '.A1', d.id + '.A2') ? 1 : 0; if (en !== st[d.id]) { st[d.id] = en; ch = true; } }
     if (d.ty === 'tl') { const en = pow2(d.id + '.A1', d.id + '.A2'); if (en && !last[d.id]) { st[d.id] = st[d.id] ? 0 : 1; ch = true; } last[d.id] = en; }
    }
    if (!ch) break;

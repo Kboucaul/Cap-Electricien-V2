@@ -301,3 +301,24 @@ th{background:var(--volt2);font-weight:800}
 .hrow.miss{border-color:#e08a00;background:color-mix(in srgb,#ffb300 18%,var(--paper2))}
 .hrow.ko{border-color:var(--ko);background:var(--kobg)}
 .hrow .why{display:block;margin-top:4px}
+
+/* --- ascension & ateliers 2 --- */
+.asc-t{border-style:solid;border-color:#e65100;background:color-mix(in srgb,#e65100 10%,var(--paper2))}
+.asc-t svg{color:#e65100}
+.ascstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ascstats div{background:#fff2;border-radius:10px;padding:8px;text-align:center}
+.ascstats b{display:block;font-family:"Patrick Hand",system-ui,sans-serif;font-size:30px;line-height:1}
+.ascstats small{font-weight:700;font-size:12px}
+.alt{flex:1;display:flex;flex-direction:column;line-height:1.1}
+.alt b{font-family:"Patrick Hand",system-ui,sans-serif;font-size:26px}
+.alt small{font-weight:700;color:var(--ink2);font-size:13px}
+.altbar{position:relative;height:12px;border-radius:99px;border:2px solid var(--ink);background:var(--paper2);overflow:hidden;margin:-4px 0 12px}
+.altbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf1a,#e65100)}
+.altbar span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.route ul{columns:2;column-gap:18px}
+@media(max-width:600px){.route ul{columns:1}}
+.phb{display:grid;grid-template-columns:30px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:6px 0}
+.plaque{border:3px solid var(--ink);border-radius:12px;padding:12px;background:linear-gradient(135deg,#cfd8dc,#eceff1);color:#1d2b4f;margin-bottom:12px;font-family:ui-monospace,Menlo,monospace}
+.plaque b{display:block;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pg span{background:#fff8;border:1px solid #90a4ae;border-radius:4px;padding:4px;font-size:13px;font-weight:700;text-align:center}

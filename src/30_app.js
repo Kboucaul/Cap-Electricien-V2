@@ -62,7 +62,7 @@ let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') S = Object.assign(fresh(), v); } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
-const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
+const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
 MODS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 MODS.forEach(m => { m.ex.forEach((e, i) => { e.id = m.id + ':' + i; e.m = m; }); });
 const ALL = MODS.flatMap(m => m.ex);
@@ -121,12 +121,12 @@ const PLAN = [
  [7, 7, "Montages d'éclairage + schémas et symboles", ['eclairage', 'schemas']],
  [8, 8, "Le logement : NF C 15-100 générale puis pièce par pièce", ['logement', 'pieces']],
  [9, 9, "Le tableau électrique module par module + atelier tableau chaque semaine", ['tableau']],
- [10, 10, "Moteurs et commande, communication et VDI", ['moteurs', 'comm']],
+ [10, 10, "Moteurs, électricité industrielle, communication et VDI", ['moteurs', 'industriel', 'comm']],
  [11, 11, "Mise en service, maintenance, dépannage + simulateur 3 fois par semaine", ['maintenance', 'depannage']],
  [12, 12, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
  [13, 13, "PSE + maths et sciences", ['pse', 'maths']],
  [14, 14, "Matières générales (si tu n'en es pas dispensé)", ['general']],
- [15, 16, "Révision de tout le programme : page du jour + fiches mémo chaque jour, 2 pannes au simulateur par semaine", []],
+ [15, 16, "Révision de tout le programme : l'Ascension en bachotage chaque jour, fiches mémo, 2 pannes au simulateur par semaine", []],
  [17, 18, "Un examen blanc par semaine, un tableau à composer et des pannes au simulateur ; retravaille tes modules les moins étoilés", []],
 ];
 function monthIdx() { const a = new Date(S.start), b = new Date(); return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1); }
@@ -144,6 +144,7 @@ function home() {
  </section>
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions dans l'ordre du cours · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
@@ -183,6 +184,7 @@ function home() {
  $('#flash').onclick = () => go(() => flashView());
  $('#t-wire').onclick = () => go(wireList);
  $('#t-sim').onclick = () => go(simHome);
+ $('#t-asc').onclick = () => go(ascHome);
  $('#t-tab').onclick = () => go(tabHome);
  $('#t-sym').onclick = () => go(symView);
  $('#t-calc').onclick = () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home }));
@@ -203,6 +205,7 @@ function gameList(m) {
  if (m.sym) L.push(['symb', 'Symboles', 'reconnaître et dessiner', 'sym']);
  if (m.sim) L.splice(1, 0, ['sim', 'Simulateur de dépannage', simCount() + ' scénarios de panne', 'wrench', true]);
  if (m.atelier) L.splice(1, 0, ['tabw', 'Atelier tableau', 'compose un tableau, trouve les erreurs', 'tab', true]);
+ if (m.dm) L.splice(1, 0, ['dm', 'Atelier départ moteur', 'plaque signalétique → protections', 'motor', true]);
  if (m.wiring) L.push(['wire', 'Atelier de câblage', m.wiring.length + ' montages à câbler', 'plug']);
  if (m.gloss) L.push(['flash', 'Fiches mémo', m.gloss.length + ' définitions', 'cards']);
  return L;
@@ -241,6 +244,7 @@ function startGame(m, g) {
  if (g === 'symb') return symView(back);
  if (g === 'wire') return wireList(back, m.wiring);
  if (g === 'sim') return simHome(back);
+ if (g === 'dm') return departMoteur(back);
  if (g === 'tabw') return tabHome(back);
  if (g === 'flash') return flashView(m, back);
 }
@@ -612,10 +616,10 @@ function bench(cid, back) {
    if (d.ty === 'sw' || d.ty === 'vv' || d.ty === 'perm') st = s ? (d.ty === 'sw' ? 'fermé' : 'position 2') : (d.ty === 'sw' ? 'ouvert' : 'position 1');
    if (d.ty === 'sw2') st = `touche 1 : ${s[0] ? 'ON' : 'off'} · touche 2 : ${s[1] ? 'ON' : 'off'}`;
    if (d.ty === 'inv') st = ['arrêt', '▲ montée', '▼ descente'][s];
-   if (d.ty === 'tl' || d.ty === 'km') st = (sim.coil(d.id) ? 'bobine alimentée · ' : '') + (s ? 'contact fermé' : 'contact ouvert');
+   if (d.ty === 'tl' || d.ty === 'km' || d.ty === 'kmi') st = (sim.coil(d.id) ? 'bobine alimentée · ' : '') + (s ? 'contact fermé' : 'contact ouvert');
    if (d.ty === 'bp' || d.ty === 'bpnc') st = sim.press[d.id] ? 'appuyé' : 'à maintenir';
   } else {
-   const hint = { sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NC', lamp: 'lampe classe I', voy: 'voyant', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine A1-A2 · 13-14 NO · 1-2 puissance', rt: 'contact NC 95-96', inv: 'montée / arrêt / descente', mvol: 'moteur tubulaire', src: 'L phase · N neutre · PE terre' }[d.ty] || '';
+   const hint = { sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NC', lamp: 'lampe classe I', voy: 'voyant', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine A1-A2 · 13-14 NO · 1-2 puissance', kmi: 'bobine A1-A2 · 13-14 NO · 21-22 NC', rt: 'contact NC 95-96', inv: 'montée / arrêt / descente', mvol: 'moteur tubulaire', src: 'L phase · N neutre · PE terre' }[d.ty] || '';
    st = hint;
   }
   const ly = d.side === 'b' ? 20 : T.h - 26;

@@ -312,6 +312,27 @@ th{background:var(--volt2);font-weight:800}
 .hrow.ko{border-color:var(--ko);background:var(--kobg)}
 .hrow .why{display:block;margin-top:4px}
 
+/* --- ascension & ateliers 2 --- */
+.asc-t{border-style:solid;border-color:#e65100;background:color-mix(in srgb,#e65100 10%,var(--paper2))}
+.asc-t svg{color:#e65100}
+.ascstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ascstats div{background:#fff2;border-radius:10px;padding:8px;text-align:center}
+.ascstats b{display:block;font-family:"Patrick Hand",system-ui,sans-serif;font-size:30px;line-height:1}
+.ascstats small{font-weight:700;font-size:12px}
+.alt{flex:1;display:flex;flex-direction:column;line-height:1.1}
+.alt b{font-family:"Patrick Hand",system-ui,sans-serif;font-size:26px}
+.alt small{font-weight:700;color:var(--ink2);font-size:13px}
+.altbar{position:relative;height:12px;border-radius:99px;border:2px solid var(--ink);background:var(--paper2);overflow:hidden;margin:-4px 0 12px}
+.altbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf1a,#e65100)}
+.altbar span{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.route ul{columns:2;column-gap:18px}
+@media(max-width:600px){.route ul{columns:1}}
+.phb{display:grid;grid-template-columns:30px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:6px 0}
+.plaque{border:3px solid var(--ink);border-radius:12px;padding:12px;background:linear-gradient(135deg,#cfd8dc,#eceff1);color:#1d2b4f;margin-bottom:12px;font-family:ui-monospace,Menlo,monospace}
+.plaque b{display:block;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pg span{background:#fff8;border:1px solid #90a4ae;border-radius:4px;padding:4px;font-size:13px;font-weight:700;text-align:center}
+
 </style>
 </head>
 <body>
@@ -1668,7 +1689,7 @@ ex: [
 
 M({
 id: 'moteurs', t: "Moteurs et commande", ic: 'motor', col: '#2e7d32', ep: 'EP1 · EP2 · EP3',
-gens: ['vitesse', 'thermique'], wiring: ['auto', 'volet'],
+gens: ['vitesse', 'thermique', 'aMcal', 'ac3'], wiring: ['auto', 'inv', 'volet'], dm: true,
 cours: `
 # 1. Le moteur asynchrone triphasé
 Le moteur le plus utilisé dans l'industrie et le bâtiment (pompes, ventilateurs, compresseurs, CTA…).
@@ -3098,6 +3119,181 @@ ex: [
 ]
 });
 
+M({
+id: 'industriel', t: "L'électricité industrielle", ic: 'motor', col: '#37474f', ep: 'EP1 · EP2 · EP3',
+gens: ['iMoteur', 'aMcal', 'ac3', 'thermiqueRange', 'tri', 'vitesse', 'cosRel'], wiring: ['auto', 'inv'], dm: true,
+cours: `
+# 1. La distribution dans un site industriel
+- L'énergie arrive souvent en **HTA** (20 kV) : le site possède son propre **poste de transformation HTA/BT** (transformateur, protections HTA).
+- Le **TGBT** (tableau général basse tension) distribue vers des **tableaux divisionnaires** (ateliers, bureaux, éclairage) puis vers les **armoires** des machines.
+- Canalisations : **chemins de câbles** (tôle perforée, dalles, échelles, fil), **canalisations électriques préfabriquées** (« gaines à barres ») avec boîtiers de dérivation, câbles **U1000 R2V** ou **H07RN-F** pour les liaisons souples.
+- Le réseau est en **triphasé 230/400 V** ; les récepteurs puissants (moteurs, fours) sont triphasés.
+
+# 2. Les schémas de liaison à la terre en industrie
+- **TN-S** : neutre et PE **séparés** ; un défaut d'isolement = court-circuit, coupé par les **disjoncteurs ou fusibles** (on vérifie les longueurs de câble pour que la coupure soit assez rapide).
+- **TN-C** : neutre et PE **confondus** en un conducteur **PEN** (vert-jaune repéré bleu aux extrémités). Interdit pour les sections inférieures à 10 mm² en cuivre et pour les canalisations mobiles ; **pas de DDR** possible en TN-C.
+- **IT** : neutre **isolé** ; au **1er défaut**, rien ne coupe, le **CPI** (contrôleur permanent d'isolement) **signale** ; il faut chercher le défaut (localisateur) avant le 2e défaut, qui, lui, provoque une coupure. Pour les process qui ne doivent pas s'arrêter (four verrier, hôpital, chimie).
+- On peut combiner : TN-S en tête, IT sur une partie sensible avec un transformateur d'isolement.
+
+# 3. L'armoire électrique
+- **Enveloppe** métallique ou polyester, indice **IP54** courant en atelier (IP65 en milieu humide/poussiéreux), porte reliée à la masse par **tresse**.
+- **Plaque de montage**, **rails DIN** 35 mm, **goulottes à fentes**, **borniers** repérés (puissance, commande, capteurs), **presse-étoupe** pour les entrées de câbles.
+- **Interrupteur-sectionneur général** cadenassable, poignée sur la porte (verrouillage de porte : on n'ouvre qu'hors tension).
+- **Transformateur de commande** (400 V / 24 V ou 230 V / 24 V) : la commande est en **TBT** pour la sécurité ; **alimentation 24 V continu** pour l'automate et les capteurs.
+- **Repérage** : chaque appareil (Q1, KM1, F1…), chaque fil (bagues de repérage), chaque borne (X1:1…) ; le **dossier** comprend les **folios** du schéma, la **nomenclature** et le plan d'implantation.
+|Couleur des conducteurs (armoire, NF EN 60204-1)|Usage|
+|Noir|circuits de **puissance** (AC et DC)|
+|Rouge|circuits de **commande en alternatif**|
+|Bleu foncé|circuits de **commande en continu**|
+|Orange|circuits d'**interverrouillage** alimentés par une source extérieure (restent sous tension quand le sectionneur est ouvert)|
+|Bleu clair|**neutre**|
+|Vert-jaune|**protection** (PE)|
+
+# 4. Le départ moteur
+Les trois fonctions : **sectionner**, **protéger** (courts-circuits **et** surcharges), **commander**.
+|Solution|Appareils|
+|Classique « 3 produits »|**sectionneur porte-fusibles aM** (Q1) + **contacteur** (KM1) + **relais thermique** (F1)|
+|« 2 produits »|**disjoncteur-moteur** magnétothermique (Q1 : sectionne et protège) + **contacteur** (KM1)|
+|Intégré|démarreur-contrôleur ou **variateur de vitesse** avec protections intégrées|
+- **Fusibles aM** : calibre choisi juste au-dessus du courant nominal du moteur ; ils supportent la pointe de démarrage (5 à 8 In) et coupent les courts-circuits.
+- **Relais thermique** : réglé **sur l'In de la plaque** (à la tension du réseau). **Classe 10** pour un démarrage normal, classe 20 ou 30 pour un démarrage long (forte inertie).
+- **Contacteur** : choisi selon la **catégorie d'emploi** : **AC-3** pour les moteurs à cage (démarrage et coupure moteur lancé) ; AC-1 pour les charges résistives ; AC-4 pour l'inversion et la marche par à-coups. Son calibre AC-3 doit être **≥ In du moteur**.
+- Repère utile : en 400 V triphasé, un moteur asynchrone absorbe environ **2 A par kW** (ex. 4 kW ≈ 8,5 A).
+
+# 5. Les démarrages et l'inversion
+- **Direct** : simple, pointe de courant 5 à 8 In, couple maximal.
+- **Étoile-triangle** : KM1 (ligne) + KM2 (étoile) + KM3 (triangle) + temporisation. Courant et couple de démarrage **divisés par 3**. Uniquement si le moteur fonctionne en **triangle** sur le réseau (plaque 400/690 V sur 400 V). KM2 et KM3 sont **verrouillés** entre eux.
+- **Démarreur progressif** (gradateur) : monte la tension progressivement, réduit les à-coups mécaniques.
+- **Variateur de fréquence** : règle la **vitesse** (f de 0 à 50 Hz et plus), **rampes** d'accélération et de décélération, protections intégrées, économies d'énergie sur pompes et ventilateurs. Il crée des harmoniques et des courants de fuite : différentiel de **type B** (ou adapté) en amont si nécessaire, câble moteur **blindé**.
+- **Inversion du sens de marche** : deux contacteurs KM1 (avant) et KM2 (arrière) qui **permutent deux phases**, avec **verrouillage électrique** (contact NC de KM2 dans le circuit de KM1 et inversement) **et mécanique**. Sinon : court-circuit entre phases.
+
+# 6. La commande : boutons, voyants, sécurité
+|Voyant (NF EN 60204-1)|Signification|
+|Rouge|**urgence**, condition dangereuse|
+|Jaune|**anormal**, condition critique imminente|
+|Vert|**normal**|
+|Bleu|action **obligatoire** de l'opérateur|
+|Blanc|information **neutre**|
+- **Arrêt d'urgence** : coup de poing **rouge sur fond jaune**, contact **NC à ouverture positive**, à accrochage ; le réarmement ne doit **pas** redémarrer la machine tout seul.
+- Bouton **marche** : blanc (préféré), gris, noir ou vert ; bouton **arrêt** : noir (préféré), gris ou blanc (rouge admis), jamais vert.
+- **Sécurité des machines** : protecteurs (carters) avec **interrupteurs de position de sécurité**, **modules de sécurité** pour surveiller arrêts d'urgence et barrières immatérielles. Arrêt de **catégorie 0** = coupure immédiate de l'énergie ; **catégorie 1** = arrêt commandé puis coupure.
+
+# 7. L'automate programmable (API)
+- **Entrées** (TOR = tout ou rien, ou analogiques 0-10 V / 4-20 mA) : boutons, capteurs, fins de course. **Sorties** : à **relais** (polyvalentes) ou à **transistors** (rapides, 24 V DC) : bobines de contacteurs, voyants, distributeurs pneumatiques.
+- Alimentation **24 V continu** ; langages : **Ladder** (à contacts), **Grafcet / SFC**, blocs fonctions, texte structuré.
+- **Grafcet** : une suite d'**étapes** (carrés ; l'étape **initiale** a un **double carré**) et de **transitions** (traits) portant une **réceptivité** (condition). Une transition est franchie quand l'étape précédente est **active** et que la réceptivité est **vraie** ; les **actions** (rectangles à droite) sont exécutées tant que l'étape est active.
+- **Capteurs** : **inductif** (métaux), **capacitif** (tous matériaux, liquides), **photoélectrique** (barrage, reflex, proximité), **fin de course** mécanique, **codeur** (position, vitesse), **sonde** de température (PT100), **pressostat**.
+- Capteur **3 fils** : **marron = +24 V**, **bleu = 0 V**, **noir = sortie**. **PNP** : la sortie fournit le **+** à l'entrée de l'automate (logique positive, la plus répandue en Europe) ; **NPN** : la sortie ramène le **0 V**.
+
+# 8. L'énergie réactive et la qualité de l'énergie
+- Les moteurs consomment de l'énergie **réactive** : cos φ faible → courant plus élevé, pertes, pénalités. On installe une **batterie de condensateurs** (fixe ou en gradins automatiques) pour remonter le cos φ, objectif courant ≈ **0,93** (tan φ ≤ 0,4).
+- **Harmoniques** (variateurs, alimentations électroniques) : échauffement du neutre, déclenchements intempestifs → filtres, neutre dimensionné.
+
+# 9. Maintenance et sécurité en industrie
+- **Consignation multi-énergies** : électrique, mais aussi **pneumatique** (purger), **hydraulique**, **mécanique** (charges suspendues, ressorts, volants d'inertie), **thermique**. Chaque intervenant pose **son cadenas** (moraillon multi-cadenas).
+- Maintenance **préventive** (graissage, resserrage, thermographie des armoires, mesures d'isolement des moteurs au mégohmmètre), **corrective**, et suivi sur **GMAO**.
+- Avant de raccorder un moteur : **ordre des phases**, **couplage** sur la plaque à bornes, **isolement** des enroulements, réglage du thermique, sens de rotation contrôlé par un bref essai.
+`,
+gloss: [
+ ['TGBT', "Tableau général basse tension, en tête de la distribution d'un site."],
+ ['Chemin de câbles', "Support métallique (tôle, échelle, fil) qui porte les câbles."],
+ ['Canalisation préfabriquée', "« Gaine à barres » avec boîtiers de dérivation."],
+ ['PEN', "Conducteur commun neutre + protection en régime TN-C."],
+ ['CPI', "Contrôleur permanent d'isolement, signale le 1er défaut en IT."],
+ ['Transformateur de commande', "Abaisse la tension (ex. 400/24 V) pour la commande en TBT."],
+ ['AC-3', "Catégorie d'emploi des contacteurs pour moteurs à cage."],
+ ['Disjoncteur-moteur', "Sectionne et protège un moteur (thermique réglable + magnétique)."],
+ ['Classe 10', "Relais thermique pour démarrage normal (déclenche en moins de 10 s à 7,2 Ir)."],
+ ['Étoile-triangle', "Démarrage qui divise par 3 courant et couple de démarrage."],
+ ['Variateur de fréquence', "Règle la vitesse d'un moteur asynchrone par la fréquence."],
+ ['Verrouillage', "Empêche deux contacteurs incompatibles d'être fermés ensemble."],
+ ['TOR', "Tout ou rien : entrée ou sortie à deux états."],
+ ['Grafcet', "Représentation séquentielle : étapes, transitions, réceptivités, actions."],
+ ['Réceptivité', "Condition associée à une transition du Grafcet."],
+ ['PNP', "Capteur dont la sortie fournit le + 24 V à l'entrée de l'automate."],
+ ['Ouverture positive', "Contact NC dont l'ouverture est garantie mécaniquement (AU)."],
+ ['Batterie de condensateurs', "Relève le cos φ d'une installation industrielle."],
+ ['Consignation multi-énergies', "Électrique + pneumatique + hydraulique + mécanique + thermique."],
+ ['Rouge (fil d\'armoire)', "Commande en courant alternatif."],
+ ['Noir (fil d\'armoire)', "Circuits de puissance."],
+ ['Orange (fil d\'armoire)', "Interverrouillage alimenté par une source extérieure."],
+],
+ex: [
+ q("Quel appareil distribue l'énergie en tête d'un site industriel ?", ["Le TGBT", "Le coffret de communication", "Le contacteur jour/nuit", "Le délesteur"], ""),
+ q("En régime IT, que se passe-t-il au premier défaut d'isolement ?", ["Le CPI le signale, l'installation continue de fonctionner", "Tout disjoncte", "Le neutre fond", "Le transformateur s'arrête"], ""),
+ q("Dans quel régime le neutre et le PE sont-ils confondus (PEN) ?", ["TN-C", "TN-S", "TT", "IT"], ""),
+ q("Peut-on installer un différentiel en régime TN-C ?", ["Non", "Oui, toujours", "Seulement en 30 mA", "Seulement en type B"], "Le courant de défaut repasse dans le PEN, le tore ne voit aucun déséquilibre exploitable."),
+ q("Quelle catégorie d'emploi pour un contacteur qui commande un moteur à cage ?", ["AC-3", "AC-1", "DC-1", "AC-15"], ""),
+ q("Un moteur de 4 kW en 400 V triphasé absorbe environ :", ["8 à 9 A", "4 A", "17 A", "40 A"], "Repère : environ 2 A par kW."),
+ q("Le relais thermique se règle sur :", ["Le courant nominal de la plaque, à la tension du réseau", "Le calibre des fusibles", "5 fois In", "La puissance en kW"], ""),
+ q("Quels fusibles dans un sectionneur de départ moteur ?", ["aM", "gG", "gF", "Aucun"], ""),
+ q("Quelle couleur pour les fils de commande en courant alternatif dans une armoire ?", ["Rouge", "Noir", "Bleu clair", "Vert-jaune"], ""),
+ q("Quelle couleur pour les fils de puissance dans une armoire ?", ["Noir", "Rouge", "Bleu foncé", "Orange"], ""),
+ q("Les fils de commande en courant continu (24 V DC) sont :", ["Bleu foncé", "Rouge", "Noir", "Blanc"], ""),
+ q("Que signifie un fil orange dans une armoire ?", ["Interverrouillage alimenté par une source extérieure", "Neutre", "Puissance", "Terre"], "Il peut rester sous tension armoire sectionnée !"),
+ q("Un voyant jaune signale :", ["Une condition anormale", "Un fonctionnement normal", "Une urgence", "Une information neutre"], ""),
+ q("Un voyant vert signale :", ["Un fonctionnement normal", "Une urgence", "Une action obligatoire", "Un défaut"], ""),
+ q("Quelle couleur est interdite pour un bouton d'arrêt ?", ["Vert", "Noir", "Gris", "Rouge"], ""),
+ q("Le démarrage étoile-triangle convient à un moteur de plaque :", ["400/690 V sur un réseau 400 V", "230/400 V sur un réseau 400 V", "Tous les moteurs", "Les moteurs monophasés"], ""),
+ q("Dans un démarrage étoile-triangle, quels contacteurs doivent être verrouillés entre eux ?", ["Étoile (KM2) et triangle (KM3)", "Ligne et étoile", "Ligne et triangle", "Aucun"], ""),
+ q("Quel appareil permet de régler la vitesse d'un moteur asynchrone ?", ["Le variateur de fréquence", "Le démarreur étoile-triangle", "Le relais thermique", "Le transformateur de commande"], ""),
+ q("Un capteur inductif 3 fils : le fil marron est raccordé au :", ["+ 24 V", "0 V", "Signal de sortie", "PE"], ""),
+ q("Le fil noir d'un capteur 3 fils correspond à :", ["La sortie (signal)", "Le + 24 V", "Le 0 V", "La terre"], ""),
+ q("Un capteur PNP :", ["Fournit le + à l'entrée de l'automate quand il détecte", "Ramène le 0 V à l'entrée", "Fonctionne en 230 V", "N'a que 2 fils"], ""),
+ q("Dans un Grafcet, l'étape initiale est représentée par :", ["Un double carré", "Un cercle", "Un triangle", "Un rectangle à droite"], ""),
+ q("Une transition du Grafcet est franchie quand :", ["L'étape précédente est active et la réceptivité est vraie", "L'action est terminée", "L'étape suivante est active", "On appuie sur Arrêt"], ""),
+ q("Une sortie à transistors d'automate est adaptée :", ["Aux commandes rapides en 24 V continu", "Aux charges 230 V de forte puissance", "Aux moteurs directement", "Au réseau HTA"], ""),
+ q("Quel capteur détecte un objet en plastique ou un niveau de liquide ?", ["Capacitif", "Inductif", "Fin de course magnétique", "Codeur"], ""),
+ q("À quoi sert une batterie de condensateurs dans une usine ?", ["Relever le cos φ (compenser l'énergie réactive)", "Stocker l'énergie la nuit", "Remplacer le transformateur", "Protéger contre la foudre"], ""),
+ q("Quel objectif de cos φ vise-t-on souvent ?", ["Environ 0,93", "0,5", "0,1", "Exactement 0"], ""),
+ q("La consignation en industrie doit concerner :", ["Toutes les énergies : électrique, pneumatique, hydraulique, mécanique, thermique", "L'électricité seulement", "Le pneumatique seulement", "Rien si la machine est à l'arrêt"], ""),
+ q("Un arrêt de catégorie 0 correspond à :", ["Une coupure immédiate de l'énergie", "Un arrêt commandé puis coupure", "Un arrêt sans coupure", "Une mise en veille"], ""),
+ q("Quel indice IP est courant pour une armoire d'atelier ?", ["IP54", "IP20", "IP00", "IPX8"], ""),
+ q("Le disjoncteur-moteur remplace :", ["Le sectionneur porte-fusibles et le relais thermique", "Le contacteur", "L'automate", "Le transformateur"], ""),
+ q("Un relais thermique de classe 20 est choisi pour :", ["Un démarrage long (forte inertie)", "Un démarrage très court", "Un moteur monophasé uniquement", "Un éclairage"], ""),
+
+ vf("En régime TN-S, le neutre et le PE sont séparés.", true, ""),
+ vf("Un défaut d'isolement en TN-S est coupé par les disjoncteurs ou fusibles.", true, "C'est un court-circuit phase-PE."),
+ vf("Le transformateur de commande permet de travailler en TBT dans le circuit de commande.", true, ""),
+ vf("Un fusible gG est le meilleur choix pour protéger un moteur contre les surcharges.", false, "On utilise aM + relais thermique, ou un disjoncteur-moteur."),
+ vf("Le calibre AC-3 du contacteur doit être au moins égal à l'In du moteur.", true, ""),
+ vf("Le réarmement d'un arrêt d'urgence doit redémarrer la machine automatiquement.", false, "Jamais : il faut une action volontaire de remise en marche."),
+ vf("Un fil orange dans une armoire peut rester sous tension quand le sectionneur général est ouvert.", true, ""),
+ vf("Un variateur de fréquence peut faire des économies d'énergie sur une pompe.", true, ""),
+ vf("Le PEN peut être utilisé sur une rallonge souple.", false, "Interdit sur les canalisations mobiles."),
+ vf("En logique PNP, la sortie du capteur fournit le + 24 V.", true, ""),
+ vf("Dans un Grafcet, plusieurs étapes peuvent être actives en même temps.", true, "Avec des divergences en ET (séquences simultanées)."),
+ vf("L'inversion de sens de marche se fait en permutant deux phases.", true, ""),
+ vf("Avant de raccorder un moteur, il est inutile de mesurer l'isolement de ses enroulements.", false, ""),
+
+ tr("Un départ moteur assure : [sectionner], [protéger] contre courts-circuits et surcharges, et [commander].", ["éclairer", "mesurer"], ""),
+ tr("Fils d'armoire : [noir] pour la puissance, [rouge] pour la commande alternative, [bleu foncé] pour la commande continue.", ["vert-jaune", "bleu clair"], ""),
+ tr("Capteur 3 fils : marron = [+24 V], bleu = [0 V], noir = [sortie].", ["terre", "phase"], ""),
+ tr("Le contacteur d'un moteur à cage est choisi en catégorie [AC-3] ; le relais thermique est réglé sur l'[In] de la plaque.", ["AC-1", "Icc"], ""),
+ tr("En régime [IT], le premier défaut est signalé par un [CPI].", ["TT", "DDR"], ""),
+ tr("Voyants : [rouge] = urgence, [jaune] = anormal, [vert] = normal.", ["bleu", "blanc"], ""),
+
+ rel("Relie le régime de neutre à sa particularité", [["TT", "Masses à la terre, protection par DDR"], ["TN-S", "N et PE séparés, défaut = court-circuit"], ["TN-C", "PEN commun, pas de DDR"], ["IT", "Neutre isolé, CPI"]]),
+ rel("Relie la catégorie d'emploi à l'usage", [["AC-1", "Charges résistives"], ["AC-3", "Moteurs à cage, coupure moteur lancé"], ["AC-4", "Inversion, marche par à-coups"]]),
+ rel("Relie la couleur du voyant à son sens", [["Rouge", "Urgence"], ["Jaune", "Anormal"], ["Vert", "Normal"], ["Bleu", "Action obligatoire"], ["Blanc", "Information"]]),
+ rel("Relie le capteur à ce qu'il détecte", [["Inductif", "Métaux"], ["Capacitif", "Tous matériaux, liquides"], ["Photoélectrique", "Coupure d'un faisceau"], ["Codeur", "Position, vitesse"], ["PT100", "Température"]]),
+
+ cw("Mots croisés : l'industrie", [["ARMOIRE", "Enveloppe des appareillages d'une machine"], ["AUTOMATE", "Il exécute le programme"], ["GRAFCET", "Étapes et transitions"], ["CONTACTEUR", "Il commande le moteur"], ["VARIATEUR", "Il règle la vitesse"], ["CAPTEUR", "Il informe l'automate"], ["CONDENSATEUR", "Il relève le cos phi"], ["BORNIER", "Rangée de bornes repérées"], ["SECTIONNEUR", "Il isole avant intervention"]]),
+
+ er("Le contacteur d'un moteur à cage est choisi en catégorie {AC-1|AC-3}.", ""),
+ er("Les fils de puissance d'une armoire sont {rouges|noirs}.", ""),
+ er("En régime IT, le premier défaut {provoque une coupure|est signalé par le CPI}.", ""),
+ er("Le fil marron d'un capteur 3 fils va au {0 V|+24 V}.", ""),
+ er("Un voyant vert signifie {une urgence|un fonctionnement normal}.", ""),
+ er("Le démarrage étoile-triangle divise le courant de démarrage par {2|3}.", ""),
+
+ ord("Remets dans l'ordre la mise en service d'un départ moteur", ["Vérifier la plaque signalétique et le couplage", "Mesurer l'isolement des enroulements", "Régler le relais thermique sur l'In de la plaque", "Vérifier l'ordre des phases", "Essai bref : contrôler le sens de rotation", "Mesurer le courant à la pince en fonctionnement"]),
+ ord("Remets dans l'ordre le trajet de l'énergie sur un site industriel", ["Réseau HTA 20 kV", "Poste de transformation HTA/BT", "TGBT", "Tableau divisionnaire d'atelier", "Armoire de la machine", "Départ moteur et moteur"]),
+ tri("Entrée ou sortie de l'automate ?", { "Entrée": ["Bouton marche", "Capteur inductif", "Fin de course", "Pressostat"], "Sortie": ["Bobine de contacteur", "Voyant", "Distributeur pneumatique", "Sirène"] }),
+ tri("Fil d'armoire : quelle couleur ?", { "Noir": ["Alimentation moteur", "Sortie de sectionneur vers contacteur"], "Rouge": ["Commande 24 V alternatif de bobine", "Boucle d'arrêt d'urgence en 230 V AC"], "Bleu foncé": ["Capteur 24 V DC", "Entrée automate 24 V DC"] }),
+]
+});
+
 // ===== Générateurs d'exercices de calcul (infinis) =====
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -3210,6 +3406,28 @@ Object.assign(GENS, {
   return q(`Mesures à une prise (appareils branchés sur le circuit) : L-N = ${c[0]} V, L-PE = ${c[1]} V, N-PE = ${c[2]} V. Conclusion ?`, [c[3], ...['Prise normale', 'Neutre coupé en amont', 'Conducteur de protection coupé ou absent', 'Phase coupée ou circuit non alimenté', 'Phase et neutre inversés à la prise'].filter(x => x !== c[3]).sort(() => Math.random() - .5).slice(0, 3)], 'Sain : L-N 230, L-PE 230, N-PE ≈ 0.');
  },
 });
+// ----- Industrie / départ moteur -----
+const MOTEURS = [[0.75, 1.8], [1.1, 2.6], [1.5, 3.4], [2.2, 4.8], [3, 6.5], [4, 8.3], [5.5, 11], [7.5, 14.8], [11, 21], [15, 28]];
+const AM = [2, 4, 6, 8, 10, 12, 16, 20, 25, 32, 40], AC3 = [9, 12, 18, 25, 32, 38, 40, 50], TH = [[1, 1.6], [1.6, 2.5], [2.5, 4], [4, 6], [5.5, 8], [7, 10], [9, 13], [12, 18], [16, 24], [23, 32]];
+const IZ = [['1,5', 16], ['2,5', 21], ['4', 28], ['6', 36], ['10', 50]];
+const thR = i => TH.find(([a, b]) => i >= a && i <= b);
+Object.assign(GENS, {
+ iMoteur() { const [p, i] = pick(MOTEURS); return num(`Repère de chantier : environ combien d'ampères absorbe un moteur asynchrone de ${String(p).replace('.', ',')} kW en 400 V triphasé ? (règle des 2 A/kW, arrondi)`, p * 2, 'A', 0.25, `≈ 2 A par kW : ${String(p * 2).replace('.', ',')} A. La plaque indique environ ${String(i).replace('.', ',')} A.`); },
+ aMcal() { const [p, i] = pick(MOTEURS); const r = AM.find(x => x >= i); return q(`Moteur ${String(p).replace('.', ',')} kW, In = ${String(i).replace('.', ',')} A en 400 V. Quel calibre de fusibles aM ?`, [r + ' A', ...shuf(AM.filter(x => x !== r)).slice(0, 3).map(x => x + ' A')], `Calibre aM normalisé juste au-dessus de In : ${r} A.`); },
+ ac3() { const [p, i] = pick(MOTEURS); const r = AC3.find(x => x >= i); return q(`Moteur à cage ${String(p).replace('.', ',')} kW, In = ${String(i).replace('.', ',')} A en 400 V. Quel contacteur (calibre AC-3) au minimum ?`, [r + ' A', ...shuf(AC3.filter(x => x !== r)).slice(0, 3).map(x => x + ' A')], `Calibre AC-3 ≥ In : ${r} A.`); },
+ thermiqueRange() { const [p, i] = pick(MOTEURS); const plq = pick(['230/400', '400/690']); const In = plq === '230/400' ? i : i; const r = thR(In); const lab = x => `${String(x[0]).replace('.', ',')} – ${String(x[1]).replace('.', ',')} A`; return q(`Plaque : ${String(p).replace('.', ',')} kW · ${plq} V · ${plq === '230/400' ? `${String(Math.round(i * 1.732 * 10) / 10).replace('.', ',')} / ${String(i).replace('.', ',')} A` : `${String(i).replace('.', ',')} / ${String(Math.round(i / 1.732 * 10) / 10).replace('.', ',')} A`}. Réseau 400 V. Quelle plage de relais thermique choisir ?`, [lab(r), ...shuf(TH.filter(x => x !== r)).slice(0, 3).map(lab)], `Sur 400 V, l'In à retenir est ${String(i).replace('.', ',')} A (couplage ${plq === '230/400' ? 'étoile' : 'triangle'}). On règle le relais sur cette valeur.`); },
+ cosRel() { const P = pick([50, 80, 100, 150]), c1 = pick([0.7, 0.75, 0.8]); const I1 = P * 1000 / (Math.sqrt(3) * 400 * c1), I2 = P * 1000 / (Math.sqrt(3) * 400 * 0.93); return num(`Une usine consomme ${P} kW en 400 V avec cos φ = ${String(c1).replace('.', ',')}. De combien d'ampères le courant de ligne baisse-t-il si on remonte le cos φ à 0,93 ?`, I1 - I2, 'A', 0.03, `I = P / (√3 × U × cos φ) : ${Math.round(I1)} A → ${Math.round(I2)} A, soit environ ${Math.round(I1 - I2)} A de moins.`); },
+ dimSection() {
+  const [n, I, lim] = pick([['prises du garage (20 A)', 20, 5], ['éclairage du jardin (10 A)', 10, 3], ['éclairage de l\'allée (16 A)', 16, 3], ['atelier (prises 20 A)', 20, 5], ['pompe de puits (16 A)', 16, 5]]);
+  const L = pick([20, 30, 40, 50, 60]);
+  const minS = I > 20 ? 4 : I > 16 ? 2.5 : 1.5;
+  const sections = [1.5, 2.5, 4, 6, 10];
+  const du = s => 2 * 0.0225 * L * I / s / 230 * 100;
+  const r = sections.find(s => s >= minS && du(s) <= lim);
+  const f = x => String(x).replace('.', ',');
+  return q(`Liaison de ${L} m (monophasé 230 V, cos φ = 1) pour ${n}. Chute de tension max ${lim} %. Quelle section minimale ?`, [f(r) + ' mm²', ...sections.filter(s => s !== r).slice(0, 3).map(s => f(s) + ' mm²')], `ΔU % = 2 × 0,0225 × ${L} × ${I} / S / 230 × 100 → ${sections.filter(s => s >= minS).map(s => `${f(s)} mm² : ${f(Math.round(du(s) * 10) / 10)} %`).join(' ; ')}. La plus petite section qui respecte ${lim} % (et le calibre) : ${f(r)} mm².`);
+ },
+});
 
 // ===== Symboles normalisés (dessinés en SVG, viewBox 0 0 120 80) =====
 const SYM = [
@@ -3265,6 +3483,7 @@ const DEV = {
  prise: { w: 120, h: 64, t: ['L', 'N', 'PE'], tx: [22, 60, 98] },
  tl: { w: 150, h: 64, t: ['A1', 'A2', '1', '2'], tx: [20, 56, 94, 130] },
  km: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '1', '2'], tx: [18, 52, 86, 118, 150, 182] },
+ kmi: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '21', '22'], tx: [18, 52, 86, 118, 150, 182] },
  rt: { w: 100, h: 64, t: ['95', '96'], tx: [24, 76] },
  inv: { w: 130, h: 64, t: ['L', '▲', '▼'], tx: [22, 65, 108], act: 'toggle3' },
  mvol: { w: 160, h: 64, t: ['N', '▲', '▼', 'PE'], tx: [20, 60, 100, 140] },
@@ -3350,6 +3569,24 @@ const CIRCUITS = {
    s.press('S1'); if (s.coil('K')) return s.fail("Un appui sur Arrêt (S1) doit couper la bobine.");
    s.release('S1'); if (s.coil('K')) return s.fail("Après l'arrêt, KM1 doit rester arrêté.");
    s.expect('H', 0, "Après l'arrêt, le voyant doit être éteint."); } },
+ inv: { t: "Inversion du sens de marche", but: "Deux contacteurs KM1 (avant, poussoir S2) et KM2 (arrière, poussoir S3), arrêt S1, relais thermique F1, auto-maintien 13-14 et verrouillage électrique par les contacts NC 21-22 : KM1 et KM2 ne doivent JAMAIS être enclenchés ensemble.", dev: [
+   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Protection commande + terre' },
+   { id: 'F', ty: 'rt', x: 10, y: 130, side: 't', lab: 'Thermique F1' },
+   { id: 'S1', ty: 'bpnc', x: 125, y: 130, side: 't', lab: 'Arrêt S1' },
+   { id: 'S2', ty: 'bp', x: 245, y: 130, side: 't', lab: 'Avant S2' },
+   { id: 'K1', ty: 'kmi', x: 10, y: 260, side: 't', lab: 'KM1 avant' },
+   { id: 'S3', ty: 'bp', x: 245, y: 250, side: 't', lab: 'Arrière S3' },
+   { id: 'K2', ty: 'kmi', x: 145, y: 380, side: 't', lab: 'KM2 arrière' }],
+  nets: [['Q.L', 'F.95', 'L'], ['F.96', 'S1.1', 'R'], ['S1.2', 'S2.1', 'K1.13', 'S3.1', 'K2.13', 'R'], ['S2.2', 'K1.14', 'K2.21', 'R'], ['K2.22', 'K1.A1', 'R'], ['S3.2', 'K2.14', 'K1.21', 'R'], ['K1.22', 'K2.A1', 'R'], ['K1.A2', 'K2.A2', 'Q.N', 'N']],
+  test(s) { if (s.coil('K1') || s.coil('K2')) return s.fail("Une bobine est alimentée sans aucun appui.");
+   s.press('S2'); if (!s.coil('K1')) return s.fail("Un appui sur Avant (S2) doit enclencher KM1.");
+   s.release('S2'); if (!s.coil('K1')) return s.fail("KM1 doit rester enclenché après avoir relâché S2 : il manque l'auto-maintien (KM1 13-14 en parallèle sur S2).");
+   s.press('S3'); if (s.coil('K2')) return s.fail("DANGER : KM2 s'enclenche alors que KM1 est déjà enclenché. Il manque le verrouillage (KM1 21-22 en série avec la bobine de KM2) : court-circuit entre phases !"); s.release('S3');
+   s.press('S1'); if (s.coil('K1')) return s.fail("Un appui sur Arrêt (S1) doit couper KM1."); s.release('S1');
+   s.press('S3'); if (!s.coil('K2')) return s.fail("Un appui sur Arrière (S3) doit enclencher KM2.");
+   s.release('S3'); if (!s.coil('K2')) return s.fail("KM2 doit rester enclenché : il manque son auto-maintien (KM2 13-14 en parallèle sur S3).");
+   s.press('S2'); if (s.coil('K1')) return s.fail("DANGER : KM1 s'enclenche alors que KM2 est enclenché. Il manque le verrouillage (KM2 21-22 en série avec la bobine de KM1)."); s.release('S2');
+   s.press('S1'); if (s.coil('K2')) return s.fail("Arrêt (S1) doit aussi couper KM2."); s.release('S1'); } },
  volet: { t: "Volet roulant", but: "Un inverseur Montée / Arrêt / Descente commande le moteur tubulaire d'un volet.", dev: [
    { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
    { id: 'S', ty: 'inv', x: 30, y: 200, side: 't', lab: 'Inverseur de volet' },
@@ -3379,6 +3616,7 @@ function makeSim(circ, wires) {
     case 'rt': e.push([i + '.95', i + '.96']); break;
     case 'tl': if (s) e.push([i + '.1', i + '.2']); break;
     case 'km': if (s) { e.push([i + '.13', i + '.14']); e.push([i + '.1', i + '.2']); } break;
+    case 'kmi': if (s) e.push([i + '.13', i + '.14']); else e.push([i + '.21', i + '.22']); break;
     case 'inv': if (s === 1) e.push([i + '.L', i + '.▲']); if (s === 2) e.push([i + '.L', i + '.▼']); break;
    }
   }
@@ -3393,7 +3631,7 @@ function makeSim(circ, wires) {
   for (let it = 0; it < 8; it++) {
    F = uf(edges()); let ch = false;
    for (const d of circ.dev) {
-    if (d.ty === 'km') { const en = pow2(d.id + '.A1', d.id + '.A2') ? 1 : 0; if (en !== st[d.id]) { st[d.id] = en; ch = true; } }
+    if (d.ty === 'km' || d.ty === 'kmi') { const en = pow2(d.id + '.A1', d.id + '.A2') ? 1 : 0; if (en !== st[d.id]) { st[d.id] = en; ch = true; } }
     if (d.ty === 'tl') { const en = pow2(d.id + '.A1', d.id + '.A2'); if (en && !last[d.id]) { st[d.id] = st[d.id] ? 0 : 1; ch = true; } last[d.id] = en; }
    }
    if (!ch) break;
@@ -4092,10 +4330,18 @@ function tabHome(back = home) {
  <header class="mhead"><h2>Atelier tableau</h2><p style="margin:6px 0 0;font-weight:700">Des logements générés à l'infini : compose le tableau complet (sections, calibres, différentiels, coffret) ou débusque les erreurs d'un tableau piégé.</p><div class="prog"><span>${sd.ok} tableau${sd.ok > 1 ? 'x' : ''} réussi${sd.ok > 1 ? 's' : ''} · ${sd.f} erreur${sd.f > 1 ? 's' : ''} débusquée${sd.f > 1 ? 's' : ''}</span></div></header>
  <div class="games" style="margin-top:16px"><button class="game big" id="g1"><span class="gi">${ic('tab')}</span><span><b>Compose le tableau</b><small>cahier des charges → tableau conforme NF C 15-100</small></span></button>
  <button class="game" id="g2"><span class="gi">${ic('err')}</span><span><b>Trouve les erreurs</b><small>tableau piégé, 2 à 4 erreurs cachées</small></span></button>
+ <button class="game" id="g4"><span class="gi">${ic('schema')}</span><span><b>Lis le tableau</b><small>schéma unifilaire : qui protège quoi ?</small></span></button>
+ <button class="game" id="g5"><span class="gi">${ic('cable')}</span><span><b>Dimensionne la liaison</b><small>section, calibre et chute de tension</small></span></button>
+ <button class="game" id="g6"><span class="gi">${ic('sine')}</span><span><b>Équilibre les phases</b><small>tableau triphasé : répartis L1, L2, L3</small></span></button>
+ <button class="game" id="g7"><span class="gi">${ic('motor')}</span><span><b>Départ moteur</b><small>industrie : plaque → fusibles, contacteur, thermique</small></span></button>
  <button class="game" id="g3"><span class="gi">${ic('calc')}</span><span><b>Calibre des différentiels</b><small>règle de l'amont et de l'aval, à l'infini</small></span></button></div></div>`;
  $('#bk').onclick = () => go(back);
  $('#g1').onclick = () => go(() => compose(mkBrief(), () => tabHome(back)));
  $('#g2').onclick = () => go(() => hunt(() => tabHome(back)));
+ $('#g4').onclick = () => go(() => readTab(() => tabHome(back)));
+ $('#g5').onclick = () => go(() => play(genItems(['dimSection', 'dimSection', 'chute', 'calibreDj', 'sectionChoix'], 10), { title: 'Dimensionner', c: '#0d47a1', back: () => tabHome(back) }));
+ $('#g6').onclick = () => go(() => balance(() => tabHome(back)));
+ $('#g7').onclick = () => go(() => departMoteur(() => tabHome(back)));
  $('#g3').onclick = () => go(() => play(genItems(['idCal', 'idAval', 'idAval', 'modules', 'conformite'], 10), { title: 'Calibre des ID', c: '#0d47a1', back: () => tabHome(back) }));
 }
 function briefH(B) {
@@ -4183,6 +4429,226 @@ function hunt(back) {
  rnd();
 }
 
+// ===== Ateliers supplémentaires : lire un tableau, équilibrer le triphasé, départ moteur =====
+function tabNumbered() {
+ const B = mkBrief(), L = needCircuits(B), T = solveTab(B, L);
+ const order = []; T.ids.forEach((d, j) => L.forEach((c, i) => { if (T.asg[i] === j) order.push(i); }));
+ const num = {}; order.forEach((i, k) => num[i] = 'C' + (k + 1));
+ return { B, L, T, order, num };
+}
+function tabCard(X) {
+ const { B, L, T, num } = X;
+ return `<div class="note"><div class="uni"><b>AGCP 500 mA S · ${B.agcp} A</b></div>${T.ids.map((d, j) => `<div class="uni"><b>ID${j + 1} · 30 mA · ${d.cal} A · type ${d.ty}</b>${L.map((c, i) => T.asg[i] === j ? `<span><b>${num[i]}</b> · ${T.sel[i][1]} A · ${T.sel[i][0]} mm² — ${esc(c.n)}</span>` : '').join('')}</div>`).join('')}<p style="margin:6px 0 0;font-size:14px">Coffret ${T.rows} rangée${T.rows > 1 ? 's' : ''} de 13 modules${B.ce ? ' · contacteur J/N pour le chauffe-eau' : ''}.</p></div>`;
+}
+function readQs(X) {
+ const { L, T, num, B } = X, idx = L.map((_, i) => i);
+ const nm = i => `« ${L[i].n} »`;
+ const others = (i, f) => shuf(idx.filter(j => j !== i && f(j)));
+ const Q = [];
+ const a = pick(idx); Q.push(q(`Quel disjoncteur protège le circuit ${nm(a)} ?`, [num[a], ...others(a, () => 1).slice(0, 3).map(j => num[j])], ''));
+ const b = pick(idx); Q.push(q(`Sous quel interrupteur différentiel est le circuit ${nm(b)} ?`, [`ID${T.asg[b] + 1}`, ...T.ids.map((_, j) => `ID${j + 1}`).filter(x => x !== `ID${T.asg[b] + 1}`), 'Directement sous l\'AGCP'].slice(0, 4), ''));
+ const j = ri(0, T.ids.length - 1), inJ = idx.filter(i => T.asg[i] === j), outJ = idx.filter(i => T.asg[i] !== j);
+ if (inJ.length && outJ.length >= 3) { const c = pick(inJ); Q.push(q(`ID${j + 1} déclenche. Lequel de ces circuits est coupé ?`, [`${num[c]} — ${L[c].n}`, ...shuf(outJ).slice(0, 3).map(i => `${num[i]} — ${L[i].n}`)], `ID${j + 1} coupe tous les circuits raccordés sur son peigne, et seulement eux.`)); }
+ const c = pick(idx); Q.push(q(`Quel est le calibre du disjoncteur ${num[c]} ?`, [T.sel[c][1] + ' A', ...[2, 10, 16, 20, 32].filter(x => x !== +T.sel[c][1]).slice(0, 3).map(x => x + ' A')], `${num[c]} protège ${L[c].n}.`));
+ const d = pick(idx); Q.push(q(`Quelle est la section des conducteurs du circuit ${nm(d)} ?`, [T.sel[d][0] + ' mm²', ...SECS.filter(x => x !== T.sel[d][0]).slice(0, 3).map(x => x + ' mm²')], ''));
+ const mods = T.mods; Q.push(num ? numQ(`Combien de modules restent libres dans ce coffret ? (2 modules par ID, 1 par disjoncteur${B.ce ? ', 1 pour le contacteur J/N' : ''})`, T.rows * 13 - mods) : null);
+ const ll = idx.find(i => L[i].n === 'Lave-linge'); if (ll != null) Q.push(q(`De quel type est le différentiel qui protège le lave-linge ?`, [`Type ${T.ids[T.asg[ll]].ty}`, ...['AC', 'A', 'F', 'B'].filter(x => x !== T.ids[T.asg[ll]].ty).slice(0, 3).map(x => 'Type ' + x)], 'Lave-linge et plaque : type A (ou F).'));
+ const n2 = T.ids.map((_, k) => idx.filter(i => T.asg[i] === k).length); const k2 = ri(0, T.ids.length - 1); Q.push(numQ(`Combien de circuits sont protégés par ID${k2 + 1} ? (8 au maximum)`, n2[k2]));
+ return shuf(Q.filter(Boolean)).slice(0, 6);
+}
+const numQ = (t, r) => num(t, r, '', 0, `Réponse : ${r}.`);
+function readTab(back) {
+ const X = tabNumbered(), Qs = readQs(X); let i = 0, ok = 0;
+ const step = () => {
+  if (i >= Qs.length) { bump(ok === Qs.length, ok * 5); app.innerHTML = `<div class="wrap player" style="--c:#0d47a1"><div class="card res"><h2>${ok === Qs.length ? 'Lecture parfaite !' : 'Bonne lecture'}</h2><div class="big">${ok}/${Qs.length}</div></div><div class="acts"><button class="btn" id="b">Retour</button><button class="btn y" id="n">Un autre tableau</button></div></div>`; $('#b').onclick = () => go(back); $('#n').onclick = () => go(() => readTab(back)); return; }
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><span class="bar"><i style="width:${Math.round(i / Qs.length * 100)}%"></i></span><b>${i + 1}/${Qs.length}</b></div>
+  ${briefH(X.B)}<h3 class="sec" style="font-size:22px">Le tableau (schéma unifilaire)</h3>${tabCard(X)}<div class="card" style="margin-top:12px"><div class="kind">${ic('tab')} Lis le tableau</div><div id="ex"></div><div id="fb"></div></div></div>`;
+  $('#quit').onclick = () => go(back);
+  let done = false;
+  R[Qs[i].k](Qs[i], $('#ex'), (g, extra) => { if (done) return; done = true; if (g) ok++; $('#fb').innerHTML = `<div class="fb ${g ? 'ok' : 'ko'}">${g ? pick(BRAVO) : pick(OUPS)}${[extra, Qs[i].x].filter(Boolean).map(x => `<span class="ex">${esc(x)}</span>`).join('')}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`; $('#nx').onclick = () => { i++; step(); }; $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+ };
+ step();
+}
+// ---------- Équilibrage triphasé ----------
+function balance(back) {
+ const pool = [['Éclairage rez-de-chaussée', 3], ['Éclairage étage', 2.5], ['Prises séjour', 8], ['Prises chambres', 6], ['Prises cuisine', 10], ['Four', 13], ['Lave-linge', 10], ['Lave-vaisselle', 9], ['Sèche-linge', 11], ['Chauffe-eau', 10.4], ['Convecteurs zone 1', 13], ['Convecteurs zone 2', 11], ['Prise véhicule électrique', 14], ['Prises garage', 7], ['Pompe de piscine', 5], ['Congélateur', 1.5], ['Volets roulants', 2], ['VMC', 0.5], ['Climatiseur', 6]];
+ const set = shuf(pool).slice(0, ri(9, 12)), ph = set.map((_, i) => i % 3);
+ for (let k = 0; k < 6; k++) { const i = ri(0, set.length - 1); ph[i] = 0; }
+ let msg = '';
+ const sums = () => [0, 1, 2].map(p => set.reduce((s, c, i) => s + (ph[i] === p ? c[1] : 0), 0));
+ const draw = () => {
+  const S2 = sums(), mx = Math.max(...S2, 1), ecart = Math.max(...S2) - Math.min(...S2);
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Équilibre les phases</h2></div>
+  <p style="font-weight:700">Maison en triphasé 230/400 V. Répartis les circuits monophasés sur L1, L2 et L3 pour que les courants soient les plus proches possible. Objectif : écart maximal de <b>3 A</b> entre la phase la plus chargée et la moins chargée. Touche un circuit pour changer sa phase.</p>
+  <div class="note">${['L1', 'L2', 'L3'].map((n, p) => `<div class="phb"><b>${n}</b><span class="bar" style="color:${['#8b4513', '#111', '#777'][p]}"><i style="width:${Math.round(S2[p] / mx * 100)}%"></i></span><b>${String(Math.round(S2[p] * 10) / 10).replace('.', ',')} A</b></div>`).join('')}<p style="margin:8px 0 0;font-weight:800;color:${ecart <= 3 ? 'var(--ok)' : 'var(--ko)'}">Écart : ${String(Math.round(ecart * 10) / 10).replace('.', ',')} A</p></div>
+  <div class="hunt" style="margin-top:10px">${set.map((c, i) => `<button class="hrow" data-i="${i}"><span class="hb" style="background:${['#f3d9c4', '#d9d9d9', '#eeeeee'][ph[i]]}">${['L1', 'L2', 'L3'][ph[i]]}</span> ${esc(c[0])} · ${String(c[1]).replace('.', ',')} A</button>`).join('')}</div>
+  <div id="out">${msg}</div><div class="acts"><button class="btn y" id="ok">Valider</button></div></div>`;
+  $('#quit').onclick = () => go(back);
+  $$('[data-i]').forEach(b => b.onclick = () => { const i = +b.dataset.i; ph[i] = (ph[i] + 1) % 3; msg = ''; draw(); });
+  $('#ok').onclick = () => { if (ecart <= 3) { bump(true, 30); msg = `<div class="fb ok">Phases équilibrées ! Le courant dans le neutre est faible et aucune phase n'est surchargée.</div><div class="acts"><button class="btn" id="re">Une autre maison</button></div>`; } else msg = `<div class="fb ko">Écart de ${String(Math.round(ecart * 10) / 10).replace('.', ',')} A : déplace un circuit de la phase la plus chargée vers la moins chargée.</div>`; draw(); const re = $('#re'); if (re) re.onclick = () => go(() => balance(back)); };
+ };
+ draw();
+}
+// ---------- Départ moteur ----------
+function departMoteur(back) {
+ const [p, i400] = pick(MOTEURS), plq = pick(['230/400', '400/690']), cos = pick([0.78, 0.8, 0.82, 0.84, 0.85]), n = pick([1440, 1450, 2860, 2880, 955]);
+ const f = x => String(x).replace('.', ',');
+ const inA = plq === '230/400' ? [Math.round(i400 * 1.732 * 10) / 10, i400] : [i400, Math.round(i400 / 1.732 * 10) / 10];
+ const ans = { coup: plq === '230/400' ? 'Étoile' : 'Triangle', th: thR(i400), am: AM.find(x => x >= i400), ac: AC3.find(x => x >= i400), sec: IZ.find(([, z]) => z >= i400)[0], yd: plq === '400/690' ? 'Oui' : 'Non' };
+ const U = { coup: '', th: '', am: '', ac: '', sec: '', yd: '' }; let res = null; const has = () => res !== null;
+ const opt = (arr, v, lab = x => x) => `<option value="">—</option>` + arr.map((x, k) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${lab(x)}</option>`).join('');
+ const F = [['coup', 'Couplage sur le réseau 400 V', ['Étoile', 'Triangle'], x => x], ['th', 'Plage du relais thermique', TH, x => `${f(x[0])} – ${f(x[1])} A`], ['am', 'Fusibles aM', AM, x => x + ' A'], ['ac', 'Contacteur (calibre AC-3)', AC3, x => x + ' A'], ['sec', 'Section des conducteurs (cuivre)', IZ.map(x => x[0]), x => x + ' mm²'], ['yd', 'Démarrage étoile-triangle possible ?', ['Oui', 'Non'], x => x]];
+ const good = k => { const arr = F.find(x => x[0] === k)[2], v = arr[+U[k]]; if (U[k] === '') return false; if (k === 'th') return v === ans.th; if (k === 'sec') { const ia = IZ.findIndex(x => x[0] === ans.sec); return +U[k] === ia || +U[k] === ia + 1; } return String(v) === String(ans[k]); };
+ const why = { coup: `Plaque ${plq} V : la petite tension est celle d'un enroulement. Sur 400 V → ${ans.coup.toLowerCase()}.`, th: `Sur 400 V, In = ${f(i400)} A → plage ${f(ans.th[0])} – ${f(ans.th[1])} A, réglée sur ${f(i400)} A.`, am: `aM juste au-dessus de In (${f(i400)} A) : ${ans.am} A.`, ac: `Calibre AC-3 ≥ In : ${ans.ac} A.`, sec: `Valeurs simplifiées de l'exercice (cuivre, pose courante) : 1,5 mm² → 16 A ; 2,5 → 21 A ; 4 → 28 A ; 6 → 36 A ; 10 → 50 A. Pour ${f(i400)} A : ${ans.sec} mm² (la section au-dessus est acceptée).`, yd: plq === '400/690' ? "Le moteur fonctionne en triangle sur 400 V : on peut démarrer en étoile puis passer en triangle." : "Le moteur fonctionne déjà en étoile sur 400 V : impossible de passer en triangle (les enroulements recevraient 400 V au lieu de 230 V)." };
+ const draw = () => {
+  app.innerHTML = `<div class="wrap player" style="--c:#37474f;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Départ moteur</h2></div>
+  <div class="plaque"><b>MOTEUR ASYNCHRONE TRIPHASÉ</b><div class="pg"><span>${f(p)} kW</span><span>${plq} V Δ/Y</span><span>${f(inA[0])} / ${f(inA[1])} A</span><span>cos φ ${f(cos)}</span><span>${n} tr/min</span><span>50 Hz · IP55 · S1</span></div></div>
+  <p style="font-weight:700">Réseau 230/400 V. Choisis les éléments du départ moteur « 3 produits » (sectionneur porte-fusibles aM + contacteur + relais thermique).</p>
+  <div class="circs">${F.map(([k, lab, arr, fl]) => `<div class="note crow ${has() ? (good(k) ? 'good' : 'bad') : ''}"><label style="font-weight:800">${lab}<select data-k="${k}" style="display:block;margin-top:6px;width:100%">${opt(arr, U[k], fl)}</select></label>${has() && !good(k) ? `<p class="why">${esc(why[k])}</p>` : has() ? `<p style="margin:0;color:var(--ok);font-weight:700;font-size:14px">${esc(why[k])}</p>` : ''}</div>`).join('')}</div>
+  <div id="out">${has() ? `<div class="fb ${res === 6 ? 'ok' : 'ko'}">${res}/6 bonnes réponses.</div>` : ''}</div>
+  <div class="acts">${has() ? '<button class="btn" id="re">Un autre moteur</button>' : ''}<button class="btn y" id="ok">Vérifier</button></div></div>`;
+  $('#quit').onclick = () => go(back);
+  $$('[data-k]').forEach(s => s.onchange = () => U[s.dataset.k] = s.value);
+  $('#ok').onclick = () => { res = F.filter(([k]) => good(k)).length; bump(res === 6, res * 5); draw(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const re = $('#re'); if (re) re.onclick = () => go(() => departMoteur(back));
+ };
+ draw();
+}
+
+// ===== Mode Ascension : 10 000 questions, toujours dans le même ordre =====
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function withSeed(seed, fn) { const o = Math.random; Math.random = mulberry32(seed); try { return fn(); } finally { Math.random = o; } }
+const ASC_N = 10000;
+let ASC = null;
+const strip = s => s.replace(/\*\*/g, '').replace(/\*/g, '').trim();
+function coursQs(m) {
+ const out = [], lines = m.cours.split('\n').map(l => l.trim());
+ const pool = [...new Set((m.cours.match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2)).filter(x => x.length <= 45))];
+ const dig = s => /\d/.test(s);
+ let h = '', tb = null, tbH = '';
+ const flushT = () => {
+  if (!tb || tb.length < 3) { tb = null; return; }
+  const head = tb[0].map(strip), rows = tb.slice(1).map(r => r.map(strip));
+  const firsts = rows.map(r => r[0]);
+  for (const r of rows) for (let c = 1; c < head.length; c++) {
+   if (firsts.filter(x => x === r[0]).length > 1) continue;
+   const a = r[c]; if (!a || a.length > 90) continue;
+   const ds = [...new Set(rows.map(x => x[c]).filter(x => x && x !== a))];
+   if (ds.length < 2) continue;
+   out.push(q(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} ?`, [a, ...shuf(ds).slice(0, 3)], `Tableau du cours : ${m.t}`));
+  }
+  tb = null;
+ };
+ for (const ln of lines) {
+  if (ln.startsWith('|')) { if (!tb) { tb = []; tbH = h; } tb.push(ln.replace(/^\||\|$/g, '').split('|').map(x => x.trim())); continue; }
+  flushT();
+  if (ln.startsWith('# ')) { h = strip(ln.slice(2)).replace(/^\d+\.\s*/, ''); continue; }
+  if (ln.startsWith('## ')) { h = strip(ln.slice(3)); continue; }
+  const body = ln.replace(/^(- |> |! |= )/, '');
+  const bs = (body.match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2));
+  for (const b of bs) {
+   if (b.length > 45 || b.length < 2) continue;
+   const cand = pool.filter(x => x !== b && dig(x) === dig(b) && !body.includes('**' + x + '**'));
+   if (cand.length < 3) continue;
+   const txt = body.replace('**' + b + '**', '_____').replace(/\*\*/g, '').replace(/\*/g, '');
+   if (txt.length < 15) continue;
+   const near = shuf(cand).sort((x, y) => Math.abs(x.length - b.length) - Math.abs(y.length - b.length)).slice(0, 6);
+   out.push(q(`Complète : ${txt}`, [b, ...shuf(near).slice(0, 3)], `Cours : ${m.t} › ${h}`));
+  }
+ }
+ flushT();
+ return out;
+}
+function buildAsc() {
+ return withSeed(20261212, () => {
+  const L = [];
+  const add = (it, m) => { it.m = it.m || m; L.push(it); };
+  const allDefs = MODS.flatMap(m => (m.gloss || []).map(g => g[1]));
+  const allTerms = MODS.flatMap(m => (m.gloss || []).map(g => g[0]));
+  for (const m of MODS) {
+   coursQs(m).forEach(x => add(x, m));
+   (m.gloss || []).forEach(([t, d]) => { const ds = (m.gloss.length >= 4 ? m.gloss.map(g => g[1]) : allDefs).filter(x => x !== d); add(q(`Que signifie « ${t} » ?`, [d, ...shuf(ds).slice(0, 3)], `Vocabulaire : ${m.t}`), m); });
+   m.ex.filter(e => ['qcm', 'vf', 'trou', 'err', 'num'].includes(e.k)).forEach(e => L.push(e));
+   (m.gens || []).filter(g => GENS[g]).forEach(g => { for (let k = 0; k < 3; k++) add(GENS[g](), m); });
+  }
+  for (const m of MODS) (m.gloss || []).forEach(([t, d]) => { const ts = (m.gloss.length >= 4 ? m.gloss.map(g => g[0]) : allTerms).filter(x => x !== t); add(q(`Quel mot correspond à : « ${d} » ?`, [t, ...shuf(ts).slice(0, 3)], `Vocabulaire : ${m.t}`), m); });
+  // tours de révision : on reprend le cours module par module (même ordre), avec quelques calculs neufs
+  const CQ = MODS.map(m => [m, coursQs(m)]);
+  let tour = 2;
+  while (L.length < ASC_N && tour < 12) {
+   for (const [m, qs] of CQ) {
+    if (L.length >= ASC_N) break;
+    qs.forEach(x => { const y = { ...x, x: `Tour ${tour} · ` + x.x }; add(y, m); });
+    (m.gens || []).filter(g => GENS[g]).slice(0, 2).forEach(g => add(GENS[g](), m));
+    m.ex.filter(e => e.k === 'vf').forEach(e => L.push(e));
+   }
+   tour++;
+  }
+  return L.slice(0, ASC_N);
+ });
+}
+function ascData() { if (!ASC) ASC = buildAsc(); return ASC; }
+function ascHome(back = home) {
+ const A = S.asc || (S.asc = { best: 0, pal: 0, pos: 0, runs: 0 });
+ const pals = []; for (let p = 0; p <= A.pal; p += 100) pals.push(p);
+ app.innerHTML = `<div class="wrap" style="--c:#e65100;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="mhead asc-h"><h2>L'Ascension</h2><p style="margin:6px 0 0;font-weight:700">Grimpe le pylône : ${ASC_N.toLocaleString('fr-FR')} questions tirées du cours, toujours dans le même ordre, du premier module au dernier. Idéal pour bachoter.</p>
+ <div class="ascstats"><div><b>${A.best.toLocaleString('fr-FR')}</b><small>record (étage)</small></div><div><b>${A.pal.toLocaleString('fr-FR')}</b><small>dernier palier atteint</small></div><div><b>${A.pos.toLocaleString('fr-FR')}</b><small>position en bachotage</small></div></div></header>
+ <div class="games" style="margin-top:16px">
+  <button class="game big" id="g1"><span class="gi">${ic('flame')}</span><span><b>Ascension · 3 fusibles</b><small>chaque erreur grille un fusible ; à 0, la montée s'arrête. Un palier tous les 100 étages.</small></span></button>
+  <button class="game" id="g2"><span class="gi">${ic('book')}</span><span><b>Bachotage libre</b><small>sans fusibles, reprends là où tu t'étais arrêté (question ${(A.pos + 1).toLocaleString('fr-FR')})</small></span></button>
+ </div>
+ <div class="note" style="margin-top:12px"><label style="font-weight:800">Partir du palier <select id="pal">${pals.map(p => `<option value="${p}">${p === 0 ? 'Sol (question 1)' : 'Étage ' + p.toLocaleString('fr-FR')}</option>`).join('')}</select></label>
+ <p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Chaque palier de 100 étages atteint pendant une ascension est débloqué : tu pourras repartir de là. L'ordre des questions ne change jamais, pour que la répétition fasse son travail.</p></div>
+ <h3 class="sec" style="font-size:24px">Le parcours</h3><div class="note route">${ascRoute()}</div></div>`;
+ $('#bk').onclick = () => go(back);
+ $('#g1').onclick = () => go(() => ascRun(+$('#pal').value, true, () => ascHome(back)));
+ $('#g2').onclick = () => go(() => ascRun(A.pos, false, () => ascHome(back)));
+}
+function ascRoute() {
+ const L = ascData(), seg = []; let cur = null;
+ L.forEach((it, i) => { const t = it.m ? it.m.t : 'Calcul'; if (!cur || cur.t !== t) { cur = { t, a: i + 1, b: i + 1, col: it.m && it.m.col }; seg.push(cur); } else cur.b = i + 1; });
+ const merged = []; for (const s of seg) { const last = merged[merged.length - 1]; if (last && last.t === s.t) last.b = s.b; else merged.push({ ...s }); }
+ const first = merged.filter((s, i) => merged.findIndex(x => x.t === s.t) === i).slice(0, 40);
+ return `<ul class="chk">${first.map(s => `<li><b>${s.a.toLocaleString('fr-FR')}</b> → ${esc(s.t)}</li>`).join('')}<li><b>…</b> puis la montée continue avec le vocabulaire à l'envers et des calculs, jusqu'à l'étage ${ASC_N.toLocaleString('fr-FR')}.</li></ul>`;
+}
+function ascRun(start, lives, back) {
+ const L = ascData(), A = S.asc;
+ let i = start, fuses = lives ? 3 : 0, okRun = 0, koRun = 0;
+ const over = () => {
+  const reached = i;
+  if (lives) { A.runs++; A.best = Math.max(A.best, reached); A.pal = Math.max(A.pal, Math.floor(reached / 100) * 100); }
+  save(); topbar();
+  app.innerHTML = `<div class="wrap player" style="--c:#e65100"><div class="card res"><h2>${lives ? 'Plus de fusibles !' : 'Pause'}</h2><div class="big">Étage ${reached.toLocaleString('fr-FR')}</div><p style="font-weight:700">${okRun} bonnes réponses · ${koRun} erreurs${lives ? ` · record : ${A.best.toLocaleString('fr-FR')}` : ''}</p>${lives ? `<p style="font-weight:700">Palier débloqué : ${A.pal.toLocaleString('fr-FR')}</p>` : ''}
+  <div class="acts" style="justify-content:center">${lives ? `<button class="btn" id="pal">Repartir du palier ${A.pal.toLocaleString('fr-FR')}</button>` : ''}<button class="btn y" id="fin">Terminer</button></div></div></div>`;
+  $('#fin').onclick = () => go(back);
+  const p = $('#pal'); if (p) p.onclick = () => go(() => ascRun(A.pal, true, back));
+ };
+ const step = () => {
+  if (i >= L.length) { A.best = L.length; save(); app.innerHTML = `<div class="wrap player"><div class="card res"><h2>Sommet atteint !</h2><div class="big">${L.length.toLocaleString('fr-FR')}</div><p>Tu as gravi tout le pylône. Respect.</p><div class="acts" style="justify-content:center"><button class="btn y" id="fin">Terminer</button></div></div></div>`; $('#fin').onclick = () => go(back); return; }
+  const it = L[i], [kn, ki] = KINDS[it.k] || ['Question', 'bolt'];
+  const pc = i / L.length * 100;
+  app.innerHTML = `<div class="wrap player" style="--c:${it.m && it.m.col || '#e65100'}">
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Étage ${(i + 1).toLocaleString('fr-FR')}</b><small>/ ${L.length.toLocaleString('fr-FR')}${lives ? ` · record ${A.best.toLocaleString('fr-FR')}` : ' · bachotage'}</small></div>${lives ? `<div class="fuses" style="margin:0">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" fill="none" stroke="${k < fuses ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" style="opacity:${k < fuses ? 1 : .35}">${IC.fuse}${k < fuses ? '' : '<path d="M10 9l4 6"/>'}</svg>`).join('')}</div>` : ''}</div>
+  <div class="altbar"><i style="width:${Math.max(.5, pc)}%"></i>${[1000, 2500, 5000, 7500].map(v => `<span style="left:${v / L.length * 100}%"></span>`).join('')}</div>
+  <div class="card"><div class="kind">${ic(ki)} ${kn}${it.m ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div></div>`;
+  $('#quit').onclick = () => { if (!lives) { A.pos = i; save(); } over(); };
+  let done = false;
+  withSeed(777 + i, () => R[it.k](it, $('#ex'), (ok, extra) => {
+   if (done) return; done = true;
+   bump(ok, ok ? 2 : 0);
+   if (ok) { okRun++; i++; if (!lives) A.pos = i; if (i % 100 === 0) { if (lives) { A.pal = Math.max(A.pal, i); A.best = Math.max(A.best, i); } save(); toast(`Palier ${i.toLocaleString('fr-FR')} atteint !`); }
+    $('#fb').innerHTML = `<div class="fb ok">${pick(BRAVO)}${it.x ? `<span class="ex">${esc(it.x)}</span>` : ''}</div>`; setTimeout(step, it.x && it.k !== 'qcm' ? 1300 : 650); return; }
+   koRun++; if (lives) fuses--;
+   const x = [extra, it.x].filter(Boolean).map(esc).join('<br>');
+   $('#fb').innerHTML = `<div class="fb ko">${lives ? (fuses ? `Un fusible grillé ! Il en reste ${fuses}.` : 'Dernier fusible grillé…') : 'Raté, retiens bien la bonne réponse :'}${x ? `<span class="ex">${x}</span>` : ''}</div><div class="acts"><button class="btn y" id="nx">${lives && !fuses ? 'Voir mon score' : 'Continuer'} →</button></div>`;
+   $('#nx').onclick = () => { if (lives && !fuses) return over(); i++; if (!lives) { A.pos = i; save(); } step(); };
+   $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }));
+ };
+ step();
+}
+
 // ===== Application =====
 const IC = {
  atom: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
@@ -4247,7 +4713,7 @@ let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') S = Object.assign(fresh(), v); } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
-const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
+const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
 MODS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 MODS.forEach(m => { m.ex.forEach((e, i) => { e.id = m.id + ':' + i; e.m = m; }); });
 const ALL = MODS.flatMap(m => m.ex);
@@ -4306,12 +4772,12 @@ const PLAN = [
  [7, 7, "Montages d'éclairage + schémas et symboles", ['eclairage', 'schemas']],
  [8, 8, "Le logement : NF C 15-100 générale puis pièce par pièce", ['logement', 'pieces']],
  [9, 9, "Le tableau électrique module par module + atelier tableau chaque semaine", ['tableau']],
- [10, 10, "Moteurs et commande, communication et VDI", ['moteurs', 'comm']],
+ [10, 10, "Moteurs, électricité industrielle, communication et VDI", ['moteurs', 'industriel', 'comm']],
  [11, 11, "Mise en service, maintenance, dépannage + simulateur 3 fois par semaine", ['maintenance', 'depannage']],
  [12, 12, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
  [13, 13, "PSE + maths et sciences", ['pse', 'maths']],
  [14, 14, "Matières générales (si tu n'en es pas dispensé)", ['general']],
- [15, 16, "Révision de tout le programme : page du jour + fiches mémo chaque jour, 2 pannes au simulateur par semaine", []],
+ [15, 16, "Révision de tout le programme : l'Ascension en bachotage chaque jour, fiches mémo, 2 pannes au simulateur par semaine", []],
  [17, 18, "Un examen blanc par semaine, un tableau à composer et des pannes au simulateur ; retravaille tes modules les moins étoilés", []],
 ];
 function monthIdx() { const a = new Date(S.start), b = new Date(); return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1); }
@@ -4329,6 +4795,7 @@ function home() {
  </section>
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions dans l'ordre du cours · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
@@ -4368,6 +4835,7 @@ function home() {
  $('#flash').onclick = () => go(() => flashView());
  $('#t-wire').onclick = () => go(wireList);
  $('#t-sim').onclick = () => go(simHome);
+ $('#t-asc').onclick = () => go(ascHome);
  $('#t-tab').onclick = () => go(tabHome);
  $('#t-sym').onclick = () => go(symView);
  $('#t-calc').onclick = () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home }));
@@ -4388,6 +4856,7 @@ function gameList(m) {
  if (m.sym) L.push(['symb', 'Symboles', 'reconnaître et dessiner', 'sym']);
  if (m.sim) L.splice(1, 0, ['sim', 'Simulateur de dépannage', simCount() + ' scénarios de panne', 'wrench', true]);
  if (m.atelier) L.splice(1, 0, ['tabw', 'Atelier tableau', 'compose un tableau, trouve les erreurs', 'tab', true]);
+ if (m.dm) L.splice(1, 0, ['dm', 'Atelier départ moteur', 'plaque signalétique → protections', 'motor', true]);
  if (m.wiring) L.push(['wire', 'Atelier de câblage', m.wiring.length + ' montages à câbler', 'plug']);
  if (m.gloss) L.push(['flash', 'Fiches mémo', m.gloss.length + ' définitions', 'cards']);
  return L;
@@ -4426,6 +4895,7 @@ function startGame(m, g) {
  if (g === 'symb') return symView(back);
  if (g === 'wire') return wireList(back, m.wiring);
  if (g === 'sim') return simHome(back);
+ if (g === 'dm') return departMoteur(back);
  if (g === 'tabw') return tabHome(back);
  if (g === 'flash') return flashView(m, back);
 }
@@ -4797,10 +5267,10 @@ function bench(cid, back) {
    if (d.ty === 'sw' || d.ty === 'vv' || d.ty === 'perm') st = s ? (d.ty === 'sw' ? 'fermé' : 'position 2') : (d.ty === 'sw' ? 'ouvert' : 'position 1');
    if (d.ty === 'sw2') st = `touche 1 : ${s[0] ? 'ON' : 'off'} · touche 2 : ${s[1] ? 'ON' : 'off'}`;
    if (d.ty === 'inv') st = ['arrêt', '▲ montée', '▼ descente'][s];
-   if (d.ty === 'tl' || d.ty === 'km') st = (sim.coil(d.id) ? 'bobine alimentée · ' : '') + (s ? 'contact fermé' : 'contact ouvert');
+   if (d.ty === 'tl' || d.ty === 'km' || d.ty === 'kmi') st = (sim.coil(d.id) ? 'bobine alimentée · ' : '') + (s ? 'contact fermé' : 'contact ouvert');
    if (d.ty === 'bp' || d.ty === 'bpnc') st = sim.press[d.id] ? 'appuyé' : 'à maintenir';
   } else {
-   const hint = { sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NC', lamp: 'lampe classe I', voy: 'voyant', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine A1-A2 · 13-14 NO · 1-2 puissance', rt: 'contact NC 95-96', inv: 'montée / arrêt / descente', mvol: 'moteur tubulaire', src: 'L phase · N neutre · PE terre' }[d.ty] || '';
+   const hint = { sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NC', lamp: 'lampe classe I', voy: 'voyant', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine A1-A2 · 13-14 NO · 1-2 puissance', kmi: 'bobine A1-A2 · 13-14 NO · 21-22 NC', rt: 'contact NC 95-96', inv: 'montée / arrêt / descente', mvol: 'moteur tubulaire', src: 'L phase · N neutre · PE terre' }[d.ty] || '';
    st = hint;
   }
   const ly = d.side === 'b' ? 20 : T.h - 26;
