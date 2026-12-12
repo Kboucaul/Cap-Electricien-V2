@@ -226,7 +226,7 @@ function brainHome(back = home) {
  <h3 class="sec" style="font-size:24px">S'entraîner à un mini-jeu</h3>
  <div class="games">${Object.entries(ACT).map(([id, a]) => `<button class="game" data-solo="${id}"><span class="gi">${ic(a.ic)}</span><span><b>${esc(a.n)}</b><small>${esc(a.d)}${B.best[id] != null ? ` · record ${B.best[id]}` : ''}</small></span></button>`).join('')}</div>
  <h3 class="sec" style="font-size:24px">Pause</h3>
- <div class="games"><button class="game" id="g-zen"><span class="gi">${ic('coffee')}</span><span><b>Espace détente</b><small>${ANEC.length} anecdotes sur l'électricité</small></span></button></div></div>`;
+ <div class="games"><button class="game" id="g-zen"><span class="gi">${ic('coffee')}</span><span><b>Espace détente</b><small>${ANEC.length} anecdotes sur l'électricité</small></span></button><button class="game" id="g-yt"><span class="gi">${ic('play')}</span><span><b>Espace lecteur</b><small>vidéos de chantier</small></span></button></div></div>`;
  $('#subj').value = ids0;
  const me = () => brainHome(back);
  $('#bk').onclick = () => go(back);
@@ -238,6 +238,7 @@ function brainHome(back = home) {
  $('#g-free').onclick = () => go(() => runSeries({ acts: cfg.acts.slice(), ids: cfg.ids, mode: 'free', title: 'Ma série' }, me));
  $$('[data-solo]').forEach(b => b.onclick = () => go(() => runSeries({ acts: [b.dataset.solo], mode: 'solo', title: ACT[b.dataset.solo].n }, me)));
  $('#g-zen').onclick = () => go(() => zen(me));
+ $('#g-yt').onclick = () => go(() => lecteur(me));
 }
 
 // ---------- Espace détente ----------
@@ -289,8 +290,10 @@ function zen(back = home) {
   app.innerHTML = `<div class="wrap" style="--c:#8d6e63;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
   <header class="mhead"><h2>Espace détente</h2><p style="margin:6px 0 0;font-weight:700">Pas de note, pas de chrono. Juste des histoires d'électricité. ${st.read.length} / ${ANEC.length} lues.</p></header>
   <article class="anec"><span class="tag">${esc(cat)}</span><h3>${esc(t)}</h3><p>${esc(txt)}</p><small>${st.i + 1} / ${ANEC.length}</small></article>
-  <div class="acts" style="justify-content:center"><button class="btn" id="pv">◀ Précédente</button><button class="btn" id="rd">Au hasard</button><button class="btn y" id="nx">Suivante ▶</button></div></div>`;
+  <div class="acts" style="justify-content:center"><button class="btn" id="pv">◀ Précédente</button><button class="btn" id="rd">Au hasard</button><button class="btn y" id="nx">Suivante ▶</button></div>
+  <div class="games" style="margin-top:14px"><button class="game" id="yt"><span class="gi">${ic('play')}</span><span><b>Envie de vidéos ?</b><small>l'espace lecteur : Les Disjonctés et tes chaînes</small></span></button></div></div>`;
   $('#bk').onclick = () => go(back);
+  $('#yt').onclick = () => go(() => lecteur(() => zen(back)));
   $('#pv').onclick = () => { st.i = (st.i + ANEC.length - 1) % ANEC.length; draw(); };
   $('#nx').onclick = () => { st.i = (st.i + 1) % ANEC.length; draw(); };
   $('#rd').onclick = () => { const unread = ANEC.map((_, k) => k).filter(k => !st.read.includes(k) && k !== st.i); st.i = unread.length ? pick(unread) : ri(0, ANEC.length - 1); draw(); };

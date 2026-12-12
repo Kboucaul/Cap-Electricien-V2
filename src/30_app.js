@@ -148,7 +148,8 @@ function home() {
  <div class="tools">
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
-  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>des anecdotes sur l'électricité</small></span></button>
+  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>${ANEC.length} anecdotes sur l'électricité</small></span></button>
+  <button class="tool" id="t-yt">${ic('play')}<span>Espace lecteur<small>vidéos des Disjonctés et tes chaînes YouTube</small></span></button>
   <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
   <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
@@ -200,6 +201,7 @@ function home() {
  $('#t-norme').onclick = () => go(normeHome);
  $('#t-brain').onclick = () => go(brainHome);
  $('#t-zen').onclick = () => go(zen);
+ $('#t-yt').onclick = () => go(lecteur);
  $('#t-cons').onclick = () => go(consHome);
  $('#t-devis').onclick = () => go(devis);
  $('#t-tab').onclick = () => go(tabHome);
