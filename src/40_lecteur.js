@@ -21,7 +21,7 @@ function ytParse(s) {
  if ((m = s.match(/@([\w.\-]{3,})/))) return { type: 'handle', id: '@' + m[1] };
  return null;
 }
-const ytHost = () => 'https://www.youtube-nocookie.com';
+const ytHost = () => 'https://www.youtube.com';
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ytApp = it => isIOS() && it.type !== 'handle' ? ytUrl(it).replace('https://', 'youtube://') : ytUrl(it);
 const ytOpen = it => { const u = ytApp(it); if (u.startsWith('youtube://')) { location.href = u; setTimeout(() => { if (document.visibilityState === 'visible') window.open(ytUrl(it), '_blank', 'noopener'); }, 1500); } else window.open(u, '_blank', 'noopener'); };
@@ -37,7 +37,7 @@ function lecteur(back = home, start) {
   <header class="mhead"><h2>Espace lecteur</h2><p style="margin:6px 0 0;font-weight:700">Des vidéos de chantier pour voir en vrai ce que tu révises. Ajoute tes chaînes YouTube préférées.</p></header>
   <div class="ytplayer"><div class="ytframe"><iframe src="${ytSrc(cur)}" title="${esc(cur.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
    <div class="ytbar"><b>${esc(cur.n)}</b><a class="btn ghost" id="yo" href="${ytUrl(cur)}" target="_blank" rel="noopener">Ouvrir dans l'appli YouTube</a></div></div>
-  <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytApp ? 'checked' : ''}><span><b>J'ai YouTube Premium : ouvrir les vidéos dans l'appli YouTube</b><br><small>Le lecteur intégré ne peut pas se connecter à ton compte (YouTube et l'iPhone l'interdisent). En cochant, chaque vidéo s'ouvre directement dans l'appli YouTube, avec ton compte et sans pub.</small></span></label>
+  <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytApp ? 'checked' : ''}><span><b>J'ai YouTube Premium : ouvrir les vidéos dans l'appli YouTube</b><br><small>Le lecteur intégré ne reconnaît ton compte que dans un onglet Safari où tu es connecté à YouTube, avec « Empêcher le suivi sur plusieurs sites » désactivé (Réglages › Apps › Safari). Depuis l'écran d'accueil, ça ne marche jamais. En cochant, chaque vidéo s'ouvre directement dans l'appli YouTube, avec ton compte et sans pub.</small></span></label>
   <p style="font-size:13px;color:var(--ink2);font-weight:700;margin:6px 2px">Pour une chaîne, le lecteur affiche ses vidéos les unes après les autres : utilise la liste en haut à droite de la vidéo pour choisir. Si rien ne s'affiche ici, touche « Ouvrir dans YouTube ».</p>
   <h3 class="sec" style="font-size:24px">Les Disjonctés</h3>
   <div class="ytgrid">${card(YT_DEF[0], 0, false)}${YT_LISTS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-l="${k}"><span class="ytic">${ic('play')}</span><span><b>${esc(n)}</b><small>playlist</small></span></button></div>`).join('')}${YT_PICKS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-v="${k}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(n)}</b><small>vidéo</small></span></button></div>`).join('')}</div>
