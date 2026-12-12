@@ -257,6 +257,61 @@ th{background:var(--volt2);font-weight:800}
 .lt2{display:none}
 @media(max-width:520px){.lt1{display:none}.lt2{display:inline}.logo{font-size:21px}.stat.lv{display:none}.stats{font-size:13px}.stat{padding:3px 8px}}
 
+/* --- simulateur --- */
+.tableau{background:var(--paper2);border:2.5px solid var(--ink);border-radius:16px;padding:10px;display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:6px;align-items:stretch;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.trow.trh{background:var(--volt2)}
+.tid{grid-column:1/-1;display:grid}
+.tbrk{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.tb{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:58px;padding:6px 8px 6px 30px;border-radius:9px;border:2px solid var(--ink);background:var(--paper);text-align:left;line-height:1.15}
+.tb b{font-size:14px}.tb small{font-size:11.5px;color:var(--ink2);font-weight:700}
+.tb i{position:absolute;left:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:18px;height:28px;border-radius:4px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--ok)}
+.tb.off i{background:var(--ko)}
+.tb.off{border-color:var(--ko);background:var(--kobg)}
+.tb.lock{outline:3px dashed var(--ko);outline-offset:1px}
+.tb.idb{background:color-mix(in srgb,var(--blue) 10%,var(--paper))}
+.tb.cj i{background:var(--blue)}
+.linky{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;border-radius:9px;background:#1d2b4f;color:#cfe8ff;min-height:58px}
+.linky small{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#9ff0a8}
+.sheet{margin-top:10px;border-color:var(--ink)}
+.grp{border:1.5px solid var(--line2);border-radius:10px;padding:6px 10px;margin:6px 0;background:var(--paper)}
+.grp summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;flex-wrap:wrap}
+.itm{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line2)}
+.itm small{display:block;color:var(--ink2);font-weight:700;font-size:13px}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini button{min-height:40px;padding:6px 10px;border-radius:9px;border:2px solid var(--line2);background:var(--paper2);font-weight:800;font-size:13.5px}
+.mini button:active{background:var(--volt2)}
+.mform{display:grid;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line2)}
+.mform select,.cs select,.idc select,.note select{min-height:44px;font-size:16px;border-radius:9px;border:2px solid var(--ink);background:var(--paper);padding:4px 8px;max-width:100%}
+.mform.hors{background:var(--kobg);margin:8px -6px 0;padding:10px 6px;border-radius:10px}
+.logbox{display:grid;gap:6px}
+.lg{padding:8px 10px;border-radius:9px;background:var(--paper2);border-left:5px solid var(--line2);font-size:15px;font-weight:600}
+.lg.trip{border-color:var(--ko);background:var(--kobg)}
+.lg.warn{border-color:var(--ko);background:var(--kobg);font-weight:800}
+.lg.mes{border-color:var(--blue)}
+.lg.ask{border-color:var(--volt);font-style:italic}
+.lg.act{border-color:var(--ink2);color:var(--ink2)}
+/* --- atelier tableau --- */
+.idcfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.idc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idc label,.cs label{display:flex;flex-direction:column;font-size:13px;font-weight:800;gap:2px}
+.circs{display:grid;gap:8px}
+.crow{display:grid;gap:6px}
+.crow.bad{border-color:var(--ko);background:var(--kobg)}
+.crow.good{border-color:var(--ok)}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.why{margin:0;color:var(--ko);font-weight:800;font-size:14px}
+.uni{display:grid;gap:3px;padding:8px 0 8px 12px;border-left:3px solid var(--ink);margin:6px 0}
+.uni span{font-size:14px;padding-left:12px;border-left:2px solid var(--line2)}
+.hunt{display:grid;gap:6px}
+.hrow{display:block;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--paper2);font-weight:600;min-height:46px}
+.hrow .hb{display:inline-block;font-weight:800;padding:1px 8px;border-radius:6px;background:var(--volt2);margin-right:4px}
+.hrow.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.hrow.ok{border-color:var(--ok);background:var(--okbg)}
+.hrow.miss{border-color:#e08a00;background:color-mix(in srgb,#ffb300 18%,var(--paper2))}
+.hrow.ko{border-color:var(--ko);background:var(--kobg)}
+.hrow .why{display:block;margin-top:4px}
+
 </style>
 </head>
 <body>
@@ -1392,11 +1447,11 @@ C'est la norme française des installations électriques **basse tension**. Elle
 
 # 5. Équipement minimal par pièce (logement)
 |Pièce|Prises (minimum)|Éclairage|
-|Séjour|5 (1 par 4 m² au-delà)|1 point (centre ou applique) commandé|
+|Séjour|5 (moins de 28 m²), 7 au-delà|1 point (centre ou applique) commandé|
 |Chambre|3|1 point commandé|
 |Cuisine (> 4 m²)|6 dont 4 au-dessus du plan de travail|1 point commandé|
 |Salle d'eau|1 (hors volumes)|1 point|
-|Entrée, couloir, WC|1 (couloir/entrée)|1 point|
+|Autre pièce > 4 m² (couloir, bureau…)|1 (WC dispensés)|1 point|
 - Communication : prises **RJ45** dans le séjour et les chambres, reliées au **coffret de communication** de l'ETEL.
 
 # 6. Hauteurs d'installation
@@ -2575,6 +2630,474 @@ ex: [
 ]
 });
 
+M({
+id: 'tableau', t: "Le tableau électrique module par module", ic: 'tab', col: '#0d47a1', ep: 'EP1 · EP2 · EP3',
+gens: ['idCal', 'idAval', 'modules', 'calibreDj', 'nbId'], atelier: true,
+cours: `
+# 1. Du branchement aux circuits : la carte du tableau
+Le courant traverse toujours les appareils dans le même ordre :
+- **Compteur (Linky)** → **AGCP** (disjoncteur de branchement, différentiel 500 mA, souvent « S » sélectif) → **interrupteurs différentiels 30 mA** (ID, un en tête de chaque rangée) → **disjoncteurs divisionnaires** (un par circuit) → **circuits**.
+- Les conducteurs de protection (PE) de tous les circuits arrivent sur le **bornier (répartiteur) de terre** du tableau, relié à la borne principale de terre par le conducteur principal de protection.
+> Règle d'or : **1 circuit = 1 disjoncteur divisionnaire**, et chaque disjoncteur est placé **sous un ID 30 mA**.
+
+# 2. L'AGCP (disjoncteur de branchement)
+- Fonctions : **coupure générale** de l'installation (accessible à l'occupant), **protection** contre les surintensités selon l'abonnement, **protection différentielle 500 mA** (en régime TT, associée à la prise de terre).
+- Il est **plombé** par le distributeur : l'électricien ne modifie ni son réglage ni ses connexions amont. Tout ce qui est en aval est sous sa responsabilité.
+- Réglages courants en monophasé : 15 A (3 kVA), 30 A (6 kVA), 45 A (9 kVA), 60 A (12 kVA).
+
+# 3. Phase, neutre, terre : trois rôles
+- **Phase (L)** : amène la tension. **Neutre (N, bleu)** : ramène le courant. **PE (vert-jaune)** : ne transporte normalement **aucun courant** ; il écoule les courants de défaut.
+- Dans le tableau, la phase et le neutre arrivent par le **haut** de l'ID (sauf indication contraire de la notice) et repartent par le **peigne** vers les disjoncteurs.
+
+# 4. Lire un interrupteur différentiel
+- **In** (courant assigné) : 25, 40 ou 63 A → courant maximal qui peut le **traverser** sans l'abîmer.
+- **IΔn** (sensibilité) : **30 mA** pour la protection des personnes.
+- **Type** : AC, A, F (ou B), marqué par un symbole sur la face avant.
+- **Bornes** : repérées 1-2 (phase) et N, entrée en haut.
+! L'ID ne protège **pas** contre les surcharges : il faut vérifier que le courant qui le traverse reste ≤ In.
+
+# 5. Choisir le calibre de l'ID (deux méthodes de la NF C 15-100)
+- **Règle de l'amont** : In de l'ID **≥ réglage de l'AGCP**. Ex : AGCP réglé à 45 A → ID **63 A** (40 A ne suffit pas).
+- **Règle de l'aval** : In de l'ID ≥ **1 ×** (somme des calibres des disjoncteurs de **chauffage électrique, chauffe-eau, prise de recharge du véhicule**) + **0,5 ×** (somme des calibres de **tous les autres** disjoncteurs de la rangée).
+= Exemple aval : convecteurs 20 A (× 1) + prises 16 A et éclairage 10 A (× 0,5) = 20 + 8 + 5 = 33 A → ID 40 A
+- On prend ensuite le **calibre normalisé** juste au-dessus : 25, 40 ou 63 A.
+> Une seule des deux règles doit être respectée. Si tu ajoutes un circuit sous un ID, **refais le calcul**.
+
+# 6. Répartir les circuits entre les ID
+- **Au moins 2 ID 30 mA** par logement, dont **au moins un de type A**.
+- **8 circuits maximum** par ID.
+- **Type A** : plaque de cuisson, lave-linge (et prise de recharge selon le matériel). **Type F** : recommandé pour les appareils à variateur de vitesse (lave-linge, congélateur, pompe à chaleur…). **Type AC** : éclairage, prises, chauffage, volets.
+- **Continuité de service** : répartis l'éclairage et les prises d'une même zone sur **deux ID différents** (si un ID saute, la pièce n'est pas dans le noir complet). Équilibre les gros appareils entre rangées.
+! **Neutres associés** : le neutre d'un circuit doit revenir **par le même ID** que sa phase. Un neutre pris sur le peigne d'une autre rangée = « **neutre croisé** » : les deux ID voient un déséquilibre et déclenchent sans aucun défaut d'isolement.
+
+# 7. Les disjoncteurs divisionnaires
+- Marquages : **calibre** (C16 = courbe C, 16 A), **pouvoir de coupure** (3 000, 4 500, 6 000 A…), **pôles** (1P+N en logement monophasé : il coupe phase et neutre).
+- Le calibre se choisit **à partir de la section** du conducteur (et de son mode de pose) : 1,5 mm² → 16 A max ; 2,5 mm² → 20 A ; 4 mm² → 25 A ; 6 mm² → 32 A.
+- **Courbe C** en habitation ; D pour les forts appels de courant (moteurs) ; B pour les grandes longueurs.
+- On ne monte **jamais** le calibre pour « éviter qu'il saute » sans vérifier la section : le câble ne serait plus protégé.
+
+# 8. Coffret, rails, peignes, borniers
+- **Coffret** : 1 à 4 rangées de **13 modules** (souvent), 1 module = **17,5 / 18 mm**. Un ID occupe en général **2 modules**, un disjoncteur 1P+N **1 module**.
+- **Réserve** : au moins **20 %** de modules libres pour les évolutions.
+- **Peignes** (horizontaux) : distribuent phase et neutre de l'ID aux disjoncteurs d'une rangée. Ils doivent être **compatibles** avec la marque et la gamme des appareils (pas de mélange), coupés à la bonne longueur, avec **embouts de protection** aux extrémités.
+- **Peignes verticaux / borniers de répartition** : alimentent les ID depuis l'AGCP. Respecter la section et le nombre de conducteurs admis par borne.
+- **Plastron** et **obturateurs** sur les emplacements libres : aucune partie active accessible.
+
+# 9. Câbler proprement
+- Conducteurs **souples (H07V-K)** avec **embouts sertis** dans les bornes à vis ; longueur de dénudage selon la notice.
+- **Cheminement** soigné (goulottes, pas de croisement inutile, rayons de courbure), arrivées par le haut, départs par le bas.
+- **Serrage au couple** indiqué : un mauvais serrage = échauffement, borne noircie, incendie.
+- **Repérage** : chaque disjoncteur est **étiqueté** (circuit, pièce), chaque conducteur repéré ; le **schéma unifilaire** est rangé dans le tableau ou remis au client.
+
+# 10. Les autres modules du tableau
+- **Parafoudre** (type 2) : protège contre les surtensions dues à la foudre. **Obligatoire** dans certains cas (bâtiment équipé d'un paratonnerre, ligne d'alimentation aérienne en zone à forte densité de foudroiement…), recommandé sinon. Placé en tête, protégé par son disjoncteur dédié, câblé **au plus court** (règle des 50 cm).
+- **Contacteur jour/nuit (heures creuses)** : sa **bobine** est commandée par le signal heures creuses du compteur (contact Linky) ; son **contact de puissance** alimente le chauffe-eau. Trois positions : **Auto**, **Marche forcée (I)**, **Arrêt (0)**. Protégé en amont par le disjoncteur 20 A du chauffe-eau ; la commande a sa propre protection.
+- **Délesteur** : coupe temporairement les circuits non prioritaires (chauffage) quand la puissance appelée approche la puissance souscrite.
+- **Télérupteur** modulaire, **minuterie**, **interrupteur horaire** (horloge) : commandes d'éclairage ou de chauffage installées dans le tableau.
+- **Prises dans l'ETEL** : 2 prises sur un circuit dédié (box, équipements du coffret de communication).
+
+# 11. Le tableau triphasé
+- Arrivée **L1, L2, L3, N**. On **répartit** les circuits monophasés sur les trois phases pour **équilibrer** les courants.
+- ID **tétrapolaires** (4 pôles) en tête ou ID bipolaires alimentés chacun par une phase ; les récepteurs triphasés (plaque tri, PAC) ont des disjoncteurs 3P+N ou 3P.
+
+# 12. Rénover un vieux tableau à fusibles
+- **Mise en sécurité** (traiter les dangers : DDR 30 mA, terre, protections adaptées) ou **mise en conformité** (refaire selon la norme actuelle) : définir le périmètre avec le client.
+- Ordre : **consigner** et vérifier l'absence de tension → **inventorier** les départs (repérer chaque circuit et **chaque paire phase-neutre**) → photographier/repérer → déposer → poser le nouveau coffret → raccorder (phase et neutre d'un même circuit sur le **même** disjoncteur et le **même** ID) → contrôler.
+- Avant remise sous tension : serrages, repères, capots, **continuité du PE**, **isolement**, **résistance de terre** ; puis mise sous tension progressive et **test des différentiels**.
+- Remettre le **dossier** : schéma unifilaire, étiquettes, relevés de mesures.
+`,
+gloss: [
+ ['AGCP', "Disjoncteur de branchement : coupure générale, protection 500 mA, plombé par le distributeur."],
+ ['Interrupteur différentiel (ID)', "Appareil de tête de rangée, 30 mA, protège les personnes ; 8 circuits max."],
+ ['In', "Courant assigné d'un appareil : 25, 40 ou 63 A pour un ID."],
+ ['IΔn', "Sensibilité différentielle : 30 mA pour les personnes."],
+ ['Règle de l\'amont', "In(ID) ≥ réglage de l'AGCP."],
+ ['Règle de l\'aval', "In(ID) ≥ 1 × (chauffage, chauffe-eau, VE) + 0,5 × (autres)."],
+ ['Neutre croisé', "Neutre d'un circuit raccordé sur une autre rangée : fait déclencher deux ID."],
+ ['Peigne', "Barre de distribution qui alimente les disjoncteurs d'une rangée."],
+ ['Module', "Largeur standard d'un appareil modulaire : 17,5 à 18 mm."],
+ ['Réserve', "20 % de modules libres dans le tableau."],
+ ['Bornier de terre', "Répartiteur où arrivent tous les conducteurs PE du tableau."],
+ ['Contacteur jour/nuit', "Commande le chauffe-eau en heures creuses : Auto, Marche forcée, Arrêt."],
+ ['Délesteur', "Coupe les circuits non prioritaires pour éviter le dépassement de puissance."],
+ ['Parafoudre', "Écoule les surtensions de foudre ; câblage au plus court (50 cm)."],
+ ['Schéma unifilaire', "Représentation du tableau : chaque circuit, sa protection, sa section."],
+ ['Mise en sécurité', "Travaux minimum pour supprimer les dangers d'une installation ancienne."],
+ ['Pouvoir de coupure', "Courant de court-circuit maximal coupable : 3 000, 4 500, 6 000 A…"],
+],
+ex: [
+ q("Dans quel ordre le courant traverse-t-il le tableau ?", ["AGCP → ID 30 mA → disjoncteurs divisionnaires → circuits", "ID → AGCP → disjoncteurs → circuits", "Disjoncteurs → ID → AGCP → circuits", "AGCP → disjoncteurs → ID → circuits"], ""),
+ q("L'AGCP est réglé à 45 A. Selon la règle de l'amont, l'ID doit faire au minimum :", ["63 A", "40 A", "25 A", "45 A"], "In(ID) ≥ 45 A → calibre normalisé 63 A."),
+ q("Un ID alimente : convecteurs 20 A + prises 20 A + éclairage 16 A. Règle de l'aval :", ["20 + 0,5 × 36 = 38 A → ID 40 A", "56 A → ID 63 A", "28 A → ID 25 A", "20 A → ID 25 A"], "Chauffage × 1, autres × 0,5."),
+ q("Quels circuits comptent pour 1 (et non 0,5) dans la règle de l'aval ?", ["Chauffage électrique, chauffe-eau, prise de recharge VE", "Éclairage et prises", "Plaque et four", "VMC et volets"], ""),
+ q("Combien de modules occupe généralement un ID ?", ["2", "1", "4", "6"], ""),
+ q("Un coffret de 3 rangées de 13 modules : combien de modules libres au minimum (20 %) ?", ["8 (environ 7,8 arrondi au-dessus)", "3", "13", "1"], "39 × 0,2 = 7,8 → 8 modules libres."),
+ q("Les deux ID déclenchent dès qu'on allume la lumière de la cuisine, sans défaut d'isolement. Cause probable ?", ["Un neutre croisé entre deux rangées", "Un court-circuit", "Une surcharge", "Une prise de terre trop faible"], "Le neutre revient par l'autre ID : les deux voient un déséquilibre."),
+ q("Le neutre d'un circuit doit être raccordé :", ["Sur le même disjoncteur et le même ID que sa phase", "Sur n'importe quel peigne", "Sur le bornier de terre", "Directement à l'AGCP"], ""),
+ q("Quel type d'ID pour un lave-linge à variateur de vitesse ?", ["Type A ou mieux type F", "Type AC", "Type S", "Aucun"], ""),
+ q("Que signifie C20 sur un disjoncteur ?", ["Courbe C, calibre 20 A", "20 circuits", "Classe C, 20 mA", "20 kA de pouvoir de coupure"], ""),
+ q("Quelle commande alimente la bobine du contacteur jour/nuit ?", ["Le signal heures creuses du compteur", "Le thermostat du chauffe-eau", "Le différentiel", "Le délesteur uniquement"], ""),
+ q("Le contacteur jour/nuit est sur « I ». Que se passe-t-il ?", ["Marche forcée : le chauffe-eau est alimenté en permanence", "Arrêt total", "Fonctionnement en heures creuses seulement", "Le chauffe-eau est délesté"], ""),
+ q("Que fait un délesteur ?", ["Il coupe momentanément les circuits non prioritaires", "Il augmente la puissance souscrite", "Il protège contre la foudre", "Il remplace l'ID"], ""),
+ q("La règle des 50 cm concerne :", ["Le câblage du parafoudre", "La hauteur du tableau", "La distance entre deux ID", "La longueur des peignes"], ""),
+ q("Sur un fil souple raccordé dans une borne à vis, on doit :", ["Sertir un embout", "Étamer à la soudure", "Torsader sans embout", "Le plier en deux"], ""),
+ q("Les peignes doivent être :", ["Compatibles avec la marque et la gamme des appareils", "De n'importe quelle marque", "Plus longs que la rangée", "Sans embout d'extrémité"], ""),
+ q("En triphasé, pourquoi répartir les circuits sur L1, L2 et L3 ?", ["Pour équilibrer les courants", "Pour réduire la tension", "Pour supprimer le neutre", "Pour éviter les ID"], ""),
+ q("Lors de la rénovation d'un tableau à fusibles, que faut-il absolument retrouver ?", ["Les paires phase-neutre de chaque circuit", "La couleur d'origine du coffret", "La date de pose", "La marque des fusibles"], ""),
+ q("Que doit-on remettre au client avec un tableau neuf ?", ["Le schéma unifilaire, les étiquettes et les relevés de mesure", "Uniquement la facture", "Les emballages", "Rien"], ""),
+ q("Le disjoncteur de branchement (AGCP) est plombé par :", ["Le distributeur (Enedis)", "L'électricien", "Le Consuel", "Le client"], ""),
+
+ vf("Un interrupteur différentiel protège les câbles contre les surcharges.", false, "Non : il doit lui-même être protégé (règle de l'amont ou de l'aval)."),
+ vf("On peut ajouter un 9e circuit sous un ID si son calibre le permet.", false, "8 circuits maximum par ID."),
+ vf("Chaque disjoncteur divisionnaire ne protège qu'un seul circuit.", true, ""),
+ vf("Mettre tous les circuits de prises sous le même ID est une bonne pratique.", false, "Un seul défaut couperait toutes les prises : on répartit."),
+ vf("Un neutre croisé peut faire déclencher deux différentiels sans défaut d'isolement.", true, ""),
+ vf("Le conducteur PE transporte le courant de retour en fonctionnement normal.", false, "C'est le neutre ; le PE ne sert qu'en cas de défaut."),
+ vf("Pour éviter qu'un disjoncteur 16 A saute, on peut le remplacer par un 20 A sans rien vérifier.", false, "Le calibre dépend de la section : sur du 1,5 mm², 16 A maximum."),
+ vf("Les emplacements libres du tableau doivent être fermés par des obturateurs.", true, "Aucune partie active ne doit être accessible."),
+ vf("Le contacteur jour/nuit a trois positions : Auto, Marche forcée, Arrêt.", true, ""),
+ vf("Le parafoudre est obligatoire dans tous les logements.", false, "Obligatoire seulement dans certains cas (paratonnerre, ligne aérienne en zone exposée…), recommandé sinon."),
+ vf("Il suffit de respecter l'une des deux règles (amont ou aval) pour choisir le calibre d'un ID.", true, ""),
+ vf("Un disjoncteur 1P+N coupe la phase et le neutre.", true, ""),
+
+ tr("L'ID doit avoir un calibre ≥ au réglage de l'[AGCP] (règle de l'amont) ou ≥ 1 × chauffage + [0,5] × autres circuits (règle de l'[aval]).", ["compteur", "2", "milieu"], ""),
+ tr("Un logement compte au moins [2] ID 30 mA, dont un de type [A], avec au plus [8] circuits chacun.", ["5", "AC", "12"], ""),
+ tr("Le tableau garde [20] % de modules libres ; un module mesure environ [18] mm.", ["50", "35"], ""),
+ tr("Le neutre d'un circuit revient par le [même] ID que sa phase ; sinon c'est un neutre [croisé].", ["autre", "neutre-terre"], ""),
+ tr("Le contacteur jour/nuit est commandé par le signal [heures creuses] et alimente le [chauffe-eau].", ["différentiel", "four"], ""),
+ tr("Les conducteurs souples reçoivent des [embouts] sertis et sont serrés au [couple] indiqué par le fabricant.", ["soudures", "hasard"], ""),
+
+ rel("Relie l'appareil du tableau à son rôle", [["AGCP", "Coupure générale + 500 mA"], ["ID 30 mA", "Protection des personnes"], ["Disjoncteur divisionnaire", "Protection d'un circuit"], ["Parafoudre", "Surtensions de foudre"], ["Contacteur J/N", "Chauffe-eau en heures creuses"], ["Délesteur", "Éviter le dépassement de puissance"]]),
+ rel("Relie le circuit au type de différentiel", [["Plaque de cuisson", "Type A"], ["Lave-linge à variateur", "Type F (ou A)"], ["Éclairage séjour", "Type AC"], ["Convecteurs", "Type AC"]]),
+ rel("Relie la valeur à sa signification", [["C16", "Courbe C, 16 A"], ["30 mA", "Sensibilité de l'ID"], ["63 A", "Courant assigné de l'ID"], ["4 500 A", "Pouvoir de coupure"], ["1P+N", "Coupe phase et neutre"]]),
+
+ cw("Mots croisés : le tableau", [["PEIGNE", "Distribue phase et neutre dans une rangée"], ["RANGEE", "Ligne de 13 modules"], ["RESERVE", "20 % de place libre"], ["DELESTEUR", "Il coupe le chauffage en cas de pointe"], ["CONTACTEUR", "Il pilote le chauffe-eau"], ["PARAFOUDRE", "Contre la foudre"], ["EMBOUT", "Se sertit sur un fil souple"], ["UNIFILAIRE", "Schéma du tableau"], ["OBTURATEUR", "Ferme un emplacement libre"]]),
+
+ er("Selon la règle de l'amont, avec un AGCP à 45 A, on peut poser un ID de {40 A|63 A}.", ""),
+ er("Dans la règle de l'aval, les circuits de chauffage comptent pour {0,5|1}.", ""),
+ er("Un ID peut protéger jusqu'à {12|8} circuits.", ""),
+ er("Le neutre d'un circuit peut être repris {sur le peigne d'une autre rangée|uniquement sur sa propre rangée}.", ""),
+ er("Le contacteur jour/nuit en position « 0 » est en {marche forcée|arrêt}.", ""),
+ er("Pour la plaque de cuisson, on utilise un ID de type {AC|A}.", ""),
+ er("Le parafoudre se raccorde avec des conducteurs {les plus longs possibles|les plus courts possibles}.", ""),
+
+ ord("Remets dans l'ordre le remplacement d'un tableau à fusibles", ["Consigner et vérifier l'absence de tension", "Inventorier les départs et repérer chaque paire phase-neutre", "Photographier et étiqueter les conducteurs", "Déposer l'ancien tableau", "Poser et câbler le nouveau coffret", "Contrôler serrages, repères et capots", "Mesurer continuité du PE, isolement et terre", "Remettre sous tension progressivement et tester les ID"]),
+ ord("Remets dans l'ordre la conception d'un tableau", ["Lister les circuits du logement", "Choisir section et calibre de chaque circuit", "Répartir les circuits entre les ID (type, 8 max, continuité)", "Calculer le calibre de chaque ID", "Choisir le coffret avec 20 % de réserve", "Dessiner le schéma unifilaire et étiqueter"]),
+ tri("Pour le calcul aval de l'ID : × 1 ou × 0,5 ?", { "Compte × 1": ["Convecteurs", "Plancher chauffant", "Chauffe-eau", "Prise de recharge VE"], "Compte × 0,5": ["Éclairage", "Prises", "Lave-linge", "Four", "Volets roulants"] }),
+ num("ID sous : chauffe-eau 20 A, prises 20 A, prises 16 A, éclairage 16 A. Règle de l'aval : intensité minimale (en A) ?", 46, 'A', 0, "20 × 1 + (20 + 16 + 16) × 0,5 = 20 + 26 = 46 A → ID 63 A."),
+]
+});
+
+M({
+id: 'pieces', t: "La NF C 15-100 pièce par pièce", ic: 'house', col: '#00695c', ep: 'EP1 · EP2',
+gens: ['prisesPiece', 'sdbVol', 'prisesCircuit', 'idCal', 'conformite'],
+cours: `
+# 1. Deux règles à ne pas confondre
+- Le **minimum de prises par pièce** (ce que la pièce doit avoir).
+- Le **maximum de prises par circuit** (8 en 16 A / 1,5 mm², 12 en 20 A / 2,5 mm², 6 sur le circuit dédié du plan de travail).
+> On compte d'abord les prises exigées **pièce par pièce**, puis on les **répartit** sur assez de circuits.
+
+# 2. Minimum de prises par pièce (logement neuf)
+|Pièce|Prises 16 A minimum|
+|Séjour < 28 m²|**5** (1 par tranche de 4 m²)|
+|Séjour ≥ 28 m²|**7**|
+|Chambre|**3** (quelle que soit la surface)|
+|Cuisine > 4 m²|**6**, dont **4 au-dessus du plan de travail**|
+|Cuisine ≤ 4 m²|**3**|
+|Autre pièce > 4 m² (salle d'eau, bureau, couloir…)|**1** (les WC en sont dispensés)|
+|ETEL (gaine technique)|**2** prises sur un circuit dédié|
+- En plus : **2 prises** à proximité des prises de communication **RJ45** (en priorité dans le séjour).
+- Les circuits spécialisés (four, lave-vaisselle…) **ne comptent pas** dans ces minimums.
+! Les guides varient légèrement sur le séjour de grande surface : retiens 5 en dessous de 28 m² et 7 au-delà, et vérifie la version de la norme utilisée par ton centre d'examen.
+
+# 3. La cuisine
+- Prises du **plan de travail** sur un **circuit dédié** 2,5 mm² / 20 A, **6 prises max**. Jamais au-dessus de l'évier ni des plaques de cuisson.
+- Prise de **hotte** possible à **1,80 m** du sol au minimum.
+- Circuits spécialisés : **plaque** (6 mm² / 32 A, sortie de câble + boîte de connexion), **four**, **lave-vaisselle** (2,5 mm² / 20 A chacun, un appareil par circuit). Le **réfrigérateur** peut être sur un circuit de prises (souvent conseillé sur un circuit séparé ou sous un autre ID).
+- Les prises **cachées** derrière les meubles (lave-vaisselle intégré, frigo) doivent rester **accessibles** ou être commandées par un dispositif accessible.
+- Éclairage : un point lumineux commandé, souvent complété par un éclairage du plan de travail.
+
+# 4. La salle de bains
+|Volume|Limite|Ce qui est permis|
+|0|intérieur de la baignoire ou du receveur|IPX7, TBTS 12 V (source hors volumes)|
+|1|au-dessus du volume 0 jusqu'à 2,25 m (douche sans receveur : 1,20 m autour de la pomme)|IPX4 au moins (IPX5 si jets), TBTS 12 V ; chauffe-eau électrique horizontal ou vertical autorisé|
+|2|0,60 m autour du volume 1, jusqu'à 2,25 m|IPX4 au moins, luminaires et chauffage **classe II**, prise rasoir à transformateur de séparation|
+|Hors volume|au-delà|prises 2P+T, interrupteurs, lave-linge, tout appareil (protégé 30 mA)|
+- **Liaison équipotentielle supplémentaire (LES)** : relie entre eux les éléments conducteurs (canalisations métalliques, baignoire métallique, huisseries métalliques) et les PE des circuits de la pièce.
+- **Sèche-serviettes** : classe II en volume 2 ; commande possible par fil pilote. Les interrupteurs hors volume (ou TBTS).
+- Le **lavabo** seul ne crée **aucun volume**.
+
+# 5. Séjour, chambres, circulations
+- **Séjour** : 5 ou 7 prises selon la surface + prises RJ45 et TV ; un point d'éclairage commandé (plafond ou applique, ou prise commandée).
+- **Chambre** : 3 prises, 1 RJ45, un point d'éclairage commandé (souvent en va-et-vient porte / lit).
+- **Entrée, couloir, escalier** : éclairage commandé depuis **chaque accès** (va-et-vient ou télérupteur selon le nombre de points), 1 prise si > 4 m².
+- **Hauteurs** : interrupteurs entre 0,90 et 1,30 m ; prises à 5 cm au moins (axe) ; prises de communication et prises proches à hauteur accessible dans les logements accessibles.
+- **DCL** (dispositif de connexion pour luminaire) : boîte + douille/fiche normalisée à chaque point lumineux au plafond ou en applique.
+
+# 6. La communication (VDI)
+- Coffret de communication dans l'ETEL, câblage **en étoile**, un câble par prise RJ45.
+- Repères : au moins **2 RJ45 dans le séjour** et **1 par chambre** (dans les logements de plus d'une pièce principale).
+- Prévoir les prises de courant pour la box et les équipements dans l'ETEL.
+
+# 7. Extérieur, dépendances, garage
+- Matériel adapté à l'exposition : **IP44** minimum à l'extérieur abrité, plus (IP55, IK) aux intempéries ; tout circuit extérieur protégé par **30 mA**.
+- **Liaison enterrée** vers une dépendance : câble **U1000 R2V** sous **fourreau TPC rouge**, à **0,50 m** au moins (0,85 m sous passage de véhicules), **grillage avertisseur rouge** au-dessus, protection en tête au tableau, éventuellement un petit tableau divisionnaire dans la dépendance.
+- **Garage** : circuits prises et éclairage ; **recharge du véhicule électrique** sur un circuit dédié (prise renforcée 2,5 mm² / 20 A ou borne), différentiel adapté au matériel, installateur **qualifié IRVE** au-delà de 3,7 kW.
+
+# 8. Chauffage, chauffe-eau, VMC, volets
+- **Chauffage électrique** : circuits dédiés (par exemple 2,5 mm² / 20 A jusqu'à 4 500 W), régulation par **fil pilote** (confort, éco, hors-gel, arrêt) depuis un programmateur ou le gestionnaire d'énergie.
+- **Chauffe-eau** : circuit dédié 2,5 mm² / 20 A, souvent via **contacteur jour/nuit** ; dans la salle de bains, respecter les volumes.
+- **VMC** : circuit dédié protégé à **2 A**, commande accessible pour l'entretien (bouches à nettoyer).
+- **Volets roulants** : au moins un circuit dédié 1,5 mm² / 16 A, commande montée/arrêt/descente ou centralisée.
+
+# 9. Logement ancien : mise en sécurité ou mise en conformité ?
+- **Mise en conformité** : l'installation est refaite selon la norme en vigueur (rénovation totale), avec Consuel si mise hors tension par le distributeur.
+- **Mise en sécurité** : on traite les **6 points de sécurité** essentiels :
+- 1. un **appareil général de commande et de protection** accessible (AGCP) ;
+- 2. une **protection différentielle** adaptée (30 mA) associée à une **prise de terre** ;
+- 3. une **protection contre les surintensités** adaptée à la section de chaque circuit ;
+- 4. une **liaison équipotentielle** dans la salle d'eau ;
+- 5. l'**absence de matériel dangereux** (parties actives accessibles, conducteurs nus) ;
+- 6. l'**absence de matériel vétuste ou inadapté** (douilles en laiton, interrupteurs en porcelaine cassés…).
+- Prises sans terre, matériel détérioré, circuits inconnus : à repérer, sécuriser et signaler au client.
+
+# 10. Contrôler et réceptionner
+- **Contrôles visuels** (implantation, volumes, sections/calibres, repérage, IP) puis **mesures** (continuité PE, isolement, terre, différentiels).
+- **Consuel** : attestation de conformité visée pour toute installation neuve (ou rénovation totale avec coupure du distributeur), avec contrôle possible sur place. Sans attestation, pas de mise en service.
+- Remettre au client : **plans**, **schémas**, **repérages**, **résultats des mesures**, notices et consignes d'utilisation.
+`,
+gloss: [
+ ['Minimum par pièce', "Nombre de prises exigé dans chaque pièce (séjour 5, chambre 3, cuisine 6…)."],
+ ['Maximum par circuit', "8 prises en 16 A / 1,5 mm², 12 en 20 A / 2,5 mm²."],
+ ['Circuit plan de travail', "Circuit dédié aux prises de la cuisine, 6 prises max, 2,5 mm² / 20 A."],
+ ['DCL', "Dispositif de connexion pour luminaire (boîte + douille normalisée)."],
+ ['LES', "Liaison équipotentielle supplémentaire de la salle d'eau."],
+ ['Volume 2', "0,60 m autour du volume 1 : classe II, IPX4."],
+ ['Fil pilote', "Commande des radiateurs : confort, éco, hors-gel, arrêt."],
+ ['Liaison enterrée', "U1000 R2V sous TPC rouge, 0,50 m de profondeur, grillage rouge."],
+ ['Mise en sécurité', "Traitement des 6 points de sécurité d'une installation ancienne."],
+ ['Mise en conformité', "Installation refaite entièrement selon la norme actuelle."],
+ ['Consuel', "Vise l'attestation de conformité avant mise en service."],
+ ['IRVE', "Qualification pour installer des bornes de recharge > 3,7 kW."],
+],
+ex: [
+ q("Combien de prises minimum dans un séjour de 24 m² ?", ["5", "3", "7", "8"], ""),
+ q("Combien de prises minimum dans un séjour de 32 m² ?", ["7", "5", "8", "12"], ""),
+ q("Combien de prises minimum dans une chambre de 18 m² ?", ["3", "5", "1", "4"], "3 quelle que soit la surface."),
+ q("Combien de prises au-dessus du plan de travail dans une cuisine de 9 m² ?", ["4 (sur 6 au total)", "2", "6", "1"], ""),
+ q("Combien de prises minimum dans une cuisine de 3,5 m² ?", ["3", "6", "1", "0"], ""),
+ q("Combien de prises au maximum sur le circuit dédié du plan de travail ?", ["6", "8", "12", "4"], ""),
+ q("Combien de prises dans l'ETEL ?", ["2 sur un circuit dédié", "1 sur le circuit éclairage", "Aucune", "5"], ""),
+ q("Les WC de 1,5 m² doivent avoir :", ["Aucune prise obligatoire", "1 prise", "3 prises", "Une prise 32 A"], ""),
+ q("À quelle hauteur minimale la prise de la hotte ?", ["1,80 m", "1,10 m", "0,05 m", "2,25 m"], ""),
+ q("Dans le volume 2, quel luminaire est autorisé ?", ["Classe II, IPX4 au moins", "Classe I sans protection", "N'importe lequel", "Aucun"], ""),
+ q("Que relie la LES de la salle de bains ?", ["Les éléments conducteurs et les PE des circuits de la pièce", "Le neutre et la phase", "Le compteur et l'AGCP", "Les prises RJ45"], ""),
+ q("Le lavabo seul crée :", ["Aucun volume", "Un volume 1", "Un volume 0", "Un volume 2"], ""),
+ q("Profondeur minimale d'une liaison enterrée hors passage de véhicules :", ["0,50 m", "0,10 m", "1,50 m", "0,85 m"], "0,85 m sous passage de véhicules."),
+ q("Quel câble pour alimenter une dépendance en enterré ?", ["U1000 R2V sous fourreau TPC rouge", "H07V-U sans fourreau", "H05VV-F", "Câble coaxial"], ""),
+ q("Quel calibre protège le circuit VMC ?", ["2 A", "16 A", "20 A", "32 A"], ""),
+ q("Combien de points de sécurité dans une mise en sécurité ?", ["6", "3", "10", "1"], ""),
+ q("Lequel n'est PAS un point de la mise en sécurité ?", ["Installer des prises RJ45 dans chaque chambre", "Une protection différentielle avec prise de terre", "Une liaison équipotentielle dans la salle d'eau", "Un appareil général de commande et de protection"], ""),
+ q("Combien de prises RJ45 au minimum dans le séjour ?", ["2", "0", "1", "5"], ""),
+ q("Quel indice IP minimum pour une prise extérieure abritée ?", ["IP44", "IP20", "IPX0", "IP00"], ""),
+ q("Un couloir de 6 m² doit avoir :", ["1 prise et un éclairage commandé de chaque accès", "Aucune prise", "3 prises", "Une prise 32 A"], ""),
+
+ vf("Les prises du four et du lave-vaisselle comptent dans les 6 prises de la cuisine.", false, "Les circuits spécialisés ne comptent pas."),
+ vf("Une prise 2P+T est interdite au-dessus de l'évier.", true, ""),
+ vf("Une chambre de 30 m² doit avoir 3 prises au minimum.", true, "La règle de la chambre ne dépend pas de la surface (3)."),
+ vf("Le chauffe-eau électrique peut être installé en volume 1.", true, ""),
+ vf("Une prise 2P+T standard est permise en volume 2.", false, "Seule la prise rasoir avec transformateur de séparation y est permise."),
+ vf("Tous les circuits extérieurs doivent être protégés par un différentiel 30 mA.", true, ""),
+ vf("Une mise en conformité consiste à traiter seulement les 6 points de sécurité.", false, "Ça, c'est la mise en sécurité."),
+ vf("Le grillage avertisseur d'un câble électrique enterré est rouge.", true, ""),
+ vf("Les prises cachées derrière un meuble doivent rester accessibles ou commandées par un dispositif accessible.", true, ""),
+ vf("Dans une douche sans receveur, le volume 1 s'étend à 1,20 m autour de la pomme de douche fixe.", true, ""),
+
+ tr("Séjour de moins de 28 m² : [5] prises ; chambre : [3] prises ; cuisine de plus de 4 m² : [6] prises dont [4] sur le plan de travail.", ["8", "2", "12"], ""),
+ tr("Le volume 1 monte jusqu'à [2,25] m ; le volume 2 s'étend sur [0,60] m autour.", ["1,80", "1,20"], ""),
+ tr("La liaison vers une dépendance utilise un câble [U1000 R2V] sous fourreau [rouge] avec un grillage avertisseur.", ["H07V-U", "vert"], ""),
+ tr("La mise en [sécurité] traite 6 points ; la mise en [conformité] refait l'installation selon la norme.", ["service"], ""),
+ tr("Le circuit VMC est protégé par un disjoncteur de [2] A ; les volets roulants par un [16] A en 1,5 mm².", ["32", "40"], ""),
+
+ rel("Relie la pièce à son minimum de prises", [["Séjour 22 m²", "5"], ["Séjour 35 m²", "7"], ["Chambre", "3"], ["Cuisine 10 m²", "6"], ["Cuisine 3 m²", "3"], ["Bureau 9 m²", "1"]]),
+ rel("Relie l'équipement à son emplacement autorisé (salle de bains)", [["Spot TBTS 12 V", "Volume 0 ou 1"], ["Chauffe-eau électrique", "Volume 1 (ou plus loin)"], ["Sèche-serviettes classe II", "Volume 2"], ["Prise 2P+T", "Hors volume"], ["Lave-linge", "Hors volume"]]),
+ rel("Relie le point de mise en sécurité à son but", [["AGCP accessible", "Couper toute l'installation"], ["Différentiel + terre", "Protéger contre les contacts indirects"], ["Protection adaptée à la section", "Éviter l'échauffement des câbles"], ["Liaison équipotentielle", "Éviter les différences de potentiel en salle d'eau"], ["Suppression des matériels vétustes", "Éviter les contacts directs"]]),
+
+ cw("Mots croisés : pièce par pièce", [["SEJOUR", "Pièce avec 5 ou 7 prises"], ["CHAMBRE", "3 prises quelle que soit la surface"], ["CUISINE", "6 prises dont 4 au plan de travail"], ["VOLUME", "Zone de la salle de bains"], ["HOTTE", "Sa prise est à 1,80 m"], ["DEPENDANCE", "Elle s'alimente par une liaison enterrée"], ["CONFORMITE", "Mise en … : tout refaire selon la norme"], ["SECURITE", "Mise en … : 6 points essentiels"]]),
+
+ er("Un séjour de 30 m² doit avoir au minimum {5|7} prises.", ""),
+ er("Une chambre de 25 m² doit avoir au minimum {5|3} prises.", ""),
+ er("Le circuit du plan de travail accepte au maximum {12|6} prises.", ""),
+ er("Dans le volume 2, on peut installer un luminaire de classe {I|II}.", ""),
+ er("Une liaison enterrée se pose à {0,20 m|0,50 m} au moins de profondeur.", ""),
+ er("Le four est compté {dans les 6 prises de la cuisine|à part, sur un circuit spécialisé}.", ""),
+
+ ord("Remets dans l'ordre la conception d'une pièce", ["Relever la surface et les usages de la pièce", "Compter le minimum de prises et de points lumineux", "Placer prises, interrupteurs et RJ45 sur le plan", "Vérifier les hauteurs et les volumes éventuels", "Affecter chaque point à un circuit sans dépasser le maximum", "Reporter les repères de circuits au tableau"]),
+ tri("Hors volume uniquement, ou autorisé dans un volume ?", { "Hors volume uniquement": ["Prise 2P+T standard", "Interrupteur 230 V", "Lave-linge", "Boîte de dérivation"], "Autorisé dans un volume (selon le volume)": ["Spot TBTS 12 V", "Chauffe-eau électrique", "Luminaire classe II IPX4", "Prise rasoir à transformateur de séparation"] }),
+ tri("Compte dans le minimum de prises de la cuisine ?", { "Compte": ["Prise au-dessus du plan de travail", "Prise près de la table", "Prise libre près de la porte"], "Ne compte pas (circuit spécialisé)": ["Four", "Lave-vaisselle", "Plaque de cuisson", "Lave-linge"] }),
+]
+});
+
+M({
+id: 'depannage', t: "Dépannage pas à pas", ic: 'err', col: '#b71c1c', ep: 'EP2 · EP3',
+gens: ['diagGen', 'mesureGen', 'contin', 'isolR'], sim: true,
+cours: `
+# 1. Avant tout diagnostic : protéger les personnes
+- **Ton rôle** : le dépannage électrique demande une habilitation adaptée (**BR** pour l'intervention générale, **BS** pour un remplacement simple, **B1V/B2V** pour des travaux). Hors de ton rôle → tu t'arrêtes et tu passes la main.
+- **Arrête tout** et protège si : personne électrisée, **fumée**, odeur de brûlé forte, **eau** près du matériel électrique, appareil en feu. Coupe l'alimentation (AGCP), éloigne les personnes, alerte (18 / 112 / 15).
+- **Repère toutes les sources** : réseau, mais aussi **panneaux photovoltaïques**, **batteries**, **onduleurs**, groupe électrogène. Couper le tableau ne suffit pas toujours !
+- **EPI** (gants isolants vérifiés, écran facial, vêtements adaptés), outillage **isolé 1 000 V**, **balisage**.
+- **Consignation** avant toute intervention hors tension : séparer, condamner, identifier, **VAT**, MALT-CC si nécessaire. Après : refermer, retirer ses cadenas, **déconsigner**, remettre en service, **restituer** au client.
+
+# 2. La bonne question, le bon instrument
+|Question|Instrument|État|
+|Y a-t-il de la tension ? (sécurité)|**VAT**, testé avant et après|avant d'intervenir|
+|Quelle tension ?|**multimètre** V~, CAT III ou IV|sous tension|
+|Le conducteur est-il coupé ?|**continuité / ohmmètre**|**hors tension**|
+|Quel courant consomme le circuit ?|**pince** autour **d'un seul** conducteur|sous tension|
+|Y a-t-il une **fuite** à la terre ?|**pince de fuite** autour de **phase + neutre ensemble** (en mA)|sous tension|
+|L'isolant est-il bon ?|**contrôleur d'isolement** 500 V|**hors tension**, appareils électroniques débranchés|
+- Repères de tension : **230 V** phase-neutre, **230 V** phase-terre, ≈ **0 V** neutre-terre ; en triphasé **400 V** entre phases ; fréquence **50 Hz**.
+- Le **bip** de continuité ne prouve pas un **bon contact** : une borne desserrée peut biper et chauffer en charge. Lis la valeur en ohms.
+- Le **testeur de prise** (voyants) donne une indication rapide (inversion, absence de terre) mais ne mesure ni la qualité de la terre, ni le serrage, ni le différentiel.
+- **Isolement** : < 0,5 MΩ = défaut ; quelques MΩ = à surveiller ; > 100 MΩ = sain.
+
+# 3. Délimiter la panne AVANT de démonter
+- **Interroger l'occupant** : depuis quand ? que faisait-on ? quel appareil était en marche ? travaux récents ? météo (pluie, orage) ? ça arrive à quelle heure ?
+- **Arbre de départ** — quelle est l'étendue de la panne ?
+- **Tout est coupé** : regarde l'AGCP et le **compteur** (message de dépassement de puissance ? écran éteint ?). Demande aux voisins (panne du réseau → **Enedis**). Si l'AGCP est enclenché et le compteur éteint, la cause est **en amont** : ce n'est pas à toi d'intervenir.
+- **Une zone est coupée** : au tableau, repère **quel appareil a déclenché** : un **ID** (toute une rangée) ou un **disjoncteur** (un seul circuit).
+- **Un seul appareil** : essaie-le sur une **autre prise** qui fonctionne. S'il marche ailleurs, cherche du côté de la prise ou du circuit ; sinon c'est l'appareil.
+- **Linky « dépassement de puissance »** : trop d'appareils en même temps pour l'abonnement. On **réduit la consommation** puis on réarme ; si ça se répète : délesteur, étalement des usages ou augmentation de la puissance souscrite.
+- **Panne intermittente** : **note** les circonstances (heure, appareils, météo) au lieu de réarmer sans fin.
+
+# 4. Le différentiel déclenche : chercher une fuite à la terre
+- **Méthode d'isolement** : abaisse **tous** les disjoncteurs sous cet ID → réarme l'ID → remonte les disjoncteurs **un par un**. Celui qui fait déclencher désigne le **circuit suspect**. Puis, sur ce circuit, débranche les appareils et rebranche-les un par un.
+- Si l'ID déclenche **avec tous les disjoncteurs ouverts** : le défaut est **en amont** ou **dans l'ID** → arrête-toi, intervention d'un professionnel habilité sur le tableau.
+- **Au branchement d'un appareil** : l'appareil a un défaut d'isolement (résistance de chauffe percée, moteur, câble écrasé). Vérifie-le sur une autre prise / au contrôleur d'isolement.
+- **Après la pluie** : humidité dans une boîte ou un luminaire extérieur, câble enterré abîmé. Mesure l'isolement du circuit extérieur.
+- **Fuites cumulées** : plusieurs appareils électroniques (box, ordinateurs, TV, LED) ont chacun une petite fuite normale ; additionnées, elles approchent 30 mA. Mesure à la **pince de fuite**, puis **répartis** les circuits sur plusieurs ID ou choisis un type adapté (A, F).
+- **Le défaut persiste sans fuite mesurable** : pense au **neutre croisé** (neutre repris sur une autre rangée → deux ID sautent) ou à une **liaison neutre-terre en aval** (le neutre touche le PE dans une boîte : l'ID saute dès qu'il y a une charge).
+- **Le bouton Test ne fait pas déclencher** : l'ID est **défectueux** → il ne protège plus personne, on le **remplace**. Le bouton test ne vérifie pas la valeur exacte de déclenchement : on utilise un contrôleur de différentiel.
+
+# 5. Le disjoncteur déclenche : surcharge, court-circuit ou autre ?
+- **Après quelques minutes** de fonctionnement : **surcharge** (trop d'appareils puissants sur le circuit). Vérifie à la **pince** : courant > calibre ? Solution : **répartir** les appareils, créer un circuit, jamais augmenter le calibre au hasard.
+- **Immédiatement au réarmement** : **court-circuit**. Ne réarme **pas en boucle** ! Débranche tous les appareils : si ça déclenche encore → défaut sur le **câble** ou un **récepteur fixe** (consigner, mesurer la résistance phase-neutre hors tension ≈ 0 Ω = court-circuit, chercher : vis dans un câble, boîte écrasée, fils inversés). Si ça tient → rebranche les appareils un par un.
+- **Au démarrage d'un appareil** (moteur, compresseur, transformateur) : fort **courant d'appel** ou appareil défectueux. Vérifie l'appareil avant d'envisager une autre courbe.
+- **Déclenche alors que le courant mesuré est faible** (pince < calibre) : le **disjoncteur est défectueux** (fatigué) → le remplacer **à l'identique** (même calibre, même courbe).
+- **Le calibre semble insuffisant** : vérifie la **section** du câble et l'usage avant tout ; si le besoin est réel, il faut un **nouveau circuit** adapté.
+
+# 6. Les prises
+- **Une seule prise HS**, rien n'a déclenché : appareil ? prise commandée par un interrupteur ? Mesure la tension à la prise ; si absente alors que la précédente est bonne → **connexion desserrée** dans cette prise ou dans la boîte.
+- **Plusieurs prises coupées** à la suite : remonte vers le **premier point commun** (la dernière prise qui fonctionne et la première qui ne fonctionne plus) : connexion de repiquage desserrée ou coupée.
+- **Prise par intermittence**, **chaude**, **borne brunie**, **odeur de brûlé** : **mauvais serrage** ou prise surchargée → **consigner**, remplacer la prise, refaire les connexions, vérifier le conducteur (couper la partie abîmée).
+- **Tension affichée mais l'appareil ne marche pas** : un multimètre peut afficher une tension « fantôme » sur un conducteur coupé (couplage capacitif) ; et si le **neutre est coupé**, la mesure phase-neutre donne 0 V mais **neutre-terre ≈ 230 V** (le neutre « remonte » à travers les appareils). Mesure toujours **les trois** : L-N, L-PE, N-PE.
+- **Un appareil « pique »** : sa carcasse est sous tension (défaut d'isolement) **et** le courant ne s'écoule pas → **conducteur de protection coupé** ou absent. Danger immédiat : débrancher, consigner, vérifier la **continuité du PE**, réparer l'appareil.
+
+# 7. L'éclairage
+- **Un point éteint** : lampe (essaie une lampe neuve compatible), luminaire, connexion, ou alimentation. Sous tension : mesure à la **douille** (ou au DCL) interrupteur fermé.
+- **Plusieurs points éteints** : cherche la coupure **commune** (protection, boîte de dérivation commune, retour commun).
+- **L'interrupteur ne commande plus** : tension à son entrée (L) ? Et en sortie (retour) quand il est fermé ? Entrée OK et sortie 0 V → **interrupteur HS**.
+- **Va-et-vient qui ne fonctionne que dans certaines positions** : une **navette** est coupée (ou mal raccordée). Contrôle la continuité de chaque navette hors tension.
+- **Télérupteur qui ne commute plus** : un seul poussoir ne marche pas → **ce poussoir** ; aucun poussoir ne marche, on n'entend pas de « clac » → **tension à la bobine** pendant l'appui ? présente = **bobine HS** ; absente = commande (protection, fil). On entend le « clac » mais pas de lumière → **contact du télérupteur** ou circuit d'éclairage.
+- **LED qui clignote ou luit faiblement** éteinte : interrupteur **à voyant** non compatible, **neutre coupé** par l'interrupteur au lieu de la phase, ou longueur de câble (induction). Vérifier que l'interrupteur coupe bien la **phase**, ajouter un compensateur si besoin.
+
+# 8. Chauffe-eau, plaques, four
+- **Chauffe-eau qui ne chauffe plus** : disjoncteur ? **contacteur J/N** (position, voyant) ? tension aux bornes du chauffe-eau ?
+- **Marche en forcé mais pas en automatique** : la **commande heures creuses** n'arrive pas à la bobine du contacteur (contact du compteur, fil de commande, programmation) → l'appareil n'est pas en cause.
+- **Alimenté (230 V aux bornes) mais reste froid** : **thermostat de sécurité** déclenché (bouton à réarmer, en chercher la cause) ou **résistance coupée** (mesure hors tension : OL au lieu de quelques dizaines d'ohms).
+- **Le différentiel saute la nuit** quand le chauffe-eau démarre : **résistance en défaut d'isolement** (entartrée, percée).
+- **Plaques qui ne s'allument plus** : disjoncteur 32 A ? **boîte de connexion** (borne desserrée et brûlée) ? sinon défaut interne de l'appareil (SAV).
+- **Four éteint** : programmation / horloge (affichage « 0:00 » clignotant après une coupure), sécurité de porte, puis alimentation ; s'il fait **déclencher**, défaut interne probable.
+
+# 9. Clore le diagnostic
+- Réparer **après consignation**, avec du matériel **équivalent** (même calibre, même section, même type).
+- **Vérifier** : essais de fonctionnement + essais de sécurité (continuité PE, isolement, test ID).
+- **Rendre compte** : fiche d'intervention (symptôme, mesures, cause, travaux, pièces, temps), conseils au client, et **recommandations** si l'installation présente d'autres anomalies.
+`,
+gloss: [
+ ['Arbre de départ', "Première question : tout est coupé, une zone, ou un seul appareil ?"],
+ ['Méthode d\'isolement', "Abaisser tous les disjoncteurs, réarmer l'ID, remonter un par un."],
+ ['Pince de fuite', "Pince autour de phase + neutre : mesure la fuite à la terre en mA."],
+ ['Fuites cumulées', "Petites fuites normales d'appareils électroniques qui s'additionnent."],
+ ['Liaison neutre-terre en aval', "Neutre en contact avec le PE après l'ID : déclenchements en charge."],
+ ['Tension fantôme', "Tension affichée par couplage sur un conducteur coupé, sans puissance."],
+ ['Neutre coupé', "L-N = 0 V mais N-PE ≈ 230 V à travers les appareils."],
+ ['Premier point commun', "Endroit où chercher quand plusieurs prises à la suite sont coupées."],
+ ['Thermostat de sécurité', "Coupe le chauffe-eau en surchauffe ; bouton à réarmer."],
+ ['Réarmement en boucle', "Erreur : réarmer sans chercher un court-circuit, dangereux."],
+ ['Dépassement de puissance', "Le compteur coupe : trop d'appareils pour l'abonnement."],
+ ['Disjoncteur fatigué', "Déclenche sous son calibre : à remplacer à l'identique."],
+],
+ex: [
+ q("Tout le logement est coupé, l'AGCP est enclenché, le compteur est éteint, les voisins aussi sont dans le noir. Que faire ?", ["Panne du réseau : prévenir Enedis, ne pas intervenir sur l'installation", "Remplacer l'AGCP", "Démonter le tableau", "Réarmer tous les disjoncteurs en boucle"], ""),
+ q("Le Linky affiche « dépassement de puissance ». Première action ?", ["Réduire la consommation (couper four, radiateurs…) puis réarmer", "Changer le calibre de l'AGCP soi-même", "Remplacer un ID", "Mesurer l'isolement"], ""),
+ q("L'ID de la rangée 2 a déclenché. Quelle méthode applique-t-on ?", ["Abaisser tous ses disjoncteurs, réarmer l'ID, remonter les disjoncteurs un par un", "Réarmer l'ID plusieurs fois jusqu'à ce qu'il tienne", "Remplacer l'ID par un 300 mA", "Débrancher la terre"], ""),
+ q("L'ID déclenche même avec tous ses disjoncteurs ouverts. Conclusion ?", ["Défaut en amont ou dans l'ID : arrêter et faire intervenir un professionnel habilité", "Un appareil est en défaut", "Une surcharge sur les prises", "Un court-circuit dans une lampe"], ""),
+ q("Le disjoncteur des prises de la cuisine saute 10 minutes après avoir lancé la bouilloire, le grille-pain et le micro-ondes. Cause ?", ["Surcharge", "Court-circuit", "Défaut d'isolement", "Neutre croisé"], ""),
+ q("Un disjoncteur déclenche instantanément dès qu'on le réarme, appareils débranchés. Que fais-tu ?", ["Je ne réarme plus, je consigne et je cherche un court-circuit sur le câble ou un récepteur fixe", "Je réarme 10 fois", "Je mets un calibre plus gros", "Je shunte le disjoncteur"], ""),
+ q("Comment mesurer un courant de fuite à la pince ?", ["En enserrant phase et neutre ensemble", "En enserrant la phase seule", "En enserrant le PE et la phase", "Hors tension"], "Courant aller – courant retour = fuite."),
+ q("Une prise n'a pas de tension, la précédente sur le circuit fonctionne. Où chercher ?", ["Connexion entre les deux (bornes de repiquage)", "À l'AGCP", "Au compteur", "Dans le différentiel 500 mA"], ""),
+ q("À une prise : L-N = 0 V, L-PE = 230 V, N-PE = 230 V (appareils branchés). Diagnostic ?", ["Neutre coupé en amont", "Phase coupée", "Terre coupée", "Tout est normal"], "Le neutre « remonte » à 230 V à travers les appareils."),
+ q("À une prise : L-N = 230 V, L-PE = 0 V, N-PE = 0 V. Diagnostic ?", ["Conducteur de protection (terre) coupé ou absent", "Neutre coupé", "Phase coupée", "Court-circuit"], ""),
+ q("Un client se plaint que son lave-linge « pique ». Que soupçonner ?", ["Un défaut d'isolement de l'appareil ET un PE coupé ou absent", "Une surcharge", "Une lampe grillée", "Un dépassement de puissance"], ""),
+ q("Un va-et-vient fonctionne seulement dans certaines positions. Cause probable ?", ["Une navette coupée ou mal raccordée", "La lampe est HS", "Le disjoncteur est trop faible", "Le différentiel est type AC"], ""),
+ q("Télérupteur : aucun poussoir ne fonctionne, pas de « clac », 230 V aux bornes A1-A2 pendant l'appui. Cause ?", ["Bobine du télérupteur HS", "Poussoir défectueux", "Lampe grillée", "Neutre croisé"], ""),
+ q("Télérupteur : un seul des quatre poussoirs ne fonctionne pas. Cause ?", ["Ce poussoir (ou son câblage)", "La bobine", "Le contact du télérupteur", "Le disjoncteur"], ""),
+ q("Le chauffe-eau chauffe en marche forcée mais jamais en automatique. Cause ?", ["La commande heures creuses n'arrive pas au contacteur", "La résistance est coupée", "Le thermostat de sécurité", "Le disjoncteur 20 A"], ""),
+ q("230 V aux bornes du chauffe-eau, mais 0 A à la pince et l'eau reste froide. Que vérifier ?", ["Thermostat de sécurité déclenché ou résistance coupée (mesure hors tension)", "Le contacteur jour/nuit", "L'AGCP", "La pince de fuite"], ""),
+ q("Le différentiel saute chaque nuit vers 23 h 30 (début des heures creuses). Suspect n°1 ?", ["La résistance du chauffe-eau en défaut d'isolement", "Une lampe LED", "Le four", "La box internet"], ""),
+ q("Un disjoncteur 20 A déclenche alors que la pince mesure 9 A. Que conclure ?", ["Le disjoncteur est probablement défectueux : le remplacer à l'identique", "Il faut un 32 A", "C'est un court-circuit", "La prise de terre est mauvaise"], ""),
+ q("Une LED reste faiblement allumée interrupteur éteint. Que vérifier en premier ?", ["Que l'interrupteur coupe la phase (et pas le neutre) ou s'il a un voyant", "Le calibre du disjoncteur", "La prise de terre", "Le type du différentiel"], ""),
+ q("Le bouton test d'un ID ne le fait pas déclencher. Que faire ?", ["Le remplacer : il ne protège plus", "Rien, c'est normal", "Le réarmer plus fort", "Le passer en 300 mA"], ""),
+ q("Pour mesurer l'isolement d'un circuit, il faut :", ["Le consigner et débrancher les appareils électroniques", "Le laisser sous tension", "Brancher tous les appareils", "Ouvrir l'AGCP seulement, sans VAT"], ""),
+ q("Une prise est brunie et chaude. Cause la plus probable ?", ["Mauvais serrage (contact résistant qui chauffe)", "Différentiel trop sensible", "Prise de terre trop bonne", "Tension trop faible"], ""),
+ q("Le four affiche 0:00 qui clignote et ne chauffe pas après une coupure. Que faire ?", ["Régler l'horloge / sortir du mode programmation", "Changer la résistance", "Remplacer le disjoncteur", "Appeler Enedis"], ""),
+ q("Le bip de continuité retentit sur une borne. Cela prouve-t-il un bon contact ?", ["Non : lire la valeur en ohms, une borne desserrée peut biper et chauffer en charge", "Oui, toujours", "Seulement en 400 V", "Oui si le fil est rouge"], ""),
+
+ vf("Avant de démonter une prise, on consigne le circuit et on vérifie l'absence de tension.", true, ""),
+ vf("Si tout le logement est coupé, on commence par démonter les prises.", false, "La cause est en amont : AGCP, compteur, réseau."),
+ vf("On peut réarmer un disjoncteur plusieurs fois de suite pour voir si un court-circuit disparaît.", false, "Chaque réarmement sur court-circuit est dangereux et use l'appareil."),
+ vf("Un appareil qui fonctionne sur une autre prise est hors de cause.", true, "Le problème vient de la prise ou du circuit d'origine."),
+ vf("Plusieurs petits courants de fuite d'appareils électroniques peuvent faire déclencher un ID 30 mA.", true, ""),
+ vf("Un neutre croisé fait déclencher les ID même sans défaut d'isolement.", true, ""),
+ vf("Le testeur de prise à voyants mesure la valeur de la prise de terre.", false, "Il donne seulement une indication."),
+ vf("Remplacer un disjoncteur défectueux par un calibre supérieur règle le problème.", false, "À l'identique, sinon le câble n'est plus protégé."),
+ vf("Couper l'AGCP suffit toujours à supprimer toute tension, même avec des panneaux solaires.", false, "Les panneaux, batteries et onduleurs sont d'autres sources."),
+ vf("Une borne desserrée peut provoquer une panne intermittente et un échauffement.", true, ""),
+ vf("Si un ID déclenche avec tous les disjoncteurs ouverts, le défaut est sur un des circuits.", false, "Le défaut est en amont ou dans l'ID."),
+ vf("Après une réparation, on refait les essais de fonctionnement et de sécurité.", true, ""),
+
+ tr("Quand l'ID saute : on abaisse [tous] les disjoncteurs, on réarme l'[ID], puis on remonte les disjoncteurs [un par un].", ["aucun", "AGCP", "tous ensemble"], ""),
+ tr("Disjoncteur qui saute [immédiatement] = court-circuit ; après quelques [minutes] = surcharge ; [différentiel] qui saute = fuite à la terre.", ["jamais", "secondes", "parafoudre"], ""),
+ tr("Pour une fuite, la pince enserre la [phase] et le [neutre] ensemble ; pour un courant de charge, [un seul] conducteur.", ["terre", "trois"], ""),
+ tr("Neutre coupé : L-N = [0] V et N-PE ≈ [230] V à travers les appareils.", ["400", "12"], ""),
+ tr("Chauffe-eau en marche forcée OK mais pas en auto : la commande [heures creuses] n'arrive pas à la [bobine] du contacteur.", ["résistance", "LED"], ""),
+ tr("Avant de démonter, on [consigne] le circuit et on vérifie l'absence de tension avec un [VAT].", ["réarme", "tournevis testeur"], ""),
+
+ rel("Relie le symptôme au diagnostic", [["Disjoncteur saute dès le réarmement", "Court-circuit"], ["Disjoncteur saute après 10 min", "Surcharge"], ["ID saute à chaque pluie", "Isolement d'un circuit extérieur"], ["Deux ID sautent ensemble", "Neutre croisé"], ["Appareil qui pique", "Défaut d'isolement + PE coupé"], ["Test ID sans effet", "ID défectueux"]]),
+ rel("Relie la mesure au résultat attendu sur une prise saine", [["L-N", "230 V"], ["L-PE", "230 V"], ["N-PE", "≈ 0 V"], ["Isolement (hors tension)", "> 100 MΩ"], ["Continuité PE", "< 1 Ω"]]),
+ rel("Relie la panne de télérupteur à sa cause", [["Un seul poussoir sans effet", "Ce poussoir"], ["Pas de clac, 230 V à la bobine", "Bobine HS"], ["Pas de clac, 0 V à la bobine", "Commande / protection"], ["Clac mais pas de lumière", "Contact du télérupteur ou lampe"]]),
+
+ cw("Mots croisés : dépannage", [["HYPOTHESE", "Cause supposée à vérifier"], ["ISOLEMENT", "Se mesure sous 500 V continu"], ["SURCHARGE", "Trop d'appareils sur un circuit"], ["NAVETTE", "Fil coupé d'un va-et-vient capricieux"], ["FUITE", "Courant perdu vers la terre"], ["CONSIGNER", "Obligatoire avant de démonter"], ["THERMOSTAT", "De sécurité, sur le chauffe-eau"], ["PINCE", "Elle mesure sans couper"], ["ENEDIS", "À appeler en cas de panne du réseau"]]),
+
+ er("Le disjoncteur saute dès le réarmement : c'est une {surcharge|court-circuit}.", "Immédiat = court-circuit."),
+ er("Pour trouver le circuit qui fait sauter l'ID, on remonte les disjoncteurs {tous ensemble|un par un}.", ""),
+ er("Pour mesurer une fuite, la pince enserre {la phase seule|la phase et le neutre ensemble}.", ""),
+ er("Si l'appareil fonctionne sur une autre prise, le défaut vient {de l'appareil|de la prise ou du circuit d'origine}.", ""),
+ er("Un appareil qui pique signifie souvent que {le neutre|le conducteur de protection} est coupé.", ""),
+ er("Un disjoncteur défectueux se remplace par un calibre {supérieur|identique}.", ""),
+ er("Le test d'isolement se fait {sous tension|hors tension}.", ""),
+ er("Panne générale chez tous les voisins : on appelle {le Consuel|Enedis}.", ""),
+
+ ord("Remets dans l'ordre l'isolement d'un circuit qui fait sauter l'ID", ["Noter quand l'ID saute (réarmement, appareil, météo)", "Débrancher les appareils sensibles", "Abaisser tous les disjoncteurs sous cet ID", "Réarmer l'ID", "Remonter les disjoncteurs un par un", "Le circuit qui fait sauter l'ID est suspect : débrancher ses appareils et tester un par un", "Consigner et mesurer l'isolement du circuit ou de l'appareil fautif"]),
+ ord("Remets dans l'ordre la recherche d'un court-circuit", ["Ne pas réarmer en boucle", "Débrancher tous les appareils du circuit", "Réarmer une fois : s'il tient, rebrancher les appareils un par un", "S'il redéclenche : consigner le circuit", "Mesurer la résistance phase-neutre hors tension", "Rechercher le point du défaut (boîtes, prises, récepteurs fixes)", "Réparer, contrôler, remettre en service"]),
+ ord("Remets dans l'ordre l'arbre de départ", ["Écouter l'occupant et noter les circonstances", "Déterminer l'étendue : tout, une zone ou un appareil", "Regarder le tableau : AGCP, ID, disjoncteur déclenché ?", "Choisir l'arbre de diagnostic adapté", "Mesurer avec le bon instrument dans le bon état", "Conclure, réparer après consignation, vérifier"]),
+ tri("Mesure sous tension ou hors tension ?", { "Sous tension": ["Tension L-N à la prise", "Courant à la pince", "Fuite à la pince", "Test du bouton de l'ID", "Tension aux bornes de la bobine pendant l'appui"], "Hors tension (après consignation)": ["Continuité d'une navette", "Isolement d'un circuit", "Résistance du chauffe-eau", "Résistance phase-neutre d'un câble"] }),
+ tri("Court-circuit, surcharge ou fuite à la terre ?", { "Court-circuit": ["Disjoncteur saute instantanément", "Vis plantée dans un câble", "Phase et neutre en contact dans une boîte"], "Surcharge": ["Saute après plusieurs minutes", "Radiateur + four sur le même circuit de prises", "Pince : 24 A sur un 20 A"], "Fuite à la terre": ["L'ID saute", "Résistance de chauffe-eau percée", "Boîte extérieure pleine d'eau"] }),
+]
+});
+
 // ===== Générateurs d'exercices de calcul (infinis) =====
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -2627,6 +3150,66 @@ const GENS = {
  poids() { const m = pick([2, 5, 12, 25, 40]); return num(`Quel est le poids d'un touret de câble de ${m} kg (g = 9,8 N/kg) ?`, m * 9.8, 'N', 0.01, `P = m × g = ${m} × 9,8 = ${fr(m * 9.8, 1)} N.`); },
  moy() { const a = [ri(8, 16), ri(8, 16), ri(8, 16), ri(8, 16)]; const m = a.reduce((x, y) => x + y) / 4; return num(`Notes : ${a.join(' ; ')}. Moyenne ?`, m, '', 0.001, `(${a.join(' + ')}) / 4 = ${fr(m)}.`); },
 };
+
+// ===== Générateurs : tableau, NF C 15-100, dépannage =====
+const idNorm = x => [25, 40, 63].find(v => v >= x) || 80;
+Object.assign(GENS, {
+ idCal() { const a = pick([15, 30, 45, 60]); const r = idNorm(a); return q(`Règle de l'amont : l'AGCP est réglé à ${a} A. Quel calibre minimal pour les interrupteurs différentiels ?`, [r + ' A', ...[25, 40, 63, 80].filter(x => x !== r).slice(0, 3).map(x => x + ' A')], `In(ID) ≥ ${a} A → calibre normalisé ${r} A.`); },
+ idAval() {
+  const lib = [['Convecteurs séjour', 20, 1], ['Convecteurs chambres', 16, 1], ['Chauffe-eau', 20, 1], ['Prise VE', 20, 1], ['Plancher chauffant', 25, 1], ['Prises séjour', 20, .5], ['Prises chambres', 16, .5], ['Éclairage', 16, .5], ['Éclairage', 10, .5], ['Lave-linge', 20, .5], ['Four', 20, .5], ['Volets', 16, .5], ['VMC', 2, .5], ['Plaque', 32, .5]];
+  const n = ri(3, 6), set = shuf(lib).slice(0, n); const s = set.reduce((a, [, c, k]) => a + c * k, 0);
+  return num(`Règle de l'aval. Sous l'ID : ${set.map(([t, c]) => `${t} ${c} A`).join(', ')}. Intensité minimale de l'ID (avant choix du calibre normalisé) ?`, s, 'A', 0, `× 1 pour chauffage, chauffe-eau, VE ; × 0,5 pour les autres : ${set.map(([, c, k]) => `${c}×${String(k).replace('.', ',')}`).join(' + ')} = ${String(s).replace('.', ',')} A → ID ${idNorm(s)} A.`);
+ },
+ modules() { const r = ri(1, 4), t = r * 13; return num(`Coffret de ${r} rangée${r > 1 ? 's' : ''} de 13 modules (${t} modules). Combien de modules doivent rester libres au minimum (réserve de 20 %) ?`, Math.ceil(t * 0.2), 'modules', 0, `${t} × 0,2 = ${String(t * 0.2).replace('.', ',')} → on arrondit au-dessus : ${Math.ceil(t * 0.2)}.`); },
+ prisesPiece() {
+  const c = pick([() => { const s = ri(16, 45); return [`un séjour de ${s} m²`, s < 28 ? 5 : 7, s < 28 ? 'Séjour < 28 m² : 5 prises.' : 'Séjour ≥ 28 m² : 7 prises.']; }, () => { const s = ri(9, 30); return [`une chambre de ${s} m²`, 3, 'Chambre : 3 prises quelle que soit la surface.']; }, () => { const s = pick([3, 3.5, 4, 6, 8, 12]); return [`une cuisine de ${String(s).replace('.', ',')} m²`, s > 4 ? 6 : 3, s > 4 ? 'Cuisine > 4 m² : 6 prises dont 4 au-dessus du plan de travail.' : 'Cuisine ≤ 4 m² : 3 prises.']; }, () => { const s = pick([5, 7, 9]); return [`un bureau de ${s} m² (autre pièce)`, 1, 'Autre pièce > 4 m² : 1 prise.']; }, () => [`des WC de 1,5 m²`, 0, 'Les WC sont dispensés.'], () => [`l'ETEL (gaine technique)`, 2, "2 prises dans l'ETEL, sur un circuit dédié."]])();
+  return num(`Combien de prises de courant au minimum dans ${c[0]} (NF C 15-100, logement neuf) ?`, c[1], 'prises', 0, c[2]);
+ },
+ sdbVol() {
+  const it = pick([['une prise 2P+T standard', ['hors']], ['un interrupteur 230 V', ['hors']], ['un spot TBTS 12 V (transformateur hors volumes)', ['0', '1', '2', 'hors']], ['un luminaire 230 V classe II IPX4', ['2', 'hors']], ['un sèche-serviettes classe II IPX4', ['2', 'hors']], ['un chauffe-eau électrique', ['1', '2', 'hors']], ['une prise rasoir à transformateur de séparation', ['2', 'hors']], ['un lave-linge', ['hors']], ['un luminaire 230 V classe I', ['hors']]]);
+  const v = pick(['0', '1', '2', 'hors']), ok = it[1].includes(v), lab = v === 'hors' ? 'hors volume' : 'dans le volume ' + v;
+  return vf(`Salle de bains : on peut installer ${it[0]} ${lab}.`, ok, `Autorisé : ${it[1].map(x => x === 'hors' ? 'hors volume' : 'volume ' + x).join(', ')}.`);
+ },
+ conformite() {
+  const c = pick([
+   () => { const n = ri(6, 15); return [`Circuit prises en 2,5 mm² protégé par un disjoncteur 20 A avec ${n} prises.`, n <= 12, '12 prises max en 20 A / 2,5 mm².']; },
+   () => { const n = ri(4, 11); return [`Circuit prises en 1,5 mm² protégé par un disjoncteur 16 A avec ${n} prises.`, n <= 8, '8 prises max en 16 A / 1,5 mm².']; },
+   () => { const n = ri(5, 11); return [`Circuit éclairage 1,5 mm² / 16 A avec ${n} points lumineux.`, n <= 8, '8 points lumineux max par circuit.']; },
+   () => { const [s, cal] = pick([['6', 32], ['2,5', 32], ['4', 32], ['6', 40]]); return [`Plaque de cuisson monophasée : câble ${s} mm², disjoncteur ${cal} A.`, s === '6' && cal === 32, 'Plaque : 6 mm² / 32 A.']; },
+   () => { const n = ri(5, 11); return [`Un interrupteur différentiel 30 mA protège ${n} circuits.`, n <= 8, '8 circuits max par ID.']; },
+   () => { const n = ri(4, 9); return [`Circuit dédié aux prises du plan de travail de la cuisine : ${n} prises.`, n <= 6, '6 prises max sur ce circuit.']; },
+   () => { const cal = pick([2, 2, 10, 16]); return [`Circuit VMC protégé par un disjoncteur ${cal} A.`, cal === 2, 'VMC : circuit dédié protégé à 2 A.']; },
+   () => { const t = pick(['A', 'AC', 'F']); return [`Le lave-linge est protégé par un ID 30 mA de type ${t}.`, t !== 'AC', 'Lave-linge : type A (ou F).']; },
+   () => { const t = pick(['A', 'AC']); return [`La plaque de cuisson est protégée par un ID 30 mA de type ${t}.`, t === 'A', 'Plaque : type A.']; },
+   () => { const w = pick([3000, 4000, 4500, 5500]); return [`Circuit chauffage 2,5 mm² / 20 A alimentant ${w} W de convecteurs.`, w <= 4500, 'Jusqu\'à 4 500 W environ en 2,5 mm² / 20 A.']; },
+   () => { const [s, cal] = pick([['1,5', 16], ['1,5', 20], ['2,5', 20], ['2,5', 25]]); return [`Circuit en ${s} mm² protégé par un disjoncteur ${cal} A.`, (s === '1,5' && cal <= 16) || (s === '2,5' && cal <= 20), '1,5 mm² → 16 A max ; 2,5 mm² → 20 A max.']; },
+   () => { const a = pick(['le lave-linge et le lave-vaisselle', 'le four seul', 'le lave-vaisselle seul', 'le four et la plaque']); return [`Un circuit spécialisé 2,5 mm² / 20 A alimente ${a}.`, a.includes('seul'), 'Un seul appareil par circuit spécialisé.']; },
+   () => { const n = pick([1, 2, 3]); return [`Un logement T3 neuf possède ${n} interrupteur(s) différentiel(s) 30 mA, dont un type A.`, n >= 2, 'Au moins 2 ID dont 1 type A.']; },
+  ])();
+  return vf(`Conforme à la NF C 15-100 ? ${c[0]}`, c[1], c[2]);
+ },
+ diagGen() {
+  const app = pick(['le lave-linge', 'le four', 'la bouilloire', 'le radiateur d\'appoint', 'le congélateur', 'le sèche-linge']), room = pick(['la cuisine', 'le séjour', 'la chambre 2', 'le garage', 'la buanderie']);
+  const c = pick([
+   [`Le disjoncteur des prises de ${room} saute dès qu'on branche ${app}, et tient sans lui.`, "Court-circuit dans l'appareil", ["Surcharge du circuit", "Neutre croisé", "Défaut de la prise de terre"]],
+   [`L'interrupteur différentiel saute dès qu'on met en marche ${app}, mais pas avec les autres appareils.`, "Défaut d'isolement de l'appareil", ["Court-circuit sur le câble", "Surcharge", "ID défectueux"]],
+   [`Le disjoncteur des prises de ${room} saute au bout de 15 minutes quand ${app} et un radiateur d'appoint fonctionnent ensemble.`, "Surcharge du circuit", ["Court-circuit", "Défaut d'isolement", "Neutre croisé"]],
+   [`Les deux interrupteurs différentiels sautent ensemble dès qu'on allume l'éclairage de ${room}.`, "Neutre croisé entre deux rangées", ["Lampe grillée", "Surcharge", "Disjoncteur défectueux"]],
+   [`L'ID de la rangée 1 saute à chaque forte pluie ; le circuit concerné alimente l'éclairage extérieur.`, "Défaut d'isolement par humidité sur le circuit extérieur", ["Surcharge", "Dépassement de puissance", "Court-circuit dans le four"]],
+   [`Toutes les prises après la deuxième prise de ${room} sont coupées, aucun appareil de protection n'a déclenché.`, "Connexion desserrée ou coupée au point de repiquage", ["Court-circuit", "ID défectueux", "Panne du réseau"]],
+   [`Le disjoncteur du circuit de ${room} déclenche immédiatement au réarmement, tous les appareils débranchés.`, "Court-circuit sur le câble ou un récepteur fixe", ["Surcharge", "Appareil défectueux", "Linky en dépassement"]],
+   [`Tout le logement est coupé ; le compteur affiche un dépassement de puissance pendant que le four, ${app} et les convecteurs fonctionnent.`, "Dépassement de la puissance souscrite", ["Court-circuit général", "Panne du réseau", "Défaut d'isolement"]],
+   [`Le client sent un picotement en touchant ${app} ; aucun différentiel ne déclenche.`, "Défaut d'isolement de l'appareil avec conducteur de protection coupé", ["Surcharge", "Neutre croisé", "Électricité statique sans danger"]],
+   [`L'ID saute de temps en temps sans raison, il protège la box, la TV, deux ordinateurs, une console et l'éclairage LED de ${room}.`, "Fuites cumulées d'appareils électroniques", ["Court-circuit franc", "Surcharge", "Dépassement de puissance"]],
+   [`En appuyant sur le bouton test de l'ID, rien ne se passe.`, "ID défectueux à remplacer", ["Fonctionnement normal", "Surcharge", "Court-circuit"]],
+  ]);
+  return q(c[0] + ' Diagnostic le plus probable ?', [c[1], ...c[2]], '');
+ },
+ mesureGen() {
+  const c = pick([[230, 230, 0, 'Prise normale'], [0, 230, 230, 'Neutre coupé en amont'], [230, 0, 0, 'Conducteur de protection coupé ou absent'], [0, 0, 0, 'Phase coupée ou circuit non alimenté'], [230, 0, 230, 'Phase et neutre inversés à la prise']]);
+  return q(`Mesures à une prise (appareils branchés sur le circuit) : L-N = ${c[0]} V, L-PE = ${c[1]} V, N-PE = ${c[2]} V. Conclusion ?`, [c[3], ...['Prise normale', 'Neutre coupé en amont', 'Conducteur de protection coupé ou absent', 'Phase coupée ou circuit non alimenté', 'Phase et neutre inversés à la prise'].filter(x => x !== c[3]).sort(() => Math.random() - .5).slice(0, 3)], 'Sain : L-N 230, L-PE 230, N-PE ≈ 0.');
+ },
+});
 
 // ===== Symboles normalisés (dessinés en SVG, viewBox 0 0 120 80) =====
 const SYM = [
@@ -2865,6 +3448,741 @@ function checkWiring(circ, wires) {
  return errs;
 }
 
+// ===== Simulateur de dépannage : logement virtuel + pannes injectées =====
+const CLIENTS = ['Mme Martin', 'M. Bernard', 'Mme Petit', 'M. Durand', 'Mme Leroy', 'M. Moreau', 'Mme Girard', 'M. Fontaine', 'Mme Lambert', 'M. Rousseau', 'Mme Faure', 'M. Garnier', 'Mme Chevalier', 'M. Blanc', 'Mme Robin', 'M. Henry'];
+function mkHouse(kind, rnd = Math.random) {
+ const P = a => a[Math.floor(rnd() * a.length)];
+ const H = { kind, client: P(CLIENTS), ids: [], C: [], apps: {}, lamps: [] };
+ const cfg = { T2: [30, 6, 'Appartement T2'], T3: [45, 9, 'Appartement T3'], T5: [60, 12, 'Maison T5'] }[kind];
+ [H.agcp, H.kva, H.lab] = cfg;
+ const idc = H.agcp > 40 ? 63 : 40;
+ H.ids = [{ id: 'ID1', ty: 'AC', cal: idc }, { id: 'ID2', ty: 'A', cal: idc }, { id: 'ID3', ty: kind === 'T2' ? 'AC' : 'F', cal: idc }];
+ const C = (id, n, k, cal, s, idr, pts) => { const c = { id, n, k, cal, s, idr, pts: pts.map((p, i) => ({ ...p, i, c: id })) }; H.C.push(c); return c; };
+ const A = (key, n, w, c, p, o = {}) => { H.apps[key] = { key, n, w, c, p, el: 0, metal: 0, mot: 0, fixed: 0, on: 0, plug: 1, ...o }; };
+ const L = (c, p, n, cmd, nbp) => H.lamps.push({ c, p, n, cmd, nbp: nbp || 0, key: c + '-' + p });
+ // éclairage
+ C('C1', 'Éclairage séjour, entrée, couloir', 'ecl', 16, 1.5, 'ID1', [{ n: 'Plafonnier séjour', t: 'lampe' }, { n: 'Plafonnier couloir', t: 'lampe' }, { n: 'Plafonnier entrée', t: 'lampe' }]);
+ L('C1', 0, 'Plafonnier séjour', 'sa'); L('C1', 1, 'Plafonnier couloir', 'vv'); L('C1', 2, 'Plafonnier entrée', 'tl', 3);
+ if (kind !== 'T2') { C('C2', 'Éclairage chambres, salle de bains', 'ecl', 16, 1.5, 'ID2', [{ n: 'Plafonnier chambre 1', t: 'lampe' }, { n: 'Plafonnier chambre 2', t: 'lampe' }, { n: 'Applique salle de bains', t: 'lampe' }]); L('C2', 0, 'Plafonnier chambre 1', 'vv'); L('C2', 1, 'Plafonnier chambre 2', 'sa'); L('C2', 2, 'Applique salle de bains', 'sa'); }
+ else { C('C2', 'Éclairage chambre, salle de bains', 'ecl', 16, 1.5, 'ID2', [{ n: 'Plafonnier chambre', t: 'lampe' }, { n: 'Applique salle de bains', t: 'lampe' }]); L('C2', 0, 'Plafonnier chambre', 'vv'); L('C2', 1, 'Applique salle de bains', 'sa'); }
+ // prises
+ C('C3', 'Prises séjour', 'pr', 20, 2.5, 'ID1', ['Prise séjour 1 (près de l\'entrée)', 'Prise séjour 2', 'Prise séjour 3 (meuble TV)', 'Prise séjour 4', 'Prise séjour 5 (fenêtre)'].map(n => ({ n, t: 'prise' })));
+ A('box', 'Box internet', 15, 'C3', 2, { el: 1, on: 1 }); A('tv', 'Téléviseur', 120, 'C3', 2, { el: 1, on: 1 }); A('console', 'Console de jeux', 150, 'C3', 1, { el: 1 }); A('aspi', 'Aspirateur', 1600, 'C3', 3, { mot: 1 }); A('lampad', 'Lampadaire LED', 20, 'C3', 4, { el: 1, on: 1 });
+ const ch = kind === 'T2' ? ['Prise chambre 1', 'Prise chambre 2', 'Prise chambre 3'] : ['Prise chambre 1 n°1', 'Prise chambre 1 n°2', 'Prise chambre 1 n°3', 'Prise chambre 2 n°1', 'Prise chambre 2 n°2', 'Prise chambre 2 n°3'];
+ C('C4', 'Prises chambres', 'pr', 16, 1.5, 'ID2', ch.map(n => ({ n, t: 'prise' })));
+ A('ordi', 'Ordinateur', 200, 'C4', 0, { el: 1, on: 1 }); A('radapp', 'Radiateur d\'appoint', 2000, 'C4', 2, { metal: 1 }); A('fer', 'Fer à repasser', 2200, 'C4', 1, {}); A('charg', 'Chargeur de téléphone', 10, 'C4', ch.length - 1, { el: 1, on: 1 });
+ C('C5', 'Prises plan de travail cuisine', 'pr', 20, 2.5, 'ID3', ['Prise cuisine 1', 'Prise cuisine 2', 'Prise cuisine 3', 'Prise cuisine 4', 'Prise cuisine 5', 'Prise cuisine 6 (réfrigérateur)'].map(n => ({ n, t: 'prise' })));
+ A('bouil', 'Bouilloire', 2200, 'C5', 0, { metal: 1 }); A('grille', 'Grille-pain', 900, 'C5', 1, { metal: 1 }); A('micro', 'Micro-ondes', 1200, 'C5', 2, { el: 1, metal: 1 }); A('cafe', 'Cafetière', 1000, 'C5', 3, {}); A('frigo', 'Réfrigérateur', 150, 'C5', 5, { mot: 1, metal: 1, on: 1 });
+ C('C6', 'Lave-linge', 'spec', 20, 2.5, 'ID2', [{ n: 'Prise du lave-linge', t: 'prise' }]); A('ll', 'Lave-linge', 2200, 'C6', 0, { metal: 1, mot: 1, el: 1 });
+ if (kind !== 'T2') { C('C7', 'Lave-vaisselle', 'spec', 20, 2.5, 'ID3', [{ n: 'Prise du lave-vaisselle', t: 'prise' }]); A('lv', 'Lave-vaisselle', 2000, 'C7', 0, { metal: 1, mot: 1, el: 1 }); }
+ C('C8', 'Four', 'spec', 20, 2.5, 'ID3', [{ n: 'Prise du four', t: 'prise' }]); A('four', 'Four', 3000, 'C8', 0, { metal: 1, el: 1 });
+ C('C9', 'Plaque de cuisson', 'pl', 32, 6, 'ID2', [{ n: 'Boîte de connexion de la plaque', t: 'boite' }]); A('plaque', 'Plaque de cuisson', 7000, 'C9', 0, { metal: 1, el: 1, fixed: 1 });
+ C('C10', 'Chauffe-eau (via contacteur J/N)', 'ce', 20, 2.5, 'ID1', [{ n: 'Bornes du chauffe-eau', t: 'ce' }]); A('ce', 'Chauffe-eau 200 L', 2400, 'C10', 0, { metal: 1, fixed: 1, on: 1 });
+ C('C11', 'Convecteurs', 'chauf', 20, 2.5, 'ID1', [{ n: 'Convecteur séjour', t: 'conv' }, { n: 'Convecteur chambre', t: 'conv' }]); A('conv1', 'Convecteur séjour', 1500, 'C11', 0, { metal: 1, fixed: 1, on: 1 }); A('conv2', 'Convecteur chambre', 1000, 'C11', 1, { metal: 1, fixed: 1, on: 1 });
+ C('C12', 'VMC', 'vmc', 2, 1.5, 'ID3', [{ n: 'Caisson VMC', t: 'boite' }]); A('vmc', 'VMC', 30, 'C12', 0, { mot: 1, fixed: 1, on: 1 });
+ C('C13', 'Prises salle de bains et couloir', 'pr', 20, 2.5, 'ID3', [{ n: 'Prise salle de bains', t: 'prise' }, { n: 'Prise couloir', t: 'prise' }]); A('seche', 'Sèche-cheveux', 1800, 'C13', 0, {});
+ if (kind === 'T5') {
+  C('C14', 'Extérieur : éclairage et prise de terrasse', 'ext', 16, 1.5, 'ID1', [{ n: 'Hublot de terrasse', t: 'lampe' }, { n: 'Applique du jardin', t: 'lampe' }, { n: 'Prise extérieure étanche', t: 'prise' }]);
+  L('C14', 0, 'Hublot de terrasse', 'sa'); L('C14', 1, 'Applique du jardin', 'sa'); A('tondeuse', 'Tondeuse électrique', 1200, 'C14', 2, { mot: 1 });
+  C('C15', 'Prises garage', 'pr', 20, 2.5, 'ID2', [{ n: 'Prise garage 1', t: 'prise' }, { n: 'Prise garage 2 (congélateur)', t: 'prise' }, { n: 'Prise établi', t: 'prise' }]);
+  A('congel', 'Congélateur', 150, 'C15', 1, { mot: 1, metal: 1, el: 1, on: 1 }); A('perceuse', 'Perceuse', 800, 'C15', 2, { mot: 1 });
+  H.ids[0].cal = 63;
+ }
+ return H;
+}
+const lampOf = (H, c, p) => H.lamps.find(l => l.c === c && l.p === p);
+const circ = (H, id) => H.C.find(c => c.id === id);
+const cLab = (H, id) => `${id} « ${circ(H, id).n} »`;
+
+// ---------- Catalogue des pannes ----------
+const TRAPS = ["Remplacer le disjoncteur par un calibre supérieur", "Réarmer jusqu'à ce que ça tienne", "Remplacer l'ID 30 mA par un 300 mA moins sensible", "Débrancher le conducteur de terre de l'appareil"];
+const FAULTS = [
+ { k: 'cc_cable', fam: 'Disjoncteur', name: "Court-circuit sur le câble du circuit", fix: "Consigner, localiser le point du court-circuit (boîte, vis dans le câble), remplacer la portion de câble, contrôler l'isolement",
+   cand: H => H.C.filter(c => ['pr', 'ecl'].includes(c.k)).map(c => ({ c: c.id })),
+   where: (H, t) => `Câble / boîtes du circuit ${cLab(H, t.c)}`,
+   call: (H, t) => `Depuis ce matin, le disjoncteur ${t.c} (${circ(H, t.c).n.toLowerCase()}) a sauté et il re-saute dès qu'on le remonte.`,
+   ask: { quand: "Ce matin, juste après que mon fils a fixé une plinthe dans la pièce.", quoi: "Rien de spécial, il n'y avait rien d'allumé sur ce circuit.", travaux: "Oui ! Hier on a posé des plinthes et vissé une étagère.", meteo: "Il fait beau." },
+   clue: "Une vis de fixation de plinthe a traversé le câble : phase et neutre se touchent dans la gaine.",
+   expert: (H, t) => [`Constater que ${t.c} est déclenché et questionner : des travaux récents (vis, perçage).`, "Ne pas réarmer en boucle : une seule tentative, appareils débranchés.", `Ça redéclenche à vide → défaut sur le câble : consigner ${t.c}, VAT.`, "Mesurer la résistance phase-neutre hors tension : ≈ 0 Ω = court-circuit.", "Inspecter le parcours et les boîtes → vis dans le câble.", "Remplacer la portion abîmée, contrôler l'isolement, remettre en service."] },
+ { k: 'cc_app', fam: 'Disjoncteur', name: "Court-circuit dans l'appareil", fix: "Débrancher et mettre l'appareil hors service (réparation ou remplacement), remettre le circuit en service",
+   cand: H => Object.values(H.apps).filter(a => !a.fixed && ['C3', 'C4', 'C5', 'C13', 'C15', 'C14', 'C8', 'C6', 'C7'].includes(a.c)).map(a => ({ a: a.key, c: a.c })),
+   where: (H, t) => `${H.apps[t.a].n} (sur ${t.c})`,
+   setup: (st, t) => { st.apps[t.a].on = 1; },
+   call: (H, t) => `Le disjoncteur ${t.c} a sauté d'un coup avec un « clac » quand j'ai allumé ${H.apps[t.a].n.toLowerCase()}.`,
+   ask: { quand: "Il y a une heure, au moment où j'ai allumé l'appareil.", quoi: (H, t) => `J'ai mis en marche ${H.apps[t.a].n.toLowerCase()}.`, travaux: "Non, aucun travaux.", meteo: "Rien de particulier." },
+   clue: "Le cordon de l'appareil est écrasé et noirci près de la fiche.",
+   expert: (H, t) => ["Observer : le disjoncteur a déclenché instantanément → court-circuit probable.", `Débrancher ${H.apps[t.a].n.toLowerCase()}, réarmer une fois : le circuit tient.`, "Remettre l'appareil en marche (ou l'essayer ailleurs) : déclenchement immédiat → appareil en cause.", "Laisser l'appareil débranché et conseiller réparation ou remplacement."] },
+ { k: 'surch', fam: 'Disjoncteur', name: "Surcharge du circuit", fix: "Répartir les appareils sur d'autres circuits ou créer un circuit supplémentaire, sans changer le calibre",
+   cand: H => H.C.filter(c => c.k === 'pr' && Object.values(H.apps).filter(a => a.c === c.id).reduce((s, a) => s + a.w, 0) > c.cal * 230 * 1.13).map(c => ({ c: c.id })),
+   where: (H, t) => `Circuit ${cLab(H, t.c)} (trop d'appareils puissants)`,
+   setup: (st, t, H) => { for (const a of Object.values(H.apps)) if (a.c === t.c && a.w >= 600) st.apps[a.key].on = 1; },
+   call: (H, t) => `Le disjoncteur ${t.c} saute régulièrement, toujours au bout d'un moment, pas tout de suite.`,
+   ask: { quand: "Ça tient 10 ou 15 minutes, puis ça saute.", quoi: (H, t) => `J'utilisais ${Object.values(H.apps).filter(a => a.c === t.c && a.w >= 600).map(a => a.n.toLowerCase()).join(', ')} en même temps.`, travaux: "Non.", meteo: "Il fait froid, alors on se chauffe un peu plus." },
+   clue: "Rien d'anormal visuellement : bornes propres, câble en bon état.",
+   expert: (H, t) => ["Noter que le déclenchement est différé (quelques minutes) → surcharge probable.", `Mesurer à la pince le courant de ${t.c} avec les appareils habituels : il dépasse le calibre de ${circ(H, t.c).cal} A.`, "Vérifier qu'il n'y a pas d'échauffement anormal aux bornes.", "Conseiller de répartir les appareils ou créer un circuit ; ne jamais augmenter le calibre (section du câble)."] },
+ { k: 'disj_faible', fam: 'Disjoncteur', name: "Disjoncteur divisionnaire défectueux (déclenche sous son calibre)", fix: "Remplacer le disjoncteur à l'identique (même calibre, même courbe)",
+   cand: H => H.C.filter(c => c.k === 'pr' && Object.values(H.apps).some(a => a.c === c.id && a.w / 230 > c.cal * 0.4 && a.w / 230 < c.cal)).map(c => ({ c: c.id })),
+   where: (H, t) => `Disjoncteur ${t.c} au tableau`,
+   setup: (st, t, H) => { const a = Object.values(H.apps).find(a => a.c === t.c && a.w / 230 > circ(H, t.c).cal * 0.4); st.apps[a.key].on = 1; },
+   call: (H, t) => `Le disjoncteur ${t.c} saute alors qu'il n'y a presque rien de branché dessus.`,
+   ask: { quand: "Depuis quelques semaines, de plus en plus souvent.", quoi: "Juste un appareil en marche, rien d'autre.", travaux: "Non, mais le tableau a plus de 20 ans.", meteo: "Rien à voir." },
+   clue: "Le disjoncteur est ancien, son levier est mou ; ses bornes sont propres.",
+   expert: (H, t) => ["Observer : déclenchement différé avec peu d'appareils.", `Mesurer à la pince : le courant est nettement inférieur à ${circ(H, t.c).cal} A au moment du déclenchement.`, "Vérifier qu'il n'y a pas d'échauffement ni de défaut sur le circuit.", "Conclure à un disjoncteur fatigué : le remplacer à l'identique après consignation."] },
+ { k: 'fuite_app', fam: 'Différentiel', name: "Défaut d'isolement d'un appareil (fuite à la terre)", fix: "Débrancher l'appareil, le faire réparer (isolement mesuré trop faible) ; le circuit peut être remis en service",
+   cand: H => Object.values(H.apps).filter(a => a.metal && !a.fixed).map(a => ({ a: a.key, c: a.c })),
+   where: (H, t) => `${H.apps[t.a].n} (sur ${t.c})`,
+   setup: (st, t) => { st.apps[t.a].on = 1; },
+   call: (H, t) => `L'interrupteur différentiel ${circ(H, t.c).idr} saute dès que je mets en route ${H.apps[t.a].n.toLowerCase()}.`,
+   ask: { quand: "À chaque fois que je l'allume, depuis deux jours.", quoi: (H, t) => `J'ai mis en route ${H.apps[t.a].n.toLowerCase()}.`, travaux: "Non.", meteo: "Il fait sec." },
+   clue: "L'appareil ne montre rien de visible de l'extérieur.",
+   expert: (H, t) => [`Constater que ${circ(H, t.c).idr} est déclenché.`, `Méthode d'isolement : abaisser les disjoncteurs de la rangée, réarmer ${circ(H, t.c).idr}, remonter un par un → ${t.c} est suspect.`, `Sur ${t.c}, débrancher les appareils un par un : sans ${H.apps[t.a].n.toLowerCase()}, plus de déclenchement.`, "Mesurer l'isolement de l'appareil débranché : bien en dessous de 0,5 MΩ.", "Laisser l'appareil débranché et conseiller la réparation."] },
+ { k: 'fuite_ext', fam: 'Différentiel', name: "Défaut d'isolement par humidité sur le circuit extérieur", fix: "Consigner, assécher et remplacer la boîte/le luminaire par du matériel IP adapté (presse-étoupe), contrôler l'isolement",
+   cand: H => H.C.filter(c => c.k === 'ext').map(c => ({ c: c.id })),
+   where: (H, t) => `Boîte de dérivation / hublot extérieur du circuit ${t.c}`,
+   setup: st => { st.rain = 1; },
+   call: (H, t) => `L'interrupteur différentiel ${circ(H, t.c).idr} saute à chaque fois qu'il pleut fort.`,
+   ask: { quand: "Seulement les jours de pluie, depuis cet automne.", quoi: "Rien de spécial, ça saute tout seul.", travaux: "On a refait la terrasse cet été, le hublot a été déplacé.", meteo: "Il pleut depuis ce matin." },
+   clue: "De l'eau stagne dans la boîte de dérivation du hublot de terrasse : le presse-étoupe n'a pas été remis.",
+   expert: (H, t) => ["Questionner : déclenchements liés à la pluie.", `Isoler par élimination : ${t.c} fait déclencher l'ID.`, `Consigner ${t.c}, VAT, mesurer l'isolement : très faible.`, "Inspecter le matériel extérieur : boîte pleine d'eau.", "Remplacer par du matériel IP adapté avec presse-étoupe, re-mesurer l'isolement."] },
+ { k: 'ncross', fam: 'Différentiel', name: "Neutre croisé : le neutre revient par une autre rangée", fix: "Consigner le tableau et raccorder le neutre du circuit sur le peigne de sa propre rangée (même ID que la phase)",
+   cand: H => H.C.filter(c => ['ecl', 'pr'].includes(c.k)).map(c => ({ c: c.id, o: H.ids.find(i => i.id !== c.idr).id })),
+   where: (H, t) => `Raccordement du neutre de ${t.c} au tableau`,
+   setup: (st, t, H) => { const a = Object.values(H.apps).find(a => a.c === t.c); if (a) st.apps[a.key].on = 1; const l = H.lamps.find(l => l.c === t.c); if (l) st.lamps[l.key] = l.cmd === 'vv' ? [1, 1] : 1; if (l && l.cmd === 'tl') st.tl[l.key] = 1; },
+   call: (H, t) => `Depuis le changement d'un disjoncteur, deux différentiels sautent en même temps quand on utilise ${circ(H, t.c).n.toLowerCase()}.`,
+   ask: { quand: "Depuis qu'un voisin bricoleur a remplacé un disjoncteur dans le tableau.", quoi: "On allume, et les deux rangées sautent ensemble.", travaux: "Oui, on a remplacé le disjoncteur la semaine dernière.", meteo: "Aucun lien." },
+   clue: "Le neutre bleu du circuit est raccordé sur le peigne de l'autre rangée.",
+   expert: (H, t) => ["Constater que deux ID déclenchent ensemble → pas une fuite classique.", `Isoler : ${t.c} provoque le déclenchement dès qu'il y a une charge.`, `Mesurer l'isolement de ${t.c} : bon (> 100 MΩ) → ce n'est pas une fuite.`, "Consigner tout le tableau, VAT, inspecter le raccordement : neutre sur la mauvaise rangée.", "Raccorder phase et neutre sous le même ID, vérifier, remettre en service."] },
+ { k: 'npe', fam: 'Différentiel', name: "Liaison neutre-terre en aval de l'ID (neutre en contact avec le PE)", fix: "Consigner, séparer et isoler correctement le neutre et le PE dans la boîte, contrôler l'isolement N-PE",
+   cand: H => H.C.filter(c => c.k === 'pr').map(c => ({ c: c.id })),
+   where: (H, t) => `Boîte de dérivation du circuit ${t.c}`,
+   setup: (st, t, H) => { const a = Object.values(H.apps).find(a => a.c === t.c); if (a) st.apps[a.key].on = 1; },
+   call: (H, t) => `L'interrupteur différentiel ${circ(H, t.c).idr} saute dès qu'on branche n'importe quoi sur ${circ(H, t.c).n.toLowerCase()}.`,
+   ask: { quand: "Depuis qu'on a ajouté une prise la semaine dernière.", quoi: "N'importe quel appareil, même une petite lampe.", travaux: "Oui, un ami a ajouté une prise en repiquant dans une boîte.", meteo: "Aucun lien." },
+   clue: "Dans la boîte de dérivation, le neutre dénudé touche la borne de terre.",
+   expert: (H, t) => ["Constater : l'ID saute avec n'importe quel appareil sur ce circuit.", `Isoler : ${t.c} fait déclencher l'ID dès qu'un courant circule.`, `Consigner ${t.c}, VAT, mesurer l'isolement entre neutre et terre : ≈ 0 → contact N-PE.`, "Inspecter la boîte modifiée récemment : neutre contre la terre.", "Refaire les connexions, re-mesurer, remettre en service."] },
+ { k: 'cumul', fam: 'Différentiel', name: "Fuites cumulées d'appareils électroniques sur un même ID", fix: "Répartir les circuits d'appareils électroniques sur plusieurs ID (et choisir un type adapté, A ou F)",
+   cand: H => H.ids.filter(i => Object.values(H.apps).filter(a => a.el && a.w < 400 && circ(H, a.c).idr === i.id).length >= 4).map(i => ({ i: i.id })),
+   where: (H, t) => `Ensemble des circuits sous ${t.i}`,
+   setup: (st, t, H) => { for (const a of Object.values(H.apps)) if (a.el && circ(H, a.c).idr === t.i && a.w < 400) st.apps[a.key].on = 1; },
+   call: (H, t) => `L'interrupteur différentiel ${t.i} saute de temps en temps, sans raison apparente, souvent le soir.`,
+   ask: { quand: "Au hasard, plutôt le soir quand toute la famille est là.", quoi: "La télé, la box, les ordinateurs, la console… tout tourne.", travaux: "Non, mais on a acheté plusieurs appareils récemment.", meteo: "Aucun lien." },
+   clue: "Aucune anomalie visible.",
+   expert: (H, t) => ["Noter : déclenchements aléatoires, aucun appareil seul n'est en cause.", `Mesurer à la pince de fuite chaque circuit de ${t.i} : plusieurs mA sur chacun.`, "Additionner : la fuite totale approche 30 mA.", "Proposer de répartir les circuits sur plusieurs ID et un type adapté (A/F)."] },
+ { k: 'id_hs', fam: 'Différentiel', name: "Interrupteur différentiel défectueux (ne déclenche plus)", fix: "Remplacer l'interrupteur différentiel par un modèle identique (calibre, type, 30 mA) après consignation",
+   cand: H => H.ids.map(i => ({ i: i.id })),
+   where: (H, t) => `Interrupteur différentiel ${t.i}`,
+   call: (H, t) => `En faisant l'essai mensuel, le bouton « Test » de ${t.i} ne fait rien du tout. Est-ce grave ?`,
+   ask: { quand: "Je viens de m'en apercevoir en testant.", quoi: "J'ai appuyé sur le bouton T comme indiqué sur la notice.", travaux: "Non. Le tableau a une quinzaine d'années.", meteo: "Aucun lien." },
+   clue: "L'ID ne présente pas de trace visible.",
+   expert: (H, t) => [`Appuyer sur le bouton test de ${t.i} : aucun déclenchement.`, "Confirmer au contrôleur de différentiel : pas de déclenchement à 30 mA.", "Expliquer au client : les personnes ne sont plus protégées sur cette rangée.", "Consigner et remplacer l'ID à l'identique, refaire le test."] },
+ { k: 'id_amont', fam: 'Différentiel', name: "Défaut dans l'ID ou en amont (déclenche à vide)", fix: "Arrêter : consigner le tableau et faire intervenir un professionnel habilité sur le tableau (remplacement de l'ID / recherche en amont)",
+   cand: H => H.ids.map(i => ({ i: i.id })),
+   where: (H, t) => `Interrupteur différentiel ${t.i} ou son alimentation`,
+   call: (H, t) => `L'interrupteur différentiel ${t.i} saute et je n'arrive plus du tout à le remonter.`,
+   ask: { quand: "Depuis l'orage de cette nuit.", quoi: "Rien, il a sauté pendant la nuit.", travaux: "Non.", meteo: "Gros orage cette nuit." },
+   clue: "L'ID présente une légère trace de chauffe sur sa borne d'arrivée.",
+   expert: (H, t) => [`Abaisser tous les disjoncteurs sous ${t.i}.`, `Réarmer ${t.i} : il déclenche quand même, à vide.`, "Conclure : défaut en amont ou dans l'ID → ne pas insister.", "Consigner le tableau et faire intervenir une personne habilitée pour remplacer l'ID ou chercher en amont."] },
+ { k: 'open_N', fam: 'Prises', name: "Neutre desserré ou coupé à une borne de repiquage", fix: "Consigner, refaire la connexion du neutre au point de repiquage (borne, embout, serrage), vérifier les prises suivantes",
+   cand: H => H.C.filter(c => c.k === 'pr' && c.pts.length >= 3).flatMap(c => c.pts.slice(1).map(p => ({ c: c.id, p: p.i }))),
+   where: (H, t) => `Connexion entre ${circ(H, t.c).pts[t.p - 1].n} et ${circ(H, t.c).pts[t.p].n}`,
+   call: (H, t) => `Une partie des prises de ${circ(H, t.c).n.toLowerCase()} ne marche plus, mais rien n'a sauté au tableau.`,
+   ask: { quand: "Depuis hier soir.", quoi: "J'ai passé l'aspirateur et bougé un meuble contre le mur.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "Le conducteur bleu est sorti de la borne de repiquage : il n'était pas serré.",
+   expert: (H, t) => ["Faire le tour des prises du circuit : trouver la dernière qui marche et la première qui ne marche pas.", `Mesurer à ${circ(H, t.c).pts[t.p].n} : L-N = 0 V, L-PE = 230 V, N-PE ≈ 230 V (avec des appareils branchés) → neutre coupé.`, `Consigner ${t.c}, VAT, ouvrir les prises au premier point commun.`, "Refaire la connexion du neutre, vérifier le serrage des autres bornes, remettre en service."] },
+ { k: 'open_L', fam: 'Prises', name: "Phase desserrée ou coupée à une borne de repiquage", fix: "Consigner, refaire la connexion de la phase au point de repiquage, vérifier les prises suivantes",
+   cand: H => H.C.filter(c => c.k === 'pr' && c.pts.length >= 3).flatMap(c => c.pts.slice(1).map(p => ({ c: c.id, p: p.i }))),
+   where: (H, t) => `Connexion entre ${circ(H, t.c).pts[t.p - 1].n} et ${circ(H, t.c).pts[t.p].n}`,
+   call: (H, t) => `Plusieurs prises de ${circ(H, t.c).n.toLowerCase()} ne fonctionnent plus, le disjoncteur est pourtant enclenché.`,
+   ask: { quand: "Depuis ce matin.", quoi: "On a remplacé une prise nous-mêmes hier.", travaux: "Oui, j'ai changé une prise abîmée.", meteo: "Aucun lien." },
+   clue: "Le conducteur de phase est mal enfoncé dans la borne automatique : il est sorti.",
+   expert: (H, t) => ["Repérer la dernière prise qui marche et la première qui ne marche pas.", `Mesurer à ${circ(H, t.c).pts[t.p].n} : L-N = 0 V, L-PE = 0 V → phase absente.`, `Consigner ${t.c}, VAT, ouvrir la prise remplacée.`, "Refaire la connexion de la phase, remettre en service."] },
+ { k: 'borne', fam: 'Prises', name: "Mauvais serrage : borne qui chauffe (contact intermittent)", fix: "Consigner, remplacer la prise, couper la partie noircie des conducteurs et refaire les connexions avec un serrage correct",
+   cand: H => H.C.filter(c => c.k === 'pr').flatMap(c => c.pts.filter(p => Object.values(H.apps).some(a => a.c === c.id && a.p === p.i && a.w >= 600)).map(p => ({ c: c.id, p: p.i }))),
+   where: (H, t) => `${circ(H, t.c).pts[t.p].n}`,
+   setup: (st, t, H) => { const a = Object.values(H.apps).find(a => a.c === t.c && a.p === t.p && a.w >= 600); st.apps[a.key].on = 1; },
+   call: (H, t) => `${circ(H, t.c).pts[t.p].n} marche une fois sur deux, et ça sent un peu le brûlé.`,
+   ask: { quand: "Ça coupe et ça revient, depuis une semaine.", quoi: (H, t) => `J'y branche ${Object.values(H.apps).find(a => a.c === t.c && a.p === t.p && a.w >= 600).n.toLowerCase()} tous les jours.`, travaux: "Non.", meteo: "Aucun lien." },
+   clue: "La borne de phase est brunie, le plastique a fondu par endroits, le fil est noirci sur 1 cm.",
+   expert: (H, t) => ["Observer et sentir : la prise est tiède, odeur de brûlé.", "Mesurer sous tension : la tension varie (contact intermittent).", `Consigner ${t.c}, VAT, ouvrir la prise : borne brunie.`, "Remplacer la prise, couper la partie abîmée du conducteur, resserrer au bon couple."] },
+ { k: 'pique', fam: 'Prises', name: "Appareil en défaut d'isolement avec conducteur de protection coupé", fix: "Danger immédiat : débrancher l'appareil, consigner, rétablir la continuité du PE à la prise, faire réparer l'appareil, tester l'ID",
+   cand: H => Object.values(H.apps).filter(a => a.metal && !a.fixed && circ(H, a.c).k !== 'ext').map(a => ({ a: a.key, c: a.c, p: a.p })),
+   where: (H, t) => `${H.apps[t.a].n} et le PE de ${circ(H, t.c).pts[t.p].n}`,
+   setup: (st, t) => { st.apps[t.a].on = 1; },
+   call: (H, t) => `Quand je touche ${H.apps[t.a].n.toLowerCase()}, je sens des picotements dans les doigts ! Rien ne saute au tableau.`,
+   ask: { quand: "Depuis quelques jours, surtout quand j'ai les mains humides.", quoi: "Je touche simplement la carcasse.", travaux: "On a changé la prise derrière l'appareil le mois dernier.", meteo: "Aucun lien." },
+   clue: "Le conducteur vert-jaune n'est pas raccordé sur la borne de terre de la prise.",
+   expert: (H, t) => ["Danger : faire débrancher l'appareil immédiatement, ne plus le toucher.", `Mesurer à la prise : L-PE instable / ≈ 0 V et N-PE ≈ 0 V → PE absent.`, `Consigner ${t.c}, VAT, mesurer la continuité du PE jusqu'à la prise : OL.`, "Mesurer l'isolement de l'appareil débranché : trop faible.", "Rétablir le PE, faire réparer l'appareil, tester l'ID."] },
+ { k: 'lampe', fam: 'Éclairage', name: "Lampe hors service", fix: "Remplacer la lampe par une lampe compatible (culot, puissance, dimmable si besoin)",
+   cand: H => H.lamps.map(l => ({ c: l.c, p: l.p })),
+   where: (H, t) => lampOf(H, t.c, t.p).n,
+   call: (H, t) => `${lampOf(H, t.c, t.p).n} ne s'allume plus. Les autres lumières marchent.`,
+   ask: { quand: "Depuis hier soir, elle a fait « pop ».", quoi: "J'ai juste allumé.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "La lampe est noircie à l'intérieur.",
+   expert: (H, t) => ["Vérifier que le reste du circuit fonctionne : oui.", "Commande fermée, mesurer à la douille : 230 V présents.", "Essayer une lampe neuve compatible : ça s'allume."] },
+ { k: 'inter', fam: 'Éclairage', name: "Interrupteur défectueux", fix: "Consigner et remplacer l'interrupteur",
+   cand: H => H.lamps.filter(l => l.cmd === 'sa').map(l => ({ c: l.c, p: l.p })),
+   where: (H, t) => `Interrupteur de « ${lampOf(H, t.c, t.p).n} »`,
+   call: (H, t) => `L'interrupteur de ${lampOf(H, t.c, t.p).n.toLowerCase()} ne fait plus rien, et j'ai déjà changé l'ampoule.`,
+   ask: { quand: "Depuis deux jours, le bouton fait un bruit bizarre.", quoi: "J'ai appuyé un peu fort.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "Le mécanisme de l'interrupteur est cassé : le contact ne se ferme plus.",
+   expert: (H, t) => ["Constater : lampe neuve, toujours rien ; le reste du circuit marche.", "Mesurer à l'entrée de l'interrupteur : 230 V (phase présente).", "Interrupteur fermé, mesurer en sortie (retour) : 0 V → interrupteur HS.", "Consigner, remplacer l'interrupteur, essayer."] },
+ { k: 'vvnav', fam: 'Éclairage', name: "Navette de va-et-vient coupée ou mal raccordée", fix: "Consigner, refaire la connexion de la navette (ou la remplacer), essayer toutes les combinaisons",
+   cand: H => H.lamps.filter(l => l.cmd === 'vv').map(l => ({ c: l.c, p: l.p })),
+   where: (H, t) => `Navette du va-et-vient de « ${lampOf(H, t.c, t.p).n} »`,
+   call: (H, t) => `${lampOf(H, t.c, t.p).n} ne s'allume que de temps en temps, selon les interrupteurs qu'on touche.`,
+   ask: { quand: "Depuis qu'on a repeint et démonté les plaques des interrupteurs.", quoi: "On appuie sur un interrupteur, puis l'autre… ça marche une fois sur deux.", travaux: "On a repeint le couloir.", meteo: "Aucun lien." },
+   clue: "Une navette est sortie de sa borne sur l'un des va-et-vient.",
+   expert: (H, t) => ["Essayer les 4 combinaisons des deux interrupteurs : la lampe ne s'allume que dans une seule.", "Conclure à une navette coupée (un seul chemin fonctionne).", "Consigner, VAT, contrôler la continuité de chaque navette : l'une est OL.", "Refaire la connexion, essayer toutes les positions."] },
+ { k: 'tlbob', fam: 'Éclairage', name: "Bobine du télérupteur hors service", fix: "Consigner et remplacer le télérupteur",
+   cand: H => H.lamps.filter(l => l.cmd === 'tl').map(l => ({ c: l.c, p: l.p })),
+   where: (H, t) => `Télérupteur de « ${lampOf(H, t.c, t.p).n} » (au tableau)`,
+   call: (H, t) => `${lampOf(H, t.c, t.p).n} ne s'allume plus avec aucun des boutons.`,
+   ask: { quand: "Depuis ce matin.", quoi: "On appuie sur les boutons, rien ne se passe.", travaux: "Non.", meteo: "Orage hier." },
+   clue: "Aucun signe visible sur le télérupteur.",
+   expert: (H, t) => ["Appuyer sur chaque poussoir : aucun « clac » au tableau.", "Mesurer aux bornes A1-A2 pendant un appui : 230 V → la commande arrive.", "Consigner, mesurer la résistance de la bobine : OL → bobine coupée.", "Remplacer le télérupteur."] },
+ { k: 'tlbp', fam: 'Éclairage', name: "Un bouton poussoir défectueux", fix: "Consigner et remplacer le poussoir défectueux",
+   cand: H => H.lamps.filter(l => l.cmd === 'tl').flatMap(l => [0, 1, 2].map(b => ({ c: l.c, p: l.p, b }))),
+   where: (H, t) => `Poussoir n°${t.b + 1} de « ${lampOf(H, t.c, t.p).n} »`,
+   call: (H, t) => `Pour ${lampOf(H, t.c, t.p).n.toLowerCase()}, un des boutons ne marche plus, les autres oui.`,
+   ask: { quand: "Depuis une semaine.", quoi: "Le bouton reste parfois enfoncé.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "Le mécanisme du poussoir est bloqué, le contact ne se ferme plus.",
+   expert: (H, t) => ["Essayer chaque poussoir : un seul ne commande pas le télérupteur.", "La bobine fonctionne avec les autres → bobine et contact hors de cause.", "Consigner, contrôler la continuité du poussoir appuyé : OL.", "Remplacer le poussoir."] },
+ { k: 'tlcont', fam: 'Éclairage', name: "Contact du télérupteur défectueux", fix: "Consigner et remplacer le télérupteur",
+   cand: H => H.lamps.filter(l => l.cmd === 'tl').map(l => ({ c: l.c, p: l.p })),
+   where: (H, t) => `Télérupteur de « ${lampOf(H, t.c, t.p).n} » (au tableau)`,
+   call: (H, t) => `On entend bien le « clac » dans le tableau, mais ${lampOf(H, t.c, t.p).n.toLowerCase()} ne s'allume pas.`,
+   ask: { quand: "Depuis hier.", quoi: "On appuie sur les boutons normalement.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "Le télérupteur est très chaud au toucher (contact charbonné).",
+   expert: (H, t) => ["Appuyer : le télérupteur claque → poussoirs et bobine OK.", "Mesurer à la sortie du contact du télérupteur : 0 V alors qu'il a basculé.", "Essayer une lampe neuve : rien → le contact est en cause.", "Consigner et remplacer le télérupteur."] },
+ { k: 'cehc', fam: 'Chauffe-eau et cuisson', name: "Commande heures creuses absente (le contacteur n'est pas piloté)", fix: "Vérifier et rétablir la liaison de commande compteur → contacteur (contact heures creuses, fil, protection de la commande) ; l'appareil n'est pas en cause",
+   cand: H => [{ c: 'C10' }],
+   where: () => "Liaison de commande heures creuses du contacteur J/N",
+   call: () => "Plus d'eau chaude depuis trois jours. Si je mets le contacteur sur « I », ça chauffe.",
+   ask: { quand: "Depuis le changement de compteur.", quoi: "Rien, l'eau est froide le matin.", travaux: "Enedis a posé un Linky la semaine dernière.", meteo: "Aucun lien." },
+   clue: "Le fil de commande heures creuses n'est pas raccordé au contact du nouveau compteur.",
+   expert: (H, t) => ["Contacteur en « Auto » : il ne colle jamais ; en marche forcée, le chauffe-eau chauffe.", "Passer en heures creuses et mesurer aux bornes de la bobine du contacteur : 0 V.", "Conclure : l'ordre heures creuses n'arrive pas (liaison compteur → contacteur).", "Rétablir la liaison de commande, revenir en « Auto », vérifier en heures creuses."] },
+ { k: 'cethermo', fam: 'Chauffe-eau et cuisson', name: "Thermostat de sécurité du chauffe-eau déclenché", fix: "Consigner, réarmer le thermostat de sécurité, puis rechercher la cause (thermostat de régulation, entartrage)",
+   cand: H => [{ c: 'C10' }],
+   where: () => "Thermostat du chauffe-eau",
+   setup: st => { st.ceMode = 'I'; },
+   call: () => "L'eau reste froide même en mettant le contacteur sur marche forcée.",
+   ask: { quand: "Depuis deux jours.", quoi: "J'ai mis sur « I » pour forcer, rien ne change.", travaux: "Non.", meteo: "Aucun lien." },
+   clue: "Capot ouvert : le bouton du thermostat de sécurité est sorti (déclenché).",
+   expert: (H, t) => ["Contacteur sur « I » : 230 V aux bornes du chauffe-eau.", "Pince sur le circuit : 0 A → aucun courant ne passe dans la résistance.", "Consigner, ouvrir le capot : thermostat de sécurité déclenché (continuité OL).", "Le réarmer, chercher la cause (régulation défaillante, entartrage), essayer."] },
+ { k: 'ceres', fam: 'Chauffe-eau et cuisson', name: "Résistance du chauffe-eau coupée", fix: "Consigner et remplacer la résistance (ou l'élément chauffant), puis essayer",
+   cand: H => [{ c: 'C10' }],
+   where: () => "Résistance du chauffe-eau",
+   setup: st => { st.ceMode = 'I'; },
+   call: () => "Plus d'eau chaude du tout, même en marche forcée.",
+   ask: { quand: "Depuis ce week-end.", quoi: "Rien de spécial.", travaux: "Non, le chauffe-eau a 12 ans.", meteo: "Aucun lien." },
+   clue: "Capot ouvert : thermostat de sécurité enclenché, aucune trace visible.",
+   expert: (H, t) => ["230 V aux bornes du chauffe-eau, 0 A à la pince.", "Consigner, ouvrir le capot : thermostat de sécurité enclenché.", "Mesurer la résistance de l'élément chauffant : OL au lieu d'environ 22 Ω.", "Remplacer la résistance, essayer."] },
+ { k: 'cefuite', fam: 'Chauffe-eau et cuisson', name: "Résistance du chauffe-eau en défaut d'isolement", fix: "Consigner et remplacer la résistance du chauffe-eau, contrôler l'isolement",
+   cand: H => [{ c: 'C10' }],
+   where: () => "Résistance du chauffe-eau",
+   setup: st => { st.night = 1; },
+   call: () => "L'interrupteur différentiel ID1 saute toutes les nuits vers 22 h 30.",
+   ask: { quand: "Chaque nuit, toujours vers la même heure.", quoi: "On dort ! Le matin tout est coupé sur une rangée.", travaux: "Non, le chauffe-eau a 15 ans et l'eau est très calcaire.", meteo: "Aucun lien." },
+   clue: "Capot ouvert : traces de rouille et de calcaire autour de la résistance.",
+   expert: (H, t) => ["Relever l'heure : début des heures creuses → chauffe-eau suspect.", "En marche forcée, l'ID saute dès que le chauffe-eau se met à chauffer.", "Consigner C10, VAT, mesurer l'isolement de la résistance : très faible.", "Remplacer la résistance, contrôler l'isolement, revenir en Auto."] },
+ { k: 'plaque', fam: 'Chauffe-eau et cuisson', name: "Connexion de la plaque desserrée et brûlée (boîte de connexion)", fix: "Consigner, refaire la connexion dans la boîte (couper la partie brûlée, bornier adapté au 6 mm², serrage)",
+   cand: H => [{ c: 'C9' }],
+   where: () => "Boîte de connexion de la plaque",
+   setup: st => { st.apps.plaque.on = 1; },
+   call: () => "Les plaques ne s'allument plus du tout et l'écran est éteint. Le disjoncteur est pourtant levé.",
+   ask: { quand: "Depuis hier midi, après une odeur de brûlé.", quoi: "Je cuisinais sur deux foyers à fond.", travaux: "La cuisine a été posée il y a 6 mois.", meteo: "Aucun lien." },
+   clue: "Dans la boîte de connexion, la borne de phase est noircie et le conducteur desserré.",
+   expert: (H, t) => ["Vérifier le disjoncteur 32 A : enclenché.", "Mesurer dans la boîte de connexion (sous tension, avec précaution) : L-N = 0 V, L-PE = 0 V.", "Consigner C9, VAT, ouvrir la boîte : borne brûlée.", "Refaire la connexion avec un bornier adapté, serrer au couple, essayer."] },
+ { k: 'four', fam: 'Chauffe-eau et cuisson', name: "Four en mode horloge / programmation après une coupure", fix: "Régler l'horloge du four (sortir du mode programmation) et expliquer au client",
+   cand: H => [{ a: 'four', c: 'C8' }],
+   where: () => "Four (réglage de l'horloge)",
+   setup: st => { st.fourClock = 0; st.apps.four.on = 1; },
+   call: () => "Mon four ne chauffe plus depuis la coupure de courant d'hier. L'affichage clignote.",
+   ask: { quand: "Depuis la coupure d'hier soir.", quoi: "Je l'allume, la lumière s'allume, mais il ne chauffe pas.", travaux: "Non.", meteo: "Il y a eu une coupure du réseau hier." },
+   clue: "L'afficheur clignote « 0:00 ».",
+   expert: (H, t) => ["Observer le four : affichage « 0:00 » clignotant.", "Mesurer à la prise du four : 230 V, l'alimentation est bonne.", "Régler l'horloge : le four chauffe à nouveau.", "Expliquer la manipulation au client."] },
+ { k: 'linky', fam: 'Panne générale', name: "Dépassement de la puissance souscrite (le compteur coupe)", fix: "Réduire les usages simultanés, réarmer ; conseiller un délesteur, l'étalement des usages ou une hausse de la puissance souscrite",
+   cand: H => [{}],
+   where: () => "Compteur (puissance souscrite)",
+   setup: (st, t, H) => { for (const k of ['four', 'plaque', 'conv1', 'conv2', 'ce']) if (st.apps[k]) st.apps[k].on = 1; st.ceMode = 'I'; },
+   call: () => "Tout le logement est coupé ! Ça arrive souvent à midi quand je cuisine.",
+   ask: { quand: "Plusieurs fois par semaine, vers midi ou le soir.", quoi: "Je faisais cuire au four et sur les plaques, le chauffage était allumé.", travaux: "Non.", meteo: "Il fait très froid.", voisins: "Oui, les voisins ont du courant." },
+   clue: "Le compteur affiche « dépassement de puissance ».",
+   expert: (H, t) => ["Tout est coupé : regarder le compteur → message de dépassement.", "Faire couper les gros appareils (four, plaques, chauffage…).", "Réarmer : tout revient.", "Conseiller un délesteur, l'étalement des usages ou une hausse de la puissance souscrite."] },
+ { k: 'reseau', fam: 'Panne générale', name: "Panne du réseau public de distribution", fix: "Ne pas intervenir sur l'installation : contacter Enedis (dépannage) et attendre le rétablissement",
+   cand: H => [{}],
+   where: () => "Réseau public (en amont du compteur)",
+   call: () => "Plus rien ne marche dans tout le logement !",
+   ask: { quand: "Depuis 20 minutes.", quoi: "Rien de spécial.", travaux: "Non.", meteo: "Tempête avec beaucoup de vent.", voisins: "Les voisins n'ont plus de courant non plus, la rue est dans le noir." },
+   clue: "Le compteur est complètement éteint ; l'AGCP est enclenché.",
+   expert: (H, t) => ["Tout est coupé : AGCP enclenché, compteur éteint.", "Demander : les voisins sont aussi coupés.", "Conclure : panne du réseau → appeler Enedis, ne pas toucher à l'installation."] },
+];
+const FAM_ORDER = ['Panne générale', 'Différentiel', 'Disjoncteur', 'Prises', 'Éclairage', 'Chauffe-eau et cuisson'];
+function simCount() { let n = 0; for (const k of ['T2', 'T3', 'T5']) { const H = mkHouse(k); for (const f of FAULTS) n += f.cand(H).length; } return n; }
+
+// ---------- Moteur ----------
+function newSim(opts = {}) {
+ let kinds = shuf(['T2', 'T3', 'T3', 'T5']);
+ if (opts.k) { const f = FAULTS.find(f => f.k === opts.k); kinds = kinds.filter(k => f.cand(mkHouse(k)).length); }
+ if (opts.fam) kinds = kinds.filter(k => FAULTS.some(f => f.fam === opts.fam && f.cand(mkHouse(k)).length));
+ const H = mkHouse(opts.kind || kinds[0] || 'T3');
+ let pool = FAULTS.filter(f => (!opts.fam || f.fam === opts.fam) && f.cand(H).length);
+ if (!pool.length) pool = FAULTS.filter(f => f.cand(H).length);
+ const F = opts.k ? FAULTS.find(f => f.k === opts.k) : pick(pool);
+ const cands = F.cand(H), t = opts.ti != null ? cands[opts.ti % cands.length] : pick(cands);
+ const st = { H, F, t, agcp: 1, ids: {}, brk: {}, cons: {}, consAll: 0, apps: {}, lamps: {}, tl: {}, ceMode: 'A', night: 0, rain: 0, linkyCut: 0, fourClock: 1, log: [], n: 0, safety: [], rearm: {}, lastInstant: {}, tested: {}, ok: null };
+ H.ids.forEach(i => st.ids[i.id] = 1); H.C.forEach(c => { st.brk[c.id] = 1; st.cons[c.id] = 0; });
+ for (const a of Object.values(H.apps)) st.apps[a.key] = { on: a.on, plug: 1 };
+ for (const l of H.lamps) st.lamps[l.key] = l.cmd === 'vv' ? [0, 0] : 0, st.tl[l.key] = 0;
+ if (F.setup) F.setup(st, t, H);
+ simEval(st, true);
+ st.log = [];
+ return st;
+}
+const fk = (st, k) => st.F.k === k;
+function powered(st, c) { if (fk(st, 'reseau') || st.linkyCut || !st.agcp) return false; c = typeof c === 'string' ? circ(st.H, c) : c; return !!(st.ids[c.idr] && st.brk[c.id] && !st.cons[c.id] && !st.consAll); }
+function nPresent(st, c, p) { const t = st.t; if (fk(st, 'reseau') || st.linkyCut || !st.agcp || !st.brk[c.id] || st.cons[c.id] || st.consAll) return false; const idr = fk(st, 'ncross') && t.c === c.id ? t.o : c.idr; if (!st.ids[idr]) return false; if (fk(st, 'open_N') && t.c === c.id && p >= t.p) return false; return true; }
+function lPresent(st, c, p) { const t = st.t; if (!powered(st, c)) return false; if (fk(st, 'open_L') && t.c === c.id && p >= t.p) return false; if (fk(st, 'plaque') && c.id === 'C9') return false; if (fk(st, 'borne') && t.c === c.id && p === t.p && st.n % 3 === 1) return false; return true; }
+function pePresent(st, c, p) { return !(fk(st, 'pique') && st.t.c === c.id && p >= st.t.p); }
+function appHeats(st, a) { // l'appareil consomme-t-il ?
+ const A = st.apps[a.key], c = circ(st.H, a.c);
+ if (!A.plug || !A.on) return false;
+ const at = A.moved ? A.moved : { c: a.c, p: a.p }; const cc = circ(st.H, at.c);
+ if (!(lPresent(st, cc, at.p) && nPresent(st, cc, at.p))) return false;
+ if (a.key === 'ce') return ceRunning(st);
+ if (a.key === 'four' && !st.fourClock) return false;
+ return true;
+}
+function hcSignal(st) { return st.night && !fk(st, 'cehc'); }
+function ceClosed(st) { return st.ceMode === 'I' || (st.ceMode === 'A' && hcSignal(st)); }
+function ceRunning(st) { const c = circ(st.H, 'C10'); return ceClosed(st) && lPresent(st, c, 0) && nPresent(st, c, 0) && !fk(st, 'cethermo') && !fk(st, 'ceres') && st.apps.ce.on; }
+function circI(st, cid) { let w = 0; for (const a of Object.values(st.H.apps)) { const A = st.apps[a.key], at = A.moved ? A.moved.c : a.c; if (at === cid && appHeats(st, a)) w += a.w; } for (const l of st.H.lamps) if (l.c === cid && lampLit(st, l)) w += 10; return w / 230; }
+function cmdClosed(st, l) {
+ const s = st.lamps[l.key], t = st.t, me = t.c === l.c && t.p === l.p;
+ if (l.cmd === 'sa') return !!s && !(fk(st, 'inter') && me);
+ if (l.cmd === 'vv') { if (fk(st, 'vvnav') && me) return s[0] === 1 && s[1] === 1; return s[0] === s[1]; }
+ if (l.cmd === 'tl') return !!st.tl[l.key] && !(fk(st, 'tlcont') && me);
+}
+function lampLit(st, l) { const c = circ(st.H, l.c); if (!(lPresent(st, c, l.p) && nPresent(st, c, l.p) && cmdClosed(st, l))) return false; if (fk(st, 'lampe') && st.t.c === l.c && st.t.p === l.p && !st.newLamp) return false; return true; }
+function leakOf(st, idId) {
+ let mA = 0, cross = 0; const t = st.t;
+ for (const c of st.H.C) {
+  if (!powered(st, c)) continue;
+  const I = circI(st, c.id);
+  if (c.idr === idId) {
+   if (fk(st, 'fuite_ext') && t.c === c.id && st.rain) mA += 40;
+   if (fk(st, 'npe') && t.c === c.id && I > 0.03) mA += 35;
+   if (fk(st, 'ncross') && t.c === c.id && I > 0.01) mA += I * 1000;
+   if (c.id === 'C10' && fk(st, 'cefuite') && ceRunning(st)) mA += 55;
+  }
+  if (fk(st, 'ncross') && t.c === c.id && t.o === idId && I > 0.01) cross += I * 1000;
+ }
+ for (const a of Object.values(st.H.apps)) { const A = st.apps[a.key], at = A.moved ? A.moved.c : a.c; if (circ(st.H, at).idr !== idId || !appHeats(st, a)) continue;
+  if (fk(st, 'fuite_app') && t.a === a.key) mA += 45;
+  if (a.el) mA += fk(st, 'cumul') && t.i === idId ? 6 : 0.8; }
+ return mA + cross;
+}
+function simEval(st, init) {
+ const H = st.H, msgs = [];
+ for (let it = 0; it < 6; it++) {
+  let ch = false;
+  // compteur
+  if (fk(st, 'linky') && !st.linkyCut && st.agcp) { let w = 0; for (const c of H.C) w += circI(st, c.id) * 230; if (w > H.kva * 1000) { st.linkyCut = 1; ch = true; msgs.push(`Le compteur coupe toute l'installation : « dépassement de puissance » (${Math.round(w)} W appelés pour ${H.kva} kVA).`); } }
+  for (const c of H.C) {
+   if (!st.brk[c.id] || !powered(st, c)) continue;
+   const I = circI(st, c.id); let why = null;
+   if (fk(st, 'cc_cable') && st.t.c === c.id) why = 'instantanément, avec un claquement sec';
+   for (const a of Object.values(H.apps)) { const A = st.apps[a.key]; if (fk(st, 'cc_app') && st.t.a === a.key && A.plug && A.on && (A.moved ? A.moved.c : a.c) === c.id) why = 'instantanément, avec un claquement sec'; }
+   const lim = fk(st, 'disj_faible') && st.t.c === c.id ? c.cal * 0.4 : c.cal * 1.13;
+   if (!why && I > lim) why = `au bout de quelques minutes (${String(Math.round(I * 10) / 10).replace('.', ',')} A appelés)`;
+   if (why) { st.brk[c.id] = 0; ch = true; st.lastInstant[c.id] = why.startsWith('inst'); msgs.push(`Le disjoncteur ${c.id} « ${c.n} » déclenche ${why}.`); }
+  }
+  const trip = H.ids.filter(i => st.ids[i.id] && st.agcp && !fk(st, 'reseau') && !st.linkyCut && !(fk(st, 'id_hs') && st.t.i === i.id)).map(i => [i, fk(st, 'id_amont') && st.t.i === i.id, leakOf(st, i.id)]).filter(([, am, mA]) => am || mA >= 22);
+  for (const [i, amont] of trip) { st.ids[i.id] = 0; ch = true; msgs.push(`L'interrupteur différentiel ${i.id} déclenche${amont ? ', même sans charge' : ''} : toute sa rangée est coupée.`); }
+  if (!ch) break;
+ }
+ if (!init) msgs.forEach(m => st.log.unshift({ t: 'trip', m }));
+ return msgs;
+}
+function logS(st, m, t = 'obs') { st.log.unshift({ t, m }); st.n++; }
+function needCons(st, cid, what) { if (st.consAll || st.cons[cid]) return true; st.safety.push(`${what} sans avoir consigné ${cid}`); logS(st, `Stop ! ${what} : il faut d'abord consigner ${cid} (séparer, condamner, identifier, VAT).`, 'warn'); return false; }
+const f1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
+
+// mesures sous tension
+function measPoint(st, c, p) {
+ const L = lPresent(st, c, p), N = nPresent(st, c, p), PE = pePresent(st, c, p);
+ const loads = Object.values(st.H.apps).some(a => a.c === c.id && st.apps[a.key].plug && a.p >= (fk(st, 'open_N') ? st.t.p : 0));
+ const ln = L && N ? 230 : 0, lpe = L ? (PE ? 230 : 'instable, 0 à 90') : 0;
+ let npe = N ? '≈ 0' : (L && loads ? '≈ 230' : '≈ 0');
+ if (!N && !L && fk(st, 'open_N')) npe = '≈ 0';
+ if (fk(st, 'borne') && st.t.c === c.id && st.t.p === p) return `L-N : la valeur saute entre 0 et 229 V quand on bouge la fiche ; L-PE : idem ; N-PE ≈ 0 V.`;
+ return `L-N = ${ln} V · L-PE = ${lpe} V · N-PE = ${npe} V`;
+}
+
+// ---------- Interface ----------
+function simHome(back = home) {
+ const n = simCount(), sd = S.sim || { n: 0, ok: 0, best: {} };
+ app.innerHTML = `<div class="wrap" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="mhead"><h2>Simulateur de dépannage</h2><p style="margin:6px 0 0;font-weight:700">${n} scénarios de panne dans 3 logements virtuels. Tu arrives chez le client : questionne, observe le tableau, manipule, mesure, consigne… puis pose ton diagnostic.</p>
+ <div class="prog"><span>${sd.n} intervention${sd.n > 1 ? 's' : ''} · ${sd.ok} réussie${sd.ok > 1 ? 's' : ''}</span></div></header>
+ <div class="games" style="margin-top:16px"><button class="game big" data-f=""><span class="gi">${ic('wrench')}</span><span><b>Intervention surprise</b><small>une panne au hasard, tous types confondus</small></span></button>
+ ${FAM_ORDER.map(f => { const ks = FAULTS.filter(x => x.fam === f); const done = ks.filter(x => sd.best[x.k]).length; return `<button class="game" data-f="${esc(f)}"><span class="gi">${ic({ 'Panne générale': 'house', 'Différentiel': 'shield', 'Disjoncteur': 'bolt', 'Prises': 'plug', 'Éclairage': 'bulb', 'Chauffe-eau et cuisson': 'flame' }[f])}</span><span><b>${esc(f)}</b><small>${ks.length} types de panne · ${done} maîtrisé${done > 1 ? 's' : ''}</small></span></button>`; }).join('')}</div>
+ <h2 class="sec">Les pannes à maîtriser</h2><div class="note"><ul class="chk">${FAULTS.map(f => `<li>${sd.best[f.k] ? starsH(sd.best[f.k]) : starsH(0)} ${esc(f.name)}</li>`).join('')}</ul></div>
+ <div class="note" style="margin-top:12px"><b>Règles du jeu.</b> Chaque action compte. Les mesures hors tension et le démontage exigent une consignation. Réarmer en boucle un court-circuit, oublier de consigner ou choisir un remède dangereux te coûtent des points de sécurité.</div></div>`;
+ $('#bk').onclick = () => go(back);
+ $$('[data-f]').forEach(b => b.onclick = () => go(() => simRun(newSim({ fam: b.dataset.f || null }), () => simHome(back))));
+}
+const short = n => n.replace(/^Prises /, 'Pr. ').replace(/^Éclairage /, 'Écl. ').replace(/ \(.*\)$/, '').replace(' plan de travail', '').split(/[,:]/)[0];
+function simRun(st, back) {
+ { const tb = [...st.H.ids.filter(i => !st.ids[i.id]).map(i => `${i.id} (toute la rangée)`), ...st.H.C.filter(c => !st.brk[c.id]).map(c => `${c.id} « ${c.n} »`)]; st.log.push({ t: 'obs', m: `À ton arrivée : ${st.linkyCut ? 'tout est coupé, ' : ''}${tb.length ? 'déclenché(s) au tableau : ' + tb.join(', ') + '.' : 'aucun appareil de protection déclenché au tableau.'}` }); }
+ const H = st.H, F = st.F, t = st.t;
+ const sel = { tab: 'act' };
+ const rnd = () => {
+  const devB = (lab, on, sub, act, cls = '') => `<button class="tb ${on ? 'on' : 'off'} ${cls}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+  const rows = H.ids.map(i => `<div class="trow"><div class="tid">${devB(i.id, st.ids[i.id], `30 mA ${i.cal} A type ${i.ty}`, 'id:' + i.id, 'idb')}</div><div class="tbrk">${H.C.filter(c => c.idr === i.id).map(c => devB(c.id, st.brk[c.id] && !st.cons[c.id], `${c.cal} A · ${short(c.n)}${st.cons[c.id] ? ' · consigné' : ''}`, 'c:' + c.id, st.cons[c.id] ? 'lock' : '')).join('')}</div></div>`).join('');
+  const linky = fk(st, 'reseau') ? 'Écran éteint' : st.linkyCut ? 'COUPURE · Dépassement de puissance' : `${st.night ? 'Heures creuses' : 'Heures pleines'} · ${f1(H.C.reduce((s, c) => s + circI(st, c.id) * 230, 0) / 1000)} kVA`;
+  app.innerHTML = `<div class="wrap player" style="--c:#b71c1c;max-width:820px">
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Intervention chez ${esc(H.client)}</h2><span class="tag">${st.n} action${st.n > 1 ? 's' : ''}</span></div>
+  <div class="card" style="padding:14px 16px"><div class="kind">${ic('wrench')} Appel du client · ${esc(H.lab)}</div><p class="qt" style="margin:8px 0 4px">« ${esc(F.call(H, t))} »</p><p style="margin:0;color:var(--ink2);font-weight:700;font-size:14px">${st.rain ? 'Il pleut. ' : ''}${st.night ? 'Il est 22 h 45 (heures creuses).' : 'Il est 10 h.'} Abonnement ${H.kva} kVA, AGCP ${H.agcp} A.</p></div>
+  <h3 class="sec" style="font-size:24px">Le tableau</h3>
+  <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
+  <div id="sheet"></div>
+  <div class="tabs" role="tablist" style="margin-top:14px">${[['act', 'Agir'], ['mes', 'Mesurer'], ['ask', 'Questionner'], ['log', `Journal (${st.log.length})`]].map(([k, n]) => `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${n}</button>`).join('')}</div>
+  <div id="pane" class="note"></div>
+  <div class="acts"><button class="btn y" id="diag">${ic('exam')} Poser mon diagnostic</button></div>
+  <h3 class="sec" style="font-size:22px">Dernières observations</h3><div class="logbox">${st.log.slice(0, 6).map(lg).join('') || '<p style="color:var(--ink2)">Rien encore. Commence par observer et questionner.</p>'}</div></div>`;
+  $('#quit').onclick = () => go(back);
+  $('#diag').onclick = () => diag();
+  $$('[data-tb]').forEach(b => b.onclick = () => { sel.tab = b.dataset.tb; rnd(); });
+  $$('[data-dev]').forEach(b => b.onclick = () => devSheet(b.dataset.dev));
+  pane();
+ };
+ const lg = l => `<div class="lg ${l.t}">${esc(l.m)}</div>`;
+ const act = (f) => { f(); simEval(st); rnd(); };
+ const devSheet = d => {
+  const box = $('#sheet');
+  let html = '';
+  if (d === 'agcp') html = `<b>AGCP</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="agcp1">${st.agcp && !st.linkyCut ? 'Ouvrir (abaisser)' : 'Réarmer (abaisser puis relever)'}</button></div>`;
+  else if (d === 'cj') html = `<b>Contacteur jour/nuit</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="cjA">Auto</button><button class="btn" data-a="cjI">I · Marche forcée</button><button class="btn" data-a="cj0">0 · Arrêt</button></div>`;
+  else if (d.startsWith('id:')) { const i = d.slice(3); html = `<b>Interrupteur différentiel ${i}</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="idr:${i}">${st.ids[i] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="idt:${i}">Appuyer sur Test</button><button class="btn" data-a="idall:${i}">Abaisser tous ses disjoncteurs</button></div>`; }
+  else { const c = d.slice(2), C2 = circ(H, c); html = `<b>${esc(cLab(H, c))}</b><div class="acts" style="justify-content:flex-start">${st.cons[c] ? `<button class="btn" data-a="dec:${c}">Déconsigner</button>` : `<button class="btn" data-a="brk:${c}">${st.brk[c] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="con:${c}">${ic('helmet')} Consigner</button>`}</div><p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">${C2.pts.map(p => esc(p.n)).join(' · ')}</p>`; }
+  html += `<div class="acts" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost" data-a="consall">${st.consAll ? 'Déconsigner tout le tableau' : 'Consigner tout le tableau'}</button><button class="btn ghost" id="cls">Fermer</button></div>`;
+  box.innerHTML = `<div class="note sheet">${html}</div>`; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  $('#cls', box).onclick = () => box.innerHTML = '';
+  $$('[data-a]', box).forEach(b => b.onclick = () => doA(b.dataset.a));
+ };
+ const doA = a => act(() => {
+  const [k, v] = a.split(':');
+  if (k === 'agcp1') { if (st.agcp && !st.linkyCut) { st.agcp = 0; logS(st, "Tu ouvres l'AGCP : tout est coupé.", 'act'); } else { st.agcp = 1; st.linkyCut = 0; logS(st, "Tu abaisses puis relèves l'AGCP." + (fk(st, 'reseau') ? " Rien ne revient : le compteur reste éteint." : ''), 'act'); } }
+  if (k === 'cjA' || k === 'cjI' || k === 'cj0') { st.ceMode = k.slice(2); logS(st, `Contacteur jour/nuit en position ${{ A: 'Auto', I: 'I (marche forcée)', 0: '0 (arrêt)' }[st.ceMode]}.`, 'act'); }
+  if (k === 'idr') { if (st.ids[v]) { st.ids[v] = 0; logS(st, `Tu ouvres ${v}.`, 'act'); } else { st.ids[v] = 1; logS(st, `Tu réarmes ${v}.`, 'act'); } }
+  if (k === 'idt') { if (!st.ids[v]) logS(st, `${v} est déjà ouvert : réarme-le avant de tester.`); else if (fk(st, 'id_hs') && t.i === v) { st.tested[v] = 1; logS(st, `Tu appuies sur Test : ${v} ne déclenche PAS. Il ne protège plus.`, 'trip'); } else { st.ids[v] = 0; logS(st, `Tu appuies sur Test : ${v} déclenche normalement.`); } }
+  if (k === 'idall') { H.C.filter(c => c.idr === v).forEach(c => { if (!st.cons[c.id]) st.brk[c.id] = 0; }); logS(st, `Tu abaisses tous les disjoncteurs sous ${v}.`, 'act'); }
+  if (k === 'brk') { if (st.brk[v]) { st.brk[v] = 0; logS(st, `Tu ouvres ${v}.`, 'act'); } else { st.rearm[v] = (st.rearm[v] || 0) + 1; if (st.lastInstant[v] && st.rearm[v] >= 3 && !st.safety.some(s => s.includes('boucle'))) { st.safety.push(`Réarmement en boucle de ${v} sur un déclenchement instantané`); logS(st, `Attention : tu réarmes ${v} pour la ${st.rearm[v]}e fois alors qu'il déclenche instantanément. On ne réarme pas en boucle un court-circuit !`, 'warn'); } st.brk[v] = 1; logS(st, `Tu réarmes ${v}.`, 'act'); } }
+  if (k === 'con') { st.brk[v] = 0; st.cons[v] = 1; logS(st, `Consignation de ${v} : disjoncteur ouvert, cadenas et pancarte, identification, VAT testé avant/après → absence de tension confirmée.`, 'act'); }
+  if (k === 'dec') { st.cons[v] = 0; logS(st, `Déconsignation de ${v} (cadenas retiré). Le disjoncteur reste ouvert : réarme-le pour remettre en service.`, 'act'); }
+  if (k === 'consall') { if (st.consAll) { st.consAll = 0; logS(st, 'Tableau déconsigné.', 'act'); } else { st.agcp = 0; st.consAll = 1; logS(st, "Consignation de tout le tableau : AGCP ouvert et condamné, VAT sur l'arrivée et les rangées → absence de tension.", 'act'); } }
+  $('#sheet').innerHTML = '';
+ });
+ const pane = () => {
+  const p = $('#pane');
+  if (sel.tab === 'log') { p.innerHTML = `<div class="logbox">${st.log.map(lg).join('') || 'Journal vide.'}</div>`; return; }
+  if (sel.tab === 'ask') {
+   const Q = [['quand', 'Depuis quand / à quel moment ça arrive ?'], ['quoi', "Que faisiez-vous à ce moment-là ?"], ['travaux', 'Y a-t-il eu des travaux ou des changements récents ?'], ['meteo', 'Quel temps faisait-il ?'], ['voisins', 'Les voisins ont-ils du courant ?']];
+   p.innerHTML = `<div class="opts">${Q.map(([k, q]) => `<button class="opt" data-q="${k}">${esc(q)}</button>`).join('')}</div>`;
+   $$('[data-q]', p).forEach(b => b.onclick = () => { const k = b.dataset.q; let r = F.ask && F.ask[k]; if (typeof r === 'function') r = r(H, t); if (!r) r = k === 'voisins' ? 'Oui, je crois que les voisins ont du courant.' : 'Je ne sais pas trop.'; logS(st, `« ${r} »`, 'ask'); rnd(); });
+   return;
+  }
+  if (sel.tab === 'act') {
+   const groups = H.C.map(c => {
+    const apps = Object.values(H.apps).filter(a => a.c === c.id), lamps = H.lamps.filter(l => l.c === c.id);
+    if (!apps.length && !lamps.length) return '';
+    return `<details class="grp"><summary><b>${c.id}</b> ${esc(c.n)} ${powered(st, c) ? '' : '<span class="tag" style="background:var(--kobg)">coupé</span>'}</summary>
+    ${apps.map(a => { const A = st.apps[a.key], on = appHeats(st, a); return `<div class="itm"><span><b>${esc(a.n)}</b><small>${A.plug ? (A.moved ? 'branché ailleurs' : 'branché') : 'débranché'} · ${A.on ? 'en marche' : 'arrêté'}${on ? ' · fonctionne' : A.on && A.plug ? ' · ne fonctionne pas' : ''}</small></span><span class="mini">${a.fixed ? '' : `<button data-x="plug:${a.key}">${A.plug ? 'Débrancher' : 'Brancher'}</button>`}<button data-x="on:${a.key}">${A.on ? 'Arrêter' : 'Mettre en marche'}</button>${!a.fixed && A.plug === 0 ? `<button data-x="iso:${a.key}">Isolement de l'appareil</button>` : ''}${!a.fixed ? `<button data-x="mv:${a.key}">${A.moved ? 'Remettre à sa place' : 'Essayer sur une autre prise'}</button>` : ''}${a.key === 'four' ? `<button data-x="clock">Régler l'horloge</button>` : ''}</span></div>`; }).join('')}
+    ${lamps.map(l => { const s = st.lamps[l.key]; const lit = lampLit(st, l); let ctr = ''; if (l.cmd === 'sa') ctr = `<button data-x="sa:${l.key}">Interrupteur : ${s ? 'ON' : 'off'}</button>`; if (l.cmd === 'vv') ctr = `<button data-x="vv0:${l.key}">Va-et-vient A : pos. ${s[0] + 1}</button><button data-x="vv1:${l.key}">Va-et-vient B : pos. ${s[1] + 1}</button>`; if (l.cmd === 'tl') ctr = [0, 1, 2].map(b => `<button data-x="bp${b}:${l.key}">Poussoir ${b + 1}</button>`).join(''); return `<div class="itm"><span><b>${esc(l.n)}</b><small>${lit ? 'allumé' : 'éteint'} · commande ${{ sa: 'simple allumage', vv: 'va-et-vient', tl: 'télérupteur' }[l.cmd]}</small></span><span class="mini">${ctr}<button data-x="nl:${l.key}">Essayer une lampe neuve</button></span></div>`; }).join('')}</details>`;
+   }).join('');
+   p.innerHTML = `<div class="mini" style="margin-bottom:8px"><button data-x="look">Regarder et sentir (sans démonter)</button><button data-x="hc">${st.night ? 'Revenir en heures pleines' : 'Attendre les heures creuses (22 h 30)'}</button></div>${groups}
+   <details class="grp"><summary><b>Démonter / inspecter</b> (consignation exigée)</summary>${H.C.map(c => `<div class="itm"><span><b>${c.id}</b><small>${esc(c.n)}</small></span><span class="mini">${c.pts.map(pt => `<button data-x="insp:${c.id}:${pt.i}">${esc(pt.n)}</button>`).join('')}<button data-x="inspb:${c.id}">Boîtes de dérivation et parcours</button></span></div>`).join('')}<div class="itm"><span><b>Tableau</b><small>raccordements des rangées</small></span><span class="mini"><button data-x="insptab">Ouvrir le tableau</button></span></div></details>`;
+   $$('[data-x]', p).forEach(b => b.onclick = () => doX(b.dataset.x));
+   return;
+  }
+  if (sel.tab === 'mes') {
+   const ptOpts = H.C.flatMap(c => c.pts.map(pt => `<option value="${c.id}:${pt.i}">${c.id} · ${esc(pt.n)}</option>`)).join('');
+   const cOpts = H.C.map(c => `<option value="${c.id}">${c.id} · ${esc(c.n)}</option>`).join('');
+   const lOpts = H.lamps.map(l => `<option value="${l.key}">${esc(l.n)}</option>`).join('');
+   p.innerHTML = `<div class="mform"><b>${ic('meter')} Multimètre sous tension (EPI, CAT III)</b><select id="m1">${ptOpts}</select><button class="btn" data-m="v">Mesurer L-N, L-PE, N-PE</button></div>
+   <div class="mform"><b>${ic('bulb')} Éclairage sous tension</b><select id="m5">${lOpts}</select><div class="mini"><button data-m="ein">Entrée de la commande</button><button data-m="eout">Sortie de la commande (retour)</button><button data-m="eA1">Bobine A1-A2 pendant un appui</button></div></div>
+   <div class="mform"><b>${ic('meter')} Pince ampèremétrique</b><select id="m2">${cOpts}</select><div class="mini"><button data-m="ich">Courant de charge (un conducteur)</button><button data-m="ifu">Courant de fuite (L + N ensemble)</button></div></div>
+   ${H.C.find(c => c.id === 'C10') ? `<div class="mform"><b>${ic('flame')} Chauffe-eau sous tension</b><div class="mini"><button data-m="cjb">Bobine du contacteur J/N</button><button data-m="cjs">Bornes du chauffe-eau</button></div></div>` : ''}
+   <div class="mform"><b>${ic('shield')} Contrôleur de différentiel</b><select id="m4">${H.ids.map(i => `<option>${i.id}</option>`).join('')}</select><button class="btn" data-m="ctrl">Essai à 30 mA</button></div>
+   <div class="mform hors"><b>${ic('helmet')} Hors tension — consignation obligatoire</b><select id="m3">${cOpts}</select><div class="mini"><button data-m="rln">Résistance phase-neutre (appareils débranchés)</button><button data-m="iso">Isolement du circuit 500 V</button><button data-m="cpe">Continuité du PE jusqu'au dernier point</button><button data-m="cnav">Continuité des navettes / poussoirs</button><button data-m="rbob">Résistance bobine du télérupteur</button><button data-m="rce">Résistance et thermostat du chauffe-eau</button></div></div>`;
+   $$('[data-m]', p).forEach(b => b.onclick = () => doM(b.dataset.m));
+  }
+ };
+ const doX = x => act(() => {
+  const [k, v, w] = x.split(':');
+  if (k === 'plug') { st.apps[v].plug ^= 1; if (!st.apps[v].plug) st.apps[v].moved = null; logS(st, `${H.apps[v].n} ${st.apps[v].plug ? 'rebranché' : 'débranché'}.`, 'act'); }
+  if (k === 'on') { st.apps[v].on ^= 1; logS(st, `${H.apps[v].n} ${st.apps[v].on ? 'mis en marche' : 'arrêté'}.`, 'act'); }
+  if (k === 'mv') { const A = st.apps[v]; if (A.moved) { A.moved = null; logS(st, `${H.apps[v].n} remis sur sa prise d'origine.`, 'act'); } else { const a = H.apps[v]; const other = H.C.find(c => c.k === 'pr' && c.id !== a.c && circ(H, c.id).idr !== circ(H, a.c).idr) || H.C.find(c => c.k === 'pr' && c.id !== a.c); A.moved = { c: other.id, p: 0 }; A.plug = 1; logS(st, `Tu branches ${a.n.toLowerCase()} sur ${other.pts[0].n} (circuit ${other.id}, sous ${other.idr}).`, 'act'); } }
+  if (k === 'iso') { const a = H.apps[v]; const bad = (fk(st, 'fuite_app') || fk(st, 'pique')) && t.a === v; logS(st, `Isolement de ${a.n.toLowerCase()} débranché (L+N réunis / carcasse, 500 V) : ${bad ? '0,15 MΩ → défaut d\'isolement !' : '> 200 MΩ, appareil sain.'}`, 'mes'); }
+  if (k === 'clock') { st.fourClock = 1; logS(st, "Tu règles l'horloge du four : l'affichage ne clignote plus." + (fk(st, 'four') ? ' Le four se remet à chauffer.' : ''), 'act'); }
+  if (k === 'sa') { st.lamps[v] = st.lamps[v] ? 0 : 1; logS(st, `Interrupteur actionné.`, 'act'); }
+  if (k === 'vv0' || k === 'vv1') { const s = [...st.lamps[v]]; s[+k[2]] ^= 1; st.lamps[v] = s; logS(st, `Va-et-vient ${k === 'vv0' ? 'A' : 'B'} basculé (positions ${s[0] + 1}/${s[1] + 1}).`, 'act'); }
+  if (k.startsWith('bp')) { const b = +k[2], l = H.lamps.find(l => l.key === v), c = circ(H, l.c); const coil = lPresent(st, c, l.p) && nPresent(st, c, l.p) && !(fk(st, 'tlbp') && t.c === l.c && t.p === l.p && t.b === b); const dead = fk(st, 'tlbob') && t.c === l.c && t.p === l.p; if (coil && !dead) { st.tl[v] ^= 1; logS(st, `Appui sur le poussoir ${b + 1} : « clac » au tableau.`, 'act'); } else logS(st, `Appui sur le poussoir ${b + 1} : aucun bruit au tableau.`, 'act'); }
+  if (k === 'nl') { const l = H.lamps.find(l => l.key === v); if (fk(st, 'lampe') && t.c === l.c && t.p === l.p) st.newLamp = 1; logS(st, `Tu poses une lampe neuve sur « ${l.n} ».`, 'act'); }
+  if (k === 'hc') { st.night ^= 1; logS(st, st.night ? 'Tu attends le passage en heures creuses (22 h 30).' : 'Retour en heures pleines.', 'act'); }
+  if (k === 'look') { const bits = []; if (fk(st, 'linky') || st.linkyCut) bits.push(st.linkyCut ? 'Le compteur affiche « dépassement de puissance ».' : 'Le compteur fonctionne.'); if (fk(st, 'reseau')) bits.push('Le compteur est totalement éteint ; par la fenêtre, la rue est dans le noir.'); if (fk(st, 'borne')) bits.push(`${circ(H, t.c).pts[t.p].n} est tiède et sent le brûlé.`); if (fk(st, 'plaque')) bits.push('Légère odeur de brûlé près du plan de cuisson.'); if (fk(st, 'four')) bits.push("L'afficheur du four clignote « 0:00 »."); if (fk(st, 'tlcont')) bits.push('Un module du tableau est anormalement chaud.'); if (fk(st, 'cefuite')) bits.push('Traces de calcaire au pied du chauffe-eau.'); if (fk(st, 'fuite_ext')) bits.push("Le hublot de terrasse ruisselle sous la pluie."); if (!bits.length) bits.push('Rien d\'anormal à l\'œil ni à l\'odeur.'); logS(st, bits.join(' '), 'obs'); }
+  if (k === 'insp' || k === 'inspb') { if (!needCons(st, v, 'Démontage')) return; const P = w == null ? -1 : +w, same = st.t.c === v; let hit = false;
+   if (k === 'inspb') hit = same && ['cc_cable', 'npe', 'fuite_ext'].includes(F.k);
+   else if (same) { if (['open_N', 'open_L'].includes(F.k)) hit = P === st.t.p || P === st.t.p - 1; else if (['borne', 'pique', 'inter', 'vvnav', 'lampe'].includes(F.k)) hit = P === st.t.p; else if (['plaque', 'cethermo', 'ceres', 'cefuite'].includes(F.k)) hit = true; }
+   logS(st, hit ? `Inspection : ${F.clue}` : "Inspection : connexions serrées, isolants en bon état, rien d'anormal ici.", 'mes'); }
+  if (k === 'insptab') { if (!st.consAll) { st.safety.push('Ouverture du tableau sans consignation générale'); logS(st, "Stop ! Pour travailler dans le tableau, consigne tout le tableau (AGCP).", 'warn'); return; } logS(st, ['ncross', 'id_amont', 'cehc'].includes(F.k) ? `Inspection du tableau : ${F.clue}` : 'Inspection du tableau : peignes, serrages et repérages corrects.', 'mes'); }
+ });
+ const doM = m => act(() => {
+  const g = id => $('#' + id).value;
+  if (m === 'v') { const [c, p] = g('m1').split(':'); const C2 = circ(H, c); logS(st, `${C2.pts[+p].n} : ${measPoint(st, C2, +p)}`, 'mes'); }
+  if (m === 'ein' || m === 'eout' || m === 'eA1') { const l = H.lamps.find(l => l.key === g('m5')), c = circ(H, l.c); const L = lPresent(st, c, l.p);
+   if (m === 'ein') logS(st, `${l.n}, entrée de la commande (phase) : ${L ? '230 V' : '0 V'} par rapport au neutre.`, 'mes');
+   if (m === 'eout') logS(st, `${l.n}, sortie de la commande (retour) : ${L && nPresent(st, c, l.p) && cmdClosed(st, l) ? '230 V' : '0 V'}${l.cmd === 'tl' ? ' (sortie du contact du télérupteur)' : ''}.`, 'mes');
+   if (m === 'eA1') { if (l.cmd !== 'tl') logS(st, `${l.n} n'est pas commandé par un télérupteur.`); else logS(st, `Bornes A1-A2 du télérupteur pendant l'appui sur le poussoir 1 : ${L && nPresent(st, c, l.p) && !(fk(st, 'tlbp') && t.c === l.c && t.p === l.p && t.b === 0) ? '230 V' : '0 V'}.`, 'mes'); } }
+  if (m === 'ich') { const c = g('m2'); logS(st, `Pince sur la phase de ${c} : ${f1(powered(st, c) ? circI(st, c) : 0)} A (calibre ${circ(H, c).cal} A).`, 'mes'); }
+  if (m === 'ifu') { const c = g('m2'), C2 = circ(H, c); let mA = 0; if (powered(st, C2)) { const save = { ...st.ids }; H.ids.forEach(i => { if (i.id !== C2.idr) st.ids[i.id] = st.ids[i.id]; }); const others = H.C.filter(x => x.idr === C2.idr && x.id !== c); const keep = others.map(x => [x.id, st.brk[x.id]]); others.forEach(x => st.brk[x.id] = 0); mA = leakOf(st, C2.idr); keep.forEach(([id, v]) => st.brk[id] = v); Object.assign(st.ids, save); if (fk(st, 'ncross') && t.c === c) mA = circI(st, c) * 1000; } logS(st, `Pince de fuite (L+N) sur ${c} : ${mA > 999 ? f1(mA / 1000) + ' A (!)' : f1(mA) + ' mA'}.`, 'mes'); }
+  if (m === 'cjb') { const ok = hcSignal(st) && st.agcp && !st.linkyCut; logS(st, `Bobine du contacteur J/N (A1-A2) : ${ok ? '230 V' : '0 V'}${st.night ? '' : ' (on est en heures pleines)'}.`, 'mes'); }
+  if (m === 'cjs') { const c = circ(H, 'C10'); logS(st, `Bornes du chauffe-eau : ${ceClosed(st) && lPresent(st, c, 0) && nPresent(st, c, 0) ? '230 V' : '0 V'} (contacteur ${ceClosed(st) ? 'fermé' : 'ouvert'}).`, 'mes'); }
+  if (m === 'ctrl') { const i = g('m4'); if (!st.ids[i] || !st.agcp) logS(st, `${i} est ouvert : réarme-le pour l'essai.`); else if (fk(st, 'id_hs') && t.i === i) logS(st, `Contrôleur sur ${i} : aucun déclenchement à 30 mA ni à 150 mA. ID défectueux.`, 'mes'); else { st.ids[i] = 0; logS(st, `Contrôleur sur ${i} : déclenchement à ${ri(17, 26)} mA en ${ri(12, 30)} ms. Conforme.`, 'mes'); } }
+  const hc = ['rln', 'iso', 'cpe', 'cnav', 'rbob', 'rce'];
+  if (hc.includes(m)) { const c = g('m3'); if (!needCons(st, c, 'Mesure hors tension')) return; const C2 = circ(H, c);
+   if (m === 'rln') { const plugged = Object.values(H.apps).filter(a => a.c === c && st.apps[a.key].plug && !a.fixed); logS(st, `Résistance phase-neutre de ${c} : ${fk(st, 'cc_cable') && t.c === c ? '0,2 Ω → COURT-CIRCUIT sur le câble !' : plugged.length ? 'valeur faible : des appareils sont encore branchés, débranche-les.' : 'OL (infinie) : pas de court-circuit.'}`, 'mes'); }
+   if (m === 'iso') { const el = Object.values(H.apps).filter(a => a.c === c && st.apps[a.key].plug && a.el && !a.fixed); if (el.length) { st.safety.push(`Isolement de ${c} avec des appareils électroniques branchés`); logS(st, `Attention : ${el.map(a => a.n.toLowerCase()).join(', ')} encore branché(s) : les 500 V peuvent les abîmer et fausser la mesure !`, 'warn'); }
+    let r = '> 500 MΩ'; if (fk(st, 'fuite_ext') && t.c === c) r = '0,08 MΩ (L+N / PE) → défaut d\'isolement'; if (fk(st, 'npe') && t.c === c) r = 'L / PE > 500 MΩ ; N / PE ≈ 0 MΩ → le neutre touche la terre'; if (fk(st, 'cc_cable') && t.c === c) r = 'L / N ≈ 0 MΩ → court-circuit entre phase et neutre'; if (fk(st, 'cefuite') && c === 'C10') r = '0,12 MΩ (résistance du chauffe-eau incluse) → défaut d\'isolement'; if (fk(st, 'plaque') && c === 'C9') r = '> 500 MΩ'; logS(st, `Isolement de ${c} sous 500 V : ${r}.`, 'mes'); }
+   if (m === 'cpe') { const bad = fk(st, 'pique') && t.c === c; logS(st, `Continuité du PE de ${c} : ${bad ? `OL à partir de ${C2.pts[t.p].n} → conducteur de protection coupé !` : '0,4 Ω jusqu\'au dernier point : continuité correcte.'}`, 'mes'); }
+   if (m === 'cnav') { const ls = H.lamps.filter(l => l.c === c && l.cmd !== 'sa'); if (!ls.length) logS(st, `Pas de va-et-vient ni de poussoir sur ${c}.`); else ls.forEach(l => { if (l.cmd === 'vv') logS(st, `${l.n} : navette 1 ${fk(st, 'vvnav') && t.c === l.c && t.p === l.p ? 'OL (coupée !)' : '0,3 Ω'} · navette 2 0,3 Ω.`, 'mes'); else logS(st, `${l.n} : poussoirs appuyés → ${[0, 1, 2].map(b => `P${b + 1} ${fk(st, 'tlbp') && t.c === l.c && t.p === l.p && t.b === b ? 'OL' : '0,2 Ω'}`).join(' · ')}.`, 'mes'); }); }
+   if (m === 'rbob') { const l = H.lamps.find(l => l.c === c && l.cmd === 'tl'); if (!l) logS(st, `Pas de télérupteur sur ${c}.`); else logS(st, `Résistance de la bobine du télérupteur : ${fk(st, 'tlbob') && t.c === c ? 'OL → bobine coupée !' : '≈ 1,1 kΩ, bobine saine.'}`, 'mes'); }
+   if (m === 'rce') { if (c !== 'C10') logS(st, 'Choisis le circuit du chauffe-eau (C10).'); else logS(st, `Chauffe-eau : résistance ${fk(st, 'ceres') ? 'OL → élément chauffant coupé !' : '≈ 22 Ω'} · thermostat de sécurité ${fk(st, 'cethermo') ? 'OL → déclenché !' : 'fermé (0 Ω)'}.`, 'mes'); }
+  }
+ });
+ const diag = () => {
+  const fams = shuf(FAULTS.filter(f => f.k !== F.k)).sort((a, b) => (b.fam === F.fam) - (a.fam === F.fam));
+  const causes = shuf([F.name, ...fams.slice(0, 3).map(f => f.name)]);
+  const right = F.where(H, t);
+  const locPool = [...new Set([...H.C.map(c => `Câble / boîtes du circuit ${cLab(H, c.id)}`), ...Object.values(H.apps).map(a => `${a.n} (sur ${a.c})`), ...H.lamps.map(l => l.n), ...H.ids.map(i => `Interrupteur différentiel ${i.id}`), 'Compteur (puissance souscrite)', 'Réseau public (en amont du compteur)', ...H.C.map(c => `Disjoncteur ${c.id} au tableau`)])].filter(x => x !== right);
+  const locs = shuf([right, ...shuf(locPool).slice(0, 3)]);
+  const fixes = shuf([F.fix, ...shuf(FAULTS.filter(f => f.k !== F.k && f.fix !== F.fix)).slice(0, 2).map(f => f.fix), pick(TRAPS)]);
+  const sb = $('#sheet');
+  sb.innerHTML = `<div class="card" style="--c:#b71c1c"><div class="kind">${ic('exam')} Mon diagnostic</div>
+  <div class="lbl">1. Quelle est la cause ?</div><div class="opts" data-g="c">${causes.map((x, i) => `<button class="opt" data-v="${i}">${esc(x)}</button>`).join('')}</div>
+  <div class="lbl">2. Où se trouve le défaut ?</div><div class="opts" data-g="l">${locs.map((x, i) => `<button class="opt" data-v="${i}">${esc(x)}</button>`).join('')}</div>
+  <div class="lbl">3. Que fais-tu ?</div><div class="opts" data-g="f">${fixes.map((x, i) => `<button class="opt" data-v="${i}">${esc(x)}</button>`).join('')}</div>
+  <div class="acts"><button class="btn ghost" id="cn">Continuer l'enquête</button><button class="btn y" id="vd" disabled>Valider</button></div></div>`;
+  const ch = {};
+  $$('[data-g]', sb).forEach(g => $$('.opt', g).forEach(b => b.onclick = () => { $$('.opt', g).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); ch[g.dataset.g] = +b.dataset.v; $('#vd', sb).disabled = Object.keys(ch).length < 3; }));
+  $('#cn', sb).onclick = () => sb.innerHTML = '';
+  $('#vd', sb).onclick = () => finish(causes[ch.c] === F.name, locs[ch.l] === right, fixes[ch.f] === F.fix, TRAPS.includes(fixes[ch.f]) ? fixes[ch.f] : null);
+  sb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ };
+ const finish = (okC, okL, okF, trap) => {
+  let sc = (okC ? 40 : 0) + (okL ? 30 : 0) + (okF ? 30 : 0);
+  const saf = [...new Set(st.safety)]; if (trap) saf.push(`Remède dangereux choisi : « ${trap} »`);
+  sc = Math.max(0, sc - saf.length * 10);
+  const nAct = st.n, ideal = F.expert(H, t).length * 2 + 2;
+  const stars = sc >= 90 ? 3 : sc >= 65 ? 2 : sc >= 40 ? 1 : 0;
+  const sd = S.sim || (S.sim = { n: 0, ok: 0, best: {} }); sd.n++; if (stars >= 2) sd.ok++; sd.best[F.k] = Math.max(sd.best[F.k] || 0, stars); bump(stars >= 2, Math.round(20 + sc / 2));
+  app.innerHTML = `<div class="wrap player" style="--c:#b71c1c"><div class="card res"><h2>${stars === 3 ? 'Dépannage d\'expert !' : stars === 2 ? 'Panne trouvée !' : stars === 1 ? 'Presque…' : 'Panne non résolue'}</h2><div class="big">${sc}/100</div><p>${starsH(stars)}</p><p style="font-weight:700">${nAct} actions${nAct <= ideal ? ' : démarche efficace.' : ' : tu peux être plus direct (objectif : ' + ideal + ' environ).'}</p></div>
+  <div class="note" style="margin-top:14px"><p style="margin:0 0 6px"><b>La panne :</b> ${esc(F.name)}</p><p style="margin:0 0 6px"><b>Où :</b> ${esc(F.where(H, t))}</p><p style="margin:0"><b>Remède :</b> ${esc(F.fix)}</p>
+  <ul class="chk"><li>${okC ? '✓' : '✗'} Cause</li><li>${okL ? '✓' : '✗'} Localisation</li><li>${okF ? '✓' : '✗'} Remède</li></ul></div>
+  ${saf.length ? `<div class="fb ko">Points de sécurité (–10 chacun) :<ul class="chk ex">${saf.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '<div class="fb ok">Aucune faute de sécurité. Bravo.</div>'}
+  <h3 class="sec" style="font-size:24px">La démarche experte</h3><ol class="note" style="padding-left:34px">${F.expert(H, t).map(s => `<li style="margin:4px 0">${esc(s)}</li>`).join('')}</ol>
+  <p class="note" style="margin-top:10px">Et toujours pour finir : déconsigner, remettre en service, essayer, tester l'ID concerné, remplir la fiche d'intervention et expliquer au client.</p>
+  <div class="acts"><button class="btn" id="again">Même panne, autre logement</button><button class="btn" id="back2">Menu</button><button class="btn y" id="next">Panne suivante</button></div></div>`;
+  $('#again').onclick = () => go(() => simRun(newSim({ k: F.k }), back));
+  $('#back2').onclick = () => go(back);
+  $('#next').onclick = () => go(() => simRun(newSim({}), back));
+ };
+ rnd();
+}
+
+// ===== Atelier tableau : composer un tableau / trouver les erreurs =====
+const SECS = ['1,5', '2,5', '4', '6', '10'], CALS = [2, 10, 16, 20, 25, 32, 40];
+function mkBrief() {
+ const kind = pick(['T2', 'T3', 'T4', 'T5']);
+ const maison = kind === 'T5' || (kind === 'T4' && Math.random() < .5);
+ const nCh = { T2: 1, T3: 2, T4: 3, T5: 4 }[kind];
+ const sej = ri(18, 42), cui = pick([3.5, 6, 8, 10, 12]);
+ const heat = Math.random() < .6, ce = heat || Math.random() < .5;
+ const B = { kind, maison, nCh, sej, cui, heat, ce, lv: kind !== 'T2' && Math.random() < .85, sl: Math.random() < .35, congel: maison && Math.random() < .6, ve: maison && Math.random() < .6, volets: Math.random() < .6, ext: maison };
+ B.kva = { T2: 6, T3: 9, T4: pick([9, 12]), T5: 12 }[kind]; B.agcp = B.kva * 5;
+ B.lab = `${maison ? 'Maison' : 'Appartement'} ${kind}`;
+ B.convW = heat ? (nCh * 1000 + (sej > 30 ? 3000 : 2000) + 750) : 0;
+ return B;
+}
+// circuits attendus : {n, need:{sec,cal}[] acceptés, kind, w (pour info), aval coef, mustA}
+function needCircuits(B) {
+ const L = [];
+ const add = (n, k, acc, o = {}) => L.push({ n, k, acc, coef: .5, ...o });
+ const ecl = [['séjour', 2], ['cuisine', 2], ['entrée et couloir', 2]], nuit = [...Array.from({ length: B.nCh }, (_, i) => [`chambre ${i + 1}`, 1]), ['salle de bains', 2], ['WC', 1]];
+ const grp = (arr, base) => { let cur = [], n = 0; const out = []; for (const [r, p] of arr) { if (n + p > 8) { out.push([cur, n]); cur = []; n = 0; } cur.push(r); n += p; } if (cur.length) out.push([cur, n]); out.forEach(([rs, n]) => add(`Éclairage ${rs.join(', ')} (${n} points)`, 'ecl', [['1,5', 16], ['1,5', 10]])); };
+ grp(ecl); grp(nuit);
+ const sp = (B.sej < 28 ? 5 : 7) + 2;
+ add(`Prises séjour (${sp} prises dont 2 près des RJ45)`, 'pr', sp <= 8 ? [['1,5', 16], ['2,5', 20]] : [['2,5', 20]], { cnt: sp });
+ let chs = Array.from({ length: B.nCh }, (_, i) => i + 1);
+ while (chs.length) { const take = chs.splice(0, 4); const n = take.length * 3; add(`Prises chambre${take.length > 1 ? 's' : ''} ${take.join(', ')} (${n} prises)`, 'pr', n <= 8 ? [['1,5', 16], ['2,5', 20]] : [['2,5', 20]], { cnt: n }); }
+ const div = 2 + (B.kind === 'T2' ? 0 : 1); add(`Prises salle de bains, couloir${B.kind === 'T2' ? '' : ', bureau'} (${div} prises)`, 'pr', [['1,5', 16], ['2,5', 20]], { cnt: div });
+ const cp = B.cui > 4 ? 6 : 3; add(`Prises cuisine – plan de travail (${cp} prises)`, 'cui', [['2,5', 20]], { cnt: cp });
+ add('Prises ETEL (2 prises, box et coffret)', 'pr', [['1,5', 16], ['2,5', 20]], { cnt: 2 });
+ add('Plaque de cuisson (7,2 kW, monophasé)', 'pl', [['6', 32]], { mustA: 1 });
+ add('Four', 'spec', [['2,5', 20]]);
+ add('Lave-linge', 'spec', [['2,5', 20]], { mustA: 1 });
+ if (B.lv) add('Lave-vaisselle', 'spec', [['2,5', 20]]);
+ if (B.sl) add('Sèche-linge', 'spec', [['2,5', 20]]);
+ if (B.congel) add('Congélateur', 'spec', [['2,5', 20]]);
+ if (B.ce) add('Chauffe-eau 200 L (via contacteur J/N)', 'ce', [['2,5', 20]], { coef: 1 });
+ if (B.heat) { let w = B.convW; let i = 1; while (w > 0) { const c = Math.min(w, 4500); add(`Convecteurs zone ${i} (${c} W)`, 'chauf', c <= 3500 ? [['2,5', 20], ['1,5', 16]] : [['2,5', 20]], { coef: 1, w: c }); w -= c; i++; } }
+ add('VMC', 'vmc', [['1,5', 2]]);
+ if (B.volets) add('Volets roulants', 'vol', [['1,5', 16]]);
+ if (B.ext) add('Éclairage et prise extérieurs', 'ext', [['1,5', 16], ['2,5', 20]]);
+ if (B.ve) add('Prise de recharge véhicule électrique (prise renforcée)', 've', [['2,5', 20]], { coef: 1, mustA: 1 });
+ return L;
+}
+function solveTab(B, L) {
+ const nId = Math.max(2, Math.ceil(L.length / 7));
+ const ids = Array.from({ length: nId }, (_, i) => ({ ty: i === 0 ? 'A' : 'AC', cal: idNorm(B.agcp) }));
+ const asg = L.map(() => 0); const cnt = Array(nId).fill(0);
+ L.forEach((c, i) => { if (c.mustA) { asg[i] = 0; cnt[0]++; } });
+ let r = 1; L.forEach((c, i) => { if (c.mustA) return; for (let k = 0; k < nId; k++) { const j = (r + k) % nId; if (cnt[j] < 8) { asg[i] = j; cnt[j]++; r = j + 1; break; } } });
+ const mods = nId * 2 + L.length + (B.ce ? 1 : 0); const rows = Math.ceil(mods / (13 * 0.8));
+ return { ids, asg, sel: L.map(c => c.acc[0]), rows, mods };
+}
+function checkTab(B, L, U) {
+ const errs = [], warns = [], row = L.map(() => []);
+ L.forEach((c, i) => {
+  const s = U.sel[i]; if (!s || !s[0] || !s[1]) { row[i].push('Choisis la section et le calibre.'); return; }
+  if (!c.acc.some(([a, b]) => a === s[0] && b === +s[1])) {
+   const ok = c.acc.map(([a, b]) => `${a} mm² / ${b} A`).join(' ou ');
+   let why = '';
+   if (c.k === 'pr' && c.cnt > 8 && s[0] === '1,5') why = ` (${c.cnt} prises : plus de 8 → 2,5 mm² / 20 A)`;
+   else if ((s[0] === '1,5' && +s[1] > 16) || (s[0] === '2,5' && +s[1] > 20) || (s[0] === '4' && +s[1] > 25) || (s[0] === '6' && +s[1] > 32)) why = ' (calibre trop fort pour cette section : le câble ne serait plus protégé)';
+   row[i].push(`Attendu : ${ok}${why}.`);
+  }
+  if (U.asg[i] == null || U.asg[i] === '' || U.asg[i] >= U.ids.length) row[i].push('Affecte ce circuit à un interrupteur différentiel.');
+ });
+ const n = U.ids.length;
+ if (n < 2) errs.push('Il faut au moins 2 interrupteurs différentiels 30 mA.');
+ if (!U.ids.some(d => d.ty === 'A' || d.ty === 'F')) errs.push('Il faut au moins un ID de type A.');
+ U.ids.forEach((d, j) => {
+  const mine = L.map((c, i) => [c, i]).filter(([, i]) => +U.asg[i] === j);
+  if (mine.length > 8) errs.push(`ID${j + 1} protège ${mine.length} circuits : 8 maximum.`);
+  if (!mine.length) warns.push(`ID${j + 1} ne protège aucun circuit.`);
+  for (const [c, i] of mine) if (c.mustA && d.ty === 'AC') row[i].push(`Ce circuit exige un ID de type A (ID${j + 1} est de type AC).`);
+  const aval = mine.reduce((s, [c, i]) => s + (U.sel[i] && U.sel[i][1] ? +U.sel[i][1] : 0) * c.coef, 0);
+  if (!d.cal) errs.push(`Choisis le calibre de ID${j + 1}.`);
+  else if (+d.cal < B.agcp && +d.cal < aval) errs.push(`ID${j + 1} (${d.cal} A) : ni la règle de l'amont (AGCP ${B.agcp} A) ni celle de l'aval (${String(aval).replace('.', ',')} A) ne sont respectées.`);
+  if (!d.ty) errs.push(`Choisis le type de ID${j + 1}.`);
+ });
+ const lit = L.map((c, i) => [c, i]).filter(([c]) => c.k === 'ecl'), pr = L.map((c, i) => [c, i]).filter(([c]) => c.k === 'pr');
+ if (lit.length > 1 && new Set(lit.map(([, i]) => +U.asg[i])).size === 1) warns.push("Tous les éclairages sont sous le même ID : un seul défaut plongerait le logement dans le noir. Répartis-les.");
+ if (pr.length > 1 && new Set(pr.map(([, i]) => +U.asg[i])).size === 1) warns.push('Tous les circuits de prises sont sous le même ID : répartis-les pour la continuité de service.');
+ const mods = n * 2 + L.length + (B.ce ? 1 : 0), tot = (+U.rows || 0) * 13;
+ if (!U.rows) errs.push('Choisis la taille du coffret.');
+ else if (tot - mods < Math.ceil(tot * 0.2)) errs.push(`Coffret de ${U.rows} rangée(s) = ${tot} modules pour ${mods} occupés : il faut au moins 20 % libres (${Math.ceil(tot * 0.2)} modules). Prends ${Math.ceil(mods / (13 * 0.8))} rangées.`);
+ return { errs, warns, row, mods };
+}
+function tabHome(back = home) {
+ const sd = S.tab || { n: 0, ok: 0, f: 0 };
+ app.innerHTML = `<div class="wrap" style="--c:#0d47a1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="mhead"><h2>Atelier tableau</h2><p style="margin:6px 0 0;font-weight:700">Des logements générés à l'infini : compose le tableau complet (sections, calibres, différentiels, coffret) ou débusque les erreurs d'un tableau piégé.</p><div class="prog"><span>${sd.ok} tableau${sd.ok > 1 ? 'x' : ''} réussi${sd.ok > 1 ? 's' : ''} · ${sd.f} erreur${sd.f > 1 ? 's' : ''} débusquée${sd.f > 1 ? 's' : ''}</span></div></header>
+ <div class="games" style="margin-top:16px"><button class="game big" id="g1"><span class="gi">${ic('tab')}</span><span><b>Compose le tableau</b><small>cahier des charges → tableau conforme NF C 15-100</small></span></button>
+ <button class="game" id="g2"><span class="gi">${ic('err')}</span><span><b>Trouve les erreurs</b><small>tableau piégé, 2 à 4 erreurs cachées</small></span></button>
+ <button class="game" id="g3"><span class="gi">${ic('calc')}</span><span><b>Calibre des différentiels</b><small>règle de l'amont et de l'aval, à l'infini</small></span></button></div></div>`;
+ $('#bk').onclick = () => go(back);
+ $('#g1').onclick = () => go(() => compose(mkBrief(), () => tabHome(back)));
+ $('#g2').onclick = () => go(() => hunt(() => tabHome(back)));
+ $('#g3').onclick = () => go(() => play(genItems(['idCal', 'idAval', 'idAval', 'modules', 'conformite'], 10), { title: 'Calibre des ID', c: '#0d47a1', back: () => tabHome(back) }));
+}
+function briefH(B) {
+ const eq = ['plaque de cuisson induction 7,2 kW', 'four', 'lave-linge', B.lv && 'lave-vaisselle', B.sl && 'sèche-linge', B.congel && 'congélateur', B.ce && 'chauffe-eau électrique 200 L en heures creuses', B.heat && `chauffage par convecteurs (${B.convW} W au total)`, !B.heat && 'chauffage par pompe à chaleur (hors tableau ici)', 'VMC', B.volets && 'volets roulants électriques', B.ext && 'éclairage et prise extérieurs', B.ve && 'prise de recharge pour véhicule électrique'].filter(Boolean);
+ return `<div class="card" style="padding:14px 16px;--c:#0d47a1"><div class="kind">${ic('house')} Cahier des charges</div><p style="margin:6px 0"><b>${esc(B.lab)}</b> neuf · abonnement <b>${B.kva} kVA</b> (AGCP réglé à <b>${B.agcp} A</b>) · séjour ${B.sej} m² · cuisine ${String(B.cui).replace('.', ',')} m² · ${B.nCh} chambre${B.nCh > 1 ? 's' : ''}.</p><p style="margin:0;font-size:15px"><b>Équipements :</b> ${eq.map(esc).join(' · ')}.</p></div>`;
+}
+function compose(B, back) {
+ const L = needCircuits(B);
+ const U = { ids: [{ ty: '', cal: '' }, { ty: '', cal: '' }], sel: L.map(() => ['', '']), asg: L.map(() => ''), rows: '' };
+ let res = null;
+ const opt = (arr, v, lab = x => x) => `<option value="">—</option>` + arr.map(x => `<option value="${x}" ${String(v) === String(x) ? 'selected' : ''}>${lab(x)}</option>`).join('');
+ const rnd = () => {
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Compose le tableau</h2></div>
+  ${briefH(B)}
+  <h3 class="sec" style="font-size:24px">1. Les interrupteurs différentiels 30 mA</h3>
+  <div class="idcfg">${U.ids.map((d, j) => `<div class="note idc"><b>ID${j + 1}</b><label>Type <select data-it="${j}">${opt(['AC', 'A', 'F'], d.ty)}</select></label><label>Calibre <select data-ic="${j}">${opt([25, 40, 63], d.cal, x => x + ' A')}</select></label></div>`).join('')}</div>
+  <div class="mini" style="margin:8px 0"><button id="addid">+ Ajouter un ID</button>${U.ids.length > 1 ? '<button id="delid">– Retirer le dernier ID</button>' : ''}</div>
+  <h3 class="sec" style="font-size:24px">2. Les circuits <small>${L.length} circuits</small></h3>
+  <div class="circs">${L.map((c, i) => `<div class="note crow ${res ? (res.row[i].length ? 'bad' : 'good') : ''}"><b>${esc(c.n)}</b><div class="cs"><label>Section <select data-s="${i}">${opt(SECS, U.sel[i][0], x => x + ' mm²')}</select></label><label>Disj. <select data-c="${i}">${opt(CALS, U.sel[i][1], x => x + ' A')}</select></label><label>Sous <select data-a="${i}">${opt(U.ids.map((_, j) => j), U.asg[i], x => 'ID' + (+x + 1))}</select></label></div>${res && res.row[i].length ? `<p class="why">${res.row[i].map(esc).join(' ')}</p>` : ''}</div>`).join('')}</div>
+  <h3 class="sec" style="font-size:24px">3. Le coffret</h3>
+  <div class="note"><label style="font-weight:800">Nombre de rangées de 13 modules <select id="rows">${opt([1, 2, 3, 4], U.rows)}</select></label><p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">Compte 2 modules par ID, 1 par disjoncteur${B.ce ? ', 1 pour le contacteur J/N' : ''}, et garde 20 % de réserve.</p></div>
+  <div id="out">${res ? outH() : ''}</div>
+  <div class="acts"><button class="btn ghost" id="sol">Voir une solution</button><button class="btn y" id="chk">Vérifier mon tableau</button></div></div>`;
+  $('#quit').onclick = () => go(back);
+  $$('[data-it]').forEach(s => s.onchange = () => U.ids[+s.dataset.it].ty = s.value);
+  $$('[data-ic]').forEach(s => s.onchange = () => U.ids[+s.dataset.ic].cal = s.value);
+  $$('[data-s]').forEach(s => s.onchange = () => U.sel[+s.dataset.s][0] = s.value);
+  $$('[data-c]').forEach(s => s.onchange = () => U.sel[+s.dataset.c][1] = s.value);
+  $$('[data-a]').forEach(s => s.onchange = () => U.asg[+s.dataset.a] = s.value === '' ? '' : +s.value);
+  $('#rows').onchange = e => U.rows = e.target.value;
+  $('#addid').onclick = () => { if (U.ids.length < 5) { U.ids.push({ ty: '', cal: '' }); rnd(); } };
+  const del = $('#delid'); if (del) del.onclick = () => { U.ids.pop(); U.asg = U.asg.map(a => a !== '' && a >= U.ids.length ? '' : a); rnd(); };
+  $('#chk').onclick = () => { res = checkTab(B, L, U); const nb = res.errs.length + res.row.filter(r => r.length).length; const sd = S.tab || (S.tab = { n: 0, ok: 0, f: 0 }); sd.n++; if (!nb) { sd.ok++; bump(true, 60); } else save(); rnd(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const nx = $('#nxt'); if (nx) nx.onclick = () => go(() => compose(mkBrief(), back));
+  $('#sol').onclick = () => { const s = solveTab(B, L); U.ids = s.ids.map(d => ({ ...d })); U.sel = s.sel.map(([a, b]) => [a, String(b)]); U.asg = [...s.asg]; U.rows = String(s.rows); res = null; rnd(); toast('Solution affichée : étudie-la puis recommence un autre logement.'); };
+ };
+ const outH = () => {
+  const nb = res.errs.length + res.row.filter(r => r.length).length;
+  const sch = U.ids.map((d, j) => `<div class="uni"><b>ID${j + 1} · 30 mA · ${d.cal || '?'} A · type ${d.ty || '?'}</b>${L.map((c, i) => +U.asg[i] === j ? `<span>${U.sel[i][1] || '?'} A · ${U.sel[i][0] || '?'} mm² — ${esc(c.n)}</span>` : '').join('')}</div>`).join('');
+  return `<div class="fb ${nb ? 'ko' : 'ok'}">${nb ? `${nb} point${nb > 1 ? 's' : ''} à corriger (en rouge ci-dessus et ci-dessous).` : 'Tableau conforme ! Bravo, tu viens de concevoir un tableau complet.'}${res.errs.length ? `<ul class="chk ex">${res.errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}${res.warns.length ? `<span class="ex"><b>Conseils :</b> ${res.warns.map(esc).join(' ')}</span>` : ''}</div>
+  <h3 class="sec" style="font-size:22px">Ton schéma unifilaire</h3><div class="note"><div class="uni"><b>AGCP 500 mA S · ${B.agcp} A</b></div>${sch}<p style="margin:8px 0 0;font-size:14px">${res.mods} modules occupés sur ${(+U.rows || 0) * 13}.</p></div>
+  ${!nb ? '<div class="acts"><button class="btn y" id="nxt">Un autre logement</button></div>' : ''}`;
+ };
+ rnd();
+}
+// ---------- Trouve les erreurs ----------
+const INJ = [
+ { k: 'pr13', test: L => L.some(c => c.k === 'pr' && c.cnt), f: (L, T) => { const i = L.findIndex(c => c.k === 'pr' && c.cnt >= 5); const n = ri(13, 15); L[i] = { ...L[i], n: L[i].n.replace(/\(\d+ prises/, `(${n} prises`) }; T.sel[i] = ['2,5', 20]; return [['c', i], `${n} prises sur un circuit 20 A : 12 maximum.`]; } },
+ { k: 'pr15', test: L => L.some(c => c.k === 'pr'), f: (L, T) => { const i = L.findIndex(c => c.k === 'pr'); T.sel[i] = ['1,5', 20]; return [['c', i], '1,5 mm² protégé par un disjoncteur 20 A : 16 A maximum.']; } },
+ { k: 'pl25', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.k === 'pl'); T.sel[i] = ['2,5', 32]; return [['c', i], 'Plaque en 2,5 mm² sur 32 A : il faut du 6 mm².']; } },
+ { k: 'plAC', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.k === 'pl'); T.ids[T.asg[i]].ty = 'AC'; return [['i', T.asg[i]], 'Cet ID de type AC protège la plaque (et le lave-linge) : type A obligatoire.']; } },
+ { k: 'vmc', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.k === 'vmc'); T.sel[i] = ['1,5', 16]; return [['c', i], 'VMC : circuit dédié protégé à 2 A.']; } },
+ { k: 'ecl10', test: L => L.some(c => c.k === 'ecl'), f: (L, T) => { const i = L.findIndex(c => c.k === 'ecl'); L[i] = { ...L[i], n: L[i].n.replace(/\(\d+ points\)/, '(10 points)') }; return [['c', i], '10 points lumineux sur un circuit : 8 maximum.']; } },
+ { k: 'four16', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.n === 'Four'); T.sel[i] = ['1,5', 16]; return [['c', i], 'Four : circuit spécialisé 2,5 mm² / 20 A.']; } },
+ { k: 'cui8', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.k === 'cui'); L[i] = { ...L[i], n: 'Prises cuisine – plan de travail (8 prises)' }; return [['c', i], 'Circuit du plan de travail : 6 prises maximum.']; } },
+ { k: 'llLv', test: L => L.some(c => c.n === 'Lave-vaisselle'), f: (L, T) => { const i = L.findIndex(c => c.n === 'Lave-linge'); L[i] = { ...L[i], n: 'Lave-linge + lave-vaisselle' }; return [['c', i], 'Un seul appareil par circuit spécialisé.']; } },
+ { k: 'conv', test: L => L.some(c => c.k === 'chauf'), f: (L, T) => { const i = L.findIndex(c => c.k === 'chauf'); L[i] = { ...L[i], n: 'Convecteurs zone 1 (5 500 W)' }; T.sel[i] = ['2,5', 20]; return [['c', i], '5 500 W sur un circuit 2,5 mm² / 20 A : 4 500 W environ au maximum.']; } },
+ { k: 'idcal', test: (L, B) => B.agcp > 25, f: (L, T, B) => { const j = T.ids.length - 1; const av = L.reduce((s, c, i) => s + (T.asg[i] === j ? T.sel[i][1] * c.coef : 0), 0); if (av <= 25) return null; T.ids[j].cal = 25; return [['i', j], `ID de 25 A : inférieur à l'AGCP (${B.agcp} A) et, en général, à la somme pondérée des disjoncteurs en aval.`]; } },
+ { k: 'res', test: () => 1, f: (L, T) => { T.rows = Math.max(1, Math.ceil(T.mods / 13)); if (T.rows * 13 - T.mods >= Math.ceil(T.rows * 13 * .2)) T.rows = Math.floor(T.mods / 13) || 1; return [['k', 0], 'Réserve insuffisante : moins de 20 % de modules libres.']; } },
+ { k: 'one', test: () => 1, f: (L, T) => { const i = L.findIndex(c => c.k === 'ecl'); const j = L.findIndex((c, x) => c.k === 'ecl' && x !== i); if (j < 0) return null; T.asg[j] = T.asg[i]; return [['w', 0], 'Tous les éclairages sous le même ID : pas de continuité de service (conseil de la norme).']; }, soft: 1 },
+];
+function hunt(back) {
+ let B, L, T, errs;
+ for (let a = 0; a < 20; a++) {
+  B = mkBrief(); L = needCircuits(B); T = solveTab(B, L); T.sel = T.sel.map(x => [...x]); T.ids = T.ids.map(d => ({ ...d })); errs = [];
+  const n = ri(2, 4); for (const inj of shuf(INJ.filter(x => !x.soft))) { if (errs.length >= n) break; if (!inj.test(L, B)) continue; const sv = JSON.stringify([L, T]); const r = inj.f(L, T, B); if (r && !errs.some(e => e[0][0] === r[0][0] && e[0][1] === r[0][1])) errs.push(r); else { const [l2, t2] = JSON.parse(sv); L.splice(0, L.length, ...l2); Object.assign(T, t2); } }
+  if (T.rows * 13 - T.mods < Math.ceil(T.rows * 13 * .2) && !errs.some(e => e[0][0] === 'k')) errs.push([['k', 0], 'Réserve insuffisante : moins de 20 % de modules libres.']);
+  if (errs.length >= 2) break;
+ }
+ const key = (t, i) => t + i; const isErr = k => errs.some(e => key(...e[0]) === k);
+ const picked = new Set(); let done = false;
+ const rnd = () => {
+  const rowH = (k, html, extra = '') => `<button class="hrow ${picked.has(k) ? 'sel' : ''} ${done ? (isErr(k) ? (picked.has(k) ? 'ok' : 'miss') : picked.has(k) ? 'ko' : '') : ''}" data-k="${k}" ${done ? 'disabled' : ''}>${html}${done && isErr(k) ? `<small class="why">${esc(errs.find(e => key(...e[0]) === k)[1])}</small>` : ''}${extra}</button>`;
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Trouve les erreurs</h2><span class="tag">${errs.length} erreurs cachées</span></div>
+  ${briefH(B)}<p style="font-weight:700">Touche chaque ligne qui n'est pas conforme, puis valide.</p>
+  <div class="hunt">${rowH('k0', `<b>Coffret</b> ${T.rows} rangée${T.rows > 1 ? 's' : ''} de 13 modules (${T.rows * 13}) · ${T.mods} modules occupés`)}
+  ${T.ids.map((d, j) => `${rowH('i' + j, `<b>ID${j + 1} · 30 mA · ${d.cal} A · type ${d.ty}</b>`)}${L.map((c, i) => T.asg[i] === j ? rowH('c' + i, `<span class="hb">${T.sel[i][1]} A · ${T.sel[i][0]} mm²</span> ${esc(c.n)}`) : '').join('')}`).join('')}</div>
+  <div id="out"></div>
+  <div class="acts">${done ? '<button class="btn" id="re">Un autre tableau</button>' : '<button class="btn y" id="ok">Valider</button>'}</div></div>`;
+  $('#quit').onclick = () => go(back);
+  $$('.hrow').forEach(b => b.onclick = () => { const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); rnd(); });
+  const ok = $('#ok'); if (ok) ok.onclick = () => { done = true; const found = errs.filter(e => picked.has(key(...e[0]))).length, fp = [...picked].filter(k => !isErr(k)).length; const sd = S.tab || (S.tab = { n: 0, ok: 0, f: 0 }); sd.f += found; bump(found === errs.length && !fp, found * 10); rnd(); $('#out').innerHTML = `<div class="fb ${found === errs.length && !fp ? 'ok' : 'ko'}">${found}/${errs.length} erreur${errs.length > 1 ? 's' : ''} trouvée${found > 1 ? 's' : ''}${fp ? `, ${fp} ligne${fp > 1 ? 's' : ''} correcte${fp > 1 ? 's' : ''} signalée${fp > 1 ? 's' : ''} à tort` : ''}.<span class="ex">En vert : erreur trouvée. En orange : erreur ratée. En rouge : ligne correcte signalée à tort.</span></div>`; };
+  const re = $('#re'); if (re) re.onclick = () => go(() => hunt(back));
+ };
+ rnd();
+}
+
 // ===== Application =====
 const IC = {
  atom: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
@@ -2910,6 +4228,7 @@ const IC = {
  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
  save: '<path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/>',
  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ tab: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M8 10v5M12 10v5M16 10v5"/>',
 };
 const onC = hex => { const v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 165 ? '#1d2b4f' : '#ffffff'; };
 const ic = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
@@ -2928,6 +4247,8 @@ let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') S = Object.assign(fresh(), v); } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
+const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
+MODS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 MODS.forEach(m => { m.ex.forEach((e, i) => { e.id = m.id + ':' + i; e.m = m; }); });
 const ALL = MODS.flatMap(m => m.ex);
 function bump(ok, xp) {
@@ -2983,15 +4304,15 @@ const PLAN = [
  [5, 5, "Les protections : disjoncteurs, différentiels, terre, IP", ['protections']],
  [6, 6, "Conducteurs, câbles et canalisations", ['cables']],
  [7, 7, "Montages d'éclairage + schémas et symboles", ['eclairage', 'schemas']],
- [8, 8, "Le logement et la NF C 15-100", ['logement']],
- [9, 9, "Moteurs et commande (contacteur, auto-maintien)", ['moteurs']],
- [10, 10, "Communication, VDI, courants faibles", ['comm']],
- [11, 11, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
- [12, 12, "Mise en service, maintenance et dépannage", ['maintenance']],
+ [8, 8, "Le logement : NF C 15-100 générale puis pièce par pièce", ['logement', 'pieces']],
+ [9, 9, "Le tableau électrique module par module + atelier tableau chaque semaine", ['tableau']],
+ [10, 10, "Moteurs et commande, communication et VDI", ['moteurs', 'comm']],
+ [11, 11, "Mise en service, maintenance, dépannage + simulateur 3 fois par semaine", ['maintenance', 'depannage']],
+ [12, 12, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
  [13, 13, "PSE + maths et sciences", ['pse', 'maths']],
  [14, 14, "Matières générales (si tu n'en es pas dispensé)", ['general']],
- [15, 16, "Révision de tout le programme : Page du jour + fiches mémo chaque jour", []],
- [17, 18, "Un examen blanc par semaine, retravaille tes modules les moins étoilés", []],
+ [15, 16, "Révision de tout le programme : page du jour + fiches mémo chaque jour, 2 pannes au simulateur par semaine", []],
+ [17, 18, "Un examen blanc par semaine, un tableau à composer et des pannes au simulateur ; retravaille tes modules les moins étoilés", []],
 ];
 function monthIdx() { const a = new Date(S.start), b = new Date(); return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1); }
 function home() {
@@ -3008,6 +4329,8 @@ function home() {
  </section>
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
+  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
+  <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
   <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
@@ -3044,6 +4367,8 @@ function home() {
  $('#exam').onclick = () => go(examIntro);
  $('#flash').onclick = () => go(() => flashView());
  $('#t-wire').onclick = () => go(wireList);
+ $('#t-sim').onclick = () => go(simHome);
+ $('#t-tab').onclick = () => go(tabHome);
  $('#t-sym').onclick = () => go(symView);
  $('#t-calc').onclick = () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home }));
  $('#t-errs').onclick = () => { const w = ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok); if (!w.length) return toast("Aucune erreur à retravailler pour l'instant !"); go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home })); };
@@ -3061,6 +4386,8 @@ function gameList(m) {
  if (cwWords(m).length >= 5) { L.push(['ws', 'Mots mêlés', 'retrouve les mots cachés', 'ws']); L.push(['hang', 'Mot mystère', 'devine le mot, 7 fusibles', 'hang']); }
  if (by('rel').length) L.push(['mem', 'Memory', 'retourne les paires', 'mem']);
  if (m.sym) L.push(['symb', 'Symboles', 'reconnaître et dessiner', 'sym']);
+ if (m.sim) L.splice(1, 0, ['sim', 'Simulateur de dépannage', simCount() + ' scénarios de panne', 'wrench', true]);
+ if (m.atelier) L.splice(1, 0, ['tabw', 'Atelier tableau', 'compose un tableau, trouve les erreurs', 'tab', true]);
  if (m.wiring) L.push(['wire', 'Atelier de câblage', m.wiring.length + ' montages à câbler', 'plug']);
  if (m.gloss) L.push(['flash', 'Fiches mémo', m.gloss.length + ' définitions', 'cards']);
  return L;
@@ -3098,6 +4425,8 @@ function startGame(m, g) {
  if (g === 'mem') { const pairs = shuf(by('rel').flatMap(r => r.p)).slice(0, 6); return play([{ k: 'mem', p: pairs, m }], o); }
  if (g === 'symb') return symView(back);
  if (g === 'wire') return wireList(back, m.wiring);
+ if (g === 'sim') return simHome(back);
+ if (g === 'tabw') return tabHome(back);
  if (g === 'flash') return flashView(m, back);
 }
 
@@ -3195,7 +4524,7 @@ R.rel = (it, h, done) => {
  $$('[data-r]', h).forEach(b => b.onclick = () => {
   if (sel == null) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); return toast("Touche d'abord un élément à gauche"); }
   const lb = $(`[data-l="${sel}"]`, h);
-  if (+b.dataset.r === sel) { lb.classList.remove('sel'); lb.classList.add('done'); b.classList.add('done'); sel = null; if (++n === it.p.length) done(err === 0, err ? `${err} erreur${err > 1 ? 's' : ''} en route.` : ''); }
+  if (it.p[+b.dataset.r][1] === it.p[sel][1]) { lb.classList.remove('sel'); lb.classList.add('done'); b.classList.add('done'); sel = null; if (++n === it.p.length) done(err === 0, err ? `${err} erreur${err > 1 ? 's' : ''} en route.` : ''); }
   else { err++; b.classList.add('shake'); lb.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); lb.classList.remove('shake'); }, 400); }
  });
 };
@@ -3348,7 +4677,8 @@ R.hang = (it, h, done) => {
 };
 // --- memory ---
 R.mem = (it, h, done) => {
- const cards = shuf(it.p.flatMap((p, k) => [{ t: p[0], k, s: p.s0 }, { t: p[1], k, s: p.s1 }]));
+ const cards = shuf(it.p.flatMap((p, k) => [{ t: p[0], k, s: p.s0, side: 0 }, { t: p[1], k, s: p.s1, side: 1 }]));
+ const pairOK = (x, y) => x.k === y.k || (x.side !== y.side && (x.side ? it.p[y.k][1] === x.t : it.p[x.k][1] === y.t));
  let up = [], got = 0, moves = 0, lock = false;
  h.innerHTML = `<div class="qt">Retourne deux cartes qui vont ensemble.</div><div class="mem">${cards.map((c, i) => `<button class="mc" data-i="${i}"><span class="back">?</span></button>`).join('')}</div><p id="mv" style="font-weight:800;color:var(--ink2)">0 coup</p>`;
  const face = c => c.s ? symSvg(c.s) : esc(c.t);
@@ -3356,7 +4686,7 @@ R.mem = (it, h, done) => {
   const i = +b.dataset.i; if (lock || up.includes(i) || b.classList.contains('done')) return;
   b.classList.add('up'); b.innerHTML = face(cards[i]); up.push(i);
   if (up.length === 2) { moves++; $('#mv', h).textContent = moves + ' coups'; const [a, c] = up;
-   if (cards[a].k === cards[c].k) { [a, c].forEach(j => $(`.mc[data-i="${j}"]`, h).classList.add('done')); up = []; if (++got === it.p.length) done(moves <= it.p.length * 2 + 2, `Terminé en ${moves} coups.`); }
+   if (pairOK(cards[a], cards[c])) { [a, c].forEach(j => $(`.mc[data-i="${j}"]`, h).classList.add('done')); up = []; if (++got === it.p.length) done(moves <= it.p.length * 2 + 2, `Terminé en ${moves} coups.`); }
    else { lock = true; setTimeout(() => { [a, c].forEach(j => { const e = $(`.mc[data-i="${j}"]`, h); e.classList.remove('up'); e.innerHTML = '<span class="back">?</span>'; }); up = []; lock = false; }, 900); } }
  });
 };

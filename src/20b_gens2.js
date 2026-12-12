@@ -1,0 +1,59 @@
+// ===== Générateurs : tableau, NF C 15-100, dépannage =====
+const idNorm = x => [25, 40, 63].find(v => v >= x) || 80;
+Object.assign(GENS, {
+ idCal() { const a = pick([15, 30, 45, 60]); const r = idNorm(a); return q(`Règle de l'amont : l'AGCP est réglé à ${a} A. Quel calibre minimal pour les interrupteurs différentiels ?`, [r + ' A', ...[25, 40, 63, 80].filter(x => x !== r).slice(0, 3).map(x => x + ' A')], `In(ID) ≥ ${a} A → calibre normalisé ${r} A.`); },
+ idAval() {
+  const lib = [['Convecteurs séjour', 20, 1], ['Convecteurs chambres', 16, 1], ['Chauffe-eau', 20, 1], ['Prise VE', 20, 1], ['Plancher chauffant', 25, 1], ['Prises séjour', 20, .5], ['Prises chambres', 16, .5], ['Éclairage', 16, .5], ['Éclairage', 10, .5], ['Lave-linge', 20, .5], ['Four', 20, .5], ['Volets', 16, .5], ['VMC', 2, .5], ['Plaque', 32, .5]];
+  const n = ri(3, 6), set = shuf(lib).slice(0, n); const s = set.reduce((a, [, c, k]) => a + c * k, 0);
+  return num(`Règle de l'aval. Sous l'ID : ${set.map(([t, c]) => `${t} ${c} A`).join(', ')}. Intensité minimale de l'ID (avant choix du calibre normalisé) ?`, s, 'A', 0, `× 1 pour chauffage, chauffe-eau, VE ; × 0,5 pour les autres : ${set.map(([, c, k]) => `${c}×${String(k).replace('.', ',')}`).join(' + ')} = ${String(s).replace('.', ',')} A → ID ${idNorm(s)} A.`);
+ },
+ modules() { const r = ri(1, 4), t = r * 13; return num(`Coffret de ${r} rangée${r > 1 ? 's' : ''} de 13 modules (${t} modules). Combien de modules doivent rester libres au minimum (réserve de 20 %) ?`, Math.ceil(t * 0.2), 'modules', 0, `${t} × 0,2 = ${String(t * 0.2).replace('.', ',')} → on arrondit au-dessus : ${Math.ceil(t * 0.2)}.`); },
+ prisesPiece() {
+  const c = pick([() => { const s = ri(16, 45); return [`un séjour de ${s} m²`, s < 28 ? 5 : 7, s < 28 ? 'Séjour < 28 m² : 5 prises.' : 'Séjour ≥ 28 m² : 7 prises.']; }, () => { const s = ri(9, 30); return [`une chambre de ${s} m²`, 3, 'Chambre : 3 prises quelle que soit la surface.']; }, () => { const s = pick([3, 3.5, 4, 6, 8, 12]); return [`une cuisine de ${String(s).replace('.', ',')} m²`, s > 4 ? 6 : 3, s > 4 ? 'Cuisine > 4 m² : 6 prises dont 4 au-dessus du plan de travail.' : 'Cuisine ≤ 4 m² : 3 prises.']; }, () => { const s = pick([5, 7, 9]); return [`un bureau de ${s} m² (autre pièce)`, 1, 'Autre pièce > 4 m² : 1 prise.']; }, () => [`des WC de 1,5 m²`, 0, 'Les WC sont dispensés.'], () => [`l'ETEL (gaine technique)`, 2, "2 prises dans l'ETEL, sur un circuit dédié."]])();
+  return num(`Combien de prises de courant au minimum dans ${c[0]} (NF C 15-100, logement neuf) ?`, c[1], 'prises', 0, c[2]);
+ },
+ sdbVol() {
+  const it = pick([['une prise 2P+T standard', ['hors']], ['un interrupteur 230 V', ['hors']], ['un spot TBTS 12 V (transformateur hors volumes)', ['0', '1', '2', 'hors']], ['un luminaire 230 V classe II IPX4', ['2', 'hors']], ['un sèche-serviettes classe II IPX4', ['2', 'hors']], ['un chauffe-eau électrique', ['1', '2', 'hors']], ['une prise rasoir à transformateur de séparation', ['2', 'hors']], ['un lave-linge', ['hors']], ['un luminaire 230 V classe I', ['hors']]]);
+  const v = pick(['0', '1', '2', 'hors']), ok = it[1].includes(v), lab = v === 'hors' ? 'hors volume' : 'dans le volume ' + v;
+  return vf(`Salle de bains : on peut installer ${it[0]} ${lab}.`, ok, `Autorisé : ${it[1].map(x => x === 'hors' ? 'hors volume' : 'volume ' + x).join(', ')}.`);
+ },
+ conformite() {
+  const c = pick([
+   () => { const n = ri(6, 15); return [`Circuit prises en 2,5 mm² protégé par un disjoncteur 20 A avec ${n} prises.`, n <= 12, '12 prises max en 20 A / 2,5 mm².']; },
+   () => { const n = ri(4, 11); return [`Circuit prises en 1,5 mm² protégé par un disjoncteur 16 A avec ${n} prises.`, n <= 8, '8 prises max en 16 A / 1,5 mm².']; },
+   () => { const n = ri(5, 11); return [`Circuit éclairage 1,5 mm² / 16 A avec ${n} points lumineux.`, n <= 8, '8 points lumineux max par circuit.']; },
+   () => { const [s, cal] = pick([['6', 32], ['2,5', 32], ['4', 32], ['6', 40]]); return [`Plaque de cuisson monophasée : câble ${s} mm², disjoncteur ${cal} A.`, s === '6' && cal === 32, 'Plaque : 6 mm² / 32 A.']; },
+   () => { const n = ri(5, 11); return [`Un interrupteur différentiel 30 mA protège ${n} circuits.`, n <= 8, '8 circuits max par ID.']; },
+   () => { const n = ri(4, 9); return [`Circuit dédié aux prises du plan de travail de la cuisine : ${n} prises.`, n <= 6, '6 prises max sur ce circuit.']; },
+   () => { const cal = pick([2, 2, 10, 16]); return [`Circuit VMC protégé par un disjoncteur ${cal} A.`, cal === 2, 'VMC : circuit dédié protégé à 2 A.']; },
+   () => { const t = pick(['A', 'AC', 'F']); return [`Le lave-linge est protégé par un ID 30 mA de type ${t}.`, t !== 'AC', 'Lave-linge : type A (ou F).']; },
+   () => { const t = pick(['A', 'AC']); return [`La plaque de cuisson est protégée par un ID 30 mA de type ${t}.`, t === 'A', 'Plaque : type A.']; },
+   () => { const w = pick([3000, 4000, 4500, 5500]); return [`Circuit chauffage 2,5 mm² / 20 A alimentant ${w} W de convecteurs.`, w <= 4500, 'Jusqu\'à 4 500 W environ en 2,5 mm² / 20 A.']; },
+   () => { const [s, cal] = pick([['1,5', 16], ['1,5', 20], ['2,5', 20], ['2,5', 25]]); return [`Circuit en ${s} mm² protégé par un disjoncteur ${cal} A.`, (s === '1,5' && cal <= 16) || (s === '2,5' && cal <= 20), '1,5 mm² → 16 A max ; 2,5 mm² → 20 A max.']; },
+   () => { const a = pick(['le lave-linge et le lave-vaisselle', 'le four seul', 'le lave-vaisselle seul', 'le four et la plaque']); return [`Un circuit spécialisé 2,5 mm² / 20 A alimente ${a}.`, a.includes('seul'), 'Un seul appareil par circuit spécialisé.']; },
+   () => { const n = pick([1, 2, 3]); return [`Un logement T3 neuf possède ${n} interrupteur(s) différentiel(s) 30 mA, dont un type A.`, n >= 2, 'Au moins 2 ID dont 1 type A.']; },
+  ])();
+  return vf(`Conforme à la NF C 15-100 ? ${c[0]}`, c[1], c[2]);
+ },
+ diagGen() {
+  const app = pick(['le lave-linge', 'le four', 'la bouilloire', 'le radiateur d\'appoint', 'le congélateur', 'le sèche-linge']), room = pick(['la cuisine', 'le séjour', 'la chambre 2', 'le garage', 'la buanderie']);
+  const c = pick([
+   [`Le disjoncteur des prises de ${room} saute dès qu'on branche ${app}, et tient sans lui.`, "Court-circuit dans l'appareil", ["Surcharge du circuit", "Neutre croisé", "Défaut de la prise de terre"]],
+   [`L'interrupteur différentiel saute dès qu'on met en marche ${app}, mais pas avec les autres appareils.`, "Défaut d'isolement de l'appareil", ["Court-circuit sur le câble", "Surcharge", "ID défectueux"]],
+   [`Le disjoncteur des prises de ${room} saute au bout de 15 minutes quand ${app} et un radiateur d'appoint fonctionnent ensemble.`, "Surcharge du circuit", ["Court-circuit", "Défaut d'isolement", "Neutre croisé"]],
+   [`Les deux interrupteurs différentiels sautent ensemble dès qu'on allume l'éclairage de ${room}.`, "Neutre croisé entre deux rangées", ["Lampe grillée", "Surcharge", "Disjoncteur défectueux"]],
+   [`L'ID de la rangée 1 saute à chaque forte pluie ; le circuit concerné alimente l'éclairage extérieur.`, "Défaut d'isolement par humidité sur le circuit extérieur", ["Surcharge", "Dépassement de puissance", "Court-circuit dans le four"]],
+   [`Toutes les prises après la deuxième prise de ${room} sont coupées, aucun appareil de protection n'a déclenché.`, "Connexion desserrée ou coupée au point de repiquage", ["Court-circuit", "ID défectueux", "Panne du réseau"]],
+   [`Le disjoncteur du circuit de ${room} déclenche immédiatement au réarmement, tous les appareils débranchés.`, "Court-circuit sur le câble ou un récepteur fixe", ["Surcharge", "Appareil défectueux", "Linky en dépassement"]],
+   [`Tout le logement est coupé ; le compteur affiche un dépassement de puissance pendant que le four, ${app} et les convecteurs fonctionnent.`, "Dépassement de la puissance souscrite", ["Court-circuit général", "Panne du réseau", "Défaut d'isolement"]],
+   [`Le client sent un picotement en touchant ${app} ; aucun différentiel ne déclenche.`, "Défaut d'isolement de l'appareil avec conducteur de protection coupé", ["Surcharge", "Neutre croisé", "Électricité statique sans danger"]],
+   [`L'ID saute de temps en temps sans raison, il protège la box, la TV, deux ordinateurs, une console et l'éclairage LED de ${room}.`, "Fuites cumulées d'appareils électroniques", ["Court-circuit franc", "Surcharge", "Dépassement de puissance"]],
+   [`En appuyant sur le bouton test de l'ID, rien ne se passe.`, "ID défectueux à remplacer", ["Fonctionnement normal", "Surcharge", "Court-circuit"]],
+  ]);
+  return q(c[0] + ' Diagnostic le plus probable ?', [c[1], ...c[2]], '');
+ },
+ mesureGen() {
+  const c = pick([[230, 230, 0, 'Prise normale'], [0, 230, 230, 'Neutre coupé en amont'], [230, 0, 0, 'Conducteur de protection coupé ou absent'], [0, 0, 0, 'Phase coupée ou circuit non alimenté'], [230, 0, 230, 'Phase et neutre inversés à la prise']]);
+  return q(`Mesures à une prise (appareils branchés sur le circuit) : L-N = ${c[0]} V, L-PE = ${c[1]} V, N-PE = ${c[2]} V. Conclusion ?`, [c[3], ...['Prise normale', 'Neutre coupé en amont', 'Conducteur de protection coupé ou absent', 'Phase coupée ou circuit non alimenté', 'Phase et neutre inversés à la prise'].filter(x => x !== c[3]).sort(() => Math.random() - .5).slice(0, 3)], 'Sain : L-N 230, L-PE 230, N-PE ≈ 0.');
+ },
+});
