@@ -182,7 +182,7 @@ function home() {
       ? ''
       : `<p class="bkage ${a == null || a > 14 ? 'late' : ''}">${a == null ? "Tu n'as encore jamais sauvegardé ta progression." : a === 0 ? "Dernière sauvegarde : aujourd'hui ✓" : `Dernière sauvegarde : il y a ${a} jour${a > 1 ? 's' : ''}${a > 14 ? ', pense à en refaire une' : ''}.`}</p>`;
   })()}
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost" id="bkf">${ic('file')} Enregistrer un fichier</button><button class="btn ghost" id="rsf">Ouvrir un fichier</button><button class="btn ghost" id="exp">${ic('save')} Copier mon code</button><button class="btn ghost" id="imp">Coller un code</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${canSaveFiles() ? `<button class="btn ghost" id="bkf">${ic('file')} Enregistrer un fichier</button><button class="btn ghost" id="rsf">Ouvrir un fichier</button>` : ''}<button class="btn ghost" id="exp">${ic('save')} Copier mon code</button><button class="btn ghost" id="imp">Coller un code</button></div>
   <div id="impbox"></div>
  </div>
  <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.</p>

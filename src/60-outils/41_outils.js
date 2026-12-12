@@ -241,6 +241,16 @@ function bilan(back = home) {
 }
 
 // ---------- Sauvegarde en fichier ----------
+
+/** Les fichiers ne marchent que sur le site lui-même, pas dans un cadre intégré (aperçu, artifact). */
+function canSaveFiles() {
+  try {
+    return window.top === window.self;
+  } catch (e) {
+    return false;
+  }
+}
+
 function backupCode() {
   return btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 }
