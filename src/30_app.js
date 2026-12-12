@@ -145,9 +145,14 @@ function home() {
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
  </section>
- ${(() => { const B = S.brainS || {}, dn = (B.days || {})[today()], lastA = (B.hist || []).slice(-1)[0], doneA = lastA && lastA.d === today();
-  return `<div class="todaybrain"><span class="tbi">${ic('brain')}</span><span class="tbt"><b>Le test du jour</b><small>${dn != null ? `programme fait ✓ ${fr(dn)}/20` : dayPlan().map(x => ACT[x].n).slice(0, 3).join(' · ') + '…'}${lastA ? ` · âge du cerveau : ${lastA.age} ans${doneA ? '' : ' (dernier test)'}` : ''}</small></span><button class="btn ${dn != null ? 'ghost' : 'y'}" id="tb-day">${dn != null ? 'Refaire' : 'Go'}</button><button class="btn ghost" id="tb-more" aria-label="Cerveau d'électricien">${ic('brain')}</button></div>`; })()}
- <div class="htabs">${[['prep', 'book', 'Préparation CAP'], ['work', 'wrench', 'Exercices et ateliers'], ['relax', 'coffee', 'Détente']].map(([k, i, n]) => `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
+ <div class="htabs">${[['prep', 'book', 'Préparation CAP'], ['brain', 'brain', 'Cerveau d\'électricien'], ['work', 'wrench', 'Exercices et ateliers'], ['relax', 'coffee', 'Détente']].map(([k, i, n]) => `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
+ ${tab === 'brain' ? (() => { const B = S.brainS || {}, dn = (B.days || {})[today()], lastA = (B.hist || []).slice(-1)[0];
+  return `<h2 class="sec">Cerveau d'électricien <small>le test du jour, quelques minutes chaque jour</small></h2>
+ <div class="tools">
+  <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Le test du jour${dn != null ? ' · fait ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan().map(x => ACT[x].n).join(' · ')}</small></span></button>
+  <button class="tool" id="tb-age">${ic('brain')}<span>L'âge de ton cerveau<small>${lastA ? `dernier test : ${lastA.age} ans` : '5 mini-jeux de vitesse'}</small></span></button>
+  <button class="tool" id="t-brain">${ic('cards')}<span>Séries à la carte<small>choisis tes mini-jeux, historique et records</small></span></button>
+ </div>`; })() : ''}
  ${tab === 'work' ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
@@ -160,7 +165,6 @@ function home() {
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
   <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
-  <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
  </div>` : ''}
  ${tab === 'relax' ? `<h2 class="sec">Détente <small>pour souffler sans arrêter d'apprendre</small></h2>
  <div class="tools">
@@ -202,8 +206,8 @@ function home() {
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
  $('#avc').onclick = () => go(() => avatarEditor(home));
- $('#tb-day').onclick = () => go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home));
- $('#tb-more').onclick = () => go(brainHome);
+ on('#tb-day', () => go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home)));
+ on('#tb-age', () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test d’âge' }, home)));
  $$('[data-htab]').forEach(b => b.onclick = () => { S.htab = b.dataset.htab; save(); const y = scrollY; home(); scrollTo(0, Math.min(y, document.querySelector('.htabs').offsetTop - 70)); });
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
