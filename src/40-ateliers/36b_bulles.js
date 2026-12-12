@@ -286,7 +286,8 @@ function bulPlay(opt, back, hooks = {}) {
     const el = document.createElement('button');
     el.className = 'bub';
     const n = { id: nid++, g, ws, el, x: 0, y: 0, vx: 0, vy: 0, r: r0 };
-    el.onclick = () => tap(n);
+    // au clavier (Entrée / Espace) : même logique qu'un toucher
+    el.onclick = e => e.detail === 0 && tap(n);
     el.onanimationend = e => e.animationName === 'bubHint' && el.classList.remove('hint');
     box.append(el);
     draw(n);
@@ -303,7 +304,9 @@ function bulPlay(opt, back, hooks = {}) {
   });
 
   // --- physique : gravité, rebonds, pas de chevauchement ---
+  let drag = null; // geste en cours (voir plus bas) : les bulles restent immobiles pendant ce temps
   const stepPhys = () => {
+    if (drag) return 0;
     // intégration de Verlet : la vitesse est recalculée après les collisions,
     // une bulle posée a donc une vitesse nulle et l'animation peut s'arrêter
     for (const n of nodes) {
@@ -372,23 +375,10 @@ function bulPlay(opt, back, hooks = {}) {
     n.el.remove();
   };
   const complete = n => n.ws.length === W;
-  const tap = n => {
-    if (over || n.done) return;
-    if (!sel) {
-      sel = n;
-      n.el.classList.add('sel');
-      return;
-    }
-    if (sel === n) {
-      n.el.classList.remove('sel');
-      sel = null;
-      return;
-    }
-    const a = sel;
-    sel = null;
-    a.el.classList.remove('sel');
+  /** Relie la bulle a à la bulle n : fusion si même thème, sinon erreur. Renvoie true si fusion. */
+  const link = (a, n) => {
     if (a.g === n.g) {
-      // fusion : la bulle touchée en dernier absorbe la première
+      // fusion : la bulle atteinte absorbe la première
       n.ws = [...n.ws, ...a.ws];
       n.vy -= 3;
       remove(a);
@@ -410,22 +400,126 @@ function bulPlay(opt, back, hooks = {}) {
         );
       }
       wake();
-    } else {
-      errors++;
-      hearts--;
-      bump(false, 0);
-      [a, n].forEach(x => {
-        x.el.classList.remove('shake');
-        void x.el.offsetWidth;
-        x.el.classList.add('shake');
-      });
-      heartsUI();
-      toast(
-        `Raté : « ${a.ws[0] || groups[a.g].t.n} » et « ${n.ws[0] || groups[n.g].t.n} » ne vont pas ensemble.`
-      );
-      if (hearts <= 0) setTimeout(() => finish(false), 500);
+      return true;
+    }
+    errors++;
+    hearts--;
+    bump(false, 0);
+    [a, n].forEach(x => {
+      x.el.classList.remove('shake');
+      void x.el.offsetWidth;
+      x.el.classList.add('shake');
+    });
+    heartsUI();
+    toast(`Raté : « ${a.ws[0]} » et « ${n.ws[0]} » ne vont pas ensemble.`);
+    if (hearts <= 0) setTimeout(() => finish(false), 500);
+    return false;
+  };
+  const unselect = () => {
+    if (sel) sel.el.classList.remove('sel');
+    sel = null;
+  };
+  // toucher une bulle puis une autre marche toujours (accessibilité, petits écrans)
+  const tap = n => {
+    if (over || n.done) return;
+    if (!sel) {
+      sel = n;
+      n.el.classList.add('sel');
+      return;
+    }
+    if (sel === n) return unselect();
+    const a = sel;
+    unselect();
+    link(a, n);
+  };
+
+  // --- glisser le doigt d'une bulle à l'autre ---
+  // On relie en relâchant le doigt sur une bulle, ou en s'y arrêtant un instant (DWELL)
+  // pour enchaîner tout un groupe d'un seul geste. Passer vite sur une bulle ne compte pas.
+  const DWELL = 260;
+  const trail = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  trail.setAttribute('class', 'bub-trail');
+  trail.innerHTML = '<line/>';
+  box.append(trail);
+  const line = trail.firstChild;
+  const at = e => {
+    const r = box.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  const hit = p => nodes.find(n => !n.done && Math.hypot(n.x - p.x, n.y - p.y) < n.r * 0.85);
+  const drawTrail = p => {
+    if (!drag) return trail.classList.remove('on');
+    trail.classList.add('on');
+    line.setAttribute('x1', drag.cur.x);
+    line.setAttribute('y1', drag.cur.y);
+    line.setAttribute('x2', p.x);
+    line.setAttribute('y2', p.y);
+  };
+  const aim = n => {
+    if (!drag || drag.aim === n) return;
+    clearTimeout(drag.timer);
+    if (drag.aim) drag.aim.el.classList.remove('aim');
+    drag.aim = n;
+    if (n) {
+      n.el.classList.add('aim');
+      drag.timer = setTimeout(() => connect(n), DWELL);
     }
   };
+  const endDrag = () => {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    if (drag.aim) drag.aim.el.classList.remove('aim');
+    drag.cur.el.classList.remove('sel');
+    drag = null;
+    trail.classList.remove('on');
+    wake();
+  };
+  /** Relie la bulle de départ à n ; si c'est juste et que le groupe continue, n devient le départ. */
+  const connect = n => {
+    if (!drag || over || n.done || n === drag.cur) return;
+    const a = drag.cur;
+    clearTimeout(drag.timer);
+    n.el.classList.remove('aim');
+    drag.aim = null;
+    a.el.classList.remove('sel');
+    unselect();
+    drag.linked = true;
+    if (link(a, n) && !n.done) {
+      drag.cur = n;
+      n.el.classList.add('sel');
+    } else endDrag();
+  };
+  box.addEventListener('pointerdown', e => {
+    if (over) return;
+    const p = at(e),
+      n = hit(p);
+    if (!n) return;
+    e.preventDefault();
+    drag = { cur: n, start: p, linked: false, moved: false, aim: null, timer: 0 };
+    n.el.classList.add('sel');
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag || over) return;
+    const p = at(e);
+    if (Math.hypot(p.x - drag.start.x, p.y - drag.start.y) > 12) drag.moved = true;
+    const n = hit(p);
+    aim(n && n !== drag.cur ? n : null);
+    drawTrail(p);
+  });
+  box.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const n = hit(at(e)),
+      d = drag;
+    if (n && n !== d.cur) connect(n);
+    else if (!d.moved && !d.linked) {
+      // pas de glissé : c'est un simple toucher
+      endDrag();
+      return tap(d.cur);
+    }
+    endDrag();
+  });
+  box.addEventListener('pointercancel', endDrag);
   const showFound = () =>
     ($('#found').innerHTML = found
       .map(

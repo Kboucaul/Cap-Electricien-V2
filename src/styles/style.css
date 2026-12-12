@@ -3873,3 +3873,32 @@ mark {
 .bub-time i.low {
   background: var(--ko);
 }
+
+/* bulle visée pendant le glissé */
+.bub.aim {
+  outline: 3px dashed #fff;
+  outline-offset: 2px;
+}
+/* trait (discret) qui suit le doigt pendant qu'on relie les bulles */
+.bub-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.bub-trail.on {
+  opacity: 1;
+}
+.bub-trail line {
+  stroke: #ffcf1ad9;
+  stroke-width: 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #0006);
+}
+.bub {
+  -webkit-touch-callout: none;
+}
