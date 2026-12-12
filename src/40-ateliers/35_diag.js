@@ -821,7 +821,9 @@ function diagCall(fam, back, lvl = 0) {
           ? who[2]
           : k === 'reset' && ['diff', 'disj'].includes(c.fam)
             ? 'Oui, il se remonte sans problème… pour un temps.'
-            : d)
+            : DQ_VAR[k]
+              ? pick(DQ_VAR[k])
+              : d)
     ])
   );
   const useful = new Set(Object.keys(c.a));
@@ -852,18 +854,13 @@ function diagCall(fam, back, lvl = 0) {
       ? ''
       : n < MAXQ
         ? `<h3 class="dh">Demander un indice <small>chaque indice coûte des points : 2 au plus pour 3 étoiles</small></h3>
-  ${[
-    ['Questions au client', DQ.filter(([k]) => !DQ_CHECK.has(k))],
-    ['Lui faire vérifier sur place', DQ.filter(([k]) => DQ_CHECK.has(k))]
-  ]
-    .map(
-      ([t, list]) =>
-        `<p class="mlab">${t}</p><div class="dclues">${list
-          .filter(([k]) => !asked.includes(k))
-          .map(([k]) => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
-          .join('')}</div>`
-    )
-    .join('')}`
+  ${DQ_GROUPS.map(
+    ([t, keys]) =>
+      `<p class="mlab">${t}</p><div class="dclues${t.startsWith('Lui') ? ' chk' : ''}">${keys
+        .filter(k => !asked.includes(k) && DQ.some(q => q[0] === k))
+        .map(k => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
+        .join('')}</div>`
+  ).join('')}`
         : `<div class="fb ko">« Bon, écoutez, j'ai assez répondu ! Vous en pensez quoi ? »</div>`
   }
   <h3 class="dh" id="dgsec">Ton diagnostic <small>${answered ? '' : 'choisis dès que tu es sûr de toi'}</small></h3>

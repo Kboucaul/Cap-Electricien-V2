@@ -2645,6 +2645,10 @@ th {
     sans-serif;
   text-align: left;
 }
+.dclues.chk button {
+  border-style: solid;
+  border-color: color-mix(in srgb, #5e35b1 45%, var(--line2));
+}
 .dclues button:active {
   background: color-mix(in srgb, #5e35b1 25%, var(--paper));
 }
