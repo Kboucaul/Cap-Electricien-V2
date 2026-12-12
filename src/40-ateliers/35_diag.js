@@ -824,7 +824,7 @@ function diagCall(fam, back) {
   );
   const opts = shuf([c.diag, ...others.slice(0, 3).map(x => x.diag)]);
   const asked = [],
-    MAXQ = 8;
+    MAXQ = 10;
   let answered = false;
 
   const draw = () => {
@@ -839,16 +839,28 @@ function diagCall(fam, back) {
     answered
       ? ''
       : n < MAXQ
-        ? `<h3 class="dh">Demander un indice <small>chaque question coûte des points : 2 indices max pour 3 étoiles</small></h3>
-  <div class="dclues">${DQ.filter(([k]) => !asked.includes(k))
-    .map(([k]) => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
-    .join('')}</div>`
+        ? `<h3 class="dh">Demander un indice <small>chaque indice coûte des points : 2 au plus pour 3 étoiles</small></h3>
+  ${[
+    ['Questions au client', DQ.filter(([k]) => !DQ_CHECK.has(k))],
+    ['Lui faire vérifier sur place', DQ.filter(([k]) => DQ_CHECK.has(k))]
+  ]
+    .map(
+      ([t, list]) =>
+        `<p class="mlab">${t}</p><div class="dclues">${list
+          .filter(([k]) => !asked.includes(k))
+          .map(([k]) => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
+          .join('')}</div>`
+    )
+    .join('')}`
         : `<div class="fb ko">« Bon, écoutez, j'ai assez répondu ! Vous en pensez quoi ? »</div>`
   }
-  <h3 class="dh">Ton diagnostic <small>${answered ? '' : 'choisis dès que tu es sûr de toi'}</small></h3>
+  <h3 class="dh" id="dgsec">Ton diagnostic <small>${answered ? '' : 'choisis dès que tu es sûr de toi'}</small></h3>
   <div class="opts">${opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>
-  <div id="fb"></div></div>`;
+  <div id="fb"></div>
+  ${answered ? '' : `<button class="btn y dgo" id="todg">Donner mon diagnostic ↓</button>`}</div>`;
     $('#quit').onclick = () => go(back);
+    const todg = $('#todg');
+    if (todg) todg.onclick = () => $('#dgsec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $$('[data-q]').forEach(
       b =>
         (b.onclick = () => {
@@ -880,6 +892,8 @@ function diagCall(fam, back) {
       else if (x === b) x.classList.add('ko');
     });
     $$('[data-q]').forEach(x => (x.disabled = true));
+    const tb = $('#todg');
+    if (tb) tb.remove();
     $('#fb').innerHTML =
       `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? `Bon diagnostic avec ${n} indice${n > 1 ? 's' : ''} ! ${starsH(stars)}` : 'Raté : c’était « ' + esc(c.diag) + ' ».'}<span class="ex"><b>Pourquoi :</b> ${esc(c.why)}<br><b>Sur place :</b> ${esc(c.fix)}<br><small>Les questions qui donnaient la piste : ${[
         ...useful

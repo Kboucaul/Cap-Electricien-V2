@@ -2648,6 +2648,15 @@ th {
 .dclues button:active {
   background: color-mix(in srgb, #5e35b1 25%, var(--paper));
 }
+/* bouton toujours visible pour aller répondre */
+.dgo {
+  position: sticky;
+  bottom: 14px;
+  display: block;
+  margin: 18px auto 0;
+  box-shadow: 0 4px 14px #0004;
+  z-index: 3;
+}
 /* --- atelier norme 3D --- */
 .iso {
   background: linear-gradient(#eaf4f8, #fdfbf3);
