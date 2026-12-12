@@ -17,6 +17,8 @@ const EQ = {
  rj: { n: 'Prise RJ45', w: .15, h: .15, info: 'communication' },
  hotte: { n: 'Prise de hotte', w: .16, h: .16, info: 'prise 2P+T' },
  pext: { n: 'Prise extérieure', w: .2, h: .22, info: 'prise 2P+T avec clapet' },
+ borne: { n: 'Wallbox 7,4 kW', w: .32, h: .45, info: 'borne de recharge mode 3' },
+ prenf: { n: 'Prise renforcée', w: .17, h: .17, info: 'prise 16 A prévue pour la recharge, circuit dédié 2,5 mm² / 20 A' },
  aext: { n: 'Applique extérieure', w: .32, h: .3, info: 'luminaire' },
 };
 // ---------- les pièces ----------
@@ -32,6 +34,8 @@ const ROOMS = {
   boxes: [[.1, .9, 1, 2.6, 0, .45, '#7986cb', 'canape'], [1.6, 1.2, 2.6, 2, 0, .45, '#a1887f', 'table']] },
  chambre: { n: 'Chambre', W: 3.2, D: 3, H: 2.5, floor: '#cfd8dc', wall: '#f5f3f8',
   boxes: [[.9, 0, 2.5, 2, 0, .5, '#9fa8da', 'lit'], [.2, 0, .7, .45, 0, .55, '#bcaaa4', 'chevet']] },
+ garage: { n: 'Garage avec recharge', W: 3.4, D: 3, H: 2.5, floor: '#b0bec5', wall: '#eceff1',
+  boxes: [[.6, .5, 2.4, 2.6, 0, .9, '#1565c0', 'voiture'], [2.9, 0, 3.4, .5, 0, 1.6, '#a1887f', 'etagere']] },
  terrasse: { n: 'Terrasse et façade', W: 3.6, D: 2.6, H: 2.6, floor: '#bdbdbd', wall: '#efe6d8',
   boxes: [[1.8, .6, 2.8, 1.6, 0, .72, '#8d6e63', 'table']] },
 };
@@ -100,6 +104,7 @@ function roomSvg(R, V, opts = {}) {
   if (b[7] === 'evier') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<ellipse cx="${cx}" cy="${cy}" rx="14" ry="7" fill="#90a4ae" stroke="#1d2b4f"/>`; }
   if (b[7] === 'douche') { const [x0, y0, x1, y1] = b; const ws = [[x0, y1], [x1, y1]]; s += poly([P(x0, y1, .08), P(x1, y1, .08), P(x1, y1, 2), P(x0, y1, 2)], 'fill="#b3e5fc55" stroke="#4fc3f7" stroke-width="1.5"'); }
   if (b[7] === 'lavabo') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="6" fill="#fff" stroke="#1d2b4f"/>`; }
+  if (b[7] === 'voiture') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" style="font:900 12px Nunito;fill:#fff">VE</text>`; }
   if (b[7] === 'lavelinge') { const [cx, cy] = P(b[2], (b[1] + b[3]) / 2, .45); s += `<ellipse cx="${cx}" cy="${cy}" rx="9" ry="11" fill="#90a4ae" stroke="#1d2b4f"/>`; } }
  if (opts.vols && R.wet) s += volSvg(R, V);
  return s;
@@ -121,7 +126,7 @@ function eqSvg(R, V, it, st = '') {
  const quad = (a, b, c, d, f, sw = 1.3) => poly([P(a, c), P(b, c), P(b, d), P(a, d)], `fill="${f}" stroke="#1d2b4f" stroke-width="${sw}"`);
  let g = '';
  switch (it.t) {
-  case 'prise': case 'hotte': case 'prise32': case 'pext': g = quad(-w / 2, w / 2, -h / 2, h / 2, it.t === 'pext' ? (it.ipbad ? '#fff' : '#90a4ae') : '#fff', 1.4) + (it.t === 'pext' && !it.ipbad ? quad(-w / 2, w / 2, h / 2 - .02, h / 2 + .03, '#607d8b') : '') + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/>` + (it.noterre ? '' : `<path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`) + (it.multi ? quad(-.18, .18, -.25, -.19, '#fff', 1.2) + `<path d="M${P(0, -.06)}L${P(0, -.19)}" stroke="#1d2b4f" stroke-width="1.6"/>` : ''); break;
+  case 'prise': case 'hotte': case 'prise32': case 'pext': g = (it.reel ? `<ellipse cx="${P(.25, -.45)[0]}" cy="${P(.25, -.45)[1]}" rx="12" ry="12" fill="#ff7043" stroke="#1d2b4f" stroke-width="1.5"/><path d="M${P(0, -.05)}Q${P(.1, -.3)} ${P(.25, -.38)}" stroke="#1d2b4f" stroke-width="2" fill="none"/>` : '') + quad(-w / 2, w / 2, -h / 2, h / 2, it.t === 'pext' ? (it.ipbad ? '#fff' : '#90a4ae') : '#fff', 1.4) + (it.t === 'pext' && !it.ipbad ? quad(-w / 2, w / 2, h / 2 - .02, h / 2 + .03, '#607d8b') : '') + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/>` + (it.noterre ? '' : `<path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`) + (it.multi ? quad(-.18, .18, -.25, -.19, '#fff', 1.2) + `<path d="M${P(0, -.06)}L${P(0, -.19)}" stroke="#1d2b4f" stroke-width="1.6"/>` : ''); break;
   case 'inter': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff') + quad(-w * .22, w * .22, -h * .32, h * .32, '#cfd8dc'); break;
   case 'rasoir': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#e3f2fd') + `<path d="M${P(-w * .22, h * .15)}L${P(-w * .22, -h * .2)}M${P(w * .22, h * .15)}L${P(w * .22, -h * .2)}" stroke="#1d2b4f" stroke-width="2.2"/>`; break;
   case 'rj': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff') + quad(-w * .25, w * .25, -h * .22, h * .18, '#78909c'); break;
@@ -129,6 +134,8 @@ function eqSvg(R, V, it, st = '') {
   case 'seche': { g = quad(-w / 2, -w / 2 + .03, -h / 2, h / 2, '#eceff1') + quad(w / 2 - .03, w / 2, -h / 2, h / 2, '#eceff1'); for (let k = -h / 2 + .06; k < h / 2; k += .09) g += quad(-w / 2, w / 2, k, k + .025, '#eceff1', 1); break; }
   case 'appl2': case 'aext': g = quad(-w / 2, w / 2, -h / 2, h / 2, it.ipbad ? '#fff' : '#fff59d', 1.4) + (it.t === 'aext' && !it.ipbad ? quad(-w / 2, w / 2, -h / 2, -h / 2 + .03, '#607d8b') : ''); break;
   case 'spot12': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff59d'); break;
+  case 'borne': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#e8f5e9', 1.6) + quad(-w * .3, w * .3, h * .05, h * .35, it.idac || it.share ? '#cfd8dc' : '#4caf50') + `<path d="M${P(w * .3, -h * .3)}Q${P(w * .6, -h * 1.2)} ${P(w * .1, -h * 1.6)}" fill="none" stroke="#1d2b4f" stroke-width="2.5"/>`; break;
+  case 'prenf': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#bbdefb', 1.5) + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`; break;
  }
  const [cx, cy] = P(0, 0);
  return `<g class="eq ${st}" data-i="${it.i}">${g}<circle class="hit" cx="${cx}" cy="${cy}" r="${Math.max(16, (T.w || .1) * V.k * .5)}"/></g>`;
@@ -139,6 +146,8 @@ function eqDesc(R, it) {
  if (!T.ceil) parts.push(`axe à ${fr(it.z, 2)} m du sol`);
  if (it.noterre) parts.push('SANS borne de terre'); if (it.ipbad) parts.push('IP20 (intérieur)'); else if (it.t === 'pext' || it.t === 'aext') parts.push('IP44');
  if (it.nodcl) parts.push('fils raccordés par un domino, sans DCL'); if (it.multi) parts.push('le four est branché sur une multiprise');
+ if (it.t === 'borne') parts.push(it.share ? 'raccordée sur le circuit des prises du garage' : 'circuit dédié 32 A / 6 mm²', it.idac ? 'différentiel 30 mA de type AC' : 'différentiel 30 mA type A (détection 6 mA DC dans la borne)');
+ if (it.reel) parts.push('la voiture est rechargée par un enrouleur branché dessus');
  if (it.above) parts.push('juste au-dessus ' + (it.above === 'evier' ? "de l'évier" : 'des plaques de cuisson'));
  return T.n + ' · ' + parts.join(' · ');
 }
@@ -164,6 +173,17 @@ function genErrors(rk) {
    add(o, bad ? `${EQ[t].n} en ${VNAME[v]} : ${BATHWHY[t]}` : null);
   }
   add({ t: 'dcl', x: R.W - .5, y: R.D - .5 });
+ } else if (rk === 'garage') {
+  let errs2 = shuf(['idac', 'share', 'reel', 'noterre', 'basse', 'nodcl']).slice(0, ri(2, 3));
+  if (errs2.includes('basse') && errs2.includes('noterre')) errs2 = errs2.filter(x => x !== 'basse').concat(['idac', 'reel', 'nodcl'].find(x => !errs2.includes(x)));
+  if (errs2.includes('idac') && errs2.includes('share')) errs2 = errs2.filter(x => x !== 'share').concat(['reel', 'nodcl', 'noterre'].find(x => !errs2.includes(x)));
+  const ac = errs2.includes('idac'), sh = errs2.includes('share') && !ac;
+  add({ t: 'borne', w: 3, u: 1.6, z: 1.2, idac: ac, share: sh }, ac ? "Un différentiel de type AC est inadapté à une borne : type A si la borne détecte le courant continu 6 mA, sinon type B." : sh ? "Une borne de recharge doit avoir son propre circuit dédié (32 A / 6 mm² pour 7,4 kW), jamais sur le circuit des prises." : null);
+  add({ t: 'prenf', w: 0, u: .4, z: .6 });
+  add({ t: 'prise', w: 0, u: 1.6, z: 1.1, reel: errs2.includes('reel') }, errs2.includes('reel') ? "On ne recharge jamais une voiture avec une rallonge ou un enrouleur : échauffement pendant des heures." : null);
+  add({ t: 'prise', w: 0, u: 2.4, z: errs2.includes('basse') ? .03 : .3, noterre: errs2.includes('noterre') }, errs2.includes('basse') && errs2.includes('noterre') ? "Prise sans terre et trop basse : toutes les prises 16 A ont une borne de terre, et leur axe est à 5 cm au moins du sol." : errs2.includes('basse') ? "L'axe d'une prise 16 A doit être à 5 cm au moins du sol." : errs2.includes('noterre') ? 'Toutes les prises 16 A doivent avoir une borne de terre (2P+T).' : null);
+  add({ t: 'inter', w: 3, u: 2.6, z: 1.1 });
+  add({ t: 'dcl', x: 1.5, y: 1.5, nodcl: errs2.includes('nodcl') }, errs2.includes('nodcl') ? 'Chaque point lumineux doit être équipé d\u2019un DCL (douille normalisée), pas de fils nus dans un domino.' : null);
  } else if (rk === 'cuisine') {
   const plan = [.45, .9, 1.5, 2.1, 2.6]; // 0,9 = évier ; 2,1 = plaques
   const errs2 = shuf(['evier', 'plaque', 'noterre', 'basse', 'nodcl', 'multi']).slice(0, ri(2, 3));
@@ -201,11 +221,12 @@ function normeHome(back = home) {
   <button class="game big" id="pl"><span class="gi">${ic('cube')}</span><span><b>Équipe la salle de bains</b><small>place prise, interrupteur, chauffe-eau, sèche-serviettes… au bon endroit selon les volumes</small></span></button>
   <button class="game big" id="er"><span class="gi">${ic('err')}</span><span><b>Le contrôleur : trouve les erreurs</b><small>une pièce au hasard avec 2 ou 3 non-conformités cachées</small></span></button></div>
  <h3 class="sec" style="font-size:24px">Choisir la pièce à contrôler</h3>
- <div class="games">${Object.entries(ROOMS).map(([k, r]) => `<button class="game" data-r="${k}"><span class="gi">${ic('cube')}</span><span><b>${esc(r.n)}</b><small>${r.wet ? 'volumes 0, 1, 2' : k === 'cuisine' ? 'plan de travail, évier, plaques, four' : k === 'terrasse' ? 'indices IP à l’extérieur' : 'prises, hauteurs, DCL'}</small></span></button>`).join('')}</div>
+ <div class="games">${Object.entries(ROOMS).map(([k, r]) => `<button class="game" data-r="${k}"><span class="gi">${ic('cube')}</span><span><b>${esc(r.n)}</b><small>${r.wet ? 'volumes 0, 1, 2' : k === 'garage' ? 'borne, prise renforcée, différentiels' : k === 'cuisine' ? 'plan de travail, évier, plaques, four' : k === 'terrasse' ? 'indices IP à l’extérieur' : 'prises, hauteurs, DCL'}</small></span></button>`).join('')}</div>
  <details class="note" style="margin-top:14px"><summary style="font-weight:800">Mémo des règles utilisées</summary><ul class="chk">
  <li><b>Volume 0</b> : intérieur de la baignoire ou du receveur. <b>Volume 1</b> : au-dessus, jusqu'à 2,25 m. <b>Volume 2</b> : 0,60 m autour du volume 1, jusqu'à 2,25 m. Le lavabo seul ne crée aucun volume.</li>
  <li>Prises 2P+T et interrupteurs : hors volume uniquement. Prise rasoir : volume 2. Chauffe-eau : jusqu'en volume 1. Luminaire et sèche-serviettes classe II : volume 2. TBTS 12 V : volume 1.</li>
  <li>Cuisine : jamais de prise au-dessus de l'évier ou des plaques ; four, lave-vaisselle, plaque sur circuits spécialisés.</li>
+ <li>Garage : borne sur circuit dédié (32 A / 6 mm² pour 7,4 kW), différentiel type A avec détection DC dans la borne (sinon type B), jamais d'enrouleur pour la voiture.</li>
  <li>Toutes les prises 16 A avec terre ; axe à 5 cm au moins du sol (12 cm en 32 A). Interrupteurs entre 0,90 et 1,30 m (logement neuf). Un DCL à chaque point lumineux. Dehors : IP44 au moins.</li></ul></details></div>`;
  $('#bk').onclick = () => go(back);
  const me = () => normeHome(back);

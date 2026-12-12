@@ -62,7 +62,7 @@ let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') S = Object.assign(fresh(), v); } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
-const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
+const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'gtb', 'maintenance', 'depannage', 'energie', 'pv', 'irve', 'pse', 'maths', 'general'];
 MODS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 MODS.forEach(m => { m.ex.forEach((e, i) => { e.id = m.id + ':' + i; e.m = m; }); });
 const ALL = MODS.flatMap(m => m.ex);
@@ -121,9 +121,9 @@ const PLAN = [
  [7, 7, "Montages d'éclairage + schémas et symboles", ['eclairage', 'schemas']],
  [8, 8, "Le logement : NF C 15-100 générale puis pièce par pièce", ['logement', 'pieces']],
  [9, 9, "Le tableau électrique module par module + atelier tableau chaque semaine", ['tableau']],
- [10, 10, "Moteurs, électricité industrielle, communication et VDI", ['moteurs', 'industriel', 'comm']],
+ [10, 10, "Moteurs, électricité industrielle, communication, VDI et GTB", ['moteurs', 'industriel', 'comm', 'gtb']],
  [11, 11, "Mise en service, maintenance, dépannage + simulateur 3 fois par semaine", ['maintenance', 'depannage']],
- [12, 12, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
+ [12, 12, "Réseau, énergies, photovoltaïque et recharge des véhicules (IRVE)", ['reseau', 'energie', 'pv', 'irve']],
  [13, 13, "PSE + maths et sciences", ['pse', 'maths']],
  [14, 14, "Matières générales (si tu n'en es pas dispensé)", ['general']],
  [15, 16, "Révision de tout le programme : l'Ascension en bachotage chaque jour, fiches mémo, 2 pannes au simulateur par semaine", []],

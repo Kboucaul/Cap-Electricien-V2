@@ -2111,6 +2111,133 @@ ex: [
 });
 
 M({
+id: 'gtb', t: "GTB, domotique et bâtiment connecté", ic: 'building', col: '#6d4c41', ep: 'EP1 · EP2',
+gens: ['daliL', 'knxAdr', 'gtbEco', 'co2'], wiring: ['gtbz'],
+cours: `
+# 1. GTB, GTC, domotique : de quoi parle-t-on ?
+- **Domotique** : automatisation d'un **logement** (éclairage, volets, chauffage, alarme, scénarios).
+- **GTC** (gestion technique **centralisée**) : un poste qui **surveille et commande** les équipements techniques d'un bâtiment (états, alarmes, commandes à distance).
+- **GTB** (gestion technique du **bâtiment**) : va plus loin, elle **pilote et optimise** l'ensemble (chauffage, ventilation, climatisation, éclairage, stores, comptage) pour le confort et les **économies d'énergie**.
+- Dans le tertiaire, on parle aussi de **BACS** (Building Automation and Control System).
+- Réglementation : le **décret BACS** impose un système d'automatisation dans les bâtiments tertiaires dont le chauffage ou la climatisation dépasse **290 kW** (depuis 2025), puis **70 kW** (2030). Le **décret tertiaire** impose de réduire la consommation des bâtiments de plus de 1 000 m² : **−40 % en 2030**, −50 % en 2040, −60 % en 2050.
+
+# 2. L'architecture en 3 niveaux
+|Niveau|Contenu|Exemples|
+|**Terrain**|capteurs et actionneurs|détecteur, sonde, vanne motorisée, module de commutation|
+|**Automatisme**|contrôleurs, automates, passerelles|automate, contrôleur CVC, passerelle KNX/IP|
+|**Supervision**|poste de pilotage, IHM, historiques|écran de supervision, application, tableau de bord énergie|
+- **Capteurs** : présence, luminosité (lux), température, humidité, **CO2**, contact de fenêtre, anémomètre, compteurs.
+- **Actionneurs** : relais de commutation, **variateurs**, actionneurs de stores, vannes et registres motorisés, contacteurs.
+- Signaux : **TOR** (tout ou rien, un contact ouvert ou fermé) ou **analogiques** (**0-10 V**, **4-20 mA**, sondes **Pt100 / Pt1000**).
+
+# 3. Les protocoles et bus
+|Protocole|Support|Usage typique|
+|**KNX**|bus 2 fils (TP), IP, radio|domotique et tertiaire, toutes fonctions|
+|**DALI**|bus 2 fils|éclairage (gradation, scènes)|
+|**Modbus**|RS-485 (RTU) ou Ethernet (TCP)|compteurs, automates, CVC|
+|**BACnet**|Ethernet / IP|supervision CVC dans le tertiaire|
+|**M-Bus**|bus 2 fils|relève des compteurs (eau, chaleur)|
+|**EnOcean**|radio sans pile|interrupteurs et capteurs autonomes|
+|**Zigbee / Z-Wave / Wi-Fi**|radio|domotique résidentielle|
+|**LoRaWAN**|radio longue portée|capteurs dispersés, peu de données|
+
+# 4. Le bus KNX
+- **Standard ouvert** : des centaines de fabricants, tous compatibles. Programmation avec le logiciel **ETS**.
+- Câble bus **vert** à paires torsadées : on utilise la paire **rouge (+) et noire (−)**, alimentée en **30 V continu** par une **alimentation KNX**.
+- Chaque appareil (participant) a une **adresse physique** du type **zone.ligne.participant** (ex. **1.1.12**) et communique par **adresses de groupe** (ex. **1/2/3**) : un bouton envoie sur 1/2/3, tous les actionneurs abonnés à 1/2/3 réagissent.
+- Une ligne compte jusqu'à **64 participants** (plus avec des répéteurs). Les **coupleurs** relient lignes et zones.
+- Topologie libre (ligne, étoile, arbre) mais **pas de boucle** ; respecter les longueurs maximales.
+
+# 5. Le bus DALI (éclairage)
+- Chaque luminaire a son **driver DALI** adressable : jusqu'à **64 adresses** par ligne, **16 groupes**, **16 scènes**.
+- Le bus est à **2 fils, sans polarité**. Son isolation est de niveau « basique » : il peut passer dans le **même câble** que l'alimentation 230 V (par exemple 5G1,5 : L, N, PE + 2 fils DALI). Ce n'est **pas** de la TBTS.
+- Un luminaire remplacé doit être **adressé** et **affecté** à ses groupes et scènes.
+
+# 6. Le bus Modbus RS-485
+- Liaison **maître / esclaves** : le maître (automate, supervision) interroge chaque esclave par son **numéro** (1 à 247).
+- Câble **paire torsadée blindée**, topologie en **bus** (pas en étoile), **résistances de fin de ligne de 120 Ω** aux deux extrémités, polarité **A/B** à respecter, même **vitesse** et même parité pour tous.
+
+# 7. Les fonctions qui font économiser
+- **Éclairage** : détection de présence et d'absence, **gradation selon la lumière du jour**, extinction programmée.
+- **Chauffage / climatisation** : programmation horaire, **consignes réduites** en inoccupation, **arrêt du chauffage fenêtre ouverte**, régulation pièce par pièce.
+- **Ventilation** : débit selon le **CO2** (au-delà d'environ **1 000 ppm** l'air est confiné, on ventile davantage).
+- **Stores** : gestion solaire l'été, **sécurité vent** (le store remonte si l'anémomètre détecte un vent fort).
+- **Comptage et sous-comptage** : mesurer chaque usage pour repérer les dérives.
+- **Délestage** : couper des usages non prioritaires pour rester sous la puissance souscrite.
+
+# 8. Le travail de l'électricien
+- **Séparer courants forts et courants faibles** (cheminements distincts ou séparateurs), respecter les distances et les **blindages**.
+- **Repérer** chaque câble de bus et chaque appareil, tenir à jour le **plan des adresses**.
+- Contrôler le bus avant la programmation : tension d'alimentation (KNX ≈ 30 V), absence de court-circuit, polarité.
+- Remettre au client : **export du projet** (fichier ETS), mots de passe, schémas, notice d'utilisation.
+`,
+gloss: [
+ ['GTB', "Gestion technique du bâtiment : pilote et optimise tous les équipements techniques."],
+ ['GTC', "Gestion technique centralisée : surveillance et commande à distance."],
+ ['BACS', "Système d'automatisation et de contrôle des bâtiments."],
+ ['KNX', "Bus standard ouvert pour la domotique et le bâtiment."],
+ ['ETS', "Logiciel de programmation KNX."],
+ ['DALI', "Bus numérique dédié à l'éclairage."],
+ ['Modbus', "Protocole maître/esclaves, souvent sur RS-485."],
+ ['BACnet', "Protocole de supervision du CVC dans le tertiaire."],
+ ['EnOcean', "Radio sans pile : l'appui fournit l'énergie."],
+ ['TOR', "Tout ou rien : signal ouvert ou fermé."],
+ ['Supervision', "Poste qui affiche les états, alarmes et historiques."],
+ ['Actionneur', "Appareil qui agit : relais, variateur, moteur de store, vanne."],
+ ['Capteur', "Appareil qui mesure ou détecte : présence, température, CO2…"],
+ ['Passerelle', "Traduit un protocole dans un autre (KNX/IP, Modbus/BACnet…)."],
+ ['Anémomètre', "Capteur de vitesse du vent (sécurité des stores)."],
+ ['CVC', "Chauffage, ventilation, climatisation."],
+ ['Sous-comptage', "Compter séparément chaque usage pour suivre les consommations."],
+],
+ex: [
+ q("La GTB sert surtout à :", ["Piloter et optimiser les équipements techniques d'un bâtiment", "Remplacer le tableau électrique", "Faire des mesures d'isolement", "Produire de l'électricité"], ""),
+ q("Les trois niveaux d'une GTB sont :", ["Terrain, automatisme, supervision", "Phase, neutre, terre", "Cave, rez-de-chaussée, étage", "Courant, tension, puissance"], ""),
+ q("Un détecteur de CO2 est :", ["Un capteur", "Un actionneur", "Une supervision", "Une passerelle"], ""),
+ q("Une vanne motorisée est :", ["Un actionneur", "Un capteur", "Un protocole", "Un logiciel"], ""),
+ q("Le bus KNX est alimenté en :", ["30 V continu environ", "230 V alternatif", "12 V alternatif", "400 V"], ""),
+ q("Sur le câble bus KNX vert, on utilise :", ["La paire rouge (+) et noire (−)", "Le fil vert-jaune", "Les 4 fils en parallèle", "Le blindage seulement"], ""),
+ q("L'adresse physique KNX 1.3.12 signifie :", ["Zone 1, ligne 3, participant 12", "Groupe 1, scène 3, canal 12", "1 h 03 min 12 s", "Étage 1, pièce 3, prise 12"], ""),
+ q("Un bouton KNX commande une lumière grâce à :", ["Une adresse de groupe commune avec l'actionneur", "Un fil direct jusqu'à la lampe", "Le Wi-Fi uniquement", "Un télérupteur"], ""),
+ q("Le logiciel de programmation KNX s'appelle :", ["ETS", "DALI", "BACnet", "Modbus"], ""),
+ q("Combien d'adresses sur une ligne DALI ?", ["64", "16", "255", "1 000"], ""),
+ q("Le bus DALI :", ["Peut passer dans le même câble que le 230 V", "Est de la TBTS obligatoirement", "A une polarité stricte", "Est sans fil"], "Isolation basique, sans polarité."),
+ q("Aux deux extrémités d'un bus Modbus RS-485, on place :", ["Une résistance de 120 Ω", "Un fusible", "Un condensateur de 1 F", "Rien"], ""),
+ q("La topologie d'un bus RS-485 doit être :", ["En bus (chaîne)", "En étoile", "En boucle", "Indifférente"], ""),
+ q("Le protocole radio dont les interrupteurs n'ont pas de pile :", ["EnOcean", "Zigbee", "Wi-Fi", "LoRaWAN"], ""),
+ q("Le protocole le plus utilisé pour la supervision CVC dans le tertiaire :", ["BACnet", "DALI", "EnOcean", "Type 2"], ""),
+ q("Un signal 4-20 mA est :", ["Analogique", "Tout ou rien", "Radio", "Numérique KNX"], ""),
+ q("Au-delà d'environ 1 000 ppm de CO2 dans une salle, on :", ["Augmente la ventilation", "Coupe la ventilation", "Allume le chauffage", "Ferme les stores"], ""),
+ q("Un store remonte tout seul par grand vent. C'est :", ["La sécurité vent (anémomètre)", "Une panne du moteur", "Un court-circuit", "Le délestage"], ""),
+ q("Le décret tertiaire fixe pour 2030 une baisse de consommation de :", ["40 %", "10 %", "90 %", "5 %"], ""),
+ q("Le décret BACS concerne d'abord les bâtiments tertiaires dont le CVC dépasse :", ["290 kW", "3 kW", "36 kVA", "1 MW"], ""),
+ q("Pour éviter les perturbations, les câbles de bus et les câbles 230 V :", ["Cheminent séparément ou avec séparateur", "Sont torsadés ensemble", "Partagent le même conducteur", "Sont reliés à la terre ensemble"], "Sauf cas prévus comme DALI."),
+ vf("KNX est un standard ouvert : des appareils de fabricants différents fonctionnent ensemble.", true, ""),
+ vf("Une ligne KNX peut former une boucle.", false, "Pas de boucle sur un bus KNX."),
+ vf("Un luminaire DALI remplacé fonctionne directement dans ses scènes sans rien faire.", false, "Il faut l'adresser et l'affecter à ses groupes."),
+ vf("La GTB peut couper le chauffage d'une pièce quand une fenêtre est ouverte.", true, ""),
+ vf("Un bus Modbus RS-485 peut être câblé en étoile sans problème.", false, ""),
+ vf("Le sous-comptage aide à repérer les dérives de consommation.", true, ""),
+ vf("Le bus DALI est de la très basse tension de sécurité.", false, "Isolation basique : ce n'est pas de la TBTS."),
+ tr("Les trois niveaux d'une GTB : [terrain], [automatisme] et supervision.", ["tableau", "comptage"], ""),
+ tr("L'adresse physique KNX s'écrit zone.[ligne].[participant].", ["groupe", "scène"], ""),
+ tr("Une ligne DALI compte jusqu'à [64] adresses et [16] groupes.", ["128", "8"], ""),
+ tr("Un bus RS-485 se termine par une résistance de [120] Ω à chaque [extrémité].", ["1 000", "milieu"], ""),
+ rel("Relie le protocole à son usage", [["DALI", "Éclairage"], ["KNX", "Domotique et tertiaire, toutes fonctions"], ["Modbus", "Compteurs et automates"], ["BACnet", "Supervision CVC"], ["EnOcean", "Interrupteurs radio sans pile"], ["M-Bus", "Relève de compteurs"]]),
+ rel("Capteur ou actionneur : relie à sa fonction", [["Sonde Pt100", "Mesurer une température"], ["Anémomètre", "Mesurer le vent"], ["Actionneur de store", "Monter ou descendre le store"], ["Variateur DALI", "Faire varier la lumière"], ["Détecteur de présence", "Détecter une personne"]]),
+ cw("Mots croisés : le bâtiment intelligent", [["CAPTEUR", "Il mesure ou détecte"], ["ACTIONNEUR", "Il agit sur l'installation"], ["SUPERVISION", "Le niveau du poste de pilotage"], ["PASSERELLE", "Elle traduit un protocole dans un autre"], ["KNX", "Bus standard ouvert"], ["DALI", "Bus de l'éclairage"], ["ANEMOMETRE", "Il mesure le vent"], ["ETS", "Logiciel de programmation KNX"]]),
+ er("Le bus KNX est alimenté en {230 V alternatif|30 V continu}.", ""),
+ er("Une ligne DALI accepte {255|64} adresses.", ""),
+ er("Un bus RS-485 se câble en {étoile|chaîne}, avec 120 Ω aux extrémités.", ""),
+ ord("Remets dans l'ordre la mise en service d'une installation KNX", ["Poser les appareils et le câble bus (repérés)", "Vérifier la tension du bus (≈ 30 V) et l'absence de court-circuit", "Charger les adresses physiques avec ETS", "Charger les adresses de groupe et paramètres", "Tester chaque fonction avec le client", "Remettre le fichier du projet et la notice"]),
+ ord("Remets dans l'ordre une économie d'éclairage dans un bureau", ["Le détecteur voit que la pièce est vide", "Il attend la fin de sa temporisation", "Il envoie l'ordre d'extinction sur le bus", "L'actionneur coupe les luminaires", "La supervision enregistre l'économie"]),
+ tri("Capteur ou actionneur ?", { "Capteur": ["Sonde de température", "Détecteur de présence", "Anémomètre", "Contact de fenêtre", "Compteur d'énergie"], "Actionneur": ["Vanne motorisée", "Module de commutation", "Variateur DALI", "Moteur de store", "Contacteur de délestage"] }),
+ num("Un bâtiment compte 150 luminaires DALI. Combien de lignes DALI au minimum (64 adresses par ligne) ?", 3, 'lignes', 0, "150 ÷ 64 = 2,3 → 3 lignes."),
+ num("50 luminaires de 36 W restent allumés 4 h de trop par jour ouvré (220 jours). Énergie gaspillée par an ?", 1584, 'kWh', .01, "50 × 36 W = 1,8 kW ; 1,8 × 4 × 220 = 1 584 kWh."),
+],
+});
+
+M({
 id: 'securite', cons: true, t: "Sécurité électrique et habilitation", ic: 'helmet', col: '#d32f2f', ep: 'EP1 · EP2 · EP3 (et PSE)',
 gens: ['contact'],
 cours: `
@@ -2600,6 +2727,266 @@ ex: [
  ord("Remets dans l'ordre la démarche d'analyse d'un risque", ["Identifier le danger", "Repérer la situation dangereuse", "Imaginer l'événement déclencheur", "Décrire le dommage possible", "Proposer des mesures de prévention"]),
  tri("Prévention intrinsèque, collective ou individuelle ?", { "Supprimer le danger / collective": ["Travailler hors tension", "Garde-corps sur l'échafaudage", "Aspiration des poussières à la source", "Balisage de la zone"], "Individuelle": ["Gants isolants", "Bouchons d'oreilles", "Masque anti-poussière", "Lunettes de protection"] }),
 ]
+});
+
+M({
+id: 'pv', t: "Le photovoltaïque", ic: 'solar', col: '#f9a825', ep: 'EP1 · EP2',
+gens: ['pvVoc', 'pvNb', 'pvAuto', 'pvProd2', 'pvStr'], wiring: ['pvinj'],
+cours: `
+# 1. De la lumière à l'électricité
+- Une **cellule photovoltaïque** (silicium) transforme la lumière en **courant continu**. Plusieurs cellules en série forment un **module** (le « panneau »), plusieurs modules forment un **champ**.
+- La puissance d'un module s'exprime en **Wc** (watt-crête) : sa puissance dans les **conditions standard de test (STC)** : ensoleillement de **1 000 W/m²** et cellules à **25 °C**.
+- Un module courant de 2025 fait environ **400 à 500 Wc** pour 1,7 à 2 m².
+- Ordre de grandeur en France : **1 kWc produit 1 000 à 1 400 kWh par an** (plus au sud qu'au nord).
+- Orientation idéale : **plein sud**, inclinaison d'environ **30°**. L'est et l'ouest restent intéressants (production étalée sur la journée).
+
+# 2. Les grandeurs d'un module (fiche technique)
+|Grandeur|Symbole|Ce que c'est|
+|Tension à vide|**Voc**|tension maximale, quand aucun courant ne circule|
+|Courant de court-circuit|**Isc**|courant maximal, bornes reliées|
+|Tension au point de puissance max.|**Vmpp**|tension de fonctionnement idéale|
+|Courant au point de puissance max.|**Impp**|courant de fonctionnement idéal|
+|Puissance crête|**Pc**|Vmpp × Impp en conditions STC|
+- **Plus il fait froid, plus la tension monte** : le coefficient de température de Voc est négatif (environ **−0,3 %/°C**). On calcule donc la tension maximale de la chaîne au **froid** (souvent −10 °C) pour ne jamais dépasser la tension maximale d'entrée de l'onduleur.
+- **Plus il y a de lumière, plus le courant monte** ; la tension, elle, varie peu avec l'ensoleillement.
+
+# 3. Série et parallèle
+- Modules en **série** = une **chaîne** (string) : les **tensions s'additionnent**, le courant reste celui d'un module.
+- Chaînes en **parallèle** : les **courants s'additionnent**, la tension reste celle d'une chaîne.
+- Toutes les chaînes branchées en parallèle doivent avoir le **même nombre de modules** et la même orientation.
+- **Ombrage** : une seule cellule à l'ombre freine toute la chaîne. Les **diodes de dérivation (bypass)** limitent la perte ; les **optimiseurs** et **micro-onduleurs** rendent chaque module indépendant.
+
+# 4. L'onduleur
+- L'**onduleur** transforme le continu en **alternatif 230 V 50 Hz** synchronisé sur le réseau.
+- Il cherche en permanence le point de puissance maximale : c'est le **MPPT** (Maximum Power Point Tracking).
+- **Onduleur central** (ou « string ») : tout le continu descend jusqu'à lui. **Micro-onduleurs** : un par module, sous le panneau, il ne descend que de l'alternatif.
+- **Protection de découplage (anti-îlotage)** : si le réseau disparaît, l'onduleur **s'arrête automatiquement** en quelques dixièmes de seconde. Il ne doit jamais alimenter le réseau coupé, où un agent intervient peut-être.
+- L'onduleur se coupe aussi si la tension du réseau est trop haute (au-delà de **253 V**, soit 230 V + 10 %) ou la fréquence anormale.
+
+# 5. L'installation côté continu (DC)
+- **Câbles solaires** à double isolation, résistants aux UV (type **H1Z2Z2-K**), et **connecteurs** étanches (type **MC4**) : on ne mélange jamais deux marques de connecteurs.
+- **Interrupteur-sectionneur DC** : il coupe **en charge** le courant continu avant l'onduleur.
+- **Parafoudre DC** selon la longueur des câbles et la zone.
+- **Fusibles de chaîne** nécessaires, en général, dès **3 chaînes en parallèle** (sinon un défaut ferait refluer le courant de toutes les autres chaînes dans une seule).
+- **Liaison équipotentielle** : les cadres métalliques et les structures sont reliés à la terre.
+! Le courant continu n'a **pas de passage par zéro** : un **arc électrique** ne s'éteint pas tout seul. On ne débranche **jamais un connecteur sous charge** : on ouvre d'abord le sectionneur DC.
+! Les modules produisent une tension **dès qu'il y a de la lumière**. Pour intervenir sur le DC : sectionneur ouvert, et au besoin **bâche opaque** sur les modules. Habilitation **BP** (photovoltaïque).
+
+# 6. L'installation côté alternatif (AC)
+- Le **coffret AC** contient : un **disjoncteur** dédié au circuit de production, un **interrupteur différentiel 30 mA** (type selon l'onduleur), souvent un **parafoudre AC**.
+- Le circuit de production est **dédié** : aucune prise ni lampe dessus.
+- **Étiquetage obligatoire** : « Attention, deux sources de tension » sur le tableau, signalétique sur les coffrets et les boîtes de jonction.
+- Avant la mise en service : **attestation de conformité visée par le Consuel**, puis raccordement par **Enedis** (compteur Linky qui compte l'injection).
+
+# 7. Autoconsommation et revente
+|Mode|Principe|
+|**Autoconsommation totale**|on consomme tout, rien n'est vendu (le surplus est perdu ou stocké)|
+|**Autoconsommation avec vente du surplus**|on consomme d'abord, le surplus part sur le réseau et est payé|
+|**Vente totale**|toute la production est injectée et vendue|
+- **Taux d'autoconsommation** = énergie autoconsommée ÷ énergie produite. **Taux d'autoproduction** = énergie autoconsommée ÷ énergie consommée.
+- Pour autoconsommer plus : faire tourner le **chauffe-eau**, le lave-linge, la recharge de la voiture **en journée** (routeur solaire, programmation), ajouter une **batterie** (souvent lithium-fer-phosphate, LFP).
+
+# 8. Contrôles et maintenance
+- À la mise en service : polarité de chaque chaîne, **Voc** et **Isc** mesurés et comparés à la fiche, **isolement** côté DC, continuité de l'équipotentialité.
+- En exploitation : suivre la production (application de l'onduleur), nettoyer si nécessaire, contrôler serrages et connecteurs, surveiller les messages de l'onduleur (défaut d'isolement, réseau absent, surtension).
+`,
+gloss: [
+ ['Wc', "Watt-crête : puissance d'un module en conditions standard (1 000 W/m², 25 °C)."],
+ ['STC', "Conditions standard de test : 1 000 W/m² et 25 °C."],
+ ['Voc', "Tension à vide d'un module (aucun courant)."],
+ ['Isc', "Courant de court-circuit d'un module."],
+ ['MPPT', "Recherche du point de puissance maximale, faite par l'onduleur."],
+ ['Onduleur', "Transforme le courant continu des modules en alternatif 230 V synchronisé sur le réseau."],
+ ['Micro-onduleur', "Petit onduleur placé sous chaque module."],
+ ['Chaîne', "Modules branchés en série (string)."],
+ ['Anti-îlotage', "Arrêt automatique de l'onduleur quand le réseau disparaît (protection de découplage)."],
+ ['Bypass', "Diode de dérivation qui contourne une partie du module à l'ombre."],
+ ['Optimiseur', "Boîtier sous un module qui le rend indépendant des autres."],
+ ['MC4', "Connecteur étanche des câbles solaires."],
+ ['Autoconsommation', "Consommer sa propre production."],
+ ['Consuel', "Organisme qui vise l'attestation de conformité avant la mise en service."],
+ ['Productible', "Énergie produite par an pour 1 kWc à un endroit donné (kWh/kWc/an)."],
+ ['Routeur', "Appareil qui envoie le surplus de production vers le chauffe-eau."],
+ ['LFP', "Batterie lithium-fer-phosphate, courante pour le stockage solaire."],
+ ['BP', "Habilitation pour intervenir sur une installation photovoltaïque."],
+],
+ex: [
+ q("Un module photovoltaïque produit du courant :", ["Continu", "Alternatif 230 V", "Triphasé", "Alternatif 50 Hz"], "Les cellules produisent du continu ; l'onduleur le transforme en alternatif."),
+ q("La puissance crête (Wc) est mesurée avec :", ["1 000 W/m² et 25 °C", "500 W/m² et 20 °C", "Le soleil de midi en été", "1 000 W/m² et 0 °C"], "Ce sont les conditions standard de test (STC)."),
+ q("Des modules branchés en série :", ["Additionnent leurs tensions", "Additionnent leurs courants", "Divisent la tension", "Ne changent rien"], "En série les tensions s'additionnent, le courant reste celui d'un module."),
+ q("Deux chaînes identiques en parallèle :", ["Additionnent leurs courants", "Additionnent leurs tensions", "Divisent le courant", "Doublent la tension"], ""),
+ q("Quand la température baisse, la tension à vide d'un module :", ["Augmente", "Baisse", "Ne change pas", "Devient nulle"], "Le coefficient de température de Voc est négatif : il fait froid, la tension monte."),
+ q("On calcule la tension maximale d'une chaîne :", ["Au froid (souvent −10 °C)", "À 25 °C", "À 70 °C, en plein été", "La nuit"], "C'est au froid que la tension est la plus haute : elle ne doit pas dépasser le maximum de l'onduleur."),
+ q("Le rôle du MPPT de l'onduleur :", ["Trouver le point de puissance maximale des modules", "Protéger contre la foudre", "Compter l'énergie vendue", "Couper la nuit"], ""),
+ q("Si le réseau Enedis est coupé, l'onduleur :", ["S'arrête automatiquement (anti-îlotage)", "Continue d'alimenter la maison", "Alimente tout le quartier", "Passe en batterie forcément"], "C'est la protection de découplage : on ne doit jamais réalimenter un réseau en travaux."),
+ q("Un onduleur réseau se découple si la tension réseau dépasse environ :", ["253 V", "230 V", "240 V", "400 V"], "253 V = 230 V + 10 %."),
+ q("Pourquoi ne jamais débrancher un connecteur MC4 sous charge ?", ["L'arc en continu ne s'éteint pas tout seul", "Le connecteur est fragile", "Ça vide la batterie", "Ça dérègle l'onduleur"], "En continu, pas de passage par zéro : l'arc s'entretient et brûle."),
+ q("Avant d'intervenir côté DC, on commence par :", ["Ouvrir l'interrupteur-sectionneur DC", "Débrancher les connecteurs MC4", "Couper le disjoncteur de la cuisine", "Arroser les modules"], ""),
+ q("Les fusibles de chaîne deviennent nécessaires à partir de :", ["3 chaînes en parallèle", "1 chaîne", "2 modules", "10 modules en série"], ""),
+ q("Le câble solaire typique est de type :", ["H1Z2Z2-K", "H07V-U", "U1000 R2V", "Câble téléphone"], "Double isolation, résistant aux UV."),
+ q("Un micro-onduleur est installé :", ["Sous chaque module", "Dans le tableau", "Sur le compteur", "Dans le chauffe-eau"], ""),
+ q("L'avantage principal des micro-onduleurs :", ["Chaque module est indépendant (moins sensible à l'ombre)", "Ils sont moins chers", "Ils produisent du continu", "Ils suppriment le besoin de terre"], ""),
+ q("Une installation de 3 kWc dans le centre de la France produit environ par an :", ["3 600 kWh", "360 kWh", "36 000 kWh", "30 kWh"], "1 kWc ≈ 1 200 kWh/an au centre : 3 × 1 200 = 3 600 kWh."),
+ q("Le taux d'autoconsommation, c'est :", ["Autoconsommé ÷ produit", "Produit ÷ consommé", "Consommé ÷ produit", "Vendu ÷ produit"], ""),
+ q("Pour autoconsommer davantage, on fait chauffer le chauffe-eau :", ["En journée, quand les panneaux produisent", "La nuit en heures creuses", "Jamais", "Seulement l'hiver"], "Avec un routeur solaire ou une programmation en milieu de journée."),
+ q("Le document à obtenir avant la mise en service d'une installation PV :", ["Attestation de conformité visée par le Consuel", "Un permis de conduire", "Un certificat d'habilitation BR", "Rien"], ""),
+ q("L'habilitation pour intervenir sur une installation photovoltaïque :", ["BP", "B0", "H2", "BE Manœuvre"], ""),
+ q("Sur le tableau d'une maison avec PV, on doit trouver l'étiquette :", ["« Attention, deux sources de tension »", "« Courant faible »", "« Haute tension »", "Aucune"], ""),
+ q("L'orientation idéale des modules en France :", ["Plein sud, environ 30°", "Plein nord, vertical", "À plat, toujours", "Plein est, 60°"], ""),
+ q("Une seule cellule à l'ombre dans une chaîne :", ["Réduit la production de toute la chaîne", "N'a aucun effet", "Augmente la tension", "Coupe l'onduleur"], ""),
+ q("La protection placée au départ du circuit de production côté AC :", ["Disjoncteur dédié + différentiel 30 mA", "Rien, l'onduleur suffit", "Un simple fusible 2 A", "Une prise de courant"], ""),
+ vf("Un module ne produit plus de tension quand on ouvre le disjoncteur AC.", false, "Il produit dès qu'il y a de la lumière : le côté DC reste sous tension."),
+ vf("On peut mettre des modules d'orientations différentes dans une même chaîne sans conséquence.", false, "Toute la chaîne se cale sur le module le moins éclairé."),
+ vf("Le circuit de production PV peut aussi alimenter une prise de courant.", false, "C'est un circuit dédié."),
+ vf("En micro-onduleurs, il n'y a pas de câble DC haute tension qui descend dans la maison.", true, ""),
+ vf("La tension d'un module dépend surtout de la température, le courant surtout de l'ensoleillement.", true, ""),
+ vf("On peut mélanger des connecteurs MC4 de marques différentes s'ils se clipsent.", false, "Risque d'échauffement et d'arc : jamais de mélange."),
+ vf("En cas de coupure du réseau, une installation PV sans batterie continue d'alimenter la maison.", false, "L'onduleur s'arrête (anti-îlotage) : la maison est aussi dans le noir."),
+ vf("Une batterie permet de consommer le soir l'énergie produite en journée.", true, ""),
+ tr("Les modules produisent du courant [continu], transformé en [alternatif] par l'[onduleur].", ["délesteur", "triphasé"], ""),
+ tr("En série, les [tensions] s'additionnent ; en parallèle, ce sont les [courants].", ["puissances", "résistances"], ""),
+ tr("Quand il fait [froid], la tension Voc [augmente].", ["chaud", "diminue"], ""),
+ tr("Si le réseau disparaît, l'onduleur s'arrête : c'est la protection de [découplage], ou [anti-îlotage].", ["surcharge", "délestage"], ""),
+ rel("Relie chaque grandeur à sa définition", [["Voc", "Tension à vide"], ["Isc", "Courant de court-circuit"], ["Wc", "Puissance crête"], ["MPPT", "Recherche du point de puissance maximale"], ["STC", "1 000 W/m² et 25 °C"]]),
+ rel("Relie le matériel à son rôle", [["Sectionneur DC", "Couper le continu en charge"], ["Onduleur", "Continu → alternatif"], ["Diode bypass", "Contourner la zone ombrée"], ["Parafoudre", "Protéger des surtensions"], ["Routeur solaire", "Envoyer le surplus au chauffe-eau"]]),
+ cw("Mots croisés : le soleil", [["ONDULEUR", "Il transforme le continu en alternatif"], ["CHAINE", "Modules en série"], ["CRETE", "Watt-…"], ["MPPT", "Suivi du point de puissance maximale"], ["BYPASS", "Diode qui contourne l'ombre"], ["CONSUEL", "Il vise l'attestation de conformité"], ["SURPLUS", "Ce qu'on revend en autoconsommation"], ["CELLULE", "Plus petit élément photovoltaïque"]]),
+ er("Plus il fait {chaud|froid}, plus la tension d'un module est élevée.", "Coefficient de température négatif."),
+ er("En série, les {courants|tensions} des modules s'additionnent.", ""),
+ er("Si le réseau est coupé, l'onduleur {continue|s'arrête} : c'est l'anti-îlotage.", ""),
+ er("Les fusibles de chaîne sont nécessaires dès {2|3} chaînes en parallèle.", ""),
+ ord("Remets dans l'ordre la mise hors tension d'une installation PV pour intervenir", ["Couper le disjoncteur AC du circuit de production", "Vérifier que l'onduleur s'est arrêté", "Ouvrir l'interrupteur-sectionneur DC", "Vérifier l'absence de tension côté AC", "Couvrir les modules ou mesurer la tension DC avant de déconnecter"]),
+ ord("Remets dans l'ordre le chemin de l'énergie", ["Cellules et modules", "Chaîne (série)", "Sectionneur et parafoudre DC", "Onduleur", "Coffret AC : disjoncteur et différentiel", "Tableau de la maison et compteur"]),
+ tri("Côté continu (DC) ou côté alternatif (AC) ?", { "Côté DC": ["Connecteurs MC4", "Fusibles de chaîne", "Interrupteur-sectionneur DC", "Câble H1Z2Z2-K", "Diodes bypass"], "Côté AC": ["Disjoncteur de production", "Différentiel 30 mA", "Compteur Linky", "Étiquette « deux sources »", "Coffret AC"] }),
+ num("Une chaîne de 10 modules de Voc = 41 V à 25 °C. Quelle est sa tension à vide à 25 °C ?", 410, 'V', .01, "En série : 10 × 41 = 410 V."),
+ num("Une installation de 6 kWc à 1 300 kWh/kWc/an produit combien par an ?", 7800, 'kWh', .01, "6 × 1 300 = 7 800 kWh."),
+ num("On a produit 4 000 kWh et autoconsommé 2 600 kWh. Taux d'autoconsommation ?", 65, '%', .01, "2 600 ÷ 4 000 = 0,65 = 65 %."),
+],
+});
+
+M({
+id: 'irve', t: "La recharge des véhicules (IRVE)", ic: 'car', col: '#0277bd', ep: 'EP1 · EP2',
+gens: ['irveTemps', 'irveI', 'irveCout', 'irvePwm', 'irveSec'], wiring: ['irve', 'prenf'],
+cours: `
+# 1. L'IRVE, c'est quoi ?
+- **IRVE** = **Infrastructure de Recharge pour Véhicules Électriques** : bornes, prises dédiées, câbles, protections et pilotage.
+- La batterie du véhicule fonctionne en **courant continu**. En recharge « normale », c'est le **chargeur embarqué** de la voiture qui transforme l'alternatif ; en recharge **rapide**, la borne fournit directement du **continu**.
+- Au-delà de **3,7 kW**, l'installation doit être réalisée par une entreprise **qualifiée IRVE** (et c'est obligatoire pour bénéficier des aides).
+- Niveaux de qualification : **P1** (bornes sans configuration particulière, la maison), **P2** (bornes avec configuration et supervision, parkings), **P3** (recharge rapide en courant continu).
+
+# 2. Les 4 modes de recharge
+|Mode|Principe|Usage|
+|**Mode 1**|prise domestique, câble simple sans protection|interdit pour les voitures (petits deux-roues)|
+|**Mode 2**|prise domestique ou **renforcée** + câble avec **boîtier de contrôle** intégré|recharge d'appoint ou quotidienne lente|
+|**Mode 3**|**borne dédiée** (wallbox) qui dialogue avec le véhicule|recharge normale à la maison, au travail|
+|**Mode 4**|borne **rapide en courant continu**|stations, autoroutes|
+
+# 3. Les connecteurs
+- **Type 2** : le standard européen en alternatif (mode 3), 7 broches : **L1, L2, L3, N, PE, CP, PP**.
+- **Combo CCS** : Type 2 + deux grosses broches **courant continu** pour la recharge rapide (mode 4).
+- **CHAdeMO** : ancien standard japonais de recharge rapide, en voie de disparition en Europe.
+- **Prise domestique (type E)** et **prise renforcée** : pour le mode 2.
+
+# 4. Les puissances
+|Installation|Courant|Puissance|
+|Prise domestique (mode 2 bridé)|8 à 10 A|**1,8 à 2,3 kW**|
+|Prise renforcée|16 A|**3,7 kW**|
+|Wallbox monophasée|32 A|**7,4 kW**|
+|Wallbox triphasée|16 A par phase|**11 kW**|
+|Wallbox triphasée|32 A par phase|**22 kW**|
+|Borne rapide DC|—|**50 à 350 kW**|
+- Temps de charge ≈ **énergie à recharger ÷ puissance**, en comptant environ **10 % de pertes**.
+- Une voiture consomme environ **15 à 20 kWh pour 100 km**.
+
+# 5. Le circuit électrique
+- Toujours un **circuit dédié** depuis le tableau, avec un point de charge par circuit.
+- **Prise renforcée** : circuit **2,5 mm² / disjoncteur 20 A**.
+- **Wallbox 7,4 kW** : disjoncteur **32 A**, section **6 mm²** en général (**10 mm²** si la longueur l'impose pour la chute de tension).
+- **Protection différentielle 30 mA** par point de charge : **type A** si la borne détecte elle-même les fuites de **courant continu 6 mA**, sinon **type B**. Un différentiel de **type AC** est **inadapté**.
+- Vérifier la **puissance souscrite** : 7,4 kW de plus le soir peut faire déclencher le disjoncteur d'abonné. Solutions : **délestage**, **pilotage** de la charge (heures creuses, gestionnaire d'énergie), augmentation de puissance.
+- Une bonne **prise de terre** est indispensable : beaucoup de bornes refusent de charger si la terre est absente ou mauvaise.
+! On ne recharge **jamais avec une rallonge ou un enrouleur** : plusieurs heures à 10 ou 16 A font chauffer les connexions.
+
+# 6. Le dialogue borne ↔ véhicule (mode 3)
+- Le fil **CP** (Control Pilot) permet à la borne et au véhicule de dialoguer. La tension sur CP indique l'**état** :
+|État|Tension CP|Situation|
+|A|**+12 V**|pas de véhicule|
+|B|**+9 V**|véhicule branché, pas de charge|
+|C|**+6 V**|charge en cours|
+|D|**+3 V**|charge avec ventilation demandée|
+|E / F|0 V / −12 V|défaut|
+- La borne annonce le **courant maximal** autorisé par un signal à **rapport cyclique** (PWM) : **courant (A) = rapport cyclique (%) × 0,6**. Exemple : 53 % → 32 A.
+- Le fil **PP** (Proximity) indique, par une **résistance** dans la fiche, le courant que supporte le **câble** (13, 20, 32 ou 63 A).
+
+# 7. En copropriété et dans le tertiaire
+- **Droit à la prise** : un copropriétaire ou un locataire peut faire installer une borne pour sa place de parking, à ses frais ; le syndic ne peut s'y opposer que pour un motif sérieux.
+- Les parkings neufs doivent être **pré-équipés** (fourreaux, chemins de câbles, réserve de puissance au tableau).
+- Les bornes collectives sont souvent **supervisées** (badge, facturation, répartition de puissance entre les véhicules) : niveau **P2**.
+
+# 8. Mise en service et contrôle
+- Contrôler : serrages, continuité de la **terre**, valeur de la **prise de terre**, test du **différentiel**, puissance configurée dans la borne (elle doit correspondre au calibre du disjoncteur), essai de charge avec un véhicule ou un **testeur de borne** (simulateur d'états A, B, C).
+- Remettre au client : **attestation de conformité**, notice, schéma, réglages.
+`,
+gloss: [
+ ['IRVE', "Infrastructure de recharge pour véhicules électriques."],
+ ['Wallbox', "Borne murale de recharge (mode 3)."],
+ ['Type 2', "Connecteur européen de recharge en alternatif."],
+ ['CCS', "Combo : Type 2 + broches continu pour la recharge rapide."],
+ ['CHAdeMO', "Ancien standard japonais de recharge rapide en continu."],
+ ['CP', "Control Pilot : fil de dialogue borne ↔ véhicule."],
+ ['PP', "Proximity Pilot : indique le courant admissible du câble."],
+ ['Mode 3', "Recharge sur borne dédiée qui dialogue avec le véhicule."],
+ ['Mode 2', "Recharge sur prise avec boîtier de contrôle dans le câble."],
+ ['Prise renforcée', "Prise prévue pour la recharge à 16 A pendant des heures."],
+ ['Délestage', "Couper ou réduire un usage pour ne pas dépasser la puissance souscrite."],
+ ['P1', "Qualification IRVE pour bornes sans configuration particulière."],
+ ['P3', "Qualification IRVE pour la recharge rapide en courant continu."],
+ ['Chargeur embarqué', "Convertisseur dans la voiture qui recharge en alternatif."],
+ ['PWM', "Signal à rapport cyclique qui annonce le courant maximal."],
+],
+ex: [
+ q("Au-delà de quelle puissance une borne doit-elle être posée par un installateur qualifié IRVE ?", ["3,7 kW", "1 kW", "22 kW", "50 kW"], ""),
+ q("Une wallbox monophasée de 7,4 kW est protégée par un disjoncteur de :", ["32 A", "16 A", "20 A", "63 A"], "7 400 ÷ 230 ≈ 32 A."),
+ q("La prise renforcée est alimentée par un circuit :", ["2,5 mm² / 20 A dédié", "1,5 mm² / 16 A partagé", "6 mm² / 32 A", "Sans différentiel"], ""),
+ q("Le différentiel d'une borne qui ne détecte PAS le courant continu doit être de type :", ["B", "AC", "A", "Aucun"], "Sans détection 6 mA DC dans la borne : type B."),
+ q("Le différentiel de type AC pour une borne de recharge est :", ["Inadapté", "Recommandé", "Obligatoire", "Indifférent"], ""),
+ q("Le mode 3, c'est :", ["Une borne dédiée qui dialogue avec le véhicule", "Une prise domestique sans protection", "La recharge rapide en continu", "Un chargeur solaire"], ""),
+ q("Le mode 4 correspond à :", ["La recharge rapide en courant continu", "La prise renforcée", "La recharge sans fil", "La recharge à vélo"], ""),
+ q("Le connecteur européen standard en alternatif est le :", ["Type 2", "CHAdeMO", "Type E", "USB-C"], ""),
+ q("Le fil CP sert à :", ["Faire dialoguer la borne et le véhicule", "Relier la terre", "Mesurer la température", "Alimenter les phares"], ""),
+ q("Une tension CP de +6 V indique :", ["Charge en cours (état C)", "Pas de véhicule (état A)", "Défaut", "Véhicule branché sans charge"], ""),
+ q("Une tension CP de +9 V indique :", ["Véhicule branché, pas encore en charge (état B)", "Charge en cours", "Pas de véhicule", "Ventilation"], ""),
+ q("Le rapport cyclique PWM annonce 25 %. Le courant maximal autorisé est :", ["15 A", "25 A", "32 A", "6 A"], "25 × 0,6 = 15 A."),
+ q("Le fil PP indique :", ["Le courant que supporte le câble", "La tension du réseau", "L'état de la batterie", "La température"], ""),
+ q("Une wallbox triphasée 32 A par phase délivre environ :", ["22 kW", "7,4 kW", "11 kW", "3,7 kW"], ""),
+ q("Une wallbox triphasée 16 A par phase délivre environ :", ["11 kW", "22 kW", "3,7 kW", "7,4 kW"], ""),
+ q("Une borne refuse de charger et signale un défaut de terre. On vérifie d'abord :", ["La continuité du PE et la valeur de la prise de terre", "La pression des pneus", "Le Wi-Fi", "Le calibre de la plaque de cuisson"], ""),
+ q("Pour ne pas dépasser la puissance souscrite le soir, on installe :", ["Un délestage ou un pilotage de la charge", "Un deuxième compteur sans rien dire", "Un fusible plus gros", "Une rallonge"], ""),
+ q("Le niveau de qualification IRVE pour une borne domestique simple :", ["P1", "P2", "P3", "BR"], ""),
+ q("La consommation moyenne d'une voiture électrique :", ["15 à 20 kWh / 100 km", "1 à 2 kWh / 100 km", "100 kWh / 100 km", "5 L / 100 km"], ""),
+ q("Une recharge sur prise domestique (mode 2 bridé) fournit environ :", ["2,3 kW", "22 kW", "50 kW", "0,2 kW"], ""),
+ vf("On peut recharger une voiture tous les jours avec un enrouleur de jardin.", false, "Jamais de rallonge ni d'enrouleur : échauffement pendant des heures."),
+ vf("Chaque point de charge doit avoir sa protection différentielle 30 mA.", true, ""),
+ vf("Une borne de 7,4 kW peut se brancher sur le circuit des prises du garage.", false, "Circuit dédié obligatoire."),
+ vf("En recharge rapide, la borne fournit directement du courant continu à la batterie.", true, ""),
+ vf("Un copropriétaire ne peut jamais installer de borne sans l'accord de tous les voisins.", false, "C'est le droit à la prise."),
+ vf("La borne doit être configurée au courant correspondant au calibre de son disjoncteur.", true, ""),
+ vf("En mode 3, la voiture peut charger même si la borne n'a pas détecté le véhicule.", false, "Pas de dialogue CP, pas de charge : c'est une sécurité."),
+ tr("Une wallbox [7,4] kW est protégée par un disjoncteur [32] A.", ["11", "16"], ""),
+ tr("Le dialogue borne-véhicule passe par le fil [CP] ; le courant admissible du câble est indiqué par le fil [PP].", ["PE", "N"], ""),
+ tr("Courant maximal = rapport [cyclique] × [0,6].", ["moyen", "1,5"], ""),
+ tr("Sans détection du courant [continu] dans la borne, il faut un différentiel de type [B].", ["alternatif", "AC"], ""),
+ rel("Relie le mode à sa description", [["Mode 1", "Prise domestique sans protection"], ["Mode 2", "Câble avec boîtier de contrôle"], ["Mode 3", "Borne dédiée qui dialogue"], ["Mode 4", "Recharge rapide en continu"]]),
+ rel("Relie la tension CP à l'état", [["+12 V", "Pas de véhicule"], ["+9 V", "Véhicule branché"], ["+6 V", "Charge en cours"], ["+3 V", "Charge avec ventilation"]]),
+ cw("Mots croisés : la recharge", [["WALLBOX", "Borne murale"], ["DELESTAGE", "Pour ne pas dépasser la puissance souscrite"], ["COMBO", "CCS, c'est le …"], ["PILOTE", "Le fil CP est le fil …"], ["RAPIDE", "Recharge en mode 4"], ["RENFORCEE", "Prise prévue pour la recharge à 16 A"], ["IRVE", "Infrastructure de recharge"]]),
+ er("Une wallbox 7,4 kW se protège par un disjoncteur {20|32} A.", ""),
+ er("Une tension CP de +12 V signifie qu'un véhicule est {en charge|absent}.", ""),
+ er("Le différentiel d'une borne peut être de type {AC|A avec détection DC dans la borne}.", ""),
+ ord("Remets dans l'ordre une séance de recharge en mode 3", ["Le conducteur branche le câble (état B, CP à 9 V)", "La borne annonce le courant maximal par le signal PWM", "Le véhicule demande la charge (état C, CP à 6 V)", "La borne ferme son contacteur : la charge commence", "Le véhicule a fini : la borne ouvre son contacteur", "Le conducteur débranche (retour à l'état A)"]),
+ ord("Remets dans l'ordre la mise en service d'une borne", ["Contrôler serrages et continuité de la terre", "Mesurer la prise de terre", "Mettre sous tension et tester le différentiel", "Configurer le courant maximal de la borne", "Faire un essai de charge (véhicule ou testeur)", "Remettre l'attestation et la notice au client"]),
+ tri("Alternatif ou continu ?", { "Recharge en alternatif": ["Prise renforcée", "Wallbox 7,4 kW", "Type 2", "Mode 3", "Chargeur embarqué de la voiture"], "Recharge en continu": ["Mode 4", "Combo CCS", "CHAdeMO", "Borne de 150 kW", "Station d'autoroute"] }),
+ num("Une batterie de 60 kWh, à recharger de 20 % à 80 %, sur une borne de 7,4 kW avec 10 % de pertes. Temps de charge (en h) ?", 5.4, 'h', .05, "Énergie : 60 × 0,6 = 36 kWh ; avec 10 % de pertes : 36 ÷ 0,9 = 40 kWh ; 40 ÷ 7,4 ≈ 5,4 h."),
+ num("Quel courant appelle une borne de 11 kW en triphasé 400 V (cos φ = 1) ?", 15.9, 'A', .03, "I = P ÷ (√3 × U) = 11 000 ÷ (1,732 × 400) ≈ 15,9 A."),
+],
 });
 
 M({
@@ -3640,6 +4027,82 @@ Object.assign(GENS, {
  },
 });
 
+// --- photovoltaïque, IRVE, GTB ---
+Object.assign(GENS, {
+ pvVoc() {
+  const n = ri(8, 16), voc = pick([37.5, 38.2, 40.1, 41.4, 44.6, 49.5]), c = pick([.27, .28, .29, .3, .32]);
+  const v = +(n * voc * (1 + c / 100 * 35)).toFixed(1);
+  return num(`Chaîne de ${n} modules, Voc = ${fr(voc)} V à 25 °C, coefficient de Voc = −${fr(c)} %/°C. Tension à vide de la chaîne à −10 °C ?`, v, 'V', .02, `À −10 °C, il fait 35 °C de moins qu'en STC : la tension monte de ${fr(c)} × 35 = ${fr(c * 35, 1)} %. ${n} × ${fr(voc)} × ${fr(1 + c / 100 * 35, 4)} ≈ ${fr(v)} V.`);
+ },
+ pvNb() {
+  const um = pick([500, 550, 600, 800, 1000]), voc = pick([37.5, 40.1, 41.4, 44.6, 49.5]), c = .3, vf = voc * (1 + c / 100 * 35), n = Math.floor(um / vf);
+  return num(`Onduleur : tension d'entrée maximale ${um} V. Modules : Voc = ${fr(voc)} V à 25 °C, +10,5 % à −10 °C. Combien de modules au maximum dans une chaîne ?`, n, 'modules', 0, `Voc à −10 °C = ${fr(voc)} × 1,105 ≈ ${fr(vf, 1)} V. ${um} ÷ ${fr(vf, 1)} = ${fr(um / vf, 2)} → ${n} modules (on arrondit toujours en dessous).`);
+ },
+ pvAuto() {
+  const P = pick([3000, 3600, 4200, 4500, 5400, 6000]), a = pick([.3, .35, .4, .45, .5, .55, .6, .65, .7]), A = Math.round(P * a), C = pick([5000, 6000, 7000, 8000]);
+  return Math.random() < .5 ? num(`L'installation a produit ${P.toLocaleString('fr-FR')} kWh, dont ${A.toLocaleString('fr-FR')} kWh consommés sur place. Taux d'autoconsommation ?`, Math.round(a * 100), '%', .02, `${A} ÷ ${P} = ${fr(a, 2)} → ${Math.round(a * 100)} %.`)
+   : num(`Le foyer consomme ${C.toLocaleString('fr-FR')} kWh par an, dont ${A.toLocaleString('fr-FR')} kWh viennent de ses panneaux. Taux d'autoproduction ?`, +(A / C * 100).toFixed(1), '%', .02, `Autoproduction = autoconsommé ÷ consommé = ${A} ÷ ${C} ≈ ${fr(A / C * 100, 1)} %.`);
+ },
+ pvProd2() {
+  const n = ri(6, 20), wc = pick([375, 400, 425, 450, 500]), pr = pick([1000, 1100, 1200, 1300, 1400]), kwc = n * wc / 1000, e = Math.round(kwc * pr);
+  return num(`${n} modules de ${wc} Wc, productible ${pr.toLocaleString('fr-FR')} kWh/kWc/an. Production annuelle ?`, e, 'kWh', .02, `Puissance : ${n} × ${wc} = ${fr(kwc, 2)} kWc ; ${fr(kwc, 2)} × ${pr} ≈ ${e.toLocaleString('fr-FR')} kWh.`);
+ },
+ pvStr() {
+  const s = ri(6, 12), p = ri(1, 3), vm = pick([31.2, 33.6, 34.5, 37.1]), im = pick([10.4, 11.2, 12.1, 13.4]);
+  const k = ri(0, 2);
+  if (k === 0) return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules en parallèle. Vmpp d'un module = ${fr(vm)} V. Tension de fonctionnement du champ ?`, +(s * vm).toFixed(1), 'V', .01, `En série les tensions s'additionnent : ${s} × ${fr(vm)} = ${fr(s * vm, 1)} V. Le parallèle ne change pas la tension.`);
+  if (k === 1) return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules en parallèle. Impp d'un module = ${fr(im)} A. Courant du champ ?`, +(p * im).toFixed(1), 'A', .01, `En parallèle les courants s'additionnent : ${p} × ${fr(im)} = ${fr(p * im, 1)} A.`);
+  return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules (Vmpp ${fr(vm)} V, Impp ${fr(im)} A). Puissance du champ ?`, Math.round(s * vm * p * im), 'W', .02, `U = ${s} × ${fr(vm)} = ${fr(s * vm, 1)} V ; I = ${p} × ${fr(im)} = ${fr(p * im, 1)} A ; P = U × I ≈ ${Math.round(s * vm * p * im)} W.`);
+ },
+ irveTemps() {
+  const cap = pick([40, 50, 60, 75, 82]), a = pick([10, 20, 30]), b = pick([80, 90, 100]), P = pick([3.7, 7.4, 11, 22]);
+  const E = cap * (b - a) / 100, Ee = E / .9, h = +(Ee / P).toFixed(1);
+  return num(`Batterie de ${cap} kWh, recharge de ${a} % à ${b} % sur ${fr(P)} kW, avec 10 % de pertes. Durée (en heures) ?`, h, 'h', .04, `Énergie batterie : ${cap} × ${fr((b - a) / 100, 2)} = ${fr(E, 1)} kWh ; avec pertes : ${fr(E, 1)} ÷ 0,9 = ${fr(Ee, 1)} kWh ; ${fr(Ee, 1)} ÷ ${fr(P)} ≈ ${fr(h, 1)} h.`);
+ },
+ irveI() {
+  const [P, tri] = pick([[3.7, 0], [7.4, 0], [11, 1], [22, 1], [4.6, 0]]), I = tri ? P * 1000 / (Math.sqrt(3) * 400) : P * 1000 / 230;
+  return num(`Quel courant appelle une recharge de ${fr(P)} kW en ${tri ? 'triphasé 400 V' : 'monophasé 230 V'} (cos φ = 1) ?`, +I.toFixed(1), 'A', .03, tri ? `I = P ÷ (√3 × U) = ${P * 1000} ÷ (1,732 × 400) ≈ ${fr(I, 1)} A par phase.` : `I = P ÷ U = ${P * 1000} ÷ 230 ≈ ${fr(I, 1)} A.`);
+ },
+ irveCout() {
+  const km = pick([8000, 10000, 12000, 15000, 20000]), c = pick([15, 16, 17, 18, 20]), pr = pick([.2, .21, .25, .27]);
+  const e = km / 100 * c, cost = Math.round(e * pr);
+  return num(`On roule ${km.toLocaleString('fr-FR')} km par an, la voiture consomme ${c} kWh/100 km, le kWh coûte ${fr(pr)} €. Coût annuel de la recharge ?`, cost, '€', .02, `Énergie : ${km / 100} × ${c} = ${e.toLocaleString('fr-FR')} kWh ; × ${fr(pr)} € ≈ ${cost} €.`);
+ },
+ irvePwm() {
+  const d = pick([10, 16, 20, 25, 30, 40, 50, 53]), I = +(d * .6).toFixed(1);
+  return Math.random() < .5 ? num(`La borne envoie un signal PWM à ${d} % sur le fil CP. Courant maximal autorisé ?`, I, 'A', .02, `Courant = rapport cyclique × 0,6 = ${d} × 0,6 = ${fr(I, 1)} A.`)
+   : num(`La borne veut autoriser ${fr(I, 1)} A. Quel rapport cyclique PWM sur le fil CP ?`, d, '%', .03, `Rapport cyclique = courant ÷ 0,6 = ${fr(I, 1)} ÷ 0,6 = ${d} %.`);
+ },
+ irveSec() {
+  const L = [
+   q("Prise renforcée pour la voiture : protection et section ?", ["Disjoncteur 20 A, 2,5 mm²", "Disjoncteur 16 A, 1,5 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 10 A, 1,5 mm²"], "Circuit dédié 2,5 mm² / 20 A."),
+   q("Wallbox 7,4 kW à 15 m du tableau : protection et section les plus courantes ?", ["Disjoncteur 32 A, 6 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 20 A, 1,5 mm²", "Disjoncteur 16 A, 10 mm²"], "32 A en 6 mm² ; 10 mm² si la longueur l'impose."),
+   q("La borne intègre la détection 6 mA DC. Quel différentiel 30 mA ?", ["Type A", "Type AC", "Aucun", "Type B obligatoirement"], "Avec détection DC dans la borne, un type A suffit."),
+   q("La borne n'intègre PAS la détection des fuites continues. Quel différentiel 30 mA ?", ["Type B", "Type AC", "Type A", "Aucun"], ""),
+   q("Pourquoi une borne de 7,4 kW peut faire sauter le disjoncteur d'abonné le soir ?", ["La puissance souscrite est dépassée", "Le câble est trop gros", "La borne est en courant continu", "Le Linky n'aime pas les voitures"], "On délestera ou on pilotera la charge."),
+  ];
+  return pick(L);
+ },
+ daliL() {
+  const n = ri(40, 400), l = Math.ceil(n / 64);
+  return num(`Un plateau de bureaux compte ${n} luminaires DALI. Combien de lignes DALI au minimum (64 adresses par ligne) ?`, l, 'lignes', 0, `${n} ÷ 64 = ${fr(n / 64, 2)} → ${l} ligne${l > 1 ? 's' : ''}.`);
+ },
+ knxAdr() {
+  const z = ri(1, 9), l = ri(1, 9), p = ri(1, 60), k = ri(0, 2), lab = ['la zone', 'la ligne', 'le numéro du participant'][k], ans = [z, l, p][k];
+  const opts = [...new Set([ans, z, l, p, ans + 1, Math.max(1, ans - 1)])].slice(0, 4).map(String);
+  return q(`Adresse physique KNX ${z}.${l}.${p} : quel est ${lab} ?`, [String(ans), ...opts.filter(x => x !== String(ans))].slice(0, 4), `Adresse physique = zone.ligne.participant : zone ${z}, ligne ${l}, participant ${p}.`);
+ },
+ gtbEco() {
+  const n = ri(10, 80), w = pick([18, 24, 36, 40, 58]), h = pick([1, 2, 3, 4]), j = pick([220, 230, 250]), e = Math.round(n * w * h * j / 1000);
+  return num(`${n} luminaires de ${w} W restent allumés ${h} h de trop par jour, ${j} jours par an. Combien de kWh la détection de présence peut-elle économiser ?`, e, 'kWh', .02, `${n} × ${w} = ${n * w} W = ${fr(n * w / 1000, 2)} kW ; × ${h} h × ${j} j ≈ ${e.toLocaleString('fr-FR')} kWh.`);
+ },
+ co2() {
+  const [v, a] = pick([[420, 0], [650, 0], [780, 0], [1100, 1], [1300, 1], [1600, 2], [2100, 2]]);
+  const A = ["Rien : l'air est bon", "Augmenter la ventilation", "Air très confiné : ventiler fortement ou aérer"];
+  return q(`Une sonde de salle de réunion mesure ${v} ppm de CO2. Que doit faire la GTB ?`, [A[a], ...A.filter((_, i) => i !== a), "Couper le chauffage"], "Repères : environ 420 ppm dehors ; au-delà d'environ 1 000 ppm l'air devient confiné ; au-delà de 1 500 ppm il faut vraiment renouveler l'air.");
+ },
+});
+
 // ===== Symboles normalisés (dessinés en SVG, viewBox 0 0 120 80) =====
 const SYM = [
  { id: 'no', n: "Contact à fermeture (NO) / interrupteur", c: 'Schéma', d: '<path d="M8 40H44M44 40L78 22M80 40H112"/><path d="M80 40V34"/>' },
@@ -3721,6 +4184,7 @@ const APPS = {
  aspi: { n: 'Aspirateur 1 200 W', z: cpol(44, 25) },
  radiateur: { n: 'Radiateur 2 000 W', z: ZRAD },
  bouilloire: { n: 'Bouilloire 2 200 W', z: [24, 0] },
+ voiture: { n: 'Voiture en charge (mode 2, 3,7 kW)', z: [14.4, 0] },
  fuite: { n: 'Lave-linge avec défaut d’isolement', z: [26.45, 0], leak: 0.5 },
  cc: { n: 'Rallonge écrasée (court-circuit)', z: [0.05, 0] },
 };
@@ -3741,7 +4205,9 @@ const DEV = {
  km3: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['A1', 't'], ['13', 't'], ['21', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b'], ['A2', 'b'], ['14', 'b'], ['22', 'b']] },
  km3m: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b']], act: 'toggle' },
  rt3: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['95', 't'], ['97', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b'], ['96', 'b'], ['98', 'b']], act: 'rtt' },
- m3: { t: ['U', 'V', 'W', 'PE'], cl1: true }, m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true },
+ m3: { t: ['U', 'V', 'W', 'PE'], cl1: true },
+ ve: { t: ['L', 'N', 'PE'], act: 'toggle', cl1: true }, ond: { t: ['L', 'N', 'PE'], act: 'toggle', cl1: true },
+ dj: { t: [['1', 't'], ['3', 't'], ['2', 'b'], ['4', 'b']], act: 'toggle' }, gtbo: { t: ['C', 'Q1', 'Q2'], act: 'toggle2' }, m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true },
 };
 const termsOf = d => DEV[d.ty].t.map(x => Array.isArray(x) ? { k: x[0], s: x[1] } : { k: x, s: d.side || DEV[d.ty].side || 't' });
 const FILS = [
@@ -3756,11 +4222,11 @@ function makeSim(circ, wires, opts = {}) {
  const F = opts.faults || {};
  const devs = circ.dev, byId = Object.fromEntries(devs.map(d => [d.id, d]));
  const P = d => d.p || {};
- const st = {}, press = {}, S = { trip: {}, idTrip: {}, fuse: {}, rtTrip: {}, burnt: {}, heat: {}, hum: {}, timer: {}, coil: {}, last: {}, plug: {}, touch: null, man: {} };
+ const st = {}, press = {}, S = { trip: {}, idTrip: {}, fuse: {}, rtTrip: {}, burnt: {}, heat: {}, hum: {}, timer: {}, coil: {}, last: {}, plug: {}, touch: null, man: {}, ve: {}, ond: {}, ondA: {} };
  const log = [], tlog = (m, k = 'info') => { if (!log.length || log[log.length - 1].m !== m) log.push({ m, k, t: Date.now() }); };
  const init = () => {
   for (const d of devs) {
-   st[d.id] = d.ty === 'sw2' ? [0, 0] : d.ty === 'qf3' ? 1 : d.ty === 'cjn' ? 1 : 0; press[d.id] = 0;
+   st[d.id] = d.ty === 'sw2' || d.ty === 'gtbo' ? [0, 0] : d.ty === 'qf3' || d.ty === 'dj' ? 1 : d.ty === 'cjn' ? 1 : 0; press[d.id] = 0;
    if (d.ty === 'src' || d.ty === 'src3') S.man[d.id] = 1;
    if (d.ty === 'prise') S.plug[d.id] = P(d).app || 'rien';
   }
@@ -3770,8 +4236,8 @@ function makeSim(circ, wires, opts = {}) {
  const gid = d => P(d).idg || 'ID1';
  const srcOn = d => S.man[d.id] && !S.trip[d.id] && !S.idTrip[gid(d)];
  // ---- construction du réseau ----
- function build(meas) {
-  const M = [], E = [];
+ function build(meas, noInj) {
+  const M = [], E = [], J = [];
   const add = (a, b, z, tag) => E.push({ a, b, z, tag });
   const mg = (a, b) => M.push([a, b]);
   wires.forEach((w, i) => { if (F.wireOpen && F.wireOpen.has(i)) return; if (F.wireR && F.wireR[i] != null) add(w.a, w.b, [F.wireR[i], 0], 'wireR:' + i); else mg(w.a, w.b); });
@@ -3802,6 +4268,10 @@ function makeSim(circ, wires, opts = {}) {
     case 'minu': add(t('BP'), t('N'), [20000, 0], 'in:' + i); if (S.timer[i] > 0) mg(t('L'), t('S')); break;
     case 'det': add(t('L'), t('N'), [50000, 0], 'in:' + i); if (S.timer[i] > 0 && S.pw && S.pw[i]) mg(t('L'), t('S')); break;
     case 'wago': mg(t('a'), t('b')); mg(t('a'), t('c')); mg(t('a'), t('d')); break;
+    case 'gtbo': if (s[0]) mg(t('C'), t('Q1')); if (s[1]) mg(t('C'), t('Q2')); break;
+    case 'dj': if (s) { add(t('1'), t('2'), [0.004, 0], 'djp:' + i + ':L'); add(t('3'), t('4'), [0.004, 0], 'djp:' + i + ':N'); } break;
+    case 've': add(t('L'), t('N'), [60000, 0], 'in:' + i); if (S.ve[i]) add(t('L'), t('N'), [NET.E * NET.E / ((P(d).P || 7.4) * 1000), 0], 've:' + i); if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i); break;
+    case 'ond': if (S.ond[i] && !noInj && !meas) J.push({ a: t('L'), b: t('N'), j: cpol((P(d).P || 3000) / NET.E, S.ondA[i] || 0) }); break;
     case 'qf3': if (s) [['1', '2'], ['3', '4'], ['5', '6']].forEach(([a, b], k) => { if (!(S.fuse[i] || {})[k]) add(t(a), t(b), [0.02, 0], 'fuse:' + i + ':' + k); }); break;
     case 'km3': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s) { mg(t('1'), t('2')); mg(t('3'), t('4')); mg(t('5'), t('6')); mg(t('13'), t('14')); } else mg(t('21'), t('22')); break;
     case 'km3m': if (s) { mg(t('1'), t('2')); mg(t('3'), t('4')); mg(t('5'), t('6')); } break;
@@ -3811,7 +4281,7 @@ function makeSim(circ, wires, opts = {}) {
    }
   }
   if (!meas) { if (S.touch) add(S.touch, 'REF', [NET.Rcorps, 0], 'body'); add('G.PE', 'REF', [NET.Rterre, 0], 'earth'); M.push(['G.N', 'G.N']); }
-  return { M, E };
+  return { M, E, J };
  }
  // ---- résolution ----
  let R = null;
@@ -3828,6 +4298,7 @@ function makeSim(circ, wires, opts = {}) {
   for (const e of net.E) stamp(e.a, e.b, cdiv([1, 0], e.z));
   if (!inj) { const ys = cdiv([1, 0], NET.Zs); [['G.L1', 0], ['G.L2', -120], ['G.L3', 120]].forEach(([g, a]) => { const k = ix[f(g)]; if (k == null) return; Y[k][k] = cadd(Y[k][k], ys); I[k] = cadd(I[k], cmul(cpol(NET.E, a), ys)); }); const kn = ix[f('G.N')]; if (kn != null) { const yn = cdiv([1, 0], NET.Zn); Y[kn][kn] = cadd(Y[kn][kn], yn); I[kn] = cadd(I[kn], cmul([NET.En, 0], yn)); } }
   else { const ka = ix[f(inj[0])], kb = ix[f(inj[1])]; if (ka != null) I[ka] = cadd(I[ka], [1, 0]); if (kb != null) I[kb] = csub(I[kb], [1, 0]); }
+  for (const s of net.J || []) { const ka = ix[f(s.a)], kb = ix[f(s.b)]; if (ka != null) I[ka] = cadd(I[ka], s.j); if (kb != null) I[kb] = csub(I[kb], s.j); }
   const V = csolve(Y, I);
   const v = x => { const k = ix[f(x)]; return k == null ? C0 : V[k]; };
   const cur = {}; for (const e of net.E) cur[e.tag] = cdiv(csub(v(e.a), v(e.b)), e.z);
@@ -3842,6 +4313,12 @@ function makeSim(circ, wires, opts = {}) {
    R = solveNet(build());
    let ch = false;
    S.pw = { ...(S.pwPrev || {}) };
+   if (devs.some(d => d.ty === 'ond')) { const R0 = solveNet(build(false, true));
+    for (const d of devs.filter(x => x.ty === 'ond')) { const u = csub(R0.v(d.id + '.L'), R0.v(d.id + '.N')), ok = !!st[d.id] && cabs(u) > 200 && cabs(u) < 253;
+     if (ok !== !!S.ond[d.id]) { S.ond[d.id] = ok; ch = true; if (st[d.id]) tlog(ok ? `${d.lab} : réseau présent, l'onduleur se synchronise et produit.` : `${d.lab} : réseau absent, arrêt automatique (protection de découplage, anti-îlotage).`, ok ? 'info' : 'ko'); }
+     S.ondA[d.id] = Math.atan2(u[1], u[0]) * 180 / Math.PI; } }
+   for (const d of devs.filter(x => x.ty === 've')) { const pw = devV(d.id, 'L', 'N') > 200, earth = R.same(d.id + '.PE', 'G.PE'), want = !!st[d.id] && pw && earth;
+    if (want !== !!S.ve[d.id]) { S.ve[d.id] = want; ch = true; if (st[d.id] && pw && !earth) tlog(`${d.lab} refuse de charger : défaut de terre détecté.`, 'ko'); else if (want) tlog(`${d.lab} : véhicule détecté, la charge démarre.`); } }
    for (const d of devs) {
     const i = d.id;
     if (['tl', 'km', 'kmi', 'km3', 'cjn'].includes(d.ty)) {
@@ -3862,6 +4339,7 @@ function makeSim(circ, wires, opts = {}) {
      const Imax = Math.max(...Object.entries(R.cur).filter(([k]) => k.startsWith('pole:' + d.id + ':')).map(([, c]) => cabs(c)), 0);
      if (Imax > 8 * In) { S.trip[d.id] = 'cc'; ch = true; tlog(`Court-circuit ! ${d.lab} déclenche instantanément (déclencheur magnétique) : ${Math.round(Imax)} A.`, 'ko'); }
     }
+    if (d.ty === 'dj' && st[d.id]) { const I = Math.max(cabs(R.cur['djp:' + d.id + ':L'] || C0), cabs(R.cur['djp:' + d.id + ':N'] || C0)); if (I > 8 * (P(d).In || 16)) { st[d.id] = 0; S.trip[d.id] = 'cc'; ch = true; tlog(`Court-circuit ! ${d.lab} déclenche : ${Math.round(I)} A.`, 'ko'); } }
     if (d.ty === 'qf3') for (let k = 0; k < 3; k++) { const c = R.cur['fuse:' + d.id + ':' + k]; if (c && cabs(c) > 12 * (P(d).In || 6) && !(S.fuse[d.id] || {})[k]) { S.fuse[d.id] = { ...(S.fuse[d.id] || {}), [k]: true }; ch = true; tlog(`Court-circuit ! Le fusible aM de la phase L${k + 1} (${d.lab}) a fondu : ${Math.round(cabs(c))} A.`, 'ko'); } }
    }
    // différentiels : somme des courants de chaque groupe
@@ -3909,6 +4387,9 @@ function makeSim(circ, wires, opts = {}) {
     S.heat[i] = I > 1.13 * In ? (S.heat[i] || 0) + dt * ((I / In) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
     if (S.heat[i] > 3) { S.trip[i] = 'surcharge'; S.heat[i] = 0; ch = true; tlog(`Surcharge : ${d.lab} déclenche (déclencheur thermique). ${fr(I, 1)} A pour un calibre de ${In} A.`, 'ko'); }
    }
+   if (d.ty === 'dj' && st[i]) { const In = P(d).In || 16, I = cabs(R.cur['djp:' + i + ':L'] || C0);
+    S.heat[i] = I > 1.13 * In ? (S.heat[i] || 0) + dt * ((I / In) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
+    if (S.heat[i] > 3) { st[i] = 0; S.trip[i] = 'surcharge'; S.heat[i] = 0; ch = true; tlog(`Surcharge : ${d.lab} déclenche.`, 'ko'); } }
    if (d.ty === 'rt3' && !S.rtTrip[i]) {
     const Ir = P(d).Ir || 3.4, I = Math.max(...[0, 1, 2].map(k => cabs(R.cur['rtp:' + i + ':' + k] || C0)));
     S.heat[i] = I > 1.15 * Ir ? (S.heat[i] || 0) + dt * ((I / Ir) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
@@ -3924,7 +4405,7 @@ function makeSim(circ, wires, opts = {}) {
   get R() { return R; },
   V: (a, b) => vd(a, b),
   ohm(a, b) { const r = solveNet(build(true), [a, b]); const z = cabs(csub(r.v(a), r.v(b))); return z; },
-  lit(id) { const d = byId[id]; if (d.ty === 'voy') return devV(id, 'X1', 'X2') > 150; if (d.ty === 'lamp') return !S.burnt[id] && api.bright(id) > 0.5; if (d.ty === 'ce') return !S.burnt[id] && devV(id, 'L', 'N') > 200; return devV(id, 'L', 'N') > 200; },
+  lit(id) { const d = byId[id]; if (d.ty === 'voy') return devV(id, 'X1', 'X2') > 150; if (d.ty === 'lamp') return !S.burnt[id] && api.bright(id) > 0.5; if (d.ty === 'ce') return !S.burnt[id] && devV(id, 'L', 'N') > 200; if (d.ty === 've') return !!S.ve[id]; if (d.ty === 'ond') return !!S.ond[id]; return devV(id, 'L', 'N') > 200; },
   bright(id) { const u = devV(id, 'L', 'N'); return S.burnt[id] ? 0 : (u / NET.E) ** 2; },
   live(id) { const d = byId[id]; const ks = d.ty === 'voy' ? ['X1', 'X2'] : ['L', 'N']; return ks.some(k => cabs(R.v(id + '.' + k)) > 100); },
   coil(id) { return !!S.coil[id]; },
@@ -3932,11 +4413,14 @@ function makeSim(circ, wires, opts = {}) {
   cur(tag) { return cabs(R.cur[tag] || C0); },
   srcI(id) { return Math.max(...Object.entries(R.cur).filter(([k]) => k.startsWith('pole:' + id + ':')).map(([, c]) => cabs(c)), 0); },
   srcOn: id => srcOn(byId[id]),
+  srcP(id) { const c = R.cur['pole:' + id + ':L'] || R.cur['pole:' + id + ':L1']; if (!c) return 0; const u = csub(R.v(id + '.L'), R.v(id + '.N')); return u[0] * c[0] + u[1] * c[1]; },
+  ondP(id) { return S.ond[id] ? (byId[id].p || {}).P || 3000 : 0; },
+  charging: id => !!S.ve[id],
   fault() { const m = []; for (const d of devs) { if (S.trip[d.id]) m.push(`${d.lab} a déclenché (${S.trip[d.id] === 'cc' ? 'court-circuit' : 'surcharge'})`); if (d.ty === 'qf3' && S.fuse[d.id] && Object.values(S.fuse[d.id]).some(Boolean)) m.push(`Fusible fondu sur ${d.lab}`); }
    for (const g of Object.keys(S.idTrip)) if (S.idTrip[g]) m.push(`Le différentiel ${g} a déclenché`);
    if (m.length) { const last = [...log].reverse().find(x => x.k === 'ko'); return m.join(' · ') + (last ? ' — ' + last.m : ''); } return null; },
   set(id, v) { st[id] = v; settle(); },
-  toggle(id, k) { const t = byId[id].ty; if (t === 'sw2') { const v = [...st[id]]; v[k || 0] = v[k || 0] ? 0 : 1; st[id] = v; } else if (DEV[t].act === 'toggle3') st[id] = (st[id] + 1) % 3; else if (t === 'det') S.timer[id] = byId[id].p && byId[id].p.T || 20; else st[id] = st[id] ? 0 : 1; settle(); },
+  toggle(id, k) { const t = byId[id].ty; if (t === 'dj' && S.trip[id]) { delete S.trip[id]; tlog(`Réarmement de ${byId[id].lab}.`); } if (Array.isArray(st[id])) { const v = [...st[id]]; v[k || 0] = v[k || 0] ? 0 : 1; st[id] = v; } else if (DEV[t].act === 'toggle3') st[id] = (st[id] + 1) % 3; else if (t === 'det') S.timer[id] = byId[id].p && byId[id].p.T || 20; else st[id] = st[id] ? 0 : 1; settle(); },
   presence(id) { S.timer[id] = (byId[id].p || {}).T || 20; settle(); },
   press(id) { press[id] = 1; settle(); },
   release(id) { press[id] = 0; settle(); },
@@ -3958,7 +4442,7 @@ function makeSim(circ, wires, opts = {}) {
    else msg = `ÉLECTRISATION ! La carcasse de ${d.lab} est à ${U} V : ${mA} mA traversent ton corps. ${tripped ? 'Le différentiel 30 mA a déclenché et t’a sauvé.' : 'Rien n’a déclenché !'}`;
    tlog(msg, mA >= 10 ? 'ko' : 'info'); return { mA, U, msg };
   },
-  reset() { for (const k of ['trip', 'idTrip', 'fuse', 'rtTrip', 'heat', 'hum', 'timer', 'coil', 'last']) S[k] = {}; S.burnt = {}; init(); settle(); },
+  reset() { for (const k of ['trip', 'idTrip', 'fuse', 'rtTrip', 'heat', 'hum', 'timer', 'coil', 'last', 've', 'ond']) S[k] = {}; S.burnt = {}; init(); settle(); },
  };
  return api;
 }
@@ -3982,7 +4466,7 @@ function checkWiring(circ, wires) {
  const p = {}; const f = x => { if (p[x] === undefined) p[x] = x; while (p[x] !== x) x = p[x] = p[p[x]]; return x; };
  const un = (x, y) => { const a = f(x), b = f(y); if (a !== b) p[a] = b; };
  for (const w of wires) un(w.a, w.b);
- for (const d of circ.dev) if (d.ty === 'wago') ['b', 'c', 'd'].forEach(k => un(d.id + '.a', d.id + '.' + k));
+ for (const d of circ.dev) { if (d.ty === 'wago') ['b', 'c', 'd'].forEach(k => un(d.id + '.a', d.id + '.' + k)); if (d.ty === 'dj') { un(d.id + '.1', d.id + '.2'); un(d.id + '.3', d.id + '.4'); } }
  const srcs = circ.dev.filter(d => d.ty === 'src' || d.ty === 'src3');
  const nR = new Set(srcs.map(d => f(d.id + '.N'))), peR = new Set(srcs.map(d => f(d.id + '.PE')));
  const col = new Set();
@@ -4138,6 +4622,29 @@ const CIRCUITS = {
   nets: [['A.L1', 'K.1', 'L'], ['A.L2', 'K.3', 'L2'], ['A.L3', 'K.5', 'L3'], ['K.2', 'M.U1', 'M.W2', 'L'], ['K.4', 'M.V1', 'M.U2', 'L2'], ['K.6', 'M.W1', 'M.V2', 'L3'], ['M.PE', 'A.PE', 'PE']],
   test(s) { s.set('K', 1); const m = s.m3info('M'); if (m.run === 3) return s.fail("Le moteur ronfle : il manque une phase ou une barrette."); if (m.run === 0) return s.fail("Le moteur ne tourne pas."); if (m.ratio < 0.8) return s.fail(`Les enroulements ne reçoivent que ${Math.round(m.avg)} V au lieu de 400 V : c'est un couplage ÉTOILE, le moteur manque de couple. Couple-le en triangle.`); if (m.run !== 1) return s.fail("Le moteur tourne à l'envers : respecte L1→U1, L2→V1, L3→W1."); } },
 };
+// ---------------- PHOTOVOLTAÏQUE, IRVE, GTB ----------------
+Object.assign(CIRCUITS, {
+ prenf: { t: 'Prise renforcée pour la voiture', cat: 'Énergies', lvl: 1, but: "Circuit dédié 2,5 mm² / 20 A, protégé par un différentiel 30 mA de type A, pour recharger la voiture en mode 2 (3,7 kW). Sous tension, branche la voiture et laisse charger.",
+  dev: [{ id: 'Q', ty: 'src', lab: 'Disjoncteur 20 A + ID 30 mA type A', p: { In: 20 } }, { id: 'P', ty: 'prise', lab: 'Prise renforcée', br: 1 }],
+  nets: [['Q.L', 'P.L', 'L'], ['Q.N', 'P.N', 'N'], PEn('P')],
+  test(s) { s.expect('P', 1, "La prise renforcée doit être alimentée."); s.plug('P', 'voiture'); s.tick(30); s.expect('P', 1, "La voiture doit pouvoir charger pendant des heures sans déclenchement (16 A sur un circuit 20 A)."); } },
+ irve: { t: 'Wallbox 7,4 kW en heures creuses', cat: 'Énergies', lvl: 3, but: "La wallbox (circuit dédié 32 A) est alimentée par le contact 1-2 d'un contacteur jour/nuit piloté par le contact heures creuses du Linky (commande protégée par 2 A). Une borne refuse de charger sans terre !",
+  dev: [{ id: 'Q', ty: 'src', lab: 'Disjoncteur 32 A + ID type A', p: { In: 32 } }, { id: 'Q2', ty: 'src', lab: 'Disjoncteur 2 A commande', p: { In: 2 }, br: 1 }, { id: 'T', ty: 'linky', lab: 'Linky : contact HC', br: 1 }, { id: 'K', ty: 'cjn', lab: 'Contacteur jour/nuit' }, { id: 'B', ty: 've', lab: 'Wallbox 7,4 kW', p: { P: 7.4 }, br: 1 }],
+  nets: [['Q2.L', 'T.C1', 'L'], ['T.C2', 'K.A1', 'R'], ['K.A2', 'Q2.N', 'N'], ['Q.L', 'K.1', 'L'], ['K.2', 'B.L', 'R'], ['B.N', 'Q.N', 'N'], ['B.PE', 'Q.PE', 'PE']],
+  test(s) { s.set('B', 1); s.set('K', 1); s.set('T', 0); if (s.charging('B')) return s.fail("Heures pleines, contacteur sur Auto : la borne ne doit pas charger."); s.set('T', 1); if (!s.charging('B')) return s.fail("Heures creuses : le contacteur colle et la voiture doit charger."); s.tick(20); if (!s.charging('B')) return s.fail("La charge doit tenir sans déclenchement (32 A sur un disjoncteur 32 A)."); s.set('K', 0); if (s.charging('B')) return s.fail("Contacteur sur 0 : la charge doit s'arrêter."); } },
+ pvinj: { t: 'Injection photovoltaïque (coffret AC)', cat: 'Énergies', lvl: 3, but: "L'onduleur (3 kW) est raccordé sur un circuit dédié protégé par le disjoncteur bipolaire D1, en parallèle de la consommation de la maison. Sous tension : fais briller le soleil, branche des appareils et regarde le compteur s'inverser. Coupe le réseau : l'onduleur doit s'arrêter.",
+  dev: [{ id: 'Q', ty: 'src', lab: "Arrivée réseau + disjoncteur d'abonné", p: { In: 45 } }, { id: 'D', ty: 'dj', lab: 'D1 disjoncteur PV 16 A', p: { In: 16 }, br: 1 }, { id: 'O', ty: 'ond', lab: 'Onduleur 3 kW', p: { P: 3000 } }, { id: 'P', ty: 'prise', lab: 'Prise de la maison', br: 1 }],
+  nets: [['Q.L', 'D.1', 'P.L', 'L'], ['Q.N', 'D.3', 'P.N', 'N'], ['D.2', 'O.L', 'L'], ['D.4', 'O.N', 'N'], ['O.PE', 'P.PE', 'Q.PE', 'PE']],
+  test(s) { s.set('O', 1); if (!s.lit('O')) return s.fail("Soleil + réseau présent : l'onduleur doit produire. Il doit être raccordé phase ET neutre derrière D1."); s.plug('P', 'radiateur'); s.expect('P', 1, "La maison doit rester alimentée.");
+   if (s.srcP('Q') > -500) return s.fail("L'onduleur produit 3 kW, le radiateur en consomme 2 : le surplus doit partir sur le réseau (le compteur doit s'inverser).");
+   s.set('D', 0); if (s.lit('O')) return s.fail("D1 ouvert : l'onduleur ne voit plus le réseau, il doit s'arrêter."); s.set('D', 1);
+   s.raw.breaker('Q'); if (s.raw.lit('O')) return s.fail("DANGER : réseau coupé et l'onduleur produit encore ! Il doit s'arrêter (anti-îlotage)."); if (s.raw.lit('P')) s.fail("Réseau coupé : la maison ne doit pas rester alimentée par l'onduleur (pas d'îlotage)."); } },
+ gtbz: { t: "Zone d'éclairage pilotée par la GTB", cat: 'Énergies', lvl: 2, but: "Un module de sorties TOR (GTB) pilote la bobine du contacteur KM1 de la zone bureaux (sortie Q1) et un voyant d'alarme (sortie Q2). Le contact 1-2 de KM1 alimente les deux luminaires.",
+  dev: [Q16(), { id: 'G', ty: 'gtbo', lab: 'Module TOR GTB', br: 1 }, { id: 'K', ty: 'km', lab: 'Contacteur de zone KM1' }, { id: 'E1', ty: 'lamp', lab: 'Bureaux E1', br: 1 }, { id: 'E2', ty: 'lamp', lab: 'Bureaux E2' }, { id: 'H', ty: 'voy', lab: 'Voyant alarme', p: { col: '#d32f2f' }, br: 1 }],
+  cols: ['L', 'C', 'R', 'N', 'PE'],
+  nets: [['Q.L', 'G.C', 'K.1', 'L'], ['G.Q1', 'K.A1', 'C'], ['G.Q2', 'H.X1', 'C'], ['K.A2', 'H.X2', 'E1.N', 'E2.N', 'Q.N', 'N'], ['K.2', 'E1.L', 'E2.L', 'R'], PEn('E1', 'E2')],
+  test(s) { s.set('G', [0, 0]); s.expect('E1', 0, "Sortie Q1 au repos : la zone doit être éteinte."); s.set('G', [1, 0]); if (!s.coil('K')) return s.fail("Ordre « zone allumée » (Q1) : la bobine KM1 doit être alimentée."); s.expect('E1', 1, "Zone allumée : E1 doit s'allumer."); s.expect('E2', 1, "Zone allumée : E2 doit s'allumer."); s.expect('H', 0, "Pas d'alarme : voyant éteint."); s.set('G', [0, 1]); s.expect('E1', 0, "Ordre d'extinction : la zone doit s'éteindre."); s.expect('H', 1, "Sortie Q2 : le voyant d'alarme doit s'allumer."); } },
+});
 
 // ===== Simulateur de dépannage : logement virtuel + pannes injectées =====
 const CLIENTS = ['Mme Martin', 'M. Bernard', 'Mme Petit', 'M. Durand', 'Mme Leroy', 'M. Moreau', 'Mme Girard', 'M. Fontaine', 'Mme Lambert', 'M. Rousseau', 'Mme Faure', 'M. Garnier', 'Mme Chevalier', 'M. Blanc', 'Mme Robin', 'M. Henry'];
@@ -5253,7 +5760,7 @@ let S = fresh();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') S = Object.assign(fresh(), v); } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
-const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'maintenance', 'depannage', 'energie', 'pse', 'maths', 'general'];
+const ORDER = ['bases', 'puissance', 'alternatif', 'mesures', 'reseau', 'securite', 'protections', 'cables', 'eclairage', 'schemas', 'logement', 'pieces', 'tableau', 'moteurs', 'industriel', 'comm', 'gtb', 'maintenance', 'depannage', 'energie', 'pv', 'irve', 'pse', 'maths', 'general'];
 MODS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 MODS.forEach(m => { m.ex.forEach((e, i) => { e.id = m.id + ':' + i; e.m = m; }); });
 const ALL = MODS.flatMap(m => m.ex);
@@ -5312,9 +5819,9 @@ const PLAN = [
  [7, 7, "Montages d'éclairage + schémas et symboles", ['eclairage', 'schemas']],
  [8, 8, "Le logement : NF C 15-100 générale puis pièce par pièce", ['logement', 'pieces']],
  [9, 9, "Le tableau électrique module par module + atelier tableau chaque semaine", ['tableau']],
- [10, 10, "Moteurs, électricité industrielle, communication et VDI", ['moteurs', 'industriel', 'comm']],
+ [10, 10, "Moteurs, électricité industrielle, communication, VDI et GTB", ['moteurs', 'industriel', 'comm', 'gtb']],
  [11, 11, "Mise en service, maintenance, dépannage + simulateur 3 fois par semaine", ['maintenance', 'depannage']],
- [12, 12, "Réseau, production, énergies et environnement", ['reseau', 'energie']],
+ [12, 12, "Réseau, énergies, photovoltaïque et recharge des véhicules (IRVE)", ['reseau', 'energie', 'pv', 'irve']],
  [13, 13, "PSE + maths et sciences", ['pse', 'maths']],
  [14, 14, "Matières générales (si tu n'en es pas dispensé)", ['general']],
  [15, 16, "Révision de tout le programme : l'Ascension en bachotage chaque jour, fiches mémo, 2 pannes au simulateur par semaine", []],
@@ -6397,7 +6904,7 @@ function zen(back = home) {
 IC.probe = '<path d="M4 20l6-6"/><path d="M10 14l7-7 3 3-7 7z"/><path d="M15 5l4 4"/>';
 IC.hand = '<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 12a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-3-5a1.5 1.5 0 0 1 2.5-1.6L8 15"/>';
 IC.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>';
-const CATS = [['Habitat', 'Habitat', 'Éclairage, prises, minuterie, chauffe-eau…'], ['Industrie', 'Industrie : la commande', 'Contacteurs, auto-maintien, verrouillage, signalisation'], ['Moteurs', 'Moteurs triphasés', 'Puissance, sens de rotation, couplage étoile/triangle']];
+const CATS = [['Énergies', 'Énergies : PV, IRVE, GTB', 'Injection photovoltaïque, recharge de voiture, pilotage GTB'], ['Habitat', 'Habitat', 'Éclairage, prises, minuterie, chauffe-eau…'], ['Industrie', 'Industrie : la commande', 'Contacteurs, auto-maintien, verrouillage, signalisation'], ['Moteurs', 'Moteurs triphasés', 'Puissance, sens de rotation, couplage étoile/triangle']];
 
 // ---------- pannes de platine ----------
 function platineFaults(cid) {
@@ -6530,11 +7037,15 @@ function bench(cid, back, opt = {}) {
      else { const mi = s.m3info(d.id); line = m === 1 ? `tourne ↻ · ${Math.round(mi.avg)} V/enroul.` : m === -1 ? `tourne ↺ (inverse) · ${Math.round(mi.avg)} V` : m === 3 ? 'RONFLE : manque une phase' : 'arrêt'; }
      break; }
     case 'src': case 'src3': { const on = s.srcOn(d.id), tr = s.S.trip[d.id] || s.S.idTrip[(d.p || {}).idg || 'ID1']; ind = `<g ${R(ix, iy - 2)}><rect x="-10" y="-17" width="20" height="34" rx="3" style="fill:${tr ? 'var(--kobg)' : 'var(--paper)'};stroke:var(--ink);stroke-width:2"/><rect x="-6" y="${on ? -14 : 1}" width="12" height="13" rx="2" style="fill:${tr ? 'var(--ko)' : on ? '#2e9d3a' : 'var(--ink2)'}"/></g>`;
-     line = tr ? (s.S.trip[d.id] ? 'DÉCLENCHÉ · touche : réarmer' : `${(d.p || {}).idg || 'ID1'} DÉCLENCHÉ · réarmer`) : on ? `ON · ${fr(s.srcI(d.id), s.srcI(d.id) < 10 ? 2 : 1)} A` : 'OFF · touche : enclencher'; break; }
+     const pw = d.ty === 'src' && C.dev.some(x => x.ty === 'ond') ? s.srcP(d.id) : null; line = tr ? (s.S.trip[d.id] ? 'DÉCLENCHÉ · touche : réarmer' : `${(d.p || {}).idg || 'ID1'} DÉCLENCHÉ · réarmer`) : on ? (pw != null && Math.abs(pw) > 30 ? (pw < 0 ? `INJECTE ${fr(-pw / 1000, 2)} kW` : `consomme ${fr(pw / 1000, 2)} kW`) : `ON · ${fr(s.srcI(d.id), s.srcI(d.id) < 10 ? 2 : 1)} A`) : 'OFF · touche : enclencher'; break; }
     case 'wago': line = 'bornes reliées'; break;
+    case 'gtbo': line = `Q1 ${st[0] ? 'ON' : 'off'} · Q2 ${st[1] ? 'ON' : 'off'} (touche)`; ind = `<g ${R(ix - 8, iy)}><rect x="-9" y="-14" width="34" height="28" rx="4" class="rock"/><circle cx="-1" cy="0" r="6" style="fill:${st[0] ? '#2e9d3a' : 'var(--paper)'};stroke:var(--ink)"/><circle cx="17" cy="0" r="6" style="fill:${st[1] ? '#d32f2f' : 'var(--paper)'};stroke:var(--ink)"/></g>`; break;
+    case 'dj': { const on = !!st; ind = `<g ${R(ix, iy)}><rect x="-9" y="-14" width="18" height="28" rx="4" class="rock"/><rect x="-7" y="${on ? -12 : 0}" width="14" height="12" rx="3" class="rockk${on ? ' on' : ''}" style="${s.S.trip[d.id] ? 'fill:var(--ko)' : ''}"/></g>`; line = s.S.trip[d.id] ? 'DÉCLENCHÉ · touche' : on ? `fermé · ${fr(s.cur('djp:' + d.id + ':L'), 1)} A` : 'ouvert'; break; }
+    case 've': { const c = s.charging(d.id); ind = `<g ${R(ix, iy)}><rect x="-11" y="-16" width="22" height="32" rx="5" style="fill:${c ? '#4caf50' : 'var(--paper)'};stroke:var(--ink);stroke-width:2"/><path d="M1-9l-5 9h5l-2 8 6-10h-5z" fill="${c ? '#fff' : 'var(--ink2)'}"/></g>`; line = c ? `en charge · ${fr(s.cur('ve:' + d.id), 1)} A` : st ? 'voiture branchée · attente' : 'touche : brancher la voiture'; break; }
+    case 'ond': { const on = s.lit(d.id); ind = `<g ${R(ix, iy)}><circle r="13" style="fill:${st ? '#ffd54f' : 'var(--paper)'};stroke:var(--ink);stroke-width:2"/>${st ? '<g stroke="#f9a825" stroke-width="2">' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M${Math.cos(a * Math.PI / 180) * 15} ${Math.sin(a * Math.PI / 180) * 15}L${Math.cos(a * Math.PI / 180) * 19} ${Math.sin(a * Math.PI / 180) * 19}"/>`).join('') + '</g>' : ''}</g>`; line = !st ? 'nuit · touche : soleil' : on ? `produit ${fr(s.ondP(d.id) / 1000, 1)} kW` : 'soleil, mais ARRÊT (réseau ?)'; break; }
    }
   } else {
-   const hint = { src: 'disjoncteur + barrette de terre', src3: 'L1 L2 L3 N PE', sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient (C commun)', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NF', lamp: 'lampe 60 W classe I', voy: 'voyant 230 V', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine · 13-14 NO · 1-2', kmi: 'bobine · 13-14 NO · 21-22 NF', rt: '95-96 NF · 97-98 NO', inv: 'montée / arrêt / descente', com3: '0 / V1 / V2', mvol: 'moteur tubulaire', vmc: 'moteur 2 vitesses', ce: 'résistance 3 000 W', cjn: 'bobine A1-A2 · contact 1-2', linky: 'contact sec heures creuses', minu: 'L N · BP entrée · S sortie', det: 'L N · S sortie', wago: 'a b c d reliées', qf3: 'fusibles aM 1-2 3-4 5-6', km3: 'pôles 1-2 3-4 5-6 · 13-14 · 21-22', km3m: 'pôles 1-2 3-4 5-6', rt3: 'pôles · 95-96 NF · 97-98 NO', m3: 'U V W (couplé)', m3b: 'U1 V1 W1 · W2 U2 V2' };
+   const hint = { src: 'disjoncteur + barrette de terre', src3: 'L1 L2 L3 N PE', sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient (C commun)', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NF', lamp: 'lampe 60 W classe I', ve: 'borne : L N PE', ond: 'onduleur : sortie L N PE', dj: '1-2 phase · 3-4 neutre', gtbo: 'commun C · sorties Q1 Q2', voy: 'voyant 230 V', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine · 13-14 NO · 1-2', kmi: 'bobine · 13-14 NO · 21-22 NF', rt: '95-96 NF · 97-98 NO', inv: 'montée / arrêt / descente', com3: '0 / V1 / V2', mvol: 'moteur tubulaire', vmc: 'moteur 2 vitesses', ce: 'résistance 3 000 W', cjn: 'bobine A1-A2 · contact 1-2', linky: 'contact sec heures creuses', minu: 'L N · BP entrée · S sortie', det: 'L N · S sortie', wago: 'a b c d reliées', qf3: 'fusibles aM 1-2 3-4 5-6', km3: 'pôles 1-2 3-4 5-6 · 13-14 · 21-22', km3m: 'pôles 1-2 3-4 5-6', rt3: 'pôles · 95-96 NF · 97-98 NO', m3: 'U V W (couplé)', m3b: 'U1 V1 W1 · W2 U2 V2' };
    line = hint[d.ty] || '';
   }
   const act = s && (T.act || d.ty === 'lamp' || d.ty === 'qf3') || (tool === 'ohm' && ['toggle', 'toggle2', 'toggle3', 'push'].includes(T.act)) || tool === 'touch' && T.cl1 || tool === 'guess';
@@ -6797,7 +7308,7 @@ function diagHome(back = home) {
 function diagCall(fam, back) {
  const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
  const pool = DSC.filter(x => !fam || DCASES[x.ci].fam === fam), fresh = pool.filter(x => !st.done[x.ci + '-' + x.k]);
- const sc = pick(fresh.length ? fresh : pool), c = DCASES[sc.ci], indus = ['mot', 'cmd'].includes(c.fam), who = pick(DPERS.filter((p, i) => indus === [5, 9, 11].includes(i)));
+ const sc = pick(fresh.length ? fresh : pool), c = DCASES[sc.ci], indus = ['mot', 'cmd', 'gtb'].includes(c.fam), who = pick(DPERS.filter((p, i) => indus === [5, 9, 11].includes(i)));
  const ans = Object.fromEntries(DQ.map(([k, , d]) => [k, c.a[k] || (k === 'age' ? who[2] : k === 'reset' && ['diff', 'disj'].includes(c.fam) ? 'Oui, il se remonte sans problème… pour un temps.' : d)]));
  const useful = new Set(Object.keys(c.a));
  const others = shuf(DCASES.filter((x, i) => i !== sc.ci && x.fam === c.fam)).concat(shuf(DCASES.filter(x => x.fam !== c.fam)));
@@ -6830,6 +7341,64 @@ function diagCall(fam, back) {
  draw();
 }
 
+// ===== Diagnostic express : appels photovoltaïque, IRVE et GTB =====
+Object.assign(DFAM, { irve: 'recharge de voiture', pv: 'photovoltaïque', gtb: 'GTB et domotique' });
+const DCASES2 = [
+ // ---- IRVE ----
+ { fam: 'irve', diag: "Défaut de terre : la borne contrôle la terre et refuse de charger", why: "Beaucoup de bornes vérifient la présence et la qualité de la terre avant de fermer leur contacteur. PE coupé ou prise de terre trop résistante : la charge ne démarre jamais.", fix: "Contrôler la continuité du PE jusqu'à la borne et mesurer la prise de terre (ohmmètre de terre). Refaire la liaison ou améliorer la prise de terre.",
+  calls: ["Bonjour, ma borne toute neuve refuse de charger la voiture !", "Allô, la wallbox clignote en rouge dès que je branche la voiture.", "Bonjour, ma borne affiche une erreur et rien ne charge."],
+  a: { quoi: "Rien n'a sauté dans le tableau.", quand: "Dès qu'on branche la voiture, elle se met en défaut.", linky: "Le compteur est normal.", travaux: "La borne a été posée la semaine dernière dans le garage, dans une maison ancienne.", age: "La maison date de 1955, je ne suis pas sûr qu'il y ait une vraie terre partout.", picote: "Non, personne n'a rien senti." } },
+ { fam: 'irve', diag: "Recharge sur une prise ordinaire usée : échauffement, le câble de recharge coupe par sécurité", why: "Une prise domestique classique n'est pas faite pour 10 à 16 A pendant des heures : les contacts chauffent. Le boîtier du câble mode 2 surveille la température et coupe la charge.", fix: "Remplacer par une prise renforcée sur circuit dédié 2,5 mm² / 20 A (ou une wallbox). Ne jamais utiliser de rallonge.",
+  calls: ["Bonjour, la recharge de ma voiture s'arrête toute seule au bout d'une heure !", "Allô, la prise du garage est brûlante quand la voiture charge.", "Bonjour, mon câble de recharge affiche un voyant de surchauffe."],
+  a: { odeur: "La prise sent le chaud, le plastique a jauni.", quand: "Au bout d'une heure ou deux de charge.", appareil: "Juste la voiture, sur la prise du garage, avec une rallonge.", quoi: "Rien n'a sauté.", travaux: "Rien de nouveau, c'est la vieille prise du garage." } },
+ { fam: 'irve', diag: "Dépassement de la puissance souscrite pendant la charge (il faut délester ou piloter la recharge)", why: "La borne ajoute 7,4 kW à la consommation du soir : avec le four et les radiateurs, l'abonnement est dépassé et le disjoncteur général coupe.", fix: "Programmer la charge en heures creuses, installer un délestage ou un gestionnaire de puissance, ou augmenter la puissance souscrite.",
+  calls: ["Bonjour, depuis que j'ai la borne, toute la maison coupe le soir !", "Allô, à 19 h tout s'éteint chez moi quand ma femme rentre avec la voiture.", "Bonjour, le disjoncteur général saute quand la voiture charge."],
+  a: { quoi: "Le gros disjoncteur général du compteur.", zone: "Toute la maison.", heure: "Le soir, quand on branche la voiture et qu'on fait à manger.", linky: "Il y a écrit « dépassement de puissance ».", appareil: "La voiture, le four, les radiateurs…", reset: "Il se remonte, puis ça recommence." } },
+ { fam: 'irve', diag: "La borne ou le câble limitent le courant à 16 A (réglage ou câble de recharge 16 A)", why: "La borne annonce au véhicule le courant permis (signal PWM) ; elle peut être réglée trop bas. Le câble lui-même indique sa capacité (résistance PP) : un câble 16 A bride la charge à 3,7 kW.", fix: "Vérifier le réglage du courant maximal de la borne (cohérent avec le disjoncteur 32 A) et la capacité du câble utilisé.",
+  calls: ["Bonjour, ma borne de 7,4 kW ne charge qu'à 3,7 kW !", "Allô, la voiture met deux fois plus de temps que prévu à charger.", "Bonjour, l'appli de la voiture affiche 16 A au lieu de 32 A."],
+  a: { quoi: "Rien ne saute, ça charge, mais doucement.", travaux: "J'ai racheté un câble de recharge d'occasion pour le garage.", appareil: "Juste la voiture.", linky: "Rien de spécial sur le compteur.", heure: "À n'importe quelle heure, c'est toujours pareil." } },
+ { fam: 'irve', diag: "Défaut d'isolement dans la voiture ou son câble : le différentiel de la borne déclenche", why: "Le déclenchement survient uniquement quand la voiture charge, et sur ce véhicule-là : la fuite vient du câble ou du chargeur embarqué.", fix: "Tester avec un autre véhicule ou un testeur de borne : si tout va bien, faire contrôler le câble et le véhicule par le garage.",
+  calls: ["Bonjour, le différentiel de ma borne saute quand je charge MA voiture !", "Allô, ça disjoncte avec ma voiture mais pas avec celle de mon voisin.", "Bonjour, la borne coupe au bout de quelques secondes de charge."],
+  a: { quoi: "Le différentiel de la borne, dans le tableau.", quand: "Quelques secondes après le début de la charge.", debranch: "Avec la voiture du voisin, aucun souci !", meteo: "C'est pire quand la voiture rentre mouillée.", travaux: "On m'a réparé le câble de recharge, il était abîmé." } },
+ // ---- PHOTOVOLTAÏQUE ----
+ { fam: 'pv', diag: "Disjoncteur du circuit de production (côté AC) déclenché : l'onduleur ne voit plus le réseau", why: "Sans réseau à ses bornes, l'onduleur s'arrête par sécurité (anti-îlotage) et affiche « réseau absent », même en plein soleil.", fix: "Réarmer le disjoncteur PV dans le coffret AC ; s'il redéclenche, chercher le défaut (isolement, onduleur).",
+  calls: ["Bonjour, mes panneaux ne produisent plus rien depuis hier !", "Allô, l'onduleur affiche « réseau absent » alors que j'ai du courant.", "Bonjour, l'appli de mes panneaux dit zéro production en plein soleil."],
+  a: { quoi: "Ah… il y a un petit disjoncteur baissé dans le coffret à côté de l'onduleur.", zone: "La maison marche normalement, c'est juste la production.", meteo: "Il y a eu un orage avant-hier.", linky: "Le compteur ne montre plus d'injection.", bruit: "L'onduleur est silencieux, d'habitude il ronronne un peu." } },
+ { fam: 'pv', diag: "Ombrage d'une partie des modules (arbre, cheminée, antenne)", why: "Une seule zone à l'ombre freine toute la chaîne d'un onduleur central : la production chute fortement à certaines heures.", fix: "Élaguer ou déplacer l'obstacle ; sinon, ajouter des optimiseurs ou passer en micro-onduleurs.",
+  calls: ["Bonjour, ma production a beaucoup baissé cette année !", "Allô, l'après-midi mes panneaux ne produisent presque plus.", "Bonjour, je produis moitié moins que mon voisin, même installation."],
+  a: { quand: "Surtout en fin d'après-midi, le matin ça va.", travaux: "Le voisin a laissé pousser un grand arbre, et on a installé une antenne sur le toit.", meteo: "Même par grand soleil.", quoi: "Rien n'a sauté, l'onduleur ne signale aucune erreur." } },
+ { fam: 'pv', diag: "Défaut d'isolement côté continu (connecteur MC4 abîmé ou câble pincé)", why: "L'onduleur mesure l'isolement du champ avant de démarrer. Avec l'humidité du matin, un câble pincé ou un connecteur mal serti fait chuter l'isolement : l'onduleur refuse de démarrer.", fix: "Mesurer l'isolement de chaque chaîne au mégohmmètre (sectionneur DC ouvert, méthode adaptée au PV), inspecter les connecteurs et les passages de câbles.",
+  calls: ["Bonjour, mon onduleur affiche un défaut d'isolement le matin !", "Allô, les panneaux démarrent seulement en fin de matinée.", "Bonjour, l'onduleur indique « Riso » et ne produit pas."],
+  a: { meteo: "Oui, quand il y a de la rosée ou qu'il a plu la nuit.", quand: "Le matin, puis ça repart vers midi quand ça sèche.", travaux: "Un couvreur est intervenu sur le toit le mois dernier.", quoi: "Rien n'a sauté, c'est l'onduleur qui affiche le défaut." } },
+ { fam: 'pv', diag: "Une chaîne coupée : sectionneur DC resté ouvert ou connecteur débranché", why: "Sur un onduleur à deux entrées, une entrée à 0 V et 0 A pendant que l'autre produit : la chaîne n'arrive pas jusqu'à l'onduleur.", fix: "Vérifier l'interrupteur-sectionneur DC de la chaîne et la continuité de la chaîne (mesure de Voc), reconnecter le connecteur, contrôler les fusibles de chaîne s'il y en a.",
+  calls: ["Bonjour, l'appli montre une entrée de l'onduleur à zéro !", "Allô, je produis moitié moins depuis le passage du technicien.", "Bonjour, un des deux côtés de mon toit ne produit plus."],
+  a: { travaux: "Le technicien est passé pour l'entretien et a coupé des choses dans le coffret.", quoi: "Rien n'a sauté dans le tableau.", meteo: "Même par beau temps.", quand: "Depuis l'entretien, toute la journée." } },
+ { fam: 'pv', diag: "Tension réseau trop haute : l'onduleur se découple au-delà de 253 V", why: "En plein soleil, l'injection fait monter la tension au point de raccordement (câble long ou trop fin, réseau peu chargé). Au-delà de 253 V, l'onduleur se coupe pour protéger le réseau.", fix: "Mesurer la tension au compteur aux heures de production, contrôler la section et la longueur du câble jusqu'au tableau ; si le réseau est en cause, faire une réclamation à Enedis.",
+  calls: ["Bonjour, mon onduleur se coupe tous les midis en été !", "Allô, aux heures de plein soleil, la production s'arrête puis reprend.", "Bonjour, l'onduleur affiche « surtension réseau »."],
+  a: { heure: "Entre midi et 15 h, quand il fait très beau.", meteo: "Seulement par grand soleil.", lumiere: "Les ampoules paraissent un peu plus fortes vers midi.", quoi: "Rien ne saute, l'onduleur s'arrête puis redémarre." } },
+ // ---- GTB ----
+ { fam: 'gtb', diag: "Détecteur de présence mal réglé (temporisation trop courte ou sensibilité trop faible)", why: "Les gens assis bougent peu : si la temporisation est courte ou la sensibilité faible, le détecteur croit la pièce vide et éteint.", fix: "Augmenter la temporisation, régler la sensibilité, vérifier l'emplacement et la zone de détection (détecteur adapté aux bureaux).",
+  calls: ["Bonjour, dans nos bureaux la lumière s'éteint pendant qu'on travaille !", "Allô, il faut agiter les bras toutes les cinq minutes pour avoir de la lumière.", "Bonjour, la salle de réunion s'éteint en pleine réunion."],
+  a: { quand: "Quand on est assis à nos postes sans bouger.", travaux: "La GTB a été « optimisée » pour faire des économies le mois dernier.", lumiere: "Ça s'éteint d'un coup, puis ça se rallume si on bouge.", quoi: "Rien n'a sauté." } },
+ { fam: 'gtb', diag: "Le nouveau module KNX n'a pas été programmé (adresses à charger avec ETS)", why: "Un appareil KNX neuf ne connaît ni son adresse physique ni ses adresses de groupe : sans programmation, il n'obéit à personne.", fix: "Charger l'adresse physique puis l'application (adresses de groupe et paramètres) avec ETS, à partir du projet existant.",
+  calls: ["Bonjour, depuis qu'on a changé un module dans le tableau, un bouton ne marche plus !", "Allô, la lumière du hall ne répond plus au bouton depuis le remplacement d'un actionneur.", "Bonjour, l'électricien a remplacé un module domotique et rien ne fonctionne dessus."],
+  a: { travaux: "Un module était grillé, on l'a remplacé par le même modèle tout neuf.", quoi: "Rien n'a sauté.", zone: "Seulement les éclairages branchés sur ce nouveau module.", bruit: "Le bouton fait sa LED comme d'habitude, mais rien ne se passe." } },
+ { fam: 'gtb', diag: "Alimentation du bus KNX en défaut (ou court-circuit sur le bus)", why: "Toute une ligne qui ne répond plus en même temps : c'est le bus qui n'est plus alimenté (alimentation KNX hors service, disjoncteur coupé ou court-circuit sur la paire rouge/noire).", fix: "Mesurer la tension du bus (≈ 30 V DC). Absente : vérifier l'alimentation KNX et son disjoncteur ; présente mais basse : chercher un court-circuit en isolant les tronçons.",
+  calls: ["Bonjour, plus aucun bouton ne marche dans tout l'étage !", "Allô, toute la domotique du rez-de-chaussée est morte.", "Bonjour, aucun interrupteur ne répond, mais on a du courant."],
+  a: { quoi: "Je ne vois rien de baissé, mais il y a un module avec une LED rouge allumée.", zone: "Tous les boutons du rez-de-chaussée, l'étage marche.", travaux: "On a fixé des tableaux dans le couloir hier.", lumiere: "Les lumières restent comme elles étaient, on ne peut plus les commander." } },
+ { fam: 'gtb', diag: "Bus Modbus mal terminé ou mal câblé (résistance de fin de ligne, blindage, polarité A/B)", why: "Des valeurs aléatoires ou des pertes de communication intermittentes sur un bus RS-485 viennent souvent d'une terminaison absente, d'un câblage en étoile ou d'une polarité inversée.", fix: "Vérifier la topologie en bus, la présence des deux résistances de 120 Ω, la polarité A/B et la continuité du blindage ; harmoniser vitesse et parité.",
+  calls: ["Bonjour, la supervision affiche des valeurs de compteurs complètement fausses !", "Allô, nos compteurs d'énergie disparaissent de la supervision de temps en temps.", "Bonjour, depuis l'ajout de compteurs, plus rien ne remonte correctement."],
+  a: { travaux: "On a ajouté trois compteurs en tirant un câble depuis le milieu du bus.", quand: "Par moments, sans logique.", quoi: "Rien n'a sauté.", zone: "Surtout les derniers compteurs ajoutés." } },
+ { fam: 'gtb', diag: "Fonction de sécurité vent normale (seuil de l'anémomètre réglé trop bas)", why: "Les stores remontent automatiquement quand l'anémomètre mesure un vent fort : c'est une sécurité. Un seuil réglé trop bas les fait remonter à la moindre brise.", fix: "Vérifier le seuil de vent dans la GTB et l'emplacement de l'anémomètre ; ne jamais supprimer la sécurité.",
+  calls: ["Bonjour, nos stores remontent tout seuls toute la journée !", "Allô, impossible de garder les stores baissés, ils remontent sans arrêt.", "Bonjour, les stores de la façade sud font n'importe quoi."],
+  a: { meteo: "Il y a un peu de vent, rien de spécial pourtant.", quand: "Dès qu'il y a un petit coup de vent.", travaux: "Le paramétrage a été modifié lors de la dernière visite d'entretien.", quoi: "Rien n'a sauté." } },
+ { fam: 'gtb', diag: "Le nouveau driver DALI n'est pas adressé ni affecté à son groupe", why: "Un luminaire DALI remplacé arrive sans adresse : il ne fait partie d'aucun groupe ni d'aucune scène et ne réagit pas avec les autres.", fix: "Adresser le nouveau driver et l'affecter aux groupes et scènes (logiciel ou contrôleur DALI).",
+  calls: ["Bonjour, un luminaire ne s'éteint plus avec les autres dans l'open space !", "Allô, depuis le remplacement d'une dalle LED, elle reste à fond quand les autres baissent.", "Bonjour, une lampe ne suit pas les scènes de la salle de réunion."],
+  a: { travaux: "On a changé une dalle LED en panne la semaine dernière.", lumiere: "Elle reste allumée à fond pendant que les autres varient.", zone: "Un seul luminaire.", quoi: "Rien n'a sauté." } },
+];
+DCASES.push(...DCASES2);
+DCASES2.forEach((c) => { const ci = DCASES.indexOf(c); c.calls.forEach((call, k) => DSC.push({ ci, k, call })); });
+
 // ===== Atelier NF C 15-100 en 3D isométrique =====
 IC.cube = '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>';
 IC.rotate = '<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>';
@@ -6849,6 +7418,8 @@ const EQ = {
  rj: { n: 'Prise RJ45', w: .15, h: .15, info: 'communication' },
  hotte: { n: 'Prise de hotte', w: .16, h: .16, info: 'prise 2P+T' },
  pext: { n: 'Prise extérieure', w: .2, h: .22, info: 'prise 2P+T avec clapet' },
+ borne: { n: 'Wallbox 7,4 kW', w: .32, h: .45, info: 'borne de recharge mode 3' },
+ prenf: { n: 'Prise renforcée', w: .17, h: .17, info: 'prise 16 A prévue pour la recharge, circuit dédié 2,5 mm² / 20 A' },
  aext: { n: 'Applique extérieure', w: .32, h: .3, info: 'luminaire' },
 };
 // ---------- les pièces ----------
@@ -6864,6 +7435,8 @@ const ROOMS = {
   boxes: [[.1, .9, 1, 2.6, 0, .45, '#7986cb', 'canape'], [1.6, 1.2, 2.6, 2, 0, .45, '#a1887f', 'table']] },
  chambre: { n: 'Chambre', W: 3.2, D: 3, H: 2.5, floor: '#cfd8dc', wall: '#f5f3f8',
   boxes: [[.9, 0, 2.5, 2, 0, .5, '#9fa8da', 'lit'], [.2, 0, .7, .45, 0, .55, '#bcaaa4', 'chevet']] },
+ garage: { n: 'Garage avec recharge', W: 3.4, D: 3, H: 2.5, floor: '#b0bec5', wall: '#eceff1',
+  boxes: [[.6, .5, 2.4, 2.6, 0, .9, '#1565c0', 'voiture'], [2.9, 0, 3.4, .5, 0, 1.6, '#a1887f', 'etagere']] },
  terrasse: { n: 'Terrasse et façade', W: 3.6, D: 2.6, H: 2.6, floor: '#bdbdbd', wall: '#efe6d8',
   boxes: [[1.8, .6, 2.8, 1.6, 0, .72, '#8d6e63', 'table']] },
 };
@@ -6932,6 +7505,7 @@ function roomSvg(R, V, opts = {}) {
   if (b[7] === 'evier') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<ellipse cx="${cx}" cy="${cy}" rx="14" ry="7" fill="#90a4ae" stroke="#1d2b4f"/>`; }
   if (b[7] === 'douche') { const [x0, y0, x1, y1] = b; const ws = [[x0, y1], [x1, y1]]; s += poly([P(x0, y1, .08), P(x1, y1, .08), P(x1, y1, 2), P(x0, y1, 2)], 'fill="#b3e5fc55" stroke="#4fc3f7" stroke-width="1.5"'); }
   if (b[7] === 'lavabo') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="6" fill="#fff" stroke="#1d2b4f"/>`; }
+  if (b[7] === 'voiture') { const [cx, cy] = P((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[5]); s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" style="font:900 12px Nunito;fill:#fff">VE</text>`; }
   if (b[7] === 'lavelinge') { const [cx, cy] = P(b[2], (b[1] + b[3]) / 2, .45); s += `<ellipse cx="${cx}" cy="${cy}" rx="9" ry="11" fill="#90a4ae" stroke="#1d2b4f"/>`; } }
  if (opts.vols && R.wet) s += volSvg(R, V);
  return s;
@@ -6953,7 +7527,7 @@ function eqSvg(R, V, it, st = '') {
  const quad = (a, b, c, d, f, sw = 1.3) => poly([P(a, c), P(b, c), P(b, d), P(a, d)], `fill="${f}" stroke="#1d2b4f" stroke-width="${sw}"`);
  let g = '';
  switch (it.t) {
-  case 'prise': case 'hotte': case 'prise32': case 'pext': g = quad(-w / 2, w / 2, -h / 2, h / 2, it.t === 'pext' ? (it.ipbad ? '#fff' : '#90a4ae') : '#fff', 1.4) + (it.t === 'pext' && !it.ipbad ? quad(-w / 2, w / 2, h / 2 - .02, h / 2 + .03, '#607d8b') : '') + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/>` + (it.noterre ? '' : `<path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`) + (it.multi ? quad(-.18, .18, -.25, -.19, '#fff', 1.2) + `<path d="M${P(0, -.06)}L${P(0, -.19)}" stroke="#1d2b4f" stroke-width="1.6"/>` : ''); break;
+  case 'prise': case 'hotte': case 'prise32': case 'pext': g = (it.reel ? `<ellipse cx="${P(.25, -.45)[0]}" cy="${P(.25, -.45)[1]}" rx="12" ry="12" fill="#ff7043" stroke="#1d2b4f" stroke-width="1.5"/><path d="M${P(0, -.05)}Q${P(.1, -.3)} ${P(.25, -.38)}" stroke="#1d2b4f" stroke-width="2" fill="none"/>` : '') + quad(-w / 2, w / 2, -h / 2, h / 2, it.t === 'pext' ? (it.ipbad ? '#fff' : '#90a4ae') : '#fff', 1.4) + (it.t === 'pext' && !it.ipbad ? quad(-w / 2, w / 2, h / 2 - .02, h / 2 + .03, '#607d8b') : '') + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/>` + (it.noterre ? '' : `<path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`) + (it.multi ? quad(-.18, .18, -.25, -.19, '#fff', 1.2) + `<path d="M${P(0, -.06)}L${P(0, -.19)}" stroke="#1d2b4f" stroke-width="1.6"/>` : ''); break;
   case 'inter': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff') + quad(-w * .22, w * .22, -h * .32, h * .32, '#cfd8dc'); break;
   case 'rasoir': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#e3f2fd') + `<path d="M${P(-w * .22, h * .15)}L${P(-w * .22, -h * .2)}M${P(w * .22, h * .15)}L${P(w * .22, -h * .2)}" stroke="#1d2b4f" stroke-width="2.2"/>`; break;
   case 'rj': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff') + quad(-w * .25, w * .25, -h * .22, h * .18, '#78909c'); break;
@@ -6961,6 +7535,8 @@ function eqSvg(R, V, it, st = '') {
   case 'seche': { g = quad(-w / 2, -w / 2 + .03, -h / 2, h / 2, '#eceff1') + quad(w / 2 - .03, w / 2, -h / 2, h / 2, '#eceff1'); for (let k = -h / 2 + .06; k < h / 2; k += .09) g += quad(-w / 2, w / 2, k, k + .025, '#eceff1', 1); break; }
   case 'appl2': case 'aext': g = quad(-w / 2, w / 2, -h / 2, h / 2, it.ipbad ? '#fff' : '#fff59d', 1.4) + (it.t === 'aext' && !it.ipbad ? quad(-w / 2, w / 2, -h / 2, -h / 2 + .03, '#607d8b') : ''); break;
   case 'spot12': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#fff59d'); break;
+  case 'borne': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#e8f5e9', 1.6) + quad(-w * .3, w * .3, h * .05, h * .35, it.idac || it.share ? '#cfd8dc' : '#4caf50') + `<path d="M${P(w * .3, -h * .3)}Q${P(w * .6, -h * 1.2)} ${P(w * .1, -h * 1.6)}" fill="none" stroke="#1d2b4f" stroke-width="2.5"/>`; break;
+  case 'prenf': g = quad(-w / 2, w / 2, -h / 2, h / 2, '#bbdefb', 1.5) + `<circle cx="${P(-w * .25, 0)[0]}" cy="${P(-w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><circle cx="${P(w * .25, 0)[0]}" cy="${P(w * .25, 0)[1]}" r="2.6" fill="#1d2b4f"/><path d="M${P(0, h * .36)}L${P(0, h * .16)}" stroke="#1d2b4f" stroke-width="2.6"/>`; break;
  }
  const [cx, cy] = P(0, 0);
  return `<g class="eq ${st}" data-i="${it.i}">${g}<circle class="hit" cx="${cx}" cy="${cy}" r="${Math.max(16, (T.w || .1) * V.k * .5)}"/></g>`;
@@ -6971,6 +7547,8 @@ function eqDesc(R, it) {
  if (!T.ceil) parts.push(`axe à ${fr(it.z, 2)} m du sol`);
  if (it.noterre) parts.push('SANS borne de terre'); if (it.ipbad) parts.push('IP20 (intérieur)'); else if (it.t === 'pext' || it.t === 'aext') parts.push('IP44');
  if (it.nodcl) parts.push('fils raccordés par un domino, sans DCL'); if (it.multi) parts.push('le four est branché sur une multiprise');
+ if (it.t === 'borne') parts.push(it.share ? 'raccordée sur le circuit des prises du garage' : 'circuit dédié 32 A / 6 mm²', it.idac ? 'différentiel 30 mA de type AC' : 'différentiel 30 mA type A (détection 6 mA DC dans la borne)');
+ if (it.reel) parts.push('la voiture est rechargée par un enrouleur branché dessus');
  if (it.above) parts.push('juste au-dessus ' + (it.above === 'evier' ? "de l'évier" : 'des plaques de cuisson'));
  return T.n + ' · ' + parts.join(' · ');
 }
@@ -6996,6 +7574,17 @@ function genErrors(rk) {
    add(o, bad ? `${EQ[t].n} en ${VNAME[v]} : ${BATHWHY[t]}` : null);
   }
   add({ t: 'dcl', x: R.W - .5, y: R.D - .5 });
+ } else if (rk === 'garage') {
+  let errs2 = shuf(['idac', 'share', 'reel', 'noterre', 'basse', 'nodcl']).slice(0, ri(2, 3));
+  if (errs2.includes('basse') && errs2.includes('noterre')) errs2 = errs2.filter(x => x !== 'basse').concat(['idac', 'reel', 'nodcl'].find(x => !errs2.includes(x)));
+  if (errs2.includes('idac') && errs2.includes('share')) errs2 = errs2.filter(x => x !== 'share').concat(['reel', 'nodcl', 'noterre'].find(x => !errs2.includes(x)));
+  const ac = errs2.includes('idac'), sh = errs2.includes('share') && !ac;
+  add({ t: 'borne', w: 3, u: 1.6, z: 1.2, idac: ac, share: sh }, ac ? "Un différentiel de type AC est inadapté à une borne : type A si la borne détecte le courant continu 6 mA, sinon type B." : sh ? "Une borne de recharge doit avoir son propre circuit dédié (32 A / 6 mm² pour 7,4 kW), jamais sur le circuit des prises." : null);
+  add({ t: 'prenf', w: 0, u: .4, z: .6 });
+  add({ t: 'prise', w: 0, u: 1.6, z: 1.1, reel: errs2.includes('reel') }, errs2.includes('reel') ? "On ne recharge jamais une voiture avec une rallonge ou un enrouleur : échauffement pendant des heures." : null);
+  add({ t: 'prise', w: 0, u: 2.4, z: errs2.includes('basse') ? .03 : .3, noterre: errs2.includes('noterre') }, errs2.includes('basse') && errs2.includes('noterre') ? "Prise sans terre et trop basse : toutes les prises 16 A ont une borne de terre, et leur axe est à 5 cm au moins du sol." : errs2.includes('basse') ? "L'axe d'une prise 16 A doit être à 5 cm au moins du sol." : errs2.includes('noterre') ? 'Toutes les prises 16 A doivent avoir une borne de terre (2P+T).' : null);
+  add({ t: 'inter', w: 3, u: 2.6, z: 1.1 });
+  add({ t: 'dcl', x: 1.5, y: 1.5, nodcl: errs2.includes('nodcl') }, errs2.includes('nodcl') ? 'Chaque point lumineux doit être équipé d\u2019un DCL (douille normalisée), pas de fils nus dans un domino.' : null);
  } else if (rk === 'cuisine') {
   const plan = [.45, .9, 1.5, 2.1, 2.6]; // 0,9 = évier ; 2,1 = plaques
   const errs2 = shuf(['evier', 'plaque', 'noterre', 'basse', 'nodcl', 'multi']).slice(0, ri(2, 3));
@@ -7033,11 +7622,12 @@ function normeHome(back = home) {
   <button class="game big" id="pl"><span class="gi">${ic('cube')}</span><span><b>Équipe la salle de bains</b><small>place prise, interrupteur, chauffe-eau, sèche-serviettes… au bon endroit selon les volumes</small></span></button>
   <button class="game big" id="er"><span class="gi">${ic('err')}</span><span><b>Le contrôleur : trouve les erreurs</b><small>une pièce au hasard avec 2 ou 3 non-conformités cachées</small></span></button></div>
  <h3 class="sec" style="font-size:24px">Choisir la pièce à contrôler</h3>
- <div class="games">${Object.entries(ROOMS).map(([k, r]) => `<button class="game" data-r="${k}"><span class="gi">${ic('cube')}</span><span><b>${esc(r.n)}</b><small>${r.wet ? 'volumes 0, 1, 2' : k === 'cuisine' ? 'plan de travail, évier, plaques, four' : k === 'terrasse' ? 'indices IP à l’extérieur' : 'prises, hauteurs, DCL'}</small></span></button>`).join('')}</div>
+ <div class="games">${Object.entries(ROOMS).map(([k, r]) => `<button class="game" data-r="${k}"><span class="gi">${ic('cube')}</span><span><b>${esc(r.n)}</b><small>${r.wet ? 'volumes 0, 1, 2' : k === 'garage' ? 'borne, prise renforcée, différentiels' : k === 'cuisine' ? 'plan de travail, évier, plaques, four' : k === 'terrasse' ? 'indices IP à l’extérieur' : 'prises, hauteurs, DCL'}</small></span></button>`).join('')}</div>
  <details class="note" style="margin-top:14px"><summary style="font-weight:800">Mémo des règles utilisées</summary><ul class="chk">
  <li><b>Volume 0</b> : intérieur de la baignoire ou du receveur. <b>Volume 1</b> : au-dessus, jusqu'à 2,25 m. <b>Volume 2</b> : 0,60 m autour du volume 1, jusqu'à 2,25 m. Le lavabo seul ne crée aucun volume.</li>
  <li>Prises 2P+T et interrupteurs : hors volume uniquement. Prise rasoir : volume 2. Chauffe-eau : jusqu'en volume 1. Luminaire et sèche-serviettes classe II : volume 2. TBTS 12 V : volume 1.</li>
  <li>Cuisine : jamais de prise au-dessus de l'évier ou des plaques ; four, lave-vaisselle, plaque sur circuits spécialisés.</li>
+ <li>Garage : borne sur circuit dédié (32 A / 6 mm² pour 7,4 kW), différentiel type A avec détection DC dans la borne (sinon type B), jamais d'enrouleur pour la voiture.</li>
  <li>Toutes les prises 16 A avec terre ; axe à 5 cm au moins du sol (12 cm en 32 A). Interrupteurs entre 0,90 et 1,30 m (logement neuf). Un DCL à chaque point lumineux. Dehors : IP44 au moins.</li></ul></details></div>`;
  $('#bk').onclick = () => go(back);
  const me = () => normeHome(back);
@@ -7105,6 +7695,11 @@ function normePlace(rk, back) {
  };
  draw();
 }
+
+// ===== Icônes des modules PV, IRVE, GTB =====
+IC.solar = '<path d="M3 20l3-10h12l3 10z"/><path d="M4.5 15h15M9 10l-1 10M15 10l1 10"/><circle cx="12" cy="4" r="2"/>';
+IC.car = '<path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/><path d="M12 8.5l-1.5 3h3L12 14"/>';
+IC.building = '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>';
 
 // ===== Démarrage (après le chargement de tous les modules) =====
 topbar();

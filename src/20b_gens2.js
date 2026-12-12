@@ -102,3 +102,79 @@ Object.assign(GENS, {
   return q(`Multimètre à calibres manuels (200 mV, 2 V, 20 V, 200 V, 600 V). Pour mesurer ${what}, quel calibre choisir ?`, [ok[1], ...cal.filter(c => c !== ok).map(c => c[1]).sort(() => Math.random() - .5).slice(0, 3)], `On prend le plus petit calibre supérieur à la valeur attendue : ${ok[1]}. Trop petit = « 1 » ou « OL » à l'écran ; trop grand = mesure peu précise. Dans le doute, on commence par le plus grand calibre.`);
  },
 });
+
+// --- photovoltaïque, IRVE, GTB ---
+Object.assign(GENS, {
+ pvVoc() {
+  const n = ri(8, 16), voc = pick([37.5, 38.2, 40.1, 41.4, 44.6, 49.5]), c = pick([.27, .28, .29, .3, .32]);
+  const v = +(n * voc * (1 + c / 100 * 35)).toFixed(1);
+  return num(`Chaîne de ${n} modules, Voc = ${fr(voc)} V à 25 °C, coefficient de Voc = −${fr(c)} %/°C. Tension à vide de la chaîne à −10 °C ?`, v, 'V', .02, `À −10 °C, il fait 35 °C de moins qu'en STC : la tension monte de ${fr(c)} × 35 = ${fr(c * 35, 1)} %. ${n} × ${fr(voc)} × ${fr(1 + c / 100 * 35, 4)} ≈ ${fr(v)} V.`);
+ },
+ pvNb() {
+  const um = pick([500, 550, 600, 800, 1000]), voc = pick([37.5, 40.1, 41.4, 44.6, 49.5]), c = .3, vf = voc * (1 + c / 100 * 35), n = Math.floor(um / vf);
+  return num(`Onduleur : tension d'entrée maximale ${um} V. Modules : Voc = ${fr(voc)} V à 25 °C, +10,5 % à −10 °C. Combien de modules au maximum dans une chaîne ?`, n, 'modules', 0, `Voc à −10 °C = ${fr(voc)} × 1,105 ≈ ${fr(vf, 1)} V. ${um} ÷ ${fr(vf, 1)} = ${fr(um / vf, 2)} → ${n} modules (on arrondit toujours en dessous).`);
+ },
+ pvAuto() {
+  const P = pick([3000, 3600, 4200, 4500, 5400, 6000]), a = pick([.3, .35, .4, .45, .5, .55, .6, .65, .7]), A = Math.round(P * a), C = pick([5000, 6000, 7000, 8000]);
+  return Math.random() < .5 ? num(`L'installation a produit ${P.toLocaleString('fr-FR')} kWh, dont ${A.toLocaleString('fr-FR')} kWh consommés sur place. Taux d'autoconsommation ?`, Math.round(a * 100), '%', .02, `${A} ÷ ${P} = ${fr(a, 2)} → ${Math.round(a * 100)} %.`)
+   : num(`Le foyer consomme ${C.toLocaleString('fr-FR')} kWh par an, dont ${A.toLocaleString('fr-FR')} kWh viennent de ses panneaux. Taux d'autoproduction ?`, +(A / C * 100).toFixed(1), '%', .02, `Autoproduction = autoconsommé ÷ consommé = ${A} ÷ ${C} ≈ ${fr(A / C * 100, 1)} %.`);
+ },
+ pvProd2() {
+  const n = ri(6, 20), wc = pick([375, 400, 425, 450, 500]), pr = pick([1000, 1100, 1200, 1300, 1400]), kwc = n * wc / 1000, e = Math.round(kwc * pr);
+  return num(`${n} modules de ${wc} Wc, productible ${pr.toLocaleString('fr-FR')} kWh/kWc/an. Production annuelle ?`, e, 'kWh', .02, `Puissance : ${n} × ${wc} = ${fr(kwc, 2)} kWc ; ${fr(kwc, 2)} × ${pr} ≈ ${e.toLocaleString('fr-FR')} kWh.`);
+ },
+ pvStr() {
+  const s = ri(6, 12), p = ri(1, 3), vm = pick([31.2, 33.6, 34.5, 37.1]), im = pick([10.4, 11.2, 12.1, 13.4]);
+  const k = ri(0, 2);
+  if (k === 0) return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules en parallèle. Vmpp d'un module = ${fr(vm)} V. Tension de fonctionnement du champ ?`, +(s * vm).toFixed(1), 'V', .01, `En série les tensions s'additionnent : ${s} × ${fr(vm)} = ${fr(s * vm, 1)} V. Le parallèle ne change pas la tension.`);
+  if (k === 1) return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules en parallèle. Impp d'un module = ${fr(im)} A. Courant du champ ?`, +(p * im).toFixed(1), 'A', .01, `En parallèle les courants s'additionnent : ${p} × ${fr(im)} = ${fr(p * im, 1)} A.`);
+  return num(`${p} chaîne${p > 1 ? 's' : ''} de ${s} modules (Vmpp ${fr(vm)} V, Impp ${fr(im)} A). Puissance du champ ?`, Math.round(s * vm * p * im), 'W', .02, `U = ${s} × ${fr(vm)} = ${fr(s * vm, 1)} V ; I = ${p} × ${fr(im)} = ${fr(p * im, 1)} A ; P = U × I ≈ ${Math.round(s * vm * p * im)} W.`);
+ },
+ irveTemps() {
+  const cap = pick([40, 50, 60, 75, 82]), a = pick([10, 20, 30]), b = pick([80, 90, 100]), P = pick([3.7, 7.4, 11, 22]);
+  const E = cap * (b - a) / 100, Ee = E / .9, h = +(Ee / P).toFixed(1);
+  return num(`Batterie de ${cap} kWh, recharge de ${a} % à ${b} % sur ${fr(P)} kW, avec 10 % de pertes. Durée (en heures) ?`, h, 'h', .04, `Énergie batterie : ${cap} × ${fr((b - a) / 100, 2)} = ${fr(E, 1)} kWh ; avec pertes : ${fr(E, 1)} ÷ 0,9 = ${fr(Ee, 1)} kWh ; ${fr(Ee, 1)} ÷ ${fr(P)} ≈ ${fr(h, 1)} h.`);
+ },
+ irveI() {
+  const [P, tri] = pick([[3.7, 0], [7.4, 0], [11, 1], [22, 1], [4.6, 0]]), I = tri ? P * 1000 / (Math.sqrt(3) * 400) : P * 1000 / 230;
+  return num(`Quel courant appelle une recharge de ${fr(P)} kW en ${tri ? 'triphasé 400 V' : 'monophasé 230 V'} (cos φ = 1) ?`, +I.toFixed(1), 'A', .03, tri ? `I = P ÷ (√3 × U) = ${P * 1000} ÷ (1,732 × 400) ≈ ${fr(I, 1)} A par phase.` : `I = P ÷ U = ${P * 1000} ÷ 230 ≈ ${fr(I, 1)} A.`);
+ },
+ irveCout() {
+  const km = pick([8000, 10000, 12000, 15000, 20000]), c = pick([15, 16, 17, 18, 20]), pr = pick([.2, .21, .25, .27]);
+  const e = km / 100 * c, cost = Math.round(e * pr);
+  return num(`On roule ${km.toLocaleString('fr-FR')} km par an, la voiture consomme ${c} kWh/100 km, le kWh coûte ${fr(pr)} €. Coût annuel de la recharge ?`, cost, '€', .02, `Énergie : ${km / 100} × ${c} = ${e.toLocaleString('fr-FR')} kWh ; × ${fr(pr)} € ≈ ${cost} €.`);
+ },
+ irvePwm() {
+  const d = pick([10, 16, 20, 25, 30, 40, 50, 53]), I = +(d * .6).toFixed(1);
+  return Math.random() < .5 ? num(`La borne envoie un signal PWM à ${d} % sur le fil CP. Courant maximal autorisé ?`, I, 'A', .02, `Courant = rapport cyclique × 0,6 = ${d} × 0,6 = ${fr(I, 1)} A.`)
+   : num(`La borne veut autoriser ${fr(I, 1)} A. Quel rapport cyclique PWM sur le fil CP ?`, d, '%', .03, `Rapport cyclique = courant ÷ 0,6 = ${fr(I, 1)} ÷ 0,6 = ${d} %.`);
+ },
+ irveSec() {
+  const L = [
+   q("Prise renforcée pour la voiture : protection et section ?", ["Disjoncteur 20 A, 2,5 mm²", "Disjoncteur 16 A, 1,5 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 10 A, 1,5 mm²"], "Circuit dédié 2,5 mm² / 20 A."),
+   q("Wallbox 7,4 kW à 15 m du tableau : protection et section les plus courantes ?", ["Disjoncteur 32 A, 6 mm²", "Disjoncteur 32 A, 2,5 mm²", "Disjoncteur 20 A, 1,5 mm²", "Disjoncteur 16 A, 10 mm²"], "32 A en 6 mm² ; 10 mm² si la longueur l'impose."),
+   q("La borne intègre la détection 6 mA DC. Quel différentiel 30 mA ?", ["Type A", "Type AC", "Aucun", "Type B obligatoirement"], "Avec détection DC dans la borne, un type A suffit."),
+   q("La borne n'intègre PAS la détection des fuites continues. Quel différentiel 30 mA ?", ["Type B", "Type AC", "Type A", "Aucun"], ""),
+   q("Pourquoi une borne de 7,4 kW peut faire sauter le disjoncteur d'abonné le soir ?", ["La puissance souscrite est dépassée", "Le câble est trop gros", "La borne est en courant continu", "Le Linky n'aime pas les voitures"], "On délestera ou on pilotera la charge."),
+  ];
+  return pick(L);
+ },
+ daliL() {
+  const n = ri(40, 400), l = Math.ceil(n / 64);
+  return num(`Un plateau de bureaux compte ${n} luminaires DALI. Combien de lignes DALI au minimum (64 adresses par ligne) ?`, l, 'lignes', 0, `${n} ÷ 64 = ${fr(n / 64, 2)} → ${l} ligne${l > 1 ? 's' : ''}.`);
+ },
+ knxAdr() {
+  const z = ri(1, 9), l = ri(1, 9), p = ri(1, 60), k = ri(0, 2), lab = ['la zone', 'la ligne', 'le numéro du participant'][k], ans = [z, l, p][k];
+  const opts = [...new Set([ans, z, l, p, ans + 1, Math.max(1, ans - 1)])].slice(0, 4).map(String);
+  return q(`Adresse physique KNX ${z}.${l}.${p} : quel est ${lab} ?`, [String(ans), ...opts.filter(x => x !== String(ans))].slice(0, 4), `Adresse physique = zone.ligne.participant : zone ${z}, ligne ${l}, participant ${p}.`);
+ },
+ gtbEco() {
+  const n = ri(10, 80), w = pick([18, 24, 36, 40, 58]), h = pick([1, 2, 3, 4]), j = pick([220, 230, 250]), e = Math.round(n * w * h * j / 1000);
+  return num(`${n} luminaires de ${w} W restent allumés ${h} h de trop par jour, ${j} jours par an. Combien de kWh la détection de présence peut-elle économiser ?`, e, 'kWh', .02, `${n} × ${w} = ${n * w} W = ${fr(n * w / 1000, 2)} kW ; × ${h} h × ${j} j ≈ ${e.toLocaleString('fr-FR')} kWh.`);
+ },
+ co2() {
+  const [v, a] = pick([[420, 0], [650, 0], [780, 0], [1100, 1], [1300, 1], [1600, 2], [2100, 2]]);
+  const A = ["Rien : l'air est bon", "Augmenter la ventilation", "Air très confiné : ventiler fortement ou aérer"];
+  return q(`Une sonde de salle de réunion mesure ${v} ppm de CO2. Que doit faire la GTB ?`, [A[a], ...A.filter((_, i) => i !== a), "Couper le chauffage"], "Repères : environ 420 ppm dehors ; au-delà d'environ 1 000 ppm l'air devient confiné ; au-delà de 1 500 ppm il faut vraiment renouveler l'air.");
+ },
+});

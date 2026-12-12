@@ -153,7 +153,7 @@ function diagHome(back = home) {
 function diagCall(fam, back) {
  const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
  const pool = DSC.filter(x => !fam || DCASES[x.ci].fam === fam), fresh = pool.filter(x => !st.done[x.ci + '-' + x.k]);
- const sc = pick(fresh.length ? fresh : pool), c = DCASES[sc.ci], indus = ['mot', 'cmd'].includes(c.fam), who = pick(DPERS.filter((p, i) => indus === [5, 9, 11].includes(i)));
+ const sc = pick(fresh.length ? fresh : pool), c = DCASES[sc.ci], indus = ['mot', 'cmd', 'gtb'].includes(c.fam), who = pick(DPERS.filter((p, i) => indus === [5, 9, 11].includes(i)));
  const ans = Object.fromEntries(DQ.map(([k, , d]) => [k, c.a[k] || (k === 'age' ? who[2] : k === 'reset' && ['diff', 'disj'].includes(c.fam) ? 'Oui, il se remonte sans problème… pour un temps.' : d)]));
  const useful = new Set(Object.keys(c.a));
  const others = shuf(DCASES.filter((x, i) => i !== sc.ci && x.fam === c.fam)).concat(shuf(DCASES.filter(x => x.fam !== c.fam)));
