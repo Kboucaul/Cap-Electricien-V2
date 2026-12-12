@@ -69,7 +69,7 @@ function actColor(ctx, end) {
  const intro = () => { h.innerHTML = `<div class="kind">${ic('cable')} Code couleurs</div><p class="qt">Un fil apparaît avec un mot écrit dessus. <b>Ignore le mot</b> : touche le rôle du fil selon sa <b>vraie couleur</b>. Va le plus vite possible !</p><div class="acts"><button class="btn y" id="go">Je suis prêt</button></div>`; $('#go', h).onclick = () => { t0 = Date.now(); draw(); }; };
  const draw = () => {
   const f = pick(FILC), w = pick(FILC.filter(x => x !== f));
-  h.innerHTML = `<div class="kind">${ic('cable')} Code couleurs · ${i + 1} / ${N}</div><div class="wire" style="background:${f[1]}"><span>${w[0].toUpperCase()}</span></div>
+  h.innerHTML = `<div class="kind">${ic('cable')} Code couleurs · ${i + 1} / ${N}</div><div class="cwire" style="background:${f[1]}"><span>${w[0].toUpperCase()}</span></div>
   <div class="opts c3">${['Phase', 'Neutre', 'Protection (terre)'].map(r => `<button class="opt" data-r="${r}">${r}</button>`).join('')}</div>`;
   let busy = false;
   $$('[data-r]', h).forEach(b => b.onclick = () => { if (busy || ctx.stop) return; busy = true; $$('[data-r]', h).forEach(x => x.disabled = true); const good = b.dataset.r === f[2]; if (good) ok++; tt += (Date.now() - t0) / 1000; flash(h, good, `fil ${f[0]} = ${f[2]}`); i++; if (i >= N) return setTimeout(() => end(Math.round(ok / N * 60 + spd(tt / N, 1.2, 4) * 40 * ok / N), `${ok} / ${N} justes · ${fr(tt / N, 1)} s par fil`), 400); setTimeout(() => { t0 = Date.now(); draw(); }, good ? 120 : 900); });

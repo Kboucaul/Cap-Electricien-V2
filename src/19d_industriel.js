@@ -1,6 +1,6 @@
 M({
 id: 'industriel', t: "L'électricité industrielle", ic: 'motor', col: '#37474f', ep: 'EP1 · EP2 · EP3',
-gens: ['iMoteur', 'aMcal', 'ac3', 'thermiqueRange', 'tri', 'vitesse', 'cosRel'], wiring: ['auto', 'inv'], dm: true,
+gens: ['iMoteur', 'aMcal', 'ac3', 'thermiqueRange', 'tri', 'vitesse', 'cosRel'], wiring: ['auto', 'deuxpostes', 'sig', 'inv', 'dd3p', 'dd3c', 'inv3', 'etoile3', 'triangle3'], dm: true,
 cours: `
 # 1. La distribution dans un site industriel
 - L'énergie arrive souvent en **HTA** (20 kV) : le site possède son propre **poste de transformation HTA/BT** (transformateur, protections HTA).

@@ -147,12 +147,14 @@ function home() {
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool brain-t" id="t-brain">${ic('brain')}<span>Cerveau d'électricien<small>test d'âge, programme du jour, séries à la carte</small></span></button>
   <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>des anecdotes sur l'électricité</small></span></button>
+  <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
+  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
-  <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
+  <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
   <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
   <button class="tool" id="t-errs">${ic('err')}<span>Mes erreurs<small>${ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok).length} exercices à retravailler</small></span></button>
@@ -191,6 +193,8 @@ function home() {
  $('#t-sim').onclick = () => go(simHome);
  $('#t-asc').onclick = () => go(ascHome);
  $('#t-cwx').onclick = () => go(cwxHome);
+ $('#t-diag').onclick = () => go(diagHome);
+ $('#t-norme').onclick = () => go(normeHome);
  $('#t-brain').onclick = () => go(brainHome);
  $('#t-zen').onclick = () => go(zen);
  $('#t-cons').onclick = () => go(consHome);
@@ -603,71 +607,4 @@ function symView(back = home) {
 }
 
 // ---------- Atelier de câblage ----------
-function wireList(back = home, only) {
- const ids = only || Object.keys(CIRCUITS);
- app.innerHTML = `<div class="wrap" style="--c:#2e7d32"><button class="back" id="bk">${ic('back')} Retour</button><header class="mhead"><h2>Atelier de câblage</h2><p style="margin:6px 0 0;font-weight:700">Choisis la couleur du fil, touche deux bornes pour les relier. Mets sous tension pour essayer, puis fais vérifier ton montage.</p></header>
- <div class="games" style="margin-top:16px">${ids.map(id => `<button class="game" data-c="${id}"><span class="gi">${ic('plug')}</span><span><b>${esc(CIRCUITS[id].t)} ${S.wiring[id] ? starsH(1, 1) : ''}</b><small>${esc(CIRCUITS[id].but)}</small></span></button>`).join('')}</div></div>`;
- $('#bk').onclick = () => go(back);
- $$('[data-c]').forEach(b => b.onclick = () => go(() => bench(b.dataset.c, () => wireList(back, only))));
-}
-function bench(cid, back) {
- const C = CIRCUITS[cid]; let wires = [], col = 'L', selT = null, test = false, sim = null;
- const W = 360, H = Math.max(...C.dev.map(d => d.y + DEV[d.ty].h)) + 30;
- const tpos = (d, k) => { const T = DEV[d.ty], i = T.t.indexOf(k); return [d.x + T.tx[i], d.side === 'b' ? d.y + T.h : d.y]; };
- app.innerHTML = `<div class="wrap player" style="--c:#2e7d32"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:28px">${esc(C.t)}</h2></div>
- <p style="font-weight:700;margin:0 0 10px">${esc(C.but)}</p>
- <div class="bench"><div class="wires" id="cols">${FILS.map(f => `<button data-f="${f.k}" aria-pressed="${f.k === col}"><i style="background:${f.k === 'PE' ? 'repeating-linear-gradient(90deg,#2e9d57 0 6px,#ffd400 6px 12px)' : f.c}"></i>${f.n}</button>`).join('')}</div>
- <svg class="board" id="bd" viewBox="0 0 ${W} ${H}"></svg>
- <div class="modebar"><button class="btn ghost" id="undo">Annuler</button><button class="btn ghost" id="clear">Tout effacer</button><button class="btn ghost" id="sol">Solution</button><button class="btn" id="pow">${ic('bolt')} Mettre sous tension</button><button class="btn y" id="chk">Vérifier</button></div></div>
- <div id="msg"></div>
- <details class="note" style="margin-top:12px"><summary style="font-weight:800;min-height:44px;display:flex;align-items:center">Rappels pour ce montage</summary><ul class="chk"><li>Fil <b>marron</b> (ou rouge, noir) : la phase qui part du disjoncteur.</li><li>Fil <b>orange</b> (ou violet) : les retours et navettes après un interrupteur.</li><li>Fil <b>bleu</b> : uniquement le neutre. Fil <b>vert-jaune</b> : uniquement la terre.</li><li>L'interrupteur coupe toujours la <b>phase</b>. Les bornes PE vont à la barrette de terre.</li><li>Touche un fil pour le supprimer (hors tension).</li></ul></details></div>`;
- $('#quit').onclick = () => go(back);
- const bd = $('#bd');
- const devH = d => {
-  const T = DEV[d.ty]; let st = '', extra = '';
-  if (test && sim) {
-   const s = sim.st[d.id];
-   if (d.ty === 'lamp' || d.ty === 'voy') { const on = sim.lit(d.id); extra = `<circle cx="${T.w - 22}" cy="${T.h / 2}" r="14" fill="${on ? '#ffd400' : 'none'}" stroke="var(--ink)" stroke-width="2"/>${on ? `<circle cx="${T.w - 22}" cy="${T.h / 2}" r="22" fill="#ffd40055"/>` : ''}`; }
-   if (d.ty === 'prise') { const on = sim.lit(d.id); extra = `<text x="${T.w - 8}" y="22" text-anchor="end" style="font-weight:800;fill:${on ? 'var(--ok)' : 'var(--ink2)'}">${on ? '230 V' : '0 V'}</text>`; }
-   if (d.ty === 'mvol') { const m = sim.motor(d.id); extra = `<text x="${T.w - 8}" y="22" text-anchor="end" style="font-weight:800;font-size:13px;fill:${m ? 'var(--ok)' : 'var(--ink2)'}">${m === 1 ? '▲ monte' : m === -1 ? '▼ descend' : m === 2 ? 'les 2 sens !' : 'arrêt'}</text>`; }
-   if (d.ty === 'sw' || d.ty === 'vv' || d.ty === 'perm') st = s ? (d.ty === 'sw' ? 'fermé' : 'position 2') : (d.ty === 'sw' ? 'ouvert' : 'position 1');
-   if (d.ty === 'sw2') st = `touche 1 : ${s[0] ? 'ON' : 'off'} · touche 2 : ${s[1] ? 'ON' : 'off'}`;
-   if (d.ty === 'inv') st = ['arrêt', '▲ montée', '▼ descente'][s];
-   if (d.ty === 'tl' || d.ty === 'km' || d.ty === 'kmi') st = (sim.coil(d.id) ? 'bobine alimentée · ' : '') + (s ? 'contact fermé' : 'contact ouvert');
-   if (d.ty === 'bp' || d.ty === 'bpnc') st = sim.press[d.id] ? 'appuyé' : 'à maintenir';
-  } else {
-   const hint = { sw: 'interrupteur', sw2: 'double allumage', vv: 'va-et-vient', perm: 'permutateur', bp: 'poussoir NO', bpnc: 'poussoir NC', lamp: 'lampe classe I', voy: 'voyant', prise: 'prise 2P+T', tl: 'bobine A1-A2 · contact 1-2', km: 'bobine A1-A2 · 13-14 NO · 1-2 puissance', kmi: 'bobine A1-A2 · 13-14 NO · 21-22 NC', rt: 'contact NC 95-96', inv: 'montée / arrêt / descente', mvol: 'moteur tubulaire', src: 'L phase · N neutre · PE terre' }[d.ty] || '';
-   st = hint;
-  }
-  const ly = d.side === 'b' ? 20 : T.h - 26;
-  return `<g class="dev${T.act && test ? ' act' : ''}" data-d="${d.id}" transform="translate(${d.x},${d.y})"><rect class="box" width="${T.w}" height="${T.h}" rx="10" ${d.ty === 'src' ? 'style="fill:var(--volt2)"' : ''}/><text x="10" y="${ly}" style="font-size:12.5px">${esc(d.lab)}</text><text x="10" y="${ly + 15}" style="font-weight:600;fill:var(--ink2)">${esc(st)}</text>${extra}</g>`;
- };
- const draw = () => {
-  sim = test ? (sim || makeSim(C, wires)) : null;
-  const fault = sim && sim.fault();
-  const wireH = wires.map((w, i) => { const [da, ka] = w.a.split('.'), [db, kb] = w.b.split('.'); const A = C.dev.find(d => d.id === da), B2 = C.dev.find(d => d.id === db); const [x1, y1] = tpos(A, ka), [x2, y2] = tpos(B2, kb); const s1 = A.side === 'b' ? 1 : -1, s2 = B2.side === 'b' ? 1 : -1; const off = 30 + (i % 4) * 7; const f = FILS.find(f => f.k === w.c); return `<path class="wire" data-w="${i}" d="M${x1} ${y1}C${x1} ${y1 + s1 * off} ${x2} ${y2 + s2 * off} ${x2} ${y2}" stroke="${f.c}"/>`; }).join('');
-  const termH = C.dev.flatMap(d => DEV[d.ty].t.map(k => { const [x, y] = tpos(d, k), id = d.id + '.' + k; const ly = d.side === 'b' ? -8 : 22; return `<g class="term${selT === id ? ' sel' : ''}" data-t="${id}"><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><circle class="t" cx="${x}" cy="${y}" r="8"/><text x="${x}" y="${y + (d.side === 'b' ? 24 : -13)}" text-anchor="middle">${esc(k)}</text></g>`; })).join('');
-  bd.innerHTML = `<defs><pattern id="vj" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#2e9d57"/><rect x="6" width="6" height="12" fill="#ffd400"/></pattern></defs>${C.dev.map(devH).join('')}${wireH}${termH}${fault ? `<rect x="10" y="${H - 34}" width="${W - 20}" height="28" rx="8" fill="var(--kobg)" stroke="var(--ko)"/><text x="${W / 2}" y="${H - 15}" text-anchor="middle" style="font:800 12px Nunito;fill:var(--ko)">${esc(fault)}</text>` : ''}`;
-  $$('.term', bd).forEach(g => g.onclick = () => { if (test) return; const id = g.dataset.t; if (!selT) { selT = id; return draw(); } if (selT === id) { selT = null; return draw(); } if (!wires.some(w => (w.a === selT && w.b === id) || (w.a === id && w.b === selT))) wires.push({ a: selT, b: id, c: col }); selT = null; draw(); });
-  $$('.wire', bd).forEach(p => p.onclick = () => { if (test) return; wires.splice(+p.dataset.w, 1); draw(); });
-  if (test) $$('.dev', bd).forEach(g => { const d = C.dev.find(x => x.id === g.dataset.d), T = DEV[d.ty]; if (!T.act) return;
-   if (T.act === 'push') { g.onpointerdown = e => { e.preventDefault(); sim.press(d.id); draw(); }; const up = () => { if (sim && sim.press[d.id]) { sim.release(d.id); draw(); } }; g.onpointerup = up; g.onpointerleave = up; g.onpointercancel = up; }
-   else if (T.act === 'toggle2') g.onclick = e => { const r = bd.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width - d.x; sim.toggle(d.id, x > T.w / 2 ? 1 : 0); draw(); };
-   else g.onclick = () => { sim.toggle(d.id); draw(); }; });
- };
- $$('#cols button').forEach(b => b.onclick = () => { col = b.dataset.f; $$('#cols button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
- $('#undo').onclick = () => { if (test) return; wires.pop(); draw(); };
- $('#clear').onclick = () => { if (test) return; wires = []; draw(); };
- $('#pow').onclick = () => { test = !test; sim = null; selT = null; $('#pow').innerHTML = test ? `${ic('x')} Couper la tension` : `${ic('bolt')} Mettre sous tension`; $('#pow').classList.toggle('y', test); $('#msg').innerHTML = test ? '<p class="note" style="margin-top:10px;font-weight:700">Sous tension : touche les interrupteurs, maintiens les poussoirs appuyés, et regarde ce qui se passe.</p>' : ''; draw(); };
- $('#sol').onclick = () => { if (test) $('#pow').click(); wires = []; for (const n of C.nets) { const c = n[n.length - 1], t = n.slice(0, -1); for (let i = 1; i < t.length; i++) wires.push({ a: t[i - 1], b: t[i], c }); } draw(); $('#msg').innerHTML = '<p class="note" style="margin-top:10px;font-weight:700">Voici une solution. Efface tout et refais-la de mémoire pour gagner l\'étoile !</p>'; C.shown = true; };
- $('#chk').onclick = () => {
-  const e = checkWiring(C, wires);
-  if (!e.length) { const first = !S.wiring[cid]; if (!C.shown) { S.wiring[cid] = true; bump(true, first ? 50 : 10); } $('#msg').innerHTML = `<div class="fb ok">Montage correct, bravo ! ${C.shown ? "(Refais-le sans regarder la solution pour gagner l'étoile.)" : first ? '+50 XP' : ''}<span class="ex">Mets-le sous tension pour le voir fonctionner.</span></div>`; }
-  else $('#msg').innerHTML = `<div class="fb ko">Il y a ${e.length > 1 ? 'des problèmes' : 'un problème'} :<ul class="chk ex">${e.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  $('#msg').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
- };
- draw();
-}
 
-topbar();
-home();

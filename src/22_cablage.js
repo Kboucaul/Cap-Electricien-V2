@@ -1,217 +1,317 @@
-// ===== Atelier de câblage virtuel : modèles d'appareils, circuits, simulateur =====
-// Chaque type : largeur, bornes (k = nom), glyphe, interaction
-const DEV = {
- src: { w: 330, h: 54, t: ['L', 'N', 'PE'], tx: [40, 110, 280], name: 'Tableau' },
- sw: { w: 96, h: 64, t: ['L', '1'], tx: [24, 72], act: 'toggle' },
- sw2: { w: 120, h: 64, t: ['L', '1', '2'], tx: [22, 60, 98], act: 'toggle2' },
- vv: { w: 116, h: 64, t: ['C', '1', '2'], tx: [22, 58, 94], act: 'toggle' },
- perm: { w: 140, h: 64, t: ['1', '2', '3', '4'], tx: [20, 53, 87, 120], act: 'toggle' },
- bp: { w: 100, h: 64, t: ['1', '2'], tx: [24, 76], act: 'push' },
- bpnc: { w: 100, h: 64, t: ['1', '2'], tx: [24, 76], act: 'push' },
- lamp: { w: 120, h: 64, t: ['L', 'N', 'PE'], tx: [22, 60, 98] },
- voy: { w: 130, h: 64, t: ['X1', 'X2'], tx: [24, 64] },
- prise: { w: 120, h: 64, t: ['L', 'N', 'PE'], tx: [22, 60, 98] },
- tl: { w: 150, h: 64, t: ['A1', 'A2', '1', '2'], tx: [20, 56, 94, 130] },
- km: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '1', '2'], tx: [18, 52, 86, 118, 150, 182] },
- kmi: { w: 200, h: 64, t: ['A1', 'A2', '13', '14', '21', '22'], tx: [18, 52, 86, 118, 150, 182] },
- rt: { w: 100, h: 64, t: ['95', '96'], tx: [24, 76] },
- inv: { w: 130, h: 64, t: ['L', '▲', '▼'], tx: [22, 65, 108], act: 'toggle3' },
- mvol: { w: 160, h: 64, t: ['N', '▲', '▼', 'PE'], tx: [20, 60, 100, 140] },
-};
-// Couleurs de fils
-const FILS = [
- { k: 'L', n: 'Phase', c: '#8b4513' },
- { k: 'R', n: 'Retour / navette', c: '#f57c00' },
- { k: 'N', n: 'Neutre', c: '#1e88e5' },
- { k: 'PE', n: 'Terre', c: 'url(#vj)' },
-];
-// Circuits : appareils placés (x, y, côté des bornes), nets de la solution, scénario de test
-const CIRCUITS = {
- sa: { t: "Simple allumage", but: "Câble un point lumineux commandé par un interrupteur simple.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S', ty: 'sw', x: 30, y: 200, side: 't', lab: 'Interrupteur S1' },
-   { id: 'E', ty: 'lamp', x: 210, y: 330, side: 't', lab: 'Point lumineux E1' }],
-  nets: [['Q.L', 'S.L', 'L'], ['S.1', 'E.L', 'R'], ['E.N', 'Q.N', 'N'], ['E.PE', 'Q.PE', 'PE']],
-  test(s) { s.set('S', 0); s.expect('E', 0, "Interrupteur ouvert : la lampe doit être éteinte."); s.set('S', 1); s.expect('E', 1, "Interrupteur fermé : la lampe doit s'allumer."); } },
- prise: { t: "Prise de courant 2P+T", but: "Raccorde une prise 2P+T sur son disjoncteur, avec la terre.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 20 A + barrette de terre' },
-   { id: 'P', ty: 'prise', x: 120, y: 300, side: 't', lab: 'Prise 2P+T 16 A' }],
-  nets: [['Q.L', 'P.L', 'L'], ['Q.N', 'P.N', 'N'], ['Q.PE', 'P.PE', 'PE']],
-  test(s) { s.expect('P', 1, "La prise doit être alimentée (phase et neutre)."); } },
- da: { t: "Double allumage", but: "Deux lampes commandées séparément par un interrupteur double.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S', ty: 'sw2', x: 20, y: 180, side: 't', lab: 'Interrupteur double S1' },
-   { id: 'E1', ty: 'lamp', x: 20, y: 340, side: 't', lab: 'Lampe E1' },
-   { id: 'E2', ty: 'lamp', x: 210, y: 340, side: 't', lab: 'Lampe E2' }],
-  nets: [['Q.L', 'S.L', 'L'], ['S.1', 'E1.L', 'R'], ['S.2', 'E2.L', 'R'], ['E1.N', 'E2.N', 'Q.N', 'N'], ['E1.PE', 'E2.PE', 'Q.PE', 'PE']],
-  test(s) { const r = []; for (const a of [0, 1]) for (const b of [0, 1]) { s.set('S', [a, b]); r.push([a, b, s.lit('E1'), s.lit('E2')]); }
-   const ok1 = r.every(x => x[2] === !!x[0] && x[3] === !!x[1]), ok2 = r.every(x => x[2] === !!x[1] && x[3] === !!x[0]);
-   if (!ok1 && !ok2) s.fail("Chaque touche de l'interrupteur doit commander une seule lampe, indépendamment de l'autre."); } },
- vv: { t: "Va-et-vient", but: "Une lampe commandée depuis deux endroits.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S1', ty: 'vv', x: 15, y: 190, side: 't', lab: 'Va-et-vient S1' },
-   { id: 'S2', ty: 'vv', x: 225, y: 190, side: 't', lab: 'Va-et-vient S2' },
-   { id: 'E', ty: 'lamp', x: 120, y: 350, side: 't', lab: 'Lampe E1' }],
-  nets: [['Q.L', 'S1.C', 'L'], ['S1.1', 'S2.1', 'R'], ['S1.2', 'S2.2', 'R'], ['S2.C', 'E.L', 'R'], ['E.N', 'Q.N', 'N'], ['E.PE', 'Q.PE', 'PE']],
-  test(s) { const l = {}; for (const a of [0, 1]) for (const b of [0, 1]) { s.set('S1', a); s.set('S2', b); l[a + '' + b] = s.lit('E'); }
-   if (!(l['00'] === l['11'] && l['01'] === l['10'] && l['00'] !== l['01'])) s.fail("Chaque va-et-vient doit pouvoir allumer ET éteindre la lampe, quelle que soit la position de l'autre."); } },
- perm: { t: "Va-et-vient + permutateur", but: "Une lampe commandée depuis trois endroits.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S1', ty: 'vv', x: 8, y: 190, side: 't', lab: 'Va-et-vient S1' },
-   { id: 'S3', ty: 'perm', x: 140, y: 270, side: 't', lab: 'Permutateur S3' },
-   { id: 'S2', ty: 'vv', x: 236, y: 160, side: 't', lab: 'Va-et-vient S2' },
-   { id: 'E', ty: 'lamp', x: 15, y: 380, side: 't', lab: 'Lampe E1' }],
-  nets: [['Q.L', 'S1.C', 'L'], ['S1.1', 'S3.1', 'R'], ['S1.2', 'S3.2', 'R'], ['S3.3', 'S2.1', 'R'], ['S3.4', 'S2.2', 'R'], ['S2.C', 'E.L', 'R'], ['E.N', 'Q.N', 'N'], ['E.PE', 'Q.PE', 'PE']],
-  test(s) { let bad = false; for (let m = 0; m < 8; m++) { const st = [m & 1, (m >> 1) & 1, (m >> 2) & 1]; s.set('S1', st[0]); s.set('S2', st[1]); s.set('S3', st[2]); const l0 = s.lit('E');
-    for (const [i, id] of [[0, 'S1'], [1, 'S2'], [2, 'S3']]) { s.set(id, 1 - st[i]); if (s.lit('E') === l0) bad = true; s.set(id, st[i]); } }
-   if (bad) s.fail("Chacun des 3 points de commande doit inverser l'état de la lampe, dans toutes les positions."); } },
- tl: { t: "Télérupteur", but: "Deux boutons poussoirs commandent une lampe via un télérupteur.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'B1', ty: 'bp', x: 15, y: 170, side: 't', lab: 'Poussoir S1' },
-   { id: 'B2', ty: 'bp', x: 120, y: 170, side: 't', lab: 'Poussoir S2' },
-   { id: 'K', ty: 'tl', x: 190, y: 270, side: 't', lab: 'Télérupteur KA1' },
-   { id: 'E', ty: 'lamp', x: 30, y: 390, side: 't', lab: 'Lampe E1' }],
-  nets: [['Q.L', 'B1.1', 'B2.1', 'K.1', 'L'], ['B1.2', 'B2.2', 'K.A1', 'R'], ['K.A2', 'E.N', 'Q.N', 'N'], ['K.2', 'E.L', 'R'], ['E.PE', 'Q.PE', 'PE']],
-  test(s) { if (s.coil('K')) return s.fail("La bobine du télérupteur est alimentée en permanence : les poussoirs doivent l'alimenter seulement pendant l'appui.");
-   s.expect('E', 0, "Au départ la lampe doit être éteinte.");
-   s.pulse('B1'); s.expect('E', 1, "Une impulsion sur S1 doit allumer la lampe.");
-   s.pulse('B2'); s.expect('E', 0, "Une impulsion sur S2 doit éteindre la lampe.");
-   s.pulse('B2'); s.expect('E', 1, "Une nouvelle impulsion sur S2 doit rallumer la lampe.");
-   s.pulse('B1'); s.expect('E', 0, "Une impulsion sur S1 doit l'éteindre."); } },
- pc: { t: "Prise commandée", but: "Une prise alimentée seulement quand l'interrupteur est fermé.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S', ty: 'sw', x: 30, y: 200, side: 't', lab: 'Interrupteur S1' },
-   { id: 'P', ty: 'prise', x: 200, y: 330, side: 't', lab: 'Prise commandée' }],
-  nets: [['Q.L', 'S.L', 'L'], ['S.1', 'P.L', 'R'], ['P.N', 'Q.N', 'N'], ['P.PE', 'Q.PE', 'PE']],
-  test(s) { s.set('S', 0); s.expect('P', 0, "Interrupteur ouvert : la prise ne doit pas être alimentée."); s.set('S', 1); s.expect('P', 1, "Interrupteur fermé : la prise doit être alimentée."); } },
- auto: { t: "Marche-arrêt avec auto-maintien", but: "Circuit de commande d'un contacteur : S1 arrêt (NC), S2 marche (NO), contact 13-14 d'auto-maintien, relais thermique 95-96. Le voyant H1 (via le contact 1-2) montre que le moteur tourne.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Protection commande + terre' },
-   { id: 'F', ty: 'rt', x: 14, y: 140, side: 't', lab: 'Thermique F1' },
-   { id: 'S1', ty: 'bpnc', x: 128, y: 140, side: 't', lab: 'Arrêt S1' },
-   { id: 'S2', ty: 'bp', x: 240, y: 140, side: 't', lab: 'Marche S2' },
-   { id: 'K', ty: 'km', x: 70, y: 270, side: 't', lab: 'Contacteur KM1' },
-   { id: 'H', ty: 'voy', x: 125, y: 390, side: 't', lab: 'Voyant H1' }],
-  nets: [['Q.L', 'F.95', 'K.1', 'L'], ['F.96', 'S1.1', 'R'], ['S1.2', 'S2.1', 'K.13', 'R'], ['S2.2', 'K.14', 'K.A1', 'R'], ['K.A2', 'H.X2', 'Q.N', 'N'], ['K.2', 'H.X1', 'R']],
-  test(s) { if (s.coil('K')) return s.fail("La bobine KM1 est alimentée sans appui sur Marche.");
-   s.press('S2'); if (!s.coil('K')) return s.fail("Un appui sur Marche (S2) doit alimenter la bobine KM1.");
-   s.expect('H', 1, "Quand KM1 est enclenché, le voyant H1 doit s'allumer (contact 1-2).");
-   s.release('S2'); if (!s.coil('K')) return s.fail("En relâchant Marche, KM1 doit rester enclenché : il manque l'auto-maintien (13-14 en parallèle sur S2).");
-   s.press('S1'); if (s.coil('K')) return s.fail("Un appui sur Arrêt (S1) doit couper la bobine.");
-   s.release('S1'); if (s.coil('K')) return s.fail("Après l'arrêt, KM1 doit rester arrêté.");
-   s.expect('H', 0, "Après l'arrêt, le voyant doit être éteint."); } },
- inv: { t: "Inversion du sens de marche", but: "Deux contacteurs KM1 (avant, poussoir S2) et KM2 (arrière, poussoir S3), arrêt S1, relais thermique F1, auto-maintien 13-14 et verrouillage électrique par les contacts NC 21-22 : KM1 et KM2 ne doivent JAMAIS être enclenchés ensemble.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Protection commande + terre' },
-   { id: 'F', ty: 'rt', x: 10, y: 130, side: 't', lab: 'Thermique F1' },
-   { id: 'S1', ty: 'bpnc', x: 125, y: 130, side: 't', lab: 'Arrêt S1' },
-   { id: 'S2', ty: 'bp', x: 245, y: 130, side: 't', lab: 'Avant S2' },
-   { id: 'K1', ty: 'kmi', x: 10, y: 260, side: 't', lab: 'KM1 avant' },
-   { id: 'S3', ty: 'bp', x: 245, y: 250, side: 't', lab: 'Arrière S3' },
-   { id: 'K2', ty: 'kmi', x: 145, y: 380, side: 't', lab: 'KM2 arrière' }],
-  nets: [['Q.L', 'F.95', 'L'], ['F.96', 'S1.1', 'R'], ['S1.2', 'S2.1', 'K1.13', 'S3.1', 'K2.13', 'R'], ['S2.2', 'K1.14', 'K2.21', 'R'], ['K2.22', 'K1.A1', 'R'], ['S3.2', 'K2.14', 'K1.21', 'R'], ['K1.22', 'K2.A1', 'R'], ['K1.A2', 'K2.A2', 'Q.N', 'N']],
-  test(s) { if (s.coil('K1') || s.coil('K2')) return s.fail("Une bobine est alimentée sans aucun appui.");
-   s.press('S2'); if (!s.coil('K1')) return s.fail("Un appui sur Avant (S2) doit enclencher KM1.");
-   s.release('S2'); if (!s.coil('K1')) return s.fail("KM1 doit rester enclenché après avoir relâché S2 : il manque l'auto-maintien (KM1 13-14 en parallèle sur S2).");
-   s.press('S3'); if (s.coil('K2')) return s.fail("DANGER : KM2 s'enclenche alors que KM1 est déjà enclenché. Il manque le verrouillage (KM1 21-22 en série avec la bobine de KM2) : court-circuit entre phases !"); s.release('S3');
-   s.press('S1'); if (s.coil('K1')) return s.fail("Un appui sur Arrêt (S1) doit couper KM1."); s.release('S1');
-   s.press('S3'); if (!s.coil('K2')) return s.fail("Un appui sur Arrière (S3) doit enclencher KM2.");
-   s.release('S3'); if (!s.coil('K2')) return s.fail("KM2 doit rester enclenché : il manque son auto-maintien (KM2 13-14 en parallèle sur S3).");
-   s.press('S2'); if (s.coil('K1')) return s.fail("DANGER : KM1 s'enclenche alors que KM2 est enclenché. Il manque le verrouillage (KM2 21-22 en série avec la bobine de KM1)."); s.release('S2');
-   s.press('S1'); if (s.coil('K2')) return s.fail("Arrêt (S1) doit aussi couper KM2."); s.release('S1'); } },
- volet: { t: "Volet roulant", but: "Un inverseur Montée / Arrêt / Descente commande le moteur tubulaire d'un volet.", dev: [
-   { id: 'Q', ty: 'src', x: 15, y: 14, side: 'b', lab: 'Disjoncteur 16 A + barrette de terre' },
-   { id: 'S', ty: 'inv', x: 30, y: 200, side: 't', lab: 'Inverseur de volet' },
-   { id: 'M', ty: 'mvol', x: 180, y: 340, side: 't', lab: 'Moteur de volet' }],
-  nets: [['Q.L', 'S.L', 'L'], ['S.▲', 'M.▲', 'R'], ['S.▼', 'M.▼', 'R'], ['M.N', 'Q.N', 'N'], ['M.PE', 'Q.PE', 'PE']],
-  test(s) { s.set('S', 0); if (s.motor('M') !== 0) return s.fail("Position Arrêt : le moteur ne doit pas tourner.");
-   s.set('S', 1); if (s.motor('M') !== 1) return s.fail("Position ▲ : le volet doit monter.");
-   s.set('S', 2); if (s.motor('M') !== -1) return s.fail("Position ▼ : le volet doit descendre."); } },
+// ===== Atelier de câblage : moteur de simulation électrique =====
+// Calcul en alternatif (phaseurs) par analyse nodale : tensions, courants,
+// disjoncteurs (magnétique + thermique), différentiels 30 mA, fusibles aM,
+// relais thermiques, lampes qui grillent, électrisation, minuteries, moteurs.
+
+// ---------- nombres complexes ----------
+const C0 = [0, 0];
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]], csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const cabs = a => Math.hypot(a[0], a[1]);
+const cpol = (m, deg) => [m * Math.cos(deg * Math.PI / 180), m * Math.sin(deg * Math.PI / 180)];
+function csolve(A, B) { // élimination de Gauss avec pivot partiel
+ const n = B.length;
+ for (let c = 0; c < n; c++) {
+  let p = c, pm = cabs(A[c][c]);
+  for (let r = c + 1; r < n; r++) { const m = cabs(A[r][c]); if (m > pm) { pm = m; p = r; } }
+  if (pm < 1e-30) continue;
+  if (p !== c) { [A[p], A[c]] = [A[c], A[p]]; [B[p], B[c]] = [B[c], B[p]]; }
+  const piv = A[c][c];
+  for (let r = c + 1; r < n; r++) {
+   const f = cdiv(A[r][c], piv); if (!f[0] && !f[1]) continue;
+   for (let k = c; k < n; k++) A[r][k] = csub(A[r][k], cmul(f, A[c][k]));
+   B[r] = csub(B[r], cmul(f, B[c]));
+  }
+ }
+ const X = Array(n).fill(C0);
+ for (let r = n - 1; r >= 0; r--) { let s = B[r]; for (let k = r + 1; k < n; k++) s = csub(s, cmul(A[r][k], X[k])); X[r] = cabs(A[r][r]) < 1e-30 ? C0 : cdiv(s, A[r][r]); }
+ return X;
+}
+
+// ---------- constantes du réseau ----------
+const NET = { E: 230, Zs: [0.15, 0.08], Zn: [0.4, 0], En: 2, Rterre: 30, Rcorps: 1000 };
+const ZLAMP = [881.7, 0], ZVOY = [53000, 0], ZCOIL = [1800, 4000], ZRAD = [26.45, 0], ZCE = [17.6, 0];
+const zw = un => { const m = un / 3.4; return cpol(m, 37); }; // enroulement moteur 1,5 kW
+const APPS = {
+ rien: { n: 'Rien de branché' },
+ lampe: { n: 'Lampe de chevet 40 W', z: [1322, 0] },
+ chargeur: { n: 'Chargeur de téléphone', z: [5000, -1500] },
+ aspi: { n: 'Aspirateur 1 200 W', z: cpol(44, 25) },
+ radiateur: { n: 'Radiateur 2 000 W', z: ZRAD },
+ bouilloire: { n: 'Bouilloire 2 200 W', z: [24, 0] },
+ fuite: { n: 'Lave-linge avec défaut d’isolement', z: [26.45, 0], leak: 0.5 },
+ cc: { n: 'Rallonge écrasée (court-circuit)', z: [0.05, 0] },
 };
 
-// ---------- Simulateur ----------
-function makeSim(circ, wires) {
- const st = {}, press = {}, last = {};
- for (const d of circ.dev) { st[d.id] = d.ty === 'sw2' ? [0, 0] : 0; }
- const ty = id => circ.dev.find(d => d.id === id).ty;
- function edges() {
-  const e = wires.map(w => [w.a, w.b]);
-  for (const d of circ.dev) {
-   const s = st[d.id], p = !!press[d.id], i = d.id;
+// ---------- appareils (bornes : [nom, côté]) ----------
+const DEV = {
+ src: { n: 'Disjoncteur', t: ['L', 'N', 'PE'], side: 'b', act: 'breaker' },
+ src3: { n: 'Arrivée triphasée', t: ['L1', 'L2', 'L3', 'N', 'PE'], side: 'b', act: 'breaker' },
+ sw: { t: ['L', '1'], act: 'toggle' }, sw2: { t: ['L', '1', '2'], act: 'toggle2' }, vv: { t: ['C', '1', '2'], act: 'toggle' }, perm: { t: ['1', '2', '3', '4'], act: 'toggle' },
+ bp: { t: ['1', '2'], act: 'push' }, bpnc: { t: ['1', '2'], act: 'push' },
+ lamp: { t: ['L', 'N', 'PE'], cl1: true }, voy: { t: ['X1', 'X2'] }, prise: { t: ['L', 'N', 'PE'], act: 'plug', cl1: true },
+ tl: { t: ['A1', 'A2', '1', '2'] }, km: { t: ['A1', 'A2', '13', '14', '1', '2'] }, kmi: { t: ['A1', 'A2', '13', '14', '21', '22'] },
+ rt: { t: ['95', '96', '97', '98'], act: 'rtt' },
+ inv: { t: ['L', '▲', '▼'], act: 'toggle3' }, com3: { t: ['L', '1', '2'], act: 'toggle3' }, mvol: { t: ['N', '▲', '▼', 'PE'], cl1: true }, vmc: { t: ['N', 'V1', 'V2', 'PE'], cl1: true },
+ ce: { t: ['L', 'N', 'PE'], cl1: true }, cjn: { t: ['A1', 'A2', '1', '2'], act: 'toggle3' }, linky: { t: ['C1', 'C2'], act: 'toggle' },
+ minu: { t: ['L', 'N', 'BP', 'S'] }, det: { t: ['L', 'N', 'S'], act: 'pres' }, wago: { t: ['a', 'b', 'c', 'd'] },
+ qf3: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b']], act: 'toggle' },
+ km3: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['A1', 't'], ['13', 't'], ['21', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b'], ['A2', 'b'], ['14', 'b'], ['22', 'b']] },
+ km3m: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b']], act: 'toggle' },
+ rt3: { t: [['1', 't'], ['3', 't'], ['5', 't'], ['95', 't'], ['97', 't'], ['2', 'b'], ['4', 'b'], ['6', 'b'], ['96', 'b'], ['98', 'b']], act: 'rtt' },
+ m3: { t: ['U', 'V', 'W', 'PE'], cl1: true }, m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true },
+};
+const termsOf = d => DEV[d.ty].t.map(x => Array.isArray(x) ? { k: x[0], s: x[1] } : { k: x, s: d.side || DEV[d.ty].side || 't' });
+const FILS = [
+ { k: 'L', n: 'Phase (L1)', c: '#8b4513' }, { k: 'L2', n: 'Phase L2', c: '#222' }, { k: 'L3', n: 'Phase L3', c: '#8a8a8a' },
+ { k: 'R', n: 'Retour / navette', c: '#f57c00' }, { k: 'C', n: 'Commande', c: '#d32f2f' },
+ { k: 'N', n: 'Neutre', c: '#1e88e5' }, { k: 'PE', n: 'Terre', c: 'url(#vj)' },
+];
+
+// ---------- simulateur ----------
+// opts.faults : pannes cachées { wireOpen:Set(i), wireR:{i:ohms}, dev:{id:'hs'|'coil'|'isol'|'burnt'} }
+function makeSim(circ, wires, opts = {}) {
+ const F = opts.faults || {};
+ const devs = circ.dev, byId = Object.fromEntries(devs.map(d => [d.id, d]));
+ const P = d => d.p || {};
+ const st = {}, press = {}, S = { trip: {}, idTrip: {}, fuse: {}, rtTrip: {}, burnt: {}, heat: {}, hum: {}, timer: {}, coil: {}, last: {}, plug: {}, touch: null, man: {} };
+ const log = [], tlog = (m, k = 'info') => { if (!log.length || log[log.length - 1].m !== m) log.push({ m, k, t: Date.now() }); };
+ const init = () => {
+  for (const d of devs) {
+   st[d.id] = d.ty === 'sw2' ? [0, 0] : d.ty === 'qf3' ? 1 : d.ty === 'cjn' ? 1 : 0; press[d.id] = 0;
+   if (d.ty === 'src' || d.ty === 'src3') S.man[d.id] = 1;
+   if (d.ty === 'prise') S.plug[d.id] = P(d).app || 'rien';
+  }
+  if (F.dev) for (const [id, k] of Object.entries(F.dev)) if (k === 'burnt') S.burnt[id] = true;
+ };
+ init();
+ const gid = d => P(d).idg || 'ID1';
+ const srcOn = d => S.man[d.id] && !S.trip[d.id] && !S.idTrip[gid(d)];
+ // ---- construction du réseau ----
+ function build(meas) {
+  const M = [], E = [];
+  const add = (a, b, z, tag) => E.push({ a, b, z, tag });
+  const mg = (a, b) => M.push([a, b]);
+  wires.forEach((w, i) => { if (F.wireOpen && F.wireOpen.has(i)) return; if (F.wireR && F.wireR[i] != null) add(w.a, w.b, [F.wireR[i], 0], 'wireR:' + i); else mg(w.a, w.b); });
+  for (const d of devs) {
+   const i = d.id, t = k => i + '.' + k, s = st[d.id], p = !!press[d.id], hs = F.dev && F.dev[i];
    switch (d.ty) {
-    case 'sw': if (s) e.push([i + '.L', i + '.1']); break;
-    case 'sw2': if (s[0]) e.push([i + '.L', i + '.1']); if (s[1]) e.push([i + '.L', i + '.2']); break;
-    case 'vv': e.push([i + '.C', i + (s ? '.2' : '.1')]); break;
-    case 'perm': if (s) { e.push([i + '.1', i + '.4']); e.push([i + '.2', i + '.3']); } else { e.push([i + '.1', i + '.3']); e.push([i + '.2', i + '.4']); } break;
-    case 'bp': if (p) e.push([i + '.1', i + '.2']); break;
-    case 'bpnc': if (!p) e.push([i + '.1', i + '.2']); break;
-    case 'rt': e.push([i + '.95', i + '.96']); break;
-    case 'tl': if (s) e.push([i + '.1', i + '.2']); break;
-    case 'km': if (s) { e.push([i + '.13', i + '.14']); e.push([i + '.1', i + '.2']); } break;
-    case 'kmi': if (s) e.push([i + '.13', i + '.14']); else e.push([i + '.21', i + '.22']); break;
-    case 'inv': if (s === 1) e.push([i + '.L', i + '.▲']); if (s === 2) e.push([i + '.L', i + '.▼']); break;
+    case 'src': if (!meas) { mg(t('PE'), 'G.PE'); if (srcOn(d)) { const ph = 'G.L' + (P(d).ph || 1); add(ph, t('L'), [0.004, 0], 'pole:' + i + ':L'); add('G.N', t('N'), [0.004, 0], 'pole:' + i + ':N'); } } else mg(t('PE'), 'G.PE'); break;
+    case 'src3': if (!meas) { mg(t('PE'), 'G.PE'); if (srcOn(d)) { for (const k of ['L1', 'L2', 'L3']) add('G.' + k, t(k), [0.004, 0], 'pole:' + i + ':' + k); add('G.N', t('N'), [0.004, 0], 'pole:' + i + ':N'); } } else mg(t('PE'), 'G.PE'); break;
+    case 'sw': if (s && hs !== 'hs') mg(t('L'), t('1')); break;
+    case 'sw2': if (s[0] && hs !== 'hs') mg(t('L'), t('1')); if (s[1]) mg(t('L'), t('2')); break;
+    case 'vv': if (hs !== 'hs' || !s) mg(t('C'), t(s ? '2' : '1')); break;
+    case 'perm': if (s) { mg(t('1'), t('4')); mg(t('2'), t('3')); } else { mg(t('1'), t('3')); mg(t('2'), t('4')); } break;
+    case 'bp': if (p && hs !== 'hs') mg(t('1'), t('2')); break;
+    case 'bpnc': if (!p && hs !== 'hs') mg(t('1'), t('2')); break;
+    case 'lamp': if (!S.burnt[i]) add(t('L'), t('N'), ZLAMP, 'lamp:' + i); if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i); break;
+    case 'voy': add(t('X1'), t('X2'), ZVOY, 'voy:' + i); break;
+    case 'prise': { const a = APPS[S.plug[i]]; if (a && a.z) add(t('L'), t('N'), a.z, 'app:' + i); if (a && a.leak != null) add(t('L'), t('PE'), [a.leak, 0], 'leak:' + i); break; }
+    case 'tl': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s) mg(t('1'), t('2')); break;
+    case 'km': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s) { mg(t('13'), t('14')); mg(t('1'), t('2')); } break;
+    case 'kmi': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s) mg(t('13'), t('14')); else mg(t('21'), t('22')); break;
+    case 'rt': if (S.rtTrip[i]) mg(t('97'), t('98')); else mg(t('95'), t('96')); break;
+    case 'inv': case 'com3': if (s === 1) mg(t('L'), t(d.ty === 'inv' ? '▲' : '1')); if (s === 2) mg(t('L'), t(d.ty === 'inv' ? '▼' : '2')); break;
+    case 'mvol': add(t('▲'), t('N'), [400, 200], 'wind:' + i + ':u'); add(t('▼'), t('N'), [400, 200], 'wind:' + i + ':d'); if (hs === 'isol') add(t('▲'), t('PE'), [2, 0], 'leak:' + i); break;
+    case 'vmc': add(t('V1'), t('N'), [900, 400], 'wind:' + i + ':1'); add(t('V2'), t('N'), [500, 250], 'wind:' + i + ':2'); break;
+    case 'ce': if (!S.burnt[i]) add(t('L'), t('N'), ZCE, 'ce:' + i); if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i); break;
+    case 'cjn': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s === 2 || (s === 1 && S.coil[i])) mg(t('1'), t('2')); break;
+    case 'linky': if (s) mg(t('C1'), t('C2')); break;
+    case 'minu': add(t('BP'), t('N'), [20000, 0], 'in:' + i); if (S.timer[i] > 0) mg(t('L'), t('S')); break;
+    case 'det': add(t('L'), t('N'), [50000, 0], 'in:' + i); if (S.timer[i] > 0 && S.pw && S.pw[i]) mg(t('L'), t('S')); break;
+    case 'wago': mg(t('a'), t('b')); mg(t('a'), t('c')); mg(t('a'), t('d')); break;
+    case 'qf3': if (s) [['1', '2'], ['3', '4'], ['5', '6']].forEach(([a, b], k) => { if (!(S.fuse[i] || {})[k]) add(t(a), t(b), [0.02, 0], 'fuse:' + i + ':' + k); }); break;
+    case 'km3': if (hs !== 'coil') add(t('A1'), t('A2'), ZCOIL, 'coil:' + i); if (s) { mg(t('1'), t('2')); mg(t('3'), t('4')); mg(t('5'), t('6')); mg(t('13'), t('14')); } else mg(t('21'), t('22')); break;
+    case 'km3m': if (s) { mg(t('1'), t('2')); mg(t('3'), t('4')); mg(t('5'), t('6')); } break;
+    case 'rt3': [['1', '2'], ['3', '4'], ['5', '6']].forEach(([a, b], k) => add(t(a), t(b), [0.02, 0], 'rtp:' + i + ':' + k)); if (S.rtTrip[i]) mg(t('97'), t('98')); else mg(t('95'), t('96')); break;
+    case 'm3': { const z = cdiv(zw(230), [S.hum[i] > 0 ? 4 : 1, 0]); ['U', 'V', 'W'].forEach(k => add(t(k), i + '.★', z, 'wind:' + i + ':' + k)); if (hs === 'isol') add(t('U'), t('PE'), [2, 0], 'leak:' + i); break; }
+    case 'm3b': { const z = cdiv(zw(P(d).un || 230), [S.hum[i] > 0 ? 4 : 1, 0]); [['U1', 'U2'], ['V1', 'V2'], ['W1', 'W2']].forEach(([a, b], k) => add(t(a), t(b), z, 'wind:' + i + ':' + 'UVW'[k])); break; }
    }
   }
-  return e;
+  if (!meas) { if (S.touch) add(S.touch, 'REF', [NET.Rcorps, 0], 'body'); add('G.PE', 'REF', [NET.Rterre, 0], 'earth'); M.push(['G.N', 'G.N']); }
+  return { M, E };
  }
- function uf(e) { const p = {}; const f = x => { if (p[x] === undefined) p[x] = x; while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }; for (const [a, b] of e) { const ra = f(a), rb = f(b); if (ra !== rb) p[ra] = rb; } return f; }
- let F = null;
- const L = 'Q.L', N = 'Q.N', PE = 'Q.PE';
- const onL = t => F(t) === F(L), onN = t => F(t) === F(N);
- const pow2 = (a, b) => (onL(a) && onN(b)) || (onL(b) && onN(a));
+ // ---- résolution ----
+ let R = null;
+ function solveNet(net, inj) {
+  const par = {}; const f = x => { if (par[x] === undefined) par[x] = x; while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  for (const [a, b] of net.M) { const ra = f(a), rb = f(b); if (ra !== rb) par[ra] = rb; }
+  const all = new Set(['REF']); net.E.forEach(e => { all.add(e.a); all.add(e.b); }); net.M.forEach(([a, b]) => { all.add(a); all.add(b); });
+  if (!inj) ['G.L1', 'G.L2', 'G.L3'].forEach(x => all.add(x));
+  const roots = [...new Set([...all].map(f))].filter(r => r !== f('REF'));
+  const ix = Object.fromEntries(roots.map((r, k) => [r, k])), n = roots.length;
+  const Y = Array.from({ length: n }, () => Array(n).fill(C0)), I = Array(n).fill(C0);
+  for (let k = 0; k < n; k++) Y[k][k] = [1e-9, 0];
+  const stamp = (a, b, y) => { const ia = ix[f(a)], ib = ix[f(b)]; if (ia === ib) return; if (ia != null) Y[ia][ia] = cadd(Y[ia][ia], y); if (ib != null) Y[ib][ib] = cadd(Y[ib][ib], y); if (ia != null && ib != null) { Y[ia][ib] = csub(Y[ia][ib], y); Y[ib][ia] = csub(Y[ib][ia], y); } };
+  for (const e of net.E) stamp(e.a, e.b, cdiv([1, 0], e.z));
+  if (!inj) { const ys = cdiv([1, 0], NET.Zs); [['G.L1', 0], ['G.L2', -120], ['G.L3', 120]].forEach(([g, a]) => { const k = ix[f(g)]; if (k == null) return; Y[k][k] = cadd(Y[k][k], ys); I[k] = cadd(I[k], cmul(cpol(NET.E, a), ys)); }); const kn = ix[f('G.N')]; if (kn != null) { const yn = cdiv([1, 0], NET.Zn); Y[kn][kn] = cadd(Y[kn][kn], yn); I[kn] = cadd(I[kn], cmul([NET.En, 0], yn)); } }
+  else { const ka = ix[f(inj[0])], kb = ix[f(inj[1])]; if (ka != null) I[ka] = cadd(I[ka], [1, 0]); if (kb != null) I[kb] = csub(I[kb], [1, 0]); }
+  const V = csolve(Y, I);
+  const v = x => { const k = ix[f(x)]; return k == null ? C0 : V[k]; };
+  const cur = {}; for (const e of net.E) cur[e.tag] = cdiv(csub(v(e.a), v(e.b)), e.z);
+  return { v, cur, same: (a, b) => f(a) === f(b) };
+ }
+ const vd = (a, b) => cabs(csub(R.v(a), R.v(b)));
+ const devV = (i, a, b) => vd(i + '.' + a, i + '.' + b);
+ // ---- mise à l'équilibre (bobines, protections) ----
  function settle() {
-  for (let it = 0; it < 8; it++) {
-   F = uf(edges()); let ch = false;
-   for (const d of circ.dev) {
-    if (d.ty === 'km' || d.ty === 'kmi') { const en = pow2(d.id + '.A1', d.id + '.A2') ? 1 : 0; if (en !== st[d.id]) { st[d.id] = en; ch = true; } }
-    if (d.ty === 'tl') { const en = pow2(d.id + '.A1', d.id + '.A2'); if (en && !last[d.id]) { st[d.id] = st[d.id] ? 0 : 1; ch = true; } last[d.id] = en; }
+  let osc = 0, prev = '';
+  for (let it = 0; it < 14; it++) {
+   R = solveNet(build());
+   let ch = false;
+   S.pw = { ...(S.pwPrev || {}) };
+   for (const d of devs) {
+    const i = d.id;
+    if (['tl', 'km', 'kmi', 'km3', 'cjn'].includes(d.ty)) {
+     const u = (F.dev && F.dev[i] === 'coil') ? 0 : devV(i, 'A1', 'A2'), was = !!S.coil[i];
+     const on = was ? u > 0.5 * NET.E : u > 0.8 * NET.E;
+     if (on !== was) { S.coil[i] = on; ch = true; }
+     if (d.ty === 'tl') { if (on && !S.last[i]) { st[i] = st[i] ? 0 : 1; ch = true; } S.last[i] = on; }
+     else if (d.ty !== 'cjn' && (st[i] ? 1 : 0) !== (on ? 1 : 0)) { st[i] = on ? 1 : 0; ch = true; }
+    }
+    if (d.ty === 'minu' && devV(i, 'BP', 'N') > 150 && devV(i, 'L', 'N') > 150) { if (!(S.timer[i] > 0)) ch = true; S.timer[i] = P(d).T || 20; }
+    if (d.ty === 'det') { const pw = devV(i, 'L', 'N') > 150; if (pw !== !!(S.pwPrev || {})[i]) ch = true; S.pw[i] = pw; }
+    if ((d.ty === 'lamp' || d.ty === 'ce') && !S.burnt[i] && devV(i, 'L', 'N') > 290) { S.burnt[i] = true; ch = true; tlog(`${d.lab} a grillé : ${Math.round(devV(i, 'L', 'N'))} V au lieu de 230 V !`, 'ko'); }
    }
+   // protections instantanées
+   for (const d of devs) {
+    if (d.ty === 'src' || d.ty === 'src3') {
+     if (!srcOn(d)) continue; const In = P(d).In || 16;
+     const Imax = Math.max(...Object.entries(R.cur).filter(([k]) => k.startsWith('pole:' + d.id + ':')).map(([, c]) => cabs(c)), 0);
+     if (Imax > 8 * In) { S.trip[d.id] = 'cc'; ch = true; tlog(`Court-circuit ! ${d.lab} déclenche instantanément (déclencheur magnétique) : ${Math.round(Imax)} A.`, 'ko'); }
+    }
+    if (d.ty === 'qf3') for (let k = 0; k < 3; k++) { const c = R.cur['fuse:' + d.id + ':' + k]; if (c && cabs(c) > 12 * (P(d).In || 6) && !(S.fuse[d.id] || {})[k]) { S.fuse[d.id] = { ...(S.fuse[d.id] || {}), [k]: true }; ch = true; tlog(`Court-circuit ! Le fusible aM de la phase L${k + 1} (${d.lab}) a fondu : ${Math.round(cabs(c))} A.`, 'ko'); } }
+   }
+   // différentiels : somme des courants de chaque groupe
+   const grp = {};
+   for (const d of devs) if ((d.ty === 'src' || d.ty === 'src3') && srcOn(d)) { const g = gid(d); grp[g] = grp[g] || C0; for (const [k, c] of Object.entries(R.cur)) if (k.startsWith('pole:' + d.id + ':')) grp[g] = cadd(grp[g], c); }
+   const gs = Object.entries(grp).filter(([, s]) => cabs(s) > (circ.idSens || 0.03));
+   if (gs.length) {
+    const body = R.cur.body ? cabs(R.cur.body) : 0, earth = cabs(R.cur.earth || C0);
+    for (const [g, s] of gs) { S.idTrip[g] = true; ch = true;
+     const why = gs.length > 1 && earth < 0.02 ? 'le neutre d’un circuit revient par un autre circuit (neutres mélangés)' : body > 0.005 ? `un courant passe à travers le corps (${Math.round(body * 1000)} mA)` : `fuite à la terre de ${cabs(s) >= 1 ? fr(cabs(s), 1) + ' A' : Math.round(cabs(s) * 1000) + ' mA'}`;
+     tlog(`Le différentiel 30 mA (${g}) déclenche : ${why}.`, 'ko'); }
+   }
+   S.pwPrev = { ...S.pw };
+   const key = JSON.stringify([st, S.coil]);
    if (!ch) break;
+   if (key === prev) osc++; prev = key;
+   if (it === 13) { for (const d of devs) if (S.coil[d.id] !== undefined && ['km', 'kmi', 'km3'].includes(d.ty)) { tlog(`${d.lab} « bat » : sa bobine se coupe elle-même par son propre contact. Le contacteur vibre !`, 'ko'); } }
   }
-  F = uf(edges());
+  R = solveNet(build());
+ }
+ // ---- moteurs ----
+ function motor(id) {
+  const d = byId[id];
+  if (d.ty === 'mvol') { const u = devV(id, '▲', 'N') > 150, dn = devV(id, '▼', 'N') > 150; return u && dn ? 2 : u ? 1 : dn ? -1 : 0; }
+  if (d.ty === 'vmc') { const a = devV(id, 'V1', 'N') > 150, b = devV(id, 'V2', 'N') > 150; return a && b ? 3 : b ? 2 : a ? 1 : 0; }
+  return m3info(id).run;
+ }
+ function m3info(id) {
+  const d = byId[id], un = d.ty === 'm3' ? 230 : (P(d).un || 230), t = k => id + '.' + k;
+  const W = d.ty === 'm3' ? ['U', 'V', 'W'].map(k => csub(R.v(t(k)), R.v(id + '.★'))) : [['U1', 'U2'], ['V1', 'V2'], ['W1', 'W2']].map(([a, b]) => csub(R.v(t(a)), R.v(t(b))));
+  const a = cpol(1, 120), a2 = cpol(1, 240);
+  const pos = cabs(cadd(cadd(W[0], cmul(a, W[1])), cmul(a2, W[2]))) / 3, neg = cabs(cadd(cadd(W[0], cmul(a2, W[1])), cmul(a, W[2]))) / 3;
+  const avg = W.reduce((s, w) => s + cabs(w), 0) / 3;
+  let run = 0; if (avg > 40) run = pos > 2.5 * neg ? 1 : neg > 2.5 * pos ? -1 : 3;
+  return { run, ratio: avg / un, un, avg };
+ }
+ // ---- temps qui passe ----
+ function tick(dt) {
+  let ch = false;
+  for (const d of devs) {
+   const i = d.id;
+   if ((d.ty === 'minu' || d.ty === 'det') && S.timer[i] > 0) { S.timer[i] -= dt; if (S.timer[i] <= 0) { S.timer[i] = 0; ch = true; } }
+   if ((d.ty === 'src' || d.ty === 'src3') && srcOn(d)) {
+    const In = P(d).In || 16, I = Math.max(...Object.entries(R.cur).filter(([k]) => k.startsWith('pole:' + i + ':')).map(([, c]) => cabs(c)), 0);
+    S.heat[i] = I > 1.13 * In ? (S.heat[i] || 0) + dt * ((I / In) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
+    if (S.heat[i] > 3) { S.trip[i] = 'surcharge'; S.heat[i] = 0; ch = true; tlog(`Surcharge : ${d.lab} déclenche (déclencheur thermique). ${fr(I, 1)} A pour un calibre de ${In} A.`, 'ko'); }
+   }
+   if (d.ty === 'rt3' && !S.rtTrip[i]) {
+    const Ir = P(d).Ir || 3.4, I = Math.max(...[0, 1, 2].map(k => cabs(R.cur['rtp:' + i + ':' + k] || C0)));
+    S.heat[i] = I > 1.15 * Ir ? (S.heat[i] || 0) + dt * ((I / Ir) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
+    if (S.heat[i] > 2.5) { S.rtTrip[i] = true; S.heat[i] = 0; ch = true; tlog(`${d.lab} déclenche : surcharge du moteur (${fr(I, 1)} A pour un réglage de ${fr(Ir, 1)} A). Son contact 95-96 s'ouvre.`, 'ko'); }
+   }
+   if (d.ty === 'm3' || d.ty === 'm3b') { const m = m3info(i); if (m.run === 3) { if (!(S.hum[i] > 0)) { ch = true; tlog(`${d.lab} ronfle sans démarrer : il lui manque une phase. Son courant grimpe !`, 'ko'); } S.hum[i] = (S.hum[i] || 0) + dt; } else if (S.hum[i]) { S.hum[i] = 0; ch = true; } }
+  }
+  if (ch) settle(); else R = solveNet(build());
  }
  settle();
  const api = {
-  st, press,
-  fault() { if (F(L) === F(N)) return "Court-circuit entre phase et neutre : le disjoncteur déclenche !"; if (F(L) === F(PE)) return "La phase touche la terre : le différentiel déclenche !"; if (F(N) === F(PE)) return "Neutre relié à la terre en aval : le différentiel va déclencher."; return null; },
-  lit(id) { const t = ty(id); if (api.fault()) return false; if (t === 'voy') return pow2(id + '.X1', id + '.X2'); return pow2(id + '.L', id + '.N'); },
-  live(id) { const t = ty(id); return t === 'voy' ? false : (onL(id + '.L') || onL(id + '.N')); },
-  coil(id) { return !api.fault() && pow2(id + '.A1', id + '.A2'); },
-  motor(id) { if (api.fault()) return 0; const u = pow2(id + '.▲', id + '.N'), d = pow2(id + '.▼', id + '.N'); return u && d ? 2 : u ? 1 : d ? -1 : 0; },
+  st, press, S, log, circ,
+  get R() { return R; },
+  V: (a, b) => vd(a, b),
+  ohm(a, b) { const r = solveNet(build(true), [a, b]); const z = cabs(csub(r.v(a), r.v(b))); return z; },
+  lit(id) { const d = byId[id]; if (d.ty === 'voy') return devV(id, 'X1', 'X2') > 150; if (d.ty === 'lamp') return !S.burnt[id] && api.bright(id) > 0.5; if (d.ty === 'ce') return !S.burnt[id] && devV(id, 'L', 'N') > 200; return devV(id, 'L', 'N') > 200; },
+  bright(id) { const u = devV(id, 'L', 'N'); return S.burnt[id] ? 0 : (u / NET.E) ** 2; },
+  live(id) { const d = byId[id]; const ks = d.ty === 'voy' ? ['X1', 'X2'] : ['L', 'N']; return ks.some(k => cabs(R.v(id + '.' + k)) > 100); },
+  coil(id) { return !!S.coil[id]; },
+  motor, m3info,
+  cur(tag) { return cabs(R.cur[tag] || C0); },
+  srcI(id) { return Math.max(...Object.entries(R.cur).filter(([k]) => k.startsWith('pole:' + id + ':')).map(([, c]) => cabs(c)), 0); },
+  srcOn: id => srcOn(byId[id]),
+  fault() { const m = []; for (const d of devs) { if (S.trip[d.id]) m.push(`${d.lab} a déclenché (${S.trip[d.id] === 'cc' ? 'court-circuit' : 'surcharge'})`); if (d.ty === 'qf3' && S.fuse[d.id] && Object.values(S.fuse[d.id]).some(Boolean)) m.push(`Fusible fondu sur ${d.lab}`); }
+   for (const g of Object.keys(S.idTrip)) if (S.idTrip[g]) m.push(`Le différentiel ${g} a déclenché`);
+   if (m.length) { const last = [...log].reverse().find(x => x.k === 'ko'); return m.join(' · ') + (last ? ' — ' + last.m : ''); } return null; },
   set(id, v) { st[id] = v; settle(); },
-  toggle(id, k) { const t = ty(id); if (t === 'sw2') { const v = [...st[id]]; v[k || 0] = v[k || 0] ? 0 : 1; st[id] = v; } else if (t === 'inv') st[id] = (st[id] + 1) % 3; else st[id] = st[id] ? 0 : 1; settle(); },
+  toggle(id, k) { const t = byId[id].ty; if (t === 'sw2') { const v = [...st[id]]; v[k || 0] = v[k || 0] ? 0 : 1; st[id] = v; } else if (DEV[t].act === 'toggle3') st[id] = (st[id] + 1) % 3; else if (t === 'det') S.timer[id] = byId[id].p && byId[id].p.T || 20; else st[id] = st[id] ? 0 : 1; settle(); },
+  presence(id) { S.timer[id] = (byId[id].p || {}).T || 20; settle(); },
   press(id) { press[id] = 1; settle(); },
   release(id) { press[id] = 0; settle(); },
   pulse(id) { api.press(id); api.release(id); },
-  reset() { for (const d of circ.dev) { st[d.id] = d.ty === 'sw2' ? [0, 0] : 0; press[d.id] = 0; last[d.id] = false; } settle(); },
-  F: () => F,
+  tick(sec) { let t = sec; while (t > 0) { const dt = Math.min(0.25, t); tick(dt); t -= dt; } },
+  plug(id, app) { S.plug[id] = app; settle(); },
+  breaker(id) { const d = byId[id]; if (S.trip[id] || S.idTrip[gid(d)]) { delete S.trip[id]; S.idTrip[gid(d)] = false; S.man[id] = 1; tlog(`Réarmement de ${d.lab}.`); } else { S.man[id] = S.man[id] ? 0 : 1; tlog(`${d.lab} ${S.man[id] ? 'fermé (sous tension)' : 'ouvert (hors tension)'}.`); } settle(); },
+  rearm() { S.trip = {}; S.idTrip = {}; for (const d of devs) if (d.ty === 'src' || d.ty === 'src3') S.man[d.id] = 1; settle(); },
+  rtt(id) { if (S.rtTrip[id]) { S.rtTrip[id] = false; tlog(`${byId[id].lab} réarmé.`); } else { S.rtTrip[id] = true; tlog(`Essai : ${byId[id].lab} déclenché (bouton test).`); } settle(); },
+  fuseFix(id) { S.fuse[id] = {}; tlog(`Fusibles de ${byId[id].lab} remplacés.`); settle(); },
+  lampFix(id) { delete S.burnt[id]; tlog(`${byId[id].lab} remplacée.`); settle(); },
+  touch(id) {
+   const d = byId[id]; S.touch = id + '.PE'; R = solveNet(build());
+   const I = cabs(R.cur.body || C0), mA = Math.round(I * 1000), U = Math.round(cabs(R.v(id + '.PE')));
+   settle(); S.touch = null; settle();
+   const tripped = Object.values(S.idTrip).some(Boolean);
+   let msg; if (mA < 1) msg = `Tu touches la carcasse de ${d.lab} : rien, elle est à ${U} V. La terre fait son travail.`;
+   else if (mA < 10) msg = `Picotement en touchant ${d.lab} : la carcasse est à ${U} V (${mA} mA dans le corps).`;
+   else msg = `ÉLECTRISATION ! La carcasse de ${d.lab} est à ${U} V : ${mA} mA traversent ton corps. ${tripped ? 'Le différentiel 30 mA a déclenché et t’a sauvé.' : 'Rien n’a déclenché !'}`;
+   tlog(msg, mA >= 10 ? 'ko' : 'info'); return { mA, U, msg };
+  },
+  reset() { for (const k of ['trip', 'idTrip', 'fuse', 'rtTrip', 'heat', 'hum', 'timer', 'coil', 'last']) S[k] = {}; S.burnt = {}; init(); settle(); },
  };
  return api;
 }
 
-// Vérification complète : couleurs, terre, sécurité, scénario
+// ---------- vérification d'un montage ----------
+function wiresFromNets(C) { const w = []; for (const n of C.nets) { const c = n[n.length - 1], t = n.slice(0, -1); for (let i = 1; i < t.length; i++) w.push({ a: t[i - 1], b: t[i], c }); } return w; }
+function runTest(circ, wires, opts) {
+ const s = makeSim(circ, wires, opts), msgs = [];
+ const T = Object.assign(Object.create(s), { raw: s,
+  expect(id, v, m) { const fl = s.fault(); if (fl) { msgs.push(fl); return; } const l = s.lit(id); if (!!l !== !!v) { if (v && circ.dev.find(d => d.id === id).ty === 'lamp' && s.bright(id) > 0.03) msgs.push(`${circ.dev.find(d => d.id === id).lab} éclaire faiblement (${Math.round(s.bright(id) * 100)} %) : des récepteurs sont branchés en série au lieu d'être en parallèle.`); else msgs.push(m); } else if (!v && s.live(id) && circ.dev.find(d => d.id === id).ty !== 'voy') msgs.push(`${circ.dev.find(d => d.id === id).lab} est éteint(e) mais encore relié(e) à la phase : c'est la PHASE qu'il faut couper, pas le neutre.`); },
+  fail(m) { msgs.push(m); },
+ });
+ for (const k of ['set', 'press', 'release', 'pulse', 'tick', 'plug', 'presence', 'rtt']) { const o = s[k]; T[k] = (...a) => { o(...a); const fl = s.fault(); if (fl && !msgs.includes(fl)) msgs.push(fl); }; }
+ const fl0 = s.fault(); if (fl0) msgs.push(fl0);
+ if (!fl0) try { circ.test(T); } catch (e) { msgs.push('Erreur de test : ' + e.message); }
+ return [...new Set(msgs)];
+}
 function checkWiring(circ, wires) {
  const errs = [];
  if (!wires.length) return ["Aucun fil posé pour l'instant."];
- // composantes statiques (fils seulement)
  const p = {}; const f = x => { if (p[x] === undefined) p[x] = x; while (p[x] !== x) x = p[x] = p[p[x]]; return x; };
- for (const w of wires) { const a = f(w.a), b = f(w.b); if (a !== b) p[a] = b; }
- const nOf = f('Q.N'), peOf = f('Q.PE');
- let col = new Set();
+ const un = (x, y) => { const a = f(x), b = f(y); if (a !== b) p[a] = b; };
+ for (const w of wires) un(w.a, w.b);
+ for (const d of circ.dev) if (d.ty === 'wago') ['b', 'c', 'd'].forEach(k => un(d.id + '.a', d.id + '.' + k));
+ const srcs = circ.dev.filter(d => d.ty === 'src' || d.ty === 'src3');
+ const nR = new Set(srcs.map(d => f(d.id + '.N'))), peR = new Set(srcs.map(d => f(d.id + '.PE')));
+ const col = new Set();
  for (const w of wires) { const r = f(w.a);
-  if (r === nOf && w.c !== 'N') col.add("Un fil relié au neutre doit être bleu.");
-  if (r === peOf && w.c !== 'PE') col.add("Un fil relié à la terre doit être vert-jaune.");
-  if (r !== nOf && r !== peOf && (w.c === 'N' || w.c === 'PE')) col.add("Le bleu et le vert-jaune sont réservés au neutre et à la terre : pas pour la phase ou les retours.");
+  if (nR.has(r) && w.c !== 'N') col.add("Un fil relié au neutre doit être bleu.");
+  if (peR.has(r) && w.c !== 'PE') col.add("Un fil relié à la terre doit être vert-jaune.");
+  if (!nR.has(r) && !peR.has(r) && (w.c === 'N' || w.c === 'PE')) col.add("Le bleu et le vert-jaune sont réservés au neutre et à la terre : jamais pour une phase, un retour ou la commande.");
  }
  errs.push(...col);
- for (const d of circ.dev) { if (DEV[d.ty].t.includes('PE') && d.ty !== 'src' && f(d.id + '.PE') !== peOf) errs.push(`${d.lab} : la borne de terre (PE) n'est pas raccordée à la barrette de terre.`); }
- const s = makeSim(circ, wires), msgs = [];
- const tester = Object.assign({}, s, {
-  expect(id, v, m) { const fl = s.fault(); if (fl) { msgs.push(fl); return; } const l = s.lit(id); if (!!l !== !!v) msgs.push(m); else if (!v && s.live(id)) msgs.push(`${circ.dev.find(d => d.id === id).lab} éteint(e) mais encore relié(e) à la phase : c'est la PHASE qu'il faut couper, pas le neutre.`); },
-  fail(m) { msgs.push(m); },
- });
- for (const k of ['set', 'press', 'release', 'pulse']) { const o = tester[k]; tester[k] = (...a) => { o(...a); const fl = s.fault(); if (fl && !msgs.includes(fl)) msgs.push(fl); }; }
- s.reset();
- const fl0 = s.fault(); if (fl0) msgs.push(fl0);
- try { circ.test(tester); } catch (e) { msgs.push('Erreur de test : ' + e.message); }
- errs.push(...new Set(msgs));
- return errs;
+ for (const d of circ.dev) if (DEV[d.ty].t.includes('PE') && DEV[d.ty].cl1 && !peR.has(f(d.id + '.PE'))) errs.push(`${d.lab} : la borne de terre (PE) n'est pas raccordée à la barrette de terre.`);
+ errs.push(...runTest(circ, wires));
+ return [...new Set(errs)];
 }
