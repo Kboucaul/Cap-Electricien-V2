@@ -2592,7 +2592,7 @@ th {
   gap: 8px;
   margin: 6px 0 14px;
 }
-.bub {
+.msg {
   max-width: 86%;
   padding: 10px 14px;
   border-radius: 16px;
@@ -2601,34 +2601,52 @@ th {
   line-height: 1.4;
   border: 2px solid var(--ink);
 }
-.bub.c {
+.msg.c {
   align-self: flex-start;
   background: var(--paper2);
   border-bottom-left-radius: 4px;
 }
-.bub.m {
+.msg.m {
   align-self: flex-end;
   background: color-mix(in srgb, #5e35b1 18%, var(--paper2));
   border-bottom-right-radius: 4px;
 }
-.qlist {
+.dcall .dsay {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.dh {
+  font-size: 22px;
+  margin: 16px 0 8px;
+}
+.dh small {
+  display: block;
+  font-family: Nunito, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.dclues {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
-.qlist button {
-  text-align: left;
-  font:
-    700 14px Nunito,
-    sans-serif;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 2px solid var(--line2);
-  background: var(--paper2);
+.dclues button {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px dashed #5e35b1;
+  background: color-mix(in srgb, #5e35b1 8%, var(--paper));
   color: var(--ink);
-  cursor: pointer;
+  font:
+    800 14px Nunito,
+    sans-serif;
+  text-align: left;
 }
-.qlist button:active {
-  border-color: #5e35b1;
+.dclues button:active {
+  background: color-mix(in srgb, #5e35b1 25%, var(--paper));
 }
 /* --- atelier norme 3D --- */
 .iso {
@@ -3657,7 +3675,7 @@ mark {
     var(--paper2) 75%
   );
 }
-.bub {
+.bbl {
   position: absolute;
   left: 0;
   top: 0;
@@ -3685,24 +3703,24 @@ mark {
   will-change: transform;
   box-shadow: 0 3px 8px #0003;
 }
-.bub .ws {
+.bbl .ws {
   font-weight: 800;
 }
-.bub small {
+.bbl small {
   font-size: 0.85em;
   opacity: 0.9;
 }
-.bub.sel {
+.bbl.sel {
   outline: 4px solid #ffcf1a;
   outline-offset: 2px;
 }
-.bub.shake {
+.bbl.shake {
   animation: bubShake 0.4s;
 }
-.bub.hint {
+.bbl.hint {
   animation: bubHint 0.5s 3;
 }
-.bub.pop {
+.bbl.pop {
   animation: bubPop 0.42s forwards;
   pointer-events: none;
 }
@@ -3875,7 +3893,7 @@ mark {
 }
 
 /* bulle visée pendant le glissé */
-.bub.aim {
+.bbl.aim {
   outline: 3px dashed #fff;
   outline-offset: 2px;
 }
@@ -3899,6 +3917,6 @@ mark {
   stroke-linecap: round;
   filter: drop-shadow(0 0 3px #0006);
 }
-.bub {
+.bbl {
   -webkit-touch-callout: none;
 }

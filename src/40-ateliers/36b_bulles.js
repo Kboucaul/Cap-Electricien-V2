@@ -284,7 +284,7 @@ function bulPlay(opt, back, hooks = {}) {
     (n.el.style.transform = `translate(${Math.round(n.x - n.r)}px, ${Math.round(n.y - n.r)}px)`);
   const make = (g, ws) => {
     const el = document.createElement('button');
-    el.className = 'bub';
+    el.className = 'bbl';
     const n = { id: nid++, g, ws, el, x: 0, y: 0, vx: 0, vy: 0, r: r0 };
     // au clavier (Entrée / Espace) : même logique qu'un toucher
     el.onclick = e => e.detail === 0 && tap(n);
@@ -542,7 +542,7 @@ function bulPlay(opt, back, hooks = {}) {
       two = live.filter(n => n.g === g).slice(0, 2);
     if (two.length < 2) return;
     hints++;
-    $$('.bub.hint', box).forEach(x => x.classList.remove('hint'));
+    $$('.bbl.hint', box).forEach(x => x.classList.remove('hint'));
     two.forEach(n => {
       n.el.classList.remove('hint');
       void n.el.offsetWidth;

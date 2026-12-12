@@ -2609,7 +2609,7 @@ th {
   gap: 8px;
   margin: 6px 0 14px;
 }
-.bub {
+.msg {
   max-width: 86%;
   padding: 10px 14px;
   border-radius: 16px;
@@ -2618,34 +2618,52 @@ th {
   line-height: 1.4;
   border: 2px solid var(--ink);
 }
-.bub.c {
+.msg.c {
   align-self: flex-start;
   background: var(--paper2);
   border-bottom-left-radius: 4px;
 }
-.bub.m {
+.msg.m {
   align-self: flex-end;
   background: color-mix(in srgb, #5e35b1 18%, var(--paper2));
   border-bottom-right-radius: 4px;
 }
-.qlist {
+.dcall .dsay {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.dh {
+  font-size: 22px;
+  margin: 16px 0 8px;
+}
+.dh small {
+  display: block;
+  font-family: Nunito, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.dclues {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
-.qlist button {
-  text-align: left;
-  font:
-    700 14px Nunito,
-    sans-serif;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 2px solid var(--line2);
-  background: var(--paper2);
+.dclues button {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px dashed #5e35b1;
+  background: color-mix(in srgb, #5e35b1 8%, var(--paper));
   color: var(--ink);
-  cursor: pointer;
+  font:
+    800 14px Nunito,
+    sans-serif;
+  text-align: left;
 }
-.qlist button:active {
-  border-color: #5e35b1;
+.dclues button:active {
+  background: color-mix(in srgb, #5e35b1 25%, var(--paper));
 }
 /* --- atelier norme 3D --- */
 .iso {
@@ -3674,7 +3692,7 @@ mark {
     var(--paper2) 75%
   );
 }
-.bub {
+.bbl {
   position: absolute;
   left: 0;
   top: 0;
@@ -3702,24 +3720,24 @@ mark {
   will-change: transform;
   box-shadow: 0 3px 8px #0003;
 }
-.bub .ws {
+.bbl .ws {
   font-weight: 800;
 }
-.bub small {
+.bbl small {
   font-size: 0.85em;
   opacity: 0.9;
 }
-.bub.sel {
+.bbl.sel {
   outline: 4px solid #ffcf1a;
   outline-offset: 2px;
 }
-.bub.shake {
+.bbl.shake {
   animation: bubShake 0.4s;
 }
-.bub.hint {
+.bbl.hint {
   animation: bubHint 0.5s 3;
 }
-.bub.pop {
+.bbl.pop {
   animation: bubPop 0.42s forwards;
   pointer-events: none;
 }
@@ -3892,7 +3910,7 @@ mark {
 }
 
 /* bulle visée pendant le glissé */
-.bub.aim {
+.bbl.aim {
   outline: 3px dashed #fff;
   outline-offset: 2px;
 }
@@ -3916,7 +3934,7 @@ mark {
   stroke-linecap: round;
   filter: drop-shadow(0 0 3px #0006);
 }
-.bub {
+.bbl {
   -webkit-touch-callout: none;
 }
 
@@ -26240,7 +26258,7 @@ const DSC = DCASES.flatMap((c, ci) => c.calls.map((call, k) => ({ ci, k, call })
 function diagHome(back = home) {
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   app.innerHTML = `<div class="wrap" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Diagnostic express</h2><p style="margin:6px 0 0;font-weight:700">Le téléphone sonne : un client décrit ce qu'il voit, avec ses mots. Pose les bonnes questions, le moins possible, puis donne ton diagnostic. Comme un vrai dépanneur avant de prendre la route.</p>
+ <header class="mhead"><h2>Diagnostic express</h2><p style="margin:6px 0 0;font-weight:700">Le téléphone sonne : un client décrit ce qu'il voit, avec ses mots. Tu lis son problème, tu peux demander des indices (chaque question coûte des points), et tu donnes ton diagnostic avec le moins de questions possible. Comme un vrai dépanneur avant de prendre la route.</p>
  <div class="ascstats"><div><b>${st.n}</b><small>appels traités</small></div><div><b>${st.ok}</b><small>bons diagnostics</small></div><div><b>${Object.keys(st.done).length}/${DSC.length}</b><small>cas découverts</small></div></div></header>
  <div class="games" style="margin-top:16px"><button class="game big" id="go"><span class="gi">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>un appel au hasard parmi ${DSC.length} situations réelles</small></span></button></div>
  <h3 class="sec" style="font-size:24px">Par famille de pannes</h3><div class="games">${Object.entries(DFAM)
@@ -26254,6 +26272,32 @@ function diagHome(back = home) {
   $('#go').onclick = () => go(() => diagCall(null, me));
   $$('[data-f]').forEach(b => (b.onclick = () => go(() => diagCall(b.dataset.f, me))));
 }
+// Intitulés courts des questions (les « indices »)
+const DQS = {
+  quoi: "Qu'est-ce qui a sauté ?",
+  reset: 'Ça se réarme ?',
+  quand: 'À quel moment ?',
+  zone: 'Toute la maison ?',
+  appareil: 'Quels appareils ?',
+  debranch: 'Et en débranchant tout ?',
+  meteo: 'Lié à la pluie ?',
+  travaux: 'Des travaux récents ?',
+  odeur: 'Odeur, traces, chaleur ?',
+  bruit: 'Un bruit ?',
+  lumiere: 'Et les lumières ?',
+  voisins: 'Et chez les voisins ?',
+  linky: "L'écran du Linky ?",
+  heure: 'À une heure précise ?',
+  picote: 'Un picotement ?',
+  age: "L'âge de l'installation ?"
+};
+/** Étoiles selon le nombre d'indices utilisés (pour un bon diagnostic). */
+const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
+
+/**
+ * Un appel : le scénario est affiché d'emblée, chaque question est un indice qui coûte
+ * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
+ */
 function diagCall(fam, back) {
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   const pool = DSC.filter(x => !fam || DCASES[x.ci].fam === fam),
@@ -26279,61 +26323,75 @@ function diagCall(fam, back) {
   );
   const opts = shuf([c.diag, ...others.slice(0, 3).map(x => x.diag)]);
   const asked = [],
-    chat = [['c', sc.call]];
-  const MAXQ = 8;
+    MAXQ = 8;
+  let answered = false;
+
   const draw = () => {
-    app.innerHTML = `<div class="wrap player" style="--c:#5e35b1"><div class="phead"><button class="x" id="quit" aria-label="Raccrocher">${ic('x')}</button><div class="alt"><b>${esc(who[0])}</b><small>${esc(who[1])} · ${asked.length} question${asked.length > 1 ? 's' : ''}</small></div></div>
-  <div class="call">${chat.map(([w, t]) => `<div class="bub ${w}">${esc(t)}</div>`).join('')}</div>
+    const n = asked.length;
+    app.innerHTML = `<div class="wrap player" style="--c:#5e35b1">
+  <div class="phead"><button class="x" id="quit" aria-label="Raccrocher">${ic('x')}</button>
+   <div class="alt"><b>Diagnostic express</b><small>${n} indice${n > 1 ? 's' : ''} utilisé${n > 1 ? 's' : ''} · gain possible ${starsH(diagStars(n))}</small></div></div>
+  <section class="card dcall"><div class="kind">${ic('phone')} L'appel de ${esc(who[0])} · ${esc(who[1])}</div>
+   <p class="dsay">« ${esc(sc.call)} »</p></section>
+  ${n ? `<div class="call">${asked.map(k => `<div class="msg m">${esc(DQ.find(x => x[0] === k)[1])}</div><div class="msg c">${esc(ans[k])}</div>`).join('')}</div>` : ''}
   ${
-    asked.length < MAXQ
-      ? `<p class="mlab">Ta question :</p><div class="qlist">${DQ.filter(([k]) => !asked.includes(k))
-          .map(([k, q]) => `<button data-q="${k}">${esc(q)}</button>`)
-          .join('')}</div>`
-      : `<div class="fb ko">« Bon, écoutez, j'ai assez répondu ! Vous en pensez quoi ? »</div>`
+    answered
+      ? ''
+      : n < MAXQ
+        ? `<h3 class="dh">Demander un indice <small>chaque question coûte des points : 2 indices max pour 3 étoiles</small></h3>
+  <div class="dclues">${DQ.filter(([k]) => !asked.includes(k))
+    .map(([k]) => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
+    .join('')}</div>`
+        : `<div class="fb ko">« Bon, écoutez, j'ai assez répondu ! Vous en pensez quoi ? »</div>`
   }
-  <div class="acts"><button class="btn y" id="dg" ${asked.length ? '' : 'disabled'}>Donner mon diagnostic</button></div></div>`;
+  <h3 class="dh">Ton diagnostic <small>${answered ? '' : 'choisis dès que tu es sûr de toi'}</small></h3>
+  <div class="opts">${opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>
+  <div id="fb"></div></div>`;
     $('#quit').onclick = () => go(back);
     $$('[data-q]').forEach(
       b =>
         (b.onclick = () => {
-          const k = b.dataset.q;
-          asked.push(k);
-          chat.push(['m', DQ.find(x => x[0] === k)[1]], ['c', ans[k]]);
+          asked.push(b.dataset.q);
           draw();
-          scrollTo(0, document.body.scrollHeight);
+          const last = $$('.call .msg');
+          if (last.length) last[last.length - 2].scrollIntoView({ block: 'center', behavior: 'smooth' });
         })
     );
-    $('#dg').onclick = choose;
+    $$('[data-o]').forEach(b => (b.onclick = () => answer(b)));
   };
-  const choose = () => {
-    app.innerHTML = `<div class="wrap player" style="--c:#5e35b1"><div class="phead"><button class="x" id="quit">${ic('x')}</button><div class="alt"><b>Ton diagnostic</b><small>${asked.length} question${asked.length > 1 ? 's' : ''} posée${asked.length > 1 ? 's' : ''}</small></div></div>
-  <div class="card"><div class="qt">« ${esc(sc.call)} »</div><p class="mlab">Selon toi, quelle est la cause ?</p><div class="opts">${opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>
-  <details class="note" style="margin-top:12px"><summary style="font-weight:800">Revoir l'appel</summary>${chat.map(([w, t]) => `<p style="margin:6px 0"><b>${w === 'c' ? esc(who[0]) : 'Toi'} :</b> ${esc(t)}</p>`).join('')}</details></div>`;
-    $('#quit').onclick = () => go(back);
-    $$('[data-o]').forEach(
-      b =>
-        (b.onclick = () => {
-          const ok = opts[+b.dataset.o] === c.diag,
-            nu = asked.filter(k => useful.has(k)).length,
-            stars = ok ? (asked.length <= 4 ? 3 : asked.length <= 6 ? 2 : 1) : 0;
-          st.n++;
-          st.done[sc.ci + '-' + sc.k] = 1;
-          if (ok) st.ok++;
-          if (stars === 3) st.perfect++;
-          bump(ok, ok ? 10 + stars * 5 : 2);
-          save();
-          $$('[data-o]').forEach(x => {
-            x.disabled = true;
-            if (opts[+x.dataset.o] === c.diag) x.classList.add('ok');
-            else if (x === b) x.classList.add('ko');
-          });
-          $('#fb').innerHTML =
-            `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? 'Bon diagnostic ! ' + starsH(stars) : 'Raté : c’était « ' + esc(c.diag) + ' ».'}<span class="ex"><b>Pourquoi :</b> ${esc(c.why)}<br><b>Sur place :</b> ${esc(c.fix)}<br><small>${nu} question${nu > 1 ? 's' : ''} vraiment utile${nu > 1 ? 's' : ''} sur ${asked.length}.</small></span></div>
+
+  const answer = b => {
+    if (answered) return;
+    answered = true;
+    const ok = opts[+b.dataset.o] === c.diag,
+      n = asked.length,
+      nu = asked.filter(k => useful.has(k)).length,
+      stars = ok ? diagStars(n) : 0;
+    st.n++;
+    st.done[sc.ci + '-' + sc.k] = 1;
+    if (ok) st.ok++;
+    if (stars === 3) st.perfect++;
+    bump(ok, ok ? 10 + stars * 5 : 2);
+    save();
+    $$('[data-o]').forEach(x => {
+      x.disabled = true;
+      if (opts[+x.dataset.o] === c.diag) x.classList.add('ok');
+      else if (x === b) x.classList.add('ko');
+    });
+    $$('[data-q]').forEach(x => (x.disabled = true));
+    $('#fb').innerHTML =
+      `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? `Bon diagnostic avec ${n} indice${n > 1 ? 's' : ''} ! ${starsH(stars)}` : 'Raté : c’était « ' + esc(c.diag) + ' ».'}<span class="ex"><b>Pourquoi :</b> ${esc(c.why)}<br><b>Sur place :</b> ${esc(c.fix)}<br><small>Les questions qui donnaient la piste : ${[
+        ...useful
+      ]
+        .filter(k => DQS[k])
+        .map(k => '« ' + esc(DQS[k]) + ' »')
+        .join(
+          ', '
+        )}.</small>${n ? `<br><small>${nu} de tes ${n} question${n > 1 ? 's' : ''} étai${nu > 1 ? 'ent' : 't'} utile${nu > 1 ? 's' : ''}.</small>` : ''}</span></div>
    <div class="acts"><button class="btn" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`;
-          $('#fin').onclick = () => go(back);
-          $('#nx').onclick = () => go(() => diagCall(fam, back));
-        })
-    );
+    $('#fin').onclick = () => go(back);
+    $('#nx').onclick = () => go(() => diagCall(fam, back));
+    $('#fb').scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   draw();
 }
@@ -27910,7 +27968,7 @@ function bulPlay(opt, back, hooks = {}) {
     (n.el.style.transform = `translate(${Math.round(n.x - n.r)}px, ${Math.round(n.y - n.r)}px)`);
   const make = (g, ws) => {
     const el = document.createElement('button');
-    el.className = 'bub';
+    el.className = 'bbl';
     const n = { id: nid++, g, ws, el, x: 0, y: 0, vx: 0, vy: 0, r: r0 };
     // au clavier (Entrée / Espace) : même logique qu'un toucher
     el.onclick = e => e.detail === 0 && tap(n);
@@ -28168,7 +28226,7 @@ function bulPlay(opt, back, hooks = {}) {
       two = live.filter(n => n.g === g).slice(0, 2);
     if (two.length < 2) return;
     hints++;
-    $$('.bub.hint', box).forEach(x => x.classList.remove('hint'));
+    $$('.bbl.hint', box).forEach(x => x.classList.remove('hint'));
     two.forEach(n => {
       n.el.classList.remove('hint');
       void n.el.offsetWidth;
