@@ -145,6 +145,9 @@ function home() {
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
+  <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
+  <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
+  <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
@@ -185,6 +188,9 @@ function home() {
  $('#t-wire').onclick = () => go(wireList);
  $('#t-sim').onclick = () => go(simHome);
  $('#t-asc').onclick = () => go(ascHome);
+ $('#t-cwx').onclick = () => go(cwxHome);
+ $('#t-cons').onclick = () => go(consHome);
+ $('#t-devis').onclick = () => go(devis);
  $('#t-tab').onclick = () => go(tabHome);
  $('#t-sym').onclick = () => go(symView);
  $('#t-calc').onclick = () => go(() => play(genItems(MODS.flatMap(m => m.gens || []), 10), { title: "Calculs à l'infini", c: '#00838f', back: home }));
@@ -206,6 +212,9 @@ function gameList(m) {
  if (m.sim) L.splice(1, 0, ['sim', 'Simulateur de dépannage', simCount() + ' scénarios de panne', 'wrench', true]);
  if (m.atelier) L.splice(1, 0, ['tabw', 'Atelier tableau', 'compose un tableau, trouve les erreurs', 'tab', true]);
  if (m.dm) L.splice(1, 0, ['dm', 'Atelier départ moteur', 'plaque signalétique → protections', 'motor', true]);
+ if (m.cons) L.splice(1, 0, ['cons', 'Atelier consignation', 'les étapes dans le bon ordre', 'lock', true]);
+ if (m.devis) L.splice(1, 0, ['devis', 'Atelier devis', 'métré, matériel, TVA', 'euro', true]);
+ if (cwxPool([m]).length >= 6) L.push(['cwx', 'Mots croisés · 3 niveaux', cwxPool([m]).length + ' mots du module', 'cw']);
  if (m.wiring) L.push(['wire', 'Atelier de câblage', m.wiring.length + ' montages à câbler', 'plug']);
  if (m.gloss) L.push(['flash', 'Fiches mémo', m.gloss.length + ' définitions', 'cards']);
  return L;
@@ -245,6 +254,9 @@ function startGame(m, g) {
  if (g === 'wire') return wireList(back, m.wiring);
  if (g === 'sim') return simHome(back);
  if (g === 'dm') return departMoteur(back);
+ if (g === 'cons') return consHome(back);
+ if (g === 'devis') return devis(back);
+ if (g === 'cwx') return cwxHome(back, [m.id]);
  if (g === 'tabw') return tabHome(back);
  if (g === 'flash') return flashView(m, back);
 }
@@ -428,7 +440,7 @@ function buildCW(list) {
  return best;
 }
 R.cw = (it, h, done) => {
- const B = buildCW(it.w), cells = {};
+ const B = it.B || buildCW(it.w), cells = {};
  B.placed.forEach((p, wi) => { for (let i = 0; i < p.w.length; i++) { const r = p.r + (p.dir === 'v' ? i : 0), c = p.c + (p.dir === 'h' ? i : 0), k = r + ',' + c; (cells[k] || (cells[k] = { ch: p.w[i], ws: [] })).ws.push(wi); } });
  const avail = Math.min(h.clientWidth || 320, 640); const cs = Math.max(20, Math.min(38, Math.floor((avail - (B.C - 1) * 2) / B.C)));
  let cur = 0;
@@ -450,9 +462,10 @@ R.cw = (it, h, done) => {
  $$('.clues li', h).forEach(l => l.onclick = () => { cur = +l.dataset.w; const f = wcells(cur).find(k => !inp(k).value) || wcells(cur)[0]; inp(f).focus(); });
  const check = () => { let all = true; for (const k in cells) { const i = inp(k), g = i.value === cells[k].ch; i.parentNode.classList.toggle('ok', g && !!i.value); i.parentNode.classList.toggle('ko', !g && !!i.value); if (!g) all = false; }
   B.placed.forEach((p, wi) => $(`.clues li[data-w="${wi}"]`, h).classList.toggle('done', wcells(wi).every(k => inp(k).value === cells[k].ch))); return all; };
- $('#ok', h).onclick = () => { if (finished) return; if (check()) { finished = true; $$('.cwc input', h).forEach(i => i.disabled = true); done(hints <= 2, hints ? `Avec ${hints} lettre${hints > 1 ? 's' : ''} d'aide.` : 'Grille complète sans aide !'); } else toast('Il reste des cases vides ou fausses (en rouge).'); };
+ $('#ok', h).onclick = () => { if (finished) return; if (check()) { finished = true; $$('.cwc input', h).forEach(i => i.disabled = true); done(hints <= (it.maxH != null ? it.maxH : 2), hints ? `Avec ${hints} lettre${hints > 1 ? 's' : ''} d'aide.` : 'Grille complète sans aide !'); } else toast('Il reste des cases vides ou fausses (en rouge).'); };
  $('#hint', h).onclick = () => { const k = wcells(cur).find(k => inp(k).value !== cells[k].ch); if (!k) return; inp(k).value = cells[k].ch; hints++; check(); };
  $('#sol', h).onclick = () => { if (finished) return; finished = true; for (const k in cells) { inp(k).value = cells[k].ch; inp(k).disabled = true; } check(); done(false, 'Grille révélée : rejoue-la plus tard pour la réussir seul.'); };
+ if (it.give) B.placed.forEach((p, wi) => { const k = wcells(wi)[0], i = inp(k); i.value = cells[k].ch; i.disabled = true; i.parentNode.classList.add('given'); });
  hl();
 };
 // --- mots mêlés ---

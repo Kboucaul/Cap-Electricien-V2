@@ -1,5 +1,5 @@
 M({
-id: 'maths', t: "Maths et sciences pour l'électricien", ic: 'calc', col: '#00838f', ep: 'Maths-Sciences (coef 2)',
+id: 'maths', devis: true, t: "Maths et sciences pour l'électricien", ic: 'calc', col: '#00838f', ep: 'Maths-Sciences (coef 2)',
 gens: ['pct', 'regle3', 'aire', 'pytha', 'convL', 'poids', 'moy'],
 cours: `
 # 1. Les calculs de base

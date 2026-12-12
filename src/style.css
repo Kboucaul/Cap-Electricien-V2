@@ -340,3 +340,15 @@ th{background:var(--volt2);font-weight:800}
 .opt.sel{outline:3px solid var(--c,#2457c5);font-weight:800}
 .lv li{margin-bottom:8px}
 .lv small{color:var(--ink2);font-weight:700}
+/* --- mots croisés 3 niveaux, consignation --- */
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lvl{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px;border-radius:var(--r);background:var(--paper2);border:2px solid var(--line2);font:inherit;color:inherit;cursor:pointer}
+.lvl b{font-size:16px}
+.lvl small{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.lvl .cnt{font-weight:800;color:var(--c)}
+.lvl.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--paper2));box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:520px){.lvls{grid-template-columns:1fr}}
+.cwc.given input{color:var(--ink2);font-weight:700}
+.steps{margin:10px 0;padding-left:24px}
+.steps li{margin:4px 0;font-weight:700}
+.steps li::marker{color:var(--c);font-weight:800}

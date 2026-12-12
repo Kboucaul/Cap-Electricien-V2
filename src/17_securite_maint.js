@@ -1,5 +1,5 @@
 M({
-id: 'securite', t: "Sécurité électrique et habilitation", ic: 'helmet', col: '#d32f2f', ep: 'EP1 · EP2 · EP3 (et PSE)',
+id: 'securite', cons: true, t: "Sécurité électrique et habilitation", ic: 'helmet', col: '#d32f2f', ep: 'EP1 · EP2 · EP3 (et PSE)',
 gens: ['contact'],
 cours: `
 # 1. Les effets du courant sur le corps
