@@ -133,7 +133,7 @@ function home() {
    tab === 'prep'
      ? `<h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
  <div class="tools">
-  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>${ASC_TARGET} questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-search">${ic('search')}<span>Chercher dans le cours<small>un mot, une valeur, une règle : retrouve le passage</small></span></button>
   <button class="tool" id="t-bilan">${ic('chart')}<span>Mon bilan<small>régularité, modules à retravailler, examens blancs</small></span></button>
   <button class="tool" id="t-errs">${ic('err')}<span>Mes erreurs<small>${ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok).length} exercices à retravailler</small></span></button>
