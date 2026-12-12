@@ -3085,8 +3085,9 @@ th {
   cursor: pointer;
 }
 .avtabs button.on {
-  border-color: var(--ink);
+  border-color: #1d2b4f;
   background: var(--volt);
+  color: #1d2b4f;
 }
 .avcols {
   display: flex;
@@ -3324,9 +3325,11 @@ th {
   width: 22px;
   height: 22px;
 }
+/* Onglet actif : texte toujours bleu nuit sur le jaune, en clair comme en sombre */
 .htabs button.on {
   background: var(--volt);
-  box-shadow: inset 0 0 0 2px var(--ink);
+  color: #1d2b4f;
+  box-shadow: inset 0 0 0 2px #1d2b4f;
 }
 .ytacct {
   display: flex;
