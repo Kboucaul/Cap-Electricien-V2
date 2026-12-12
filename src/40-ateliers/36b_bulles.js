@@ -144,7 +144,7 @@ function bulHome(back = home) {
     d = today(),
     dd = B.daily[d];
   app.innerHTML = `<div class="wrap" style="--c:#1565c0;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead bul-h"><h2>Bulles de mots</h2><p style="margin:6px 0 0;font-weight:700">Des bulles tombent : touche deux mots qui vont ensemble pour les fusionner. Un groupe complet éclate et révèle son thème.</p>
+ <header class="mhead bul-h"><h2>Bulles de mots</h2><p style="margin:6px 0 0;font-weight:700">Des bulles tombent : relie d'un trait du doigt les mots qui vont ensemble. Un groupe complet éclate et révèle son thème.</p>
  <div class="ascstats"><div><b>${done}/${total}</b><small>niveaux</small></div><div><b>${bulStars()}</b><small>étoiles / ${total * 3}</small></div><div><b>${BUL_THEMES.length}</b><small>thèmes · ${nW} mots</small></div></div></header>
  <div class="games" style="margin-top:12px">
   <button class="game big" id="gD"><span class="gi">${ic('sun')}</span><span><b>Défi du jour${dd != null ? ' · fait ' + '★'.repeat(dd) : ''}</b><small>5 thèmes cachés, les mêmes pour tout le monde aujourd'hui</small></span></button>
@@ -156,7 +156,7 @@ function bulHome(back = home) {
    return `<button class="bworld${open ? '' : ' lock'}" data-w="${wi}" ${open ? '' : 'disabled'}><b>${wi + 1}. ${esc(W.n)}</b><span class="bar"><i style="width:${(n / BUL_PER) * 100}%"></i></span><small>${open ? `${n}/${BUL_PER} niveaux · ${bulStars(wi)} ★` : `finis 10 niveaux du monde ${wi} pour ouvrir`}</small></button>`;
  }).join('')}</div>
  <div class="games" style="margin-top:12px"><button class="game" id="gF"><span class="gi">${ic('shuffle')}</span><span><b>Partie libre</b><small>des thèmes au hasard parmi les ${BUL_THEMES.length}, à l'infini</small></span></button></div>
- <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Touche une bulle, puis une autre du même thème : elles fusionnent.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Tous les 5 niveaux : contre la montre. Niveaux 20 et 40 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
+ <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Pose le doigt sur une bulle et glisse jusqu'à une autre du même thème : elles fusionnent quand tu relâches.</li><li>Pour enchaîner tout un groupe d'un seul trait, arrête-toi un instant sur chaque bulle.</li><li>Tu peux aussi toucher une bulle, puis l'autre.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Tous les 5 niveaux : contre la montre. Niveaux 20 et 40 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-w]').forEach(b => (b.onclick = () => go(() => bulWorld(+b.dataset.w, () => bulHome(back)))));
   $('#gD').onclick = () => go(() => bulDaily(() => bulHome(back)));
