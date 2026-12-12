@@ -1,30 +1,78 @@
-# Cap Électricien V2 — Cahier de l'électricien
+# Cahier de l'apprentissage · Électricien
 
-Application de révision du CAP Électricien (un seul fichier HTML, sans serveur).
-
-## Contenu
-- `src/` : le code source, découpé par thème
-  - `00_core.js` : fonctions pour écrire les exercices (q, vf, tr, rel, cw, er, ord, tri, num)
-  - `10_…` à `19c_…` : les modules (cours, vocabulaire, exercices)
-  - `20_gens.js`, `20b_gens2.js` : générateurs de calculs et de règles
-  - `21_symboles.js` : symboles dessinés en SVG
-  - `22_cablage.js` : atelier de câblage virtuel (simulateur)
-  - `23_sim.js` : simulateur de dépannage (logements, pannes)
-  - `24_tableau.js` : atelier tableau
-  - `30_app.js` : interface, jeux, progression
-  - `style.css` : mise en page
-- `build.py` : assemble tout en un seul fichier
-- `index.html` : l'appli prête à l'emploi (c'est elle que GitHub Pages publie)
-
-## Reconstruire après modification
-    python3 build.py
-Cela régénère `index.html`, publié automatiquement par GitHub Pages à chaque push sur `main`.
+Application de révision du **CAP Électricien** : cours complets, mini-jeux, ateliers simulés, examen blanc.
+Tout tient dans **un seul fichier HTML** (`index.html`), sans serveur ni dépendance, installable sur l'écran d'accueil d'un téléphone et utilisable hors ligne.
 
 Site : https://kboucaul.github.io/Cap-Electricien-V2/
 
-## Ajouter un exercice
-Dans le module voulu, ajoute une ligne dans `ex: [ ... ]`, par exemple :
-    q("Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication"),
-    vf("Affirmation.", true, "Explication"),
-    tr("Texte avec [mot] à trouver.", ["distracteur"], ""),
+## Organisation du code
+
+```
+build.py                 assemble src/ en un seul index.html
+index.html               l'application prête à l'emploi (publiée par GitHub Pages)
+sw.js                    service worker : fonctionnement hors ligne
+manifest.webmanifest     nom, couleurs et icônes pour l'écran d'accueil
+apple-touch-icon.png, icon-192.png, icon-512.png
+.prettierrc.json         règles de mise en forme du code
+
+src/
+  00-noyau/              fonctions pour écrire le contenu : M(), q(), vf(), tr(), rel(), cw(), er(), ord(), tri(), num()
+  10-cours/              les 25 modules : cours, vocabulaire, exercices (un fichier par thème)
+  20-generateurs/        calculs générés à l'infini (GENS) et symboles normalisés en SVG
+  30-application/        socle de l'appli : état et sauvegarde, accueil, vue module, moteurs de jeux,
+                         correction expliquée, page du jour, examen blanc, fiches, avatar, icônes
+  40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
+                         simulateur de dépannage, tableaux, mots croisés, consignation, devis,
+                         diagnostic express, NF C 15-100 en 3D
+  50-modes/              Ascension (10 000 questions), Cerveau d'électricien, espace détente, lecteur YouTube
+  60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
+  99-demarrage/          premier affichage, une fois tout chargé
+  styles/style.css       toute la mise en page (papier de cahier, clair et sombre)
+```
+
+Chaque fichier commence par un en-tête qui dit ce qu'il contient.
+
+### Ordre de chargement
+
+`build.py` concatène les fichiers `.js` dans l'ordre de leur **nom** (pas de leur dossier) :
+`00_core.js`, `10_bases.js`, …, `30a_etat.js`, …, `99_boot.js`.
+Le préfixe numérique fixe donc l'ordre. Deux fichiers ne peuvent pas avoir le même nom (le build s'arrête).
+`99_boot.js` reste le dernier : il affiche l'accueil quand toutes les constantes existent.
+
+### État de l'élève
+
+Toute la progression est dans l'objet `S` (`30a_etat.js`), sauvegardé dans le `localStorage` du navigateur
+sous la clé `capelec-cahier-v1`. Une nouvelle fonction ajoute sa propre clé à `S` avec une valeur par défaut,
+pour que les anciennes sauvegardes restent valides.
+
+## Modifier l'application
+
+1. Modifie les fichiers de `src/`.
+2. Reconstruis : `python3 build.py`
+3. Mets en forme (facultatif) : `npx prettier --write "src/**/*.{js,css}"`
+4. Pousse sur `main` : GitHub Pages republie `index.html` automatiquement.
+
+### Ajouter un exercice
+
+Dans le module voulu (`src/10-cours/`), ajoute une ligne dans `ex: [ … ]` :
+
+```js
+q('Question ?', ['Bonne réponse', 'Fausse 1', 'Fausse 2', 'Fausse 3'], 'Explication'),
+vf('Affirmation.', true, 'Explication'),
+tr('Texte avec un [mot] à trouver.', [], 'Explication'),
+num('Calcul ?', 42, 'unité', null, 'Explication avec le calcul'),
+```
+
 La première réponse d'un QCM est toujours la bonne (l'ordre est mélangé à l'affichage).
+Mets toujours une explication : elle s'affiche dans la correction, avec le passage du cours retrouvé automatiquement.
+
+**L'Ascension garde toujours le même ordre** : un exercice ajouté après coup va dans
+`19e_complements.js`, qui le marque `_new` pour qu'il n'entre pas dans les 10 000 questions.
+
+## Mise en ligne
+
+Le workflow `.github/workflows/static.yml` publie le dépôt tel quel sur GitHub Pages à chaque push sur `main`.
+Sur iPhone : ouvre le site dans Safari, Partager › Sur l'écran d'accueil.
+Après une mise à jour, ferme complètement l'app et rouvre-la.
+
+Contenu basé sur le référentiel du CAP Électricien et la NF C 15-100. En cas de doute, la norme et le formateur font foi.

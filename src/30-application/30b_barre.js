@@ -1,0 +1,24 @@
+/**
+ * Barre du haut
+ *
+ * En-tête collant : mini-avatar, série de jours, XP ; toast et navigation go().
+ */
+
+function topbar() {
+  const [l, t] = level();
+  $('#stats').innerHTML =
+    `<button class="stat avmini" id="avb" aria-label="Mon avatar">${avatarSvg(S.avatar, 28)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span>`;
+  const ab = $('#avb');
+  if (ab) ab.onclick = () => go(() => avatarEditor(home));
+}
+function toast(m) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = m;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2200);
+}
+const go = f => {
+  window.scrollTo(0, 0);
+  f();
+};

@@ -1,8 +1,50 @@
-import glob, os
-d = os.path.dirname(os.path.abspath(__file__))
-css = open(os.path.join(d, 'src/style.css'), encoding='utf-8').read()
-js = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(d, 'src/*.js'))))
-html = f'''<!DOCTYPE html>
+"""
+Construit index.html : l'application complète en un seul fichier.
+
+    python3 build.py
+
+- Tous les fichiers .js de src/ (sous-dossiers compris) sont assemblés dans
+  l'ordre de leur NOM de fichier (00_…, 10_…, 30a_…, 99_…), quel que soit le
+  dossier. Le préfixe numérique fixe donc l'ordre de chargement.
+- src/styles/*.css est inséré dans la balise <style>.
+- Le résultat ne dépend d'aucun outil : pas de bundler, pas de dépendance.
+"""
+import glob
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "src")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def js_files():
+    files = glob.glob(os.path.join(SRC, "**", "*.js"), recursive=True)
+    names = [os.path.basename(f) for f in files]
+    doubles = {n for n in names if names.count(n) > 1}
+    if doubles:
+        sys.exit(f"Noms de fichiers en double (l'ordre serait ambigu) : {sorted(doubles)}")
+    return sorted(files, key=os.path.basename)
+
+
+def bundle_js():
+    parts = []
+    for f in js_files():
+        rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+        parts.append(f"// ─── {rel} ───\n{read(f)}")
+    return "\n".join(parts)
+
+
+def bundle_css():
+    files = sorted(glob.glob(os.path.join(SRC, "styles", "*.css")))
+    return "\n".join(read(f) for f in files)
+
+
+HTML = """<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -15,22 +57,32 @@ html = f'''<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffcf1a">
-<meta name="claude:search" content="Cahier de l'apprentissage pour réviser le CAP Électricien : cours courts et mini-jeux (QCM, vrai-faux, textes à trous, relier, mots croisés, mots mêlés, mot mystère, memory, trouver l'erreur, remettre dans l'ordre, trier), symboles à reconnaître et à dessiner, atelier de câblage virtuel avec simulation, calculs générés à l'infini, fiches mémo et examen blanc chronométré. Page aux couleurs d'un cahier d'écolier à lignes Seyès, jaune électrique et encre bleue.">
+<meta name="description" content="Cahier de l'apprentissage pour réviser le CAP Électricien : cours courts, mini-jeux, ateliers de câblage et de tableau simulés, diagnostic express, NF C 15-100 en 3D, Ascension de 10 000 questions et examen blanc.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-{css}
+__CSS__
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
-{js}
+__JS__
 document.getElementById('logo').onclick = () => go(home);
 </script>
 </body>
 </html>
-'''
-open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
-print(len(html))
+"""
+
+
+def main():
+    html = HTML.replace("__CSS__", bundle_css()).replace("__JS__", bundle_js())
+    out = os.path.join(ROOT, "index.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"index.html : {len(html) // 1024} Ko, {len(js_files())} fichiers JS")
+
+
+if __name__ == "__main__":
+    main()
