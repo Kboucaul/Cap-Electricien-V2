@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cahier de l'électricien</title>
+<title>Cahier de l'apprentissage · Électricien</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffcf1a">
-<meta name="claude:search" content="Application de révision du CAP Électricien façon cahier de vacances : cours courts et mini-jeux (QCM, vrai-faux, textes à trous, relier, mots croisés, mots mêlés, mot mystère, memory, trouver l'erreur, remettre dans l'ordre, trier), symboles à reconnaître et à dessiner, atelier de câblage virtuel avec simulation, calculs générés à l'infini, fiches mémo et examen blanc chronométré. Page aux couleurs d'un cahier d'écolier à lignes Seyès, jaune électrique et encre bleue.">
+<meta name="claude:search" content="Cahier de l'apprentissage pour réviser le CAP Électricien : cours courts et mini-jeux (QCM, vrai-faux, textes à trous, relier, mots croisés, mots mêlés, mot mystère, memory, trouver l'erreur, remettre dans l'ordre, trier), symboles à reconnaître et à dessiner, atelier de câblage virtuel avec simulation, calculs générés à l'infini, fiches mémo et examen blanc chronométré. Page aux couleurs d'un cahier d'écolier à lignes Seyès, jaune électrique et encre bleue.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -486,11 +486,77 @@ th{background:var(--volt2);font-weight:800}
 .eqpal button{font:800 13px Nunito,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--line2);background:var(--paper2);color:var(--ink);cursor:pointer}
 .eqpal button.on{border-color:#00838f;background:color-mix(in srgb,#00838f 18%,var(--paper2))}
 .eqpal button.done{color:var(--ok)}
+/* --- tableau visuel --- */
+.tvwrap{background:linear-gradient(#e3eaef,#cfd8dc);border:2.5px solid var(--ink);border-radius:16px;padding:6px;overflow-x:auto}
+.tvsvg{display:block;width:100%;min-width:330px;height:auto;touch-action:manipulation}
+.tvt{font:900 9.5px Nunito,sans-serif;fill:#1d2b4f}
+.tvs{font:700 8.5px Nunito,sans-serif;fill:#455a64}
+.tvlab{font:900 9px Nunito,sans-serif;fill:#0d47a1}
+.mbody{fill:#fff;stroke:#1d2b4f;stroke-width:1.3}
+.screw{fill:#cfd8dc;stroke:#607d8b;stroke-width:.8}
+.tvslot{fill:transparent;stroke:#90a4ae;stroke-width:1;stroke-dasharray:3 3}
+.tvslot.on{fill:#0d47a11a;stroke:#0d47a1;cursor:pointer}
+.tvmod{cursor:pointer}
+.tvmod.good .mbody{stroke:#2e9d3a;stroke-width:3}
+.tvmod.bad .mbody{stroke:#d32f2f;stroke-width:3.5;fill:#ffebee}
+.tvmod.warn .mbody{stroke:#e08a00;stroke-width:3}
+.tvmod.sel .mbody{stroke:#ff6f00;stroke-width:3.5;fill:#fff3e0}
+.tvmod.miss .mbody{stroke:#d32f2f;stroke-width:3.5;stroke-dasharray:4 2;fill:#ffebee}
+.tvhit{cursor:pointer}.tvhit.sel text,.tvhit.miss text,.tvhit.bad text{fill:#d32f2f;font-weight:900}.tvhit.good text{fill:#2e9d3a}
+.feed{fill:none;stroke-width:3.2;stroke-linejoin:round}
+.feed.live,.cablelive{stroke-dasharray:6 4;animation:flow .8s linear infinite}
+.glow{filter:drop-shadow(0 0 3px #ffd400)}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.tvtools{display:grid;gap:6px;margin:12px 0 10px}
+.tvrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tvrow b{min-width:78px;font-size:14px}
+.tvrow .chip{min-height:38px;padding:4px 10px;font-size:13.5px}
+.tvrow .chip.on{background:#0d47a1;color:#fff}
+.tvrow select{min-height:38px;border-radius:10px;border:2px solid var(--ink);font-weight:800;background:var(--paper)}
+.tvsp{font-weight:700;color:var(--ink2);font-size:13px;min-width:78px}
+.tvcircs{display:grid;gap:6px}
+.tvc{border:2px solid var(--line2);border-radius:12px;padding:8px 10px;background:var(--paper2)}
+.tvc.on{border-color:#0d47a1;box-shadow:0 0 0 2px #0d47a1 inset}
+.tvc.bad{border-color:var(--ko);background:var(--kobg)}.tvc.good{border-color:var(--ok)}
+.tvc em,.tvg em{font-style:normal;display:inline-block;min-width:22px;text-align:center;background:#0d47a1;color:#fff;border-radius:6px;font-weight:900;font-size:12px;padding:1px 4px;margin-right:4px}
+.tvcs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-weight:700;font-size:13px}
+.tsec{display:flex;align-items:center;gap:4px;font:800 12.5px Nunito,sans-serif;padding:5px 8px;border-radius:8px;border:2px solid var(--line2);background:var(--paper);color:var(--ink);cursor:pointer}
+.tsec i{display:block;width:14px;background:#78909c;border-radius:2px}
+.tsec.on{border-color:var(--ink);background:var(--volt2)}
+.lnk{margin-left:auto;font:900 13px Nunito,sans-serif;padding:6px 10px;border-radius:8px;border:2px solid #0d47a1;background:#e3f2fd;color:#0d47a1;cursor:pointer}
+.tvleg{display:grid;gap:8px;margin-top:10px}
+.tvg{display:grid;gap:3px;padding:8px 10px;border-left:4px solid #0d47a1;background:var(--paper2);border-radius:8px}
+.tvg span{font-size:13.5px;font-weight:600}
+.tvg .sel,.tvg .bad,.tvg .miss{color:var(--ko);font-weight:800}.tvg .good{color:var(--ok);font-weight:800}
+/* --- avatar --- */
+.cover-av{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;cursor:pointer;z-index:2}
+.cover-av svg{border-radius:50%;border:3px solid #1d2b4f;box-shadow:3px 3px 0 #1d2b4f;width:clamp(72px,20vw,104px);height:auto}
+.cover-av span{font:800 12px Nunito,sans-serif;color:#1d2b4f;background:#fffdf5;border:2px solid #1d2b4f;border-radius:8px;padding:1px 8px}
+.cover h1{max-width:calc(100% - 110px)}
+.cover .hello{font-family:"Patrick Hand",system-ui,sans-serif;font-size:22px;margin-top:2px;max-width:calc(100% - 110px)}
+.avmini{padding:0 !important;width:34px;height:34px;border-radius:50% !important;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.avmini svg{width:34px;height:auto;margin-top:6px}
+.avtop{display:flex;gap:16px;align-items:center;margin:12px 0}
+.avbig svg{border-radius:50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);width:150px;height:auto}
+.avname{display:block;margin-top:4px;font:800 16px Nunito,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);width:100%;max-width:200px;background:var(--paper);color:var(--ink)}
+.avtabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.avtabs button{font:800 14px Nunito,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--paper2);color:var(--ink);cursor:pointer}
+.avtabs button.on{border-color:var(--ink);background:var(--volt)}
+.avcols{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.avcol{width:38px;height:38px;border-radius:50%;border:3px solid var(--line2);cursor:pointer}
+.avcol.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--volt)}
+.avopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:8px}
+.avopt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:12px;border:2px solid var(--line2);background:var(--paper2);cursor:pointer;font:700 12px Nunito,sans-serif;color:var(--ink)}
+.avopt svg{border-radius:50%;width:60px;height:auto}
+.avopt.on{border-color:var(--ink);background:var(--volt2)}
+.avopt.lock{opacity:.5}
+.cover h1{font-size:clamp(26px,7vw,48px);line-height:1.05}
+.cover .hello{font-size:19px}
 
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'électricien</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
+<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
 // ===== Helpers de contenu =====
@@ -5288,16 +5354,16 @@ function tabHome(back = home) {
  const sd = S.tab || { n: 0, ok: 0, f: 0 };
  app.innerHTML = `<div class="wrap" style="--c:#0d47a1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><h2>Atelier tableau</h2><p style="margin:6px 0 0;font-weight:700">Des logements générés à l'infini : compose le tableau complet (sections, calibres, différentiels, coffret) ou débusque les erreurs d'un tableau piégé.</p><div class="prog"><span>${sd.ok} tableau${sd.ok > 1 ? 'x' : ''} réussi${sd.ok > 1 ? 's' : ''} · ${sd.f} erreur${sd.f > 1 ? 's' : ''} débusquée${sd.f > 1 ? 's' : ''}</span></div></header>
- <div class="games" style="margin-top:16px"><button class="game big" id="g1"><span class="gi">${ic('tab')}</span><span><b>Compose le tableau</b><small>cahier des charges → tableau conforme NF C 15-100</small></span></button>
- <button class="game" id="g2"><span class="gi">${ic('err')}</span><span><b>Trouve les erreurs</b><small>tableau piégé, 2 à 4 erreurs cachées</small></span></button>
+ <div class="games" style="margin-top:16px"><button class="game big" id="g1"><span class="gi">${ic('tab')}</span><span><b>Monte et raccorde le tableau</b><small>pose les modules sur les rails, câble l'AGCP, raccorde chaque départ, mets sous tension</small></span></button>
+ <button class="game" id="g2"><span class="gi">${ic('err')}</span><span><b>Trouve les erreurs sur le coffret</b><small>un vrai tableau dessiné, 2 à 4 non-conformités cachées</small></span></button>
  <button class="game" id="g4"><span class="gi">${ic('schema')}</span><span><b>Lis le tableau</b><small>schéma unifilaire : qui protège quoi ?</small></span></button>
  <button class="game" id="g5"><span class="gi">${ic('cable')}</span><span><b>Dimensionne la liaison</b><small>section, calibre et chute de tension</small></span></button>
  <button class="game" id="g6"><span class="gi">${ic('sine')}</span><span><b>Équilibre les phases</b><small>tableau triphasé : répartis L1, L2, L3</small></span></button>
  <button class="game" id="g7"><span class="gi">${ic('motor')}</span><span><b>Départ moteur</b><small>industrie : plaque → fusibles, contacteur, thermique</small></span></button>
  <button class="game" id="g3"><span class="gi">${ic('calc')}</span><span><b>Calibre des différentiels</b><small>règle de l'amont et de l'aval, à l'infini</small></span></button></div></div>`;
  $('#bk').onclick = () => go(back);
- $('#g1').onclick = () => go(() => compose(mkBrief(), () => tabHome(back)));
- $('#g2').onclick = () => go(() => hunt(() => tabHome(back)));
+ $('#g1').onclick = () => go(() => tabBuild(mkBrief(), () => tabHome(back)));
+ $('#g2').onclick = () => go(() => tabHuntVis(() => tabHome(back)));
  $('#g4').onclick = () => go(() => readTab(() => tabHome(back)));
  $('#g5').onclick = () => go(() => play(genItems(['dimSection', 'dimSection', 'chute', 'calibreDj', 'sectionChoix'], 10), { title: 'Dimensionner', c: '#0d47a1', back: () => tabHome(back) }));
  $('#g6').onclick = () => go(() => balance(() => tabHome(back)));
@@ -5422,7 +5488,7 @@ function readTab(back) {
  const step = () => {
   if (i >= Qs.length) { bump(ok === Qs.length, ok * 5); app.innerHTML = `<div class="wrap player" style="--c:#0d47a1"><div class="card res"><h2>${ok === Qs.length ? 'Lecture parfaite !' : 'Bonne lecture'}</h2><div class="big">${ok}/${Qs.length}</div></div><div class="acts"><button class="btn" id="b">Retour</button><button class="btn y" id="n">Un autre tableau</button></div></div>`; $('#b').onclick = () => go(back); $('#n').onclick = () => go(() => readTab(back)); return; }
   app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><span class="bar"><i style="width:${Math.round(i / Qs.length * 100)}%"></i></span><b>${i + 1}/${Qs.length}</b></div>
-  ${briefH(X.B)}<h3 class="sec" style="font-size:22px">Le tableau (schéma unifilaire)</h3>${tabCard(X)}<div class="card" style="margin-top:12px"><div class="kind">${ic('tab')} Lis le tableau</div><div id="ex"></div><div id="fb"></div></div></div>`;
+  ${briefH(X.B)}<h3 class="sec" style="font-size:22px">Le coffret</h3>${tabVisCard(X)}<div class="card" style="margin-top:12px"><div class="kind">${ic('tab')} Lis le tableau</div><div id="ex"></div><div id="fb"></div></div></div>`;
   $('#quit').onclick = () => go(back);
   let done = false;
   R[Qs[i].k](Qs[i], $('#ex'), (g, extra) => { if (done) return; done = true; if (g) ok++; $('#fb').innerHTML = `<div class="fb ${g ? 'ok' : 'ko'}">${g ? pick(BRAVO) : pick(OUPS)}${[extra, Qs[i].x].filter(Boolean).map(x => `<span class="ex">${esc(x)}</span>`).join('')}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`; $('#nx').onclick = () => { i++; step(); }; $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
@@ -5473,6 +5539,212 @@ function departMoteur(back) {
   const re = $('#re'); if (re) re.onclick = () => go(() => departMoteur(back));
  };
  draw();
+}
+
+// ===== Atelier tableau visuel : un vrai coffret à monter et à raccorder =====
+const TV = { SW: 23, MH: 80, X0: 26, Y0: 108, RG: 74, N: 13 };
+const secW = s => ({ '1,5': 2.2, '2,5': 3.2, '4': 4, '6': 5, '10': 6.2 }[s] || 2.5);
+const circAbbr = n => n.replace(/\(.*?\)/g, '').replace(/^Prises? /, 'Pr. ').replace(/^Éclairage /, 'Écl. ').replace(/ – plan de travail/, ' plan').trim();
+// ---------- modèle physique ----------
+// P = { agcp, rows, mods:[{k, ty:'id'|'dj'|'cjn', row, pos, w, cal, typ, circ, feed}] }
+function tvGroups(P) {
+ const ord = [...P.mods].sort((a, b) => a.row - b.row || a.pos - b.pos); let cur = null;
+ for (const m of ord) { if (m.ty === 'id') cur = m; else m.grp = cur ? cur.k : null; }
+ return ord;
+}
+function tvFree(P, row, pos, w, skip) { if (pos < 0 || pos + w > TV.N || row >= P.rows) return false; return !P.mods.some(m => m !== skip && m.row === row && pos < m.pos + m.w && m.pos < pos + w); }
+function tvFromSolution(B, L, T, rowsWanted) {
+ const P = { agcp: B.agcp, rows: 1, mods: [] }; let k = 0, row = 0, pos = 0;
+ const put = (o) => { if (pos + o.w > TV.N) { row++; pos = 0; } o.row = row; o.pos = pos; o.k = 'm' + (k++); pos += o.w; P.mods.push(o); return o; };
+ T.ids.forEach((d, j) => {
+  if (rowsWanted !== 'pack' && pos > 0) { row++; pos = 0; }
+  put({ ty: 'id', w: 2, cal: +d.cal, typ: d.ty, feed: true });
+  L.forEach((c, i) => { if (T.asg[i] !== j) return; put({ ty: 'dj', w: 1, cal: +T.sel[i][1], circ: i, sec: T.sel[i][0] }); if (c.k === 'ce') put({ ty: 'cjn', w: 1 }); });
+ });
+ P.rows = Math.max(row + 1, rowsWanted === 'pack' ? +T.rows || 1 : 1);
+ const used = P.mods.reduce((s, m) => s + m.w, 0);
+ if (rowsWanted !== 'pack' && P.rows * 13 - used < Math.ceil(P.rows * 13 * .2)) P.rows++;
+ return P;
+}
+// ---------- dessin ----------
+function tvSvg(P, L, o = {}) {
+ const { SW, MH, X0, Y0, RG, N } = TV, W = X0 * 2 + N * SW, rowY = r => Y0 + r * (MH + RG);
+ const H = rowY(P.rows) + 34, ord = tvGroups(P);
+ const st = o.st || {}, live = !!o.live, num = o.num || {};
+ let s = `<defs><linearGradient id="cu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0a868"/><stop offset="1" stop-color="#b8632b"/></linearGradient></defs>`;
+ // AGCP
+ const ax = W / 2 - 52;
+ s += `<g class="agcp"><rect x="${ax}" y="6" width="104" height="46" rx="6" fill="#eceff1" stroke="#1d2b4f" stroke-width="2"/><rect x="${ax + 8}" y="14" width="18" height="30" rx="3" fill="#455a64"/><rect x="${ax + 11}" y="17" width="12" height="11" rx="2" fill="${live ? '#2e9d3a' : '#90a4ae'}"/><text x="${ax + 32}" y="26" class="tvt">AGCP ${P.agcp} A</text><text x="${ax + 32}" y="40" class="tvs">500 mA · sélectif</text></g>`;
+ // coffret
+ s += `<rect x="6" y="64" width="${W - 12}" height="${H - 70}" rx="12" fill="#f7f9fa" stroke="#1d2b4f" stroke-width="2.5"/>`;
+ if (o.boxKey) s += `<g class="tvhit${st[o.boxKey] ? ' ' + st[o.boxKey] : ''}" data-k="${o.boxKey}"><rect x="8" y="66" width="${W - 16}" height="18" rx="6" fill="transparent"/><text x="${W / 2}" y="79" text-anchor="middle" class="tvs">Coffret ${P.rows} rangée${P.rows > 1 ? 's' : ''} × 13 modules · ${P.mods.reduce((a, m) => a + m.w, 0)} occupés${o.boxKey ? ' (touche pour le marquer)' : ''}</text></g>`;
+ else s += `<text x="${W / 2}" y="79" text-anchor="middle" class="tvs">Coffret ${P.rows} rangée${P.rows > 1 ? 's' : ''} × 13 modules · ${P.mods.reduce((a, m) => a + m.w, 0)} occupés · ${P.rows * 13 - P.mods.reduce((a, m) => a + m.w, 0)} libres</text>`;
+ for (let r = 0; r < P.rows; r++) {
+  const y = rowY(r);
+  s += `<rect x="${X0 - 8}" y="${y - 16}" width="${N * SW + 16}" height="12" rx="3" fill="#fff" stroke="#b0bec5"/>`; // porte-étiquettes
+  s += `<rect x="${X0 - 10}" y="${y + MH / 2 - 7}" width="${N * SW + 20}" height="14" fill="#b0bec5" stroke="#78909c"/>`; // rail DIN
+  for (let p = 0; p < N; p++) if (tvFree(P, r, p, 1)) s += `<rect class="tvslot${o.slots ? ' on' : ''}" data-r="${r}" data-p="${p}" x="${X0 + p * SW + 1}" y="${y + 2}" width="${SW - 2}" height="${MH - 4}" rx="3"/>`;
+ }
+ // câbles d'alimentation AGCP → ID
+ const ids = ord.filter(m => m.ty === 'id');
+ ids.forEach((m, j) => { if (!m.feed) return; const x = X0 + m.pos * SW + 6, y = rowY(m.row) + 4, lx = 14 + j * 5;
+  s += `<path d="M${ax + 40 + j * 4} 52 L${ax + 40 + j * 4} 58 L${lx} 58 L${lx} ${y - 22} L${x} ${y - 22} L${x} ${y}" class="feed${live ? ' live' : ''}" stroke="#8b4513"/><path d="M${ax + 60 + j * 4} 52 L${ax + 60 + j * 4} 60 L${lx + 2} 60 L${lx + 2} ${y - 20} L${x + 10} ${y - 20} L${x + 10} ${y}" class="feed${live ? ' live' : ''}" stroke="#1e88e5"/>`; });
+ // peignes
+ const groups = {}; ord.forEach(m => { if (m.ty !== 'id' && m.grp) (groups[m.grp] = groups[m.grp] || []).push(m); });
+ for (const id of ids) {
+  const g = groups[id.k] || []; const segs = {}; g.forEach(m => (segs[m.row] = segs[m.row] || []).push(m));
+  Object.entries(segs).forEach(([r, ms], si) => { r = +r; const y = rowY(r) + 5, x1 = Math.min(...ms.map(m => m.pos)), x2 = Math.max(...ms.map(m => m.pos + m.w));
+   s += `<rect x="${X0 + x1 * SW + 2}" y="${y - 4}" width="${(x2 - x1) * SW - 4}" height="7" rx="2" fill="url(#cu)" stroke="#7a3e14" class="${live && id.feed ? 'glow' : ''}"/>`;
+   const sx = r === id.row ? X0 + (id.pos + 2) * SW - 4 : X0 + x1 * SW + 2, sy = r === id.row ? rowY(r) + MH - 6 : rowY(r) - 26;
+   s += r === id.row ? `<path d="M${sx} ${sy} C${sx + 8} ${sy + 12} ${sx + 10} ${y + 16} ${sx + 6} ${y}" fill="none" stroke="#b8632b" stroke-width="3"/>` : `<path d="M${X0 + N * SW + 4} ${rowY(r - 1) + 5} L${X0 + N * SW + 4} ${rowY(r) - 22} L${sx} ${rowY(r) - 22} L${sx} ${y}" fill="none" stroke="#b8632b" stroke-width="3" stroke-dasharray="5 3"/>`; });
+ }
+ // modules
+ for (const m of ord) {
+  const x = X0 + m.pos * SW, y = rowY(m.row), w = m.w * SW - 2, cl = st[m.k] || '';
+  let body = `<rect x="${x + 1}" y="${y}" width="${w}" height="${MH}" rx="4" class="mbody"/>`;
+  for (let p = 0; p < m.w * 2; p++) { const sx = x + 6 + p * (w - 10) / Math.max(1, m.w * 2 - 1); body += `<circle cx="${sx}" cy="${y + 7}" r="2.4" class="screw"/><circle cx="${sx}" cy="${y + MH - 7}" r="2.4" class="screw"/>`; }
+  if (m.ty === 'id') body += `<text x="${x + w / 2 + 1}" y="${y + 24}" text-anchor="middle" class="tvt">ID ${m.cal || '?'}A</text><text x="${x + w / 2 + 1}" y="${y + 35}" text-anchor="middle" class="tvs">30 mA</text><rect x="${x + 7}" y="${y + 42}" width="${w - 22}" height="20" rx="3" fill="#1565c0"/><rect x="${x + 10}" y="${y + (live && m.feed ? 44 : 52)}" width="${w - 28}" height="8" rx="2" fill="#fff"/><rect x="${x + w - 12}" y="${y + 44}" width="9" height="9" rx="2" fill="#ffd400" stroke="#1d2b4f"/><text x="${x + w - 7.5}" y="${y + 51.5}" text-anchor="middle" style="font:900 7px Nunito">T</text><rect x="${x + 6}" y="${y + 64}" width="${w - 12}" height="10" rx="2" fill="${m.typ === 'A' || m.typ === 'F' ? '#fff3e0' : '#eceff1'}" stroke="#1d2b4f" stroke-width=".8"/><text x="${x + w / 2 + 1}" y="${y + 72}" text-anchor="middle" style="font:900 8px Nunito">type ${m.typ || '?'}</text>`;
+  if (m.ty === 'dj') body += `<text x="${x + w / 2 + 1}" y="${y + 24}" text-anchor="middle" class="tvt">C${m.cal}</text><rect x="${x + 5}" y="${y + 32}" width="${w - 8}" height="26" rx="3" fill="#263238"/><rect x="${x + 7}" y="${y + (live && m.circ != null ? 34 : 45)}" width="${w - 12}" height="11" rx="2" fill="${live && m.circ != null ? '#2e9d3a' : '#cfd8dc'}"/>`;
+  if (m.ty === 'cjn') body += `<text x="${x + w / 2 + 1}" y="${y + 24}" text-anchor="middle" class="tvt">J/N</text><circle cx="${x + w / 2 + 1}" cy="${y + 46}" r="7" fill="#fff" stroke="#1d2b4f"/><path d="M${x + w / 2 + 1} ${y + 46}L${x + w / 2 + 1} ${y + 40}" stroke="#1d2b4f" stroke-width="2.4"/><text x="${x + w / 2 + 1}" y="${y + 66}" text-anchor="middle" class="tvs">0 A I</text>`;
+  // départ de câble
+  if (m.ty === 'dj' && m.circ != null) { const sec = m.sec || '?'; body += `<path d="M${x + w / 2 + 1} ${y + MH} L${x + w / 2 + 1} ${y + MH + 24}" stroke="#78909c" stroke-width="${secW(sec) * 2}" stroke-linecap="round" class="${live ? 'cablelive' : ''}"/><text x="${x + w / 2 + 1}" y="${y + MH + 36}" text-anchor="middle" class="tvs">${esc(String(sec))}</text>`; }
+  if (m.ty === 'cjn') body += `<path d="M${x + w / 2 + 1} ${y + MH} L${x + w / 2 + 1} ${y + MH + 24}" stroke="#78909c" stroke-width="6" stroke-linecap="round"/>`;
+  // étiquette / repère
+  const lab = m.ty === 'id' ? 'ID' + (ids.indexOf(m) + 1) : m.ty === 'cjn' ? 'J/N' : m.circ != null ? (num[m.circ] || String(m.circ + 1)) : '—';
+  body += `<text x="${x + w / 2 + 1}" y="${y - 7}" text-anchor="middle" class="tvlab">${esc(lab)}</text>`;
+  s += `<g class="tvmod ${cl}" data-k="${m.k}">${body}<rect x="${x + 1}" y="${y - 16}" width="${w}" height="${MH + 16}" fill="transparent"/></g>`;
+ }
+ // bornier de terre
+ const by = rowY(P.rows) - RG + MH + 44;
+ s += `<g><rect x="${X0}" y="${by}" width="${N * SW}" height="9" rx="3" fill="url(#vj2)"/><text x="${X0 + N * SW / 2}" y="${by + 22}" text-anchor="middle" class="tvs">Bornier de terre → conducteur de terre vers le piquet</text></g>`;
+ s = s.replace('<defs>', '<defs><pattern id="vj2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#2e9d57"/><rect x="5" width="5" height="10" fill="#ffd400"/></pattern>');
+ return `<svg viewBox="0 0 ${W} ${H + 8}" class="tvsvg">${s}</svg>`;
+}
+function tvLegend(P, L, num, st = {}, keyOf) {
+ const ord = tvGroups(P), ids = ord.filter(m => m.ty === 'id');
+ return `<div class="tvleg">${ids.map((d, j) => { const ms = ord.filter(m => m.grp === d.k && m.ty === 'dj'); return `<div class="tvg"><b class="${st[d.k] || ''}">ID${j + 1} · ${d.cal || '?'} A · type ${d.typ || '?'}${d.feed ? '' : ' · NON ALIMENTÉ'}</b>${ms.map(m => `<span class="${st[m.k] || ''}">${m.circ != null ? `<em>${esc(num[m.circ] || String(m.circ + 1))}</em> C${m.cal} · ${esc(m.sec || '?')} mm² — ${esc(L[m.circ].n)}` : `<em>—</em> C${m.cal} · disjoncteur sans circuit`}</span>`).join('')}</div>`; }).join('')}</div>`;
+}
+
+// ---------- jeu 1 : monte et raccorde le tableau ----------
+function tabBuild(B, back) {
+ const L = needCircuits(B);
+ const P = { agcp: B.agcp, rows: 2, mods: [] };
+ const sec = L.map(() => '');
+ let tool = 'id', idTyp = 'A', idCal = 40, djCal = 20, link = null, res = null, kk = 0, live = false;
+ const num = Object.fromEntries(L.map((_, i) => [i, String(i + 1)]));
+ const draw = () => {
+  const st = res ? res.st : {};
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:860px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Monte le tableau</b><small>${esc(B.lab)} · AGCP ${B.agcp} A</small></div></div>
+  ${briefH(B)}
+  <div class="tvtools">
+   <div class="tvrow"><b>1. Poser</b>
+    <button class="chip ${tool === 'id' ? 'on' : ''}" data-t="id">Interrupteur différentiel</button>
+    <select id="ityp">${['AC', 'A', 'F'].map(t => `<option ${t === idTyp ? 'selected' : ''}>${t}</option>`).join('')}</select><select id="ical">${[25, 40, 63].map(c => `<option value="${c}" ${c === idCal ? 'selected' : ''}>${c} A</option>`).join('')}</select>
+   </div>
+   <div class="tvrow"><span class="tvsp"></span>${[2, 10, 16, 20, 32].map(c => `<button class="chip ${tool === 'dj' && djCal === c ? 'on' : ''}" data-dj="${c}">Disj. ${c} A</button>`).join('')}${B.ce ? `<button class="chip ${tool === 'cjn' ? 'on' : ''}" data-t="cjn">Contacteur J/N</button>` : ''}<button class="chip ${tool === 'erase' ? 'on' : ''}" data-t="erase">Retirer</button></div>
+   <div class="tvrow"><b>2. Alimenter</b><button class="chip ${tool === 'feed' ? 'on' : ''}" data-t="feed">Câbler AGCP → ID (touche un ID)</button></div>
+   <div class="tvrow"><b>Coffret</b><button class="chip" id="rm">− rangée</button><button class="chip" id="ra">+ rangée</button><span class="tvsp">${P.rows} rangée${P.rows > 1 ? 's' : ''}</span></div>
+  </div>
+  <div class="tvwrap">${tvSvg(P, L, { st, live, num, slots: ['id', 'dj', 'cjn'].includes(tool) })}</div>
+  <p class="toolhint" style="padding:6px 2px">${{ id: `Touche un emplacement libre du rail pour poser un ID ${idTyp} ${idCal} A (2 modules).`, dj: `Touche un emplacement libre pour poser un disjoncteur ${djCal} A. Les disjoncteurs placés après un ID (à sa droite, puis rangée suivante) sont sur son peigne.`, cjn: 'Pose le contacteur jour/nuit juste après le disjoncteur du chauffe-eau.', erase: 'Touche un module pour le retirer.', feed: 'Touche un interrupteur différentiel pour tirer (ou retirer) ses câbles depuis l’AGCP.', link: link != null ? `Raccorde « ${L[link].n} » : touche son disjoncteur.` : '' }[tool] || ''}</p>
+  <h3 class="sec" style="font-size:22px">3. Raccorder les ${L.length} départs</h3>
+  <div class="tvcircs">${L.map((c, i) => { const m = P.mods.find(x => x.circ === i); const e = res && res.row[i] && res.row[i].length; return `<div class="tvc ${link === i ? 'on' : ''} ${res ? (e ? 'bad' : 'good') : ''}" data-ci="${i}"><div><em>${i + 1}</em> <b>${esc(c.n)}</b></div><div class="tvcs">Câble ${['1,5', '2,5', '4', '6', '10'].map(s => `<button class="tsec ${sec[i] === s ? 'on' : ''}" data-s="${i}" data-v="${s}"><i style="height:${secW(s) * 2}px"></i>${s}</button>`).join('')}<button class="lnk" data-l="${i}">${m ? `✓ sur C${m.cal}` : 'Raccorder'}</button></div>${e ? `<small class="why">${esc(res.row[i].join(' '))}</small>` : ''}</div>`; }).join('')}</div>
+  <div id="out">${res ? outH() : ''}</div>
+  <div class="acts"><button class="btn ghost" id="sol">Voir une solution</button><button class="btn y" id="chk">${ic('bolt')} Mettre sous tension et vérifier</button></div></div>`;
+  bind();
+ };
+ const outH = () => { const nb = res.errs.length + res.row.filter(r => r.length).length;
+  return `<div class="fb ${nb ? 'ko' : 'ok'}">${nb ? `${nb} problème${nb > 1 ? 's' : ''} : le tableau n'est pas conforme.` : 'Sous tension, tout fonctionne : tableau conforme ! Bravo.'}${res.errs.length ? `<ul class="chk ex">${res.errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}${res.warns.length ? `<ul class="chk ex">${res.warns.map(e => `<li>⚠ ${esc(e)}</li>`).join('')}</ul>` : ''}</div>${!nb ? '<div class="acts"><button class="btn y" id="nxt">Un autre logement</button></div>' : ''}`; };
+ const place = (r, p) => {
+  const w = tool === 'id' ? 2 : 1; let pp = p; if (!tvFree(P, r, pp, w) && w === 2 && tvFree(P, r, p - 1, 2)) pp = p - 1;
+  if (!tvFree(P, r, pp, w)) return toast('Pas assez de place ici.');
+  const m = { k: 'u' + (kk++), row: r, pos: pp, w, ty: tool };
+  if (tool === 'id') Object.assign(m, { cal: idCal, typ: idTyp, feed: false }); if (tool === 'dj') m.cal = djCal;
+  P.mods.push(m); res = null; live = false; draw();
+ };
+ function bind() {
+  $('#quit').onclick = () => go(back);
+  $$('[data-t]').forEach(b => b.onclick = () => { tool = b.dataset.t; link = null; draw(); });
+  $$('[data-dj]').forEach(b => b.onclick = () => { tool = 'dj'; djCal = +b.dataset.dj; link = null; draw(); });
+  $('#ityp').onchange = e => { idTyp = e.target.value; tool = 'id'; draw(); };
+  $('#ical').onchange = e => { idCal = +e.target.value; tool = 'id'; draw(); };
+  $('#ra').onclick = () => { if (P.rows < 4) { P.rows++; res = null; draw(); } };
+  $('#rm').onclick = () => { if (P.rows > 1 && !P.mods.some(m => m.row === P.rows - 1)) { P.rows--; res = null; draw(); } else toast('Vide d’abord la dernière rangée.'); };
+  $$('.tvslot').forEach(r => r.onclick = () => { if (['id', 'dj', 'cjn'].includes(tool)) place(+r.dataset.r, +r.dataset.p); });
+  $$('.tvmod').forEach(g => g.onclick = () => {
+   const m = P.mods.find(x => x.k === g.dataset.k); res = null; live = false;
+   if (tool === 'erase') { P.mods.splice(P.mods.indexOf(m), 1); return draw(); }
+   if (tool === 'feed') { if (m.ty !== 'id') return toast('Les câbles de l’AGCP arrivent sur les interrupteurs différentiels.'); m.feed = !m.feed; return draw(); }
+   if (tool === 'link' && link != null) { if (m.ty !== 'dj') return toast('Raccorde le départ sur un disjoncteur.'); P.mods.forEach(x => { if (x.circ === link) delete x.circ; }); if (m.circ != null) toast(`Le circuit ${m.circ + 1} est débranché de ce disjoncteur.`); m.circ = link; m.sec = sec[link] || '?'; link = null; tool = 'dj'; return draw(); }
+   draw();
+  });
+  $$('[data-s]').forEach(b => b.onclick = () => { const i = +b.dataset.s; sec[i] = b.dataset.v; const m = P.mods.find(x => x.circ === i); if (m) m.sec = sec[i]; res = null; draw(); });
+  $$('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; if (!sec[i]) return toast('Choisis d’abord la section du câble.'); link = i; tool = 'link'; draw(); window.scrollTo({ top: $('.tvwrap').offsetTop - 80, behavior: 'smooth' }); });
+  $('#chk').onclick = check;
+  $('#sol').onclick = () => { const T = solveTab(B, L), S2 = tvFromSolution(B, L, T); P.rows = S2.rows; P.mods = S2.mods; T.sel.forEach((x, i) => sec[i] = x[0]); res = null; live = false; toast('Solution affichée : étudie-la, puis essaie un autre logement.'); draw(); };
+  const nx = $('#nxt'); if (nx) nx.onclick = () => go(() => tabBuild(mkBrief(), back));
+ }
+ const check = () => {
+  const ord = tvGroups(P), ids = ord.filter(m => m.ty === 'id'), st = {}, errs = [], warns = [];
+  const U = { ids: ids.map(d => ({ ty: d.typ, cal: d.cal })), sel: L.map((_, i) => { const m = P.mods.find(x => x.circ === i); return [sec[i] || '', m ? String(m.cal) : '']; }), asg: L.map((_, i) => { const m = P.mods.find(x => x.circ === i); return m && m.grp ? ids.findIndex(d => d.k === m.grp) : ''; }), rows: String(P.rows) };
+  const r = checkTab(B, L, U);
+  const row = r.row.map(x => [...x]);
+  L.forEach((c, i) => { const m = P.mods.find(x => x.circ === i); if (!m) { row[i] = ['Ce départ n’est raccordé à aucun disjoncteur.']; return; } if (!m.grp) row[i].push('Son disjoncteur est placé avant tout différentiel : il n’est pas protégé à 30 mA.'); st[m.k] = row[i].length ? 'bad' : 'good'; });
+  ids.forEach((d, j) => { if (!d.feed) { errs.push(`ID${j + 1} n'est pas alimenté depuis l'AGCP : tous ses circuits sont sans courant.`); st[d.k] = 'bad'; } });
+  r.errs.forEach(e => { errs.push(e); const mm = e.match(/^ID(\d+)/); if (mm && ids[+mm[1] - 1]) st[ids[+mm[1] - 1].k] = 'bad'; });
+  ids.forEach(d => { if (!st[d.k]) st[d.k] = 'good'; });
+  P.mods.filter(m => m.ty === 'dj' && m.circ == null).forEach(m => { warns.push(`Un disjoncteur ${m.cal} A n'a aucun départ (réserve inutile : retire-le).`); st[m.k] = 'warn'; });
+  if (B.ce) { const i = L.findIndex(c => c.k === 'ce'), m = P.mods.find(x => x.circ === i), cj = P.mods.find(x => x.ty === 'cjn');
+   if (!cj) errs.push('Il manque le contacteur jour/nuit du chauffe-eau.'); else if (!m || cj.row !== m.row || cj.pos !== m.pos + 1) { errs.push('Le contacteur jour/nuit doit être placé juste après le disjoncteur du chauffe-eau (il commande ce départ).'); st[cj.k] = 'bad'; } else st[cj.k] = 'good'; }
+  res = { errs, warns: [...warns, ...r.warns], row, st };
+  live = !errs.length && !row.some(x => x.length);
+  const sd = S.tab || (S.tab = { n: 0, ok: 0, f: 0 }); sd.n++; if (live) { sd.ok++; bump(true, 60); } else save();
+  draw(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'center' });
+ };
+ draw();
+}
+
+// ---------- jeu 2 : trouve les erreurs sur le coffret ----------
+function tabHuntVis(back) {
+ let B, L, T, errs;
+ for (let a = 0; a < 20; a++) {
+  B = mkBrief(); L = needCircuits(B); T = solveTab(B, L); T.sel = T.sel.map(x => [...x]); T.ids = T.ids.map(d => ({ ...d })); errs = [];
+  const n = ri(2, 4); for (const inj of shuf(INJ.filter(x => !x.soft))) { if (errs.length >= n) break; if (!inj.test(L, B)) continue; const sv = JSON.stringify([L, T]); const r = inj.f(L, T, B); if (r && !errs.some(e => e[0][0] === r[0][0] && e[0][1] === r[0][1])) errs.push(r); else { const [l2, t2] = JSON.parse(sv); L.splice(0, L.length, ...l2); Object.assign(T, t2); } }
+  if (T.rows * 13 - T.mods < Math.ceil(T.rows * 13 * .2) && !errs.some(e => e[0][0] === 'k')) errs.push([['k', 0], 'Réserve insuffisante : moins de 20 % de modules libres.']);
+  if (errs.length >= 2) break;
+ }
+ const P = tvFromSolution(B, L, T, 'pack'), ord = tvGroups(P), ids = ord.filter(m => m.ty === 'id');
+ const keyOfErr = e => e[0][0] === 'c' ? P.mods.find(m => m.circ === e[0][1]).k : e[0][0] === 'i' ? ids[e[0][1]].k : 'box';
+ const ek = errs.map(keyOfErr);
+ const picked = new Set(); let done = false, info = null;
+ const num = Object.fromEntries(L.map((_, i) => [i, String(i + 1)]));
+ const draw = () => {
+  const st = {}; picked.forEach(k => st[k] = 'sel');
+  if (done) { ek.forEach(k => st[k] = picked.has(k) ? 'good' : 'miss'); picked.forEach(k => { if (!ek.includes(k)) st[k] = 'bad'; }); }
+  app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:860px"><div class="phead"><button class="x" id="quit">${ic('x')}</button><div class="alt"><b>Trouve les erreurs</b><small>${errs.length} non-conformités cachées</small></div></div>
+  ${briefH(B)}
+  <p style="font-weight:700">Touche un module pour lire sa fiche, touche-le encore pour le marquer. Le bandeau du coffret se marque aussi (taille, réserve).</p>
+  <div class="tvwrap">${tvSvg(P, L, { st, num, boxKey: 'box' })}</div>
+  <div class="note" style="margin-top:10px;font-weight:700;min-height:44px">${info ? infoH(info) : 'Touche un module pour voir le circuit qu’il protège.'}</div>
+  ${tvLegend(P, L, num, st)}
+  <div id="out"></div>
+  <div class="acts">${done ? '<button class="btn" id="fin">Terminer</button><button class="btn y" id="re">Un autre tableau</button>' : `<button class="btn y" id="ok">Valider (${picked.size} marqué${picked.size > 1 ? 's' : ''})</button>`}</div></div>`;
+  $('#quit').onclick = () => go(back);
+  $$('[data-k]').forEach(g => g.onclick = () => { const k = g.dataset.k; if (!done && info === k) picked.has(k) ? picked.delete(k) : picked.add(k); info = k; draw(); });
+  if (done) { $('#fin').onclick = () => go(back); $('#re').onclick = () => go(() => tabHuntVis(back)); res(); }
+  else $('#ok').onclick = () => { done = true; const found = ek.filter(k => picked.has(k)).length, fp = [...picked].filter(k => !ek.includes(k)).length; const sd = S.tab || (S.tab = { n: 0, ok: 0, f: 0 }); sd.f += found; bump(found === errs.length && !fp, found * 10); draw(); };
+ };
+ const infoH = k => { if (k === 'box') return `Coffret : ${P.rows} rangée(s) de 13 = ${P.rows * 13} modules · ${T.mods} occupés · ${P.rows * 13 - T.mods} libres (il en faut 20 % au moins).` + (done && ek.includes(k) ? `<br><span style="color:var(--ko)">✗ ${esc(errs[ek.indexOf(k)][1])}</span>` : '');
+  const m = P.mods.find(x => x.k === k); let t = m.ty === 'id' ? `Interrupteur différentiel ID${ids.indexOf(m) + 1} · 30 mA · ${m.cal} A · type ${m.typ} · protège ${ord.filter(x => x.grp === m.k && x.ty === 'dj').length} circuits` : m.ty === 'cjn' ? 'Contacteur jour/nuit du chauffe-eau' : `Disjoncteur ${m.cal} A · câble ${m.sec} mm² · ${L[m.circ].n}`;
+  if (done) t += ek.includes(k) ? `<br><span style="color:var(--ko)">✗ ${esc(errs[ek.indexOf(k)][1])}</span>` : '<br><span style="color:var(--ok)">✓ Conforme.</span>';
+  else t += `<br><small style="color:var(--ink2)">${picked.has(k) ? 'Marqué (touche encore pour enlever).' : 'Touche encore pour le marquer comme non conforme.'}</small>`; return t; };
+ const res = () => { const found = ek.filter(k => picked.has(k)).length, fp = [...picked].filter(k => !ek.includes(k)).length; $('#out').innerHTML = `<div class="fb ${found === errs.length && !fp ? 'ok' : 'ko'}">${found} / ${errs.length} trouvée${found > 1 ? 's' : ''}${fp ? ` · ${fp} marqué${fp > 1 ? 's' : ''} à tort` : ''}<ul class="chk ex">${errs.map((e, i) => `<li>${picked.has(ek[i]) ? '✓' : '⚠ Manqué :'} ${esc(e[1])}</li>`).join('')}</ul></div>`; };
+ draw();
+}
+// ---------- pour « Lis le tableau » : le coffret dessiné ----------
+function tabVisCard(X) {
+ const { B, L, T, num } = X, P = tvFromSolution(B, L, T);
+ return `<div class="tvwrap">${tvSvg(P, L, { num })}</div>${tvLegend(P, L, num)}`;
 }
 
 // ===== Mode Ascension : 10 000 questions, toujours dans le même ordre =====
@@ -5782,7 +6054,8 @@ const level = () => { const l = Math.floor(Math.sqrt(S.xp / 60)) + 1; const t = 
 // ---------- Barre du haut ----------
 function topbar() {
  const [l, t] = level();
- $('#stats').innerHTML = `<span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span>`;
+ $('#stats').innerHTML = `<button class="stat avmini" id="avb" aria-label="Mon avatar">${avatarSvg(S.avatar, 28)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span>`;
+ const ab = $('#avb'); if (ab) ab.onclick = () => go(() => avatarEditor(home));
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); }
 const go = f => { window.scrollTo(0, 0); f(); };
@@ -5834,8 +6107,9 @@ function home() {
  const pro = MODS.filter(m => !['pse', 'maths', 'general'].includes(m.id)), gen = MODS.filter(m => ['pse', 'maths', 'general'].includes(m.id));
  app.innerHTML = `<div class="wrap">
  <section class="cover">
-  <svg class="bolt" viewBox="0 0 24 24" fill="#fffdf5" stroke="#1d2b4f" stroke-width="1"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-  <h1>Mon cahier de vacances<br>de l'électricien</h1>
+  <button class="cover-av" id="avc" aria-label="Mon avatar">${avatarSvg(S.avatar, 96)}<span>${S.avatar ? 'Modifier' : 'Crée ton avatar'}</span></button>
+  <h1>Mon cahier de l'apprentissage</h1>
+  <p class="hello">${S.avatar && S.avatar.nom ? `Salut ${esc(S.avatar.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
@@ -5884,6 +6158,7 @@ function home() {
  <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.</p>
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
+ $('#avc').onclick = () => go(() => avatarEditor(home));
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
  $('#flash').onclick = () => go(() => flashView());
@@ -7700,6 +7975,108 @@ function normePlace(rk, back) {
 IC.solar = '<path d="M3 20l3-10h12l3 10z"/><path d="M4.5 15h15M9 10l-1 10M15 10l1 10"/><circle cx="12" cy="4" r="2"/>';
 IC.car = '<path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/><path d="M12 8.5l-1.5 3h3L12 14"/>';
 IC.building = '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>';
+
+// ===== Mon avatar d'apprenti électricien =====
+const AV = {
+ skin: ['#ffe0c2', '#f6c9a0', '#e0a878', '#c68642', '#8d5524', '#5c3a1e'],
+ hairCol: ['#1d1d1d', '#4a2c17', '#8b5a2b', '#d4a24c', '#e8d18a', '#b5451b', '#9e9e9e', '#f2f2f2', '#2f6fd6', '#e0508a'],
+ face: [['rond', 'Ronde'], ['ovale', 'Ovale'], ['carre', 'Carrée']],
+ eyes: [['points', 'Points'], ['ronds', 'Grands'], ['rieurs', 'Rieurs'], ['clin', 'Clin d’œil']],
+ hair: [['court', 'Court'], ['rase', 'Rasé'], ['herisse', 'Hérissé'], ['meche', 'Mèche'], ['boucles', 'Bouclé'], ['afro', 'Afro'], ['long', 'Long'], ['queue', 'Queue de cheval'], ['iroquoise', 'Iroquoise'], ['chauve', 'Chauve']],
+ beard: [['aucune', 'Rien'], ['moustache', 'Moustache'], ['guidon', 'Guidon'], ['bouc', 'Bouc'], ['courte', 'Barbe courte'], ['longue', 'Barbe longue'], ['collier', 'Collier']],
+ outfit: [['bleu', 'Bleu de travail'], ['tshirt', 'T-shirt'], ['sweat', 'Sweat à capuche'], ['gilet', 'Gilet haute visibilité'], ['chemise', 'Chemise'], ['polo', 'Polo']],
+ outCol: ['#1f4e8c', '#37474f', '#c62828', '#2e7d32', '#f9a825', '#6a1b9a', '#ef6c00', '#00838f', '#fafafa', '#212121'],
+ acc: [['aucun', 'Rien', 0], ['crayon', 'Crayon à l’oreille', 0], ['lunettes', 'Lunettes de sécurité', 2], ['casquette', 'Casquette', 3], ['antibruit', 'Casque anti-bruit', 5], ['casque', 'Casque de chantier', 7], ['casqueor', 'Casque doré', 12]],
+ bg: ['#ffcf1a', '#90caf9', '#a5d6a7', '#f48fb1', '#ffab91', '#ce93d8', '#80deea', '#eeeeee'],
+};
+const AVDEF = { skin: 1, face: 'ovale', eyes: 'points', hair: 'court', hairCol: 1, beard: 'aucune', beardCol: 1, outfit: 'bleu', outCol: 0, acc: 'aucun', bg: 0, nom: '' };
+function avatarSvg(a, size = 120) {
+ a = { ...AVDEF, ...(a || {}) };
+ const sk = AV.skin[a.skin], hc = AV.hairCol[a.hairCol], bc = AV.hairCol[a.beardCol], oc = AV.outCol[a.outCol], dark = 'color-mix(in srgb,' + oc + ' 70%,#000)';
+ const fw = a.face === 'rond' ? 32 : a.face === 'carre' ? 31 : 29, fh = a.face === 'rond' ? 33 : a.face === 'carre' ? 34 : 37, cx = 60, cy = 58;
+ const head = a.face === 'carre' ? `<rect x="${cx - fw}" y="${cy - fh}" width="${fw * 2}" height="${fh * 2}" rx="18" fill="${sk}" stroke="#1d2b4f" stroke-width="2.5"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="${fw}" ry="${fh}" fill="${sk}" stroke="#1d2b4f" stroke-width="2.5"/>`;
+ let back = '', hair = '', beard = '', acc = '', body = '';
+ // cheveux arrière
+ if (a.hair === 'long') back += `<path d="M${cx - fw - 4} ${cy - 6} Q${cx - fw - 10} ${cy + 46} ${cx - fw + 4} ${cy + 56} L${cx + fw - 4} ${cy + 56} Q${cx + fw + 10} ${cy + 46} ${cx + fw + 4} ${cy - 6} Z" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.hair === 'queue') back += `<path d="M${cx + fw - 6} ${cy - 18} q22 4 16 40 q-3 12 -10 4 q4 -22 -10 -30z" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.hair === 'afro') back += `<circle cx="${cx}" cy="${cy - 10}" r="${fw + 16}" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.outfit === 'sweat') back += `<path d="M${cx - 30} ${cy + 30} Q${cx} ${cy + 50} ${cx + 30} ${cy + 30} L${cx + 26} ${cy + 46} Q${cx} ${cy + 58} ${cx - 26} ${cy + 46}Z" fill="${dark}" stroke="#1d2b4f" stroke-width="2"/>`;
+ // corps et vêtements
+ const torso = `M14 140 Q16 104 40 96 L80 96 Q104 104 106 140 Z`;
+ body += `<rect x="${cx - 10}" y="${cy + 24}" width="20" height="18" fill="${sk}" stroke="#1d2b4f" stroke-width="2"/>`;
+ const shirt = a.outfit === 'gilet' ? '#eceff1' : oc;
+ body += `<path d="${torso}" fill="${shirt}" stroke="#1d2b4f" stroke-width="2.5"/>`;
+ if (a.outfit === 'bleu') body += `<path d="M48 96 L60 112 L72 96" fill="none" stroke="#1d2b4f" stroke-width="2.5"/><path d="M42 96 L50 108 L60 112 M78 96 L70 108 L60 112" fill="${dark}" stroke="#1d2b4f" stroke-width="2"/><rect x="74" y="116" width="16" height="12" rx="2" fill="${dark}" stroke="#1d2b4f" stroke-width="1.5"/><path d="M33 112 l3 -6 l-1 5 h4 l-4 7 l1 -5z" fill="#ffd400" stroke="#1d2b4f" stroke-width=".8"/><path d="M60 112 L60 140" stroke="#1d2b4f" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ if (a.outfit === 'tshirt') body += `<path d="M48 96 Q60 108 72 96" fill="${sk}" stroke="#1d2b4f" stroke-width="2.5"/>`;
+ if (a.outfit === 'sweat') body += `<path d="M46 96 Q60 112 74 96" fill="${dark}" stroke="#1d2b4f" stroke-width="2.5"/><path d="M55 104 L54 124 M65 104 L66 124" stroke="#fafafa" stroke-width="2.2" stroke-linecap="round"/><path d="M42 126 Q60 120 78 126 L78 140 L42 140Z" fill="${dark}" stroke="#1d2b4f" stroke-width="1.5"/>`;
+ if (a.outfit === 'chemise') body += `<path d="M46 96 L56 108 L60 100 L64 108 L74 96" fill="#fff" stroke="#1d2b4f" stroke-width="2"/><path d="M60 104 L60 140" stroke="#1d2b4f" stroke-width="1.5"/>${[114, 124, 134].map(y => `<circle cx="63" cy="${y}" r="1.6" fill="#1d2b4f"/>`).join('')}`;
+ if (a.outfit === 'polo') body += `<path d="M47 96 L57 106 L60 100 L63 106 L73 96" fill="${dark}" stroke="#1d2b4f" stroke-width="2"/><path d="M60 100 L60 118" stroke="#1d2b4f" stroke-width="1.5"/><circle cx="60" cy="110" r="1.6" fill="#1d2b4f"/><circle cx="60" cy="116" r="1.6" fill="#1d2b4f"/>`;
+ if (a.outfit === 'gilet') body += `<path d="M48 96 Q60 108 72 96" fill="${sk}" stroke="#1d2b4f" stroke-width="2"/><path d="M22 140 Q24 108 44 99 L54 140Z M98 140 Q96 108 76 99 L66 140Z" fill="#c6ff00" stroke="#1d2b4f" stroke-width="2"/><path d="M26 124 L52 124 M68 124 L94 124 M27 132 L53 132 M67 132 L93 132" stroke="#cfd8dc" stroke-width="3.5"/>`;
+ // oreilles
+ const ears = `<ellipse cx="${cx - fw}" cy="${cy + 2}" rx="6" ry="8" fill="${sk}" stroke="#1d2b4f" stroke-width="2"/><ellipse cx="${cx + fw}" cy="${cy + 2}" rx="6" ry="8" fill="${sk}" stroke="#1d2b4f" stroke-width="2"/>`;
+ // visage
+ const ey = cy - 2, ex = 12;
+ let eyes = '';
+ if (a.eyes === 'points') eyes = `<circle cx="${cx - ex}" cy="${ey}" r="3.4" fill="#1d2b4f"/><circle cx="${cx + ex}" cy="${ey}" r="3.4" fill="#1d2b4f"/>`;
+ if (a.eyes === 'ronds') eyes = [cx - ex, cx + ex].map(x => `<circle cx="${x}" cy="${ey}" r="6.5" fill="#fff" stroke="#1d2b4f" stroke-width="1.8"/><circle cx="${x + 1}" cy="${ey + 1}" r="3.2" fill="#1d2b4f"/>`).join('');
+ if (a.eyes === 'rieurs') eyes = [cx - ex, cx + ex].map(x => `<path d="M${x - 5} ${ey + 1} Q${x} ${ey - 5} ${x + 5} ${ey + 1}" fill="none" stroke="#1d2b4f" stroke-width="2.8" stroke-linecap="round"/>`).join('');
+ if (a.eyes === 'clin') eyes = `<circle cx="${cx - ex}" cy="${ey}" r="3.4" fill="#1d2b4f"/><path d="M${cx + ex - 5} ${ey} L${cx + ex + 5} ${ey}" stroke="#1d2b4f" stroke-width="2.8" stroke-linecap="round"/>`;
+ const brows = `<path d="M${cx - ex - 6} ${ey - 9} Q${cx - ex} ${ey - 12} ${cx - ex + 6} ${ey - 9} M${cx + ex - 6} ${ey - 9} Q${cx + ex} ${ey - 12} ${cx + ex + 6} ${ey - 9}" fill="none" stroke="${a.hair === 'chauve' || a.hair === 'rase' ? bc : hc}" stroke-width="3" stroke-linecap="round"/>`;
+ const nose = `<path d="M${cx} ${ey + 4} Q${cx + 4} ${ey + 12} ${cx - 1} ${ey + 13}" fill="none" stroke="#1d2b4f" stroke-width="2" stroke-linecap="round"/>`;
+ const mouth = `<path d="M${cx - 9} ${ey + 20} Q${cx} ${ey + 28} ${cx + 9} ${ey + 20}" fill="#fff" stroke="#1d2b4f" stroke-width="2.2" stroke-linecap="round"/>`;
+ const cheeks = `<circle cx="${cx - 19}" cy="${ey + 13}" r="4.5" fill="#ff8a80" opacity=".35"/><circle cx="${cx + 19}" cy="${ey + 13}" r="4.5" fill="#ff8a80" opacity=".35"/>`;
+ // barbe / moustache
+ if (a.beard === 'moustache') beard = `<path d="M${cx - 13} ${ey + 18} Q${cx - 6} ${ey + 11} ${cx} ${ey + 15} Q${cx + 6} ${ey + 11} ${cx + 13} ${ey + 18} Q${cx} ${ey + 16} ${cx - 13} ${ey + 18}Z" fill="${bc}" stroke="#1d2b4f" stroke-width="1.6"/>`;
+ if (a.beard === 'guidon') beard = `<path d="M${cx - 19} ${ey + 12} Q${cx - 16} ${ey + 20} ${cx - 8} ${ey + 16} Q${cx} ${ey + 12} ${cx + 8} ${ey + 16} Q${cx + 16} ${ey + 20} ${cx + 19} ${ey + 12} Q${cx + 14} ${ey + 22} ${cx} ${ey + 18} Q${cx - 14} ${ey + 22} ${cx - 19} ${ey + 12}Z" fill="${bc}" stroke="#1d2b4f" stroke-width="1.6"/>`;
+ if (a.beard === 'bouc') beard = `<path d="M${cx - 10} ${ey + 18} Q${cx} ${ey + 13} ${cx + 10} ${ey + 18} Q${cx} ${ey + 16} ${cx - 10} ${ey + 18}Z M${cx - 7} ${ey + 28} Q${cx} ${ey + 44} ${cx + 7} ${ey + 28} Q${cx} ${ey + 31} ${cx - 7} ${ey + 28}Z" fill="${bc}" stroke="#1d2b4f" stroke-width="1.6"/>`;
+ if (a.beard === 'courte' || a.beard === 'longue' || a.beard === 'collier') { const lo = a.beard === 'longue' ? 30 : 12; beard = `<path d="M${cx - fw + 1} ${cy + 2} Q${cx - fw + 4} ${cy + fh + lo} ${cx} ${cy + fh + lo + 2} Q${cx + fw - 4} ${cy + fh + lo} ${cx + fw - 1} ${cy + 2} ${a.beard === 'collier' ? `Q${cx + fw - 6} ${cy + fh - 2} ${cx} ${cy + fh + 2} Q${cx - fw + 6} ${cy + fh - 2} ${cx - fw + 1} ${cy + 2}` : `Q${cx + 14} ${ey + 34} ${cx} ${ey + 32} Q${cx - 14} ${ey + 34} ${cx - fw + 1} ${cy + 2}`}Z" fill="${bc}" stroke="#1d2b4f" stroke-width="1.8"/>${a.beard === 'collier' ? '' : `<path d="M${cx - 12} ${ey + 18} Q${cx} ${ey + 12} ${cx + 12} ${ey + 18}" fill="none" stroke="${bc}" stroke-width="5" stroke-linecap="round"/>`}`; }
+ // cheveux avant
+ const top = cy - fh;
+ if (a.hair === 'court' || a.hair === 'long' || a.hair === 'queue') hair = `<path d="M${cx - fw - 2} ${cy - 4} Q${cx - fw - 4} ${top - 12} ${cx} ${top - 8} Q${cx + fw + 4} ${top - 12} ${cx + fw + 2} ${cy - 4} Q${cx + fw - 4} ${top + 10} ${cx + 8} ${top + 12} Q${cx - 6} ${top + 4} ${cx - fw + 6} ${top + 16} Z" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.hair === 'rase') hair = `<path d="M${cx - fw + 1} ${cy - 10} Q${cx} ${top - 10} ${cx + fw - 1} ${cy - 10} Q${cx} ${top + 4} ${cx - fw + 1} ${cy - 10}Z" fill="${hc}" opacity=".55"/>`;
+ if (a.hair === 'herisse') hair = `<path d="M${cx - fw - 1} ${cy - 6} L${cx - fw + 2} ${top - 6} L${cx - 16} ${top + 2} L${cx - 10} ${top - 14} L${cx - 2} ${top} L${cx + 4} ${top - 15} L${cx + 10} ${top + 1} L${cx + 18} ${top - 12} L${cx + 20} ${top + 4} L${cx + fw + 1} ${top - 4} L${cx + fw + 1} ${cy - 6} Q${cx} ${top + 14} ${cx - fw - 1} ${cy - 6}Z" fill="${hc}" stroke="#1d2b4f" stroke-width="2" stroke-linejoin="round"/>`;
+ if (a.hair === 'meche') hair = `<path d="M${cx - fw - 2} ${cy - 2} Q${cx - fw - 2} ${top - 10} ${cx + 4} ${top - 8} Q${cx + fw + 6} ${top - 6} ${cx + fw + 2} ${cy - 4} Q${cx + fw - 2} ${top + 10} ${cx + 14} ${top + 8} Q${cx - 6} ${top + 22} ${cx - fw + 2} ${cy + 2}Z" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.hair === 'boucles') hair = [[-24, -18], [-14, -26], [-2, -29], [10, -27], [21, -20], [27, -9], [-29, -7]].map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy - 6}" r="10" fill="${hc}" stroke="#1d2b4f" stroke-width="2"/>`).join('');
+ if (a.hair === 'afro') hair = `<path d="M${cx - fw} ${cy - 8} Q${cx} ${top + 4} ${cx + fw} ${cy - 8}" fill="none" stroke="${hc}" stroke-width="6"/>`;
+ if (a.hair === 'iroquoise') hair = `<path d="M${cx - 6} ${top + 4} L${cx - 9} ${top - 18} L${cx - 2} ${top - 8} L${cx} ${top - 24} L${cx + 3} ${top - 8} L${cx + 9} ${top - 18} L${cx + 6} ${top + 4}Z" fill="${hc}" stroke="#1d2b4f" stroke-width="2" stroke-linejoin="round"/>`;
+ // accessoires
+ if (a.acc === 'crayon') acc = `<path d="M${cx + fw - 2} ${cy - 18} L${cx + fw + 16} ${cy + 6}" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><path d="M${cx + fw + 14} ${cy + 3} L${cx + fw + 19} ${cy + 10}" stroke="#1d2b4f" stroke-width="2.5" stroke-linecap="round"/>`;
+ if (a.acc === 'lunettes') acc = `<rect x="${cx - 24}" y="${ey - 8}" width="48" height="16" rx="7" fill="#b3e5fc" fill-opacity=".55" stroke="#1d2b4f" stroke-width="2.2"/><path d="M${cx - 24} ${ey - 2} L${cx - fw} ${ey - 4} M${cx + 24} ${ey - 2} L${cx + fw} ${ey - 4}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.acc === 'casquette') acc = `<path d="M${cx - fw - 2} ${cy - 12} Q${cx} ${top - 16} ${cx + fw + 2} ${cy - 12}Z" fill="${oc}" stroke="#1d2b4f" stroke-width="2.2"/><path d="M${cx - 4} ${cy - 14} Q${cx + 30} ${cy - 22} ${cx + 44} ${cy - 10} Q${cx + 20} ${cy - 10} ${cx - 4} ${cy - 10}Z" fill="${dark}" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.acc === 'antibruit') acc = `<path d="M${cx - fw - 4} ${cy} Q${cx} ${top - 24} ${cx + fw + 4} ${cy}" fill="none" stroke="#424242" stroke-width="5"/><rect x="${cx - fw - 12}" y="${cy - 10}" width="14" height="24" rx="6" fill="#e53935" stroke="#1d2b4f" stroke-width="2"/><rect x="${cx + fw - 2}" y="${cy - 10}" width="14" height="24" rx="6" fill="#e53935" stroke="#1d2b4f" stroke-width="2"/>`;
+ if (a.acc === 'casque' || a.acc === 'casqueor') { const hcl = a.acc === 'casqueor' ? 'url(#avgold)' : '#fdd835'; acc = `<path d="M${cx - fw - 8} ${cy - 10} Q${cx - fw - 4} ${top - 22} ${cx} ${top - 22} Q${cx + fw + 4} ${top - 22} ${cx + fw + 8} ${cy - 10}Z" fill="${hcl}" stroke="#1d2b4f" stroke-width="2.4"/><rect x="${cx - fw - 12}" y="${cy - 13}" width="${(fw + 12) * 2}" height="7" rx="3.5" fill="${hcl}" stroke="#1d2b4f" stroke-width="2"/><path d="M${cx} ${top - 22} L${cx} ${cy - 13}" stroke="#1d2b4f" stroke-width="1.5" opacity=".4"/><path d="M${cx - 4} ${top - 12} l3 -6 l-1 5 h4 l-4 7 l1 -5z" fill="#1d2b4f"/>`; }
+ const hideHair = ['casque', 'casqueor', 'casquette'].includes(a.acc) && !['long', 'queue', 'afro', 'boucles'].includes(a.hair);
+ return `<svg viewBox="0 0 120 140" width="${size}" height="${size * 140 / 120}" class="avsvg"><defs><linearGradient id="avgold" x1="0" x2="1"><stop offset="0" stop-color="#fff59d"/><stop offset=".5" stop-color="#ffc107"/><stop offset="1" stop-color="#ff8f00"/></linearGradient><clipPath id="avclip"><circle cx="60" cy="70" r="70"/></clipPath></defs><g clip-path="url(#avclip)"><rect width="120" height="140" fill="${AV.bg[a.bg]}"/>${back}${body}${ears}${head}${cheeks}${brows}${eyes}${nose}${mouth}${beard}${hideHair ? '' : hair}${acc}</g></svg>`;
+}
+function avatarEditor(back = home) {
+ const a = { ...AVDEF, ...(S.avatar || {}) }; let tab = 'tete';
+ const [lv] = level();
+ const TABS = [['tete', 'Tête'], ['cheveux', 'Cheveux'], ['barbe', 'Moustache et barbe'], ['habits', 'Vêtements'], ['acc', 'Accessoires']];
+ const colRow = (key, arr) => `<div class="avcols">${arr.map((c, i) => `<button class="avcol ${a[key] === i ? 'on' : ''}" data-ck="${key}" data-cv="${i}" style="background:${c}" aria-label="couleur ${i + 1}"></button>`).join('')}</div>`;
+ const optRow = (key, arr) => `<div class="avopts">${arr.map(([v, n, need]) => { const lock = need && lv < need; return `<button class="avopt ${a[key] === v ? 'on' : ''} ${lock ? 'lock' : ''}" data-ok="${key}" data-ov="${v}" ${lock ? `data-need="${need}"` : ''}>${avatarSvg({ ...a, [key]: v }, 64)}<span>${n}${lock ? ` · niv. ${need}` : ''}</span></button>`; }).join('')}</div>`;
+ const draw = () => {
+  const panel = {
+   tete: `<p class="mlab">Couleur de peau</p>${colRow('skin', AV.skin)}<p class="mlab">Forme du visage</p>${optRow('face', AV.face)}<p class="mlab">Les yeux</p>${optRow('eyes', AV.eyes)}<p class="mlab">Le fond</p>${colRow('bg', AV.bg)}`,
+   cheveux: `<p class="mlab">Couleur</p>${colRow('hairCol', AV.hairCol)}<p class="mlab">Coupe</p>${optRow('hair', AV.hair)}`,
+   barbe: `<p class="mlab">Couleur</p>${colRow('beardCol', AV.hairCol)}<p class="mlab">Style</p>${optRow('beard', AV.beard)}`,
+   habits: `<p class="mlab">Couleur</p>${colRow('outCol', AV.outCol)}<p class="mlab">Tenue</p>${optRow('outfit', AV.outfit)}`,
+   acc: `<p class="mlab">Gagne des niveaux pour débloquer les équipements !</p>${optRow('acc', AV.acc)}`,
+  }[tab];
+  app.innerHTML = `<div class="wrap" style="--c:#1d2b4f"><button class="back" id="bk">${ic('back')} Retour</button>
+  <div class="avtop"><div class="avbig">${avatarSvg(a, 170)}</div><div><h2 style="margin:0">Mon avatar</h2><label class="mlab" style="display:block;margin-top:8px">Mon prénom<input id="nom" maxlength="20" value="${esc(a.nom || '')}" placeholder="ex. Kévin" class="avname"></label><p style="margin:6px 0 0;font-weight:700;color:var(--ink2)">Niveau ${lv} · ${S.xp} XP</p><button class="btn ghost" id="rnd" style="margin-top:8px">Au hasard</button></div></div>
+  <div class="avtabs">${TABS.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>
+  <div class="card">${panel}</div>
+  <div class="acts"><button class="btn y" id="ok">C'est moi !</button></div></div>`;
+  $('#bk').onclick = () => go(back);
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+  $$('[data-ck]').forEach(b => b.onclick = () => { a[b.dataset.ck] = +b.dataset.cv; draw(); });
+  $$('[data-ok]').forEach(b => b.onclick = () => { if (b.dataset.need) return toast(`Débloqué au niveau ${b.dataset.need} : continue à réviser !`); a[b.dataset.ok] = b.dataset.ov; draw(); });
+  $('#nom').oninput = e => a.nom = e.target.value.trim();
+  $('#rnd').onclick = () => { a.skin = ri(0, AV.skin.length - 1); a.face = pick(AV.face)[0]; a.eyes = pick(AV.eyes)[0]; a.hair = pick(AV.hair)[0]; a.hairCol = ri(0, 7); a.beard = pick(AV.beard)[0]; a.beardCol = a.hairCol; a.outfit = pick(AV.outfit)[0]; a.outCol = ri(0, AV.outCol.length - 1); a.acc = pick(AV.acc.filter(x => !x[2] || x[2] <= lv))[0]; a.bg = ri(0, AV.bg.length - 1); draw(); };
+  $('#ok').onclick = () => { S.avatar = { ...a }; save(); topbar(); toast(a.nom ? `Salut ${a.nom} !` : 'Avatar enregistré !'); go(back); };
+ };
+ draw();
+}
 
 // ===== Démarrage (après le chargement de tous les modules) =====
 topbar();

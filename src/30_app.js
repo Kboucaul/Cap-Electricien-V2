@@ -84,7 +84,8 @@ const level = () => { const l = Math.floor(Math.sqrt(S.xp / 60)) + 1; const t = 
 // ---------- Barre du haut ----------
 function topbar() {
  const [l, t] = level();
- $('#stats').innerHTML = `<span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span>`;
+ $('#stats').innerHTML = `<button class="stat avmini" id="avb" aria-label="Mon avatar">${avatarSvg(S.avatar, 28)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span>`;
+ const ab = $('#avb'); if (ab) ab.onclick = () => go(() => avatarEditor(home));
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); }
 const go = f => { window.scrollTo(0, 0); f(); };
@@ -136,8 +137,9 @@ function home() {
  const pro = MODS.filter(m => !['pse', 'maths', 'general'].includes(m.id)), gen = MODS.filter(m => ['pse', 'maths', 'general'].includes(m.id));
  app.innerHTML = `<div class="wrap">
  <section class="cover">
-  <svg class="bolt" viewBox="0 0 24 24" fill="#fffdf5" stroke="#1d2b4f" stroke-width="1"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-  <h1>Mon cahier de vacances<br>de l'électricien</h1>
+  <button class="cover-av" id="avc" aria-label="Mon avatar">${avatarSvg(S.avatar, 96)}<span>${S.avatar ? 'Modifier' : 'Crée ton avatar'}</span></button>
+  <h1>Mon cahier de l'apprentissage</h1>
+  <p class="hello">${S.avatar && S.avatar.nom ? `Salut ${esc(S.avatar.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
@@ -186,6 +188,7 @@ function home() {
  <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.</p>
  </div>`;
  $$('[data-m]').forEach(b => b.onclick = () => go(() => modView(b.dataset.m)));
+ $('#avc').onclick = () => go(() => avatarEditor(home));
  $('#daily').onclick = () => go(daily);
  $('#exam').onclick = () => go(examIntro);
  $('#flash').onclick = () => go(() => flashView());
