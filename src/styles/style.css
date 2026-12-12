@@ -4064,3 +4064,95 @@ mark {
   left: 10px;
   top: 74px;
 }
+
+/* ---------- Version découverte et déblocage ---------- */
+.pro-band {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: #1d2b4f;
+  color: #fff;
+  text-align: left;
+  box-shadow: 3px 3px 0 #ffcf1a;
+  font-family: Nunito, sans-serif;
+}
+.pro-band svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  stroke: #ffcf1a;
+}
+.pro-band b {
+  display: block;
+  font-size: 16px;
+}
+.pro-band small {
+  font-weight: 700;
+  opacity: 0.9;
+}
+.locked {
+  position: relative;
+  opacity: 0.72;
+}
+.locked .lk {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1d2b4f;
+}
+.locked .lk svg {
+  width: 13px;
+  height: 13px;
+  stroke: #ffcf1a;
+}
+.pro-h h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pro-h h2 svg {
+  width: 30px;
+  height: 30px;
+  stroke: #ffcf1a;
+}
+.pro-list {
+  margin-top: 14px;
+}
+.pro-code {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pro-code input {
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  font:
+    800 19px Nunito,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.pro-buy {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+}
+.btn.locked .lk {
+  top: -9px;
+  right: -9px;
+  border: 2px solid var(--paper);
+}

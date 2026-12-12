@@ -238,6 +238,7 @@ function home() {
     go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home }));
   });
   on('#bkf', backupFile);
+  proDecorateHome();
   on('#rsf', restoreFile);
   on('#t-search', () => go(() => searchView(home)));
   on('#t-bilan', () => go(() => bilan(home)));

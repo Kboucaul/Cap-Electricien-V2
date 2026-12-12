@@ -563,7 +563,7 @@ function ascRoute() {
 function ascChrono(back) {
   const A = ascState(),
     pool = ascData()
-      .slice(0, Math.ceil(ASC_N * 0.6))
+      .slice(0, isPro() ? Math.ceil(ASC_N * 0.6) : FREE.asc)
       .filter(x => x.k === 'qcm' || x.k === 'vf');
   const T = 60,
     t0 = Date.now();
@@ -644,6 +644,8 @@ function ascRun(start, lives, back) {
     if (p) p.onclick = () => go(() => ascRun(A.pal, true, back));
   };
   const step = () => {
+    // version découverte : la montée s'arrête après les premières questions
+    if (!isPro() && i >= FREE.asc) return go(() => proScreen(back, "la suite de l'Ascension"));
     if (i >= L.length) {
       A.best = L.length;
       save();

@@ -186,6 +186,10 @@ function wireList(back = home, only) {
   $$('[data-c]').forEach(b => (b.onclick = () => go(() => bench(b.dataset.c, me))));
   const dp = $('#dep');
   if (dp) dp.onclick = () => go(() => platine(null, me));
+  if (!isPro()) {
+    $$('[data-c]').forEach((b, i) => i >= FREE.wiring && lockBtn(b, 'tous les montages', me));
+    lockBtn(dp, 'le dépannage sur platine', me);
+  }
 }
 function platine(cid, back) {
   const ids = Object.keys(CIRCUITS).filter(id => platineFaults(id).length);

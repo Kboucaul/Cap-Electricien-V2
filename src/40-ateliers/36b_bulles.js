@@ -132,8 +132,11 @@ const bulStars = w =>
   Object.entries(bulState().done)
     .filter(([k]) => w == null || k.startsWith(w + '-'))
     .reduce((a, [, s]) => a + s, 0);
-const bulWorldOpen = w => w === 0 || bulDone(w - 1) >= 10;
-const bulLevelOpen = (w, L) => bulWorldOpen(w) && (L === 1 || bulState().done[`${w}-${L - 1}`] != null);
+const bulWorldOpen = w => w === 0 || (isPro() && bulDone(w - 1) >= 10);
+const bulLevelOpen = (w, L) =>
+  bulWorldOpen(w) &&
+  (isPro() || L <= FREE.bulLevels) &&
+  (L === 1 || bulState().done[`${w}-${L - 1}`] != null);
 
 // ---------- Accueil du jeu ----------
 function bulHome(back = home) {
@@ -159,6 +162,8 @@ function bulHome(back = home) {
  <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Pose le doigt sur une bulle et glisse jusqu'à une autre du même thème : elles fusionnent quand tu relâches.</li><li>Pour enchaîner tout un groupe d'un seul trait, arrête-toi un instant sur chaque bulle.</li><li>Tu peux aussi toucher une bulle, puis l'autre.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Tous les 5 niveaux : contre la montre. Niveaux 20 et 40 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-w]').forEach(b => (b.onclick = () => go(() => bulWorld(+b.dataset.w, () => bulHome(back)))));
+  if (!isPro())
+    $$('[data-w]').forEach(b => +b.dataset.w > 0 && lockBtn(b, 'les autres mondes', () => bulHome(back)));
   $('#gD').onclick = () => go(() => bulDaily(() => bulHome(back)));
   $('#gF').onclick = () =>
     go(() => {
@@ -185,6 +190,10 @@ function bulWorld(wi, back) {
    .join('')}</div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-l]').forEach(b => (b.onclick = () => go(() => bulPlayLevel(wi, +b.dataset.l, back))));
+  if (!isPro())
+    $$('[data-l]').forEach(
+      b => +b.dataset.l > FREE.bulLevels && lockBtn(b, 'les niveaux suivants', () => bulWorld(wi, back))
+    );
 }
 
 function bulPlayLevel(wi, L, back) {

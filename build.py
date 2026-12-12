@@ -1,7 +1,11 @@
 """
-Construit index.html : l'application complète en un seul fichier.
+Construit l'application en un seul fichier HTML, en deux versions :
 
     python3 build.py
+
+- index.html        : l'app complète (VENTE = false)
+- vente/index.html  : la version à vendre, en mode découverte avec déblocage par code
+                      (VENTE = true), avec son propre manifest pour l'écran d'accueil
 
 - Tous les fichiers .js de src/ (sous-dossiers compris) sont assemblés dans
   l'ordre de leur NOM de fichier (00_…, 10_…, 30a_…, 99_…), quel que soit le
@@ -10,6 +14,7 @@ Construit index.html : l'application complète en un seul fichier.
 - Le résultat ne dépend d'aucun outil : pas de bundler, pas de dépendance.
 """
 import glob
+import json
 import os
 import sys
 
@@ -31,8 +36,8 @@ def js_files():
     return sorted(files, key=os.path.basename)
 
 
-def bundle_js():
-    parts = []
+def bundle_js(vente):
+    parts = [f"// Version de l'app : false = complète, true = découverte + code de déblocage\nconst VENTE = {'true' if vente else 'false'};"]
     for f in js_files():
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         parts.append(f"// ─── {rel} ───\n{read(f)}")
@@ -50,8 +55,8 @@ HTML = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cahier de l'apprentissage · Électricien</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="__P__apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="__P__icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Cahier élec">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,12 +81,27 @@ document.getElementById('logo').onclick = () => go(home);
 """
 
 
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
-    html = HTML.replace("__CSS__", bundle_css()).replace("__JS__", bundle_js())
-    out = os.path.join(ROOT, "index.html")
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"index.html : {len(html) // 1024} Ko, {len(js_files())} fichiers JS")
+    css = bundle_css()
+    for vente in (False, True):
+        prefix = "../" if vente else ""
+        html = HTML.replace("__P__", prefix).replace("__CSS__", css).replace("__JS__", bundle_js(vente))
+        out = os.path.join(ROOT, "vente", "index.html") if vente else os.path.join(ROOT, "index.html")
+        write(out, html)
+        print(f"{os.path.relpath(out, ROOT)} : {len(html) // 1024} Ko")
+    # manifest de la version vente : s'installe et s'ouvre sur vente/, icônes de la racine
+    man = json.load(open(os.path.join(ROOT, "manifest.webmanifest"), encoding="utf-8"))
+    man["start_url"] = "./"
+    man["scope"] = "./"
+    man["icons"] = [{**i, "src": "../" + i["src"]} for i in man["icons"]]
+    write(os.path.join(ROOT, "vente", "manifest.webmanifest"), json.dumps(man, ensure_ascii=False, indent=2) + "\n")
+    print(f"{len(js_files())} fichiers JS")
 
 
 if __name__ == "__main__":

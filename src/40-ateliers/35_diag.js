@@ -777,6 +777,8 @@ function diagHome(back = home) {
   const me = () => diagHome(back);
   $('#go').onclick = () => go(() => diagCall(null, me));
   $$('[data-l]').forEach(b => (b.onclick = () => go(() => diagCall(null, me, +b.dataset.l))));
+  if (!isPro())
+    $$('[data-l]').forEach(b => +b.dataset.l > FREE.diagLevel && lockBtn(b, 'ce niveau de diagnostic', me));
   $$('[data-f]').forEach(b => (b.onclick = () => go(() => diagCall(b.dataset.f, me))));
 }
 // Intitulés courts des questions (les « indices »)
@@ -806,6 +808,7 @@ const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
  * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
  */
 function diagCall(fam, back, lvl = 0) {
+  if (!isPro()) lvl = FREE.diagLevel; // version découverte : niveau Facile seulement
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   const pool = DSC.filter(x => (!fam || DCASES[x.ci].fam === fam) && (!lvl || DCASES[x.ci].lvl === lvl)),
     fresh = pool.filter(x => !st.done[x.ci + '-' + x.k]);

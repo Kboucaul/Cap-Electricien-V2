@@ -4082,12 +4082,106 @@ mark {
   top: 74px;
 }
 
+/* ---------- Version découverte et déblocage ---------- */
+.pro-band {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: #1d2b4f;
+  color: #fff;
+  text-align: left;
+  box-shadow: 3px 3px 0 #ffcf1a;
+  font-family: Nunito, sans-serif;
+}
+.pro-band svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  stroke: #ffcf1a;
+}
+.pro-band b {
+  display: block;
+  font-size: 16px;
+}
+.pro-band small {
+  font-weight: 700;
+  opacity: 0.9;
+}
+.locked {
+  position: relative;
+  opacity: 0.72;
+}
+.locked .lk {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1d2b4f;
+}
+.locked .lk svg {
+  width: 13px;
+  height: 13px;
+  stroke: #ffcf1a;
+}
+.pro-h h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pro-h h2 svg {
+  width: 30px;
+  height: 30px;
+  stroke: #ffcf1a;
+}
+.pro-list {
+  margin-top: 14px;
+}
+.pro-code {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pro-code input {
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  font:
+    800 19px Nunito,
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.pro-buy {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+}
+.btn.locked .lk {
+  top: -9px;
+  right: -9px;
+  border: 2px solid var(--paper);
+}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
+// Version de l'app : false = complète, true = découverte + code de déblocage
+const VENTE = false;
 // ─── src/00-noyau/00_core.js ───
 /**
  * Fonctions de contenu
@@ -20544,7 +20638,7 @@ function ascRoute() {
 function ascChrono(back) {
   const A = ascState(),
     pool = ascData()
-      .slice(0, Math.ceil(ASC_N * 0.6))
+      .slice(0, isPro() ? Math.ceil(ASC_N * 0.6) : FREE.asc)
       .filter(x => x.k === 'qcm' || x.k === 'vf');
   const T = 60,
     t0 = Date.now();
@@ -20625,6 +20719,8 @@ function ascRun(start, lives, back) {
     if (p) p.onclick = () => go(() => ascRun(A.pal, true, back));
   };
   const step = () => {
+    // version découverte : la montée s'arrête après les premières questions
+    if (!isPro() && i >= FREE.asc) return go(() => proScreen(back, "la suite de l'Ascension"));
     if (i >= L.length) {
       A.best = L.length;
       save();
@@ -21263,6 +21359,7 @@ function home() {
     go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home }));
   });
   on('#bkf', backupFile);
+  proDecorateHome();
   on('#rsf', restoreFile);
   on('#t-search', () => go(() => searchView(home)));
   on('#t-bilan', () => go(() => bilan(home)));
@@ -24899,6 +24996,10 @@ function wireList(back = home, only) {
   $$('[data-c]').forEach(b => (b.onclick = () => go(() => bench(b.dataset.c, me))));
   const dp = $('#dep');
   if (dp) dp.onclick = () => go(() => platine(null, me));
+  if (!isPro()) {
+    $$('[data-c]').forEach((b, i) => i >= FREE.wiring && lockBtn(b, 'tous les montages', me));
+    lockBtn(dp, 'le dépannage sur platine', me);
+  }
 }
 function platine(cid, back) {
   const ids = Object.keys(CIRCUITS).filter(id => platineFaults(id).length);
@@ -26420,6 +26521,8 @@ function diagHome(back = home) {
   const me = () => diagHome(back);
   $('#go').onclick = () => go(() => diagCall(null, me));
   $$('[data-l]').forEach(b => (b.onclick = () => go(() => diagCall(null, me, +b.dataset.l))));
+  if (!isPro())
+    $$('[data-l]').forEach(b => +b.dataset.l > FREE.diagLevel && lockBtn(b, 'ce niveau de diagnostic', me));
   $$('[data-f]').forEach(b => (b.onclick = () => go(() => diagCall(b.dataset.f, me))));
 }
 // Intitulés courts des questions (les « indices »)
@@ -26449,6 +26552,7 @@ const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
  * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
  */
 function diagCall(fam, back, lvl = 0) {
+  if (!isPro()) lvl = FREE.diagLevel; // version découverte : niveau Facile seulement
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   const pool = DSC.filter(x => (!fam || DCASES[x.ci].fam === fam) && (!lvl || DCASES[x.ci].lvl === lvl)),
     fresh = pool.filter(x => !st.done[x.ci + '-' + x.k]);
@@ -30980,8 +31084,11 @@ const bulStars = w =>
   Object.entries(bulState().done)
     .filter(([k]) => w == null || k.startsWith(w + '-'))
     .reduce((a, [, s]) => a + s, 0);
-const bulWorldOpen = w => w === 0 || bulDone(w - 1) >= 10;
-const bulLevelOpen = (w, L) => bulWorldOpen(w) && (L === 1 || bulState().done[`${w}-${L - 1}`] != null);
+const bulWorldOpen = w => w === 0 || (isPro() && bulDone(w - 1) >= 10);
+const bulLevelOpen = (w, L) =>
+  bulWorldOpen(w) &&
+  (isPro() || L <= FREE.bulLevels) &&
+  (L === 1 || bulState().done[`${w}-${L - 1}`] != null);
 
 // ---------- Accueil du jeu ----------
 function bulHome(back = home) {
@@ -31007,6 +31114,8 @@ function bulHome(back = home) {
  <div class="note" style="margin-top:12px"><b>Comment jouer</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li>Pose le doigt sur une bulle et glisse jusqu'à une autre du même thème : elles fusionnent quand tu relâches.</li><li>Pour enchaîner tout un groupe d'un seul trait, arrête-toi un instant sur chaque bulle.</li><li>Tu peux aussi toucher une bulle, puis l'autre.</li><li>Une erreur coûte un cœur ; à 0 cœur, le niveau est perdu.</li><li>Tous les 5 niveaux : contre la montre. Niveaux 20 et 40 : le boss, avec des thèmes pièges et 3 cœurs.</li><li>Un monde s'ouvre quand tu as fini 10 niveaux du précédent.</li></ul></div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-w]').forEach(b => (b.onclick = () => go(() => bulWorld(+b.dataset.w, () => bulHome(back)))));
+  if (!isPro())
+    $$('[data-w]').forEach(b => +b.dataset.w > 0 && lockBtn(b, 'les autres mondes', () => bulHome(back)));
   $('#gD').onclick = () => go(() => bulDaily(() => bulHome(back)));
   $('#gF').onclick = () =>
     go(() => {
@@ -31033,6 +31142,10 @@ function bulWorld(wi, back) {
    .join('')}</div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-l]').forEach(b => (b.onclick = () => go(() => bulPlayLevel(wi, +b.dataset.l, back))));
+  if (!isPro())
+    $$('[data-l]').forEach(
+      b => +b.dataset.l > FREE.bulLevels && lockBtn(b, 'les niveaux suivants', () => bulWorld(wi, back))
+    );
 }
 
 function bulPlayLevel(wi, L, back) {
@@ -33303,6 +33416,373 @@ function restoreFile() {
 const backupAge = () =>
   S.lastBackup ? Math.round((new Date(today()) - new Date(S.lastBackup)) / 864e5) : null;
 
+// ─── src/60-outils/42_vente.js ───
+/**
+ * Version « vente » : découverte gratuite + déblocage par code
+ *
+ * VENTE est fixé par build.py : false pour l'app normale (tout est ouvert),
+ * true pour la version publiée dans vente/ (mode découverte).
+ * Un code s'achète hors de l'app (lien VENTE_LIEN) ; l'app ne connaît que
+ * l'empreinte des codes valides (PRO_HASHES, généré par outils/codes.py).
+ */
+
+// ---------- À personnaliser ----------
+const VENTE_PRIX = ''; // ex. '14,90 €' (vide = pas de prix affiché)
+const VENTE_LIEN = ''; // ex. lien Stripe, Gumroad, Lydia… (vide = « contacte le vendeur »)
+const VENTE_CONTACT = 'le vendeur du Cahier'; // affiché quand il n'y a pas encore de lien d'achat
+
+// Ce qui reste ouvert dans la version découverte
+const FREE = {
+  modules: 4, // les 4 premiers modules du programme pro
+  asc: 50, // les 50 premières questions de l'Ascension
+  wiring: 3, // les 3 premiers montages de câblage
+  bulLevels: 10, // les 10 premiers niveaux du monde 1 des Bulles
+  diagLevel: 1 // le niveau Facile du Diagnostic express
+};
+// Ateliers fermés en découverte : id du bouton d'accueil → nom affiché
+const PRO_TOOLS = {
+  't-tab': "l'atelier tableau",
+  't-sim': 'le simulateur de dépannage',
+  't-norme': "l'atelier NF C 15-100 en 3D",
+  't-cons': "l'atelier consignation",
+  't-devis': "l'atelier devis"
+};
+
+IC.lock = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+const PEPPER = 'cahier-elec-v1:';
+
+const isPro = () => !VENTE || !!(S.pro && PRO_HASHES.has(S.pro.h));
+const normCode = s =>
+  String(s || '')
+    .toUpperCase()
+    .replace(/^CAP/, '')
+    .replace(/[^0-9A-Z]/g, '')
+    .replace(/O/g, '0')
+    .replace(/[IL]/g, '1');
+
+async function codeHash(c12) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PEPPER + c12));
+  return [...new Uint8Array(buf)]
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 16);
+}
+
+/** Essaie un code ; renvoie true s'il débloque la version complète. */
+async function tryCode(raw) {
+  const c = normCode(raw);
+  if (c.length !== 12) return false;
+  let h;
+  try {
+    h = await codeHash(c);
+  } catch (e) {
+    toast('Vérification impossible sur cet appareil.');
+    return false;
+  }
+  if (!PRO_HASHES.has(h)) return false;
+  S.pro = { h, at: today() };
+  save();
+  return true;
+}
+
+// ---------- Écran de déblocage ----------
+function proScreen(back = home, what = '') {
+  const n = MODS.length,
+    nDiag = DCASES.length;
+  app.innerHTML = `<div class="wrap" style="--c:#1d2b4f;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="mhead pro-h"><h2>${ic('lock')} Version complète</h2><p style="margin:6px 0 0;font-weight:700">${what ? `Pour ouvrir ${esc(what)}, débloque la version complète du Cahier.` : 'Tu utilises la version découverte du Cahier.'}${VENTE_PRIX ? ` Une seule fois ${esc(VENTE_PRIX)}, pour toujours.` : ''}</p></header>
+ <div class="note pro-list"><b>Ce que débloque ton code</b><ul class="chk">
+  <li>Les ${n} modules du programme, avec cours et exercices corrigés</li>
+  <li>L'Ascension complète : ${ASC_TARGET} questions</li>
+  <li>L'examen blanc noté sur 20</li>
+  <li>Tous les montages de l'atelier de câblage et le dépannage sur platine</li>
+  <li>Les ${nDiag} pannes du Diagnostic express, du niveau Facile à Expert</li>
+  <li>Les 400 niveaux de Bulles de mots</li>
+  <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li></ul></div>
+ <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
+  <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <button class="btn y" id="pgo">Débloquer</button><div id="pmsg"></div></div>
+ ${VENTE_LIEN ? `<a class="btn main pro-buy" href="${esc(VENTE_LIEN)}" target="_blank" rel="noopener">Acheter un code${VENTE_PRIX ? ' · ' + esc(VENTE_PRIX) : ''}</a>` : `<p class="muted" style="margin-top:10px">Pour obtenir un code, contacte ${esc(VENTE_CONTACT)}.</p>`}
+ <p class="muted" style="margin-top:10px">Ta progression est gardée : rien n'est perdu en débloquant.</p></div>`;
+  $('#bk').onclick = () => go(back);
+  const run = async () => {
+    const ok = await tryCode($('#pcode').value);
+    if (ok) {
+      topbar();
+      $('#pmsg').innerHTML = `<div class="fb ok">Version complète débloquée. Bonnes révisions !</div>`;
+      setTimeout(() => go(back), 1200);
+    } else
+      $('#pmsg').innerHTML =
+        `<div class="fb ko">Ce code n'est pas valide. Vérifie les caractères (le 0 et le O, le 1 et le I sont acceptés indifféremment).</div>`;
+  };
+  $('#pgo').onclick = run;
+  $('#pcode').onkeydown = e => e.key === 'Enter' && run();
+}
+
+/** Remplace l'action d'un bouton par l'écran de déblocage et ajoute un cadenas. */
+function lockBtn(b, what, back = home) {
+  if (!b) return;
+  b.classList.add('locked');
+  if (!b.querySelector('.lk'))
+    b.insertAdjacentHTML('beforeend', `<span class="lk" aria-label="Version complète">${ic('lock')}</span>`);
+  b.disabled = false;
+  b.onclick = e => {
+    e.preventDefault();
+    e.stopPropagation();
+    go(() => proScreen(back, what));
+  };
+}
+
+// ---------- Accueil : bandeau et verrous ----------
+function proDecorateHome() {
+  if (isPro()) return;
+  const tabs = $('.htabs');
+  if (tabs && !$('.pro-band'))
+    tabs.insertAdjacentHTML(
+      'beforebegin',
+      `<button class="pro-band" id="pband">${ic('lock')}<span><b>Version découverte</b><small>4 modules, les premiers niveaux de chaque jeu. Touche pour débloquer tout le Cahier.</small></span></button>`
+    );
+  const pb = $('#pband');
+  if (pb) pb.onclick = () => go(() => proScreen(home));
+  for (const id in PRO_TOOLS) lockBtn($('#' + id), PRO_TOOLS[id]);
+  lockBtn($('#exam'), "l'examen blanc");
+  const free = ORDER.slice(0, FREE.modules);
+  $$('[data-m]').forEach(b => {
+    if (!free.includes(b.dataset.m)) lockBtn(b, 'ce module');
+  });
+}
+
+// ---------- Verrous à l'entrée des pages (aucun chemin ne les contourne) ----------
+if (VENTE) {
+  const gate = (name, what, ok = () => false) => {
+    const f = window[name];
+    if (typeof f !== 'function') return;
+    window[name] = function (...a) {
+      if (isPro() || ok(...a)) return f.apply(this, a);
+      proScreen(home, what);
+    };
+  };
+  gate('examIntro', "l'examen blanc");
+  gate('tabHome', "l'atelier tableau");
+  gate('simHome', 'le simulateur de dépannage');
+  gate('normeHome', "l'atelier NF C 15-100 en 3D");
+  gate('consHome', "l'atelier consignation");
+  gate('devis', "l'atelier devis");
+  gate('platine', 'le dépannage sur platine');
+  gate('modView', 'ce module', id => ORDER.slice(0, FREE.modules).includes(id));
+}
+
+// ─── src/60-outils/42b_codes.js ───
+/**
+ * Codes de déblocage : empreintes des codes valides
+ *
+ * Fichier généré par outils/codes.py : ne pas modifier à la main.
+ * Les codes en clair ne sont jamais dans le dépôt.
+ */
+
+const PRO_HASHES = new Set([
+  'ccfdc3043ee9dffd',
+  '7bf3709782a2421c',
+  '43cf9df9b883a543',
+  'fc3d125276010e7a',
+  '4bc586cded1ca266',
+  '40b27cfff037de41',
+  '8080b46114d32a00',
+  '399e6327bf9eb277',
+  '02c5fdb2db9d02fb',
+  'bbc4c66d9a40cb71',
+  '4d9475ccac15f505',
+  '8e342fcbfb9e84e4',
+  'd51f8945b67b1dc4',
+  'ae38ed983a5f40df',
+  'f0a956e2d9da52e8',
+  '3224bc34845852a9',
+  '29bd8429e74fa332',
+  'b6126f01814beb18',
+  'dfe300cd9cca1d69',
+  '8beca44744ecaa26',
+  'd511667f262ed40f',
+  '55c7b8f469eb7220',
+  'a5ac96c4da316130',
+  'c489732020f91215',
+  '18e799bc5aff6e1b',
+  '2018a4f9dd7e15c0',
+  '5c78306696d847a8',
+  '8b14880c81180e8f',
+  '903d49b375cd4943',
+  'a2853195a30aa98e',
+  'd3bf3d0c2220056d',
+  '91c24493d2a6e2da',
+  '165ae52f72ffb5e6',
+  'dc4c981e20badfce',
+  'bf65c6254b2b936b',
+  'fadb340a183a6b25',
+  'df4c701dbe6244c2',
+  '3338f41ae707fe21',
+  '4524f19656568c73',
+  'f1065dff702162dd',
+  '88ef1102eee262ca',
+  '6a72cd4034893ade',
+  '2d5ef6da4a53896d',
+  '9f1454d5c05bf82d',
+  '5934f05af16a03e5',
+  'c0d160889d67c54d',
+  '13eedef9921be589',
+  '4d04dc4b1aa9d627',
+  'fe876b1f9207b978',
+  '9a7ccbb2fa981dc4',
+  'ce966c549fe7d2d9',
+  'b6beae5622561f1c',
+  'f4c12af391c064a4',
+  'f74dc710fdb9a931',
+  'c8d3be37e5c149d5',
+  'de1c0991a4463183',
+  '101c1a9b509018ff',
+  '7f43fe347aa4cf72',
+  '5353ff8722c27e44',
+  '60654c46d542d52d',
+  '6fb76e31e1d7664c',
+  'dd94e00b2a152531',
+  '16b3d2871b20988d',
+  '44ff5ff433ad27a8',
+  '7582bf4c42360855',
+  '7d87226c5efab266',
+  '0a05614b14c218c9',
+  'c0fb8020231ef4a8',
+  '110b93071bf78f59',
+  '35d6c5a68f481eb2',
+  '71eba360b996f42e',
+  'facd94bbf6dc8b50',
+  'b31ba20e8abf4876',
+  '7e87b6ef27f73aa7',
+  '72cbf0ebfc583985',
+  'd0904c448320abd7',
+  '1ffc98e99df67c9c',
+  '72926ebcc82f4bf6',
+  '3f05f49f2422c026',
+  'b1b3f9278950d47f',
+  '9a4247bf4b3123ba',
+  '933c7a873594b59c',
+  '4b28027857547ef6',
+  '3bdcf518b724fa2f',
+  '20843b85bb1c33a6',
+  '6175729c2fdf89a1',
+  'b136d75df30dbf87',
+  'ee1255ebb9070663',
+  '47221dc2f204427d',
+  '135b073354760a91',
+  '98bec28e6b21c1a6',
+  'bea7bd8ef0cd5cd1',
+  'b943ea9416f20b08',
+  '53265cef0ce35db2',
+  '1b7098c7387b861c',
+  '33a13fcbe4281c1a',
+  '0d5e79b7242a0e2f',
+  '1d31764151366a4a',
+  '645834c9d52416dc',
+  'e62a7ed95a3560c8',
+  'dadf017a6c09eae2',
+  '0b15cc8bb9bffe39',
+  '2573eb74e1f6bb6f',
+  'b1439c185da94ec2',
+  '00bbc03f96531991',
+  '298c3f112ab36473',
+  '9166b9e3d9259b95',
+  'f060350cc04639a8',
+  '6a313aae616afa4e',
+  '5abdd48c4cc6baae',
+  'c0040fa471ac326c',
+  'cbd994a88ebcac4f',
+  'd42f1d644ee5e08c',
+  '2c0be8c8bb01ed86',
+  '1241d67f95b96600',
+  '44d00fc4d66718a9',
+  '8dee6b8b18f2e581',
+  '52f8a54d02069ed0',
+  '63a48c93ba330e5d',
+  'ea0af773ae80ed5e',
+  'e7ff8452863639ef',
+  'ba112ea851c27ca7',
+  '34b0c57b75ba498d',
+  '5c07027864c0dc5a',
+  '991820489f0cc7eb',
+  'fba39255cd5cae47',
+  '3eb6a9566ba6f40a',
+  '36e086028a48dce7',
+  '5aa8cbcc97516934',
+  'abbf8bc859242e89',
+  '76ec1dc790d4dcbc',
+  '5bef51e55bcceeac',
+  'add877c1d7b65086',
+  'be375c3e43c5e452',
+  '6ac6317a5be67f7b',
+  'a7d54d75f6936e95',
+  '0ae65b371fb490fa',
+  '0e8866d536de35bd',
+  'dd232afea2cbaf37',
+  '9377737a05a0141a',
+  '8393599934391064',
+  'eb970159f023f3a2',
+  '46ab1c08747254c7',
+  'c65c5663ab2891be',
+  'a60f9929fc4ec2fb',
+  '7a24f1a0aff31c9d',
+  '668bb44626078dad',
+  'e3d530bcd9523fbc',
+  '8237cfb00f5bc259',
+  '5d22cfae8095c25a',
+  '77d904274a354bf0',
+  '6dd6c1d000e02232',
+  '00eccde532a1fe19',
+  'd05c880100f0cd3d',
+  'f85963866514534f',
+  '802b4cfbf50acda4',
+  '2047f91e28d07c79',
+  '6f8b07f0b6fdf644',
+  '16691f19a17609f8',
+  'c84949b88579d381',
+  'b83edf36e1ad945a',
+  'd87e57753e2fb1ea',
+  '74b9475772423cf4',
+  '8156d69962718272',
+  'ddc3330370c0f1c7',
+  '6bf2a0b007218dad',
+  'e206e6893d675296',
+  'a9ce12f3580fb913',
+  'a75aff9cdfaa4e4b',
+  '2d0f441aff967a9d',
+  '41bea74469dfbe92',
+  '0496b94a1a8d8394',
+  'eba7d0c022a138c0',
+  '2f92da1662a404c5',
+  '2b7e5b68e8ff659a',
+  '04f0cf4e2e0ccef0',
+  'fb8404c4d74fd03b',
+  'c69eae8a697f93bb',
+  '0f04816b35294caa',
+  '07af0f9e26bc26ce',
+  'cc17ea532f88c1de',
+  'b630b49725cb5b8a',
+  'ad759e4848e6df29',
+  'e69ee77885df4a12',
+  '48bf18e2d87acad7',
+  'f9c503c6a2e91469',
+  '147a8947720c5edf',
+  '9421c0c516e7bbdb',
+  '24ae21d0ac4e01b3',
+  'ea52e4a0bf4ffb00',
+  'b98df888e7256cb5',
+  '641adf0864e1f835',
+  '091be4b0c7560cfc',
+  'b3d0763fbf0b3ab3',
+  'ea94f070cd3dd992',
+  '0e97c8df2d6e09d4',
+  '82866cd8501ce0ed',
+  '90064c01f6c04d50',
+  'cbeaf307f1e8bb45',
+  'e52a9b040b9713cb'
+]);
+
 // ─── src/99-demarrage/99_boot.js ───
 /**
  * Démarrage
@@ -33315,7 +33795,7 @@ home();
 // Mode hors ligne : seulement sur le site publié (GitHub Pages), pas dans un aperçu
 try {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname))
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register((VENTE ? '../' : '') + 'sw.js').catch(() => {});
 } catch (e) {}
 
 document.getElementById('logo').onclick = () => go(home);

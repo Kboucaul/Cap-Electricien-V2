@@ -70,6 +70,31 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 **L'Ascension garde toujours le même ordre** : un exercice ajouté après coup va dans
 `19e_complements.js`, qui le marque `_new` pour ne pas changer les 500 questions.
 
+## Version à vendre (déblocage par code)
+
+`python3 build.py` produit deux versions à partir du même code :
+
+- `index.html` : l'app complète ;
+- `vente/index.html` : la version découverte (4 modules, les premiers niveaux de chaque jeu),
+  qui se débloque avec un code `CAP-XXXX-XXXX-XXXX`.
+
+Réglages dans `src/60-outils/42_vente.js` : prix affiché (`VENTE_PRIX`), lien d'achat
+(`VENTE_LIEN`), contenu gratuit (`FREE`) et ateliers fermés (`PRO_TOOLS`).
+
+Générer de nouveaux codes :
+
+```
+python3 outils/codes.py 100 ~/codes-cahier.csv
+python3 build.py
+```
+
+Le fichier CSV contient les codes en clair : **il ne doit jamais aller dans le dépôt**
+(le `.gitignore` bloque les `.csv`). L'app ne contient que leurs empreintes.
+
+Limites : sans serveur, un code peut être partagé entre plusieurs personnes, et une personne
+qui sait programmer peut contourner le verrou. Pour une vraie protection, il faudrait des comptes
+et une vérification sur un serveur.
+
 ## Mise en ligne
 
 Le workflow `.github/workflows/static.yml` publie le dépôt tel quel sur GitHub Pages à chaque push sur `main`.
