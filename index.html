@@ -3991,6 +3991,97 @@ mark {
   -webkit-touch-callout: none;
 }
 
+/* ---------- Lecteur vidéo persistant ---------- */
+.ytdock {
+  position: absolute;
+  z-index: 15; /* sous la barre du haut (20) quand il est dans la page */
+  background: #111;
+  overflow: hidden;
+}
+.ytdock.off {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  top: -10px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ytdock .ytd-bar {
+  display: none;
+}
+.ytdock .ytd-v,
+.ytdock iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.ytdock.mini {
+  position: fixed;
+  z-index: 60;
+  width: min(62vw, 300px);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0006;
+  display: block;
+}
+.ytdock.mini .ytd-v {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.ytdock.mini .ytd-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    800 12px Nunito,
+    sans-serif;
+  touch-action: none;
+  cursor: grab;
+}
+.ytd-t {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ytd-bar button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+  background: #ffffff22;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.ytd-bar button svg {
+  width: 16px;
+  height: 16px;
+}
+.ytdock.c-br {
+  right: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.ytdock.c-bl {
+  left: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.ytdock.c-tr {
+  right: 10px;
+  top: 74px;
+}
+.ytdock.c-tl {
+  left: 10px;
+  top: 74px;
+}
+
 </style>
 </head>
 <body>
@@ -32688,17 +32779,19 @@ const ytUrl = it =>
         : `https://www.youtube.com/watch?v=${it.id}`;
 function lecteur(back = home, start) {
   const mine = S.yt || (S.yt = []);
-  let cur = start || { n: 'Les Disjonctés · toutes les vidéos', type: 'chan', id: YT_DEF[0].id };
+  // la vidéo en cours continue : on reprend celle du lecteur persistant s'il y en a une
+  let cur = start || YTD.cur || { n: 'Les Disjonctés · toutes les vidéos', type: 'chan', id: YT_DEF[0].id };
+  ytLoad(cur, !!start);
   const draw = () => {
     const all = [...YT_DEF, ...mine];
     const card = (it, i, own) =>
       `<div class="ytc"><button class="ytb" data-p="${own ? 'm' : 'd'}${i}">${it.type === 'vid' ? `<img src="https://i.ytimg.com/vi/${it.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : `<span class="ytic">${ic('play')}</span>`}<span><b>${esc(it.n)}</b><small>${{ chan: 'chaîne : toutes ses vidéos', list: 'playlist', vid: 'vidéo', handle: 'chaîne (s’ouvre sur YouTube)' }[it.type]}</small></span></button>${own ? `<button class="ytx" data-del="${i}" aria-label="Retirer">✕</button>` : ''}</div>`;
     app.innerHTML = `<div class="wrap" style="--c:#c62828;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
   <header class="mhead"><h2>Espace lecteur</h2><p style="margin:6px 0 0;font-weight:700">Des vidéos de chantier pour voir en vrai ce que tu révises. Ajoute tes chaînes YouTube préférées.</p></header>
-  <div class="ytplayer"><div class="ytframe"><iframe src="${ytSrc(cur)}" title="${esc(cur.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="ytplayer"><div class="ytframe" id="ytslot"></div>
    <div class="ytbar"><b>${esc(cur.n)}</b><a class="btn ghost" id="yo" href="${ytUrl(cur)}" target="_blank" rel="noopener">Ouvrir dans l'appli YouTube</a></div></div>
   <label class="note ytacct"><input type="checkbox" id="acct" ${S.ytApp ? 'checked' : ''}><span><b>J'ai YouTube Premium : ouvrir les vidéos dans l'appli YouTube</b><br><small>Le lecteur intégré ne reconnaît ton compte que dans un onglet Safari où tu es connecté à YouTube, avec « Empêcher le suivi sur plusieurs sites » désactivé (Réglages › Apps › Safari). Depuis l'écran d'accueil, ça ne marche jamais. En cochant, chaque vidéo s'ouvre directement dans l'appli YouTube, avec ton compte et sans pub.</small></span></label>
-  <p style="font-size:13px;color:var(--ink2);font-weight:700;margin:6px 2px">Pour une chaîne, le lecteur affiche ses vidéos les unes après les autres : utilise la liste en haut à droite de la vidéo pour choisir. Si rien ne s'affiche ici, touche « Ouvrir dans YouTube ».</p>
+  <p style="font-size:13px;color:var(--ink2);font-weight:700;margin:6px 2px">Tu peux changer de page pendant une vidéo : elle continue dans une petite fenêtre, à déplacer d'un glissé sur sa barre. Pour une chaîne, le lecteur affiche ses vidéos les unes après les autres : utilise la liste en haut à droite de la vidéo pour choisir. Si rien ne s'affiche ici, touche « Ouvrir dans YouTube ».</p>
   <h3 class="sec" style="font-size:24px">Les Disjonctés</h3>
   <div class="ytgrid">${card(YT_DEF[0], 0, false)}${YT_LISTS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-l="${k}"><span class="ytic">${ic('play')}</span><span><b>${esc(n)}</b><small>playlist</small></span></button></div>`).join('')}${YT_PICKS.map(([id, n], k) => `<div class="ytc"><button class="ytb" data-v="${k}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(n)}</b><small>vidéo</small></span></button></div>`).join('')}</div>
   <h3 class="sec" style="font-size:24px">Mes chaînes et vidéos</h3>
@@ -32729,6 +32822,7 @@ function lecteur(back = home, start) {
         return;
       }
       cur = it;
+      ytLoad(it, true);
       draw();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -32789,6 +32883,113 @@ function lecteur(back = home, start) {
   };
   draw();
 }
+
+// ---------- Lecteur persistant ----------
+// L'iframe YouTube n'est jamais recréée : elle vit dans #ytdock, hors des pages.
+// Sur la page du lecteur, elle se place sur l'emplacement #ytslot ; ailleurs, si une vidéo
+// a été lancée, elle devient une mini-fenêtre flottante qu'on peut déplacer, agrandir ou fermer.
+const YTD = { el: null, cur: null, started: false, corner: 'br' };
+
+function ytDockEl() {
+  if (YTD.el) return YTD.el;
+  const d = document.createElement('div');
+  d.id = 'ytdock';
+  d.className = 'ytdock off';
+  d.innerHTML = `<div class="ytd-bar"><span class="ytd-t"></span><button data-a="open" aria-label="Agrandir la vidéo">⤢</button><button data-a="close" aria-label="Fermer la vidéo">✕</button></div><div class="ytd-v"><iframe title="Vidéo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  document.body.append(d);
+  YTD.el = d;
+  d.querySelector('[data-a="open"]').onclick = () => go(() => lecteur(home));
+  d.querySelector('[data-a="close"]').onclick = () => ytStop();
+  // écoute l'état du lecteur YouTube (lecture, pause) pour savoir si une vidéo a été lancée
+  const fr = d.querySelector('iframe');
+  fr.addEventListener('load', () => {
+    try {
+      fr.contentWindow.postMessage(
+        JSON.stringify({ event: 'listening', id: 'cahier', channel: 'widget' }),
+        '*'
+      );
+    } catch (e) {}
+  });
+  // déplacer la mini-fenêtre : on la glisse, elle se range dans le coin le plus proche
+  const bar = d.querySelector('.ytd-bar');
+  let drag = null;
+  bar.addEventListener('pointerdown', e => {
+    if (!d.classList.contains('mini') || e.target.closest('button')) return;
+    const r = d.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!drag) return;
+    d.style.left = e.clientX - drag.dx + 'px';
+    d.style.top = e.clientY - drag.dy + 'px';
+    d.style.right = d.style.bottom = 'auto';
+  });
+  bar.addEventListener('pointerup', e => {
+    if (!drag) return;
+    drag = null;
+    YTD.corner = (e.clientY < innerHeight / 2 ? 't' : 'b') + (e.clientX < innerWidth / 2 ? 'l' : 'r');
+    d.style.left = d.style.top = d.style.right = d.style.bottom = '';
+    ytDockSync();
+  });
+  return d;
+}
+addEventListener('message', e => {
+  if (!YTD.el || !/youtube/.test(e.origin)) return;
+  try {
+    const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    const st = m && m.info && m.info.playerState;
+    if (st === 1 || st === 3) YTD.started = true;
+  } catch (err) {}
+});
+
+/** Charge une vidéo dans le lecteur persistant (sans la recharger si c'est déjà elle). */
+function ytLoad(it, autoplay) {
+  const d = ytDockEl(),
+    fr = d.querySelector('iframe');
+  const same = YTD.cur && YTD.cur.id === it.id && YTD.cur.type === it.type && fr.getAttribute('src');
+  YTD.cur = it;
+  d.querySelector('.ytd-t').textContent = it.n;
+  if (same) return;
+  const src = ytSrc(it);
+  fr.src =
+    src + (src.includes('?') ? '&' : '?') + 'enablejsapi=1&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+  YTD.started = !!autoplay;
+}
+function ytStop() {
+  if (!YTD.el) return;
+  YTD.el.querySelector('iframe').removeAttribute('src');
+  YTD.cur = null;
+  YTD.started = false;
+  ytDockSync();
+}
+/** Place le lecteur : sur la page du lecteur, en mini-fenêtre ailleurs, ou caché. */
+function ytDockSync() {
+  const d = YTD.el;
+  if (!d) return;
+  const slot = document.getElementById('ytslot');
+  if (slot && YTD.cur) {
+    const r = slot.getBoundingClientRect();
+    d.className = 'ytdock full';
+    Object.assign(d.style, {
+      top: r.top + scrollY + 'px',
+      left: r.left + scrollX + 'px',
+      width: r.width + 'px',
+      height: r.height + 'px'
+    });
+  } else if (YTD.cur && YTD.started) {
+    d.className = 'ytdock mini c-' + YTD.corner;
+    d.style.top = d.style.left = d.style.width = d.style.height = '';
+  } else {
+    d.className = 'ytdock off';
+    d.style.top = d.style.left = d.style.width = d.style.height = '';
+  }
+}
+// chaque changement de page ou de taille d'écran replace le lecteur
+new MutationObserver(() => requestAnimationFrame(ytDockSync)).observe(document.getElementById('app'), {
+  childList: true
+});
+addEventListener('resize', () => requestAnimationFrame(ytDockSync));
 
 // ─── src/60-outils/41_outils.js ───
 /**

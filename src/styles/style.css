@@ -3973,3 +3973,94 @@ mark {
 .bbl {
   -webkit-touch-callout: none;
 }
+
+/* ---------- Lecteur vidéo persistant ---------- */
+.ytdock {
+  position: absolute;
+  z-index: 15; /* sous la barre du haut (20) quand il est dans la page */
+  background: #111;
+  overflow: hidden;
+}
+.ytdock.off {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  top: -10px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ytdock .ytd-bar {
+  display: none;
+}
+.ytdock .ytd-v,
+.ytdock iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.ytdock.mini {
+  position: fixed;
+  z-index: 60;
+  width: min(62vw, 300px);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0006;
+  display: block;
+}
+.ytdock.mini .ytd-v {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.ytdock.mini .ytd-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    800 12px Nunito,
+    sans-serif;
+  touch-action: none;
+  cursor: grab;
+}
+.ytd-t {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ytd-bar button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+  background: #ffffff22;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.ytd-bar button svg {
+  width: 16px;
+  height: 16px;
+}
+.ytdock.c-br {
+  right: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.ytdock.c-bl {
+  left: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.ytdock.c-tr {
+  right: 10px;
+  top: 74px;
+}
+.ytdock.c-tl {
+  left: 10px;
+  top: 74px;
+}
