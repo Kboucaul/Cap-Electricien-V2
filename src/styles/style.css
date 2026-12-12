@@ -2648,6 +2648,46 @@ th {
 .dclues button:active {
   background: color-mix(in srgb, #5e35b1 25%, var(--paper));
 }
+.dlevels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dlv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-align: left;
+  color: #fff;
+  font-family: Nunito, sans-serif;
+}
+.dlv b {
+  font-size: 18px;
+}
+.dlv small {
+  font-weight: 700;
+  opacity: 0.9;
+}
+.dlv .dots {
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+.dlv.l1 {
+  background: #2e7d32;
+}
+.dlv.l2 {
+  background: #1565c0;
+}
+.dlv.l3 {
+  background: #e65100;
+}
+.dlv.l4 {
+  background: #b71c1c;
+}
 /* bouton toujours visible pour aller répondre */
 .dgo {
   position: sticky;

@@ -761,7 +761,12 @@ function diagHome(back = home) {
   app.innerHTML = `<div class="wrap" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><h2>Diagnostic express</h2><p style="margin:6px 0 0;font-weight:700">Le téléphone sonne : un client décrit ce qu'il voit, avec ses mots. Tu lis son problème, tu peux demander des indices (chaque question coûte des points), et tu donnes ton diagnostic avec le moins de questions possible. Comme un vrai dépanneur avant de prendre la route.</p>
  <div class="ascstats"><div><b>${st.n}</b><small>appels traités</small></div><div><b>${st.ok}</b><small>bons diagnostics</small></div><div><b>${Object.keys(st.done).length}/${DSC.length}</b><small>cas découverts</small></div></div></header>
- <div class="games" style="margin-top:16px"><button class="game big" id="go"><span class="gi">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>un appel au hasard parmi ${DSC.length} situations réelles</small></span></button></div>
+ <div class="games" style="margin-top:16px"><button class="game big" id="go"><span class="gi">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>un appel au hasard parmi ${DSC.length} situations réelles, tous niveaux</small></span></button></div>
+ <h3 class="sec" style="font-size:24px">Par niveau</h3><div class="dlevels">${DLVL.map((n, i) => {
+   const cs = DCASES.map((c, ci) => [c, ci]).filter(([c]) => c.lvl === i + 1),
+     seen = cs.filter(([, ci]) => Object.keys(st.done).some(k => k.startsWith(ci + '-'))).length;
+   return `<button class="dlv l${i + 1}" data-l="${i + 1}"><b>${n}</b><small>${cs.length} pannes · ${seen} vues</small><span class="dots">${'●'.repeat(i + 1)}${'○'.repeat(3 - i)}</span></button>`;
+ }).join('')}</div>
  <h3 class="sec" style="font-size:24px">Par famille de pannes</h3><div class="games">${Object.entries(DFAM)
    .map(
      ([k, n]) =>
@@ -771,6 +776,7 @@ function diagHome(back = home) {
   $('#bk').onclick = () => go(back);
   const me = () => diagHome(back);
   $('#go').onclick = () => go(() => diagCall(null, me));
+  $$('[data-l]').forEach(b => (b.onclick = () => go(() => diagCall(null, me, +b.dataset.l))));
   $$('[data-f]').forEach(b => (b.onclick = () => go(() => diagCall(b.dataset.f, me))));
 }
 // Intitulés courts des questions (les « indices »)
@@ -799,9 +805,9 @@ const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
  * Un appel : le scénario est affiché d'emblée, chaque question est un indice qui coûte
  * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
  */
-function diagCall(fam, back) {
+function diagCall(fam, back, lvl = 0) {
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
-  const pool = DSC.filter(x => !fam || DCASES[x.ci].fam === fam),
+  const pool = DSC.filter(x => (!fam || DCASES[x.ci].fam === fam) && (!lvl || DCASES[x.ci].lvl === lvl)),
     fresh = pool.filter(x => !st.done[x.ci + '-' + x.k]);
   const sc = pick(fresh.length ? fresh : pool),
     c = DCASES[sc.ci],
@@ -819,10 +825,16 @@ function diagCall(fam, back) {
     ])
   );
   const useful = new Set(Object.keys(c.a));
-  const others = shuf(DCASES.filter((x, i) => i !== sc.ci && x.fam === c.fam)).concat(
-    shuf(DCASES.filter(x => x.fam !== c.fam))
-  );
-  const opts = shuf([c.diag, ...others.slice(0, 3).map(x => x.diag)]);
+  // pistes proposées : plus le niveau monte, plus elles sont proches (même famille) et nombreuses
+  const same = shuf(DCASES.filter((x, i) => i !== sc.ci && x.fam === c.fam)),
+    diff = shuf(DCASES.filter(x => x.fam !== c.fam)),
+    nSame = [0, 0, 1, 3, 4][c.lvl] || 2,
+    nOpt = c.lvl >= 4 ? 5 : 4,
+    picks = same
+      .slice(0, nSame)
+      .concat(diff)
+      .slice(0, nOpt - 1);
+  const opts = shuf([c.diag, ...picks.map(x => x.diag)]);
   const asked = [],
     MAXQ = 10;
   let answered = false;
@@ -831,7 +843,7 @@ function diagCall(fam, back) {
     const n = asked.length;
     app.innerHTML = `<div class="wrap player" style="--c:#5e35b1">
   <div class="phead"><button class="x" id="quit" aria-label="Raccrocher">${ic('x')}</button>
-   <div class="alt"><b>Diagnostic express</b><small>${n} indice${n > 1 ? 's' : ''} utilisé${n > 1 ? 's' : ''} · gain possible ${starsH(diagStars(n))}</small></div></div>
+   <div class="alt"><b>Diagnostic express · ${DLVL[c.lvl - 1]}</b><small>${n} indice${n > 1 ? 's' : ''} utilisé${n > 1 ? 's' : ''} · gain possible ${starsH(diagStars(n))}</small></div></div>
   <section class="card dcall"><div class="kind">${ic('phone')} L'appel de ${esc(who[0])} · ${esc(who[1])}</div>
    <p class="dsay">« ${esc(sc.call)} »</p></section>
   ${n ? `<div class="call">${asked.map(k => `<div class="msg m">${esc(DQ.find(x => x[0] === k)[1])}</div><div class="msg c">${esc(ans[k])}</div>`).join('')}</div>` : ''}
@@ -905,7 +917,7 @@ function diagCall(fam, back) {
         )}.</small>${n ? `<br><small>${nu} de tes ${n} question${n > 1 ? 's' : ''} étai${nu > 1 ? 'ent' : 't'} utile${nu > 1 ? 's' : ''}.</small>` : ''}</span></div>
    <div class="acts"><button class="btn" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`;
     $('#fin').onclick = () => go(back);
-    $('#nx').onclick = () => go(() => diagCall(fam, back));
+    $('#nx').onclick = () => go(() => diagCall(fam, back, lvl));
     $('#fb').scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   draw();
