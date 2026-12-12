@@ -4,7 +4,7 @@
  * Banque de familles de mots du CAP Électricien pour le jeu « Bulles de mots ».
  * Chaque thème : n = nom affiché, f = famille (les thèmes d'une même famille se
  * mélangent dans les niveaux difficiles), d = explication montrée dans la correction,
- * w = mots (au moins 4). Un mot n'appartient qu'à un seul thème (vérifié au chargement).
+ * w = mots (au moins 4). Un mot n'appartient qu'à un seul thème (vérifié dans 36b_bulles.js).
  */
 
 const BUL_THEMES = [
@@ -318,7 +318,7 @@ const BUL_THEMES = [
     n: 'Couplages',
     f: 'ind',
     d: "La façon de brancher les enroulements d'un moteur ou d'un récepteur triphasé.",
-    w: ['Étoile', 'Triangle', 'Barrettes', 'Plaque signalétique']
+    w: ['Étoile', 'Triangle', 'Barrettes', 'Enroulements', 'U1 V1 W1']
   },
 
   // ---------- Énergies ----------
@@ -422,7 +422,7 @@ const BUL_THEMES = [
     n: "Outils de l'électricien",
     f: 'mai',
     d: "L'outillage de base du chantier.",
-    w: ['Pince à dénuder', 'Tournevis isolé', 'Pince coupante', 'Niveau à bulle', 'Perforateur', 'Rainureuse']
+    w: ['Pince à dénuder', 'Tournevis isolé', 'Pince coupante', 'Niveau à bulle', 'Mètre ruban', 'Cutter']
   },
   {
     n: 'Défauts électriques',
@@ -465,14 +465,3 @@ const BUL_THEMES = [
     w: ['Centrale', 'Ligne haute tension', 'Poste source', 'Poste HTA/BT', 'Branchement']
   }
 ];
-
-// Contrôle au chargement : un mot ne doit appartenir qu'à un seul thème.
-(() => {
-  const seen = new Map();
-  for (const t of BUL_THEMES)
-    for (const w of t.w) {
-      const k = w.toLowerCase();
-      if (seen.has(k)) console.warn(`Bulles : « ${w} » est dans « ${seen.get(k)} » et « ${t.n} »`);
-      seen.set(k, t.n);
-    }
-})();
