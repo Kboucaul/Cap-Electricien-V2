@@ -79,3 +79,26 @@ Object.assign(GENS, {
   return q(`Liaison de ${L} m (monophasé 230 V, cos φ = 1) pour ${n}. Chute de tension max ${lim} %. Quelle section minimale ?`, [f(r) + ' mm²', ...sections.filter(s => s !== r).slice(0, 3).map(s => f(s) + ' mm²')], `ΔU % = 2 × 0,0225 × ${L} × ${I} / S / 230 × 100 → ${sections.filter(s => s >= minS).map(s => `${f(s)} mm² : ${f(Math.round(du(s) * 10) / 10)} %`).join(' ; ')}. La plus petite section qui respecte ${lim} % (et le calibre) : ${f(r)} mm².`);
  },
 });
+
+// --- IP, efficacité lumineuse, calibre de multimètre ---
+const IP1 = ['non protégé contre les corps solides', 'protégé contre les corps solides > 50 mm (le dos de la main)', 'protégé contre les corps solides > 12,5 mm (les doigts)', 'protégé contre les corps solides > 2,5 mm (outils)', 'protégé contre les corps solides > 1 mm (fils)', 'protégé contre les poussières (pas de dépôt nuisible)', 'totalement étanche aux poussières'];
+const IP2 = ["non protégé contre l'eau", "protégé contre les chutes verticales de gouttes d'eau", "protégé contre les gouttes d'eau jusqu'à 15° de la verticale", "protégé contre la pluie (jusqu'à 60° de la verticale)", "protégé contre les projections d'eau de toutes directions", "protégé contre les jets d'eau à la lance", "protégé contre les paquets de mer / jets puissants", "protégé contre l'immersion temporaire", "protégé contre l'immersion prolongée"];
+Object.assign(GENS, {
+ ipCode() {
+  const a = ri(1, 6), b = ri(0, 8), first = Math.random() < .5;
+  if (first) return q(`Indice de protection IP${a}${b} : que signifie le premier chiffre « ${a} » ?`, [IP1[a], ...shuf(IP1.filter((_, k) => k !== a)).slice(0, 3)], `1er chiffre = corps solides (0 à 6), 2e chiffre = eau (0 à 8). IP${a}${b} : ${IP1[a]}, ${IP2[b]}.`);
+  return q(`Indice de protection IP${a}${b} : que signifie le deuxième chiffre « ${b} » ?`, [IP2[b], ...shuf(IP2.filter((_, k) => k !== b)).slice(0, 3)], `1er chiffre = corps solides (0 à 6), 2e chiffre = eau (0 à 8). IP${a}${b} : ${IP1[a]}, ${IP2[b]}.`);
+ },
+ lumen() {
+  const [P, eff] = pick([[5, 100], [7, 100], [9, 90], [10, 100], [12, 100], [15, 80], [60, 12], [40, 12], [20, 60], [36, 90], [18, 75], [11, 80]]);
+  const lm = P * eff;
+  return Math.random() < .5 ? num(`Une lampe de ${P} W produit ${lm.toLocaleString('fr-FR')} lm. Quelle est son efficacité lumineuse ?`, eff, 'lm/W', .02, `Efficacité = flux / puissance = ${lm} ÷ ${P} = ${eff} lm/W.${eff <= 15 ? ' Valeur typique d’une lampe à incandescence.' : eff >= 80 ? ' Valeur typique d’une LED.' : ''}`)
+   : num(`Une lampe a une efficacité de ${eff} lm/W et consomme ${P} W. Quel flux lumineux produit-elle ?`, lm, 'lm', .02, `Flux = efficacité × puissance = ${eff} × ${P} = ${lm} lm.`);
+ },
+ calibreMulti() {
+  const cal = [[0.2, '200 mV'], [2, '2 V'], [20, '20 V'], [200, '200 V'], [600, '600 V']];
+  const [v, what] = pick([[1.5, 'une pile AA (1,5 V)'], [9, 'une pile 9 V'], [12, 'une batterie de 12 V'], [24, 'une alimentation 24 V'], [230, 'une prise 230 V'], [400, 'deux phases (400 V)'], [0.1, 'un capteur qui délivre environ 100 mV'], [3.6, 'une batterie lithium 3,6 V'], [48, 'un bus 48 V continu'], [5, 'un chargeur USB 5 V']]);
+  const ok = cal.find(c => c[0] > v);
+  return q(`Multimètre à calibres manuels (200 mV, 2 V, 20 V, 200 V, 600 V). Pour mesurer ${what}, quel calibre choisir ?`, [ok[1], ...cal.filter(c => c !== ok).map(c => c[1]).sort(() => Math.random() - .5).slice(0, 3)], `On prend le plus petit calibre supérieur à la valeur attendue : ${ok[1]}. Trop petit = « 1 » ou « OL » à l'écran ; trop grand = mesure peu précise. Dans le doute, on commence par le plus grand calibre.`);
+ },
+});

@@ -148,7 +148,7 @@ ex: [
 
 M({
 id: 'eclairage', t: "Montages d'éclairage et lampes", ic: 'bulb', col: '#fbc02d', ep: 'EP1 · EP2 · EP3',
-gens: [], wiring: ['sa', 'da', 'vv', 'perm', 'tl', 'pc', 'prise'],
+gens: ['lumen'], wiring: ['sa', 'da', 'vv', 'perm', 'tl', 'pc', 'prise'],
 cours: `
 # 1. Simple allumage (SA)
 **But** : commander un ou plusieurs points lumineux depuis **un seul endroit**.

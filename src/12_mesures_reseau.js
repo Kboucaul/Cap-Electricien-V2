@@ -1,6 +1,6 @@
 M({
 id: 'mesures', t: "Mesures et appareils de contrôle", ic: 'meter', col: '#00897b', ep: 'EP2 · EP3',
-gens: ['contin', 'isolR', 'echelle'],
+gens: ['contin', 'isolR', 'echelle', 'calibreMulti'],
 cours: `
 # 1. Le multimètre
 Un multimètre mesure tension (V), intensité (A), résistance (Ω), continuité (bip), parfois fréquence, capacité, température.

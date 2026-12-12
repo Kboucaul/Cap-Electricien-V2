@@ -144,7 +144,7 @@ function home() {
  </section>
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
-  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions dans l'ordre du cours · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
@@ -198,7 +198,7 @@ function gameList(m) {
  const by = k => m.ex.filter(e => e.k === k);
  const L = [];
  L.push(['mix', 'Tout mélangé', '10 exercices variés', 'bolt', true]);
- for (const k of ['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri']) { const n = by(k).length; if (n) L.push([k, KINDS[k][0], `${n} exercice${n > 1 ? 's' : ''}`, KINDS[k][1]]); }
+ for (const k of ['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri', 'multi']) { const n = by(k).length; if (n) L.push([k, KINDS[k][0], `${n} exercice${n > 1 ? 's' : ''}`, KINDS[k][1]]); }
  if (m.gens && m.gens.length || by('num').length) L.push(['num', 'Calculs', m.gens && m.gens.length ? 'infinis, toujours nouveaux' : by('num').length + ' calculs', 'num']);
  if (cwWords(m).length >= 5) { L.push(['ws', 'Mots mêlés', 'retrouve les mots cachés', 'ws']); L.push(['hang', 'Mot mystère', 'devine le mot, 7 fusibles', 'hang']); }
  if (by('rel').length) L.push(['mem', 'Memory', 'retourne les paires', 'mem']);
@@ -236,7 +236,7 @@ function startGame(m, g) {
  const back = () => modView(m.id, 'jeux'), o = { title: m.t, c: m.col, back };
  const by = k => m.ex.filter(e => e.k === k);
  if (g === 'mix') { const pool = shuf(m.ex.filter(e => e.k !== 'cw')); const weak = pool.filter(e => !S.items[e.id] || S.items[e.id].b < 2); const items = [...weak, ...pool.filter(e => !weak.includes(e))].slice(0, 9); items.push(...genItems(m.gens || [], 1)); if (by('cw').length && Math.random() < .3) items.push(pick(by('cw'))); return play(shuf(items), o); }
- if (['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri'].includes(g)) { const list = by(g); const weak = shuf(list.filter(e => !S.items[e.id] || S.items[e.id].b < 2)); const rest = shuf(list.filter(e => !weak.includes(e))); return play([...weak, ...rest].slice(0, g === 'cw' ? 1 : 12), o); }
+ if (['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri', 'multi'].includes(g)) { const list = by(g); const weak = shuf(list.filter(e => !S.items[e.id] || S.items[e.id].b < 2)); const rest = shuf(list.filter(e => !weak.includes(e))); return play([...weak, ...rest].slice(0, g === 'cw' ? 1 : 12), o); }
  if (g === 'num') { const fixed = by('num'); const items = [...shuf(fixed).slice(0, 3), ...genItems(m.gens || [], 10 - Math.min(3, fixed.length))]; return play(shuf(items), o); }
  if (g === 'ws') return play([{ k: 'ws', w: shuf(cwWords(m)).slice(0, 8), m }], o);
  if (g === 'hang') return play(shuf(cwWords(m)).slice(0, 4).map(w => ({ k: 'hang', w, m })), o);

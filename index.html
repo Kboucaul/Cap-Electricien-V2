@@ -332,6 +332,24 @@ th{background:var(--volt2);font-weight:800}
 .plaque b{display:block;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .pg span{background:#fff8;border:1px solid #90a4ae;border-radius:4px;padding:4px;font-size:13px;font-weight:700;text-align:center}
+/* --- multimètre --- */
+.mmeter{background:#ffc400;border:3px solid var(--ink);border-radius:22px;padding:12px;margin-top:10px;color:#1d2b4f;box-shadow:4px 4px 0 var(--ink)}
+.mdisp{background:#c8d6b9;border:3px solid #1d2b4f;border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:34px;font-weight:800;text-align:right;padding:6px 12px;margin-bottom:10px;letter-spacing:.04em}
+.mlab{font-weight:800;font-size:14px;margin:8px 2px 6px}
+.mdial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mpos{font:800 20px/1 Nunito,system-ui,sans-serif;background:#263238;color:#fff;border:2px solid #1d2b4f;border-radius:10px;padding:12px 4px;cursor:pointer}
+.mpos.on{background:#fff;color:#1d2b4f;outline:3px solid #e65100}
+.mpos.ok{background:var(--ok);color:#fff}
+.msock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.msk{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 14px Nunito,system-ui,sans-serif;background:#263238;color:#fff;border:2px solid #1d2b4f;border-radius:10px;padding:8px 2px;cursor:pointer}
+.msk i{width:22px;height:22px;border-radius:50%;background:#000;border:4px solid #d32f2f}
+.msk.com i{border-color:#111;background:#111;box-shadow:inset 0 0 0 4px #555}
+.msk.com{opacity:.8;cursor:default}
+.msk.on{outline:3px solid #e65100;background:#fff;color:#1d2b4f}
+.msk.ok{background:var(--ok);color:#fff}
+.opt.sel{outline:3px solid var(--c,#2457c5);font-weight:800}
+.lv li{margin-bottom:8px}
+.lv small{color:var(--ink2);font-weight:700}
 
 </style>
 </head>
@@ -741,7 +759,7 @@ ex: [
 
 M({
 id: 'mesures', t: "Mesures et appareils de contrôle", ic: 'meter', col: '#00897b', ep: 'EP2 · EP3',
-gens: ['contin', 'isolR', 'echelle'],
+gens: ['contin', 'isolR', 'echelle', 'calibreMulti'],
 cours: `
 # 1. Le multimètre
 Un multimètre mesure tension (V), intensité (A), résistance (Ω), continuité (bip), parfois fréquence, capacité, température.
@@ -975,6 +993,40 @@ ex: [
  tri("Renouvelable ou non ?", { "Renouvelable": ["Éolien", "Solaire", "Hydraulique", "Biomasse", "Marémotrice"], "Non renouvelable": ["Nucléaire (uranium)", "Charbon", "Gaz naturel", "Fioul"] }),
 ]
 });
+
+// ===== Exercice « Multimètre » : fonction, borne, branchement =====
+const mm = (t, f, s, b, x) => ({ k: 'multi', t, f, s, b, x });
+const MULTI = [
+ mm("Mesurer la tension d'une prise de courant 230 V.", 'vac', 'vo', 'par', "Tension alternative : fonction V~, pointe rouge dans VΩ, en parallèle (entre phase et neutre)."),
+ mm("Mesurer la tension d'une pile 9 V.", 'vdc', 'vo', 'par', "Une pile délivre du continu : fonction V⎓, en parallèle sur ses bornes."),
+ mm("Contrôler la tension d'une batterie de voiture.", 'vdc', 'vo', 'par', "Batterie = 12 V continu : V⎓ en parallèle."),
+ mm("Mesurer la tension au secondaire d'un transformateur de sonnette (8 V).", 'vac', 'vo', 'par', "Un transformateur donne de l'alternatif : V~."),
+ mm("Mesurer la tension délivrée par un panneau photovoltaïque.", 'vdc', 'vo', 'par', "Un panneau PV produit du courant continu : V⎓."),
+ mm("Vérifier la tension en sortie d'une alimentation de ruban LED 24 V.", 'vdc', 'vo', 'par', "Les alimentations de LED délivrent du 24 V continu : V⎓."),
+ mm("Mesurer la tension entre deux phases d'un réseau triphasé.", 'vac', 'vo', 'par', "Tension composée (environ 400 V) : V~, en parallèle entre les deux phases. Calibre ≥ 600 V et EPI adaptés."),
+ mm("Dépannage : mesurer la tension aux bornes d'un interrupteur ouvert sur un circuit d'éclairage.", 'vac', 'vo', 'par', "En V~ aux bornes d'un interrupteur ouvert, on lit environ 230 V si la lampe et le circuit sont bons."),
+ mm("Mesurer la tension d'alimentation d'un capteur 24 V continu sur une machine.", 'vdc', 'vo', 'par', "24 V continu : V⎓ en parallèle entre + et 0 V."),
+ mm("Mesurer le courant absorbé par un radiateur de 2 000 W en 230 V (environ 8,7 A).", 'aac', 'a10', 'ser', "Ampèremètre en série, fonction A~, borne 10 A car le courant dépasse largement le calibre mA. Plus simple et plus sûr : la pince ampèremétrique."),
+ mm("Mesurer le courant d'une LED alimentée par une pile (environ 20 mA).", 'adc', 'ma', 'ser', "Courant continu faible : A⎓, borne mA, en série dans le circuit."),
+ mm("Mesurer le courant de la bobine d'un relais 24 V continu (environ 50 mA).", 'adc', 'ma', 'ser', "50 mA en continu : A⎓, borne mA, en série."),
+ mm("Mesurer le courant absorbé par une perceuse (environ 5 A).", 'aac', 'a10', 'ser', "5 A alternatif : A~, borne 10 A, en série."),
+ mm("Mesurer le courant de charge d'une batterie 12 V (environ 3 A).", 'adc', 'a10', 'ser', "3 A continu : A⎓, borne 10 A (le calibre mA est limité à quelques centaines de mA)."),
+ mm("Mesurer le signal d'un capteur 4-20 mA.", 'adc', 'ma', 'ser', "Boucle 4-20 mA = courant continu faible : A⎓, borne mA, en série dans la boucle."),
+ mm("Mesurer la résistance de l'élément chauffant d'un chauffe-eau.", 'ohm', 'vo', 'hors', "Ohmmètre : TOUJOURS hors tension, appareil consigné et isolé du circuit."),
+ mm("Mesurer la résistance d'un enroulement de moteur.", 'ohm', 'vo', 'hors', "Fonction Ω, moteur consigné et déconnecté. Les trois enroulements doivent avoir la même valeur."),
+ mm("Mesurer la résistance de la bobine d'un contacteur.", 'ohm', 'vo', 'hors', "Fonction Ω hors tension. Bobine coupée = OL (infini)."),
+ mm("Vérifier la valeur d'une résistance démontée d'une carte.", 'ohm', 'vo', 'hors', "Fonction Ω, composant hors tension et hors circuit."),
+ mm("Vérifier la continuité du conducteur vert-jaune d'une rallonge.", 'bip', 'vo', 'hors', "Testeur de continuité (bip) hors tension : un bip = le conducteur n'est pas coupé."),
+ mm("Vérifier qu'un fusible n'est pas grillé.", 'bip', 'vo', 'hors', "Fusible retiré, testeur de continuité : bip = fusible bon, rien = fusible grillé."),
+ mm("Repérer les deux extrémités d'un même fil dans une gaine.", 'bip', 'vo', 'hors', "Sonnage des conducteurs : continuité hors tension."),
+ mm("Vérifier que le contact NO d'un bouton poussoir se ferme quand on appuie.", 'bip', 'vo', 'hors', "Continuité hors tension : pas de bip au repos, bip quand on appuie."),
+ mm("Contrôler la tension aux bornes d'un chargeur USB.", 'vdc', 'vo', 'par', "USB = 5 V continu : V⎓."),
+];
+MODS.find(m => m.id === 'mesures').ex.push(...MULTI,
+ q("Un four absorbe 15 A. Ton multimètre a une borne 10 A maximum. Que fais-tu ?", ["J'utilise une pince ampèremétrique", 'Je branche quand même sur la borne 10 A', 'Je mets la pointe sur la borne mA', 'Je mesure en parallèle'], "On ne dépasse jamais le calibre max : la pince mesure sans ouvrir le circuit et sans limite de 10 A."),
+ q("Pourquoi ne faut-il jamais brancher le multimètre en parallèle sur une prise quand la pointe est sur la borne A ?", ["L'ampèremètre a une résistance quasi nulle : c'est un court-circuit", "La mesure serait fausse mais sans danger", "Le multimètre afficherait 0", "Ça mesure la puissance"], "En position ampèremètre, l'appareil est un fil : en parallèle sur 230 V, c'est le court-circuit (fusible de l'appareil, arc électrique)."),
+ vf("Pour vérifier l'absence de tension avant d'intervenir, on utilise un VAT, pas un multimètre.", true, "Le VAT (vérificateur d'absence de tension, NF EN 61243-3) est l'appareil obligatoire pour la VAT. Le multimètre peut être mal réglé ou avoir un fusible grillé."),
+);
 
 M({
 id: 'protections', t: "Les protections électriques", ic: 'shield', col: '#c62828', ep: 'EP1 · EP2 · EP3',
@@ -1291,7 +1343,7 @@ ex: [
 
 M({
 id: 'eclairage', t: "Montages d'éclairage et lampes", ic: 'bulb', col: '#fbc02d', ep: 'EP1 · EP2 · EP3',
-gens: [], wiring: ['sa', 'da', 'vv', 'perm', 'tl', 'pc', 'prise'],
+gens: ['lumen'], wiring: ['sa', 'da', 'vv', 'perm', 'tl', 'pc', 'prise'],
 cours: `
 # 1. Simple allumage (SA)
 **But** : commander un ou plusieurs points lumineux depuis **un seul endroit**.
@@ -1433,7 +1485,7 @@ ex: [
 
 M({
 id: 'logement', t: "Le logement et la NF C 15-100", ic: 'house', col: '#1565c0', ep: 'EP1 · EP2',
-gens: ['nbId', 'prisesCircuit'],
+gens: ['nbId', 'prisesCircuit', 'ipCode'],
 cours: `
 # 1. La norme NF C 15-100
 C'est la norme française des installations électriques **basse tension**. Elle fixe les règles de sécurité et de confort dans les logements, bureaux, commerces… Depuis **2024**, c'est une **série de normes** (NF C 15-100-1 pour les règles générales, NF C 15-100-10 pour le logement, etc.), applicable aux nouveaux projets depuis le **1er septembre 2025**.
@@ -3302,48 +3354,48 @@ const fr = (x, d = 2) => String(rd(x, d)).replace('.', ',');
 const GENS = {
  ohm() {
   const k = ri(0, 2);
-  if (k === 0) { const R = pick([10, 22, 47, 100, 150, 230, 470]), I = pick([0.1, 0.2, 0.5, 1, 1.5, 2]); return num(`Une résistance de ${R} Ω est traversée par ${fr(I)} A. Calcule la tension U à ses bornes.`, R * I, 'V', 0.01, `U = R × I = ${R} × ${fr(I)} = ${fr(R * I)} V.`); }
-  if (k === 1) { const U = pick([12, 24, 48, 230]), R = pick([10, 20, 40, 46, 60, 115]); return num(`Un récepteur de ${R} Ω est alimenté sous ${U} V. Calcule le courant I.`, U / R, 'A', 0.02, `I = U / R = ${U} / ${R} ≈ ${fr(U / R)} A.`); }
-  const U = pick([12, 24, 230]), I = pick([0.5, 2, 4, 5, 10]); return num(`Sous ${U} V, un appareil absorbe ${fr(I)} A. Calcule sa résistance R.`, U / I, 'Ω', 0.02, `R = U / I = ${U} / ${fr(I)} = ${fr(U / I)} Ω.`);
+  if (k === 0) { const R = pick([10, 15, 22, 33, 47, 56, 68, 82, 100, 120, 150, 220, 230, 330, 470]), I = pick([0.1, 0.2, 0.25, 0.4, 0.5, 0.8, 1, 1.2, 1.5, 2]); return num(`Une résistance de ${R} Ω est traversée par ${fr(I)} A. Calcule la tension U à ses bornes.`, R * I, 'V', 0.01, `U = R × I = ${R} × ${fr(I)} = ${fr(R * I)} V.`); }
+  if (k === 1) { const U = pick([5, 9, 12, 24, 48, 110, 230]), R = pick([5, 10, 12, 20, 24, 40, 46, 50, 60, 80, 100, 115]); return num(`Un récepteur de ${R} Ω est alimenté sous ${U} V. Calcule le courant I.`, U / R, 'A', 0.02, `I = U / R = ${U} / ${R} ≈ ${fr(U / R)} A.`); }
+  const U = pick([12, 24, 48, 230, 400]), I = pick([0.5, 1, 2, 2.5, 4, 5, 8, 10, 16]); return num(`Sous ${U} V, un appareil absorbe ${fr(I)} A. Calcule sa résistance R.`, U / I, 'Ω', 0.02, `R = U / I = ${U} / ${fr(I)} = ${fr(U / I)} Ω.`);
  },
  serie() { const a = ri(1, 9) * 10, b = ri(1, 9) * 10, c = ri(1, 9) * 5; return num(`Trois résistances de ${a} Ω, ${b} Ω et ${c} Ω sont en série. Résistance équivalente ?`, a + b + c, 'Ω', 0.001, `En série on additionne : ${a} + ${b} + ${c} = ${a + b + c} Ω.`); },
- para() { const a = pick([10, 20, 30, 40, 60, 100]), b = pick([10, 20, 30, 40, 60, 100]); const r = a * b / (a + b); return num(`Deux résistances de ${a} Ω et ${b} Ω sont en parallèle. Résistance équivalente ?`, r, 'Ω', 0.02, `Réq = (R1 × R2)/(R1 + R2) = ${a * b} / ${a + b} ≈ ${fr(r)} Ω.`); },
+ para() { const a = pick([10, 12, 15, 20, 30, 40, 47, 50, 60, 80, 100, 120, 150, 220]), b = pick([10, 12, 15, 20, 30, 40, 47, 50, 60, 80, 100, 120, 150, 220]); const r = a * b / (a + b); return num(`Deux résistances de ${a} Ω et ${b} Ω sont en parallèle. Résistance équivalente ?`, r, 'Ω', 0.02, `Réq = (R1 × R2)/(R1 + R2) = ${a * b} / ${a + b} ≈ ${fr(r)} Ω.`); },
  conv() {
   const c = pick([[() => { const v = pick([30, 300, 500, 10, 75]); return [`Convertis ${v} mA en A.`, v / 1000, 'A', `${v} ÷ 1 000 = ${fr(v / 1000, 3)} A.`]; }], [() => { const v = pick([2.2, 4.7, 10, 1.5]); return [`Convertis ${fr(v)} kΩ en Ω.`, v * 1000, 'Ω', `${fr(v)} × 1 000 = ${v * 1000} Ω.`]; }], [() => { const v = pick([3.5, 2.3, 7.36, 0.75]); return [`Convertis ${fr(v)} kW en W.`, v * 1000, 'W', `× 1 000.`]; }], [() => { const v = pick([1500, 2500, 800]); return [`Convertis ${v} W en kW.`, v / 1000, 'kW', `÷ 1 000.`]; }], [() => { const v = pick([0.5, 2, 20]); return [`Convertis ${fr(v)} MΩ en Ω.`, v * 1e6, 'Ω', `× 1 000 000.`]; }]])[0]();
   return num(c[0], c[1], c[2], 0.001, c[3]);
  },
- resistivite() { const L = pick([10, 20, 25, 30, 50]), S = pick([1.5, 2.5, 6]); const r = 0.017 * 2 * L / S; return num(`Câble cuivre de ${L} m (aller + retour = ${2 * L} m), section ${fr(S)} mm², ρ = 0,017 Ω·mm²/m. Résistance totale ?`, r, 'Ω', 0.03, `R = ρ × L / S = 0,017 × ${2 * L} / ${fr(S)} ≈ ${fr(r, 3)} Ω.`); },
- pui() { const U = pick([12, 24, 230]), I = pick([0.5, 2, 4.5, 8, 10, 13]); return num(`Un appareil sous ${U} V absorbe ${fr(I)} A (cos φ = 1). Puissance ?`, U * I, 'W', 0.01, `P = U × I = ${U} × ${fr(I)} = ${fr(U * I)} W.`); },
+ resistivite() { const L = pick([10, 15, 20, 25, 30, 40, 50, 75, 100]), S = pick([1.5, 2.5, 4, 6, 10]); const r = 0.017 * 2 * L / S; return num(`Câble cuivre de ${L} m (aller + retour = ${2 * L} m), section ${fr(S)} mm², ρ = 0,017 Ω·mm²/m. Résistance totale ?`, r, 'Ω', 0.03, `R = ρ × L / S = 0,017 × ${2 * L} / ${fr(S)} ≈ ${fr(r, 3)} Ω.`); },
+ pui() { const U = pick([12, 24, 48, 230]), I = pick([0.5, 1, 1.5, 2, 3, 4.5, 6, 8, 10, 13, 16]); return num(`Un appareil sous ${U} V absorbe ${fr(I)} A (cos φ = 1). Puissance ?`, U * I, 'W', 0.01, `P = U × I = ${U} × ${fr(I)} = ${fr(U * I)} W.`); },
  courantP() { const [n, P] = pick([['un four', 3000], ['un lave-linge', 2200], ['un radiateur', 1500], ['un chauffe-eau', 2400], ['une plaque', 6900], ['une bouilloire', 2000]]); return num(`Quel courant absorbe ${n} de ${P} W sous 230 V ?`, P / 230, 'A', 0.02, `I = P / U = ${P} / 230 ≈ ${fr(P / 230, 1)} A.`); },
- energie() { const P = pick([60, 100, 1000, 1500, 2000, 3000]), h = pick([2, 3, 4, 5, 8]), m = pick([0, 30]); const t = h + m / 60; return num(`Un appareil de ${P} W fonctionne ${h} h${m ? ' ' + m + ' min' : ''}. Énergie consommée en kWh ?`, P * t / 1000, 'kWh', 0.02, `E = P × t = ${fr(P / 1000, 3)} kW × ${fr(t)} h = ${fr(P * t / 1000, 3)} kWh.${m ? ' (30 min = 0,5 h !)' : ''}`); },
- cout() { const E = pick([120, 250, 380, 450]), p = pick([0.2, 0.25, 0.27]); return num(`Un logement consomme ${E} kWh dans le mois, le kWh coûte ${fr(p)} €. Coût de l'énergie ?`, E * p, '€', 0.01, `${E} × ${fr(p)} = ${fr(E * p)} €.`); },
- rendement() { const Pa = pick([1000, 1500, 2000, 4000]), eta = pick([0.75, 0.8, 0.85, 0.9]); const Pu = Pa * eta; return num(`Un moteur absorbe ${Pa} W et fournit ${Pu} W mécaniques. Rendement en % ?`, eta * 100, '%', 0.01, `η = Pu / Pa = ${Pu} / ${Pa} = ${fr(eta)} soit ${eta * 100} %.`); },
- joule() { const R = pick([0.1, 0.2, 0.5, 1]), I = pick([10, 16, 20, 32]); return num(`Un câble de résistance ${fr(R)} Ω est parcouru par ${I} A. Pertes par effet Joule ?`, R * I * I, 'W', 0.01, `P = R × I² = ${fr(R)} × ${I}² = ${fr(R * I * I)} W.`); },
- crete() { const U = pick([12, 24, 48, 230]); return num(`Une tension sinusoïdale vaut ${U} V efficaces. Valeur maximale ?`, U * Math.SQRT2, 'V', 0.02, `Umax = U × √2 = ${U} × 1,414 ≈ ${fr(U * Math.SQRT2, 1)} V.`); },
- periode() { const f = pick([50, 60, 100, 200, 1000]); return num(`Un signal a une fréquence de ${f} Hz. Sa période en millisecondes ?`, 1000 / f, 'ms', 0.02, `T = 1 / f = 1 / ${f} s = ${fr(1000 / f)} ms.`); },
- cosphi() { const U = 230, I = pick([2, 4, 5, 8, 10]), c = pick([0.7, 0.8, 0.85, 0.9]); return num(`Un moteur monophasé absorbe ${I} A sous 230 V avec cos φ = ${fr(c)}. Puissance active ?`, U * I * c, 'W', 0.02, `P = U × I × cos φ = 230 × ${I} × ${fr(c)} = ${fr(U * I * c)} W.`); },
- tri() { const I = pick([5, 8, 10, 12, 16]), c = pick([0.8, 0.82, 0.85, 0.88]); const P = 400 * I * Math.sqrt(3) * c; return num(`Moteur triphasé 400 V, I = ${I} A, cos φ = ${fr(c)}. Puissance active ?`, P, 'W', 0.02, `P = U × I × √3 × cos φ = 400 × ${I} × 1,732 × ${fr(c)} ≈ ${Math.round(P)} W.`); },
+ energie() { const P = pick([10, 60, 100, 500, 750, 1000, 1500, 2000, 2400, 3000]), h = pick([1, 2, 3, 4, 5, 6, 8, 10]), m = pick([0, 15, 30, 45]); const t = h + m / 60; return num(`Un appareil de ${P} W fonctionne ${h} h${m ? ' ' + m + ' min' : ''}. Énergie consommée en kWh ?`, P * t / 1000, 'kWh', 0.02, `E = P × t = ${fr(P / 1000, 3)} kW × ${fr(t)} h = ${fr(P * t / 1000, 3)} kWh.${m ? ' (30 min = 0,5 h !)' : ''}`); },
+ cout() { const E = pick([90, 120, 180, 250, 320, 380, 450, 600, 750]), p = pick([0.2, 0.22, 0.25, 0.27, 0.3]); return num(`Un logement consomme ${E} kWh dans le mois, le kWh coûte ${fr(p)} €. Coût de l'énergie ?`, E * p, '€', 0.01, `${E} × ${fr(p)} = ${fr(E * p)} €.`); },
+ rendement() { const Pa = pick([500, 800, 1000, 1500, 2000, 2500, 4000, 5000]), eta = pick([0.7, 0.75, 0.8, 0.85, 0.9, 0.95]); const Pu = Pa * eta; return num(`Un moteur absorbe ${Pa} W et fournit ${Pu} W mécaniques. Rendement en % ?`, eta * 100, '%', 0.01, `η = Pu / Pa = ${Pu} / ${Pa} = ${fr(eta)} soit ${eta * 100} %.`); },
+ joule() { const R = pick([0.05, 0.1, 0.2, 0.3, 0.5, 1]), I = pick([5, 10, 16, 20, 25, 32]); return num(`Un câble de résistance ${fr(R)} Ω est parcouru par ${I} A. Pertes par effet Joule ?`, R * I * I, 'W', 0.01, `P = R × I² = ${fr(R)} × ${I}² = ${fr(R * I * I)} W.`); },
+ crete() { const U = pick([6, 12, 24, 48, 110, 127, 230, 400]); return num(`Une tension sinusoïdale vaut ${U} V efficaces. Valeur maximale ?`, U * Math.SQRT2, 'V', 0.02, `Umax = U × √2 = ${U} × 1,414 ≈ ${fr(U * Math.SQRT2, 1)} V.`); },
+ periode() { const f = pick([20, 25, 40, 50, 60, 100, 125, 200, 250, 400, 500, 1000]); return num(`Un signal a une fréquence de ${f} Hz. Sa période en millisecondes ?`, 1000 / f, 'ms', 0.02, `T = 1 / f = 1 / ${f} s = ${fr(1000 / f)} ms.`); },
+ cosphi() { const U = 230, I = pick([2, 3, 4, 5, 6, 8, 10, 12]), c = pick([0.6, 0.7, 0.75, 0.8, 0.85, 0.9]); return num(`Un moteur monophasé absorbe ${I} A sous 230 V avec cos φ = ${fr(c)}. Puissance active ?`, U * I * c, 'W', 0.02, `P = U × I × cos φ = 230 × ${I} × ${fr(c)} = ${fr(U * I * c)} W.`); },
+ tri() { const I = pick([3, 5, 6, 8, 10, 12, 16, 20, 25]), c = pick([0.75, 0.8, 0.82, 0.85, 0.88]); const P = 400 * I * Math.sqrt(3) * c; return num(`Moteur triphasé 400 V, I = ${I} A, cos φ = ${fr(c)}. Puissance active ?`, P, 'W', 0.02, `P = U × I × √3 × cos φ = 400 × ${I} × 1,732 × ${fr(c)} ≈ ${Math.round(P)} W.`); },
  triV() { const V = pick([127, 230, 400]); return num(`En triphasé, la tension simple vaut ${V} V. Tension composée ?`, V * Math.sqrt(3), 'V', 0.02, `U = V × √3 = ${V} × 1,732 ≈ ${Math.round(V * Math.sqrt(3))} V.`); },
- contin() { const L = pick([15, 20, 30, 40]), S = pick([1.5, 2.5]); const r = 0.017 * 2 * L / S; return num(`Contrôle de continuité : câble ${fr(S)} mm² de ${L} m (aller-retour ${2 * L} m). Valeur théorique ? (ρ = 0,017)`, r, 'Ω', 0.04, `R = 0,017 × ${2 * L} / ${fr(S)} ≈ ${fr(r, 2)} Ω. Une valeur de plusieurs ohms signalerait un mauvais contact.`); },
+ contin() { const L = pick([10, 12, 15, 18, 20, 25, 30, 35, 40]), S = pick([1.5, 2.5, 4]); const r = 0.017 * 2 * L / S; return num(`Contrôle de continuité : câble ${fr(S)} mm² de ${L} m (aller-retour ${2 * L} m). Valeur théorique ? (ρ = 0,017)`, r, 'Ω', 0.04, `R = 0,017 × ${2 * L} / ${fr(S)} ≈ ${fr(r, 2)} Ω. Une valeur de plusieurs ohms signalerait un mauvais contact.`); },
  isolR() { const v = pick([0.08, 0.3, 0.45, 0.6, 2, 45, 250]); const ok = v >= 0.5; return q(`Mesure d'isolement sous 500 V d'un circuit 230 V : ${fr(v)} MΩ. Conclusion ?`, ok ? ['Conforme (≥ 0,5 MΩ)', 'Non conforme, défaut d\'isolement', 'Il faut refaire la mesure sous tension', 'La mesure est impossible'] : ['Non conforme, défaut d\'isolement', 'Conforme (≥ 0,5 MΩ)', 'Il faut refaire la mesure sous tension', 'Conforme car > 0'], 'Le minimum réglementaire est 0,5 MΩ sous 500 V continu.'); },
- echelle() { const e = pick([20, 50, 100]), d = pick([2, 3, 4.5, 6, 8]); return num(`Sur un plan au 1/${e}, une longueur mesure ${fr(d)} cm. Longueur réelle en mètres ?`, d * e / 100, 'm', 0.01, `${fr(d)} × ${e} = ${fr(d * e)} cm = ${fr(d * e / 100)} m.`); },
+ echelle() { const e = pick([10, 20, 25, 50, 100]), d = pick([1.5, 2, 3, 4.5, 5, 6, 7.5, 8, 12]); return num(`Sur un plan au 1/${e}, une longueur mesure ${fr(d)} cm. Longueur réelle en mètres ?`, d * e / 100, 'm', 0.01, `${fr(d)} × ${e} = ${fr(d * e)} cm = ${fr(d * e / 100)} m.`); },
  calibreDj() { const [s, c] = pick([['1,5', '16 A'], ['2,5', '20 A'], ['4', '25 A'], ['6', '32 A']]); return q(`Quel est le calibre maximal du disjoncteur protégeant un circuit en ${s} mm² cuivre (logement) ?`, [c, ...['10 A', '16 A', '20 A', '25 A', '32 A', '40 A'].filter(x => x !== c).sort(() => Math.random() - 0.5).slice(0, 3)], 'Retiens : 1,5 → 16 A ; 2,5 → 20 A ; 4 → 25 A ; 6 → 32 A.'); },
- chute() { const L = pick([15, 20, 25, 30, 40]), S = pick([1.5, 2.5]), I = pick([8, 10, 16]); const du = 2 * 0.0225 * L * I / S; return num(`Monophasé : câble ${fr(S)} mm² de ${L} m, I = ${I} A, cos φ = 1, ρ = 0,0225. Chute de tension en % de 230 V ?`, du / 230 * 100, '%', 0.03, `ΔU = 2 × 0,0225 × ${L} × ${I} / ${fr(S)} = ${fr(du)} V ; ${fr(du)} / 230 × 100 ≈ ${fr(du / 2.3, 1)} %. Limite : 3 % éclairage, 5 % autres.`); },
+ chute() { const L = pick([10, 15, 20, 25, 30, 35, 40, 50]), S = pick([1.5, 2.5, 4]), I = pick([6, 8, 10, 13, 16]); const du = 2 * 0.0225 * L * I / S; return num(`Monophasé : câble ${fr(S)} mm² de ${L} m, I = ${I} A, cos φ = 1, ρ = 0,0225. Chute de tension en % de 230 V ?`, du / 230 * 100, '%', 0.03, `ΔU = 2 × 0,0225 × ${L} × ${I} / ${fr(S)} = ${fr(du)} V ; ${fr(du)} / 230 × 100 ≈ ${fr(du / 2.3, 1)} %. Limite : 3 % éclairage, 5 % autres.`); },
  sectionChoix() { const [a, c] = pick([['un lave-linge', '2,5 mm² – 20 A, circuit dédié'], ['une plaque de cuisson 7 kW', '6 mm² – 32 A, circuit dédié'], ['6 points lumineux', '1,5 mm² – 16 A'], ['un four', '2,5 mm² – 20 A, circuit dédié'], ['10 prises d\'un séjour et d\'une chambre', '2,5 mm² – 20 A'], ['une VMC', '1,5 mm² – 2 A'], ['un chauffe-eau 3 000 W', '2,5 mm² – 20 A, circuit dédié']]); const all = ['2,5 mm² – 20 A, circuit dédié', '6 mm² – 32 A, circuit dédié', '1,5 mm² – 16 A', '2,5 mm² – 20 A', '1,5 mm² – 2 A', '4 mm² – 40 A']; return q(`Quel circuit pour ${a} ?`, [c, ...all.filter(x => x !== c).sort(() => Math.random() - 0.5).slice(0, 3)], ''); },
  nbId() { const n = ri(6, 26); const r = Math.max(2, Math.ceil(n / 8)); return num(`Un logement compte ${n} circuits. Combien d'interrupteurs différentiels 30 mA au minimum ?`, r, 'ID', 0, `8 circuits max par ID et au moins 2 ID : max(2, ${n}/8 arrondi au-dessus) = ${r}.`); },
  prisesCircuit() { const n = ri(9, 40); const r = Math.ceil(n / 12); return num(`Il faut alimenter ${n} prises (hors cuisine) en circuits 20 A / 2,5 mm². Combien de circuits au minimum ?`, r, 'circuits', 0, `12 prises max par circuit : ${n} / 12 arrondi au-dessus = ${r}.`); },
  vitesse() { const p = ri(1, 4), f = 50; return num(`Moteur asynchrone à ${p} paire${p > 1 ? 's' : ''} de pôles en ${f} Hz. Vitesse de synchronisme en tr/min ?`, 60 * f / p, 'tr/min', 0.001, `ns = f / p = ${f}/${p} tr/s × 60 = ${60 * f / p} tr/min.`); },
  thermique() { const Pu = pick([1.5, 2.2, 3, 4, 5.5]), eta = pick([0.8, 0.85]), c = pick([0.8, 0.85]); const I = Pu * 1000 / (eta * Math.sqrt(3) * 400 * c); return num(`Moteur triphasé 400 V : Pu = ${fr(Pu)} kW, η = ${fr(eta)}, cos φ = ${fr(c)}. Calcule le courant absorbé (réglage du relais thermique).`, I, 'A', 0.03, `Pa = Pu / η = ${fr(Pu * 1000 / eta, 0)} W ; I = Pa / (√3 × U × cos φ) ≈ ${fr(I, 1)} A.`); },
- contact() { const U = pick([50, 100, 230]), R = pick([1000, 2000, 5000]); const I = U / R * 1000; return num(`Une personne de résistance ${R} Ω touche une masse sous ${U} V. Courant traversant (en mA) ?`, I, 'mA', 0.01, `I = U / R = ${U} / ${R} = ${fr(I / 1000, 3)} A = ${fr(I, 1)} mA. ${I >= 30 ? 'Au-delà de 30 mA : danger vital !' : I >= 10 ? 'Au-delà de 10 mA : non-lâcher.' : ''}`); },
- pv() { const k = pick([3, 4.5, 6, 9]), y = pick([1000, 1200, 1300]); return num(`Une installation photovoltaïque de ${fr(k)} kWc produit ${y} kWh par kWc et par an. Production annuelle ?`, k * y, 'kWh', 0.01, `${fr(k)} × ${y} = ${fr(k * y, 0)} kWh/an.`); },
+ contact() { const U = pick([25, 50, 100, 230, 400]), R = pick([500, 1000, 1500, 2000, 5000]); const I = U / R * 1000; return num(`Une personne de résistance ${R} Ω touche une masse sous ${U} V. Courant traversant (en mA) ?`, I, 'mA', 0.01, `I = U / R = ${U} / ${R} = ${fr(I / 1000, 3)} A = ${fr(I, 1)} mA. ${I >= 30 ? 'Au-delà de 30 mA : danger vital !' : I >= 10 ? 'Au-delà de 10 mA : non-lâcher.' : ''}`); },
+ pv() { const k = pick([1.5, 3, 4.5, 6, 9, 12]), y = pick([900, 1000, 1100, 1200, 1300, 1400]); return num(`Une installation photovoltaïque de ${fr(k)} kWc produit ${y} kWh par kWc et par an. Production annuelle ?`, k * y, 'kWh', 0.01, `${fr(k)} × ${y} = ${fr(k * y, 0)} kWh/an.`); },
  eco() { const n = pick([6, 10, 20]), a = pick([50, 60]), b = pick([6, 7, 8]), h = pick([1000, 1500, 2000]); const e = n * (a - b) * h / 1000 * 0.25; return num(`On remplace ${n} lampes de ${a} W par des LED de ${b} W, allumées ${h} h par an. Économie annuelle à 0,25 €/kWh ?`, e, '€', 0.02, `Économie = ${n} × (${a} − ${b}) W × ${h} h = ${fr(n * (a - b) * h / 1000, 1)} kWh × 0,25 = ${fr(e)} €.`); },
  bruit() { const v = pick([75, 82, 88]); const a = v < 80 ? 'Aucune obligation particulière' : v < 85 ? 'Protections mises à disposition (port conseillé)' : 'Port des protections auditives obligatoire'; return q(`Le niveau sonore sur le chantier est de ${v} dB(A). Que prévoit la réglementation ?`, [a, ...['Aucune obligation particulière', 'Protections mises à disposition (port conseillé)', 'Port des protections auditives obligatoire', 'Arrêt immédiat du chantier'].filter(x => x !== a)], 'Seuils : 80 dB(A) mise à disposition, 85 dB(A) port obligatoire, 87 dB(A) valeur limite.'); },
- pct() { const v = pick([120, 250, 480, 1200]), p = pick([5.5, 10, 15, 20]); const up = Math.random() < 0.5; return num(up ? `Un devis de ${v} € HT avec TVA à ${fr(p)} %. Prix TTC ?` : `Un article à ${v} € bénéficie d'une remise de ${fr(p)} %. Nouveau prix ?`, up ? v * (1 + p / 100) : v * (1 - p / 100), '€', 0.005, up ? `${v} × ${fr(1 + p / 100, 3)} = ${fr(v * (1 + p / 100))} €.` : `${v} × ${fr(1 - p / 100, 3)} = ${fr(v * (1 - p / 100))} €.`); },
- regle3() { const a = pick([5, 10, 25, 50]), pa = pick([4, 6.5, 12, 30]), b = pick([15, 35, 40, 75, 100]); return num(`${a} m de câble coûtent ${fr(pa)} €. Combien coûtent ${b} m ?`, pa * b / a, '€', 0.01, `${b} × ${fr(pa)} / ${a} = ${fr(pa * b / a)} €.`); },
+ pct() { const v = pick([80, 120, 200, 250, 480, 650, 1200, 2500]), p = pick([5.5, 10, 15, 20, 25]); const up = Math.random() < 0.5; return num(up ? `Un devis de ${v} € HT avec TVA à ${fr(p)} %. Prix TTC ?` : `Un article à ${v} € bénéficie d'une remise de ${fr(p)} %. Nouveau prix ?`, up ? v * (1 + p / 100) : v * (1 - p / 100), '€', 0.005, up ? `${v} × ${fr(1 + p / 100, 3)} = ${fr(v * (1 + p / 100))} €.` : `${v} × ${fr(1 - p / 100, 3)} = ${fr(v * (1 - p / 100))} €.`); },
+ regle3() { const a = pick([5, 10, 20, 25, 50]), pa = pick([4, 6.5, 8, 12, 18, 30]), b = pick([15, 30, 35, 40, 60, 75, 100, 150]); return num(`${a} m de câble coûtent ${fr(pa)} €. Combien coûtent ${b} m ?`, pa * b / a, '€', 0.01, `${b} × ${fr(pa)} / ${a} = ${fr(pa * b / a)} €.`); },
  aire() { const k = ri(0, 2); if (k === 0) { const L = pick([3.5, 4, 5.2, 6]), l = pick([2.5, 3, 3.6]); return num(`Aire d'une pièce de ${fr(L)} m × ${fr(l)} m ?`, L * l, 'm²', 0.01, `${fr(L)} × ${fr(l)} = ${fr(L * l)} m².`); } if (k === 1) { const d = pick([1.38, 1.78, 2.76]); const s = Math.PI * d * d / 4; return num(`Un conducteur rond a un diamètre de ${fr(d)} mm. Calcule sa section (π × d² / 4).`, s, 'mm²', 0.03, `S = 3,14 × ${fr(d)}² / 4 ≈ ${fr(s, 1)} mm².`); } const b = pick([3, 4, 6]), h = pick([2, 2.5, 5]); return num(`Aire d'un triangle de base ${b} m et de hauteur ${fr(h)} m ?`, b * h / 2, 'm²', 0.01, `b × h / 2 = ${fr(b * h / 2)} m².`); },
- pytha() { const [a, b] = pick([[3, 4], [6, 8], [2.4, 3.2], [5, 12], [1.5, 2]]); return num(`Une échelle s'appuie contre un mur : pied à ${fr(a)} m du mur, sommet à ${fr(b)} m de haut. Longueur de l'échelle ?`, Math.hypot(a, b), 'm', 0.01, `√(${fr(a)}² + ${fr(b)}²) = ${fr(Math.hypot(a, b))} m.`); },
+ pytha() { const [a, b] = pick([[3, 4], [6, 8], [2.4, 3.2], [5, 12], [1.5, 2], [0.9, 1.2], [1.2, 1.6], [1.8, 2.4], [2.1, 2.8], [0.6, 0.8], [1, 2.4]]); return num(`Une échelle s'appuie contre un mur : pied à ${fr(a)} m du mur, sommet à ${fr(b)} m de haut. Longueur de l'échelle ?`, Math.hypot(a, b), 'm', 0.01, `√(${fr(a)}² + ${fr(b)}²) = ${fr(Math.hypot(a, b))} m.`); },
  convL() { const c = pick([['1 h 45 min', 1.75, 'h'], ['2 h 15 min', 2.25, 'h'], ['45 min', 0.75, 'h'], ['90 min', 1.5, 'h'], ['2,5 m²', 25000, 'cm²'], ['3 500 mm', 3.5, 'm'], ['0,2 m³', 200, 'L']]); return num(`Convertis ${c[0]} en ${c[2]}.`, c[1], c[2], 0.001, `${c[0]} = ${fr(c[1], 3)} ${c[2]}.`); },
- poids() { const m = pick([2, 5, 12, 25, 40]); return num(`Quel est le poids d'un touret de câble de ${m} kg (g = 9,8 N/kg) ?`, m * 9.8, 'N', 0.01, `P = m × g = ${m} × 9,8 = ${fr(m * 9.8, 1)} N.`); },
+ poids() { const m = pick([2, 3, 5, 8, 12, 15, 20, 25, 30, 40, 50]); return num(`Quel est le poids d'un touret de câble de ${m} kg (g = 9,8 N/kg) ?`, m * 9.8, 'N', 0.01, `P = m × g = ${m} × 9,8 = ${fr(m * 9.8, 1)} N.`); },
  moy() { const a = [ri(8, 16), ri(8, 16), ri(8, 16), ri(8, 16)]; const m = a.reduce((x, y) => x + y) / 4; return num(`Notes : ${a.join(' ; ')}. Moyenne ?`, m, '', 0.001, `(${a.join(' + ')}) / 4 = ${fr(m)}.`); },
 };
 
@@ -3426,6 +3478,29 @@ Object.assign(GENS, {
   const r = sections.find(s => s >= minS && du(s) <= lim);
   const f = x => String(x).replace('.', ',');
   return q(`Liaison de ${L} m (monophasé 230 V, cos φ = 1) pour ${n}. Chute de tension max ${lim} %. Quelle section minimale ?`, [f(r) + ' mm²', ...sections.filter(s => s !== r).slice(0, 3).map(s => f(s) + ' mm²')], `ΔU % = 2 × 0,0225 × ${L} × ${I} / S / 230 × 100 → ${sections.filter(s => s >= minS).map(s => `${f(s)} mm² : ${f(Math.round(du(s) * 10) / 10)} %`).join(' ; ')}. La plus petite section qui respecte ${lim} % (et le calibre) : ${f(r)} mm².`);
+ },
+});
+
+// --- IP, efficacité lumineuse, calibre de multimètre ---
+const IP1 = ['non protégé contre les corps solides', 'protégé contre les corps solides > 50 mm (le dos de la main)', 'protégé contre les corps solides > 12,5 mm (les doigts)', 'protégé contre les corps solides > 2,5 mm (outils)', 'protégé contre les corps solides > 1 mm (fils)', 'protégé contre les poussières (pas de dépôt nuisible)', 'totalement étanche aux poussières'];
+const IP2 = ["non protégé contre l'eau", "protégé contre les chutes verticales de gouttes d'eau", "protégé contre les gouttes d'eau jusqu'à 15° de la verticale", "protégé contre la pluie (jusqu'à 60° de la verticale)", "protégé contre les projections d'eau de toutes directions", "protégé contre les jets d'eau à la lance", "protégé contre les paquets de mer / jets puissants", "protégé contre l'immersion temporaire", "protégé contre l'immersion prolongée"];
+Object.assign(GENS, {
+ ipCode() {
+  const a = ri(1, 6), b = ri(0, 8), first = Math.random() < .5;
+  if (first) return q(`Indice de protection IP${a}${b} : que signifie le premier chiffre « ${a} » ?`, [IP1[a], ...shuf(IP1.filter((_, k) => k !== a)).slice(0, 3)], `1er chiffre = corps solides (0 à 6), 2e chiffre = eau (0 à 8). IP${a}${b} : ${IP1[a]}, ${IP2[b]}.`);
+  return q(`Indice de protection IP${a}${b} : que signifie le deuxième chiffre « ${b} » ?`, [IP2[b], ...shuf(IP2.filter((_, k) => k !== b)).slice(0, 3)], `1er chiffre = corps solides (0 à 6), 2e chiffre = eau (0 à 8). IP${a}${b} : ${IP1[a]}, ${IP2[b]}.`);
+ },
+ lumen() {
+  const [P, eff] = pick([[5, 100], [7, 100], [9, 90], [10, 100], [12, 100], [15, 80], [60, 12], [40, 12], [20, 60], [36, 90], [18, 75], [11, 80]]);
+  const lm = P * eff;
+  return Math.random() < .5 ? num(`Une lampe de ${P} W produit ${lm.toLocaleString('fr-FR')} lm. Quelle est son efficacité lumineuse ?`, eff, 'lm/W', .02, `Efficacité = flux / puissance = ${lm} ÷ ${P} = ${eff} lm/W.${eff <= 15 ? ' Valeur typique d’une lampe à incandescence.' : eff >= 80 ? ' Valeur typique d’une LED.' : ''}`)
+   : num(`Une lampe a une efficacité de ${eff} lm/W et consomme ${P} W. Quel flux lumineux produit-elle ?`, lm, 'lm', .02, `Flux = efficacité × puissance = ${eff} × ${P} = ${lm} lm.`);
+ },
+ calibreMulti() {
+  const cal = [[0.2, '200 mV'], [2, '2 V'], [20, '20 V'], [200, '200 V'], [600, '600 V']];
+  const [v, what] = pick([[1.5, 'une pile AA (1,5 V)'], [9, 'une pile 9 V'], [12, 'une batterie de 12 V'], [24, 'une alimentation 24 V'], [230, 'une prise 230 V'], [400, 'deux phases (400 V)'], [0.1, 'un capteur qui délivre environ 100 mV'], [3.6, 'une batterie lithium 3,6 V'], [48, 'un bus 48 V continu'], [5, 'un chargeur USB 5 V']]);
+  const ok = cal.find(c => c[0] > v);
+  return q(`Multimètre à calibres manuels (200 mV, 2 V, 20 V, 200 V, 600 V). Pour mesurer ${what}, quel calibre choisir ?`, [ok[1], ...cal.filter(c => c !== ok).map(c => c[1]).sort(() => Math.random() - .5).slice(0, 3)], `On prend le plus petit calibre supérieur à la valeur attendue : ${ok[1]}. Trop petit = « 1 » ou « OL » à l'écran ; trop grand = mesure peu précise. Dans le doute, on commence par le plus grand calibre.`);
  },
 });
 
@@ -4518,32 +4593,46 @@ function departMoteur(back) {
 // ===== Mode Ascension : 10 000 questions, toujours dans le même ordre =====
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function withSeed(seed, fn) { const o = Math.random; Math.random = mulberry32(seed); try { return fn(); } finally { Math.random = o; } }
-const ASC_N = 10000;
+const ASC_TARGET = 10000; let ASC_N = ASC_TARGET;
 let ASC = null;
 const strip = s => s.replace(/\*\*/g, '').replace(/\*/g, '').trim();
+const ASC_V = 2, ASC_GCAP = 400;
+const GCAP = { moy: 60, serie: 120, idAval: 150, diagGen: 90, ipCode: 120, conformite: 120 };
+const MT = { bases: 1, pse: 1.4, general: 1.8, securite: 1.5, maths: 1.5, energie: 2, comm: 2, puissance: 2, mesures: 2, reseau: 2, cables: 2, eclairage: 2, schemas: 2, logement: 2.5, protections: 2.5, alternatif: 3, pieces: 3, maintenance: 3, moteurs: 3, tableau: 3.5, industriel: 3.5, depannage: 3.4 };
+const GT = { conv: 1.2, pct: 1.2, convL: 1.2, calibreMulti: 1.2, moy: 1.4, aire: 1.4, poids: 1.4, ohm: 1.5, pui: 1.5, courantP: 1.5, periode: 1.6, crete: 1.8, ipCode: 1.6, lumen: 1.6, regle3: 1.6,
+ serie: 2.2, para: 2.6, energie: 2.2, cout: 2.4, rendement: 2.4, joule: 2.6, cosphi: 2.6, vitesse: 2.6, pytha: 2.4, contin: 2.4, isolR: 2.4, echelle: 2.2, calibreDj: 2.4, prisesCircuit: 2.4, nbId: 2.6, prisesPiece: 2.4, sdbVol: 2.6, contact: 2.4, bruit: 2.4, pv: 2.6, eco: 2.4, modules: 2.8, iMoteur: 2.8, cosRel: 2.8,
+ resistivite: 3.2, tri: 3.2, triV: 3.2, chute: 3.6, sectionChoix: 3.2, thermique: 3.2, idCal: 3.4, conformite: 3.2, aMcal: 3.4, ac3: 3.2, thermiqueRange: 3.4, diagGen: 3.4, mesureGen: 3.2, idAval: 3.4, dimSection: 3.8 };
+const LEVELS = ['Échauffement', 'Les bases', 'Apprenti', 'Apprenti confirmé', 'Compagnon', 'Ouvrier qualifié', 'Technicien', "Chef d'équipe", 'Expert', 'Maître électricien'];
+const lvl = i => LEVELS[Math.min(9, Math.floor(i / (ASC_N / 10)))];
 function coursQs(m) {
  const out = [], lines = m.cours.split('\n').map(l => l.trim());
  const pool = [...new Set((m.cours.match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2)).filter(x => x.length <= 45))];
- const dig = s => /\d/.test(s);
- let h = '', tb = null, tbH = '';
+ const dig = s => /\d/.test(s), N = lines.length, seenT = new Set();
+ let h = '', tb = null, tbH = '', tbPos = 0;
+ const tag = (it, src, pos, extra = 0) => { it.src = src; it.pos = pos; it.dx = extra; return it; };
  const flushT = () => {
   if (!tb || tb.length < 3) { tb = null; return; }
-  const head = tb[0].map(strip), rows = tb.slice(1).map(r => r.map(strip));
-  const firsts = rows.map(r => r[0]);
+  const head = tb[0].map(strip), rows = tb.slice(1).map(r => r.map(strip)), firsts = rows.map(r => r[0]);
   for (const r of rows) for (let c = 1; c < head.length; c++) {
    if (firsts.filter(x => x === r[0]).length > 1) continue;
    const a = r[c]; if (!a || a.length > 90) continue;
    const ds = [...new Set(rows.map(x => x[c]).filter(x => x && x !== a))];
    if (ds.length < 2) continue;
-   out.push(q(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} ?`, [a, ...shuf(ds).slice(0, 3)], `Tableau du cours : ${m.t}`));
+   const dd = shuf(ds).slice(0, 3);
+   out.push(tag(q(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} ?`, [a, ...dd], `Tableau du cours : ${m.t}`), 'table', tbPos, dig(a) ? .3 : 0));
+   const col = rows.map(x => x[c]);
+   if (col.filter(x => x === a).length === 1) { const rs = shuf([...new Set(firsts)].filter(x => x !== r[0])).slice(0, 3); if (rs.length >= 2) out.push(tag(q(`${tbH} — quel ${head[0].toLowerCase()} a pour ${head[c].toLowerCase()} « ${a} » ?`, [r[0], ...rs], `Tableau du cours : ${m.t}`), 'tableR', tbPos, .2)); }
+   out.push(tag(vf(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} = ${a}.`, true, `Tableau du cours : ${m.t}`), 'vfTab', tbPos, 0));
+   out.push(tag(vf(`${tbH} — ${head[0]} « ${r[0]} » : ${head[c].toLowerCase()} = ${dd[0]}.`, false, `Faux : c'est ${a}. Tableau du cours : ${m.t}`), 'vfTabF', tbPos, dig(a) ? .3 : 0));
   }
   tb = null;
  };
- for (const ln of lines) {
-  if (ln.startsWith('|')) { if (!tb) { tb = []; tbH = h; } tb.push(ln.replace(/^\||\|$/g, '').split('|').map(x => x.trim())); continue; }
+ lines.forEach((ln, li) => {
+  const pos = li / N;
+  if (ln.startsWith('|')) { if (!tb) { tb = []; tbH = h; tbPos = pos; } tb.push(ln.replace(/^\||\|$/g, '').split('|').map(x => x.trim())); return; }
   flushT();
-  if (ln.startsWith('# ')) { h = strip(ln.slice(2)).replace(/^\d+\.\s*/, ''); continue; }
-  if (ln.startsWith('## ')) { h = strip(ln.slice(3)); continue; }
+  if (ln.startsWith('# ')) { h = strip(ln.slice(2)).replace(/^\d+\.\s*/, ''); return; }
+  if (ln.startsWith('## ')) { h = strip(ln.slice(3)); return; }
   const body = ln.replace(/^(- |> |! |= )/, '');
   const bs = (body.match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2));
   for (const b of bs) {
@@ -4553,67 +4642,140 @@ function coursQs(m) {
    const txt = body.replace('**' + b + '**', '_____').replace(/\*\*/g, '').replace(/\*/g, '');
    if (txt.length < 15) continue;
    const near = shuf(cand).sort((x, y) => Math.abs(x.length - b.length) - Math.abs(y.length - b.length)).slice(0, 6);
-   out.push(q(`Complète : ${txt}`, [b, ...shuf(near).slice(0, 3)], `Cours : ${m.t} › ${h}`));
+   const ds = shuf(near).slice(0, 3), src = `Cours : ${m.t} › ${h}`, d = dig(b) ? .3 : 0;
+   out.push(tag(q(`Complète : ${txt}`, [b, ...ds], src), 'cloze', pos, d));
+   const full = strip(body);
+   if (full.length <= 220 && !seenT.has(full)) { seenT.add(full); out.push(tag(vf(full, true, src), 'vfT', pos, 0)); }
+   if (txt.length <= 220) ds.slice(0, 2).forEach(w => out.push(tag(vf(txt.replace('_____', w), false, `Faux : il fallait « ${b} ». ${src}`), 'vfF', pos, d)));
   }
- }
+ });
  flushT();
  return out;
 }
+const KB = { tableR: 1.8, vfTab: .3, vfTabF: 1.2, glossVT: .4, glossVF: .8, qvf: 1, vfT: 0, glossTD: .6, vfS: .6, symq: .8, symf: 1, vfF: 1, cloze: 1, qcmS: 1.1, glossDT: 1.2, table: 1.6, multi: 1.6, trouS: 1.4, errS: 2, numS: 2.2 };
+function ascScore(it, m) {
+ let s = .6 * (MT[m.id] || 2.5) + .5 * (it.pos || 0) + (it.dx || 0) + Math.random() * .4;
+ if (it.src === "gen") s += (GT[it.g] || 2.5) + Math.random() * .5;
+ else s += KB[it.src] || 1;
+ if (it.k === 'trou') s += .15 * ((it.t.match(/\[/g) || []).length - 1);
+ if (it.k === 'err') s += .2 * ((it.t.match(/\{/g) || []).length - 1);
+ const L = (it.t || '').length; if (L > 150) s += .3; if (L > 250) s += .3;
+ return s;
+}
 function buildAsc() {
  return withSeed(20261212, () => {
-  const L = [];
-  const add = (it, m) => { it.m = it.m || m; L.push(it); };
-  const allDefs = MODS.flatMap(m => (m.gloss || []).map(g => g[1]));
-  const allTerms = MODS.flatMap(m => (m.gloss || []).map(g => g[0]));
+  const P = [], keys = new Set();
+  const key = it => it.k + '|' + it.t + '|' + JSON.stringify(it.a ? it.a[0] : it.r != null ? it.r : it.v);
+  const add = (it, m, src) => { const k = key(it); if (keys.has(k)) return false; keys.add(k); const o = { ...it, m: it.m || m }; if (src) o.src = src; o.sc = ascScore(o, m); P.push(o); return true; };
+  const allDefs = MODS.flatMap(m => (m.gloss || []).map(g => g[1])), allTerms = MODS.flatMap(m => (m.gloss || []).map(g => g[0]));
   for (const m of MODS) {
    coursQs(m).forEach(x => add(x, m));
-   (m.gloss || []).forEach(([t, d]) => { const ds = (m.gloss.length >= 4 ? m.gloss.map(g => g[1]) : allDefs).filter(x => x !== d); add(q(`Que signifie « ${t} » ?`, [d, ...shuf(ds).slice(0, 3)], `Vocabulaire : ${m.t}`), m); });
-   m.ex.filter(e => ['qcm', 'vf', 'trou', 'err', 'num'].includes(e.k)).forEach(e => L.push(e));
-   (m.gens || []).filter(g => GENS[g]).forEach(g => { for (let k = 0; k < 3; k++) add(GENS[g](), m); });
+   (m.gloss || []).forEach(([t, d], gi) => {
+    const pos = gi / m.gloss.length * .5;
+    const ds = (m.gloss.length >= 4 ? m.gloss.map(g => g[1]) : allDefs).filter(x => x !== d);
+    add({ ...q(`Que signifie « ${t} » ?`, [d, ...shuf(ds).slice(0, 3)], `Vocabulaire : ${m.t}`), pos }, m, 'glossTD');
+    const ts = (m.gloss.length >= 4 ? m.gloss.map(g => g[0]) : allTerms).filter(x => x !== t);
+    add({ ...q(`Quel mot correspond à : « ${d} » ?`, [t, ...shuf(ts).slice(0, 3)], `Vocabulaire : ${m.t}`), pos }, m, 'glossDT');
+    add({ ...vf(`${t} : ${d}`, true, `Vocabulaire : ${m.t}`), pos }, m, 'glossVT');
+    const od = pick(ds); add({ ...vf(`${t} : ${od}`, false, `Faux. ${t} : ${d}`), pos }, m, 'glossVF');
+   });
+   m.ex.forEach((e, ei) => { const src = { qcm: 'qcmS', vf: 'vfS', trou: 'trouS', err: 'errS', num: 'numS', multi: 'multi' }[e.k]; if (src) add({ ...e, pos: ei / m.ex.length }, m, src); });
+   m.ex.filter(e => e.k === 'qcm' && e.t.length < 200).forEach((e, ei) => { const pos = ei / m.ex.length, ok = Math.random() < .5, w = ok ? e.a[0] : pick(e.a.slice(1));
+    add({ ...vf(`${e.t.replace(/\s*[?:]\s*$/, '')} → réponse : « ${w} »`, ok, ok ? e.x : `Faux : la bonne réponse est « ${e.a[0]} ». ${e.x || ''}`), pos }, m, 'qvf'); });
   }
-  for (const m of MODS) (m.gloss || []).forEach(([t, d]) => { const ts = (m.gloss.length >= 4 ? m.gloss.map(g => g[0]) : allTerms).filter(x => x !== t); add(q(`Quel mot correspond à : « ${d} » ?`, [t, ...shuf(ts).slice(0, 3)], `Vocabulaire : ${m.t}`), m); });
-  // tours de révision : on reprend le cours module par module (même ordre), avec quelques calculs neufs
-  const CQ = MODS.map(m => [m, coursQs(m)]);
-  let tour = 2;
-  while (L.length < ASC_N && tour < 12) {
-   for (const [m, qs] of CQ) {
-    if (L.length >= ASC_N) break;
-    qs.forEach(x => { const y = { ...x, x: `Tour ${tour} · ` + x.x }; add(y, m); });
-    (m.gens || []).filter(g => GENS[g]).slice(0, 2).forEach(g => add(GENS[g](), m));
-    m.ex.filter(e => e.k === 'vf').forEach(e => L.push(e));
-   }
-   tour++;
+  const sch = MODS.find(m => m.id === 'schemas') || MODS[0];
+  SYM.forEach(sy => { add({ k: 'symq', s: sy, t: 'Symbole : ' + sy.n, x: `Symbole : ${sy.n}` }, sch, 'symq'); add({ k: 'symf', s: sy, t: 'Trouve : ' + sy.n, x: `Symbole : ${sy.n}` }, sch, 'symf'); });
+  // complète avec des calculs générés (toujours les mêmes grâce à la graine)
+  const gm = MODS.flatMap(m => (m.gens || []).filter(g => GENS[g]).map(g => [g, m])).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);
+  let live = gm.slice(), round = 0;
+  while (P.length < ASC_TARGET && live.length && round < ASC_GCAP) {
+   const next = [];
+   for (const [g, m] of live) { if (P.length >= ASC_TARGET) break; if (round >= (GCAP[g] || 260)) continue; let got = false; for (let t = 0; t < 40 && !got; t++) { const it = GENS[g](); it.g = g; got = add(it, m, 'gen'); } if (got) next.push([g, m]); }
+   live = next; round++;
   }
+  // difficulté globale + rang dans son thème : chaque niveau garde des thèmes variés
+  P.sort((a, b) => a.sc - b.sc); P.forEach((x, i) => x.gr = i / P.length);
+  const byM = {}; P.forEach(x => (byM[x.m.id] = byM[x.m.id] || []).push(x));
+  Object.values(byM).forEach(a => a.forEach((x, i) => x.lr = i / a.length));
+  P.forEach(x => x.key = .6 * x.gr + .4 * x.lr);
+  P.sort((a, b) => a.key - b.key);
+  // dans chaque tranche de 40 étages, on alterne les thèmes
+  const L = [];
+  for (let i = 0; i < P.length; i += 100) {
+   const blk = P.slice(i, i + 100), by = new Map();
+   blk.forEach(x => { const k = x.g || x.m.id; if (!by.has(k)) by.set(k, []); by.get(k).push(x); });
+   const gs = [...by.values()];
+   while (gs.some(g => g.length)) for (const g of gs) if (g.length) L.push(g.shift());
+  }
+  ASC_N = Math.min(ASC_TARGET, L.length);
   return L.slice(0, ASC_N);
  });
 }
 function ascData() { if (!ASC) ASC = buildAsc(); return ASC; }
+function ascState() {
+ let A = S.asc;
+ if (!A || A.v !== ASC_V) { A = S.asc = { v: ASC_V, best: 0, pal: 0, pos: 0, runs: 0, chrono: (A && A.chrono) || 0 }; save(); }
+ return A;
+}
 function ascHome(back = home) {
- const A = S.asc || (S.asc = { best: 0, pal: 0, pos: 0, runs: 0 });
+ ascData(); const A = ascState();
  const pals = []; for (let p = 0; p <= A.pal; p += 100) pals.push(p);
  app.innerHTML = `<div class="wrap" style="--c:#e65100;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead asc-h"><h2>L'Ascension</h2><p style="margin:6px 0 0;font-weight:700">Grimpe le pylône : ${ASC_N.toLocaleString('fr-FR')} questions tirées du cours, toujours dans le même ordre, du premier module au dernier. Idéal pour bachoter.</p>
- <div class="ascstats"><div><b>${A.best.toLocaleString('fr-FR')}</b><small>record (étage)</small></div><div><b>${A.pal.toLocaleString('fr-FR')}</b><small>dernier palier atteint</small></div><div><b>${A.pos.toLocaleString('fr-FR')}</b><small>position en bachotage</small></div></div></header>
+ <header class="mhead asc-h"><h2>L'Ascension</h2><p style="margin:6px 0 0;font-weight:700">Grimpe le pylône : ${ASC_N.toLocaleString('fr-FR')} questions classées de la plus simple à la plus dure, tous les thèmes mélangés. L'ordre ne change jamais : idéal pour bachoter.</p>
+ <div class="ascstats"><div><b>${A.best.toLocaleString('fr-FR')}</b><small>record (étage)</small></div><div><b>${A.pal.toLocaleString('fr-FR')}</b><small>dernier palier</small></div><div><b>${A.chrono}</b><small>record chrono</small></div></div></header>
  <div class="games" style="margin-top:16px">
   <button class="game big" id="g1"><span class="gi">${ic('flame')}</span><span><b>Ascension · 3 fusibles</b><small>chaque erreur grille un fusible ; à 0, la montée s'arrête. Un palier tous les 100 étages.</small></span></button>
-  <button class="game" id="g2"><span class="gi">${ic('book')}</span><span><b>Bachotage libre</b><small>sans fusibles, reprends là où tu t'étais arrêté (question ${(A.pos + 1).toLocaleString('fr-FR')})</small></span></button>
+  <button class="game" id="g2"><span class="gi">${ic('book')}</span><span><b>Bachotage libre</b><small>sans fusibles, reprends là où tu t'étais arrêté (étage ${(A.pos + 1).toLocaleString('fr-FR')} · ${lvl(A.pos)})</small></span></button>
+  <button class="game" id="g3"><span class="gi">${ic('bolt')}</span><span><b>Contre-la-montre · 60 s</b><small>un maximum de bonnes réponses en une minute (questions des 3 premiers niveaux, au hasard)</small></span></button>
  </div>
- <div class="note" style="margin-top:12px"><label style="font-weight:800">Partir du palier <select id="pal">${pals.map(p => `<option value="${p}">${p === 0 ? 'Sol (question 1)' : 'Étage ' + p.toLocaleString('fr-FR')}</option>`).join('')}</select></label>
- <p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Chaque palier de 100 étages atteint pendant une ascension est débloqué : tu pourras repartir de là. L'ordre des questions ne change jamais, pour que la répétition fasse son travail.</p></div>
- <h3 class="sec" style="font-size:24px">Le parcours</h3><div class="note route">${ascRoute()}</div></div>`;
+ <div class="note" style="margin-top:12px"><label style="font-weight:800">Partir du palier <select id="pal">${pals.map(p => `<option value="${p}">${p === 0 ? 'Sol (question 1)' : 'Étage ' + p.toLocaleString('fr-FR') + ' · ' + lvl(p)}</option>`).join('')}</select></label>
+ <p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Chaque palier de 100 étages atteint pendant une ascension est débloqué : tu pourras repartir de là.</p></div>
+ <h3 class="sec" style="font-size:24px">Les 10 niveaux</h3><div class="note route">${ascRoute()}</div></div>`;
  $('#bk').onclick = () => go(back);
  $('#g1').onclick = () => go(() => ascRun(+$('#pal').value, true, () => ascHome(back)));
  $('#g2').onclick = () => go(() => ascRun(A.pos, false, () => ascHome(back)));
+ $('#g3').onclick = () => go(() => ascChrono(() => ascHome(back)));
 }
 function ascRoute() {
- const L = ascData(), seg = []; let cur = null;
- L.forEach((it, i) => { const t = it.m ? it.m.t : 'Calcul'; if (!cur || cur.t !== t) { cur = { t, a: i + 1, b: i + 1, col: it.m && it.m.col }; seg.push(cur); } else cur.b = i + 1; });
- const merged = []; for (const s of seg) { const last = merged[merged.length - 1]; if (last && last.t === s.t) last.b = s.b; else merged.push({ ...s }); }
- const first = merged.filter((s, i) => merged.findIndex(x => x.t === s.t) === i).slice(0, 40);
- return `<ul class="chk">${first.map(s => `<li><b>${s.a.toLocaleString('fr-FR')}</b> → ${esc(s.t)}</li>`).join('')}<li><b>…</b> puis la montée continue avec le vocabulaire à l'envers et des calculs, jusqu'à l'étage ${ASC_N.toLocaleString('fr-FR')}.</li></ul>`;
+ const L = ascData(), n = Math.ceil(ASC_N / 10), out = [];
+ for (let k = 0; k < 10; k++) {
+  const sl = L.slice(k * n, (k + 1) * n), c = {};
+  sl.forEach(x => c[x.m.t] = (c[x.m.t] || 0) + 1);
+  const top = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  const calc = Math.round(sl.filter(x => x.k === 'num').length / sl.length * 100);
+  out.push(`<li><b>${(k * n + 1).toLocaleString('fr-FR')} · ${LEVELS[k]}</b><br><small>surtout : ${esc(top.join(', '))} · ${calc} % de calculs</small></li>`);
+ }
+ return `<ul class="chk lv">${out.join('')}</ul>`;
+}
+function ascChrono(back) {
+ const A = ascState(), pool = ascData().slice(0, 3000).filter(x => x.k === 'qcm' || x.k === 'vf');
+ const T = 60, t0 = Date.now(); let n = 0, ko = 0, timer = null, stop = false;
+ const end = () => {
+  stop = true; clearInterval(timer); const rec = n > A.chrono; if (rec) A.chrono = n; save(); topbar();
+  app.innerHTML = `<div class="wrap player" style="--c:#e65100"><div class="card res"><h2>${rec ? 'Nouveau record !' : 'Temps écoulé !'}</h2><div class="big">${n}</div><p style="font-weight:700">bonnes réponses en ${T} s · ${ko} erreur${ko > 1 ? 's' : ''} · record : ${A.chrono}</p>
+  <div class="acts" style="justify-content:center"><button class="btn" id="re">Rejouer</button><button class="btn y" id="fin">Terminer</button></div></div></div>`;
+  $('#fin').onclick = () => go(back); $('#re').onclick = () => go(() => ascChrono(back));
+ };
+ const step = () => {
+  if (stop) return;
+  const it = pick(pool);
+  app.innerHTML = `<div class="wrap player" style="--c:#e65100"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b id="tm">${T}</b><small>secondes</small></div><div class="alt" style="text-align:right"><b>${n}</b><small>bonnes réponses</small></div></div>
+  <div class="altbar"><i id="tb" style="width:100%"></i></div><div class="card"><div class="kind">${ic(KINDS[it.k][1])} ${KINDS[it.k][0]}</div><div id="ex"></div><div id="fb"></div></div></div>`;
+  $('#quit').onclick = () => { stop = true; clearInterval(timer); go(back); };
+  tick();
+  let done = false;
+  R[it.k](it, $('#ex'), (ok, extra) => {
+   if (done || stop) return; done = true; bump(ok, ok ? 1 : 0);
+   if (ok) { n++; setTimeout(step, 350); return; }
+   ko++; $('#fb').innerHTML = `<div class="fb ko">${esc(extra || (it.k === 'vf' ? `C'était ${it.v ? 'VRAI' : 'FAUX'}.` : ''))}</div>`; setTimeout(step, 1600);
+  });
+ };
+ const tick = () => { const left = Math.max(0, T - (Date.now() - t0) / 1000); const tm = $('#tm'), tb = $('#tb'); if (tm) tm.textContent = Math.ceil(left); if (tb) tb.style.width = (left / T * 100) + '%'; if (left <= 0) end(); };
+ timer = setInterval(tick, 250);
+ step();
 }
 function ascRun(start, lives, back) {
- const L = ascData(), A = S.asc;
+ const L = ascData(), A = ascState();
  let i = start, fuses = lives ? 3 : 0, okRun = 0, koRun = 0;
  const over = () => {
   const reached = i;
@@ -4629,7 +4791,7 @@ function ascRun(start, lives, back) {
   const it = L[i], [kn, ki] = KINDS[it.k] || ['Question', 'bolt'];
   const pc = i / L.length * 100;
   app.innerHTML = `<div class="wrap player" style="--c:${it.m && it.m.col || '#e65100'}">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Étage ${(i + 1).toLocaleString('fr-FR')}</b><small>/ ${L.length.toLocaleString('fr-FR')}${lives ? ` · record ${A.best.toLocaleString('fr-FR')}` : ' · bachotage'}</small></div>${lives ? `<div class="fuses" style="margin:0">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" fill="none" stroke="${k < fuses ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" style="opacity:${k < fuses ? 1 : .35}">${IC.fuse}${k < fuses ? '' : '<path d="M10 9l4 6"/>'}</svg>`).join('')}</div>` : ''}</div>
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Étage ${(i + 1).toLocaleString('fr-FR')}</b><small>/ ${L.length.toLocaleString('fr-FR')} · ${lvl(i)}${lives ? ` · record ${A.best.toLocaleString('fr-FR')}` : ' · bachotage'}</small></div>${lives ? `<div class="fuses" style="margin:0">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" fill="none" stroke="${k < fuses ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" style="opacity:${k < fuses ? 1 : .35}">${IC.fuse}${k < fuses ? '' : '<path d="M10 9l4 6"/>'}</svg>`).join('')}</div>` : ''}</div>
   <div class="altbar"><i style="width:${Math.max(.5, pc)}%"></i>${[1000, 2500, 5000, 7500].map(v => `<span style="left:${v / L.length * 100}%"></span>`).join('')}</div>
   <div class="card"><div class="kind">${ic(ki)} ${kn}${it.m ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div></div>`;
   $('#quit').onclick = () => { if (!lives) { A.pos = i; save(); } over(); };
@@ -4637,7 +4799,7 @@ function ascRun(start, lives, back) {
   withSeed(777 + i, () => R[it.k](it, $('#ex'), (ok, extra) => {
    if (done) return; done = true;
    bump(ok, ok ? 2 : 0);
-   if (ok) { okRun++; i++; if (!lives) A.pos = i; if (i % 100 === 0) { if (lives) { A.pal = Math.max(A.pal, i); A.best = Math.max(A.best, i); } save(); toast(`Palier ${i.toLocaleString('fr-FR')} atteint !`); }
+   if (ok) { okRun++; i++; if (!lives) A.pos = i; if (i % 100 === 0) { if (lives) { A.pal = Math.max(A.pal, i); A.best = Math.max(A.best, i); } save(); toast(i % (ASC_N / 10) === 0 ? `Niveau « ${lvl(i)} » atteint !` : `Palier ${i.toLocaleString('fr-FR')} atteint !`); }
     $('#fb').innerHTML = `<div class="fb ok">${pick(BRAVO)}${it.x ? `<span class="ex">${esc(it.x)}</span>` : ''}</div>`; setTimeout(step, it.x && it.k !== 'qcm' ? 1300 : 650); return; }
    koRun++; if (lives) fuses--;
    const x = [extra, it.x].filter(Boolean).map(esc).join('<br>');
@@ -4795,7 +4957,7 @@ function home() {
  </section>
  <h2 class="sec">Ateliers <small>pour s'entraîner autrement</small></h2>
  <div class="tools">
-  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions dans l'ordre du cours · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
+  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>10 000 questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).length} / ${Object.keys(CIRCUITS).length} montages réussis</small></span></button>
@@ -4849,7 +5011,7 @@ function gameList(m) {
  const by = k => m.ex.filter(e => e.k === k);
  const L = [];
  L.push(['mix', 'Tout mélangé', '10 exercices variés', 'bolt', true]);
- for (const k of ['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri']) { const n = by(k).length; if (n) L.push([k, KINDS[k][0], `${n} exercice${n > 1 ? 's' : ''}`, KINDS[k][1]]); }
+ for (const k of ['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri', 'multi']) { const n = by(k).length; if (n) L.push([k, KINDS[k][0], `${n} exercice${n > 1 ? 's' : ''}`, KINDS[k][1]]); }
  if (m.gens && m.gens.length || by('num').length) L.push(['num', 'Calculs', m.gens && m.gens.length ? 'infinis, toujours nouveaux' : by('num').length + ' calculs', 'num']);
  if (cwWords(m).length >= 5) { L.push(['ws', 'Mots mêlés', 'retrouve les mots cachés', 'ws']); L.push(['hang', 'Mot mystère', 'devine le mot, 7 fusibles', 'hang']); }
  if (by('rel').length) L.push(['mem', 'Memory', 'retourne les paires', 'mem']);
@@ -4887,7 +5049,7 @@ function startGame(m, g) {
  const back = () => modView(m.id, 'jeux'), o = { title: m.t, c: m.col, back };
  const by = k => m.ex.filter(e => e.k === k);
  if (g === 'mix') { const pool = shuf(m.ex.filter(e => e.k !== 'cw')); const weak = pool.filter(e => !S.items[e.id] || S.items[e.id].b < 2); const items = [...weak, ...pool.filter(e => !weak.includes(e))].slice(0, 9); items.push(...genItems(m.gens || [], 1)); if (by('cw').length && Math.random() < .3) items.push(pick(by('cw'))); return play(shuf(items), o); }
- if (['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri'].includes(g)) { const list = by(g); const weak = shuf(list.filter(e => !S.items[e.id] || S.items[e.id].b < 2)); const rest = shuf(list.filter(e => !weak.includes(e))); return play([...weak, ...rest].slice(0, g === 'cw' ? 1 : 12), o); }
+ if (['qcm', 'vf', 'trou', 'rel', 'cw', 'err', 'ord', 'tri', 'multi'].includes(g)) { const list = by(g); const weak = shuf(list.filter(e => !S.items[e.id] || S.items[e.id].b < 2)); const rest = shuf(list.filter(e => !weak.includes(e))); return play([...weak, ...rest].slice(0, g === 'cw' ? 1 : 12), o); }
  if (g === 'num') { const fixed = by('num'); const items = [...shuf(fixed).slice(0, 3), ...genItems(m.gens || [], 10 - Math.min(3, fixed.length))]; return play(shuf(items), o); }
  if (g === 'ws') return play([{ k: 'ws', w: shuf(cwWords(m)).slice(0, 8), m }], o);
  if (g === 'hang') return play(shuf(cwWords(m)).slice(0, 4).map(w => ({ k: 'hang', w, m })), o);
@@ -5305,6 +5467,43 @@ function bench(cid, back) {
 
 topbar();
 home();
+
+// ===== Rendu de l'exercice « Multimètre » =====
+KINDS.multi = ['Multimètre', 'meter'];
+const MF = [['vdc', 'V⎓'], ['vac', 'V~'], ['ohm', 'Ω'], ['bip', '·)))'], ['adc', 'A⎓'], ['aac', 'A~']];
+const MS = [['a10', '10 A'], ['ma', 'mA'], ['com', 'COM'], ['vo', 'VΩ']];
+const MB = [['par', 'En parallèle (sous tension)'], ['ser', 'En série (circuit ouvert)'], ['hors', 'Hors tension, appareil isolé']];
+const MFN = { vdc: 'tension continue', vac: 'tension alternative', ohm: 'ohmmètre', bip: 'continuité', adc: 'courant continu', aac: 'courant alternatif' };
+R.multi = (it, h, done) => {
+ const U = { f: null, s: null, b: null }; let fin = false;
+ const draw = () => {
+  const disp = !U.f ? 'OFF' : { vdc: '--.- V', vac: '---.- V', ohm: '-.-- Ω', bip: '·)))', adc: '-.--- A', aac: '-.--- A' }[U.f];
+  h.innerHTML = `<div class="qt">${esc(it.t)}</div>
+  <div class="mmeter"><div class="mdisp">${disp}</div>
+   <div class="mlab">1. Tourne le sélecteur</div><div class="mdial">${MF.map(([k, l]) => `<button class="mpos${U.f === k ? ' on' : ''}" data-f="${k}" ${fin ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+   <div class="mlab">2. Où brancher la pointe rouge ? (la noire reste sur COM)</div><div class="msock">${MS.map(([k, l]) => `<button class="msk${k === 'com' ? ' com' : ''}${U.s === k ? ' on' : ''}" data-s="${k}" ${k === 'com' || fin ? 'disabled' : ''}><i></i>${l}</button>`).join('')}</div></div>
+  <div class="mlab" style="margin-top:12px">3. Comment brancher l'appareil ?</div><div class="opts">${MB.map(([k, l]) => `<button class="opt${U.b === k ? ' sel' : ''}" data-b="${k}" ${fin ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+  ${fin ? '' : `<div class="acts"><button class="btn y" id="ok" ${U.f && U.s && U.b ? '' : 'disabled'}>Mesurer</button></div>`}`;
+  $$('.mpos', h).forEach(b => b.onclick = () => { U.f = b.dataset.f; draw(); });
+  $$('.msk', h).forEach(b => b.onclick = () => { U.s = b.dataset.s; draw(); });
+  $$('[data-b]', h).forEach(b => b.onclick = () => { U.b = b.dataset.b; draw(); });
+  const ok = $('#ok', h); if (ok) ok.onclick = check;
+ };
+ const check = () => {
+  fin = true; const e = [];
+  if (U.f !== it.f) e.push(`Sélecteur : ${MF.find(x => x[0] === it.f)[1]} (${MFN[it.f]})`);
+  if (U.s !== it.s) e.push(`Pointe rouge : borne ${MS.find(x => x[0] === it.s)[1]}`);
+  if (U.b !== it.b) e.push(`Branchement : ${MB.find(x => x[0] === it.b)[1].toLowerCase()}`);
+  const danger = (U.s === 'a10' || U.s === 'ma') && U.b === 'par';
+  draw();
+  $$('.mpos', h).forEach(b => b.dataset.f === it.f && b.classList.add('ok'));
+  $$('.msk', h).forEach(b => b.dataset.s === it.s && b.classList.add('ok'));
+  $$('[data-b]', h).forEach(b => { if (b.dataset.b === it.b) b.classList.add('ok'); else if (b.dataset.b === U.b) b.classList.add('ko'); });
+  $('.mdisp', h).textContent = e.length ? (danger ? 'BANG !' : 'ERR') : 'OK';
+  done(!e.length, e.length ? (danger ? "Attention : borne A en parallèle = court-circuit ! " : '') + 'Il fallait : ' + e.join(' · ') + '.' : '');
+ };
+ draw();
+};
 
 document.getElementById('logo').onclick = () => go(home);
 </script>

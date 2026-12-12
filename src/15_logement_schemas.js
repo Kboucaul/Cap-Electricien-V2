@@ -1,6 +1,6 @@
 M({
 id: 'logement', t: "Le logement et la NF C 15-100", ic: 'house', col: '#1565c0', ep: 'EP1 · EP2',
-gens: ['nbId', 'prisesCircuit'],
+gens: ['nbId', 'prisesCircuit', 'ipCode'],
 cours: `
 # 1. La norme NF C 15-100
 C'est la norme française des installations électriques **basse tension**. Elle fixe les règles de sécurité et de confort dans les logements, bureaux, commerces… Depuis **2024**, c'est une **série de normes** (NF C 15-100-1 pour les règles générales, NF C 15-100-10 pour le logement, etc.), applicable aux nouveaux projets depuis le **1er septembre 2025**.
