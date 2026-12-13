@@ -748,7 +748,25 @@ R.mem = (it, h, done) => {
           if (pairOK(cards[a], cards[c])) {
             [a, c].forEach(j => $(`.mc[data-i="${j}"]`, h).classList.add('done'));
             up = [];
-            if (++got === it.p.length) done(moves <= it.p.length * 2 + 2, `Terminé en ${moves} coups.`);
+            if (++got === it.p.length) {
+              // Le Memory fait aussi appel à la chance : on ne perd jamais, on note le nombre de coups.
+              const n = it.p.length,
+                st = moves <= 2 * n ? 3 : moves <= 3 * n ? 2 : 1,
+                key = 'memcoups:' + n,
+                prev = S.best[key];
+              if (!prev || moves < prev) S.best[key] = moves;
+              save();
+              done(
+                true,
+                `Terminé en ${moves} coups (minimum possible : ${n}) ${'★'.repeat(st)}${'☆'.repeat(3 - st)}. ${
+                  !prev
+                    ? ''
+                    : moves < prev
+                      ? `Nouveau record, l'ancien était ${prev} coups.`
+                      : `Ton record : ${prev} coups.`
+                }`
+              );
+            }
           } else {
             lock = true;
             setTimeout(() => {
