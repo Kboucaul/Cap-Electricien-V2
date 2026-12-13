@@ -5064,47 +5064,94 @@ mark {
   font-weight: 700;
   font-size: 12.5px;
 }
-.bac-gacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+.bac-coach {
+  position: absolute;
+  left: 8px;
+  right: 64px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
-  padding: 0 10px 8px;
+  pointer-events: none;
 }
-.bac-gacts button {
+.bac-coach[hidden] {
+  display: none;
+}
+.bac-coach > * {
+  pointer-events: auto;
+}
+.bac-coachbar {
+  display: flex;
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: 0 3px 0 var(--ink);
+  overflow: hidden;
+}
+.bac-coachbar button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 1px;
+  min-width: 64px;
   min-height: 46px;
-  padding: 4px 2px;
-  font-size: 11.5px !important;
-  line-height: 1.1;
-  border-radius: 10px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  padding: 5px 8px 4px;
+  font-size: 11px;
   font-weight: 800;
-  font-size: 13px;
+  color: var(--ink);
+  border-left: 1.5px solid var(--line2);
 }
-.bac-gacts .ic {
-  width: 18px;
-  height: 18px;
+.bac-coachbar button:first-child {
+  border-left: 0;
 }
-.bac-hints {
-  list-style: none;
-  margin: 0 12px 10px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.bac-coachbar button.on {
+  background: var(--volt2);
 }
-.bac-hints li {
-  padding: 6px 10px;
-  border-radius: 10px;
+.bac-coachbar .ic {
+  width: 19px;
+  height: 19px;
+}
+.bac-hint {
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  border-left: 6px solid #f0a500;
   background: var(--paper);
-  border-left: 5px solid #f0a500;
-  font-size: 13.5px;
+  padding: 8px 10px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.bac-hint-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bac-hint-h span {
+  display: flex;
+  gap: 4px;
+}
+.bac-hint-h button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--line2);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.bac-hint-h button:disabled {
+  opacity: 0.35;
+}
+.bac-hint-h .ic {
+  width: 16px;
+  height: 16px;
+}
+.bac-hint p {
+  margin: 4px 0 0;
+  font-size: 14px;
   font-weight: 600;
 }
 .bac-ret {
@@ -27983,16 +28030,16 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Câble le montage pour que chacun des deux va-et-vient allume et éteigne la lampe.',
-      'Outil Câbler, couleur et section en Auto : touche deux bornes pour poser un fil.',
-      'Bloqué ? « Indice » donne une piste, « Pas à pas » pose ou corrige un fil, « Solution » montre tout.',
-      'Mets sous tension, essaie chaque va-et-vient, puis touche ✓.'
+      'Phase (marron) vers le commun C du premier va-et-vient.',
+      'Deux navettes (orange) : 1 vers 1 et 2 vers 2.',
+      'Retour (orange) du commun C du second vers la lampe ; neutre (bleu) et terre (vert-jaune) directement à la lampe.',
+      'Mets sous tension : chaque va-et-vient doit allumer et éteindre la lampe. Puis touche ✓.'
     ]
   },
   {
     id: 'telerupteur',
     t: 'Télérupteur à câbler',
-    d: 'Trois poussoirs, un télérupteur, deux lampes : à toi de jouer.',
+    d: 'Deux poussoirs, un télérupteur, deux lampes : à toi de jouer.',
     dev: [
       ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
       ['B1', 'bp', 'Poussoir 1', 20, 250],
@@ -28003,10 +28050,9 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Câble le montage : chaque poussoir doit allumer puis éteindre les deux lampes.',
-      'Pense aux deux parties : la commande (poussoirs, bobine) et la puissance (contact, lampes).',
-      'Bloqué ? « Indice », « Pas à pas » ou « Solution ».',
-      'Mets sous tension et maintiens un poussoir : chaque impulsion change l’état.'
+      'Les poussoirs, en parallèle, alimentent la bobine A1-A2 du télérupteur.',
+      'Le contact 1-2 du télérupteur commande les lampes, en parallèle entre elles.',
+      'Mets sous tension et maintiens un poussoir : chaque impulsion change l’état. Puis touche ✓.'
     ]
   },
   {
@@ -29708,6 +29754,7 @@ function bacOpen(B0, back, intro) {
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
   <div class="bac-meter" id="bmeter" hidden></div>
+  <div class="bac-coach" id="bcoach" hidden></div>
   <div class="bac-float">
    <button id="bpow" class="bac-pow" aria-label="Interrupteur général">${ic('power')}<span>Général</span></button>
    <button id="bvt" class="bac-fb" aria-label="Vue des tensions">${ic('eye')}<span>Tensions</span></button>
@@ -29868,8 +29915,9 @@ function bacOpen(B0, back, intro) {
       y1 = 400;
     }
     const W = Math.max(120, r.width - 58); // marge à droite pour les boutons flottants
-    const z = Math.max(0.3, Math.min(1.5, W / (x1 - x0 + 20), r.height / (y1 - y0 + 20)));
-    view = { z, x: (x0 + x1) / 2 - W / z / 2, y: (y0 + y1) / 2 - r.height / z / 2 };
+    const Hh = Math.max(120, r.height - (B.exp || B.cir ? 64 : 0)); // marge en bas pour la barre d'aide
+    const z = Math.max(0.3, Math.min(1.5, W / (x1 - x0 + 20), Hh / (y1 - y0 + 20)));
+    view = { z, x: (x0 + x1) / 2 - W / z / 2, y: (y0 + y1) / 2 - Hh / z / 2 };
     setVB();
   };
   const zoomAt = (f, cx, cy) => {
@@ -30072,22 +30120,14 @@ function bacOpen(B0, back, intro) {
       C = B.cir && CIRCUITS[B.cir];
     $('#bsub').textContent = e ? 'Expérience : ' + e.t : C ? 'Montage du CAP : ' + C.t : 'Plan libre';
     const g = $('#bgoal');
+    renderCoach();
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    const H = hints(),
-      canStep = !!bacSolution(B) || bacSolP(B).length > 0 || !!(e && e.solP);
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button><div class="bac-gacts"><button id="bgr">${ic('reset')}<span>Réinitialiser</span></button>${H.length ? `<button id="bgi">${ic('bulb')}<span>Indice${hintN ? ` ${Math.min(hintN, H.length)}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>${
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
       goalOpen
-        ? `${
-            hintN
-              ? `<ul class="bac-hints">${H.slice(0, hintN)
-                  .map((h, k) => `<li><b>Indice ${k + 1}</b> ${esc(h)}</li>`)
-                  .reverse()
-                  .join('')}</ul>`
-              : ''
-          }${
-            e ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''
-          }}${C ? `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>` : ''}`
+        ? e
+          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
+          : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
         : ''
     }`;
     $('#bgt').onclick = () => {
@@ -30095,31 +30135,59 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
-    $('#bgr').onclick = resetExp;
-    const bi = $('#bgi');
+    const ck = $('#bchk');
+    if (ck) ck.onclick = runCheck;
+  };
+  // ---------- barre d'aide (bas du plan) : réinitialiser, indice, pas à pas, solution ----------
+  let hintOpen = false,
+    hintAt = 0;
+  const renderCoach = () => {
+    const box = $('#bcoach'),
+      on = !!(B.exp || B.cir);
+    box.hidden = !on;
+    if (!on) return;
+    const H = hints(),
+      canStep = !!bacSolution(B) || !!(B.exp && (BAC_EXP.find(x => x.id === B.exp) || {}).solP);
+    box.innerHTML = `${
+      hintOpen && hintN
+        ? `<div class="bac-hint"><div class="bac-hint-h"><b>Indice ${hintAt + 1}/${H.length}</b><span><button id="bhp" aria-label="Indice précédent"${hintAt ? '' : ' disabled'}>‹</button><button id="bhn" aria-label="Indice suivant">›</button><button id="bhx" aria-label="Fermer">${ic('x')}</button></span></div><p>${esc(H[hintAt])}</p></div>`
+        : ''
+    }<div class="bac-coachbar"><button id="bgr">${ic('reset')}<span>Recommencer</span></button>${H.length ? `<button id="bgi"${hintOpen ? ' class="on"' : ''}>${ic('bulb')}<span>Indice${hintN ? ` ${hintN}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>`;
+    $('#bgr', box).onclick = resetExp;
+    const bi = $('#bgi', box);
     if (bi)
       bi.onclick = () => {
-        if (hintN >= H.length) {
+        if (hintOpen && hintAt < hintN - 1) hintAt = hintN - 1;
+        else if (hintN < H.length) hintAt = hintN++;
+        else if (hintOpen) {
           const sol = bacSolution(B);
           if (!sol) return toast('Tous les indices sont affichés. Il reste la solution.');
           const D = bacSolDiff(B, sol),
             n = D.add.length + D.fix.length + D.extra.length;
           return toast(
             n
-              ? `Tous les indices sont affichés. Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
+              ? `Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
               : 'Ton câblage correspond à la solution !'
           );
-        }
-        hintN++;
-        goalOpen = true;
-        renderGoal();
-        setVB();
+        } else hintAt = hintN - 1;
+        hintOpen = true;
+        renderCoach();
       };
-    const bs = $('#bgs');
+    const bs = $('#bgs', box);
     if (bs) bs.onclick = stepSol;
-    $('#bgsol').onclick = fullSol;
-    const ck = $('#bchk');
-    if (ck) ck.onclick = runCheck;
+    $('#bgsol', box).onclick = fullSol;
+    const hp = $('#bhp', box),
+      hn = $('#bhn', box),
+      hx = $('#bhx', box);
+    if (hp) hp.onclick = () => ((hintAt = Math.max(0, hintAt - 1)), renderCoach());
+    if (hn)
+      hn.onclick = () => {
+        if (hintAt < hintN - 1) hintAt++;
+        else if (hintN < H.length) hintAt = hintN++;
+        else return toast('C’était le dernier indice.');
+        renderCoach();
+      };
+    if (hx) hx.onclick = () => ((hintOpen = false), renderCoach());
   };
   // ---------- réinitialiser, pas à pas, solution ----------
   const resetExp = () => {
@@ -30793,6 +30861,8 @@ ${endRow('a')}${endRow('b')}
     B = nb;
     goalOpen = true;
     hintN = 0;
+    hintAt = 0;
+    hintOpen = false;
     probes = [];
     selT = null;
     rebuild(true);

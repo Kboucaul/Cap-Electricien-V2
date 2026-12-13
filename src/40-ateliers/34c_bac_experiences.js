@@ -482,16 +482,16 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Câble le montage pour que chacun des deux va-et-vient allume et éteigne la lampe.',
-      'Outil Câbler, couleur et section en Auto : touche deux bornes pour poser un fil.',
-      'Bloqué ? « Indice » donne une piste, « Pas à pas » pose ou corrige un fil, « Solution » montre tout.',
-      'Mets sous tension, essaie chaque va-et-vient, puis touche ✓.'
+      'Phase (marron) vers le commun C du premier va-et-vient.',
+      'Deux navettes (orange) : 1 vers 1 et 2 vers 2.',
+      'Retour (orange) du commun C du second vers la lampe ; neutre (bleu) et terre (vert-jaune) directement à la lampe.',
+      'Mets sous tension : chaque va-et-vient doit allumer et éteindre la lampe. Puis touche ✓.'
     ]
   },
   {
     id: 'telerupteur',
     t: 'Télérupteur à câbler',
-    d: 'Trois poussoirs, un télérupteur, deux lampes : à toi de jouer.',
+    d: 'Deux poussoirs, un télérupteur, deux lampes : à toi de jouer.',
     dev: [
       ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
       ['B1', 'bp', 'Poussoir 1', 20, 250],
@@ -502,10 +502,9 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Câble le montage : chaque poussoir doit allumer puis éteindre les deux lampes.',
-      'Pense aux deux parties : la commande (poussoirs, bobine) et la puissance (contact, lampes).',
-      'Bloqué ? « Indice », « Pas à pas » ou « Solution ».',
-      'Mets sous tension et maintiens un poussoir : chaque impulsion change l’état.'
+      'Les poussoirs, en parallèle, alimentent la bobine A1-A2 du télérupteur.',
+      'Le contact 1-2 du télérupteur commande les lampes, en parallèle entre elles.',
+      'Mets sous tension et maintiens un poussoir : chaque impulsion change l’état. Puis touche ✓.'
     ]
   },
   {

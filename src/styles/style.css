@@ -5047,47 +5047,94 @@ mark {
   font-weight: 700;
   font-size: 12.5px;
 }
-.bac-gacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+.bac-coach {
+  position: absolute;
+  left: 8px;
+  right: 64px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
-  padding: 0 10px 8px;
+  pointer-events: none;
 }
-.bac-gacts button {
+.bac-coach[hidden] {
+  display: none;
+}
+.bac-coach > * {
+  pointer-events: auto;
+}
+.bac-coachbar {
+  display: flex;
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: 0 3px 0 var(--ink);
+  overflow: hidden;
+}
+.bac-coachbar button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 1px;
+  min-width: 64px;
   min-height: 46px;
-  padding: 4px 2px;
-  font-size: 11.5px !important;
-  line-height: 1.1;
-  border-radius: 10px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  padding: 5px 8px 4px;
+  font-size: 11px;
   font-weight: 800;
-  font-size: 13px;
+  color: var(--ink);
+  border-left: 1.5px solid var(--line2);
 }
-.bac-gacts .ic {
-  width: 18px;
-  height: 18px;
+.bac-coachbar button:first-child {
+  border-left: 0;
 }
-.bac-hints {
-  list-style: none;
-  margin: 0 12px 10px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.bac-coachbar button.on {
+  background: var(--volt2);
 }
-.bac-hints li {
-  padding: 6px 10px;
-  border-radius: 10px;
+.bac-coachbar .ic {
+  width: 19px;
+  height: 19px;
+}
+.bac-hint {
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  border-left: 6px solid #f0a500;
   background: var(--paper);
-  border-left: 5px solid #f0a500;
-  font-size: 13.5px;
+  padding: 8px 10px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.bac-hint-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bac-hint-h span {
+  display: flex;
+  gap: 4px;
+}
+.bac-hint-h button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--line2);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.bac-hint-h button:disabled {
+  opacity: 0.35;
+}
+.bac-hint-h .ic {
+  width: 16px;
+  height: 16px;
+}
+.bac-hint p {
+  margin: 4px 0 0;
+  font-size: 14px;
   font-weight: 600;
 }
 .bac-ret {

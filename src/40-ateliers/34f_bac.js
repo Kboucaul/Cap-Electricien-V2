@@ -160,6 +160,7 @@ function bacOpen(B0, back, intro) {
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
   <div class="bac-meter" id="bmeter" hidden></div>
+  <div class="bac-coach" id="bcoach" hidden></div>
   <div class="bac-float">
    <button id="bpow" class="bac-pow" aria-label="Interrupteur général">${ic('power')}<span>Général</span></button>
    <button id="bvt" class="bac-fb" aria-label="Vue des tensions">${ic('eye')}<span>Tensions</span></button>
@@ -320,8 +321,9 @@ function bacOpen(B0, back, intro) {
       y1 = 400;
     }
     const W = Math.max(120, r.width - 58); // marge à droite pour les boutons flottants
-    const z = Math.max(0.3, Math.min(1.5, W / (x1 - x0 + 20), r.height / (y1 - y0 + 20)));
-    view = { z, x: (x0 + x1) / 2 - W / z / 2, y: (y0 + y1) / 2 - r.height / z / 2 };
+    const Hh = Math.max(120, r.height - (B.exp || B.cir ? 64 : 0)); // marge en bas pour la barre d'aide
+    const z = Math.max(0.3, Math.min(1.5, W / (x1 - x0 + 20), Hh / (y1 - y0 + 20)));
+    view = { z, x: (x0 + x1) / 2 - W / z / 2, y: (y0 + y1) / 2 - Hh / z / 2 };
     setVB();
   };
   const zoomAt = (f, cx, cy) => {
@@ -524,22 +526,14 @@ function bacOpen(B0, back, intro) {
       C = B.cir && CIRCUITS[B.cir];
     $('#bsub').textContent = e ? 'Expérience : ' + e.t : C ? 'Montage du CAP : ' + C.t : 'Plan libre';
     const g = $('#bgoal');
+    renderCoach();
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    const H = hints(),
-      canStep = !!bacSolution(B) || bacSolP(B).length > 0 || !!(e && e.solP);
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button><div class="bac-gacts"><button id="bgr">${ic('reset')}<span>Réinitialiser</span></button>${H.length ? `<button id="bgi">${ic('bulb')}<span>Indice${hintN ? ` ${Math.min(hintN, H.length)}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>${
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
       goalOpen
-        ? `${
-            hintN
-              ? `<ul class="bac-hints">${H.slice(0, hintN)
-                  .map((h, k) => `<li><b>Indice ${k + 1}</b> ${esc(h)}</li>`)
-                  .reverse()
-                  .join('')}</ul>`
-              : ''
-          }${
-            e ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''
-          }}${C ? `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>` : ''}`
+        ? e
+          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
+          : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
         : ''
     }`;
     $('#bgt').onclick = () => {
@@ -547,31 +541,59 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
-    $('#bgr').onclick = resetExp;
-    const bi = $('#bgi');
+    const ck = $('#bchk');
+    if (ck) ck.onclick = runCheck;
+  };
+  // ---------- barre d'aide (bas du plan) : réinitialiser, indice, pas à pas, solution ----------
+  let hintOpen = false,
+    hintAt = 0;
+  const renderCoach = () => {
+    const box = $('#bcoach'),
+      on = !!(B.exp || B.cir);
+    box.hidden = !on;
+    if (!on) return;
+    const H = hints(),
+      canStep = !!bacSolution(B) || !!(B.exp && (BAC_EXP.find(x => x.id === B.exp) || {}).solP);
+    box.innerHTML = `${
+      hintOpen && hintN
+        ? `<div class="bac-hint"><div class="bac-hint-h"><b>Indice ${hintAt + 1}/${H.length}</b><span><button id="bhp" aria-label="Indice précédent"${hintAt ? '' : ' disabled'}>‹</button><button id="bhn" aria-label="Indice suivant">›</button><button id="bhx" aria-label="Fermer">${ic('x')}</button></span></div><p>${esc(H[hintAt])}</p></div>`
+        : ''
+    }<div class="bac-coachbar"><button id="bgr">${ic('reset')}<span>Recommencer</span></button>${H.length ? `<button id="bgi"${hintOpen ? ' class="on"' : ''}>${ic('bulb')}<span>Indice${hintN ? ` ${hintN}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>`;
+    $('#bgr', box).onclick = resetExp;
+    const bi = $('#bgi', box);
     if (bi)
       bi.onclick = () => {
-        if (hintN >= H.length) {
+        if (hintOpen && hintAt < hintN - 1) hintAt = hintN - 1;
+        else if (hintN < H.length) hintAt = hintN++;
+        else if (hintOpen) {
           const sol = bacSolution(B);
           if (!sol) return toast('Tous les indices sont affichés. Il reste la solution.');
           const D = bacSolDiff(B, sol),
             n = D.add.length + D.fix.length + D.extra.length;
           return toast(
             n
-              ? `Tous les indices sont affichés. Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
+              ? `Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
               : 'Ton câblage correspond à la solution !'
           );
-        }
-        hintN++;
-        goalOpen = true;
-        renderGoal();
-        setVB();
+        } else hintAt = hintN - 1;
+        hintOpen = true;
+        renderCoach();
       };
-    const bs = $('#bgs');
+    const bs = $('#bgs', box);
     if (bs) bs.onclick = stepSol;
-    $('#bgsol').onclick = fullSol;
-    const ck = $('#bchk');
-    if (ck) ck.onclick = runCheck;
+    $('#bgsol', box).onclick = fullSol;
+    const hp = $('#bhp', box),
+      hn = $('#bhn', box),
+      hx = $('#bhx', box);
+    if (hp) hp.onclick = () => ((hintAt = Math.max(0, hintAt - 1)), renderCoach());
+    if (hn)
+      hn.onclick = () => {
+        if (hintAt < hintN - 1) hintAt++;
+        else if (hintN < H.length) hintAt = hintN++;
+        else return toast('C’était le dernier indice.');
+        renderCoach();
+      };
+    if (hx) hx.onclick = () => ((hintOpen = false), renderCoach());
   };
   // ---------- réinitialiser, pas à pas, solution ----------
   const resetExp = () => {
@@ -1245,6 +1267,8 @@ ${endRow('a')}${endRow('b')}
     B = nb;
     goalOpen = true;
     hintN = 0;
+    hintAt = 0;
+    hintOpen = false;
     probes = [];
     selT = null;
     rebuild(true);
