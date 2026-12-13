@@ -5562,3 +5562,16 @@ label,
 .calc-h button[aria-pressed='true'] {
   background: var(--volt2);
 }
+.calc.mini {
+  transition:
+    left 0.18s ease,
+    top 0.18s ease;
+}
+.calc.mini.moving {
+  transition: none;
+  opacity: 0.92;
+}
+.calc.mini .calc-pill {
+  cursor: grab;
+  touch-action: none;
+}

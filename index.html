@@ -5579,6 +5579,19 @@ label,
 .calc-h button[aria-pressed='true'] {
   background: var(--volt2);
 }
+.calc.mini {
+  transition:
+    left 0.18s ease,
+    top 0.18s ease;
+}
+.calc.mini.moving {
+  transition: none;
+  opacity: 0.92;
+}
+.calc.mini .calc-pill {
+  cursor: grab;
+  touch-action: none;
+}
 
 </style>
 </head>
@@ -40461,7 +40474,10 @@ function calcOpen() {
   el.calcMini = on => {
     el.classList.toggle('mini', on);
     pill.querySelector('span').textContent = on ? out.textContent.replace(/^= /, '') || (ex ? ex : '') : '';
-    if (!on) inn.focus({ preventScroll: true });
+    if (!on) {
+      inn.focus({ preventScroll: true });
+      requestAnimationFrame(keepIn);
+    }
   };
   el.querySelector('#calcx').onclick = () => (el.hidden = true);
   el.querySelector('#calcm').onclick = () => el.calcMini(true);
@@ -40485,7 +40501,51 @@ function calcOpen() {
     setLand(S.calc.land);
     save();
   };
-  pill.onclick = () => el.calcMini(false);
+  // la pastille se déplace au doigt et se range contre le bord le plus proche ; un simple toucher la rouvre
+  const keepIn = () => {
+    const r = el.getBoundingClientRect();
+    if (!el.style.left) return;
+    el.style.left = Math.max(6, Math.min(innerWidth - r.width - 6, r.left)) + 'px';
+    el.style.top = Math.max(6, Math.min(innerHeight - r.height - 6, r.top)) + 'px';
+  };
+  let pd = null,
+    dragged = false;
+  pill.onpointerdown = e => {
+    const r = el.getBoundingClientRect();
+    pd = {
+      x: e.clientX,
+      y: e.clientY,
+      dx: e.clientX - r.left,
+      dy: e.clientY - r.top,
+      w: r.width,
+      h: r.height
+    };
+    dragged = false;
+    pill.setPointerCapture(e.pointerId);
+  };
+  pill.onpointermove = e => {
+    if (!pd) return;
+    if (!dragged && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 6) return;
+    dragged = true;
+    el.classList.add('moving');
+    el.style.right = el.style.bottom = 'auto';
+    el.style.setProperty('--co', '0 0');
+    el.style.left = Math.max(4, Math.min(innerWidth - pd.w - 4, e.clientX - pd.dx)) + 'px';
+    el.style.top = Math.max(4, Math.min(innerHeight - pd.h - 4, e.clientY - pd.dy)) + 'px';
+  };
+  pill.onpointerup = () => {
+    if (!pd) return;
+    pd = null;
+    el.classList.remove('moving');
+    if (!dragged) return el.calcMini(false);
+    // aimantation contre le bord gauche ou droit
+    const r = el.getBoundingClientRect(),
+      left = r.left + r.width / 2 < innerWidth / 2 ? 8 : innerWidth - r.width - 8;
+    el.style.left = left + 'px';
+    S.calc.pos = { l: left, t: r.top };
+    save();
+  };
+  pill.onpointercancel = () => ((pd = null), el.classList.remove('moving'));
   // toucher en dehors : la calculatrice se réduit (le geste continue normalement sur la page)
   document.addEventListener(
     'pointerdown',
