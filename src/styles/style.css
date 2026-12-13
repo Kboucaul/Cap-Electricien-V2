@@ -1163,27 +1163,36 @@ th {
 /* memory */
 .mem {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr));
   gap: 8px;
 }
 .mc {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
-  border: 2.5px solid var(--ink);
-  background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--ink));
-  color: #fff;
+  border: 2px solid var(--line2);
+  /* dos de carte discret : léger quadrillage teinté de la couleur du module */
+  background: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--c, var(--blue)) 10%, transparent) 0 6px,
+      transparent 6px 12px
+    ),
+    var(--paper2);
+  color: var(--ink);
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 12.5px;
   padding: 6px;
   display: grid;
   place-items: center;
   text-align: center;
   line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   perspective: 400px;
 }
 .mc.up {
   background: var(--paper);
   color: var(--ink);
+  border-color: var(--ink);
 }
 .mc.done {
   background: var(--okbg);
@@ -1196,8 +1205,9 @@ th {
 }
 .mc .back {
   font-family: 'Patrick Hand';
-  font-size: 34px;
-  color: #fff;
+  font-size: 26px;
+  color: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--ink2));
+  opacity: 0.7;
 }
 /* symboles */
 .sym {
