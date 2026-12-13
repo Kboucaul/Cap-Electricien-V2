@@ -132,7 +132,7 @@ function calcOpen() {
   let el = document.getElementById('calc');
   if (el) {
     el.hidden = false;
-    el.querySelector('.calc-in').focus({ preventScroll: true });
+    el.calcMini(false);
     return;
   }
   S.calc = S.calc || { h: [], ans: 0 };
@@ -143,10 +143,11 @@ function calcOpen() {
   el.className = 'calc';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'Calculatrice');
-  el.innerHTML = `<div class="calc-h" id="calch"><b>${ic('calc')} Calculatrice</b><button id="calcx" aria-label="Fermer">${ic('x')}</button></div>
+  el.innerHTML = `<button class="calc-pill" id="calcpill" aria-label="Rouvrir la calculatrice">${ic('calc')}<span></span></button>
+<div class="calc-body"><div class="calc-h" id="calch"><b>${ic('calc')} Calculatrice</b><span><button id="calcm" aria-label="Réduire" title="Réduire"><i class="calc-min"></i></button><button id="calcx" aria-label="Fermer" title="Fermer">${ic('x')}</button></span></div>
 <div class="calc-scr"><div class="calc-in" tabindex="0" aria-live="polite"></div><div class="calc-out"></div></div>
 <div class="calc-hist"></div>
-<div class="calc-keys">${CALC_KEYS.map(([t, k]) => `<button data-k="${esc(k)}" class="${k === '=' ? 'eq' : /^[0-9,]$/.test(k) ? 'num' : k === 'C' || k === 'del' ? 'clr' : ''}">${t}</button>`).join('')}</div>`;
+<div class="calc-keys">${CALC_KEYS.map(([t, k]) => `<button data-k="${esc(k)}" class="${k === '=' ? 'eq' : /^[0-9,]$/.test(k) ? 'num' : k === 'C' || k === 'del' ? 'clr' : ''}">${t}</button>`).join('')}</div><div class="calc-tip"${S.calc.tip ? ' hidden' : ''}>Pince avec deux doigts pour agrandir ou rétrécir. Touche à côté pour la réduire.</div></div>`;
   document.body.append(el);
   const inn = el.querySelector('.calc-in'),
     out = el.querySelector('.calc-out'),
@@ -214,7 +215,70 @@ function calcOpen() {
     show();
   };
   el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => press(b.dataset.k)));
+  // ---- réduire en pastille, fermer ----
+  const pill = el.querySelector('#calcpill');
+  el.calcMini = on => {
+    el.classList.toggle('mini', on);
+    pill.querySelector('span').textContent = on ? out.textContent.replace(/^= /, '') || (ex ? ex : '') : '';
+    if (!on) inn.focus({ preventScroll: true });
+  };
   el.querySelector('#calcx').onclick = () => (el.hidden = true);
+  el.querySelector('#calcm').onclick = () => el.calcMini(true);
+  pill.onclick = () => el.calcMini(false);
+  // toucher en dehors : la calculatrice se réduit (le geste continue normalement sur la page)
+  document.addEventListener(
+    'pointerdown',
+    e => {
+      if (el.hidden || el.classList.contains('mini') || el.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('#calcb,#bcalc')) return;
+      el.calcMini(true);
+    },
+    true
+  );
+  // ---- taille : pincer avec deux doigts (ou Ctrl + molette / pincement du pavé tactile) ----
+  const setScale = z => {
+    S.calc.z = Math.max(0.6, Math.min(1.4, z));
+    el.style.setProperty('--cs', S.calc.z.toFixed(3));
+  };
+  setScale(S.calc.z || 1);
+  let pinch = null;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  el.addEventListener(
+    'touchstart',
+    e => {
+      if (e.touches.length === 2) pinch = { d: dist(e.touches), z: S.calc.z || 1 };
+    },
+    { passive: true }
+  );
+  el.addEventListener(
+    'touchmove',
+    e => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      setScale((pinch.z * dist(e.touches)) / pinch.d);
+    },
+    { passive: false }
+  );
+  el.addEventListener('touchend', e => {
+    if (pinch && e.touches.length < 2) {
+      pinch = null;
+      S.calc.tip = 1; // le geste est connu : on retire l'astuce
+      el.querySelector('.calc-tip').hidden = true;
+      save();
+    }
+  });
+  // Safari : empêcher le zoom de la page pendant le pincement sur la calculatrice
+  el.addEventListener('gesturestart', e => e.preventDefault());
+  el.addEventListener(
+    'wheel',
+    e => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      setScale((S.calc.z || 1) * Math.exp(-e.deltaY / 200));
+      save();
+    },
+    { passive: false }
+  );
   // clavier (sauf si l'on tape dans un champ)
   el.addEventListener('keydown', e => {
     const map = { '*': '×', x: '×', '/': '÷', '-': '−', '.': ',', Enter: '=', '=': '=', Backspace: 'del', Escape: 'C' };
@@ -237,6 +301,7 @@ function calcOpen() {
       el.style.top = Math.max(4, Math.min(innerHeight - 60, m.clientY - dy)) + 'px';
       el.style.right = 'auto';
       el.style.bottom = 'auto';
+      el.style.setProperty('--co', '0 0');
     };
     head.onpointerup = () => (head.onpointermove = null);
   };

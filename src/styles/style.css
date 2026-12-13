@@ -5457,3 +5457,62 @@ label,
 .calc-keys button:active {
   transform: translateY(1px);
 }
+/* taille réglable au pincement, pastille quand elle est réduite */
+.calc {
+  transform: scale(var(--cs, 1));
+  transform-origin: var(--co, 100% 100%);
+  touch-action: none;
+}
+.calc .calc-pill {
+  display: none;
+}
+.calc.mini {
+  width: auto;
+  border-radius: 99px;
+  box-shadow: 0 3px 0 var(--ink), 0 8px 20px #0003;
+}
+.calc.mini .calc-body {
+  display: none;
+}
+.calc.mini .calc-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 6px 14px 6px 12px;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--ink);
+  max-width: 60vw;
+}
+.calc-pill span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calc-pill span:empty {
+  display: none;
+}
+.calc-pill svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.calc-h > span {
+  display: flex;
+  gap: 2px;
+}
+.calc-min {
+  display: block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.calc-tip {
+  padding: 0 10px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink2);
+  text-align: center;
+}
