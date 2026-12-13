@@ -71,7 +71,7 @@ function modView(id, tab = 'cours') {
           GL.filter(([k]) => k !== 'mix' && stats[k].tot && stats[k].status !== 'done').sort(
             ([a], [b]) => stats[a].ok / stats[a].tot - stats[b].ok / stats[b].tot
           )[0];
-      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div><small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites.</small>${
+      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div><small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites d'affilée. Les jeux marqués <span class="gpct in">%</span> font avancer la jauge du chapitre.</small>${
         next
           ? `<button class="btn y" id="gnext">${ic('bolt')} Conseillé : ${esc(next[1])}</button>`
           : nOk === m.ex.length
@@ -79,7 +79,7 @@ function modView(id, tab = 'cours') {
             : ''
       }</div><div class="games">${GL.map(
         ([k, n, s, i, big]) =>
-          `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}"><span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
+          `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}">${countsPct(k, stats[k]) ? '<span class="gpct" title="Compte dans la jauge du chapitre" aria-label="Compte dans la jauge du chapitre">%</span>' : ''}<span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
       ).join('')}</div>`;
       $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
       const gn = $('#gnext');
@@ -132,6 +132,8 @@ function gameStat(m, g) {
       : 'todo';
   return st;
 }
+// jeux dont les exercices fixes comptent dans la jauge du chapitre (modPct)
+const countsPct = (k, st) => k !== 'wire' && !!st.tot;
 function gameBadge(st) {
   const chip = { todo: ['À faire', 'todo'], doing: ['En cours', 'doing'], done: ['Maîtrisé', 'done'] }[
     st.status
