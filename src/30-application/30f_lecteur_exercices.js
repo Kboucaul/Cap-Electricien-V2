@@ -33,7 +33,24 @@ function play(items, o) {
       pc = ok / n;
     if (o.onEnd) return o.onEnd(res, items);
     const st = nStars(pc);
-    app.innerHTML = `<div class="wrap player" style="--c:${c}"><div class="card res"><h2>${pc >= 0.8 ? 'Super séance !' : pc >= 0.5 ? 'Bien joué !' : 'Continue, ça vient !'}</h2><div class="big">${ok} / ${res.length}</div><p>${starsH(st)}</p><p style="font-weight:700">Exercices réussis du premier coup. Les erreurs reviendront dans ta page du jour.</p>
+    // meilleur score de ce jeu (o.key = 'module:jeu')
+    let rec0 = null;
+    if (o.key && res.length) {
+      const B = S.best[o.key] || (S.best[o.key] = { p: -1, ok: 0, n: 0, plays: 0 });
+      rec0 = pc > B.p ? (B.p >= 0 ? 'new' : 'first') : null;
+      B.plays = (B.plays || 0) + 1;
+      B.last = pc;
+      B.t = Date.now();
+      if (pc > B.p) Object.assign(B, { p: pc, ok, n: res.length });
+      save();
+    }
+    app.innerHTML = `<div class="wrap player" style="--c:${c}"><div class="card res"><h2>${pc >= 0.8 ? 'Super séance !' : pc >= 0.5 ? 'Bien joué !' : 'Continue, ça vient !'}</h2><div class="big">${ok} / ${res.length}</div><p>${starsH(st)}</p>${
+      rec0 === 'new'
+        ? '<p class="newrec">Nouveau record !</p>'
+        : o.key && S.best[o.key] && S.best[o.key].plays > 1
+          ? `<p class="oldrec">Ton record : ${S.best[o.key].ok} / ${S.best[o.key].n}</p>`
+          : ''
+    }<p style="font-weight:700">Exercices réussis du premier coup. Les erreurs reviendront dans ta page du jour.</p>
   <div class="acts" style="justify-content:center">${res.some(r => !r) ? '<button class="btn" id="again-err">Refaire mes erreurs</button>' : ''}<button class="btn" id="again">Rejouer</button><button class="btn y" id="fin">Continuer</button></div></div></div>`;
     $('#fin').onclick = () => go(o.back || home);
     $('#again').onclick = () =>

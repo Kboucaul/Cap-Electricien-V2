@@ -5179,6 +5179,133 @@ label,
   touch-action: manipulation;
 }
 
+/* --- suivi des jeux d'un module --- */
+.gsum {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--r);
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+}
+.gsum-n {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gsum-n span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--paper);
+}
+.gsum-n b {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.gsum-n .ok b {
+  color: var(--ok);
+}
+.gsum-n .work b {
+  color: #e08a00;
+}
+.gsum-n .new b {
+  color: var(--ink2);
+}
+.gsum > small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.gsum .btn {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+}
+.gall {
+  margin: 8px 0 0;
+  font-weight: 800;
+  color: var(--ok);
+}
+.gst {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+.gst em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.gchip {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 900;
+  border: 1.5px solid currentColor;
+}
+.gchip.todo {
+  color: var(--ink2);
+}
+.gchip.doing {
+  color: #e08a00;
+}
+.gchip.done {
+  color: #fff;
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.game.big .gchip {
+  color: inherit;
+}
+.game.big .gchip.done {
+  background: #fff3;
+  border-color: currentColor;
+}
+.gbar {
+  flex: 1 1 60px;
+  min-width: 60px;
+  max-width: 140px;
+  height: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  overflow: hidden;
+}
+.gbar i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  border-radius: 9px;
+}
+.game.big .gbar {
+  background: #0002;
+}
+.game.big .gbar i {
+  background: currentColor;
+}
+.game.st-done {
+  box-shadow: 3px 3px 0 var(--ok);
+}
+.newrec {
+  font-weight: 900;
+  color: var(--ok);
+  font-size: 18px;
+  margin: 4px 0;
+}
+.oldrec {
+  font-weight: 800;
+  color: var(--ink2);
+  margin: 4px 0;
+}
+
 </style>
 </head>
 <body>
@@ -22732,13 +22859,29 @@ function modView(id, tab = 'cours') {
       };
     }
     if (t === 'jeux') {
-      tb.innerHTML = `<div class="games">${gameList(m)
-        .map(
-          ([k, n, s, i, big]) =>
-            `<button class="game${big ? ' big' : ''}" data-g="${k}"><span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`
-        )
-        .join('')}</div>`;
+      const GL = gameList(m),
+        stats = Object.fromEntries(GL.map(([k]) => [k, gameStat(m, k)])),
+        nOk = m.ex.filter(e => exState(e) === 'ok').length,
+        nNew = m.ex.filter(e => exState(e) === 'new').length,
+        nWork = m.ex.length - nOk - nNew,
+        next =
+          GL.find(([k]) => k !== 'mix' && stats[k].status === 'todo' && stats[k].tot) ||
+          GL.filter(([k]) => k !== 'mix' && stats[k].tot && stats[k].status !== 'done').sort(
+            ([a], [b]) => stats[a].ok / stats[a].tot - stats[b].ok / stats[b].tot
+          )[0];
+      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div><small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites.</small>${
+        next
+          ? `<button class="btn y" id="gnext">${ic('bolt')} Conseillé : ${esc(next[1])}</button>`
+          : nOk === m.ex.length
+            ? '<p class="gall">Tout est maîtrisé : repasse par « Tout mélangé » pour entretenir.</p>'
+            : ''
+      }</div><div class="games">${GL.map(
+        ([k, n, s, i, big]) =>
+          `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}"><span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
+      ).join('')}</div>`;
       $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
+      const gn = $('#gnext');
+      if (gn) gn.onclick = () => go(() => startGame(m, next[0]));
     }
     if (t === 'mots')
       tb.innerHTML = `<div class="cours">${m.gloss.map(([a, b]) => `<p><b>${esc(a)}</b> : ${esc(b)}</p>`).join('')}</div>`;
@@ -22753,9 +22896,82 @@ function genItems(ids, n) {
   for (let i = 0; i < n; i++) out.push(GENS[pick(ids)]());
   return out;
 }
+// ---------- suivi des jeux : ce qui est fait, ce qui reste ----------
+// maîtrisé = réussi au moins 2 fois (comme la jauge du module)
+const exState = e => (!S.items[e.id] ? 'new' : S.items[e.id].b >= 2 ? 'ok' : 'work');
+function gameStat(m, g) {
+  const best = S.best[m.id + ':' + g],
+    by = k => m.ex.filter(e => e.k === k);
+  let list = null;
+  if (g === 'mix') list = m.ex;
+  else if (KINDS[g] && g !== 'num') list = by(g);
+  else if (g === 'num') list = by('num');
+  const st = { best, opened: best && best.plays },
+    count = arr => ({
+      tot: arr.length,
+      ok: arr.filter(e => exState(e) === 'ok').length,
+      seen: arr.filter(e => exState(e) !== 'new').length
+    });
+  if (list && list.length) Object.assign(st, count(list));
+  if (g === 'wire' && m.wiring)
+    Object.assign(st, {
+      tot: m.wiring.length,
+      ok: m.wiring.filter(c => S.wiring[c]).length,
+      seen: m.wiring.filter(c => S.wiring[c]).length
+    });
+  st.status = st.tot
+    ? st.ok >= st.tot
+      ? 'done'
+      : st.seen || st.opened
+        ? 'doing'
+        : 'todo'
+    : st.opened
+      ? 'doing'
+      : 'todo';
+  return st;
+}
+function gameBadge(st) {
+  const chip = { todo: ['À faire', 'todo'], doing: ['En cours', 'doing'], done: ['Maîtrisé', 'done'] }[
+    st.status
+  ];
+  const bar = st.tot
+    ? `<span class="gbar"><i style="width:${Math.round((st.ok / st.tot) * 100)}%"></i></span><em>${st.ok}/${st.tot} maîtrisé${st.ok > 1 ? 's' : ''}</em>`
+    : '';
+  const rec =
+    st.best && st.best.n
+      ? `<em class="grec">record ${st.best.ok}/${st.best.n}</em>`
+      : st.opened
+        ? `<em class="grec">joué ${st.opened} fois</em>`
+        : '';
+  return `<span class="gst"><span class="gchip ${chip[1]}">${chip[0]}</span>${bar}${rec}</span>`;
+}
 function startGame(m, g) {
   const back = () => modView(m.id, 'jeux'),
-    o = { title: m.t, c: m.col, back };
+    o = { title: m.t, c: m.col, back, key: m.id + ':' + g };
+  // jeux hors lecteur d'exercices : on note seulement qu'ils ont été ouverts
+  if (
+    ![
+      'mix',
+      'qcm',
+      'vf',
+      'trou',
+      'rel',
+      'cw',
+      'err',
+      'ord',
+      'tri',
+      'multi',
+      'num',
+      'ws',
+      'hang',
+      'mem'
+    ].includes(g)
+  ) {
+    const B = S.best[o.key] || (S.best[o.key] = { p: -1, ok: 0, n: 0, plays: 0 });
+    B.plays = (B.plays || 0) + 1;
+    B.t = Date.now();
+    save();
+  }
   const by = k => m.ex.filter(e => e.k === k);
   if (g === 'mix') {
     const pool = shuf(m.ex.filter(e => e.k !== 'cw'));
@@ -22835,7 +23051,24 @@ function play(items, o) {
       pc = ok / n;
     if (o.onEnd) return o.onEnd(res, items);
     const st = nStars(pc);
-    app.innerHTML = `<div class="wrap player" style="--c:${c}"><div class="card res"><h2>${pc >= 0.8 ? 'Super séance !' : pc >= 0.5 ? 'Bien joué !' : 'Continue, ça vient !'}</h2><div class="big">${ok} / ${res.length}</div><p>${starsH(st)}</p><p style="font-weight:700">Exercices réussis du premier coup. Les erreurs reviendront dans ta page du jour.</p>
+    // meilleur score de ce jeu (o.key = 'module:jeu')
+    let rec0 = null;
+    if (o.key && res.length) {
+      const B = S.best[o.key] || (S.best[o.key] = { p: -1, ok: 0, n: 0, plays: 0 });
+      rec0 = pc > B.p ? (B.p >= 0 ? 'new' : 'first') : null;
+      B.plays = (B.plays || 0) + 1;
+      B.last = pc;
+      B.t = Date.now();
+      if (pc > B.p) Object.assign(B, { p: pc, ok, n: res.length });
+      save();
+    }
+    app.innerHTML = `<div class="wrap player" style="--c:${c}"><div class="card res"><h2>${pc >= 0.8 ? 'Super séance !' : pc >= 0.5 ? 'Bien joué !' : 'Continue, ça vient !'}</h2><div class="big">${ok} / ${res.length}</div><p>${starsH(st)}</p>${
+      rec0 === 'new'
+        ? '<p class="newrec">Nouveau record !</p>'
+        : o.key && S.best[o.key] && S.best[o.key].plays > 1
+          ? `<p class="oldrec">Ton record : ${S.best[o.key].ok} / ${S.best[o.key].n}</p>`
+          : ''
+    }<p style="font-weight:700">Exercices réussis du premier coup. Les erreurs reviendront dans ta page du jour.</p>
   <div class="acts" style="justify-content:center">${res.some(r => !r) ? '<button class="btn" id="again-err">Refaire mes erreurs</button>' : ''}<button class="btn" id="again">Rejouer</button><button class="btn y" id="fin">Continuer</button></div></div></div>`;
     $('#fin').onclick = () => go(o.back || home);
     $('#again').onclick = () =>

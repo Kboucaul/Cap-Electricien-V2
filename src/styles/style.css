@@ -5161,3 +5161,130 @@ label,
 [role='button'] {
   touch-action: manipulation;
 }
+
+/* --- suivi des jeux d'un module --- */
+.gsum {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--r);
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+}
+.gsum-n {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gsum-n span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--paper);
+}
+.gsum-n b {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.gsum-n .ok b {
+  color: var(--ok);
+}
+.gsum-n .work b {
+  color: #e08a00;
+}
+.gsum-n .new b {
+  color: var(--ink2);
+}
+.gsum > small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.gsum .btn {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+}
+.gall {
+  margin: 8px 0 0;
+  font-weight: 800;
+  color: var(--ok);
+}
+.gst {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+.gst em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.gchip {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 900;
+  border: 1.5px solid currentColor;
+}
+.gchip.todo {
+  color: var(--ink2);
+}
+.gchip.doing {
+  color: #e08a00;
+}
+.gchip.done {
+  color: #fff;
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.game.big .gchip {
+  color: inherit;
+}
+.game.big .gchip.done {
+  background: #fff3;
+  border-color: currentColor;
+}
+.gbar {
+  flex: 1 1 60px;
+  min-width: 60px;
+  max-width: 140px;
+  height: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  overflow: hidden;
+}
+.gbar i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  border-radius: 9px;
+}
+.game.big .gbar {
+  background: #0002;
+}
+.game.big .gbar i {
+  background: currentColor;
+}
+.game.st-done {
+  box-shadow: 3px 3px 0 var(--ok);
+}
+.newrec {
+  font-weight: 900;
+  color: var(--ok);
+  font-size: 18px;
+  margin: 4px 0;
+}
+.oldrec {
+  font-weight: 800;
+  color: var(--ink2);
+  margin: 4px 0;
+}

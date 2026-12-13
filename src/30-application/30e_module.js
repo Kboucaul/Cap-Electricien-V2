@@ -61,13 +61,29 @@ function modView(id, tab = 'cours') {
       };
     }
     if (t === 'jeux') {
-      tb.innerHTML = `<div class="games">${gameList(m)
-        .map(
-          ([k, n, s, i, big]) =>
-            `<button class="game${big ? ' big' : ''}" data-g="${k}"><span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`
-        )
-        .join('')}</div>`;
+      const GL = gameList(m),
+        stats = Object.fromEntries(GL.map(([k]) => [k, gameStat(m, k)])),
+        nOk = m.ex.filter(e => exState(e) === 'ok').length,
+        nNew = m.ex.filter(e => exState(e) === 'new').length,
+        nWork = m.ex.length - nOk - nNew,
+        next =
+          GL.find(([k]) => k !== 'mix' && stats[k].status === 'todo' && stats[k].tot) ||
+          GL.filter(([k]) => k !== 'mix' && stats[k].tot && stats[k].status !== 'done').sort(
+            ([a], [b]) => stats[a].ok / stats[a].tot - stats[b].ok / stats[b].tot
+          )[0];
+      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div><small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites.</small>${
+        next
+          ? `<button class="btn y" id="gnext">${ic('bolt')} Conseillé : ${esc(next[1])}</button>`
+          : nOk === m.ex.length
+            ? '<p class="gall">Tout est maîtrisé : repasse par « Tout mélangé » pour entretenir.</p>'
+            : ''
+      }</div><div class="games">${GL.map(
+        ([k, n, s, i, big]) =>
+          `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}"><span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
+      ).join('')}</div>`;
       $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
+      const gn = $('#gnext');
+      if (gn) gn.onclick = () => go(() => startGame(m, next[0]));
     }
     if (t === 'mots')
       tb.innerHTML = `<div class="cours">${m.gloss.map(([a, b]) => `<p><b>${esc(a)}</b> : ${esc(b)}</p>`).join('')}</div>`;
@@ -82,9 +98,82 @@ function genItems(ids, n) {
   for (let i = 0; i < n; i++) out.push(GENS[pick(ids)]());
   return out;
 }
+// ---------- suivi des jeux : ce qui est fait, ce qui reste ----------
+// maîtrisé = réussi au moins 2 fois (comme la jauge du module)
+const exState = e => (!S.items[e.id] ? 'new' : S.items[e.id].b >= 2 ? 'ok' : 'work');
+function gameStat(m, g) {
+  const best = S.best[m.id + ':' + g],
+    by = k => m.ex.filter(e => e.k === k);
+  let list = null;
+  if (g === 'mix') list = m.ex;
+  else if (KINDS[g] && g !== 'num') list = by(g);
+  else if (g === 'num') list = by('num');
+  const st = { best, opened: best && best.plays },
+    count = arr => ({
+      tot: arr.length,
+      ok: arr.filter(e => exState(e) === 'ok').length,
+      seen: arr.filter(e => exState(e) !== 'new').length
+    });
+  if (list && list.length) Object.assign(st, count(list));
+  if (g === 'wire' && m.wiring)
+    Object.assign(st, {
+      tot: m.wiring.length,
+      ok: m.wiring.filter(c => S.wiring[c]).length,
+      seen: m.wiring.filter(c => S.wiring[c]).length
+    });
+  st.status = st.tot
+    ? st.ok >= st.tot
+      ? 'done'
+      : st.seen || st.opened
+        ? 'doing'
+        : 'todo'
+    : st.opened
+      ? 'doing'
+      : 'todo';
+  return st;
+}
+function gameBadge(st) {
+  const chip = { todo: ['À faire', 'todo'], doing: ['En cours', 'doing'], done: ['Maîtrisé', 'done'] }[
+    st.status
+  ];
+  const bar = st.tot
+    ? `<span class="gbar"><i style="width:${Math.round((st.ok / st.tot) * 100)}%"></i></span><em>${st.ok}/${st.tot} maîtrisé${st.ok > 1 ? 's' : ''}</em>`
+    : '';
+  const rec =
+    st.best && st.best.n
+      ? `<em class="grec">record ${st.best.ok}/${st.best.n}</em>`
+      : st.opened
+        ? `<em class="grec">joué ${st.opened} fois</em>`
+        : '';
+  return `<span class="gst"><span class="gchip ${chip[1]}">${chip[0]}</span>${bar}${rec}</span>`;
+}
 function startGame(m, g) {
   const back = () => modView(m.id, 'jeux'),
-    o = { title: m.t, c: m.col, back };
+    o = { title: m.t, c: m.col, back, key: m.id + ':' + g };
+  // jeux hors lecteur d'exercices : on note seulement qu'ils ont été ouverts
+  if (
+    ![
+      'mix',
+      'qcm',
+      'vf',
+      'trou',
+      'rel',
+      'cw',
+      'err',
+      'ord',
+      'tri',
+      'multi',
+      'num',
+      'ws',
+      'hang',
+      'mem'
+    ].includes(g)
+  ) {
+    const B = S.best[o.key] || (S.best[o.key] = { p: -1, ok: 0, n: 0, plays: 0 });
+    B.plays = (B.plays || 0) + 1;
+    B.t = Date.now();
+    save();
+  }
   const by = k => m.ex.filter(e => e.k === k);
   if (g === 'mix') {
     const pool = shuf(m.ex.filter(e => e.k !== 'cw'));
