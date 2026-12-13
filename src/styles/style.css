@@ -5516,3 +5516,49 @@ label,
   color: var(--ink2);
   text-align: center;
 }
+/* calculatrice à l'horizontale : large et basse */
+.calc.land {
+  width: min(640px, calc(100vw - 20px));
+}
+.calc.land .calc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.calc.land .calc-scr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 12px 2px;
+}
+.calc.land .calc-in {
+  font-size: 19px;
+  min-height: 24px;
+  text-align: left;
+  flex: 1;
+}
+.calc.land .calc-out {
+  min-height: 0;
+  white-space: nowrap;
+}
+.calc.land .calc-hist,
+.calc.land .calc-tip {
+  display: none;
+}
+.calc.land .calc-keys {
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: 4px 8px 8px;
+}
+.calc.land .calc-keys button {
+  order: var(--o);
+  min-height: 32px;
+  font-size: 14px;
+  padding: 0;
+}
+.calc.land .calc-keys button.num {
+  font-size: 15px;
+}
+.calc-h button[aria-pressed='true'] {
+  background: var(--volt2);
+}

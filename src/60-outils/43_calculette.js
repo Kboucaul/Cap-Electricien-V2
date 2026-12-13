@@ -10,6 +10,42 @@ if (!IC.calc)
   IC.calc =
     '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>';
 
+if (!IC.rot)
+  IC.rot = '<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M8 4h6a4 4 0 0 1 4 4M16 6l2 2 2-2"/>';
+// disposition à l'horizontale : 3 rangées de 10 touches
+const CALC_LAND = [
+  'Ans',
+  '^',
+  '%',
+  'inv',
+  '7',
+  '8',
+  '9',
+  '÷',
+  'C',
+  'del',
+  '√',
+  '²',
+  '(',
+  ')',
+  '4',
+  '5',
+  '6',
+  '×',
+  '×10^',
+  'π',
+  '√3',
+  'neg',
+  ',',
+  '0',
+  '1',
+  '2',
+  '3',
+  '−',
+  '+',
+  '='
+];
+
 // ---------- analyseur ----------
 function calcEval(src, ans) {
   const s = src.replace(/\s+/g, '').replace(/,/g, '.');
@@ -36,7 +72,8 @@ function calcEval(src, ans) {
         const d = unary();
         if (d === 0) fail('Division par zéro');
         v /= d;
-      } else if (startsPrimary()) v *= factor(); // 2π, 3(4+1), √3 après un nombre
+      } else if (startsPrimary())
+        v *= factor(); // 2π, 3(4+1), √3 après un nombre
       else return v;
     }
   }
@@ -144,10 +181,10 @@ function calcOpen() {
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'Calculatrice');
   el.innerHTML = `<button class="calc-pill" id="calcpill" aria-label="Rouvrir la calculatrice">${ic('calc')}<span></span></button>
-<div class="calc-body"><div class="calc-h" id="calch"><b>${ic('calc')} Calculatrice</b><span><button id="calcm" aria-label="Réduire" title="Réduire"><i class="calc-min"></i></button><button id="calcx" aria-label="Fermer" title="Fermer">${ic('x')}</button></span></div>
+<div class="calc-body"><div class="calc-h" id="calch"><b>${ic('calc')} Calculatrice</b><span><button id="calcr" aria-label="Mettre à l'horizontale" title="Horizontale / verticale">${ic('rot')}</button><button id="calcm" aria-label="Réduire" title="Réduire"><i class="calc-min"></i></button><button id="calcx" aria-label="Fermer" title="Fermer">${ic('x')}</button></span></div>
 <div class="calc-scr"><div class="calc-in" tabindex="0" aria-live="polite"></div><div class="calc-out"></div></div>
 <div class="calc-hist"></div>
-<div class="calc-keys">${CALC_KEYS.map(([t, k]) => `<button data-k="${esc(k)}" class="${k === '=' ? 'eq' : /^[0-9,]$/.test(k) ? 'num' : k === 'C' || k === 'del' ? 'clr' : ''}">${t}</button>`).join('')}</div><div class="calc-tip"${S.calc.tip ? ' hidden' : ''}>Pince avec deux doigts pour agrandir ou rétrécir. Touche à côté pour la réduire.</div></div>`;
+<div class="calc-keys">${CALC_KEYS.map(([t, k]) => `<button data-k="${esc(k)}" style="--o:${CALC_LAND.indexOf(k)}" class="${k === '=' ? 'eq' : /^[0-9,]$/.test(k) ? 'num' : k === 'C' || k === 'del' ? 'clr' : ''}">${t}</button>`).join('')}</div><div class="calc-tip"${S.calc.tip ? ' hidden' : ''}>Pince avec deux doigts pour agrandir ou rétrécir. Touche à côté pour la réduire.</div></div>`;
   document.body.append(el);
   const inn = el.querySelector('.calc-in'),
     out = el.querySelector('.calc-out'),
@@ -165,7 +202,10 @@ function calcOpen() {
     out.textContent = r;
     hist.innerHTML = S.calc.h
       .slice(0, 4)
-      .map((h, k) => `<button data-h="${k}" title="Réutiliser">${esc(h.e)} <b>= ${esc(calcFmt(h.v))}</b></button>`)
+      .map(
+        (h, k) =>
+          `<button data-h="${k}" title="Réutiliser">${esc(h.e)} <b>= ${esc(calcFmt(h.v))}</b></button>`
+      )
       .join('');
     hist.querySelectorAll('[data-h]').forEach(
       b =>
@@ -224,6 +264,26 @@ function calcOpen() {
   };
   el.querySelector('#calcx').onclick = () => (el.hidden = true);
   el.querySelector('#calcm').onclick = () => el.calcMini(true);
+  // horizontale : plus large, moins haute (choix mémorisé)
+  const setLand = on => {
+    el.classList.toggle('land', on);
+    el.querySelector('#calcr').setAttribute('aria-pressed', on);
+    // reste dans l'écran après le changement de format
+    requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      if (r.right > innerWidth - 4 || r.bottom > innerHeight - 4) {
+        el.style.left = el.style.top = '';
+        el.style.right = el.style.bottom = '';
+        el.style.removeProperty('--co');
+      }
+    });
+  };
+  setLand(!!S.calc.land);
+  el.querySelector('#calcr').onclick = () => {
+    S.calc.land = !S.calc.land;
+    setLand(S.calc.land);
+    save();
+  };
   pill.onclick = () => el.calcMini(false);
   // toucher en dehors : la calculatrice se réduit (le geste continue normalement sur la page)
   document.addEventListener(
@@ -281,7 +341,17 @@ function calcOpen() {
   );
   // clavier (sauf si l'on tape dans un champ)
   el.addEventListener('keydown', e => {
-    const map = { '*': '×', x: '×', '/': '÷', '-': '−', '.': ',', Enter: '=', '=': '=', Backspace: 'del', Escape: 'C' };
+    const map = {
+      '*': '×',
+      x: '×',
+      '/': '÷',
+      '-': '−',
+      '.': ',',
+      Enter: '=',
+      '=': '=',
+      Backspace: 'del',
+      Escape: 'C'
+    };
     const k = map[e.key] || (/^[0-9+^%(),]$/.test(e.key) ? e.key : null);
     if (k) {
       e.preventDefault();
