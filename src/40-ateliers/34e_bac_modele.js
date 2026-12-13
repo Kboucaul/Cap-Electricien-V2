@@ -56,7 +56,7 @@ function bacFromExp(e) {
 // un montage de l'atelier de câblage, posé sur le plan (avec ou sans ses fils)
 function bacFromCircuit(cid, wired) {
   const C = CIRCUITS[cid],
-    B = { devs: [], wires: [], n: 1, cir: cid };
+    B = { devs: [], wires: [], n: 1, cir: cid, cirW: !!wired };
   let x = 20,
     y = 20,
     rowH = 0;
@@ -90,6 +90,59 @@ function bacFromCircuit(cid, wired) {
   }
   return B;
 }
+
+// ---------- solution d'une expérience ou d'un montage du CAP ----------
+// liste de fils attendus { a, b, c, s, len } (bouts = bornes), ou null s'il n'y a rien à câbler
+function bacSolution(B) {
+  if (B.exp) {
+    const e = BAC_EXP.find(x => x.id === B.exp);
+    return e && e.sol
+      ? e.sol.map(([a, b, c, s, len]) => ({
+          a: bacParseEnd(a),
+          b: bacParseEnd(b),
+          c,
+          s: s || 1.5,
+          len: len || null
+        }))
+      : null;
+  }
+  if (B.cir && CIRCUITS[B.cir])
+    return bacFromCircuit(B.cir, true).wires.map(w => ({ a: w.a, b: w.b, c: w.c, s: w.s, len: null }));
+  return null;
+}
+const bacSameEnd = (x, y) => !!x.d && !!y.d && x.d === y.d && x.k === y.k;
+const bacSameW = (w, t) =>
+  (bacSameEnd(w.a, t.a) && bacSameEnd(w.b, t.b)) || (bacSameEnd(w.a, t.b) && bacSameEnd(w.b, t.a));
+// écart entre le câblage actuel et la solution : fils à corriger, en trop, à poser
+function bacSolDiff(B, sol) {
+  const used = new Set(),
+    fix = [],
+    add = [];
+  for (const t of sol) {
+    const i = B.wires.findIndex((w, k) => !used.has(k) && bacSameW(w, t));
+    if (i < 0) {
+      add.push(t);
+      continue;
+    }
+    used.add(i);
+    const w = B.wires[i],
+      pb = [];
+    if (w.c !== t.c) pb.push('couleur');
+    if (w.s !== t.s) pb.push('section');
+    if (t.len && w.len !== t.len) pb.push('longueur');
+    if (w.ea !== 'ok' || w.eb !== 'ok') pb.push('dénudage ou serrage');
+    if (pb.length) fix.push({ i, t, pb });
+  }
+  return { fix, add, extra: B.wires.map((w, k) => k).filter(k => !used.has(k)) };
+}
+// réglages de la solution pas encore appliqués
+const bacSolP = B => {
+  const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+  return ((e && e.solP) || []).filter(([id, k, v]) => {
+    const d = B.devs.find(x => x.id === id);
+    return d && (d.p || {})[k] !== v;
+  });
+};
 
 // ---------- vers le moteur ----------
 const bacNode = (w, e) => (w[e].d ? w[e].d + '.' + w[e].k : 'F.' + w.id + '.' + e);

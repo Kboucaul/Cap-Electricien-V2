@@ -26,7 +26,11 @@
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
     okc: '<path d="M4 12l5 5L20 6"/>',
     wave: '<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>',
-    sand: '<path d="M4 20h16M6 20l2-9h8l2 9M9 11V6a3 3 0 0 1 6 0v5"/>'
+    sand: '<path d="M4 20h16M6 20l2-9h8l2 9M9 11V6a3 3 0 0 1 6 0v5"/>',
+    reset: '<path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L4 10"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    step: '<path d="M4 12h13M12 6l6 6-6 6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>'
   };
   for (const k in add) if (!IC[k]) IC[k] = add[k];
 }
@@ -145,7 +149,8 @@ function bacOpen(B0, back, intro) {
   let vueT = st0.vueT !== false,
     vueI = st0.vueI !== false,
     snd = st0.snd !== false,
-    goalOpen = true;
+    goalOpen = true,
+    hintN = 0;
   const undo = [],
     J = [];
 
@@ -499,6 +504,21 @@ function bacOpen(B0, back, intro) {
   };
 
   // ---------- en-tête, objectif, barre d'outil ----------
+  // indices disponibles : ceux de l'expérience, puis (montage du CAP) un réseau de bornes par indice
+  const hints = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+    if (e) return e.ind || [];
+    const C = B.cir && CIRCUITS[B.cir];
+    if (!C) return [];
+    return C.nets.map(n => {
+      const c = n[n.length - 1],
+        ends = n.slice(0, -1).map(x => {
+          const [d, k] = [x.slice(0, x.indexOf('.')), x.slice(x.indexOf('.') + 1)];
+          return `la borne ${k} de ${(devOf(d) || { lab: d }).lab}`;
+        });
+      return `Fil ${bacFilN(c)} : relie ${ends.join(', ')}.`;
+    });
+  };
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
@@ -506,11 +526,20 @@ function bacOpen(B0, back, intro) {
     const g = $('#bgoal');
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+    const H = hints(),
+      canStep = !!bacSolution(B) || bacSolP(B).length > 0 || !!(e && e.solP);
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button><div class="bac-gacts"><button id="bgr">${ic('reset')}<span>Réinitialiser</span></button>${H.length ? `<button id="bgi">${ic('bulb')}<span>Indice${hintN ? ` ${Math.min(hintN, H.length)}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>${
       goalOpen
-        ? e
-          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
-          : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
+        ? `${
+            hintN
+              ? `<ul class="bac-hints">${H.slice(0, hintN)
+                  .map((h, k) => `<li><b>Indice ${k + 1}</b> ${esc(h)}</li>`)
+                  .reverse()
+                  .join('')}</ul>`
+              : ''
+          }${
+            e ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''
+          }}${C ? `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>` : ''}`
         : ''
     }`;
     $('#bgt').onclick = () => {
@@ -518,8 +547,115 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
+    $('#bgr').onclick = resetExp;
+    const bi = $('#bgi');
+    if (bi)
+      bi.onclick = () => {
+        if (hintN >= H.length) {
+          const sol = bacSolution(B);
+          if (!sol) return toast('Tous les indices sont affichés. Il reste la solution.');
+          const D = bacSolDiff(B, sol),
+            n = D.add.length + D.fix.length + D.extra.length;
+          return toast(
+            n
+              ? `Tous les indices sont affichés. Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
+              : 'Ton câblage correspond à la solution !'
+          );
+        }
+        hintN++;
+        goalOpen = true;
+        renderGoal();
+        setVB();
+      };
+    const bs = $('#bgs');
+    if (bs) bs.onclick = stepSol;
+    $('#bgsol').onclick = fullSol;
     const ck = $('#bchk');
     if (ck) ck.onclick = runCheck;
+  };
+  // ---------- réinitialiser, pas à pas, solution ----------
+  const resetExp = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+    if (e) load(bacFromExp(e));
+    else if (B.cir) load(bacFromCircuit(B.cir, B.cirW));
+    toast('Expérience remise à zéro. La flèche ↶ ramène ton montage.');
+  };
+  const endsTxt = t => `de ${termLab(t.a.d, t.a.k)} à ${termLab(t.b.d, t.b.k)}`;
+  const stepSol = () => {
+    const sp = bacSolP(B);
+    if (sp.length) {
+      const [id, k, v] = sp[0],
+        d = devOf(id),
+        P = (BAC_PARAMS[d.ty] || []).find(x => x[0] === k);
+      mutate(() => {
+        d.p[k] = v;
+        if (k === 'In' && /\d+ A/.test(d.lab)) d.lab = d.lab.replace(/\d+ A/, v + ' A');
+      }, false);
+      return jpush(`Pas à pas : ${d.lab}, réglage « ${P ? P[1] : k} » → ${P ? P[3](v) : v}.`, 'ok');
+    }
+    const sol = bacSolution(B);
+    if (!sol)
+      return jpush(
+        'Rien à câbler ou à régler ici : lis « Solution » pour comprendre ce qui se passe.',
+        'info'
+      );
+    const D = bacSolDiff(B, sol);
+    if (D.fix.length) {
+      const { i, t, pb } = D.fix[0];
+      mutate(() => {
+        const w = B.wires[i];
+        w.c = t.c;
+        w.s = t.s;
+        if (t.len) w.len = t.len;
+        w.ea = w.eb = 'ok';
+      });
+      return jpush(
+        `Pas à pas : fil ${endsTxt(t)} corrigé (${pb.join(', ')}) → ${bacFilN(t.c)}, ${fr(t.s, 1)} mm².`,
+        'ok'
+      );
+    }
+    if (D.extra.length) {
+      const w = B.wires[D.extra[0]],
+        txt = `de ${endLab(w, 'a')} à ${endLab(w, 'b')}`;
+      mutate(() => B.wires.splice(D.extra[0], 1));
+      return jpush(
+        `Pas à pas : fil ${bacFilN(w.c)} ${txt} retiré (il ne fait pas partie de la solution proposée).`,
+        'warn'
+      );
+    }
+    if (D.add.length) {
+      const t = D.add[0];
+      mutate(() => B.wires.push(bacMkWire(B, t.a, t.b, t.c, t.s, t.len)));
+      return jpush(
+        `Pas à pas : fil ${bacFilN(t.c)} ${fr(t.s, 1)} mm² posé ${endsTxt(t)}.${D.add.length > 1 ? ` Encore ${D.add.length - 1}.` : ' C’est le dernier !'}`,
+        'ok'
+      );
+    }
+    jpush('Ton câblage correspond à la solution. Mets sous tension et essaie !', 'ok');
+  };
+  const fullSol = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
+      sol = bacSolution(B),
+      sp = bacSolP(B);
+    if (sol || sp.length)
+      mutate(() => {
+        for (const [id, k, v] of sp) {
+          const d = devOf(id);
+          d.p[k] = v;
+          if (k === 'In' && /\d+ A/.test(d.lab)) d.lab = d.lab.replace(/\d+ A/, v + ' A');
+        }
+        if (sol) B.wires = sol.map(t => bacMkWire(B, t.a, t.b, t.c, t.s, t.len));
+      });
+    const what = sol || sp.length;
+    sheet(
+      `<h3>Solution${e ? ' : ' + esc(e.t) : ''}</h3>${
+        what
+          ? `<p class="bac-desc">${sol ? 'Le câblage de la solution est posé' : 'Les réglages de la solution sont appliqués'}. Mets sous tension et essaie. La flèche ↶ ramène ton montage.</p>`
+          : ''
+      }${e && e.ret ? `<div class="bac-ret"><b>À retenir</b><p>${esc(e.ret)}</p></div>` : ''}${
+        !e && B.cir ? `<div class="bac-ret"><b>À retenir</b><p>${esc(CIRCUITS[B.cir].but)}</p></div>` : ''
+      }`
+    );
   };
   const runCheck = () => {
     const C = CIRCUITS[B.cir],
@@ -1108,6 +1244,7 @@ ${endRow('a')}${endRow('b')}
     undo.push(JSON.stringify(B));
     B = nb;
     goalOpen = true;
+    hintN = 0;
     probes = [];
     selT = null;
     rebuild(true);
@@ -1183,6 +1320,9 @@ ${endRow('a')}${endRow('b')}
     if (E.some(e => e.d.ty === 'src3'))
       return { L2: 'L2', L3: 'L3' }[E.find(e => e.d.ty === 'src3').k] || 'L';
     if (E.some(e => (PH_OUT[e.d.ty] || []).includes(e.k))) return 'L';
+    // entre un organe de commande et un récepteur : c'est un retour
+    const REC = ['lamp', 'voy', 'prise', 'vmc', 'mvol', 'ce', 'rec', 'rad', 'lbt', 'car', 'm3', 'm3b', 've'];
+    if (E.some(e => CMD.includes(e.d.ty) && e.k !== 'N') && E.some(e => REC.includes(e.d.ty))) return 'R';
     if (E.some(e => CMD.includes(e.d.ty) && !['L', 'C', 'A1', 'A2', 'N'].includes(e.k))) return 'R';
     if (E.some(e => e.d.ty === 'trf' || e.d.ty === 'lbt' || e.d.ty === 'car')) return 'R';
     return 'L';

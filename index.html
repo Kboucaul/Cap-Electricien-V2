@@ -5064,6 +5064,59 @@ mark {
   font-weight: 700;
   font-size: 12.5px;
 }
+.bac-gacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 10px 8px;
+}
+.bac-gacts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 46px;
+  padding: 4px 2px;
+  font-size: 11.5px !important;
+  line-height: 1.1;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+}
+.bac-gacts .ic {
+  width: 18px;
+  height: 18px;
+}
+.bac-hints {
+  list-style: none;
+  margin: 0 12px 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bac-hints li {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  border-left: 5px solid #f0a500;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.bac-ret {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--volt2);
+  border: 2px solid var(--ink);
+}
+.bac-ret p {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
 
 </style>
 </head>
@@ -27930,10 +27983,10 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Phase (marron) vers le commun C du premier va-et-vient.',
-      'Deux navettes (orange) : 1 vers 1 et 2 vers 2.',
-      'Retour (orange) du commun C du second vers la lampe, neutre (bleu) et terre (vert-jaune) directement à la lampe.',
-      'Mets sous tension : chaque va-et-vient doit allumer et éteindre. Puis clique Analyser.'
+      'Câble le montage pour que chacun des deux va-et-vient allume et éteigne la lampe.',
+      'Outil Câbler, couleur et section en Auto : touche deux bornes pour poser un fil.',
+      'Bloqué ? « Indice » donne une piste, « Pas à pas » pose ou corrige un fil, « Solution » montre tout.',
+      'Mets sous tension, essaie chaque va-et-vient, puis touche ✓.'
     ]
   },
   {
@@ -27950,8 +28003,9 @@ const BAC_EXP = [
     ],
     w: [],
     obs: [
-      'Les poussoirs en parallèle alimentent la bobine A1-A2 du télérupteur.',
-      'Le contact 1-2 du télérupteur commande les lampes, en parallèle entre elles.',
+      'Câble le montage : chaque poussoir doit allumer puis éteindre les deux lampes.',
+      'Pense aux deux parties : la commande (poussoirs, bobine) et la puissance (contact, lampes).',
+      'Bloqué ? « Indice », « Pas à pas » ou « Solution ».',
       'Mets sous tension et maintiens un poussoir : chaque impulsion change l’état.'
     ]
   },
@@ -28012,6 +28066,259 @@ const BAC_EXP_G = [
   ['Très basse tension', ['sonnette', 'spots']],
   ['Moteurs et énergie', ['etoile', 'pv']]
 ];
+
+// ─── src/40-ateliers/34ca_bac_aides.js ───
+/**
+ * Bac à sable — indices, solutions et « à retenir » des expériences guidées
+ *
+ * Pour chaque expérience :
+ *  - ind : indices, du plus général au plus précis (révélés un par un) ;
+ *  - sol : câblage de la solution (même format que les fils d'une expérience) ;
+ *    le bouton « Pas à pas » corrige ou pose un fil à la fois, « Solution » pose tout ;
+ *  - solP : réglages de la solution [appareil, réglage, valeur] ;
+ *  - ret : ce qu'il faut retenir (affiché avec la solution).
+ */
+
+const BAC_AIDES = {
+  allumage: {
+    ind: [
+      'Le disjoncteur se met sous tension en le touchant (outil Main). Le bouton « Général » fait pareil pour tous.',
+      'Pour une mesure, choisis Mesurer puis V et touche deux bornes l’une après l’autre.'
+    ],
+    ret: 'L’interrupteur coupe la phase : interrupteur ouvert, la lampe n’a plus de tension par rapport à la terre. Phase en marron, retour en orange, neutre en bleu, terre en vert-jaune.'
+  },
+  cc: {
+    ind: [
+      'Un court-circuit franc, c’est la phase reliée au neutre sans récepteur entre les deux.',
+      'Seule l’impédance de la boucle (réseau + fils) limite le courant : plus les fils sont longs ou fins, plus le courant de court-circuit baisse.'
+    ],
+    ret: 'Le déclencheur magnétique coupe instantanément au-delà de quelques fois In (5 à 10 In en courbe C). Si les fils sont trop longs, le courant de court-circuit peut rester sous ce seuil : c’est pour cela que la longueur des circuits est limitée.'
+  },
+  surcharge: {
+    ind: [
+      'Le thermique ne réagit pas à 1,13 × In : il faut nettement plus pour qu’il déclenche.',
+      'Additionne les courants : radiateur environ 8,7 A, bouilloire environ 9,6 A, aspirateur environ 5 A.'
+    ],
+    ret: 'Le déclencheur thermique (bilame) protège le câble contre les surcharges : plus le dépassement est fort, plus il coupe vite. Ici le temps est accéléré.'
+  },
+  defaut: {
+    ind: [
+      'Le courant de fuite part vers la terre au lieu de revenir par le neutre.',
+      'Le différentiel compare ce qui part et ce qui revient.'
+    ],
+    ret: 'Avec une masse reliée à la terre, le défaut provoque un courant de fuite important : le différentiel 30 mA coupe avant que quelqu’un touche l’appareil.'
+  },
+  sansterre: {
+    ind: [
+      'Sans conducteur de protection, la carcasse en défaut reste sous tension sans que rien ne coupe.',
+      'Il manque un fil : entre la borne PE de la prise et la terre du disjoncteur.'
+    ],
+    sol: [
+      ['Q.L', 'P.L', 'L', 2.5],
+      ['Q.N', 'P.N', 'N', 2.5],
+      ['Q.PE', 'P.PE', 'PE', 2.5]
+    ],
+    ret: 'La mise à la terre des masses et le différentiel 30 mA vont ensemble : la terre fait passer le courant de défaut, le différentiel le détecte et coupe.'
+  },
+  sansdiff: {
+    ind: [
+      'Le disjoncteur seul ne voit qu’une fraction d’ampère : il ne protège que les câbles.',
+      'Ouvre la fiche du disjoncteur (roue dentée) : le réglage « Différentiel » est sur « aucun ».'
+    ],
+    solP: [['Q', 'idg', 'ID1']],
+    ret: 'Seul un différentiel 30 mA protège les personnes contre le contact avec une masse en défaut. Il est obligatoire sur tous les circuits du logement.'
+  },
+  neutre: {
+    ind: [
+      'Interrupteur ouvert, vue des tensions : les deux bornes de la lampe sont encore à 230 V.',
+      'L’interrupteur doit être placé sur la phase, jamais sur le neutre.',
+      'Phase du disjoncteur → L de l’interrupteur, 1 de l’interrupteur → L de la lampe, N de la lampe → N du disjoncteur.'
+    ],
+    sol: [
+      ['Q.L', 'S.L', 'L'],
+      ['S.1', 'E.L', 'R'],
+      ['E.N', 'Q.N', 'N'],
+      ['E.PE', 'Q.PE', 'PE']
+    ],
+    ret: 'Un interrupteur sur le neutre éteint la lampe mais laisse la douille sous tension : danger au changement d’ampoule. On coupe toujours la phase.'
+  },
+  longueur: {
+    ind: [
+      'La résistance d’un fil vaut R = ρ × L / S : plus il est long et fin, plus elle est grande.',
+      'Deux leviers : raccourcir le circuit ou augmenter la section.',
+      'En 6 mm² sur 100 m, la chute de tension passe sous 5 % et le court-circuit redevient franc.'
+    ],
+    sol: [
+      ['Q.L', 'P.L', 'L', 6, 100],
+      ['Q.N', 'P.N', 'N', 6, 100],
+      ['Q.PE', 'P.PE', 'PE', 6, 100]
+    ],
+    ret: 'Sur un long circuit, on augmente la section pour limiter la chute de tension (5 % au plus hors éclairage) et garder un courant de court-circuit assez fort pour le magnétique.'
+  },
+  serrage: {
+    ind: [
+      'Le bout du fil marron côté prise est « mal serré ».',
+      'Outil Dénuder : touche ce fil près de la prise et choisis « Dénudé à la bonne longueur ».'
+    ],
+    sol: [
+      ['Q.L', 'P.L', 'L', 2.5, 5],
+      ['Q.N', 'P.N', 'N', 2.5],
+      ['Q.PE', 'P.PE', 'PE', 2.5]
+    ],
+    ret: 'Une connexion desserrée chauffe (P = R × I²) sans que le disjoncteur le voie. Bon dénudage et bon serrage évitent l’échauffement : c’est une cause majeure d’incendie.'
+  },
+  calibre: {
+    ind: [
+      'Le disjoncteur protège le câble : son calibre dépend de la section.',
+      '1,5 mm² → 16 A au plus ; 2,5 mm² → 20 A.',
+      'Pour garder les deux appareils (environ 18 A) : 20 A et 2,5 mm².'
+    ],
+    solP: [['Q', 'In', 20]],
+    sol: [
+      ['Q.L', 'P1.L', 'L', 2.5],
+      ['Q.N', 'P1.N', 'N', 2.5],
+      ['Q.PE', 'P1.PE', 'PE', 2.5],
+      ['P1.L', 'P2.L', 'L', 2.5],
+      ['P1.N', 'P2.N', 'N', 2.5],
+      ['P1.PE', 'P2.PE', 'PE', 2.5]
+    ],
+    ret: 'On choisit d’abord la section d’après le courant, puis un calibre qui protège cette section. Un calibre trop fort laisse le câble chauffer sans jamais couper.'
+  },
+  reparer: {
+    ind: [
+      'Coupe d’abord le disjoncteur : on ne répare jamais sous tension.',
+      'Un bout « coupé net » ne fait pas contact dans une borne : il faut le dénuder (outil Dénuder).',
+      'Glisse chaque bout dénudé dans une entrée différente de la Wago.'
+    ],
+    sol: [
+      ['Q.L', 'S.L', 'L'],
+      ['S.1', 'W.a', 'R', 1.5, 1.5],
+      ['W.b', 'E.L', 'R', 1.5, 1.5],
+      ['E.N', 'Q.N', 'N'],
+      ['E.PE', 'Q.PE', 'PE']
+    ],
+    ret: 'Pour raccorder deux conducteurs : consignation, dénudage à la longueur indiquée sur la borne, un fil par entrée de Wago. Jamais de fils simplement torsadés.'
+  },
+  vv: {
+    ind: [
+      'La phase arrive sur le commun C du premier va-et-vient ; le commun C du second repart vers la lampe.',
+      'Les deux navettes relient les bornes 1 et 2 des deux va-et-vient.',
+      'La lampe reçoit le neutre et la terre directement depuis le disjoncteur.'
+    ],
+    sol: [
+      ['Q.L', 'S1.C', 'L'],
+      ['S1.1', 'S2.1', 'R'],
+      ['S1.2', 'S2.2', 'R'],
+      ['S2.C', 'E.L', 'R'],
+      ['E.N', 'Q.N', 'N'],
+      ['E.PE', 'Q.PE', 'PE']
+    ],
+    ret: 'Va-et-vient : phase sur le C du premier, deux navettes, retour depuis le C du second. Chaque appareil inverse l’état de la lampe.'
+  },
+  telerupteur: {
+    ind: [
+      'Deux circuits : la commande (poussoirs → bobine A1-A2) et la puissance (contact 1-2 → lampes).',
+      'Les poussoirs sont en parallèle : la phase arrive sur la borne 1 de chacun, la borne 2 de chacun va sur A1.',
+      'A2 au neutre. La phase arrive aussi sur la borne 1 du télérupteur, sa borne 2 alimente les lampes en parallèle.'
+    ],
+    sol: [
+      ['Q.L', 'B1.1', 'L'],
+      ['B1.1', 'B2.1', 'L'],
+      ['B1.2', 'TL.A1', 'R'],
+      ['B2.2', 'TL.A1', 'R'],
+      ['TL.A2', 'Q.N', 'N'],
+      ['Q.L', 'TL.1', 'L'],
+      ['TL.2', 'E1.L', 'R'],
+      ['E1.L', 'E2.L', 'R'],
+      ['E1.N', 'Q.N', 'N'],
+      ['E1.N', 'E2.N', 'N'],
+      ['E1.PE', 'Q.PE', 'PE'],
+      ['E1.PE', 'E2.PE', 'PE']
+    ],
+    ret: 'Le télérupteur change d’état à chaque impulsion sur sa bobine. On ajoute autant de poussoirs qu’on veut, tous en parallèle.'
+  },
+  etoile: {
+    ind: [
+      'Les enroulements sont prévus pour 230 V ; le réseau donne 400 V entre phases.',
+      'En étoile, chaque enroulement est entre une phase et le point commun : il reçoit 400 / √3 = 230 V.',
+      'Relie W2, U2 et V2 entre elles.'
+    ],
+    sol: [
+      ['Q.L1', 'M.U1', 'L'],
+      ['Q.L2', 'M.V1', 'L2'],
+      ['Q.L3', 'M.W1', 'L3'],
+      ['Q.PE', 'M.PE', 'PE'],
+      ['M.W2', 'M.U2', 'L', 1.5, 0.5],
+      ['M.U2', 'M.V2', 'L', 1.5, 0.5]
+    ],
+    ret: 'Moteur 230/400 V sur réseau 400 V : couplage étoile. Sur réseau 230 V entre phases, on le couplerait en triangle. Inverser deux phases inverse le sens de rotation.'
+  },
+  pv: {
+    ind: ['Un onduleur raccordé au réseau a besoin du réseau pour se synchroniser.'],
+    ret: 'Protection de découplage : sans réseau, l’onduleur s’arrête. Une coupure du réseau ne laisse jamais une ligne alimentée par une installation photovoltaïque.'
+  },
+  prises: {
+    ind: [
+      'Touche ✓ pour voir la fiche du circuit et le nombre de prises.',
+      'Ouvre la fiche d’une prise (roue dentée) : le bouton « Repiquer une prise » en ajoute une, déjà câblée.'
+    ],
+    ret: 'Circuit de prises : 8 au plus en 16 A / 1,5 mm², 12 au plus en 20 A / 2,5 mm². Les prises de la cuisine ont leur propre circuit (6 au plus).'
+  },
+  plaque: {
+    ind: [
+      '7 200 W sous 230 V : I = P / U, environ 31 A.',
+      'Il faut un disjoncteur qui tienne ce courant… et une section que ce calibre protège.',
+      '32 A et 6 mm².'
+    ],
+    solP: [['Q', 'In', 32]],
+    sol: [
+      ['Q.L', 'K.L', 'L', 6],
+      ['Q.N', 'K.N', 'N', 6],
+      ['Q.PE', 'K.PE', 'PE', 6]
+    ],
+    ret: 'Plaque de cuisson monophasée : circuit dédié, 32 A, 6 mm², différentiel 30 mA de type A.'
+  },
+  vmc: {
+    ind: ['Le va-et-vient envoie la phase soit vers V1, soit vers V2 : jamais les deux.'],
+    ret: 'VMC 2 vitesses : circuit dédié en 2 A, 1,5 mm². La commande de grande vitesse est en cuisine.'
+  },
+  filpilote: {
+    ind: [
+      'Fil pilote sans signal = Confort ; 230 V pleine alternance = Éco.',
+      'Le fil pilote relie la borne FP du programmateur à la borne FP de chaque radiateur.'
+    ],
+    ret: 'Le fil pilote transmet l’ordre sans couper l’alimentation des radiateurs. Radiateurs classe II : pas de terre. Circuit chauffage : 4 500 W au plus en 20 A / 2,5 mm².'
+  },
+  tableau: {
+    ind: [
+      'Ordre dans le tableau : AGCP, puis interrupteur différentiel 30 mA, puis disjoncteurs divisionnaires.',
+      'Un défaut d’isolement fait couper le différentiel 30 mA ; l’AGCP, retardé, reste fermé.'
+    ],
+    ret: 'Sélectivité : seul l’appareil le plus proche du défaut coupe. Le différentiel protège les personnes, les disjoncteurs divisionnaires protègent chaque circuit.'
+  },
+  sonnette: {
+    ind: ['Le carillon ne fonctionne qu’en très basse tension : le transformateur abaisse le 230 V à 8 V.'],
+    ret: 'Transformateur de sécurité : secondaire en TBTS, isolé du réseau et de la terre. On peut toucher un conducteur du secondaire sans danger.'
+  },
+  spots: {
+    ind: [
+      'Puissance totale des spots = nombre × 20 W, à comparer aux 60 VA du transformateur.',
+      'Courant au secondaire : I = P / U = 60 / 12 = 5 A.'
+    ],
+    ret: 'On dimensionne le transformateur d’après la somme des puissances. En 12 V, les courants sont forts : sections et longueurs comptent.'
+  },
+  pile: {
+    ind: [
+      'Une pile donne une tension continue entre + et −.',
+      'En série, les tensions se partagent entre les ampoules ; en parallèle, chacune reçoit toute la tension.'
+    ],
+    ret: 'Une pile a une résistance interne : sa tension baisse quand elle débite. Une ampoule prévue pour 3,5 V grille sur 9 V.'
+  }
+};
+for (const [id, a] of Object.entries(BAC_AIDES)) {
+  const e = BAC_EXP.find(x => x.id === id);
+  if (e) Object.assign(e, a);
+}
 
 // ─── src/40-ateliers/34d_bac_rendu.js ───
 /**
@@ -28629,7 +28936,7 @@ function bacFromExp(e) {
 // un montage de l'atelier de câblage, posé sur le plan (avec ou sans ses fils)
 function bacFromCircuit(cid, wired) {
   const C = CIRCUITS[cid],
-    B = { devs: [], wires: [], n: 1, cir: cid };
+    B = { devs: [], wires: [], n: 1, cir: cid, cirW: !!wired };
   let x = 20,
     y = 20,
     rowH = 0;
@@ -28663,6 +28970,59 @@ function bacFromCircuit(cid, wired) {
   }
   return B;
 }
+
+// ---------- solution d'une expérience ou d'un montage du CAP ----------
+// liste de fils attendus { a, b, c, s, len } (bouts = bornes), ou null s'il n'y a rien à câbler
+function bacSolution(B) {
+  if (B.exp) {
+    const e = BAC_EXP.find(x => x.id === B.exp);
+    return e && e.sol
+      ? e.sol.map(([a, b, c, s, len]) => ({
+          a: bacParseEnd(a),
+          b: bacParseEnd(b),
+          c,
+          s: s || 1.5,
+          len: len || null
+        }))
+      : null;
+  }
+  if (B.cir && CIRCUITS[B.cir])
+    return bacFromCircuit(B.cir, true).wires.map(w => ({ a: w.a, b: w.b, c: w.c, s: w.s, len: null }));
+  return null;
+}
+const bacSameEnd = (x, y) => !!x.d && !!y.d && x.d === y.d && x.k === y.k;
+const bacSameW = (w, t) =>
+  (bacSameEnd(w.a, t.a) && bacSameEnd(w.b, t.b)) || (bacSameEnd(w.a, t.b) && bacSameEnd(w.b, t.a));
+// écart entre le câblage actuel et la solution : fils à corriger, en trop, à poser
+function bacSolDiff(B, sol) {
+  const used = new Set(),
+    fix = [],
+    add = [];
+  for (const t of sol) {
+    const i = B.wires.findIndex((w, k) => !used.has(k) && bacSameW(w, t));
+    if (i < 0) {
+      add.push(t);
+      continue;
+    }
+    used.add(i);
+    const w = B.wires[i],
+      pb = [];
+    if (w.c !== t.c) pb.push('couleur');
+    if (w.s !== t.s) pb.push('section');
+    if (t.len && w.len !== t.len) pb.push('longueur');
+    if (w.ea !== 'ok' || w.eb !== 'ok') pb.push('dénudage ou serrage');
+    if (pb.length) fix.push({ i, t, pb });
+  }
+  return { fix, add, extra: B.wires.map((w, k) => k).filter(k => !used.has(k)) };
+}
+// réglages de la solution pas encore appliqués
+const bacSolP = B => {
+  const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+  return ((e && e.solP) || []).filter(([id, k, v]) => {
+    const d = B.devs.find(x => x.id === id);
+    return d && (d.p || {})[k] !== v;
+  });
+};
 
 // ---------- vers le moteur ----------
 const bacNode = (w, e) => (w[e].d ? w[e].d + '.' + w[e].k : 'F.' + w.id + '.' + e);
@@ -29214,7 +29574,11 @@ function bacPreCheck(B, sim) {
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
     okc: '<path d="M4 12l5 5L20 6"/>',
     wave: '<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>',
-    sand: '<path d="M4 20h16M6 20l2-9h8l2 9M9 11V6a3 3 0 0 1 6 0v5"/>'
+    sand: '<path d="M4 20h16M6 20l2-9h8l2 9M9 11V6a3 3 0 0 1 6 0v5"/>',
+    reset: '<path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L4 10"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    step: '<path d="M4 12h13M12 6l6 6-6 6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>'
   };
   for (const k in add) if (!IC[k]) IC[k] = add[k];
 }
@@ -29333,7 +29697,8 @@ function bacOpen(B0, back, intro) {
   let vueT = st0.vueT !== false,
     vueI = st0.vueI !== false,
     snd = st0.snd !== false,
-    goalOpen = true;
+    goalOpen = true,
+    hintN = 0;
   const undo = [],
     J = [];
 
@@ -29687,6 +30052,21 @@ function bacOpen(B0, back, intro) {
   };
 
   // ---------- en-tête, objectif, barre d'outil ----------
+  // indices disponibles : ceux de l'expérience, puis (montage du CAP) un réseau de bornes par indice
+  const hints = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+    if (e) return e.ind || [];
+    const C = B.cir && CIRCUITS[B.cir];
+    if (!C) return [];
+    return C.nets.map(n => {
+      const c = n[n.length - 1],
+        ends = n.slice(0, -1).map(x => {
+          const [d, k] = [x.slice(0, x.indexOf('.')), x.slice(x.indexOf('.') + 1)];
+          return `la borne ${k} de ${(devOf(d) || { lab: d }).lab}`;
+        });
+      return `Fil ${bacFilN(c)} : relie ${ends.join(', ')}.`;
+    });
+  };
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
@@ -29694,11 +30074,20 @@ function bacOpen(B0, back, intro) {
     const g = $('#bgoal');
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+    const H = hints(),
+      canStep = !!bacSolution(B) || bacSolP(B).length > 0 || !!(e && e.solP);
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button><div class="bac-gacts"><button id="bgr">${ic('reset')}<span>Réinitialiser</span></button>${H.length ? `<button id="bgi">${ic('bulb')}<span>Indice${hintN ? ` ${Math.min(hintN, H.length)}/${H.length}` : ''}</span></button>` : ''}${canStep ? `<button id="bgs">${ic('step')}<span>Pas à pas</span></button>` : ''}<button id="bgsol">${ic('key')}<span>Solution</span></button></div>${
       goalOpen
-        ? e
-          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
-          : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
+        ? `${
+            hintN
+              ? `<ul class="bac-hints">${H.slice(0, hintN)
+                  .map((h, k) => `<li><b>Indice ${k + 1}</b> ${esc(h)}</li>`)
+                  .reverse()
+                  .join('')}</ul>`
+              : ''
+          }${
+            e ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''
+          }}${C ? `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>` : ''}`
         : ''
     }`;
     $('#bgt').onclick = () => {
@@ -29706,8 +30095,115 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
+    $('#bgr').onclick = resetExp;
+    const bi = $('#bgi');
+    if (bi)
+      bi.onclick = () => {
+        if (hintN >= H.length) {
+          const sol = bacSolution(B);
+          if (!sol) return toast('Tous les indices sont affichés. Il reste la solution.');
+          const D = bacSolDiff(B, sol),
+            n = D.add.length + D.fix.length + D.extra.length;
+          return toast(
+            n
+              ? `Tous les indices sont affichés. Il reste ${D.add.length} fil(s) à poser, ${D.fix.length} à corriger, ${D.extra.length} en trop. Essaie « Pas à pas ».`
+              : 'Ton câblage correspond à la solution !'
+          );
+        }
+        hintN++;
+        goalOpen = true;
+        renderGoal();
+        setVB();
+      };
+    const bs = $('#bgs');
+    if (bs) bs.onclick = stepSol;
+    $('#bgsol').onclick = fullSol;
     const ck = $('#bchk');
     if (ck) ck.onclick = runCheck;
+  };
+  // ---------- réinitialiser, pas à pas, solution ----------
+  const resetExp = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp);
+    if (e) load(bacFromExp(e));
+    else if (B.cir) load(bacFromCircuit(B.cir, B.cirW));
+    toast('Expérience remise à zéro. La flèche ↶ ramène ton montage.');
+  };
+  const endsTxt = t => `de ${termLab(t.a.d, t.a.k)} à ${termLab(t.b.d, t.b.k)}`;
+  const stepSol = () => {
+    const sp = bacSolP(B);
+    if (sp.length) {
+      const [id, k, v] = sp[0],
+        d = devOf(id),
+        P = (BAC_PARAMS[d.ty] || []).find(x => x[0] === k);
+      mutate(() => {
+        d.p[k] = v;
+        if (k === 'In' && /\d+ A/.test(d.lab)) d.lab = d.lab.replace(/\d+ A/, v + ' A');
+      }, false);
+      return jpush(`Pas à pas : ${d.lab}, réglage « ${P ? P[1] : k} » → ${P ? P[3](v) : v}.`, 'ok');
+    }
+    const sol = bacSolution(B);
+    if (!sol)
+      return jpush(
+        'Rien à câbler ou à régler ici : lis « Solution » pour comprendre ce qui se passe.',
+        'info'
+      );
+    const D = bacSolDiff(B, sol);
+    if (D.fix.length) {
+      const { i, t, pb } = D.fix[0];
+      mutate(() => {
+        const w = B.wires[i];
+        w.c = t.c;
+        w.s = t.s;
+        if (t.len) w.len = t.len;
+        w.ea = w.eb = 'ok';
+      });
+      return jpush(
+        `Pas à pas : fil ${endsTxt(t)} corrigé (${pb.join(', ')}) → ${bacFilN(t.c)}, ${fr(t.s, 1)} mm².`,
+        'ok'
+      );
+    }
+    if (D.extra.length) {
+      const w = B.wires[D.extra[0]],
+        txt = `de ${endLab(w, 'a')} à ${endLab(w, 'b')}`;
+      mutate(() => B.wires.splice(D.extra[0], 1));
+      return jpush(
+        `Pas à pas : fil ${bacFilN(w.c)} ${txt} retiré (il ne fait pas partie de la solution proposée).`,
+        'warn'
+      );
+    }
+    if (D.add.length) {
+      const t = D.add[0];
+      mutate(() => B.wires.push(bacMkWire(B, t.a, t.b, t.c, t.s, t.len)));
+      return jpush(
+        `Pas à pas : fil ${bacFilN(t.c)} ${fr(t.s, 1)} mm² posé ${endsTxt(t)}.${D.add.length > 1 ? ` Encore ${D.add.length - 1}.` : ' C’est le dernier !'}`,
+        'ok'
+      );
+    }
+    jpush('Ton câblage correspond à la solution. Mets sous tension et essaie !', 'ok');
+  };
+  const fullSol = () => {
+    const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
+      sol = bacSolution(B),
+      sp = bacSolP(B);
+    if (sol || sp.length)
+      mutate(() => {
+        for (const [id, k, v] of sp) {
+          const d = devOf(id);
+          d.p[k] = v;
+          if (k === 'In' && /\d+ A/.test(d.lab)) d.lab = d.lab.replace(/\d+ A/, v + ' A');
+        }
+        if (sol) B.wires = sol.map(t => bacMkWire(B, t.a, t.b, t.c, t.s, t.len));
+      });
+    const what = sol || sp.length;
+    sheet(
+      `<h3>Solution${e ? ' : ' + esc(e.t) : ''}</h3>${
+        what
+          ? `<p class="bac-desc">${sol ? 'Le câblage de la solution est posé' : 'Les réglages de la solution sont appliqués'}. Mets sous tension et essaie. La flèche ↶ ramène ton montage.</p>`
+          : ''
+      }${e && e.ret ? `<div class="bac-ret"><b>À retenir</b><p>${esc(e.ret)}</p></div>` : ''}${
+        !e && B.cir ? `<div class="bac-ret"><b>À retenir</b><p>${esc(CIRCUITS[B.cir].but)}</p></div>` : ''
+      }`
+    );
   };
   const runCheck = () => {
     const C = CIRCUITS[B.cir],
@@ -30296,6 +30792,7 @@ ${endRow('a')}${endRow('b')}
     undo.push(JSON.stringify(B));
     B = nb;
     goalOpen = true;
+    hintN = 0;
     probes = [];
     selT = null;
     rebuild(true);
@@ -30371,6 +30868,9 @@ ${endRow('a')}${endRow('b')}
     if (E.some(e => e.d.ty === 'src3'))
       return { L2: 'L2', L3: 'L3' }[E.find(e => e.d.ty === 'src3').k] || 'L';
     if (E.some(e => (PH_OUT[e.d.ty] || []).includes(e.k))) return 'L';
+    // entre un organe de commande et un récepteur : c'est un retour
+    const REC = ['lamp', 'voy', 'prise', 'vmc', 'mvol', 'ce', 'rec', 'rad', 'lbt', 'car', 'm3', 'm3b', 've'];
+    if (E.some(e => CMD.includes(e.d.ty) && e.k !== 'N') && E.some(e => REC.includes(e.d.ty))) return 'R';
     if (E.some(e => CMD.includes(e.d.ty) && !['L', 'C', 'A1', 'A2', 'N'].includes(e.k))) return 'R';
     if (E.some(e => e.d.ty === 'trf' || e.d.ty === 'lbt' || e.d.ty === 'car')) return 'R';
     return 'L';
