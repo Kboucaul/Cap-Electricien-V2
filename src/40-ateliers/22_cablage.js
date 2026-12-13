@@ -103,7 +103,11 @@ const DEV = {
   linky: { t: ['C1', 'C2'], act: 'toggle' },
   minu: { t: ['L', 'N', 'BP', 'S'] },
   det: { t: ['L', 'N', 'S'], act: 'pres' },
-  wago: { t: ['a', 'b', 'c', 'd'] },
+  wago: { t: ['a', 'b', 'c', 'd'], bus: true },
+  wago2: { t: ['a', 'b'], bus: true },
+  wago3: { t: ['a', 'b', 'c'], bus: true },
+  wago5: { t: ['a', 'b', 'c', 'd', 'e'], bus: true },
+  bar6: { t: ['1', '2', '3', '4', '5', '6'], bus: true },
   qf3: {
     t: [
       ['1', 't'],
@@ -188,6 +192,7 @@ const FILS = [
 
 // ---------- simulateur ----------
 // opts.faults : pannes cachées { wireOpen:Set(i), wireR:{i:ohms}, dev:{id:'hs'|'coil'|'isol'|'burnt'} }
+// opts.off : sources ouvertes au départ (bac à sable)
 function makeSim(circ, wires, opts = {}) {
   const F = opts.faults || {};
   const devs = circ.dev,
@@ -228,7 +233,7 @@ function makeSim(circ, wires, opts = {}) {
               ? 1
               : 0;
       press[d.id] = 0;
-      if (d.ty === 'src' || d.ty === 'src3') S.man[d.id] = 1;
+      if (d.ty === 'src' || d.ty === 'src3') S.man[d.id] = opts.off ? 0 : 1;
       if (d.ty === 'prise') S.plug[d.id] = P(d).app || 'rien';
     }
     if (F.dev) for (const [id, k] of Object.entries(F.dev)) if (k === 'burnt') S.burnt[id] = true;
@@ -254,6 +259,12 @@ function makeSim(circ, wires, opts = {}) {
         s = st[d.id],
         p = !!press[d.id],
         hs = F.dev && F.dev[i];
+      // bornier (Wago, barrette) : toutes les bornes sont reliées entre elles
+      if (DEV[d.ty].bus) {
+        const T = DEV[d.ty].t;
+        for (let k = 1; k < T.length; k++) mg(t(T[0]), t(T[k]));
+        continue;
+      }
       switch (d.ty) {
         case 'src':
           if (!meas) {
@@ -365,11 +376,7 @@ function makeSim(circ, wires, opts = {}) {
           add(t('L'), t('N'), [50000, 0], 'in:' + i);
           if (S.timer[i] > 0 && S.pw && S.pw[i]) mg(t('L'), t('S'));
           break;
-        case 'wago':
-          mg(t('a'), t('b'));
-          mg(t('a'), t('c'));
-          mg(t('a'), t('d'));
-          break;
+
         case 'gtbo':
           if (s[0]) mg(t('C'), t('Q1'));
           if (s[1]) mg(t('C'), t('Q2'));
@@ -621,6 +628,7 @@ function makeSim(circ, wires, opts = {}) {
           );
           if (Imax > 8 * In) {
             S.trip[d.id] = 'cc';
+            S.cc = R.cur;
             ch = true;
             tlog(
               `Court-circuit ! ${d.lab} déclenche instantanément (déclencheur magnétique) : ${Math.round(Imax)} A.`,
@@ -636,6 +644,7 @@ function makeSim(circ, wires, opts = {}) {
           if (I > 8 * (P(d).In || 16)) {
             st[d.id] = 0;
             S.trip[d.id] = 'cc';
+            S.cc = R.cur;
             ch = true;
             tlog(`Court-circuit ! ${d.lab} déclenche : ${Math.round(I)} A.`, 'ko');
           }
@@ -654,15 +663,18 @@ function makeSim(circ, wires, opts = {}) {
           }
       }
       // différentiels : somme des courants de chaque groupe
-      const grp = {};
+      // (idg 'none' = disjoncteur sans différentiel ; idS = sensibilité en A, 30 mA par défaut)
+      const grp = {},
+        sens = {};
       for (const d of devs)
-        if ((d.ty === 'src' || d.ty === 'src3') && srcOn(d)) {
+        if ((d.ty === 'src' || d.ty === 'src3') && srcOn(d) && gid(d) !== 'none') {
           const g = gid(d);
           grp[g] = grp[g] || C0;
+          sens[g] = P(d).idS || circ.idSens || 0.03;
           for (const [k, c] of Object.entries(R.cur))
             if (k.startsWith('pole:' + d.id + ':')) grp[g] = cadd(grp[g], c);
         }
-      const gs = Object.entries(grp).filter(([, s]) => cabs(s) > (circ.idSens || 0.03));
+      const gs = Object.entries(grp).filter(([g, s]) => cabs(s) > sens[g]);
       if (gs.length) {
         const body = R.cur.body ? cabs(R.cur.body) : 0,
           earth = cabs(R.cur.earth || C0);
@@ -675,7 +687,8 @@ function makeSim(circ, wires, opts = {}) {
               : body > 0.005
                 ? `un courant passe à travers le corps (${Math.round(body * 1000)} mA)`
                 : `fuite à la terre de ${cabs(s) >= 1 ? fr(cabs(s), 1) + ' A' : Math.round(cabs(s) * 1000) + ' mA'}`;
-          tlog(`Le différentiel 30 mA (${g}) déclenche : ${why}.`, 'ko');
+          S.dd = R.cur;
+          tlog(`Le différentiel ${Math.round(sens[g] * 1000)} mA (${g}) déclenche : ${why}.`, 'ko');
         }
       }
       S.pwPrev = { ...S.pw };
@@ -991,6 +1004,34 @@ function makeSim(circ, wires, opts = {}) {
       tlog(msg, mA >= 10 ? 'ko' : 'info');
       return { mA, U, msg };
     },
+    // contact direct : une main sur un point quelconque (nœud), les pieds à la terre
+    touchAt(node) {
+      const before = new Set(Object.keys(S.idTrip).filter(g => S.idTrip[g]));
+      S.touch = node;
+      R = solveNet(build());
+      const I = cabs(R.cur.body || C0),
+        U = cabs(R.v(node));
+      settle();
+      S.touch = null;
+      settle();
+      const cut = Object.keys(S.idTrip).some(g => S.idTrip[g] && !before.has(g));
+      return { mA: I * 1000, U, cut };
+    },
+    // reprend l'état d'une simulation précédente (après une modification du câblage)
+    adopt(prev) {
+      for (const d of devs) {
+        const i = d.id,
+          had = prev && prev.circ.dev.some(x => x.id === i && x.ty === d.ty);
+        if (had) {
+          const v = prev.st[i];
+          st[i] = Array.isArray(v) ? [...v] : v;
+          for (const k of ['man', 'trip', 'burnt', 'plug', 'rtTrip', 'fuse', 'timer', 'heat'])
+            if (prev.S[k] && prev.S[k][i] !== undefined) S[k][i] = prev.S[k][i];
+        } else if (d.ty === 'src' || d.ty === 'src3') S.man[i] = 0;
+      }
+      if (prev) Object.assign(S.idTrip, prev.S.idTrip);
+      settle();
+    },
     reset() {
       for (const k of [
         'trip',
@@ -1085,7 +1126,7 @@ function checkWiring(circ, wires) {
   };
   for (const w of wires) un(w.a, w.b);
   for (const d of circ.dev) {
-    if (d.ty === 'wago') ['b', 'c', 'd'].forEach(k => un(d.id + '.a', d.id + '.' + k));
+    if (DEV[d.ty].bus) DEV[d.ty].t.forEach(k => un(d.id + '.' + DEV[d.ty].t[0], d.id + '.' + k));
     if (d.ty === 'dj') {
       un(d.id + '.1', d.id + '.2');
       un(d.id + '.3', d.id + '.4');

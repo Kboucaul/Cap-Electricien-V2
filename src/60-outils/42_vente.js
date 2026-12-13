@@ -22,6 +22,7 @@ const FREE = {
 };
 // Ateliers fermés en découverte : id du bouton d'accueil → nom affiché
 const PRO_TOOLS = {
+  't-bac': 'le bac à sable',
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
   't-norme': "l'atelier NF C 15-100 en 3D",
@@ -145,6 +146,7 @@ if (VENTE) {
   };
   gate('examIntro', "l'examen blanc");
   gate('tabHome', "l'atelier tableau");
+  gate('bacHome', 'le bac à sable');
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
   gate('consHome', "l'atelier consignation");

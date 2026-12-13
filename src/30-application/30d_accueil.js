@@ -107,6 +107,7 @@ function home() {
    tab === 'work'
      ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
+  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>pose, câble, coupe, dénude, mesure, provoque des défauts : tout est simulé</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
@@ -208,6 +209,7 @@ function home() {
   $('#exam').onclick = () => go(examIntro);
   $('#flash').onclick = () => go(() => flashView());
   on('#t-wire', () => go(wireList));
+  on('#t-bac', () => go(() => bacHome(home)));
   on('#t-sim', () => go(simHome));
   on('#t-asc', () => go(ascHome));
   on('#t-cwx', () => go(cwxHome));

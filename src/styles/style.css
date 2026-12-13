@@ -4156,3 +4156,812 @@ mark {
   right: -9px;
   border: 2px solid var(--paper);
 }
+
+/* ==========================================================================
+   Bac à sable (34b … 34f)
+   ========================================================================== */
+.bac {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: none;
+}
+.bac .ic {
+  width: 22px;
+  height: 22px;
+}
+.bac-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.bac-tt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.bac-tt small {
+  color: var(--ink2);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bac-ib {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper);
+  color: var(--ink);
+}
+.bac-goal {
+  background: var(--volt2);
+  border-bottom: 2px solid var(--line2);
+  max-height: 28vh;
+  overflow: auto;
+}
+.bac-gh {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  gap: 0 8px;
+  color: var(--ink);
+}
+.bac-gh small {
+  grid-column: 1;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.bac-gh span {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+}
+.bac-goal ol {
+  margin: 0 12px 10px 30px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.bac-goal li {
+  margin: 3px 0;
+}
+.bac-gb {
+  padding: 0 12px 10px;
+}
+.bac-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper2);
+}
+.bac-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.bgdot {
+  fill: var(--line2);
+}
+.bac-float {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.bac-fb,
+.bac-pow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 6px 9px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 12px;
+}
+.bac-fb.sm {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+.bac-fb.on {
+  border-color: var(--ink);
+  background: var(--volt2);
+}
+.bac-pow {
+  border-color: var(--ink);
+}
+.bac-pow.on {
+  background: #2e9d3a;
+  color: #fff;
+  border-color: #1b5e20;
+}
+.bac-meter {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  max-width: calc(100% - 130px);
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #ffc400;
+  color: #1d2b4f;
+  border: 2.5px solid #1d2b4f;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 0 #1d2b4f;
+}
+.bac-meter.hv {
+  background: #ff8a80;
+}
+.bac-meter .bmv {
+  font: 900 24px/1.1 'Nunito', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.bac-meter small {
+  font-weight: 700;
+  font-size: 12px;
+}
+.bac-sub {
+  padding: 6px 8px;
+  border-top: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.bac-sub small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.bac-cols,
+.bac-seg {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  align-items: center;
+}
+.bac-cols button,
+.bac-seg button,
+.bac .chips button {
+  flex: none;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  border: 2px solid var(--line2);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+}
+.bac-cols i {
+  display: block;
+  width: 22px;
+  height: 9px;
+  border-radius: 5px;
+}
+.bac-cols button[aria-pressed='true'],
+.bac-seg button[aria-pressed='true'],
+.bac .chips button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--volt2);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.bac-sep {
+  width: 2px;
+  height: 26px;
+  background: var(--line2);
+  flex: none;
+}
+.bac-jr {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border-top: 2px solid var(--line2);
+  background: var(--paper);
+  text-align: left;
+  min-height: 46px;
+  color: var(--ink);
+}
+.bjl {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bjl.old {
+  opacity: 0.55;
+  -webkit-line-clamp: 1;
+}
+.bjl.ko {
+  color: var(--ko);
+}
+.bjl.ok {
+  color: var(--ok);
+}
+.bjl.warn {
+  color: #c77700;
+}
+.bac-tools {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.bac-tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 0 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink2);
+  min-height: 52px;
+}
+.bac-tools button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--volt2);
+  box-shadow: inset 0 3px 0 var(--volt);
+}
+.bac-tools button[data-tool='add'] {
+  color: var(--ink);
+}
+.bac-sheet {
+  position: absolute;
+  inset: 0;
+  background: #0006;
+  display: flex;
+  align-items: flex-end;
+  z-index: 5;
+}
+.bac-sheet[hidden] {
+  display: none;
+}
+.bac-sh-in {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  max-height: 82%;
+  overflow: auto;
+  background: var(--paper);
+  border-radius: 20px 20px 0 0;
+  border: 2.5px solid var(--ink);
+  border-bottom: 0;
+  padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+}
+.bac-sh-in h3 {
+  margin: 0 44px 8px 0;
+  font-size: 18px;
+}
+.bac-shx {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+}
+.bac-cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.bac-pal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.bac-pal button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.bthumb {
+  width: 92px;
+  height: 66px;
+}
+.bac-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.bac-apps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bac-apps button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--volt2);
+}
+.bac-apps svg {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.bac-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bac-list > button,
+.bac-li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+}
+.bac-list > button {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.bac-list small,
+.bac-li small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.bac-li > span {
+  flex: 1;
+  min-width: 0;
+}
+.bac .btn.small {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 13px;
+  gap: 5px;
+}
+.bac .btn.ko {
+  color: var(--ko);
+}
+.bac-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bac-saverow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bac-saverow input,
+.bac-dh input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--line2);
+  padding: 4px 10px;
+  font: 800 16px 'Nunito', sans-serif;
+  background: var(--paper2);
+  color: var(--ink);
+}
+.bac-dh {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-right: 44px;
+}
+.bac-dh > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.bac-dh small {
+  color: var(--ink2);
+  font-weight: 700;
+}
+.bac-desc {
+  font-size: 14px;
+  color: var(--ink2);
+  font-weight: 600;
+  margin: 8px 0;
+}
+.bac-row {
+  margin: 10px 0;
+}
+.bac-row > span {
+  display: block;
+  font-weight: 800;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.bac-row > small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+.bac-row.foc {
+  background: var(--volt2);
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+.bac .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.bac-live {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+}
+.bac-live h4 {
+  margin: 0 0 6px;
+}
+.bac-pots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.bac-pots small {
+  flex-basis: 100%;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.bac-why {
+  margin: 6px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.kot {
+  color: var(--ko);
+}
+.bac-res {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bac-res li {
+  padding: 7px 10px 7px 12px;
+  border-radius: 10px;
+  border-left: 5px solid var(--line2);
+  background: var(--paper2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.bac-res li.ko {
+  border-color: var(--ko);
+}
+.bac-res li.ok {
+  border-color: var(--ok);
+}
+.bac-res li.warn {
+  border-color: #f0a500;
+}
+.bac-res small {
+  color: var(--ink2);
+}
+.bac-help li {
+  margin: 6px 0;
+  font-size: 14.5px;
+}
+/* plan de travail */
+.bbox {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.bdev text.bt {
+  font: 800 11.5px 'Nunito', sans-serif;
+  fill: var(--ink);
+}
+.bdev text.bs {
+  font: 700 10.5px 'Nunito', sans-serif;
+  fill: var(--ink2);
+}
+.bmini {
+  font: 800 8.5px 'Nunito', sans-serif;
+  fill: #37474f;
+}
+.bterm {
+  fill: #e8c27a;
+  stroke: #6d5320;
+  stroke-width: 2;
+}
+.btl {
+  font: 800 10px 'Nunito', sans-serif;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper2);
+  stroke-width: 3px;
+}
+.bterm-g.live .bterm {
+  stroke: #ff1744;
+  stroke-width: 3.5;
+}
+.bterm-g.live .btl {
+  fill: #e53935;
+}
+.bterm-g.sel .bterm {
+  fill: var(--volt);
+  stroke-width: 3.5;
+}
+.bterm-g.pr0 .bterm,
+.bprobe.pr0 {
+  fill: #e53935;
+}
+.bterm-g.pr1 .bterm,
+.bprobe.pr1 {
+  fill: #111;
+}
+.bprobe {
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.bw,
+.bwo,
+.bhalo,
+.bhot,
+.bflow,
+.bzapw,
+.bcu {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.bwo {
+  stroke: #0005;
+}
+.bhalo {
+  stroke: #ff1744;
+  opacity: 0.22;
+}
+.bhot {
+  stroke: #ff6d00;
+  animation: bacHot 1s ease-in-out infinite alternate;
+}
+.bflow {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+  opacity: 0.9;
+  animation: bacFlow 1s linear infinite alternate;
+}
+.bzapw {
+  stroke: #ffeb3b;
+  animation: bacZap 0.12s steps(2) infinite;
+}
+.bcu {
+  stroke: #c8773a;
+  stroke-width: 3.4;
+}
+.bnoc {
+  fill: none;
+  stroke: #e53935;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 2;
+}
+.bloose {
+  fill: none;
+  stroke: #ff6d00;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 3;
+}
+.bwhit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.bfeh {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.bfe.live .bfeh {
+  stroke: #ff1744;
+  stroke-width: 3.5;
+}
+.bwt {
+  font: 800 10.5px 'Nunito', sans-serif;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper2);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.bwt.hot {
+  fill: #e65100;
+}
+.bprev {
+  stroke-width: 4;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.bspark path {
+  fill: #ffeb3b;
+  stroke: #ff6d00;
+  stroke-width: 2;
+  animation: bacSpark 0.15s steps(2) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.heatw {
+  animation: bacRise 1.2s ease-in-out infinite;
+}
+.blink {
+  animation: bacBlink 1s steps(2) infinite;
+}
+.slatu {
+  animation: bacUp 1.2s linear infinite;
+}
+.slatd {
+  animation: bacUp 1.2s linear infinite reverse;
+}
+.bac-stage.bshake {
+  animation: shk 0.08s linear 6;
+}
+.bac-stage.bflash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ff1744;
+  opacity: 0;
+  pointer-events: none;
+  animation: bacFlash 0.6s ease-out;
+}
+@keyframes bacFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes bacHot {
+  from {
+    filter: blur(1px);
+  }
+  to {
+    filter: blur(4px);
+  }
+}
+@keyframes bacZap {
+  50% {
+    stroke: #fff;
+  }
+}
+@keyframes bacSpark {
+  50% {
+    transform: scale(1.3) rotate(15deg);
+  }
+}
+@keyframes bacRise {
+  from {
+    transform: translateY(2px);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@keyframes bacBlink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes bacUp {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes bacFlash {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.bac-meter[hidden] {
+  display: none;
+}
+.bnoc,
+.bloose,
+.bspark,
+.bac-svg circle[fill='url(#hglow)'] {
+  pointer-events: none;
+}
+.bac-float {
+  pointer-events: none;
+}
+.bac-float > * {
+  pointer-events: auto;
+}
+@media (max-width: 560px) {
+  .bac-fb span {
+    display: none;
+  }
+  .bac-fb {
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+  .bac-pow {
+    flex-direction: column;
+    gap: 0;
+    width: 48px;
+    padding: 4px 0;
+    font-size: 10px;
+  }
+}
+.bac-cols i {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent);
+}

@@ -23,7 +23,7 @@ src/
                          correction expliquée, page du jour, examen blanc, fiches, avatar, icônes
   40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
                          simulateur de dépannage, tableaux, mots croisés, bulles de mots, consignation, devis,
-                         diagnostic express, NF C 15-100 en 3D
+                         diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34f)
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
@@ -69,6 +69,22 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 
 **L'Ascension garde toujours le même ordre** : un exercice ajouté après coup va dans
 `19e_complements.js`, qui le marque `_new` pour ne pas changer les 500 questions.
+
+### Bac à sable
+
+Le plan de travail libre (`src/40-ateliers/34b_bac_catalogue.js` à `34f_bac.js`) s'appuie entièrement
+sur le moteur de `22_cablage.js` :
+
+- `34b_bac_catalogue.js` : matériel de la palette, sections et calibres (NF C 15-100), états d'un bout de fil,
+  effets du courant sur le corps, géométrie des appareils ;
+- `34c_bac_experiences.js` : expériences guidées (court-circuit, surcharge, défaut d'isolement…) ;
+- `34d_bac_rendu.js` : dessin réaliste de chaque appareil selon son état calculé ;
+- `34e_bac_modele.js` : passage du montage au moteur (chaque fil devient R = ρ × L / S), récit de ce qui change,
+  « pourquoi ? », analyse du montage et contrôle à l'ohmmètre ;
+- `34f_bac.js` : l'écran (gestes, outils, fiches, sauvegarde dans `S.bac`).
+
+Pour ajouter un appareil : son type dans `DEV` et `build()` (`22_cablage.js`), une entrée dans `BAC_CAT`,
+son dessin dans `bacDevVis()`. Pour une expérience : une entrée dans `BAC_EXP`.
 
 ## Version à vendre (déblocage par code)
 
