@@ -21,6 +21,20 @@ const BAC_CAT = [
         d: "La source : le réseau 230 V derrière un interrupteur différentiel 30 mA et un disjoncteur divisionnaire (thermique + magnétique). Bornes L, N et PE (la barrette de terre). Touche-le pour l'enclencher ou le réarmer."
       },
       {
+        ty: 'src',
+        n: 'Disjoncteur de branchement (AGCP)',
+        lab: 'AGCP',
+        p: { In: 45, idg: 'AGCP', idS: 0.5, kind: 'agcp' },
+        d: "Le disjoncteur d'abonné, en tête de l'installation : différentiel 500 mA et calibre réglé selon l'abonnement. Derrière lui, on place les interrupteurs différentiels 30 mA puis les disjoncteurs divisionnaires."
+      },
+      {
+        ty: 'id2',
+        n: 'Interrupteur différentiel 30 mA',
+        lab: 'ID 30 mA',
+        p: { IdS: 0.03, In: 40, type: 'AC' },
+        d: "Il compare le courant qui part par la phase (1-2) et celui qui revient par le neutre (3-4). Au-delà de 30 mA d'écart, il coupe. Il ne protège pas contre les surcharges : les disjoncteurs divisionnaires en aval s'en chargent."
+      },
+      {
         ty: 'src3',
         n: 'Arrivée triphasée 400 V',
         lab: 'Arrivée tri',
@@ -40,6 +54,48 @@ const BAC_CAT = [
         lab: 'Sectionneur fusibles',
         p: { In: 6 },
         d: 'Trois fusibles aM (accompagnement moteur) : ils laissent passer la pointe de démarrage et fondent sur un court-circuit. Un fusible fondu se remplace.'
+      },
+      {
+        ty: 'trf',
+        n: 'Transformateur de sécurité 230/12 V',
+        lab: 'Transfo 12 V',
+        p: { U2: 12, S: 60 },
+        d: "Transformateur TBTS : le secondaire S1-S2 n'a aucun lien avec le réseau ni avec la terre. 12 V : on peut toucher un conducteur sans danger. Une protection thermique coupe en cas de surcharge ou de court-circuit."
+      },
+      {
+        ty: 'trf',
+        n: 'Transformateur de sonnerie 230/8 V',
+        lab: 'Transfo sonnerie',
+        p: { U2: 8, S: 8 },
+        d: 'Petit transformateur modulaire pour carillon : 8 V au secondaire, quelques voltampères.'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 1,5 V (AA)',
+        lab: 'Pile 1,5 V',
+        p: { E: 1.5, r: 0.2 },
+        d: 'Source de tension continue : + et −. Sa résistance interne limite le courant de court-circuit. Une pile ne se raccorde jamais au réseau.'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 4,5 V',
+        lab: 'Pile 4,5 V',
+        p: { E: 4.5, r: 0.6 },
+        d: 'Pile plate 4,5 V (trois éléments de 1,5 V en série).'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 9 V',
+        lab: 'Pile 9 V',
+        p: { E: 9, r: 1.5 },
+        d: 'Pile 9 V (six éléments en série).'
+      },
+      {
+        ty: 'pile',
+        n: 'Batterie 12 V',
+        lab: 'Batterie 12 V',
+        p: { E: 12, r: 0.02 },
+        d: 'Batterie au plomb : résistance interne très faible, donc un court-circuit fait passer des centaines d’ampères.'
       },
       {
         ty: 'bar6',
@@ -172,6 +228,12 @@ const BAC_CAT = [
         d: 'Trois positions : 0 arrêt, 1 (L vers 1), 2 (L vers 2). Pour une VMC à deux vitesses.'
       },
       {
+        ty: 'prog',
+        n: 'Programmateur fil pilote',
+        lab: 'Programmateur',
+        d: "Il envoie un ordre aux radiateurs par le fil pilote (borne FP). Ici : Confort (aucun signal), Éco (230 V pleine alternance), Hors-gel et Arrêt (demi-alternances). Touche-le pour changer d'ordre."
+      },
+      {
         ty: 'rt',
         n: 'Contacts de relais thermique',
         lab: 'Contacts thermique',
@@ -188,7 +250,35 @@ const BAC_CAT = [
         lab: 'Lampe',
         d: 'Une lampe de 60 W sous 230 V (environ 0,26 A). Classe I : sa douille métallique se raccorde à la terre. Au-delà de sa tension, elle grille.'
       },
+      {
+        ty: 'lamp',
+        n: 'Ampoule LED 7 W',
+        lab: 'LED',
+        p: { P: 7 },
+        d: 'Ampoule LED de 7 W (environ 30 mA). Simplification : on la calcule comme une charge de 7 W.'
+      },
       { ty: 'voy', n: 'Voyant 230 V', lab: 'Voyant', d: 'Petit voyant lumineux entre X1 et X2.' },
+      {
+        ty: 'lbt',
+        n: 'Ampoule 3,5 V (lampe de poche)',
+        lab: 'Ampoule 3,5 V',
+        p: { U: 3.5, P: 0.7 },
+        d: 'Petite ampoule de 3,5 V, 0,2 A : à alimenter avec une pile. Sur une tension trop forte, elle grille.'
+      },
+      {
+        ty: 'lbt',
+        n: 'Spot halogène 12 V 20 W',
+        lab: 'Spot 12 V',
+        p: { U: 12, P: 20 },
+        d: 'Spot très basse tension : il s’alimente par un transformateur de sécurité 12 V. Branché en 230 V, il grille aussitôt.'
+      },
+      {
+        ty: 'car',
+        n: 'Carillon de sonnette 8 V',
+        lab: 'Carillon',
+        p: { U: 8, P: 4 },
+        d: 'Carillon alimenté par le transformateur de sonnerie, à travers le bouton poussoir de la porte.'
+      },
       {
         ty: 'prise',
         n: 'Prise 2P+T 16 A',
@@ -200,6 +290,62 @@ const BAC_CAT = [
         n: 'Chauffe-eau 3 000 W',
         lab: 'Chauffe-eau',
         d: 'Résistance de 3 000 W (environ 13 A sous 230 V) : circuit spécialisé en 2,5 mm² sur 20 A.'
+      },
+      {
+        ty: 'rad',
+        n: 'Radiateur à fil pilote 1 500 W',
+        lab: 'Radiateur',
+        p: { P: 1500, kind: 'rad' },
+        d: 'Radiateur classe II (double isolation, pas de borne de terre) : L, N et le fil pilote FP. FP non raccordé = Confort. Circuit chauffage : 1,5 mm² en 16 A jusqu’à 3 500 W, 2,5 mm² en 20 A jusqu’à 4 500 W.'
+      },
+      {
+        ty: 'rad',
+        n: 'Sèche-serviettes 500 W',
+        lab: 'Sèche-serviettes',
+        p: { P: 500, kind: 'ssv' },
+        d: 'Sèche-serviettes de salle de bain, classe II, avec fil pilote.'
+      },
+      {
+        ty: 'rec',
+        n: 'Plaque de cuisson 7 200 W',
+        lab: 'Plaque de cuisson',
+        p: { P: 7200, kind: 'plaque' },
+        d: 'Environ 31 A sous 230 V : circuit dédié en 6 mm², disjoncteur 32 A, différentiel de type A. Touche-la pour l’allumer ou l’éteindre.'
+      },
+      {
+        ty: 'rec',
+        n: 'Four 3 500 W',
+        lab: 'Four',
+        p: { P: 3500, kind: 'four' },
+        d: 'Circuit spécialisé : 2,5 mm², disjoncteur 20 A, un seul appareil sur le circuit.'
+      },
+      {
+        ty: 'rec',
+        n: 'Lave-linge 2 200 W',
+        lab: 'Lave-linge',
+        p: { P: 2200, kind: 'll' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil, différentiel de type A.'
+      },
+      {
+        ty: 'rec',
+        n: 'Lave-vaisselle 2 000 W',
+        lab: 'Lave-vaisselle',
+        p: { P: 2000, kind: 'lv' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil.'
+      },
+      {
+        ty: 'rec',
+        n: 'Sèche-linge 2 500 W',
+        lab: 'Sèche-linge',
+        p: { P: 2500, kind: 'sl' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil.'
+      },
+      {
+        ty: 'rec',
+        n: 'Congélateur 200 W',
+        lab: 'Congélateur',
+        p: { P: 200, kind: 'cong' },
+        d: 'Circuit spécialisé conseillé : 2,5 mm², 20 A, un seul appareil.'
       },
       {
         ty: 'vmc',
@@ -269,17 +415,34 @@ const BAC_CAT = [
 ];
 const BAC_ITEMS = BAC_CAT.flatMap(g => g.items);
 const bacItem = d =>
-  BAC_ITEMS.find(x => x.ty === d.ty && (!x.p || !x.p.kind || (d.p || {}).kind === x.p.kind)) || {
+  BAC_ITEMS.find(
+    x =>
+      x.ty === d.ty &&
+      (!x.p || !x.p.kind || (d.p || {}).kind === x.p.kind) &&
+      (!x.p || x.p.E == null || (d.p || {}).E === x.p.E) &&
+      (!x.p || x.p.U == null || (d.p || {}).U === x.p.U) &&
+      (!x.p || x.p.U2 == null || (d.p || {}).U2 === x.p.U2) &&
+      (!x.p || x.p.P == null || x.ty !== 'lamp' || (d.p || {}).P === x.p.P)
+  ) ||
+  BAC_ITEMS.find(x => x.ty === d.ty && !(x.p && x.p.P && x.ty === 'lamp')) || {
     n: d.ty,
     d: ''
   };
 
 // ---------- câbles ----------
-// nom d'une couleur de fil, en minuscule initiale (« phase (L1) », « neutre »…)
-const bacFilN = c => {
-  const n = (FILS.find(f => f.k === c) || FILS[0]).n;
-  return n[0].toLowerCase() + n.slice(1);
+// nom de la couleur d'un fil (« marron », « bleu »…), parlant aussi en très basse tension
+// nombre entier avec séparateur de milliers (« 3 000 »)
+const bacNb = x => Math.round(x).toLocaleString('fr-FR');
+const BAC_COLN = {
+  L: 'marron',
+  L2: 'noir',
+  L3: 'gris',
+  R: 'orange',
+  C: 'rouge',
+  N: 'bleu',
+  PE: 'vert-jaune'
 };
+const bacFilN = c => BAC_COLN[c] || 'marron';
 const BAC_SECTIONS = [1.5, 2.5, 4, 6, 10];
 // NF C 15-100 : calibre maximal du disjoncteur selon la section (cuivre, logement)
 const BAC_INMAX = { 1.5: 16, 2.5: 20, 4: 25, 6: 32, 10: 50 };
@@ -309,6 +472,39 @@ const BAC_ENDS = {
     s: "Bout coupé à la pince : l'âme en cuivre affleure. Il faut le dénuder avant de le raccorder."
   }
 };
+
+// ---------- circuits du logement (NF C 15-100, tableau du cours) ----------
+// kind → { n : nom, In : disjoncteur, s : section, seul : circuit dédié à un seul appareil }
+const BAC_SPEC = {
+  plaque: { n: 'plaque de cuisson', In: 32, s: 6, seul: true },
+  four: { n: 'four', In: 20, s: 2.5, seul: true },
+  ll: { n: 'lave-linge', In: 20, s: 2.5, seul: true },
+  lv: { n: 'lave-vaisselle', In: 20, s: 2.5, seul: true },
+  sl: { n: 'sèche-linge', In: 20, s: 2.5, seul: true },
+  cong: { n: 'congélateur', In: 20, s: 2.5, seul: true },
+  ce: { n: 'chauffe-eau', In: 20, s: 2.5, seul: true },
+  ve: { n: 'borne de recharge 7,4 kW', In: 32, s: 6, seul: true },
+  vmc: { n: 'VMC', In: 2, s: 1.5, seul: true }
+};
+const BAC_MEMO = [
+  ['Éclairage', '1,5 mm²', '16 A (ou 10 A)', '8 points lumineux max'],
+  ['Prises 16 A', '1,5 mm²', '16 A', '8 prises max'],
+  ['Prises 16 A', '2,5 mm²', '20 A', '12 prises max'],
+  ['Prises cuisine', '2,5 mm²', '20 A', 'circuit dédié, 6 prises max'],
+  ['Lave-linge, lave-vaisselle, four, sèche-linge, congélateur', '2,5 mm²', '20 A', '1 appareil par circuit'],
+  ['Plaque de cuisson (mono)', '6 mm²', '32 A', 'circuit dédié'],
+  ['Chauffe-eau', '2,5 mm²', '20 A', 'circuit dédié'],
+  ['Chauffage électrique', '1,5 mm² / 2,5 mm²', '16 A / 20 A', '3 500 W / 4 500 W par circuit'],
+  ['Volets roulants', '1,5 mm²', '16 A', 'au moins 1 circuit dédié'],
+  ['VMC', '1,5 mm²', '2 A', 'circuit dédié'],
+  ['Borne de recharge 7,4 kW', '6 mm²', '32 A', 'circuit dédié'],
+  [
+    'Tous les circuits',
+    '—',
+    '—',
+    'différentiel 30 mA ; au moins 2 ID, dont un de type A ; 8 circuits max par ID'
+  ]
+];
 
 // ---------- appareils branchables sur une prise ----------
 const BAC_APPS = ['rien', 'lampe', 'chargeur', 'aspi', 'radiateur', 'bouilloire', 'voiture', 'fuite', 'cc'];

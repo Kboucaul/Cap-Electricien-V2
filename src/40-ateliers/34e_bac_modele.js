@@ -111,9 +111,8 @@ function bacSim(B, prev) {
     if (bacWireOpen(w)) wireOpen.add(i);
     wireR[i] = bacWireR(w);
   });
-  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true });
-  sim.li = sim.log.length;
-  sim.adopt(prev || null);
+  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true, prev: prev || null });
+  sim.li = 0;
   return sim;
 }
 const bacAnyOn = sim =>
@@ -126,7 +125,8 @@ function bacSnap(sim, B) {
   const o = {};
   if (!sim) return o;
   for (const d of B.devs) {
-    if (['lamp', 'voy', 'ce'].includes(d.ty)) o[d.id] = sim.lit(d.id) ? 'on' : 'off';
+    if (['lamp', 'voy', 'ce', 'rec', 'rad', 'lbt', 'car'].includes(d.ty))
+      o[d.id] = sim.lit(d.id) ? 'on' : 'off';
     else if (d.ty === 'prise') o[d.id] = sim.lit(d.id) ? 'on' : 'off';
     else if (['vmc', 'mvol', 'm3', 'm3b'].includes(d.ty)) o[d.id] = 'm' + sim.motor(d.id);
     else if (d.ty === 've') o[d.id] = sim.charging(d.id) ? 'on' : 'off';
@@ -150,7 +150,16 @@ function bacSnapDiff(sim, B, a, b) {
       out.push(
         v === 'on' ? `${d.lab} est alimentée (${U(['L', 'N'])} V).` : `${d.lab} n'est plus alimentée.`
       );
-    else if (d.ty === 'voy') out.push(`${d.lab} ${v === 'on' ? "s'allume" : "s'éteint"}.`);
+    else if (d.ty === 'voy' || d.ty === 'lbt') out.push(`${d.lab} ${v === 'on' ? "s'allume" : "s'éteint"}.`);
+    else if (d.ty === 'rec')
+      out.push(
+        v === 'on' ? `${d.lab} fonctionne : ${fr(sim.cur('rec:' + d.id), 1)} A.` : `${d.lab} s'arrête.`
+      );
+    else if (d.ty === 'rad')
+      out.push(
+        v === 'on' ? `${d.lab} chauffe : ${fr(sim.cur('rad:' + d.id), 1)} A.` : `${d.lab} ne chauffe plus.`
+      );
+    else if (d.ty === 'car') out.push(v === 'on' ? `${d.lab} : ding dong !` : `${d.lab} se tait.`);
     else if (d.ty === 'ce')
       out.push(
         v === 'on' ? `${d.lab} chauffe : ${fr(sim.cur('ce:' + d.id), 1)} A.` : `${d.lab} ne chauffe plus.`
@@ -162,10 +171,27 @@ function bacSnapDiff(sim, B, a, b) {
         `${d.lab} : bobine ${v === 'c1' ? 'alimentée, les contacts basculent' : 'au repos, les contacts reviennent'}.`
       );
     else if (v[0] === 'm') {
-      const m = +v.slice(1);
-      out.push(
-        `${d.lab} : ${m === 0 ? "s'arrête" : m === 1 ? (d.ty === 'mvol' ? 'monte' : 'tourne') : m === -1 ? (d.ty === 'mvol' ? 'descend' : "tourne dans l'autre sens") : d.ty === 'm3' || d.ty === 'm3b' ? 'ronfle sans démarrer (une phase manque)' : 'les deux bobinages sont alimentés en même temps !'}.`
-      );
+      const m = +v.slice(1),
+        T = {
+          vmc: {
+            0: "s'arrête",
+            1: 'petite vitesse',
+            2: 'grande vitesse',
+            3: 'les deux bobinages sont alimentés en même temps, danger pour le moteur'
+          },
+          mvol: {
+            0: "s'arrête",
+            1: 'monte',
+            '-1': 'descend',
+            2: 'les deux sens sont alimentés en même temps, danger pour le moteur'
+          }
+        }[d.ty] || {
+          0: "s'arrête",
+          1: 'tourne',
+          '-1': "tourne dans l'autre sens",
+          3: 'ronfle sans démarrer : une phase manque'
+        };
+      out.push(`${d.lab} : ${T[m] || 'change de régime'}.`);
     }
   }
   return out;
@@ -198,6 +224,198 @@ function bacWhy(sim, B, d) {
   return `${pair[0]} à ${n(VL)}, ${pair[1]} à ${n(VN)} de la terre, ${n(U)} entre les deux : il manque un conducteur pour fermer le circuit.`;
 }
 
+// ---------- circuits : ce que protège chaque disjoncteur ----------
+// Un circuit part d'une protection (arrivée ou disjoncteur divisionnaire) et suit les conducteurs actifs
+// (pas la terre) jusqu'aux appareils, sans franchir une autre protection.
+const BAC_PROT = ['src', 'src3', 'dj'];
+function bacCircuits(B) {
+  const devOf = id => B.devs.find(d => d.id === id),
+    wiresAt = (d, k) =>
+      B.wires.filter(w => !bacWireOpen(w) && ((w.a.d === d && w.a.k === k) || (w.b.d === d && w.b.k === k))),
+    other = (w, d, k) => (w.a.d === d && w.a.k === k ? w.b : w.a),
+    out = [];
+  for (const P of B.devs.filter(d => BAC_PROT.includes(d.ty))) {
+    const In = (P.p || {}).In || 16,
+      starts = P.ty === 'dj' ? ['2', '4'] : P.ty === 'src3' ? ['L1', 'L2', 'L3', 'N'] : ['L', 'N'],
+      seen = new Set([P.id]),
+      wset = new Set(),
+      kids = new Set(),
+      q = starts.map(k => [P.id, k]);
+    while (q.length) {
+      const [d, k] = q.shift();
+      for (const w of wiresAt(d, k)) {
+        if (w.c === 'PE') continue;
+        wset.add(w);
+        const o = other(w, d, k);
+        if (!o.d || seen.has(o.d)) continue;
+        const od = devOf(o.d);
+        if (!od) continue;
+        if (BAC_PROT.includes(od.ty)) {
+          kids.add(od.id);
+          continue;
+        }
+        seen.add(od.id);
+        for (const t of termsOf(od)) if (t.k !== 'PE') q.push([od.id, t.k]);
+      }
+    }
+    seen.delete(P.id);
+    const devs = [...seen].map(devOf).filter(Boolean),
+      loads = devs.filter(
+        d =>
+          ![
+            'wago',
+            'wago2',
+            'wago3',
+            'wago5',
+            'bar6',
+            'id2',
+            'sw',
+            'sw2',
+            'vv',
+            'perm',
+            'bp',
+            'bpnc',
+            'tl',
+            'minu',
+            'det',
+            'km',
+            'kmi',
+            'cjn',
+            'linky',
+            'inv',
+            'com3',
+            'prog',
+            'rt'
+          ].includes(d.ty)
+      ),
+      ws = [...wset],
+      minS = ws.length ? Math.min(...ws.map(w => w.s)) : null,
+      cnt = ty => devs.filter(d => d.ty === ty).length,
+      np = cnt('prise'),
+      nl = cnt('lamp'),
+      radP = devs.filter(d => d.ty === 'rad').reduce((a, d) => a + ((d.p || {}).P || 1000), 0),
+      specs = loads
+        .map(d => ({
+          d,
+          k: d.ty === 'rec' ? (d.p || {}).kind : ['ce', 've', 'vmc'].includes(d.ty) ? d.ty : null
+        }))
+        .filter(x => x.k && BAC_SPEC[x.k]);
+    // différentiels en amont (pour un disjoncteur divisionnaire)
+    const ids = [];
+    let has30 = P.ty !== 'dj' && (P.p || {}).idg !== 'none' && ((P.p || {}).idS || 0.03) <= 0.03;
+    if (P.ty === 'dj') {
+      const up = ['1', '3'].map(k => [P.id, k]),
+        vis = new Set([P.id]);
+      while (up.length) {
+        const [d, k] = up.shift();
+        for (const w of wiresAt(d, k)) {
+          const o = other(w, d, k),
+            od = o.d && devOf(o.d);
+          if (!od || vis.has(od.id)) continue;
+          vis.add(od.id);
+          if (od.ty === 'id2') {
+            ids.push(od.id);
+            if (((od.p || {}).IdS || 0.03) <= 0.03) has30 = true;
+            up.push([od.id, '1'], [od.id, '3']);
+          } else if (od.ty === 'src' || od.ty === 'src3') {
+            if ((od.p || {}).idg !== 'none' && ((od.p || {}).idS || 0.03) <= 0.03) has30 = true;
+          } else if (DEV[od.ty].bus) for (const t of DEV[od.ty].t) up.push([od.id, t]);
+          else if (od.ty === 'dj') up.push([od.id, '1'], [od.id, '3']);
+        }
+      }
+    }
+    const msgs = [],
+      M = (k, m) => msgs.push({ k, m }),
+      lab = `${P.lab} (${In} A)`;
+    if (!loads.length && !kids.size) {
+      out.push({
+        p: P,
+        In,
+        devs,
+        loads,
+        ws,
+        minS,
+        np,
+        nl,
+        radP,
+        specs,
+        ids,
+        has30,
+        heat: false,
+        kids: [...kids],
+        msgs
+      });
+      continue;
+    }
+    if (loads.length && !has30)
+      M(
+        'ko',
+        `${lab} : aucun différentiel 30 mA en amont. Tous les circuits du logement doivent en avoir un.`
+      );
+    const need = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10;
+    if (minS != null && BAC_INMAX[minS] < In)
+      M(
+        'ko',
+        `${lab} protège des conducteurs de ${fr(minS, 1)} mm² : il faut au moins ${fr(need, 1)} mm² (1,5 → 16 A, 2,5 → 20 A, 4 → 25 A, 6 → 32 A, 10 → 50 A).`
+      );
+    if (np > (In <= 16 ? 8 : 12))
+      M('warn', `${lab} alimente ${np} prises : 8 au plus en 16 A (1,5 mm²), 12 au plus en 20 A (2,5 mm²).`);
+    if (nl > 8) M('warn', `${lab} alimente ${nl} points lumineux : 8 au plus par circuit d'éclairage.`);
+    if (radP) {
+      const lim = In <= 16 ? 3500 : In <= 20 ? 4500 : null;
+      if (lim && radP > lim)
+        M('warn', `${lab} alimente ${bacNb(radP)} W de chauffage : ${bacNb(lim)} W au plus en ${In} A.`);
+    }
+    for (const { d, k } of specs) {
+      const sp = BAC_SPEC[k];
+      if (sp.seul && loads.length > 1)
+        M(
+          'ko',
+          `${d.lab} : circuit spécialisé, un seul appareil sur le circuit (ici ${loads.length} récepteurs).`
+        );
+      if (In < sp.In)
+        M(
+          'ko',
+          `${d.lab} sur ${In} A : un circuit de ${sp.n} se protège en ${sp.In} A (${fr(sp.s, 1)} mm²), sinon le disjoncteur déclenche.`
+        );
+      else if (In > sp.In)
+        M(
+          'warn',
+          `${d.lab} sur ${In} A : la norme prévoit ${sp.In} A et ${fr(sp.s, 1)} mm² pour un circuit de ${sp.n}.`
+        );
+    }
+    if (!msgs.length)
+      M('ok', `${lab} : ${bacCircDesc({ np, nl, radP, loads })}, ${fr(minS || 0, 1)} mm². Conforme.`);
+    out.push({
+      p: P,
+      In,
+      devs,
+      loads,
+      ws,
+      minS,
+      np,
+      nl,
+      radP,
+      specs,
+      ids,
+      has30,
+      heat: !!radP || specs.some(x => x.k === 'ce' || x.k === 've'),
+      kids: [...kids],
+      msgs
+    });
+  }
+  return out;
+}
+const bacCircDesc = c => {
+  const o = [];
+  if (c.np) o.push(c.np + ' prise' + (c.np > 1 ? 's' : ''));
+  if (c.nl) o.push(c.nl + ' point' + (c.nl > 1 ? 's' : '') + ' lumineux');
+  if (c.radP) o.push(bacNb(c.radP) + ' W de chauffage');
+  const rest = c.loads.filter(d => !['prise', 'lamp', 'rad'].includes(d.ty));
+  if (rest.length) o.push(rest.map(d => d.lab).join(', '));
+  return o.join(', ') || 'aucun récepteur';
+};
+
 // ---------- analyse du montage (règles réelles) ----------
 function bacAnalyse(B, sim) {
   const R = [],
@@ -223,6 +441,12 @@ function bacAnalyse(B, sim) {
   });
   for (const d of B.devs)
     if (DEV[d.ty].bus) DEV[d.ty].t.forEach(k => un(d.id + '.' + DEV[d.ty].t[0], d.id + '.' + k));
+  // pôles des protections : la phase et le neutre les traversent
+  for (const d of B.devs) {
+    if (d.ty === 'dj' || d.ty === 'id2') (un(d.id + '.1', d.id + '.2'), un(d.id + '.3', d.id + '.4'));
+    if (['qf3', 'km3m'].includes(d.ty))
+      ['1', '3', '5'].forEach(k => un(d.id + '.' + k, d.id + '.' + (+k + 1)));
+  }
   const nR = new Set(srcs.map(d => f(d.id + '.N'))),
     peR = new Set([
       ...srcs.map(d => f(d.id + '.PE')),
@@ -265,46 +489,23 @@ function bacAnalyse(B, sim) {
         'ko',
         `${d.lab} est raccordé au neutre : un interrupteur doit couper la phase, sinon le récepteur reste sous tension quand il est éteint.`
       );
-  // 5. différentiel
-  for (const d of srcs)
-    if ((d.p || {}).idg === 'none')
-      add(
-        'ko',
-        `${d.lab} n'est pas protégé par un différentiel 30 mA : obligatoire pour tous les circuits du logement.`
-      );
-  // 6. protection des câbles et nombre de points par circuit (on suit les fils depuis chaque arrivée)
-  for (const s of srcs) {
-    const In = (s.p || {}).In || 16,
-      seen = new Set([s.id]),
-      wset = new Set(),
-      q = [s.id];
-    while (q.length) {
-      const id = q.shift();
-      B.wires.forEach((w, i) => {
-        const ends = [w.a.d, w.b.d];
-        if (!ends.includes(id) || w.c === 'PE') return;
-        wset.add(i);
-        for (const o of ends) {
-          const od = o && B.devs.find(d => d.id === o);
-          if (od && !seen.has(o) && od.ty !== 'src' && od.ty !== 'src3') (seen.add(o), q.push(o));
-        }
-      });
-    }
-    const small = [...wset].map(i => B.wires[i]).filter(w => BAC_INMAX[w.s] < In);
-    if (small.length)
-      add(
-        'ko',
-        `${s.lab} (${In} A) protège des conducteurs de ${fr(Math.min(...small.map(w => w.s)), 1)} mm² : il faut au moins ${fr(BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10, 1)} mm² (1,5 → 16 A, 2,5 → 20 A, 4 → 25 A, 6 → 32 A).`
-      );
-    const devs = [...seen].map(id => B.devs.find(d => d.id === id)).filter(Boolean),
-      np = devs.filter(d => d.ty === 'prise').length,
-      nl = devs.filter(d => d.ty === 'lamp').length;
-    if (np > (In <= 16 ? 8 : 12))
+  // 5 et 6. circuits : protection 30 mA, sections, nombre de points, circuits spécialisés
+  for (const c of bacCircuits(B)) for (const m of c.msgs) add(m.k, m.m);
+  // règle de l'aval pour chaque interrupteur différentiel
+  for (const id of B.devs.filter(d => d.ty === 'id2')) {
+    const djs = bacCircuits(B).filter(c => c.ids.includes(id.id) && c.p.ty === 'dj');
+    if (!djs.length) continue;
+    const heat = djs.filter(c => c.heat).reduce((a, c) => a + c.In, 0),
+      other = djs.filter(c => !c.heat).reduce((a, c) => a + c.In, 0),
+      need = heat + 0.5 * other,
+      In = (id.p || {}).In || 40;
+    if (In < need)
       add(
         'warn',
-        `${s.lab} alimente ${np} prises : 8 au plus en 16 A (1,5 mm²), 12 au plus en 20 A (2,5 mm²).`
+        `${id.lab} (${In} A) : règle de l'aval, il faut In ≥ 1 × ${heat} A (chauffage, chauffe-eau, VE) + 0,5 × ${other} A (autres) = ${fr(need, 1)} A.`
       );
-    if (nl > 8) add('warn', `${s.lab} alimente ${nl} points lumineux : 8 au plus par circuit d'éclairage.`);
+    if (djs.length > 8)
+      add('warn', `${id.lab} protège ${djs.length} circuits : 8 au plus par interrupteur différentiel.`);
   }
   // 7. bouts de fil
   B.wires.forEach(w => {

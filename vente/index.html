@@ -4982,6 +4982,88 @@ mark {
 .bac-cols i {
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent);
 }
+.bac-search {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  padding: 6px 12px;
+  margin: 2px 0 4px;
+  font: 700 16px 'Nunito', sans-serif;
+  background: var(--paper2);
+  color: var(--ink);
+}
+.bac-pg[hidden],
+.bac-pal button[hidden] {
+  display: none;
+}
+.bac-circs,
+.bac-memo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.bac-circ,
+.bac-memo > div {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  border-left-width: 6px;
+  background: var(--paper2);
+  font-size: 13.5px;
+}
+.bac-circ.ok {
+  border-left-color: var(--ok);
+}
+.bac-circ.warn {
+  border-left-color: #f0a500;
+}
+.bac-circ.ko {
+  border-left-color: var(--ko);
+}
+.bac-circ span,
+.bac-memo span {
+  font-weight: 800;
+}
+.bac-circ small,
+.bac-memo small {
+  color: var(--ink2);
+  font-weight: 700;
+}
+.bac-sg {
+  margin: 10px 0 4px;
+  font-weight: 900;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink2);
+}
+.bac-start {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bac-start button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper2);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  font-size: 15px;
+}
+.bac-start small {
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 12.5px;
+}
 
 </style>
 </head>
@@ -15455,8 +15537,38 @@ const DEV = {
     act: 'toggle'
   },
   gtbo: { t: ['C', 'Q1', 'Q2'], act: 'toggle2' },
-  m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true }
+  m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true },
+  // --- bac à sable : appareillage complémentaire ---
+  // interrupteur différentiel bipolaire : 1-2 phase, 3-4 neutre
+  id2: {
+    t: [
+      ['1', 't'],
+      ['3', 't'],
+      ['2', 'b'],
+      ['4', 'b']
+    ],
+    act: 'toggle'
+  },
+  rec: { t: ['L', 'N', 'PE'], act: 'toggle', cl1: true }, // appareil raccordé (plaque, four, lave-linge…)
+  rad: { t: ['L', 'N', 'FP'], act: 'toggle' }, // radiateur classe II à fil pilote
+  prog: { t: ['L', 'N', 'FP'], act: 'toggle4' }, // programmateur fil pilote
+  pile: { t: ['+', '-'] },
+  lbt: { t: ['1', '2'] }, // lampe très basse tension
+  car: { t: ['1', '2'] }, // carillon de sonnette
+  // transformateur de sécurité TBTS : primaire L N, secondaire S1 S2 (séparé du réseau)
+  trf: {
+    t: [
+      ['L', 't'],
+      ['N', 't'],
+      ['S1', 'b'],
+      ['S2', 'b']
+    ],
+    act: 'toggle'
+  }
 };
+// ordres du fil pilote (6 ordres réduits aux 4 de base)
+const FP_ORD = ['confort', 'eco', 'hg', 'arret'];
+const FP_N = { confort: 'Confort', eco: 'Éco', hg: 'Hors-gel', arret: 'Arrêt' };
 const termsOf = d =>
   DEV[d.ty].t.map(x =>
     Array.isArray(x) ? { k: x[0], s: x[1] } : { k: x, s: d.side || DEV[d.ty].side || 't' }
@@ -15493,6 +15605,8 @@ function makeSim(circ, wires, opts = {}) {
       coil: {},
       last: {},
       plug: {},
+      fp: {},
+      trf: {},
       touch: null,
       man: {},
       ve: {},
@@ -15508,7 +15622,7 @@ function makeSim(circ, wires, opts = {}) {
       st[d.id] =
         d.ty === 'sw2' || d.ty === 'gtbo'
           ? [0, 0]
-          : d.ty === 'qf3' || d.ty === 'dj'
+          : ['qf3', 'dj', 'id2', 'rec', 'rad', 'trf'].includes(d.ty)
             ? 1
             : d.ty === 'cjn'
               ? 1
@@ -15522,6 +15636,8 @@ function makeSim(circ, wires, opts = {}) {
   init();
   const gid = d => P(d).idg || 'ID1';
   const srcOn = d => S.man[d.id] && !S.trip[d.id] && !S.idTrip[gid(d)];
+  // appareil alimenté d'après la dernière résolution (programmateur…)
+  const devPow = i => !!R && cabs(csub(R.v(i + '.L'), R.v(i + '.N'))) > 150;
   // ---- construction du réseau ----
   function build(meas, noInj) {
     const M = [],
@@ -15592,7 +15708,7 @@ function makeSim(circ, wires, opts = {}) {
           if (!p && hs !== 'hs') mg(t('1'), t('2'));
           break;
         case 'lamp':
-          if (!S.burnt[i]) add(t('L'), t('N'), ZLAMP, 'lamp:' + i);
+          if (!S.burnt[i]) add(t('L'), t('N'), P(d).P ? [(NET.E * NET.E) / P(d).P, 0] : ZLAMP, 'lamp:' + i);
           if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i);
           break;
         case 'voy':
@@ -15668,6 +15784,57 @@ function makeSim(circ, wires, opts = {}) {
             add(t('3'), t('4'), [0.004, 0], 'djp:' + i + ':N');
           }
           break;
+        case 'id2':
+          if (s) {
+            add(t('1'), t('2'), [0.004, 0], 'idp:' + i + ':L');
+            add(t('3'), t('4'), [0.004, 0], 'idp:' + i + ':N');
+          }
+          break;
+        case 'rec':
+          if (s && !S.burnt[i]) add(t('L'), t('N'), [(NET.E * NET.E) / (P(d).P || 2000), 0], 'rec:' + i);
+          if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i);
+          break;
+        case 'rad':
+          add(t('FP'), t('N'), [100000, 0], 'fp:' + i);
+          if (s && ['confort', 'eco'].includes(S.fp[i] || 'confort'))
+            add(t('L'), t('N'), [(NET.E * NET.E) / (P(d).P || 1000), 0], 'rad:' + i);
+          break;
+        case 'prog':
+          add(t('L'), t('N'), [60000, 0], 'in:' + i);
+          // Éco = pleine alternance 230 V sur le fil pilote (les demi-alternances ne se calculent pas ici)
+          if ((s || 0) === 1 && devPow(i)) mg(t('L'), t('FP'));
+          break;
+        case 'pile':
+          if (!S.burnt[i]) {
+            const r = P(d).r || 0.5;
+            add(t('+'), t('-'), [r, 0], 'pile:' + i);
+            if (!noInj && !meas) J.push({ a: t('+'), b: t('-'), j: [(P(d).E || 4.5) / r, 0] });
+          }
+          break;
+        case 'lbt':
+          if (!S.burnt[i]) add(t('1'), t('2'), [(P(d).U || 12) ** 2 / (P(d).P || 20), 0], 'lbt:' + i);
+          break;
+        case 'car':
+          if (!S.burnt[i]) add(t('1'), t('2'), [(P(d).U || 8) ** 2 / (P(d).P || 4), 0], 'car:' + i);
+          break;
+        case 'trf': {
+          const U2 = P(d).U2 || 12,
+            Sn = P(d).S || 60,
+            Z2 = (0.1 * U2 * U2) / Sn,
+            T = S.trf[i] || {};
+          if (meas) {
+            add(t('L'), t('N'), [(0.05 * NET.E * NET.E) / Sn, 0], 'trp:' + i);
+            add(t('S1'), t('S2'), [Z2, 0], 'trs:' + i);
+            break;
+          }
+          add(t('L'), t('N'), [(NET.E * NET.E) / (0.03 * Sn), 0], 'trm:' + i);
+          if (s && !S.burnt[i]) {
+            add(t('S1'), t('S2'), [Z2, 0], 'trs:' + i);
+            if (T.E2) J.push({ a: t('S1'), b: t('S2'), j: cdiv(T.E2, [Z2, 0]) });
+            if (T.Ip) J.push({ a: t('N'), b: t('L'), j: T.Ip });
+          }
+          break;
+        }
         case 've':
           add(t('L'), t('N'), [60000, 0], 'in:' + i);
           if (S.ve[i]) add(t('L'), t('N'), [(NET.E * NET.E) / ((P(d).P || 7.4) * 1000), 0], 've:' + i);
@@ -15818,18 +15985,93 @@ function makeSim(circ, wires, opts = {}) {
     };
     const cur = {};
     for (const e of net.E) cur[e.tag] = cdiv(csub(v(e.a), v(e.b)), e.z);
-    return { v, cur, same: (a, b) => f(a) === f(b) };
+    // liaison par des conducteurs (fusions + fils résistifs du bac à sable)
+    const p2 = {},
+      g = x => {
+        x = f(x);
+        if (p2[x] === undefined) p2[x] = x;
+        while (p2[x] !== x) x = p2[x] = p2[p2[x]];
+        return x;
+      };
+    for (const e of net.E) if (e.tag.startsWith('wireR:')) p2[g(e.a)] = g(e.b);
+    return { v, cur, same: (a, b) => f(a) === f(b), link: (a, b) => g(a) === g(b) };
   }
   const vd = (a, b) => cabs(csub(R.v(a), R.v(b)));
   const devV = (i, a, b) => vd(i + '.' + a, i + '.' + b);
+  // résolution complète : les transformateurs couplent primaire et secondaire (point fixe)
+  const trfs = devs.filter(d => d.ty === 'trf');
+  function solveAll() {
+    let r = solveNet(build());
+    for (let k = 0; k < 8 && trfs.length; k++) {
+      R = r;
+      let dlt = 0;
+      for (const d of trfs) {
+        const U2 = P(d).U2 || 12,
+          m = U2 / NET.E,
+          Z2 = [(0.1 * U2 * U2) / (P(d).S || 60), 0],
+          on = st[d.id] && !S.burnt[d.id],
+          E2 = on ? cmul(csub(r.v(d.id + '.L'), r.v(d.id + '.N')), [m, 0]) : null,
+          Io =
+            on && S.trf[d.id] && S.trf[d.id].E2
+              ? cdiv(csub(S.trf[d.id].E2, csub(r.v(d.id + '.S1'), r.v(d.id + '.S2'))), Z2)
+              : C0,
+          Ip = cmul(Io, [m, 0]),
+          old = S.trf[d.id] || {};
+        dlt += cabs(csub(E2 || C0, old.E2 || C0)) + cabs(csub(Ip, old.Ip || C0));
+        S.trf[d.id] = { E2, Ip, Io: cabs(Io) };
+      }
+      r = solveNet(build());
+      if (dlt < 1e-3) break;
+    }
+    return r;
+  }
   // ---- mise à l'équilibre (bobines, protections) ----
   function settle() {
     let osc = 0,
       prev = '';
     for (let it = 0; it < 14; it++) {
-      R = solveNet(build());
+      R = solveAll();
       let ch = false;
       S.pw = { ...(S.pwPrev || {}) };
+      // piles : une pile ne se raccorde jamais au réseau
+      if (devs.some(d => d.ty === 'pile' && !S.burnt[d.id])) {
+        const R0 = solveNet(build(false, true));
+        for (const d of devs.filter(x => x.ty === 'pile' && !S.burnt[x.id])) {
+          if (cabs(R0.v(d.id + '.+')) > 50 || cabs(R0.v(d.id + '.-')) > 50) {
+            S.burnt[d.id] = true;
+            ch = true;
+            tlog(
+              `${d.lab} se retrouve sur le réseau 230 V : elle est détruite (échauffement, fuite, risque d'explosion). Une pile ne se raccorde jamais au réseau.`,
+              'ko'
+            );
+            continue;
+          }
+          const E = P(d).E || 4.5,
+            r = P(d).r || 0.5,
+            Iext = (E - devV(d.id, '+', '-')) / r,
+            cc = Iext > (0.5 * E) / r;
+          if (cc && !S.hum[d.id])
+            tlog(
+              `${d.lab} en court-circuit : ${fr(Iext, 1)} A. Elle chauffe et se vide${E >= 12 ? ' ; avec une batterie, arc violent et câbles qui fondent' : ''}.`,
+              'ko'
+            );
+          S.hum[d.id] = cc;
+        }
+      }
+      // fil pilote : ordre reçu par chaque radiateur
+      for (const d of devs.filter(x => x.ty === 'rad')) {
+        let o = 'confort';
+        const pg = devs.find(
+          x => x.ty === 'prog' && devV(x.id, 'L', 'N') > 150 && R.link(x.id + '.FP', d.id + '.FP')
+        );
+        if (pg) o = FP_ORD[st[pg.id] || 0];
+        else if (devV(d.id, 'FP', 'N') > 150) o = 'eco';
+        if (o !== (S.fp[d.id] || 'confort')) {
+          S.fp[d.id] = o;
+          ch = true;
+          if (devV(d.id, 'L', 'N') > 150) tlog(`${d.lab} reçoit l'ordre « ${FP_N[o]} » par le fil pilote.`);
+        }
+      }
       if (devs.some(d => d.ty === 'ond')) {
         const R0 = solveNet(build(false, true));
         for (const d of devs.filter(x => x.ty === 'ond')) {
@@ -15851,7 +16093,7 @@ function makeSim(circ, wires, opts = {}) {
       }
       for (const d of devs.filter(x => x.ty === 've')) {
         const pw = devV(d.id, 'L', 'N') > 200,
-          earth = R.same(d.id + '.PE', 'G.PE'),
+          earth = R.link(d.id + '.PE', 'G.PE'),
           want = !!st[d.id] && pw && earth;
         if (want !== !!S.ve[d.id]) {
           S.ve[d.id] = want;
@@ -15890,6 +16132,18 @@ function makeSim(circ, wires, opts = {}) {
           if (pw !== !!(S.pwPrev || {})[i]) ch = true;
           S.pw[i] = pw;
         }
+        if (
+          (d.ty === 'lbt' || d.ty === 'car') &&
+          !S.burnt[i] &&
+          devV(i, '1', '2') > (d.ty === 'lbt' ? 1.3 : 2) * (P(d).U || 12)
+        ) {
+          S.burnt[i] = true;
+          ch = true;
+          tlog(
+            `${d.lab} a grillé : ${Math.round(devV(i, '1', '2'))} V pour un appareil de ${P(d).U || 12} V.`,
+            'ko'
+          );
+        }
         if ((d.ty === 'lamp' || d.ty === 'ce') && !S.burnt[i] && devV(i, 'L', 'N') > 290) {
           S.burnt[i] = true;
           ch = true;
@@ -15897,6 +16151,7 @@ function makeSim(circ, wires, opts = {}) {
         }
       }
       // protections instantanées
+      let idJust = false;
       for (const d of devs) {
         if (d.ty === 'src' || d.ty === 'src3') {
           if (!srcOn(d)) continue;
@@ -15930,6 +16185,21 @@ function makeSim(circ, wires, opts = {}) {
             tlog(`Court-circuit ! ${d.lab} déclenche : ${Math.round(I)} A.`, 'ko');
           }
         }
+        if (d.ty === 'id2' && st[d.id]) {
+          const res = cabs(cadd(R.cur['idp:' + d.id + ':L'] || C0, R.cur['idp:' + d.id + ':N'] || C0)),
+            sn = P(d).IdS || 0.03;
+          if (res > sn) {
+            idJust = true;
+            st[d.id] = 0;
+            S.trip[d.id] = 'dd';
+            S.dd = R.cur;
+            ch = true;
+            tlog(
+              `${d.lab} déclenche : courant différentiel de ${res < 1 ? Math.round(res * 1000) + ' mA' : fr(res, 1) + ' A'} (seuil ${Math.round(sn * 1000)} mA).`,
+              'ko'
+            );
+          }
+        }
         if (d.ty === 'qf3')
           for (let k = 0; k < 3; k++) {
             const c = R.cur['fuse:' + d.id + ':' + k];
@@ -15955,7 +16225,9 @@ function makeSim(circ, wires, opts = {}) {
           for (const [k, c] of Object.entries(R.cur))
             if (k.startsWith('pole:' + d.id + ':')) grp[g] = cadd(grp[g], c);
         }
-      const gs = Object.entries(grp).filter(([g, s]) => cabs(s) > sens[g]);
+      // un différentiel de tête de plus de 30 mA (AGCP 500 mA) est retardé (type S) :
+      // si un interrupteur différentiel en aval vient de couper, il ne déclenche pas (sélectivité)
+      const gs = Object.entries(grp).filter(([g, s]) => cabs(s) > sens[g] && !(idJust && sens[g] > 0.03));
       if (gs.length) {
         const body = R.cur.body ? cabs(R.cur.body) : 0,
           earth = cabs(R.cur.earth || C0);
@@ -15987,7 +16259,7 @@ function makeSim(circ, wires, opts = {}) {
           }
       }
     }
-    R = solveNet(build());
+    R = solveAll();
   }
   // ---- moteurs ----
   function motor(id) {
@@ -16070,6 +16342,21 @@ function makeSim(circ, wires, opts = {}) {
           tlog(`Surcharge : ${d.lab} déclenche.`, 'ko');
         }
       }
+      if (d.ty === 'trf' && st[i] && !S.burnt[i]) {
+        const In2 = (P(d).S || 60) / (P(d).U2 || 12),
+          I = (S.trf[i] || {}).Io || 0;
+        S.heat[i] =
+          I > 1.1 * In2 ? (S.heat[i] || 0) + dt * ((I / In2) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
+        if (S.heat[i] > 3) {
+          S.burnt[i] = 'th';
+          S.heat[i] = 0;
+          ch = true;
+          tlog(
+            `${d.lab} : sa protection thermique coupe le secondaire (${fr(I, 1)} A pour ${fr(In2, 1)} A nominal). Touche-le pour réarmer une fois la cause supprimée.`,
+            'ko'
+          );
+        }
+      }
       if (d.ty === 'rt3' && !S.rtTrip[i]) {
         const Ir = P(d).Ir || 3.4,
           I = Math.max(...[0, 1, 2].map(k => cabs(R.cur['rtp:' + i + ':' + k] || C0)));
@@ -16100,8 +16387,23 @@ function makeSim(circ, wires, opts = {}) {
       }
     }
     if (ch) settle();
-    else R = solveNet(build());
+    else R = solveAll();
   }
+  // reprise de l'état d'une simulation précédente (bac à sable : le câblage vient de changer)
+  function copyFrom(prev) {
+    for (const d of devs) {
+      const i = d.id,
+        had = prev && prev.circ.dev.some(x => x.id === i && x.ty === d.ty);
+      if (had) {
+        const v = prev.st[i];
+        st[i] = Array.isArray(v) ? [...v] : v;
+        for (const k of ['man', 'trip', 'burnt', 'plug', 'rtTrip', 'fuse', 'timer', 'heat', 'hum', 'fp'])
+          if (prev.S[k] && prev.S[k][i] !== undefined) S[k][i] = prev.S[k][i];
+      } else if (d.ty === 'src' || d.ty === 'src3') S.man[i] = 0;
+    }
+    if (prev) Object.assign(S.idTrip, prev.S.idTrip);
+  }
+  if ('prev' in opts) copyFrom(opts.prev);
   settle();
   const api = {
     st,
@@ -16125,9 +16427,16 @@ function makeSim(circ, wires, opts = {}) {
       if (d.ty === 'ce') return !S.burnt[id] && devV(id, 'L', 'N') > 200;
       if (d.ty === 've') return !!S.ve[id];
       if (d.ty === 'ond') return !!S.ond[id];
+      if (d.ty === 'lbt') return api.bright(id) > 0.3;
+      if (d.ty === 'car') return !S.burnt[id] && devV(id, '1', '2') > 0.6 * ((d.p || {}).U || 8);
+      if (d.ty === 'rec') return !S.burnt[id] && !!st[id] && devV(id, 'L', 'N') > 200;
+      if (d.ty === 'rad')
+        return !!st[id] && ['confort', 'eco'].includes(S.fp[id] || 'confort') && devV(id, 'L', 'N') > 200;
       return devV(id, 'L', 'N') > 200;
     },
     bright(id) {
+      const d = byId[id];
+      if (d.ty === 'lbt') return S.burnt[id] ? 0 : (devV(id, '1', '2') / ((d.p || {}).U || 12)) ** 2;
       const u = devV(id, 'L', 'N');
       return S.burnt[id] ? 0 : (u / NET.E) ** 2;
     },
@@ -16184,15 +16493,23 @@ function makeSim(circ, wires, opts = {}) {
     },
     toggle(id, k) {
       const t = byId[id].ty;
-      if (t === 'dj' && S.trip[id]) {
+      if ((t === 'dj' || t === 'id2') && S.trip[id]) {
         delete S.trip[id];
         tlog(`Réarmement de ${byId[id].lab}.`);
+      }
+      if (t === 'trf') {
+        if (S.burnt[id]) {
+          delete S.burnt[id];
+          tlog(`${byId[id].lab} réarmé.`);
+        }
+        return settle();
       }
       if (Array.isArray(st[id])) {
         const v = [...st[id]];
         v[k || 0] = v[k || 0] ? 0 : 1;
         st[id] = v;
       } else if (DEV[t].act === 'toggle3') st[id] = (st[id] + 1) % 3;
+      else if (DEV[t].act === 'toggle4') st[id] = ((st[id] || 0) + 1) % 4;
       else if (t === 'det') S.timer[id] = (byId[id].p && byId[id].p.T) || 20;
       else st[id] = st[id] ? 0 : 1;
       settle();
@@ -16267,7 +16584,7 @@ function makeSim(circ, wires, opts = {}) {
     touch(id) {
       const d = byId[id];
       S.touch = id + '.PE';
-      R = solveNet(build());
+      R = solveAll();
       const I = cabs(R.cur.body || C0),
         mA = Math.round(I * 1000),
         U = Math.round(cabs(R.v(id + '.PE')));
@@ -16287,30 +16604,25 @@ function makeSim(circ, wires, opts = {}) {
     },
     // contact direct : une main sur un point quelconque (nœud), les pieds à la terre
     touchAt(node) {
-      const before = new Set(Object.keys(S.idTrip).filter(g => S.idTrip[g]));
+      const before = new Set([
+        ...Object.keys(S.idTrip).filter(g => S.idTrip[g]),
+        ...Object.keys(S.trip).filter(k => S.trip[k] === 'dd')
+      ]);
       S.touch = node;
-      R = solveNet(build());
+      R = solveAll();
       const I = cabs(R.cur.body || C0),
         U = cabs(R.v(node));
       settle();
       S.touch = null;
       settle();
-      const cut = Object.keys(S.idTrip).some(g => S.idTrip[g] && !before.has(g));
+      const cut =
+        Object.keys(S.idTrip).some(g => S.idTrip[g] && !before.has(g)) ||
+        Object.keys(S.trip).some(k => S.trip[k] === 'dd' && !before.has(k));
       return { mA: I * 1000, U, cut };
     },
     // reprend l'état d'une simulation précédente (après une modification du câblage)
     adopt(prev) {
-      for (const d of devs) {
-        const i = d.id,
-          had = prev && prev.circ.dev.some(x => x.id === i && x.ty === d.ty);
-        if (had) {
-          const v = prev.st[i];
-          st[i] = Array.isArray(v) ? [...v] : v;
-          for (const k of ['man', 'trip', 'burnt', 'plug', 'rtTrip', 'fuse', 'timer', 'heat'])
-            if (prev.S[k] && prev.S[k][i] !== undefined) S[k][i] = prev.S[k][i];
-        } else if (d.ty === 'src' || d.ty === 'src3') S.man[i] = 0;
-      }
-      if (prev) Object.assign(S.idTrip, prev.S.idTrip);
+      copyFrom(prev);
       settle();
     },
     reset() {
@@ -22078,7 +22390,7 @@ function home() {
    tab === 'work'
      ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
-  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>pose, câble, coupe, dénude, mesure, provoque des défauts : tout est simulé</small></span></button>
+  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>tableau, prises, plaque, radiateurs, VMC, sonnette, piles… tout se câble et tout est simulé</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
@@ -26617,6 +26929,20 @@ const BAC_CAT = [
         d: "La source : le réseau 230 V derrière un interrupteur différentiel 30 mA et un disjoncteur divisionnaire (thermique + magnétique). Bornes L, N et PE (la barrette de terre). Touche-le pour l'enclencher ou le réarmer."
       },
       {
+        ty: 'src',
+        n: 'Disjoncteur de branchement (AGCP)',
+        lab: 'AGCP',
+        p: { In: 45, idg: 'AGCP', idS: 0.5, kind: 'agcp' },
+        d: "Le disjoncteur d'abonné, en tête de l'installation : différentiel 500 mA et calibre réglé selon l'abonnement. Derrière lui, on place les interrupteurs différentiels 30 mA puis les disjoncteurs divisionnaires."
+      },
+      {
+        ty: 'id2',
+        n: 'Interrupteur différentiel 30 mA',
+        lab: 'ID 30 mA',
+        p: { IdS: 0.03, In: 40, type: 'AC' },
+        d: "Il compare le courant qui part par la phase (1-2) et celui qui revient par le neutre (3-4). Au-delà de 30 mA d'écart, il coupe. Il ne protège pas contre les surcharges : les disjoncteurs divisionnaires en aval s'en chargent."
+      },
+      {
         ty: 'src3',
         n: 'Arrivée triphasée 400 V',
         lab: 'Arrivée tri',
@@ -26636,6 +26962,48 @@ const BAC_CAT = [
         lab: 'Sectionneur fusibles',
         p: { In: 6 },
         d: 'Trois fusibles aM (accompagnement moteur) : ils laissent passer la pointe de démarrage et fondent sur un court-circuit. Un fusible fondu se remplace.'
+      },
+      {
+        ty: 'trf',
+        n: 'Transformateur de sécurité 230/12 V',
+        lab: 'Transfo 12 V',
+        p: { U2: 12, S: 60 },
+        d: "Transformateur TBTS : le secondaire S1-S2 n'a aucun lien avec le réseau ni avec la terre. 12 V : on peut toucher un conducteur sans danger. Une protection thermique coupe en cas de surcharge ou de court-circuit."
+      },
+      {
+        ty: 'trf',
+        n: 'Transformateur de sonnerie 230/8 V',
+        lab: 'Transfo sonnerie',
+        p: { U2: 8, S: 8 },
+        d: 'Petit transformateur modulaire pour carillon : 8 V au secondaire, quelques voltampères.'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 1,5 V (AA)',
+        lab: 'Pile 1,5 V',
+        p: { E: 1.5, r: 0.2 },
+        d: 'Source de tension continue : + et −. Sa résistance interne limite le courant de court-circuit. Une pile ne se raccorde jamais au réseau.'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 4,5 V',
+        lab: 'Pile 4,5 V',
+        p: { E: 4.5, r: 0.6 },
+        d: 'Pile plate 4,5 V (trois éléments de 1,5 V en série).'
+      },
+      {
+        ty: 'pile',
+        n: 'Pile 9 V',
+        lab: 'Pile 9 V',
+        p: { E: 9, r: 1.5 },
+        d: 'Pile 9 V (six éléments en série).'
+      },
+      {
+        ty: 'pile',
+        n: 'Batterie 12 V',
+        lab: 'Batterie 12 V',
+        p: { E: 12, r: 0.02 },
+        d: 'Batterie au plomb : résistance interne très faible, donc un court-circuit fait passer des centaines d’ampères.'
       },
       {
         ty: 'bar6',
@@ -26768,6 +27136,12 @@ const BAC_CAT = [
         d: 'Trois positions : 0 arrêt, 1 (L vers 1), 2 (L vers 2). Pour une VMC à deux vitesses.'
       },
       {
+        ty: 'prog',
+        n: 'Programmateur fil pilote',
+        lab: 'Programmateur',
+        d: "Il envoie un ordre aux radiateurs par le fil pilote (borne FP). Ici : Confort (aucun signal), Éco (230 V pleine alternance), Hors-gel et Arrêt (demi-alternances). Touche-le pour changer d'ordre."
+      },
+      {
         ty: 'rt',
         n: 'Contacts de relais thermique',
         lab: 'Contacts thermique',
@@ -26784,7 +27158,35 @@ const BAC_CAT = [
         lab: 'Lampe',
         d: 'Une lampe de 60 W sous 230 V (environ 0,26 A). Classe I : sa douille métallique se raccorde à la terre. Au-delà de sa tension, elle grille.'
       },
+      {
+        ty: 'lamp',
+        n: 'Ampoule LED 7 W',
+        lab: 'LED',
+        p: { P: 7 },
+        d: 'Ampoule LED de 7 W (environ 30 mA). Simplification : on la calcule comme une charge de 7 W.'
+      },
       { ty: 'voy', n: 'Voyant 230 V', lab: 'Voyant', d: 'Petit voyant lumineux entre X1 et X2.' },
+      {
+        ty: 'lbt',
+        n: 'Ampoule 3,5 V (lampe de poche)',
+        lab: 'Ampoule 3,5 V',
+        p: { U: 3.5, P: 0.7 },
+        d: 'Petite ampoule de 3,5 V, 0,2 A : à alimenter avec une pile. Sur une tension trop forte, elle grille.'
+      },
+      {
+        ty: 'lbt',
+        n: 'Spot halogène 12 V 20 W',
+        lab: 'Spot 12 V',
+        p: { U: 12, P: 20 },
+        d: 'Spot très basse tension : il s’alimente par un transformateur de sécurité 12 V. Branché en 230 V, il grille aussitôt.'
+      },
+      {
+        ty: 'car',
+        n: 'Carillon de sonnette 8 V',
+        lab: 'Carillon',
+        p: { U: 8, P: 4 },
+        d: 'Carillon alimenté par le transformateur de sonnerie, à travers le bouton poussoir de la porte.'
+      },
       {
         ty: 'prise',
         n: 'Prise 2P+T 16 A',
@@ -26796,6 +27198,62 @@ const BAC_CAT = [
         n: 'Chauffe-eau 3 000 W',
         lab: 'Chauffe-eau',
         d: 'Résistance de 3 000 W (environ 13 A sous 230 V) : circuit spécialisé en 2,5 mm² sur 20 A.'
+      },
+      {
+        ty: 'rad',
+        n: 'Radiateur à fil pilote 1 500 W',
+        lab: 'Radiateur',
+        p: { P: 1500, kind: 'rad' },
+        d: 'Radiateur classe II (double isolation, pas de borne de terre) : L, N et le fil pilote FP. FP non raccordé = Confort. Circuit chauffage : 1,5 mm² en 16 A jusqu’à 3 500 W, 2,5 mm² en 20 A jusqu’à 4 500 W.'
+      },
+      {
+        ty: 'rad',
+        n: 'Sèche-serviettes 500 W',
+        lab: 'Sèche-serviettes',
+        p: { P: 500, kind: 'ssv' },
+        d: 'Sèche-serviettes de salle de bain, classe II, avec fil pilote.'
+      },
+      {
+        ty: 'rec',
+        n: 'Plaque de cuisson 7 200 W',
+        lab: 'Plaque de cuisson',
+        p: { P: 7200, kind: 'plaque' },
+        d: 'Environ 31 A sous 230 V : circuit dédié en 6 mm², disjoncteur 32 A, différentiel de type A. Touche-la pour l’allumer ou l’éteindre.'
+      },
+      {
+        ty: 'rec',
+        n: 'Four 3 500 W',
+        lab: 'Four',
+        p: { P: 3500, kind: 'four' },
+        d: 'Circuit spécialisé : 2,5 mm², disjoncteur 20 A, un seul appareil sur le circuit.'
+      },
+      {
+        ty: 'rec',
+        n: 'Lave-linge 2 200 W',
+        lab: 'Lave-linge',
+        p: { P: 2200, kind: 'll' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil, différentiel de type A.'
+      },
+      {
+        ty: 'rec',
+        n: 'Lave-vaisselle 2 000 W',
+        lab: 'Lave-vaisselle',
+        p: { P: 2000, kind: 'lv' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil.'
+      },
+      {
+        ty: 'rec',
+        n: 'Sèche-linge 2 500 W',
+        lab: 'Sèche-linge',
+        p: { P: 2500, kind: 'sl' },
+        d: 'Circuit spécialisé : 2,5 mm², 20 A, un seul appareil.'
+      },
+      {
+        ty: 'rec',
+        n: 'Congélateur 200 W',
+        lab: 'Congélateur',
+        p: { P: 200, kind: 'cong' },
+        d: 'Circuit spécialisé conseillé : 2,5 mm², 20 A, un seul appareil.'
       },
       {
         ty: 'vmc',
@@ -26865,17 +27323,34 @@ const BAC_CAT = [
 ];
 const BAC_ITEMS = BAC_CAT.flatMap(g => g.items);
 const bacItem = d =>
-  BAC_ITEMS.find(x => x.ty === d.ty && (!x.p || !x.p.kind || (d.p || {}).kind === x.p.kind)) || {
+  BAC_ITEMS.find(
+    x =>
+      x.ty === d.ty &&
+      (!x.p || !x.p.kind || (d.p || {}).kind === x.p.kind) &&
+      (!x.p || x.p.E == null || (d.p || {}).E === x.p.E) &&
+      (!x.p || x.p.U == null || (d.p || {}).U === x.p.U) &&
+      (!x.p || x.p.U2 == null || (d.p || {}).U2 === x.p.U2) &&
+      (!x.p || x.p.P == null || x.ty !== 'lamp' || (d.p || {}).P === x.p.P)
+  ) ||
+  BAC_ITEMS.find(x => x.ty === d.ty && !(x.p && x.p.P && x.ty === 'lamp')) || {
     n: d.ty,
     d: ''
   };
 
 // ---------- câbles ----------
-// nom d'une couleur de fil, en minuscule initiale (« phase (L1) », « neutre »…)
-const bacFilN = c => {
-  const n = (FILS.find(f => f.k === c) || FILS[0]).n;
-  return n[0].toLowerCase() + n.slice(1);
+// nom de la couleur d'un fil (« marron », « bleu »…), parlant aussi en très basse tension
+// nombre entier avec séparateur de milliers (« 3 000 »)
+const bacNb = x => Math.round(x).toLocaleString('fr-FR');
+const BAC_COLN = {
+  L: 'marron',
+  L2: 'noir',
+  L3: 'gris',
+  R: 'orange',
+  C: 'rouge',
+  N: 'bleu',
+  PE: 'vert-jaune'
 };
+const bacFilN = c => BAC_COLN[c] || 'marron';
 const BAC_SECTIONS = [1.5, 2.5, 4, 6, 10];
 // NF C 15-100 : calibre maximal du disjoncteur selon la section (cuivre, logement)
 const BAC_INMAX = { 1.5: 16, 2.5: 20, 4: 25, 6: 32, 10: 50 };
@@ -26905,6 +27380,39 @@ const BAC_ENDS = {
     s: "Bout coupé à la pince : l'âme en cuivre affleure. Il faut le dénuder avant de le raccorder."
   }
 };
+
+// ---------- circuits du logement (NF C 15-100, tableau du cours) ----------
+// kind → { n : nom, In : disjoncteur, s : section, seul : circuit dédié à un seul appareil }
+const BAC_SPEC = {
+  plaque: { n: 'plaque de cuisson', In: 32, s: 6, seul: true },
+  four: { n: 'four', In: 20, s: 2.5, seul: true },
+  ll: { n: 'lave-linge', In: 20, s: 2.5, seul: true },
+  lv: { n: 'lave-vaisselle', In: 20, s: 2.5, seul: true },
+  sl: { n: 'sèche-linge', In: 20, s: 2.5, seul: true },
+  cong: { n: 'congélateur', In: 20, s: 2.5, seul: true },
+  ce: { n: 'chauffe-eau', In: 20, s: 2.5, seul: true },
+  ve: { n: 'borne de recharge 7,4 kW', In: 32, s: 6, seul: true },
+  vmc: { n: 'VMC', In: 2, s: 1.5, seul: true }
+};
+const BAC_MEMO = [
+  ['Éclairage', '1,5 mm²', '16 A (ou 10 A)', '8 points lumineux max'],
+  ['Prises 16 A', '1,5 mm²', '16 A', '8 prises max'],
+  ['Prises 16 A', '2,5 mm²', '20 A', '12 prises max'],
+  ['Prises cuisine', '2,5 mm²', '20 A', 'circuit dédié, 6 prises max'],
+  ['Lave-linge, lave-vaisselle, four, sèche-linge, congélateur', '2,5 mm²', '20 A', '1 appareil par circuit'],
+  ['Plaque de cuisson (mono)', '6 mm²', '32 A', 'circuit dédié'],
+  ['Chauffe-eau', '2,5 mm²', '20 A', 'circuit dédié'],
+  ['Chauffage électrique', '1,5 mm² / 2,5 mm²', '16 A / 20 A', '3 500 W / 4 500 W par circuit'],
+  ['Volets roulants', '1,5 mm²', '16 A', 'au moins 1 circuit dédié'],
+  ['VMC', '1,5 mm²', '2 A', 'circuit dédié'],
+  ['Borne de recharge 7,4 kW', '6 mm²', '32 A', 'circuit dédié'],
+  [
+    'Tous les circuits',
+    '—',
+    '—',
+    'différentiel 30 mA ; au moins 2 ID, dont un de type A ; 8 circuits max par ID'
+  ]
+];
 
 // ---------- appareils branchables sur une prise ----------
 const BAC_APPS = ['rien', 'lampe', 'chargeur', 'aspi', 'radiateur', 'bouilloire', 'voiture', 'fuite', 'cc'];
@@ -27185,6 +27693,232 @@ const BAC_EXP = [
     ]
   },
   {
+    id: 'prises',
+    t: 'Combien de prises ?',
+    d: 'Un circuit de prises 16 A en 1,5 mm² : jusqu’où peut-on aller ?',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
+      ['P1', 'prise', 'Prise 1', 20, 240],
+      ['P2', 'prise', 'Prise 2', 190, 240],
+      ['P3', 'prise', 'Prise 3', 360, 240],
+      ['P4', 'prise', 'Prise 4', 530, 240],
+      ['P5', 'prise', 'Prise 5', 20, 420],
+      ['P6', 'prise', 'Prise 6', 190, 420],
+      ['P7', 'prise', 'Prise 7', 360, 420],
+      ['P8', 'prise', 'Prise 8', 530, 420]
+    ],
+    w: [
+      ['Q.L', 'P1.L', 'L'],
+      ['Q.N', 'P1.N', 'N'],
+      ['Q.PE', 'P1.PE', 'PE'],
+      ['P1.L', 'P2.L', 'L'],
+      ['P1.N', 'P2.N', 'N'],
+      ['P1.PE', 'P2.PE', 'PE'],
+      ['P2.L', 'P3.L', 'L'],
+      ['P2.N', 'P3.N', 'N'],
+      ['P2.PE', 'P3.PE', 'PE'],
+      ['P3.L', 'P4.L', 'L'],
+      ['P3.N', 'P4.N', 'N'],
+      ['P3.PE', 'P4.PE', 'PE'],
+      ['P4.L', 'P5.L', 'L'],
+      ['P4.N', 'P5.N', 'N'],
+      ['P4.PE', 'P5.PE', 'PE'],
+      ['P5.L', 'P6.L', 'L'],
+      ['P5.N', 'P6.N', 'N'],
+      ['P5.PE', 'P6.PE', 'PE'],
+      ['P6.L', 'P7.L', 'L'],
+      ['P6.N', 'P7.N', 'N'],
+      ['P6.PE', 'P7.PE', 'PE'],
+      ['P7.L', 'P8.L', 'L'],
+      ['P7.N', 'P8.N', 'N'],
+      ['P7.PE', 'P8.PE', 'PE']
+    ],
+    obs: [
+      'Touche ✓ (Analyser) : 8 prises en 16 A / 1,5 mm², c’est le maximum autorisé.',
+      'Ouvre la fiche de la prise 8 (roue dentée) et touche « Repiquer une prise » : l’analyse signale la 9ᵉ.',
+      'Passe le disjoncteur en 20 A : l’analyse exige alors du 2,5 mm² (fiche de chaque fil). En 20 A / 2,5 mm², on va jusqu’à 12 prises.',
+      'Branche des appareils sur plusieurs prises et regarde le courant dans le premier fil : c’est lui qui transporte tout.'
+    ]
+  },
+  {
+    id: 'plaque',
+    t: 'Plaque de cuisson',
+    d: '7 200 W sur un circuit de prises : que se passe-t-il ?',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 20 A', 20, 20, { In: 20, idg: 'ID1' }],
+      ['K', 'rec', 'Plaque de cuisson', 40, 240, { P: 7200, kind: 'plaque' }]
+    ],
+    w: [
+      ['Q.L', 'K.L', 'L', 2.5],
+      ['Q.N', 'K.N', 'N', 2.5],
+      ['Q.PE', 'K.PE', 'PE', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : la plaque tire environ 31 A. Le disjoncteur 20 A finit par déclencher (surcharge).',
+      'Passe le disjoncteur en 32 A : il tient, mais les fils de 2,5 mm² dépassent les 20 A prévus pour leur section et rougissent.',
+      'Passe les trois fils en 6 mm² (fiche du fil) : c’est le circuit réglementaire, 32 A / 6 mm², circuit dédié.',
+      'Touche ✓ : l’analyse vérifie le calibre, la section et qu’aucun autre appareil ne partage ce circuit.'
+    ]
+  },
+  {
+    id: 'vmc',
+    t: 'VMC 2 vitesses',
+    d: 'Disjoncteur 2 A et commande de grande vitesse en cuisine.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur VMC 2 A', 20, 20, { In: 2, idg: 'ID1' }],
+      ['S', 'vv', 'Commande cuisine', 20, 240],
+      ['V', 'vmc', 'VMC', 200, 240]
+    ],
+    w: [
+      ['Q.L', 'S.C', 'L'],
+      ['S.1', 'V.V1', 'R'],
+      ['S.2', 'V.V2', 'R'],
+      ['V.N', 'Q.N', 'N'],
+      ['V.PE', 'Q.PE', 'PE']
+    ],
+    obs: [
+      'Mets sous tension : la VMC tourne en petite vitesse (V1), en permanence.',
+      'Touche la commande cuisine : grande vitesse (V2). Une seule vitesse à la fois grâce au va-et-vient.',
+      'Relie V1 et V2 ensemble avec un fil : les deux bobinages sont alimentés en même temps, c’est ce qu’il ne faut jamais faire.',
+      'Circuit VMC : disjoncteur 2 A, 1,5 mm², circuit dédié.'
+    ]
+  },
+  {
+    id: 'filpilote',
+    t: 'Radiateurs et fil pilote',
+    d: 'Deux radiateurs commandés par un programmateur.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur chauffage 20 A', 20, 20, { In: 20, idg: 'ID1' }],
+      ['PG', 'prog', 'Programmateur', 220, 20],
+      ['R1', 'rad', 'Radiateur séjour', 20, 260, { P: 1500, kind: 'rad' }],
+      ['R2', 'rad', 'Radiateur chambre', 200, 260, { P: 1500, kind: 'rad' }]
+    ],
+    w: [
+      ['Q.L', 'R1.L', 'L', 2.5],
+      ['Q.N', 'R1.N', 'N', 2.5],
+      ['R1.L', 'R2.L', 'L', 2.5],
+      ['R1.N', 'R2.N', 'N', 2.5],
+      ['Q.L', 'PG.L', 'L', 2.5],
+      ['Q.N', 'PG.N', 'N', 2.5],
+      ['PG.FP', 'R1.FP', 'L2', 2.5],
+      ['R1.FP', 'R2.FP', 'L2', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : ordre Confort, les deux radiateurs chauffent (environ 6,5 A chacun).',
+      'Touche le programmateur : Éco (230 V sur le fil pilote), puis Hors-gel et Arrêt. Regarde les radiateurs et le journal.',
+      'Débranche le fil pilote d’un radiateur : sans signal, il repasse en Confort.',
+      'Radiateurs classe II : pas de borne de terre. Circuit chauffage 20 A / 2,5 mm² jusqu’à 4 500 W : repique des radiateurs et lance ✓.'
+    ]
+  },
+  {
+    id: 'tableau',
+    t: 'Mini tableau électrique',
+    d: 'AGCP, interrupteur différentiel, deux disjoncteurs divisionnaires.',
+    dev: [
+      ['A', 'src', 'AGCP 500 mA', 20, 20, { In: 45, idg: 'AGCP', idS: 0.5, kind: 'agcp' }],
+      ['I', 'id2', 'ID 30 mA', 40, 230, { IdS: 0.03, In: 40, type: 'AC' }],
+      ['D1', 'dj', 'Éclairage 16 A', 20, 430, { In: 16 }],
+      ['D2', 'dj', 'Prises 20 A', 190, 430, { In: 20 }],
+      ['S', 'sw', 'Interrupteur', 20, 650],
+      ['E', 'lamp', 'Lampe', 170, 650],
+      ['P', 'prise', 'Prise', 330, 650]
+    ],
+    w: [
+      ['A.L', 'I.1', 'L', 10],
+      ['A.N', 'I.3', 'N', 10],
+      ['I.2', 'D1.1', 'L', 10],
+      ['I.4', 'D1.3', 'N', 10],
+      ['I.2', 'D2.1', 'L', 10],
+      ['I.4', 'D2.3', 'N', 10],
+      ['D1.2', 'S.L', 'L'],
+      ['S.1', 'E.L', 'R'],
+      ['D1.4', 'E.N', 'N'],
+      ['A.PE', 'E.PE', 'PE'],
+      ['D2.2', 'P.L', 'L', 2.5],
+      ['D2.4', 'P.N', 'N', 2.5],
+      ['A.PE', 'P.PE', 'PE', 2.5]
+    ],
+    obs: [
+      'Enclenche l’AGCP (touche-le) : l’ID et les deux disjoncteurs sont déjà fermés. Allume la lampe.',
+      'Branche « Lave-linge avec défaut d’isolement » sur la prise : l’ID 30 mA déclenche, l’AGCP 500 mA (retardé) reste fermé.',
+      'Branche la rallonge écrasée : c’est le disjoncteur 20 A des prises qui coupe, l’éclairage reste allumé (sélectivité).',
+      'Touche ✓ : la fiche de chaque circuit, et la règle de l’aval pour l’ID.'
+    ]
+  },
+  {
+    id: 'sonnette',
+    t: 'Sonnette',
+    d: 'Transformateur 8 V, bouton poussoir, carillon.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 2 A', 20, 20, { In: 2, idg: 'ID1' }],
+      ['T', 'trf', 'Transfo sonnerie', 200, 20, { U2: 8, S: 8 }],
+      ['BP', 'bp', 'Bouton de porte', 60, 260],
+      ['C', 'car', 'Carillon', 240, 260, { U: 8, P: 4 }]
+    ],
+    w: [
+      ['Q.L', 'T.L', 'L'],
+      ['Q.N', 'T.N', 'N'],
+      ['T.S1', 'BP.1', 'R'],
+      ['BP.2', 'C.1', 'R'],
+      ['C.2', 'T.S2', 'R']
+    ],
+    obs: [
+      'Mets sous tension et maintiens le bouton de porte : ding dong.',
+      'Mesure entre S1 et S2 : environ 8 V, bien en dessous de 50 V (TBTS).',
+      'Outil Toucher sur S1 : le secondaire n’est relié ni au réseau ni à la terre, aucun courant ne te traverse.',
+      'Relie le carillon directement au 230 V (déplace ses fils) : il grille.'
+    ]
+  },
+  {
+    id: 'spots',
+    t: 'Spots 12 V',
+    d: 'Un transformateur 60 VA et des spots halogènes de 20 W.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
+      ['T', 'trf', 'Transfo 12 V 60 VA', 200, 20, { U2: 12, S: 60 }],
+      ['S1', 'lbt', 'Spot 1', 20, 260, { U: 12, P: 20 }],
+      ['S2', 'lbt', 'Spot 2', 170, 260, { U: 12, P: 20 }],
+      ['S3', 'lbt', 'Spot 3', 320, 260, { U: 12, P: 20 }]
+    ],
+    w: [
+      ['Q.L', 'T.L', 'L'],
+      ['Q.N', 'T.N', 'N'],
+      ['T.S1', 'S1.1', 'R', 2.5],
+      ['T.S2', 'S1.2', 'R', 2.5],
+      ['S1.1', 'S2.1', 'R', 2.5],
+      ['S1.2', 'S2.2', 'R', 2.5],
+      ['S2.1', 'S3.1', 'R', 2.5],
+      ['S2.2', 'S3.2', 'R', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : 3 × 20 W = 60 W, le transformateur est à sa puissance nominale (5 A au secondaire).',
+      'Repique un 4ᵉ spot (fiche d’un spot) : 80 W pour 60 VA, la protection thermique du transformateur coupe au bout de quelques secondes.',
+      'En très basse tension, le courant est fort : 5 A pour 60 W. Regarde la chute de tension dans les fils fins ou longs.',
+      'Branche un spot 12 V directement en 230 V : il grille aussitôt.'
+    ]
+  },
+  {
+    id: 'pile',
+    t: 'Pile et ampoule',
+    d: 'Le circuit le plus simple : une pile, un interrupteur, une ampoule.',
+    dev: [
+      ['B', 'pile', 'Pile 4,5 V', 20, 20, { E: 4.5, r: 0.6 }],
+      ['S', 'sw', 'Interrupteur', 20, 230],
+      ['L1', 'lbt', 'Ampoule 3,5 V', 200, 230, { U: 3.5, P: 0.7 }]
+    ],
+    w: [
+      ['B.+', 'S.L', 'C'],
+      ['S.1', 'L1.1', 'C'],
+      ['L1.2', 'B.-', 'L2']
+    ],
+    obs: [
+      'Ferme l’interrupteur : l’ampoule s’allume. Mesure la tension de la pile à vide puis en charge : elle baisse (résistance interne).',
+      'Ajoute une seconde ampoule 3,5 V en série (bouton +, puis câble) : chacune brille moins. En parallèle : chacune brille normalement, la pile débite plus.',
+      'Relie + et − avec un fil : court-circuit de la pile.',
+      'Remplace la pile par une 9 V : l’ampoule de 3,5 V grille.'
+    ]
+  },
+  {
     id: 'vv',
     t: 'Va-et-vient à câbler',
     d: 'Tout le matériel est posé : à toi de câbler.',
@@ -27265,6 +27999,18 @@ const BAC_EXP = [
       'Coupe le disjoncteur : l’onduleur s’arrête aussitôt. Sinon, un technicien travaillant sur le réseau serait en danger.'
     ]
   }
+];
+
+// classement des expériences dans le menu
+const BAC_EXP_G = [
+  ['Les bases', ['allumage', 'pile', 'vv', 'telerupteur', 'reparer']],
+  [
+    'Protections et dangers',
+    ['cc', 'surcharge', 'defaut', 'sansterre', 'sansdiff', 'neutre', 'longueur', 'serrage', 'calibre']
+  ],
+  ['Circuits du logement', ['tableau', 'prises', 'plaque', 'filpilote', 'vmc']],
+  ['Très basse tension', ['sonnette', 'spots']],
+  ['Moteurs et énergie', ['etoile', 'pv']]
 ];
 
 // ─── src/40-ateliers/34d_bac_rendu.js ───
@@ -27362,7 +28108,7 @@ function bacDevVis(d, g, sim) {
       );
       const pw = sim && d.ty === 'src' ? sim.srcP(d.id) : 0;
       line = !sim
-        ? `${d.ty === 'src3' ? '400 V' : '230 V'} · C${p.In || 16} · ${noId ? 'sans différentiel' : '30 mA'}`
+        ? `${d.ty === 'src3' ? '400 V' : '230 V'} · C${p.In || 16} · ${noId ? 'sans différentiel' : Math.round((p.idS || 0.03) * 1000) + ' mA'}`
         : trip
           ? `DÉCLENCHÉ (${trip === 'cc' ? 'court-circuit' : 'surcharge'}) · touche`
           : idt
@@ -27471,7 +28217,7 @@ function bacDevVis(d, g, sim) {
       line = burnt
         ? 'GRILLÉE · touche pour la changer'
         : lit
-          ? `${Math.round(U('L', 'N'))} V · ${Math.round(Math.min(1, b) * 100)} % · ${Math.round(U('L', 'N') ** 2 / 881.7)} W`
+          ? `${Math.round(U('L', 'N'))} V · ${Math.round(Math.min(1, b) * 100)} % · ${Math.round(U('L', 'N') ** 2 / ((NET.E * NET.E) / (p.P || 60)))} W`
           : 'éteinte';
       break;
     }
@@ -27664,6 +28410,137 @@ function bacDevVis(d, g, sim) {
       line = pe ? 'toutes les terres ici' : 'bornes reliées entre elles';
       break;
     }
+    case 'id2': {
+      const on = !!st,
+        trip = S && S.trip[d.id];
+      v = bacDin(
+        cx - 18,
+        cy - 27,
+        36,
+        54,
+        `${bacLever(18, 22, on, !!trip)}<rect x="12" y="41" width="12" height="7" rx="2" fill="#fdd835" stroke="#999"/><text x="18" y="47" text-anchor="middle" class="bmini">T</text><text x="18" y="7" text-anchor="middle" class="bmini">${Math.round((p.IdS || 0.03) * 1000)}mA ${p.type || 'AC'}</text>`
+      );
+      const res = sim
+        ? cabs(cadd(sim.R.cur['idp:' + d.id + ':L'] || C0, sim.R.cur['idp:' + d.id + ':N'] || C0))
+        : 0;
+      line = trip
+        ? 'DÉCLENCHÉ · touche : réarmer'
+        : on
+          ? `fermé · fuite ${res < 0.001 ? '0' : Math.round(res * 1000)} mA`
+          : 'ouvert';
+      break;
+    }
+    case 'rec': {
+      const on = sim ? sim.lit(d.id) : false,
+        k = p.kind,
+        hot = on ? '#ff5722' : '#546e7a',
+        I = sim ? sim.cur('rec:' + d.id) : 0;
+      if (k === 'plaque')
+        v = `<rect x="${cx - 26}" y="${cy - 24}" width="52" height="48" rx="5" fill="#212121" stroke="#9e9e9e"/>${[
+          [-12, -10, 8],
+          [12, -10, 6],
+          [-12, 11, 6],
+          [12, 11, 8]
+        ]
+          .map(
+            ([x, y, r]) =>
+              `<circle cx="${cx + x}" cy="${cy + y}" r="${r}" fill="none" stroke="${hot}" stroke-width="2"/>`
+          )
+          .join('')}`;
+      else if (k === 'four')
+        v = `<rect x="${cx - 24}" y="${cy - 24}" width="48" height="48" rx="5" fill="#eceff1" stroke="#78909c"/><rect x="${cx - 18}" y="${cy - 12}" width="36" height="28" rx="3" fill="${on ? '#ffab40' : '#37474f'}"/><path d="M${cx - 14} ${cy - 18}h28" stroke="#78909c" stroke-width="3"/>`;
+      else if (k === 'cong')
+        v = `<rect x="${cx - 18}" y="${cy - 28}" width="36" height="56" rx="5" fill="#fafafa" stroke="#78909c"/><path d="M${cx - 18} ${cy - 6}h36M${cx + 12} ${cy - 22}v10M${cx + 12} ${cy}v14" stroke="#90a4ae" stroke-width="2"/><path d="M${cx - 6} ${cy - 18}l6 6m0-6l-6 6" stroke="${on ? '#29b6f6' : '#b0bec5'}" stroke-width="2"/>`;
+      else
+        v = `<rect x="${cx - 24}" y="${cy - 26}" width="48" height="52" rx="5" fill="#fafafa" stroke="#78909c"/><path d="M${cx - 24} ${cy - 15}h48" stroke="#b0bec5"/>${k === 'lv' ? `<path d="M${cx - 16} ${cy - 6}h32M${cx - 16} ${cy + 4}h32M${cx - 16} ${cy + 14}h32" stroke="${on ? '#4fc3f7' : '#b0bec5'}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy + 6}" r="13" fill="${on ? '#90caf9' : '#cfd8dc'}" stroke="#607d8b" stroke-width="2"${on ? ' class="spin"' : ''}/><path d="M${cx - 6} ${cy + 6}h12" stroke="#607d8b" stroke-width="2"${on ? ' class="spin"' : ''}/>`}`;
+      line =
+        S && S.burnt[d.id]
+          ? 'hors service'
+          : !st
+            ? 'arrêté · touche : marche'
+            : on
+              ? `en marche · ${fr(I, 1)} A · ${Math.round(sim.V(d.id + '.L', d.id + '.N') * I)} W`
+              : 'pas de tension';
+      break;
+    }
+    case 'rad': {
+      const on = sim ? sim.lit(d.id) : false,
+        o = (S && S.fp[d.id]) || 'confort',
+        ssv = p.kind === 'ssv';
+      v = ssv
+        ? `<rect x="${cx - 18}" y="${cy - 26}" width="36" height="52" rx="4" fill="none" stroke="${on ? '#ff7043' : '#90a4ae'}" stroke-width="3"/>${[-16, -6, 4, 14].map(y => `<path d="M${cx - 18} ${cy + y}h36" stroke="${on ? '#ff7043' : '#90a4ae'}" stroke-width="3"/>`).join('')}`
+        : `<rect x="${cx - 30}" y="${cy - 20}" width="60" height="40" rx="5" fill="${on ? '#ffccbc' : '#eceff1'}" stroke="#78909c"/>${[-20, -10, 0, 10, 20].map(x => `<path d="M${cx + x} ${cy - 15}v30" stroke="${on ? '#ff7043' : '#b0bec5'}" stroke-width="3"/>`).join('')}`;
+      if (on)
+        v += `<path class="heatw" d="M${cx - 12} ${cy - 26}q3-4 0-8M${cx} ${cy - 26}q3-4 0-8M${cx + 12} ${cy - 26}q3-4 0-8" fill="none" stroke="#ff7043" stroke-width="1.6"/>`;
+      line = !st
+        ? 'thermostat satisfait'
+        : `${FP_N[o]}${on ? ' · ' + fr(sim.cur('rad:' + d.id), 1) + ' A' : sim && sim.V(d.id + '.L', d.id + '.N') > 150 ? ' · ne chauffe pas' : ''}`;
+      break;
+    }
+    case 'prog': {
+      const o = FP_ORD[st || 0];
+      v = bacDin(
+        cx - 22,
+        cy - 27,
+        44,
+        54,
+        `<rect x="5" y="9" width="34" height="16" rx="2" fill="#263238"/><text x="22" y="21" text-anchor="middle" class="bmini" style="fill:#7cfc00">${FP_N[o].toUpperCase()}</text><circle cx="22" cy="40" r="6" fill="#90a4ae"/>`
+      );
+      line = `ordre ${FP_N[o]} · touche : changer`;
+      break;
+    }
+    case 'pile': {
+      const E = p.E || 4.5,
+        dead = S && S.burnt[d.id];
+      if (E >= 12)
+        v = `<rect x="${cx - 26}" y="${cy - 18}" width="52" height="38" rx="4" fill="#37474f"/><rect x="${cx - 20}" y="${cy - 24}" width="10" height="6" fill="#e53935"/><rect x="${cx + 10}" y="${cy - 24}" width="10" height="6" fill="#263238"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">12 V</text>`;
+      else if (E >= 9)
+        v = `<rect x="${cx - 14}" y="${cy - 22}" width="28" height="44" rx="4" fill="#1e88e5"/><rect x="${cx - 10}" y="${cy - 27}" width="8" height="5" fill="#bdbdbd"/><rect x="${cx + 2}" y="${cy - 27}" width="8" height="5" fill="#bdbdbd"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">9 V</text>`;
+      else
+        v = `<rect x="${cx - 30}" y="${cy - 11}" width="56" height="22" rx="5" fill="${E > 2 ? '#ff7043' : '#455a64'}"/><rect x="${cx + 26}" y="${cy - 5}" width="5" height="10" rx="1" fill="#bdbdbd"/><text x="${cx - 2}" y="${cy + 4}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">${fr(E, 1)} V</text>`;
+      if (dead)
+        v += `<path d="M${cx - 18} ${cy - 18}l36 36M${cx + 18} ${cy - 18}l-36 36" stroke="#e53935" stroke-width="4"/>`;
+      const Iext = sim && !dead ? Math.max(0, (E - sim.V(d.id + '.+', d.id + '.-')) / (p.r || 0.5)) : 0;
+      line = dead
+        ? 'DÉTRUITE'
+        : `${fr(E, 1)} V continu${Iext > 0.005 ? ' · débite ' + fr(Iext, Iext < 10 ? 2 : 0) + ' A' : ''}`;
+      break;
+    }
+    case 'lbt': {
+      const burnt = S && S.burnt[d.id],
+        b = sim ? Math.min(1.2, sim.bright(d.id)) : 0,
+        lit = b > 0.02;
+      v = `${lit ? `<circle cx="${cx}" cy="${cy - 4}" r="${14 + b * 20}" fill="url(#bglow)" opacity="${0.3 + 0.6 * Math.min(1, b)}"/>` : ''}<circle cx="${cx}" cy="${cy - 4}" r="11" fill="${burnt ? '#616161' : lit ? `rgba(255,214,0,${0.35 + 0.65 * Math.min(1, b)})` : '#eef3f8'}" stroke="#7a8595" stroke-width="1.5"/><path d="M${cx - 4} ${cy - 2}l2-5 2 4 2-4 2 5" fill="none" stroke="${lit ? '#ff6f00' : '#9e9e9e'}" stroke-width="1.3"/><rect x="${cx - 6}" y="${cy + 6}" width="12" height="9" rx="2" fill="#a0a6ad"/>`;
+      line = burnt
+        ? 'GRILLÉE'
+        : lit
+          ? `${fr(sim.V(d.id + '.1', d.id + '.2'), 1)} V · ${Math.round(Math.min(1, b) * 100)} %`
+          : `éteinte · prévue pour ${fr(p.U || 12, 1)} V`;
+      break;
+    }
+    case 'car': {
+      const on = sim ? sim.lit(d.id) : false;
+      v = `<rect x="${cx - 22}" y="${cy - 20}" width="44" height="40" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="8" fill="${on ? '#ffd54f' : '#cfd8dc'}"/>${on ? `<path class="heatw" d="M${cx - 28} ${cy - 8}q-5 8 0 16M${cx + 28} ${cy - 8}q5 8 0 16" fill="none" stroke="#ff9800" stroke-width="2"/>` : ''}`;
+      line = S && S.burnt[d.id] ? 'hors service' : on ? 'DING DONG' : 'silencieux';
+      break;
+    }
+    case 'trf': {
+      const T = (S && S.trf[d.id]) || {},
+        cut = S && S.burnt[d.id];
+      v = bacDin(
+        cx - 26,
+        cy - 27,
+        52,
+        54,
+        `<path d="M14 12v30M38 12v30" stroke="#90a4ae"/>${[0, 1, 2, 3].map(k => `<path d="M14 ${14 + k * 7}a4 3.5 0 0 1 0 7M38 ${14 + k * 7}a4 3.5 0 0 0 0 7" fill="none" stroke="${BAC_COL.cu}" stroke-width="2"/>`).join('')}<text x="26" y="50" text-anchor="middle" class="bmini">230/${p.U2 || 12} V</text>`
+      );
+      line = cut
+        ? 'PROTECTION THERMIQUE · touche'
+        : sim && T.E2
+          ? `${fr(cabs(T.E2), 1)} V à vide · ${fr(T.Io || 0, 2)} A / ${fr((p.S || 60) / (p.U2 || 12), 1)} A`
+          : `${p.S || 60} VA · sans tension`;
+      break;
+    }
     case 'gtbo':
       line = 'module GTB';
       break;
@@ -27807,9 +28684,8 @@ function bacSim(B, prev) {
     if (bacWireOpen(w)) wireOpen.add(i);
     wireR[i] = bacWireR(w);
   });
-  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true });
-  sim.li = sim.log.length;
-  sim.adopt(prev || null);
+  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true, prev: prev || null });
+  sim.li = 0;
   return sim;
 }
 const bacAnyOn = sim =>
@@ -27822,7 +28698,8 @@ function bacSnap(sim, B) {
   const o = {};
   if (!sim) return o;
   for (const d of B.devs) {
-    if (['lamp', 'voy', 'ce'].includes(d.ty)) o[d.id] = sim.lit(d.id) ? 'on' : 'off';
+    if (['lamp', 'voy', 'ce', 'rec', 'rad', 'lbt', 'car'].includes(d.ty))
+      o[d.id] = sim.lit(d.id) ? 'on' : 'off';
     else if (d.ty === 'prise') o[d.id] = sim.lit(d.id) ? 'on' : 'off';
     else if (['vmc', 'mvol', 'm3', 'm3b'].includes(d.ty)) o[d.id] = 'm' + sim.motor(d.id);
     else if (d.ty === 've') o[d.id] = sim.charging(d.id) ? 'on' : 'off';
@@ -27846,7 +28723,16 @@ function bacSnapDiff(sim, B, a, b) {
       out.push(
         v === 'on' ? `${d.lab} est alimentée (${U(['L', 'N'])} V).` : `${d.lab} n'est plus alimentée.`
       );
-    else if (d.ty === 'voy') out.push(`${d.lab} ${v === 'on' ? "s'allume" : "s'éteint"}.`);
+    else if (d.ty === 'voy' || d.ty === 'lbt') out.push(`${d.lab} ${v === 'on' ? "s'allume" : "s'éteint"}.`);
+    else if (d.ty === 'rec')
+      out.push(
+        v === 'on' ? `${d.lab} fonctionne : ${fr(sim.cur('rec:' + d.id), 1)} A.` : `${d.lab} s'arrête.`
+      );
+    else if (d.ty === 'rad')
+      out.push(
+        v === 'on' ? `${d.lab} chauffe : ${fr(sim.cur('rad:' + d.id), 1)} A.` : `${d.lab} ne chauffe plus.`
+      );
+    else if (d.ty === 'car') out.push(v === 'on' ? `${d.lab} : ding dong !` : `${d.lab} se tait.`);
     else if (d.ty === 'ce')
       out.push(
         v === 'on' ? `${d.lab} chauffe : ${fr(sim.cur('ce:' + d.id), 1)} A.` : `${d.lab} ne chauffe plus.`
@@ -27858,10 +28744,27 @@ function bacSnapDiff(sim, B, a, b) {
         `${d.lab} : bobine ${v === 'c1' ? 'alimentée, les contacts basculent' : 'au repos, les contacts reviennent'}.`
       );
     else if (v[0] === 'm') {
-      const m = +v.slice(1);
-      out.push(
-        `${d.lab} : ${m === 0 ? "s'arrête" : m === 1 ? (d.ty === 'mvol' ? 'monte' : 'tourne') : m === -1 ? (d.ty === 'mvol' ? 'descend' : "tourne dans l'autre sens") : d.ty === 'm3' || d.ty === 'm3b' ? 'ronfle sans démarrer (une phase manque)' : 'les deux bobinages sont alimentés en même temps !'}.`
-      );
+      const m = +v.slice(1),
+        T = {
+          vmc: {
+            0: "s'arrête",
+            1: 'petite vitesse',
+            2: 'grande vitesse',
+            3: 'les deux bobinages sont alimentés en même temps, danger pour le moteur'
+          },
+          mvol: {
+            0: "s'arrête",
+            1: 'monte',
+            '-1': 'descend',
+            2: 'les deux sens sont alimentés en même temps, danger pour le moteur'
+          }
+        }[d.ty] || {
+          0: "s'arrête",
+          1: 'tourne',
+          '-1': "tourne dans l'autre sens",
+          3: 'ronfle sans démarrer : une phase manque'
+        };
+      out.push(`${d.lab} : ${T[m] || 'change de régime'}.`);
     }
   }
   return out;
@@ -27894,6 +28797,198 @@ function bacWhy(sim, B, d) {
   return `${pair[0]} à ${n(VL)}, ${pair[1]} à ${n(VN)} de la terre, ${n(U)} entre les deux : il manque un conducteur pour fermer le circuit.`;
 }
 
+// ---------- circuits : ce que protège chaque disjoncteur ----------
+// Un circuit part d'une protection (arrivée ou disjoncteur divisionnaire) et suit les conducteurs actifs
+// (pas la terre) jusqu'aux appareils, sans franchir une autre protection.
+const BAC_PROT = ['src', 'src3', 'dj'];
+function bacCircuits(B) {
+  const devOf = id => B.devs.find(d => d.id === id),
+    wiresAt = (d, k) =>
+      B.wires.filter(w => !bacWireOpen(w) && ((w.a.d === d && w.a.k === k) || (w.b.d === d && w.b.k === k))),
+    other = (w, d, k) => (w.a.d === d && w.a.k === k ? w.b : w.a),
+    out = [];
+  for (const P of B.devs.filter(d => BAC_PROT.includes(d.ty))) {
+    const In = (P.p || {}).In || 16,
+      starts = P.ty === 'dj' ? ['2', '4'] : P.ty === 'src3' ? ['L1', 'L2', 'L3', 'N'] : ['L', 'N'],
+      seen = new Set([P.id]),
+      wset = new Set(),
+      kids = new Set(),
+      q = starts.map(k => [P.id, k]);
+    while (q.length) {
+      const [d, k] = q.shift();
+      for (const w of wiresAt(d, k)) {
+        if (w.c === 'PE') continue;
+        wset.add(w);
+        const o = other(w, d, k);
+        if (!o.d || seen.has(o.d)) continue;
+        const od = devOf(o.d);
+        if (!od) continue;
+        if (BAC_PROT.includes(od.ty)) {
+          kids.add(od.id);
+          continue;
+        }
+        seen.add(od.id);
+        for (const t of termsOf(od)) if (t.k !== 'PE') q.push([od.id, t.k]);
+      }
+    }
+    seen.delete(P.id);
+    const devs = [...seen].map(devOf).filter(Boolean),
+      loads = devs.filter(
+        d =>
+          ![
+            'wago',
+            'wago2',
+            'wago3',
+            'wago5',
+            'bar6',
+            'id2',
+            'sw',
+            'sw2',
+            'vv',
+            'perm',
+            'bp',
+            'bpnc',
+            'tl',
+            'minu',
+            'det',
+            'km',
+            'kmi',
+            'cjn',
+            'linky',
+            'inv',
+            'com3',
+            'prog',
+            'rt'
+          ].includes(d.ty)
+      ),
+      ws = [...wset],
+      minS = ws.length ? Math.min(...ws.map(w => w.s)) : null,
+      cnt = ty => devs.filter(d => d.ty === ty).length,
+      np = cnt('prise'),
+      nl = cnt('lamp'),
+      radP = devs.filter(d => d.ty === 'rad').reduce((a, d) => a + ((d.p || {}).P || 1000), 0),
+      specs = loads
+        .map(d => ({
+          d,
+          k: d.ty === 'rec' ? (d.p || {}).kind : ['ce', 've', 'vmc'].includes(d.ty) ? d.ty : null
+        }))
+        .filter(x => x.k && BAC_SPEC[x.k]);
+    // différentiels en amont (pour un disjoncteur divisionnaire)
+    const ids = [];
+    let has30 = P.ty !== 'dj' && (P.p || {}).idg !== 'none' && ((P.p || {}).idS || 0.03) <= 0.03;
+    if (P.ty === 'dj') {
+      const up = ['1', '3'].map(k => [P.id, k]),
+        vis = new Set([P.id]);
+      while (up.length) {
+        const [d, k] = up.shift();
+        for (const w of wiresAt(d, k)) {
+          const o = other(w, d, k),
+            od = o.d && devOf(o.d);
+          if (!od || vis.has(od.id)) continue;
+          vis.add(od.id);
+          if (od.ty === 'id2') {
+            ids.push(od.id);
+            if (((od.p || {}).IdS || 0.03) <= 0.03) has30 = true;
+            up.push([od.id, '1'], [od.id, '3']);
+          } else if (od.ty === 'src' || od.ty === 'src3') {
+            if ((od.p || {}).idg !== 'none' && ((od.p || {}).idS || 0.03) <= 0.03) has30 = true;
+          } else if (DEV[od.ty].bus) for (const t of DEV[od.ty].t) up.push([od.id, t]);
+          else if (od.ty === 'dj') up.push([od.id, '1'], [od.id, '3']);
+        }
+      }
+    }
+    const msgs = [],
+      M = (k, m) => msgs.push({ k, m }),
+      lab = `${P.lab} (${In} A)`;
+    if (!loads.length && !kids.size) {
+      out.push({
+        p: P,
+        In,
+        devs,
+        loads,
+        ws,
+        minS,
+        np,
+        nl,
+        radP,
+        specs,
+        ids,
+        has30,
+        heat: false,
+        kids: [...kids],
+        msgs
+      });
+      continue;
+    }
+    if (loads.length && !has30)
+      M(
+        'ko',
+        `${lab} : aucun différentiel 30 mA en amont. Tous les circuits du logement doivent en avoir un.`
+      );
+    const need = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10;
+    if (minS != null && BAC_INMAX[minS] < In)
+      M(
+        'ko',
+        `${lab} protège des conducteurs de ${fr(minS, 1)} mm² : il faut au moins ${fr(need, 1)} mm² (1,5 → 16 A, 2,5 → 20 A, 4 → 25 A, 6 → 32 A, 10 → 50 A).`
+      );
+    if (np > (In <= 16 ? 8 : 12))
+      M('warn', `${lab} alimente ${np} prises : 8 au plus en 16 A (1,5 mm²), 12 au plus en 20 A (2,5 mm²).`);
+    if (nl > 8) M('warn', `${lab} alimente ${nl} points lumineux : 8 au plus par circuit d'éclairage.`);
+    if (radP) {
+      const lim = In <= 16 ? 3500 : In <= 20 ? 4500 : null;
+      if (lim && radP > lim)
+        M('warn', `${lab} alimente ${bacNb(radP)} W de chauffage : ${bacNb(lim)} W au plus en ${In} A.`);
+    }
+    for (const { d, k } of specs) {
+      const sp = BAC_SPEC[k];
+      if (sp.seul && loads.length > 1)
+        M(
+          'ko',
+          `${d.lab} : circuit spécialisé, un seul appareil sur le circuit (ici ${loads.length} récepteurs).`
+        );
+      if (In < sp.In)
+        M(
+          'ko',
+          `${d.lab} sur ${In} A : un circuit de ${sp.n} se protège en ${sp.In} A (${fr(sp.s, 1)} mm²), sinon le disjoncteur déclenche.`
+        );
+      else if (In > sp.In)
+        M(
+          'warn',
+          `${d.lab} sur ${In} A : la norme prévoit ${sp.In} A et ${fr(sp.s, 1)} mm² pour un circuit de ${sp.n}.`
+        );
+    }
+    if (!msgs.length)
+      M('ok', `${lab} : ${bacCircDesc({ np, nl, radP, loads })}, ${fr(minS || 0, 1)} mm². Conforme.`);
+    out.push({
+      p: P,
+      In,
+      devs,
+      loads,
+      ws,
+      minS,
+      np,
+      nl,
+      radP,
+      specs,
+      ids,
+      has30,
+      heat: !!radP || specs.some(x => x.k === 'ce' || x.k === 've'),
+      kids: [...kids],
+      msgs
+    });
+  }
+  return out;
+}
+const bacCircDesc = c => {
+  const o = [];
+  if (c.np) o.push(c.np + ' prise' + (c.np > 1 ? 's' : ''));
+  if (c.nl) o.push(c.nl + ' point' + (c.nl > 1 ? 's' : '') + ' lumineux');
+  if (c.radP) o.push(bacNb(c.radP) + ' W de chauffage');
+  const rest = c.loads.filter(d => !['prise', 'lamp', 'rad'].includes(d.ty));
+  if (rest.length) o.push(rest.map(d => d.lab).join(', '));
+  return o.join(', ') || 'aucun récepteur';
+};
+
 // ---------- analyse du montage (règles réelles) ----------
 function bacAnalyse(B, sim) {
   const R = [],
@@ -27919,6 +29014,12 @@ function bacAnalyse(B, sim) {
   });
   for (const d of B.devs)
     if (DEV[d.ty].bus) DEV[d.ty].t.forEach(k => un(d.id + '.' + DEV[d.ty].t[0], d.id + '.' + k));
+  // pôles des protections : la phase et le neutre les traversent
+  for (const d of B.devs) {
+    if (d.ty === 'dj' || d.ty === 'id2') (un(d.id + '.1', d.id + '.2'), un(d.id + '.3', d.id + '.4'));
+    if (['qf3', 'km3m'].includes(d.ty))
+      ['1', '3', '5'].forEach(k => un(d.id + '.' + k, d.id + '.' + (+k + 1)));
+  }
   const nR = new Set(srcs.map(d => f(d.id + '.N'))),
     peR = new Set([
       ...srcs.map(d => f(d.id + '.PE')),
@@ -27961,46 +29062,23 @@ function bacAnalyse(B, sim) {
         'ko',
         `${d.lab} est raccordé au neutre : un interrupteur doit couper la phase, sinon le récepteur reste sous tension quand il est éteint.`
       );
-  // 5. différentiel
-  for (const d of srcs)
-    if ((d.p || {}).idg === 'none')
-      add(
-        'ko',
-        `${d.lab} n'est pas protégé par un différentiel 30 mA : obligatoire pour tous les circuits du logement.`
-      );
-  // 6. protection des câbles et nombre de points par circuit (on suit les fils depuis chaque arrivée)
-  for (const s of srcs) {
-    const In = (s.p || {}).In || 16,
-      seen = new Set([s.id]),
-      wset = new Set(),
-      q = [s.id];
-    while (q.length) {
-      const id = q.shift();
-      B.wires.forEach((w, i) => {
-        const ends = [w.a.d, w.b.d];
-        if (!ends.includes(id) || w.c === 'PE') return;
-        wset.add(i);
-        for (const o of ends) {
-          const od = o && B.devs.find(d => d.id === o);
-          if (od && !seen.has(o) && od.ty !== 'src' && od.ty !== 'src3') (seen.add(o), q.push(o));
-        }
-      });
-    }
-    const small = [...wset].map(i => B.wires[i]).filter(w => BAC_INMAX[w.s] < In);
-    if (small.length)
-      add(
-        'ko',
-        `${s.lab} (${In} A) protège des conducteurs de ${fr(Math.min(...small.map(w => w.s)), 1)} mm² : il faut au moins ${fr(BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10, 1)} mm² (1,5 → 16 A, 2,5 → 20 A, 4 → 25 A, 6 → 32 A).`
-      );
-    const devs = [...seen].map(id => B.devs.find(d => d.id === id)).filter(Boolean),
-      np = devs.filter(d => d.ty === 'prise').length,
-      nl = devs.filter(d => d.ty === 'lamp').length;
-    if (np > (In <= 16 ? 8 : 12))
+  // 5 et 6. circuits : protection 30 mA, sections, nombre de points, circuits spécialisés
+  for (const c of bacCircuits(B)) for (const m of c.msgs) add(m.k, m.m);
+  // règle de l'aval pour chaque interrupteur différentiel
+  for (const id of B.devs.filter(d => d.ty === 'id2')) {
+    const djs = bacCircuits(B).filter(c => c.ids.includes(id.id) && c.p.ty === 'dj');
+    if (!djs.length) continue;
+    const heat = djs.filter(c => c.heat).reduce((a, c) => a + c.In, 0),
+      other = djs.filter(c => !c.heat).reduce((a, c) => a + c.In, 0),
+      need = heat + 0.5 * other,
+      In = (id.p || {}).In || 40;
+    if (In < need)
       add(
         'warn',
-        `${s.lab} alimente ${np} prises : 8 au plus en 16 A (1,5 mm²), 12 au plus en 20 A (2,5 mm²).`
+        `${id.lab} (${In} A) : règle de l'aval, il faut In ≥ 1 × ${heat} A (chauffage, chauffe-eau, VE) + 0,5 × ${other} A (autres) = ${fr(need, 1)} A.`
       );
-    if (nl > 8) add('warn', `${s.lab} alimente ${nl} points lumineux : 8 au plus par circuit d'éclairage.`);
+    if (djs.length > 8)
+      add('warn', `${id.lab} protège ${djs.length} circuits : 8 au plus par interrupteur différentiel.`);
   }
   // 7. bouts de fil
   B.wires.forEach(w => {
@@ -28144,14 +29222,15 @@ function bacPreCheck(B, sim) {
 // réglages proposés dans la fiche d'un appareil : [clé, nom, valeurs, affichage, valeur par défaut]
 const BAC_PARAMS = {
   src: [
-    ['In', 'Calibre', [10, 16, 20, 25, 32, 40], v => v + ' A', 16],
+    ['In', 'Calibre', [2, 10, 16, 20, 25, 32, 40, 45], v => v + ' A', 16],
     [
       'idg',
       'Différentiel',
-      ['ID1', 'ID2', 'none'],
-      v => (v === 'none' ? 'aucun' : v === 'ID1' ? '30 mA n° 1' : '30 mA n° 2'),
+      ['ID1', 'ID2', 'AGCP', 'none'],
+      v => ({ ID1: 'groupe n° 1', ID2: 'groupe n° 2', AGCP: 'propre (AGCP)', none: 'aucun' })[v],
       'ID1'
     ],
+    ['idS', 'Sensibilité', [0.03, 0.3, 0.5], v => v * 1000 + ' mA', 0.03],
     ['ph', 'Phase du réseau', [1, 2, 3], v => 'L' + v, 1]
   ],
   src3: [
@@ -28159,12 +29238,25 @@ const BAC_PARAMS = {
     [
       'idg',
       'Différentiel',
-      ['ID1', 'ID2', 'none'],
-      v => (v === 'none' ? 'aucun' : v === 'ID1' ? '30 mA n° 1' : '30 mA n° 2'),
+      ['ID1', 'ID2', 'AGCP', 'none'],
+      v => ({ ID1: 'groupe n° 1', ID2: 'groupe n° 2', AGCP: 'propre (AGCP)', none: 'aucun' })[v],
       'ID1'
-    ]
+    ],
+    ['idS', 'Sensibilité', [0.03, 0.3, 0.5], v => v * 1000 + ' mA', 0.03]
   ],
-  dj: [['In', 'Calibre', [2, 10, 16, 20, 32], v => v + ' A', 16]],
+  id2: [
+    ['IdS', 'Sensibilité', [0.03, 0.3], v => v * 1000 + ' mA', 0.03],
+    ['In', 'Calibre', [25, 40, 63], v => v + ' A', 40],
+    ['type', 'Type', ['AC', 'A'], v => (v === 'A' ? 'A (plaque, lave-linge)' : 'AC'), 'AC']
+  ],
+  rec: [['P', 'Puissance', [200, 1000, 2000, 2200, 2500, 3500, 7200], v => bacNb(v) + ' W', 2000]],
+  rad: [['P', 'Puissance', [500, 750, 1000, 1500, 2000], v => bacNb(v) + ' W', 1000]],
+  trf: [
+    ['U2', 'Tension secondaire', [8, 12, 24], v => v + ' V', 12],
+    ['S', 'Puissance', [8, 60, 150], v => v + ' VA', 60]
+  ],
+  lamp: [['P', 'Puissance', [7, 60, 100], v => v + ' W', 60]],
+  dj: [['In', 'Calibre', [2, 10, 16, 20, 25, 32, 40], v => v + ' A', 16]],
   qf3: [['In', 'Fusibles aM', [2, 4, 6, 10], v => v + ' A', 6]],
   minu: [['T', 'Durée', [10, 30, 60, 180], v => v + ' s', 20]],
   det: [['T', 'Temporisation', [10, 30, 60, 180], v => v + ' s', 20]],
@@ -28220,8 +29312,8 @@ function bacOpen(B0, back, intro) {
     tool = 'main',
     mm = 'V',
     probes = [],
-    col = 'L',
-    sec = 1.5,
+    col = 'auto',
+    sec = 'auto',
     selT = null,
     view = null,
     pressed = null,
@@ -28581,7 +29673,7 @@ function bacOpen(B0, back, intro) {
       if (p.x != null) P.push(`<circle cx="${R1(p.x)}" cy="${R1(p.y)}" r="11" class="bprobe pr${k}"/>`);
     if (preview)
       P.push(
-        `<path d="M${R1(preview.a.x)} ${R1(preview.a.y)}L${R1(preview.b.x)} ${R1(preview.b.y)}" class="bprev" stroke="${fil(col).c}"/>`
+        `<path d="M${R1(preview.a.x)} ${R1(preview.a.y)}L${R1(preview.b.x)} ${R1(preview.b.y)}" class="bprev" stroke="${col === 'auto' ? '#888' : fil(col).c}"/>`
       );
     const html = P.join('');
     if (html !== lastSvg) {
@@ -28641,9 +29733,11 @@ function bacOpen(B0, back, intro) {
     $$('#btl [data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === tool));
     const sb = $('#bsb');
     if (tool === 'wire') {
-      sb.innerHTML = `<div class="bac-cols">${FILS.map(f => `<button data-col="${f.k}" aria-pressed="${col === f.k}" aria-label="${esc(f.n)}"><i style="background:${f.c.startsWith('url') ? 'repeating-linear-gradient(45deg,#2e9d57 0 5px,#ffd400 5px 10px)' : f.c}"></i></button>`).join('')}<span class="bac-sep"></span>${BAC_SECTIONS.map(s => `<button data-sec="${s}" aria-pressed="${sec === s}">${fr(s, 1)}</button>`).join('')}</div><small>${selT ? `Départ : ${esc(termLabN(selT))}. Touche l'arrivée (ou le vide pour un bout libre).` : `${esc(fil(col).n)}, ${fr(sec, 1)} mm² · touche deux bornes, ou glisse d'une borne à l'autre.`}</small>`;
+      sb.innerHTML = `<div class="bac-cols"><button data-col="auto" aria-pressed="${col === 'auto'}">Auto</button>${FILS.map(f => `<button data-col="${f.k}" aria-pressed="${col === f.k}" aria-label="${esc(f.n)}"><i style="background:${f.c.startsWith('url') ? 'repeating-linear-gradient(45deg,#2e9d57 0 5px,#ffd400 5px 10px)' : f.c}"></i></button>`).join('')}<span class="bac-sep"></span><button data-sec="auto" aria-pressed="${sec === 'auto'}">Auto</button>${BAC_SECTIONS.map(s => `<button data-sec="${s}" aria-pressed="${sec === s}">${fr(s, 1)}</button>`).join('')}</div><small>${selT ? `Départ : ${esc(termLabN(selT))}. Touche l'arrivée (ou le vide pour un bout libre).` : `${col === 'auto' ? 'Couleur selon la borne' : esc(fil(col).n)}, ${sec === 'auto' ? 'section selon le disjoncteur' : fr(sec, 1) + ' mm²'} · touche deux bornes, ou glisse d'une borne à l'autre.`}</small>`;
       $$('[data-col]', sb).forEach(b => (b.onclick = () => ((col = b.dataset.col), renderSub(), draw())));
-      $$('[data-sec]', sb).forEach(b => (b.onclick = () => ((sec = +b.dataset.sec), renderSub())));
+      $$('[data-sec]', sb).forEach(
+        b => (b.onclick = () => ((sec = b.dataset.sec === 'auto' ? 'auto' : +b.dataset.sec), renderSub()))
+      );
     } else if (tool === 'meter') {
       sb.innerHTML = `<div class="bac-seg">${[
         ['V', 'Voltmètre'],
@@ -28701,6 +29795,79 @@ function bacOpen(B0, back, intro) {
     `<div class="chips">${vals.map(v => `<button data-${key}='${JSON.stringify(v)}' aria-pressed="${v === cur}">${esc(f(v))}</button>`).join('')}</div>`;
   const fmtA = I => (I < 0.01 ? Math.round(I * 1000) + ' mA' : fr(I, I < 10 ? 2 : 1) + ' A');
 
+  // ---------- câblage rapide ----------
+  const prots = () => B.devs.filter(x => ['src', 'dj'].includes(x.ty));
+  const feedable = d =>
+    d.ty !== 'src' && d.ty !== 'dj' && termsOf(d).some(t => t.k === 'L') && termsOf(d).some(t => t.k === 'N');
+  const peOf = () => {
+    const bar = B.devs.find(x => x.ty === 'bar6' && (x.p || {}).kind === 'pe');
+    if (bar) {
+      const k = DEV.bar6.t.find(
+        k => !B.wires.some(w => ['a', 'b'].some(e => w[e].d === bar.id && w[e].k === k))
+      );
+      if (k) return { d: bar.id, k };
+    }
+    const s0 = B.devs.find(x => x.ty === 'src' || x.ty === 'src3');
+    return s0 ? { d: s0.id, k: 'PE' } : null;
+  };
+  // pose phase, neutre et terre entre une protection et un appareil
+  const feed = (d, P) => {
+    const In = (P.p || {}).In || 16,
+      sc = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10,
+      L = P.ty === 'dj' ? '2' : 'L',
+      N = P.ty === 'dj' ? '4' : 'N',
+      pe = P.ty === 'dj' ? peOf() : { d: P.id, k: 'PE' },
+      hasPE = termsOf(d).some(t => t.k === 'PE');
+    mutate(() => {
+      B.wires.push(bacMkWire(B, { d: P.id, k: L }, { d: d.id, k: 'L' }, 'L', sc));
+      B.wires.push(bacMkWire(B, { d: P.id, k: N }, { d: d.id, k: 'N' }, 'N', sc));
+      if (hasPE && pe) B.wires.push(bacMkWire(B, pe, { d: d.id, k: 'PE' }, 'PE', sc));
+    });
+    jpush(`${d.lab} raccordé à ${P.lab} en ${fr(sc, 1)} mm² (phase, neutre${hasPE ? ', terre' : ''}).`);
+  };
+  // ajoute le même appareil à côté, câblé en parallèle depuis celui-ci (repiquage)
+  const repiquer = d => {
+    const g = bacG(d),
+      nd = JSON.parse(JSON.stringify(d)),
+      inW = B.wires.find(w => w.c !== 'PE' && (w.a.d === d.id || w.b.d === d.id)),
+      sc = inW ? inW.s : 1.5;
+    nd.id = 'D' + B.n++;
+    const base = d.lab.replace(/\s*(n° )?\d+$/, '') || bacItem(d).lab;
+    let k = 2;
+    while (B.devs.some(x => x.lab === `${base} ${k}`)) k++;
+    nd.lab = `${base} ${k}`;
+    let x = d.x + g.w + 36,
+      y = d.y;
+    const clash = (x, y) =>
+      B.devs.some(
+        o => x < o.x + bacG(o).w + 20 && x + g.w + 20 > o.x && y < o.y + bacG(o).h + 60 && y + g.h + 60 > o.y
+      );
+    for (let k = 0; k < 30 && clash(x, y); k++) {
+      x += g.w + 36;
+      if (k % 4 === 3) {
+        x = d.x;
+        y += g.h + 90;
+      }
+    }
+    nd.x = x;
+    nd.y = y;
+    mutate(() => {
+      B.devs.push(nd);
+      for (const t of termsOf(d))
+        B.wires.push(
+          bacMkWire(
+            B,
+            { d: d.id, k: t.k },
+            { d: nd.id, k: t.k },
+            { L: 'L', N: 'N', PE: 'PE', FP: 'L2' }[t.k] || 'R',
+            sc
+          )
+        );
+    });
+    jpush(
+      `Repiquage : ${nd.lab} raccordé sur ${d.lab} (${fr(sc, 1)} mm²). Touche ✓ pour compter les points du circuit.`
+    );
+  };
   const devSheet = id => {
     const d = devOf(id);
     if (!d) return;
@@ -28726,7 +29893,16 @@ ${prm.map(([k, n, vals, f, def]) => `<div class="bac-row"><span>${esc(n)}</span>
 ${d.ty === 'prise' ? `<div class="bac-row"><span>Appareil branché</span><button class="btn small" id="bplug">${esc(APPS[sim.S.plug[id] || 'rien'].n)}</button></div>` : ''}
 ${d.ty === 'lamp' && sim.S.burnt[id] ? '<button class="btn small" id="bfix">Changer l’ampoule</button>' : ''}
 <div class="bac-live"><h4>Mesures ${on ? 'en direct' : '(hors tension)'}</h4><div class="bac-pots"><small>Potentiel de chaque borne par rapport à la terre</small>${pots}</div>${curs ? `<div class="bac-pots"><small>Courants calculés</small>${curs}</div>` : ''}${why ? `<p class="bac-why">${esc(why)}</p>` : ''}</div>
-<div class="bac-acts"><button class="btn small" id="bdup">${ic('copy')} Dupliquer</button><button class="btn small ko" id="bdel">${ic('trash')} Supprimer</button></div>`,
+${
+  feedable(d)
+    ? `<div class="bac-row"><span>Alimenter directement depuis</span><div class="chips">${
+        prots()
+          .map(x => `<button data-feed="${x.id}">${esc(x.lab)}</button>`)
+          .join('') || '<small>Ajoute d’abord un disjoncteur.</small>'
+      }</div><small>Pose la phase, le neutre${termsOf(d).some(t => t.k === 'PE') ? ' et la terre' : ''} avec la section adaptée au calibre.</small></div>`
+    : ''
+}
+<div class="bac-acts">${['prise', 'lamp', 'rad', 'lbt'].includes(d.ty) ? `<button class="btn small" id="brep">${ic('plus')} Repiquer ${{ prise: 'une prise', lamp: 'un point lumineux', rad: 'un radiateur', lbt: 'un spot' }[d.ty]}</button>` : ''}<button class="btn small" id="bdup">${ic('copy')} Dupliquer</button><button class="btn small ko" id="bdel">${ic('trash')} Supprimer</button></div>`,
       r => {
         $('#bnm', r).onchange = e => {
           const v = e.target.value.trim();
@@ -28746,6 +29922,19 @@ ${d.ty === 'lamp' && sim.S.burnt[id] ? '<button class="btn small" id="bfix">Chan
           );
         const pl = $('#bplug', r);
         if (pl) pl.onclick = () => appSheet(id);
+        $$('[data-feed]', r).forEach(
+          b =>
+            (b.onclick = () => {
+              closeSheet();
+              feed(d, devOf(b.dataset.feed));
+            })
+        );
+        const rp = $('#brep', r);
+        if (rp)
+          rp.onclick = () => {
+            closeSheet();
+            repiquer(d);
+          };
         const fx = $('#bfix', r);
         if (fx)
           fx.onclick = () => {
@@ -28879,11 +30068,21 @@ ${endRow('a')}${endRow('b')}
   };
   const palette = () => {
     sheet(
-      `<h3>Ajouter du matériel</h3>${BAC_CAT.map(
+      `<h3>Ajouter du matériel</h3><input class="bac-search" id="bps" type="search" placeholder="Chercher : prise, radiateur, Wago, pile…" aria-label="Chercher du matériel">${BAC_CAT.map(
         (g, gi) =>
-          `<h4 class="bac-cat">${esc(g.g)}</h4><div class="bac-pal">${g.items.map((it, k) => `<button data-it="${gi}:${k}">${bacThumb(it)}<span>${esc(it.n)}</span></button>`).join('')}</div>`
+          `<div class="bac-pg"><h4 class="bac-cat">${esc(g.g)}</h4><div class="bac-pal">${g.items.map((it, k) => `<button data-it="${gi}:${k}" data-q="${esc((it.n + ' ' + it.lab + ' ' + g.g).toLowerCase())}">${bacThumb(it)}<span>${esc(it.n)}</span></button>`).join('')}</div></div>`
       ).join('')}`,
-      r =>
+      r => {
+        const norm = t =>
+          t
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+        $('#bps', r).oninput = e => {
+          const q = norm(e.target.value.trim());
+          $$('[data-it]', r).forEach(b => (b.hidden = !!q && !norm(b.dataset.q).includes(q)));
+          $$('.bac-pg', r).forEach(g => (g.hidden = !$$('[data-it]', g).some(b => !b.hidden)));
+        };
         $$('[data-it]', r).forEach(
           b =>
             (b.onclick = () => {
@@ -28891,7 +30090,8 @@ ${endRow('a')}${endRow('b')}
               closeSheet();
               addDev(BAC_CAT[gi].items[k]);
             })
-        )
+        );
+      }
     );
   };
   // première place libre autour du centre de l'écran (en spirale), sans chevaucher un appareil
@@ -28925,11 +30125,57 @@ ${endRow('a')}${endRow('b')}
     mutate(() => B.devs.push({ id: 'D' + B.n++, ty: it.ty, lab, p, x: pos.x, y: pos.y }));
     jpush(`${lab} posé sur le plan. Fais-le glisser où tu veux.`);
   };
+  const expList = () =>
+    BAC_EXP_G.map(
+      ([g, ids]) =>
+        `<p class="bac-sg">${esc(g)}</p><div class="bac-list">${ids
+          .map(id => BAC_EXP.find(e => e.id === id))
+          .filter(Boolean)
+          .map(e => `<button data-exp="${e.id}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`)
+          .join('')}</div>`
+    ).join('');
+  // écran d'accueil du bac à sable : par où commencer
+  const start = () =>
+    sheet(
+      `<h3>Bac à sable</h3><p class="bac-desc">Un plan de travail où tout est simulé : pose le matériel, câble, coupe, dénude, mets sous tension, mesure, provoque des défauts.</p>
+<div class="bac-start"><button data-go="exp">${ic('flask')}<b>Expériences guidées</b><small>${BAC_EXP.length} montages prêts à tester, avec les étapes</small></button><button data-go="cap">${ic('plug')}<b>Montages du CAP</b><small>${Object.keys(CIRCUITS).length} schémas, câblés ou à câbler</small></button><button data-go="new">${ic('plus')}<b>Plan libre</b><small>Pars de zéro et construis ce que tu veux</small></button><button data-go="help">${ic('info')}<b>Mode d'emploi</b><small>Les outils et les gestes</small></button></div>`,
+      r =>
+        $$('[data-go]', r).forEach(
+          b =>
+            (b.onclick = () => {
+              const g = b.dataset.go;
+              if (g === 'new') return load(bacNew());
+              if (g === 'help') return help();
+              sheet(
+                g === 'exp'
+                  ? `<h3>Expériences guidées</h3>${expList()}`
+                  : `<h3>Montages du CAP</h3><div class="bac-list">${capList()}</div>`,
+                r2 => bindLoads(r2)
+              );
+            })
+        )
+    );
+  const capList = () =>
+    Object.entries(CIRCUITS)
+      .map(
+        ([id, C]) =>
+          `<div class="bac-li"><span><b>${esc(C.t)}</b><small>${esc(C.cat)} · ${'★'.repeat(C.lvl)}</small></span><button class="btn small" data-cir="${id}:1">câblé</button><button class="btn small" data-cir="${id}:0">à câbler</button></div>`
+      )
+      .join('');
+  const bindLoads = r => {
+    $$('[data-exp]', r).forEach(
+      b => (b.onclick = () => load(bacFromExp(BAC_EXP.find(e => e.id === b.dataset.exp))))
+    );
+    $$('[data-cir]', r).forEach(b => {
+      const [id, wd] = b.dataset.cir.split(':');
+      b.onclick = () => load(bacFromCircuit(id, wd === '1'));
+    });
+  };
   const menu = () => {
     const saves = S.bac.saves || [];
     sheet(
       `<h3>Bac à sable</h3>
-<h4 class="bac-cat">${ic('flask')} Expériences guidées</h4><div class="bac-list">${BAC_EXP.map(e => `<button data-exp="${e.id}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`).join('')}</div>
+<h4 class="bac-cat">${ic('flask')} Expériences guidées</h4>${expList()}
 <h4 class="bac-cat">${ic('plug')} Montages du CAP</h4><p class="bac-desc">Les ${Object.keys(CIRCUITS).length} montages de l'atelier de câblage : déjà câblés pour les tester et les casser, ou à câbler toi-même.</p><div class="bac-list">${Object.entries(
         CIRCUITS
       )
@@ -28948,7 +30194,7 @@ ${endRow('a')}${endRow('b')}
               .join('')
           : '<p class="bac-desc">Aucun montage enregistré.</p>'
       }</div>
-<div class="bac-acts"><button class="btn small" id="bnew">Nouveau plan vide</button><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button><button class="btn small" id="bhelp">${ic('info')} Mode d'emploi</button></div>`,
+<div class="bac-acts"><button class="btn small" id="bnew">Nouveau plan vide</button><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button><button class="btn small" id="bmemo">${ic('book')} Mémo sections et calibres</button><button class="btn small" id="bhelp">${ic('info')} Mode d'emploi</button></div>`,
       r => {
         $$('[data-exp]', r).forEach(
           b => (b.onclick = () => load(bacFromExp(BAC_EXP.find(e => e.id === b.dataset.exp))))
@@ -28986,26 +30232,45 @@ ${endRow('a')}${endRow('b')}
           menu();
         };
         $('#bhelp', r).onclick = help;
+        $('#bmemo', r).onclick = memo;
       }
     );
   };
   const help = () =>
     sheet(`<h3>Mode d'emploi</h3><ul class="bac-help">
 <li><b>Ajouter</b> : choisis du matériel, il apparaît au centre. Fais-le glisser pour le placer. Deux doigts pour zoomer, glisse le fond pour te déplacer.</li>
-<li><b>Câbler</b> : choisis la couleur et la section, puis touche deux bornes (ou glisse de l'une à l'autre, avec n'importe quel outil). Lâche dans le vide : le fil garde un bout libre, à raccorder plus tard.</li>
+<li><b>Câbler</b> : touche deux bornes (ou glisse de l'une à l'autre, avec n'importe quel outil). En mode Auto, la couleur suit la borne (bleu pour N, vert-jaune pour PE, orange pour un retour…) et la section suit le calibre du disjoncteur. Lâche dans le vide : le fil garde un bout libre. Plus rapide : dans la fiche d'un appareil, « Alimenter directement depuis » pose phase, neutre et terre, et « Repiquer » ajoute une prise, un point lumineux ou un radiateur câblé en parallèle.</li>
 <li><b>Couper</b> : touche un fil. Les deux bouts coupés ne sont pas dénudés : avec <b>Dénuder</b>, prépare-les, puis fais glisser chaque bout dans une borne ou une Wago.</li>
 <li><b>Dénuder</b> : pour chaque bout, choisis bien dénudé, isolant laissé (pas de contact), trop dénudé (cuivre apparent) ou mal serré (contact qui chauffe).</li>
 <li><b>Main</b> : actionne les appareils (disjoncteurs, interrupteurs, poussoirs maintenus, prises…). La roue dentée ouvre la fiche : réglages, potentiels de chaque borne, courants, explication.</li>
 <li><b>Mesurer</b> : voltmètre et ohmmètre entre deux points, pince ampèremétrique sur un fil.</li>
 <li><b>Toucher</b> : ta main sur une borne, un bout nu ou une carcasse. Le courant dans le corps est calculé, avec ses effets.</li>
 <li><b>Tensions</b> entoure de rouge ce qui est à plus de 50 V de la terre. <b>Courants</b> anime les fils parcourus par un courant (va-et-vient : c'est de l'alternatif) et affiche sa valeur.</li>
-<li><b>✓ Analyser</b> vérifie le montage (couleurs, terre, coupure de la phase, sections et calibres, différentiel, bouts nus, chute de tension) et fait le contrôle à l'ohmmètre avant la mise sous tension.</li>
-<li>Calculs : réseau 230/400 V, fils en cuivre ρ = 0,0225 Ω·mm²/m, corps humain environ 1 000 Ω, différentiels 30 mA, disjoncteurs thermiques et magnétiques.</li></ul>`);
+<li><b>✓ Analyser</b> donne la fiche de chaque circuit (calibre, section, nombre de prises et de points lumineux, appareils) et vérifie le montage (couleurs, terre, coupure de la phase, sections et calibres, différentiel, bouts nus, chute de tension) et fait le contrôle à l'ohmmètre avant la mise sous tension.</li>
+<li><b>Menu</b> : expériences guidées, montages du CAP, tes montages enregistrés, et le mémo des sections et calibres.</li>
+<li>Calculs : réseau 230/400 V, piles en courant continu, transformateurs de sécurité, fils en cuivre ρ = 0,0225 Ω·mm²/m, corps humain environ 1 000 Ω, différentiels 30 mA, disjoncteurs thermiques et magnétiques.</li></ul>`);
+  const memo = () =>
+    sheet(
+      `<h3>Mémo : circuits du logement</h3><p class="bac-desc">NF C 15-100, conducteurs cuivre. Le disjoncteur protège le câble : on choisit son calibre d'après la section.</p><div class="bac-memo">${BAC_MEMO.map(
+        ([a, b, c, d]) =>
+          `<div><b>${esc(a)}</b><span>${esc(b)} · ${esc(c)}</span><small>${esc(d)}</small></div>`
+      ).join('')}</div>`
+    );
   const analyse = () => {
     const A = bacAnalyse(B, sim),
-      pc = bacPreCheck(B, sim);
+      pc = bacPreCheck(B, sim),
+      cs = bacCircuits(B).filter(c => c.loads.length);
     sheet(
-      `<h3>Analyse du montage</h3><ul class="bac-res">${A.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>${
+      `<h3>Analyse du montage</h3>${
+        cs.length
+          ? `<h4 class="bac-cat">Tes circuits</h4><div class="bac-circs">${cs
+              .map(
+                c =>
+                  `<div class="bac-circ ${c.msgs.some(m => m.k === 'ko') ? 'ko' : c.msgs.some(m => m.k === 'warn') ? 'warn' : 'ok'}"><b>${esc(c.p.lab)}</b><span>${c.In} A · ${c.minS ? fr(c.minS, 1) + ' mm²' : '—'}${c.has30 ? ' · 30 mA' : ' · sans 30 mA'}</span><small>${esc(bacCircDesc(c))}</small></div>`
+              )
+              .join('')}</div><h4 class="bac-cat">Remarques</h4>`
+          : ''
+      }<ul class="bac-res">${A.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>${
         pc.length
           ? `<h4 class="bac-cat">Contrôle avant mise sous tension (ohmmètre, disjoncteurs ouverts)</h4><ul class="bac-res">${pc.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>`
           : ''
@@ -29059,7 +30324,7 @@ ${endRow('a')}${endRow('b')}
     } else if (d.ty === 'lamp') return sim.S.burnt[id] ? (sim.lampFix(id), after()) : devSheet(id);
     else if (d.ty === 'qf3' && Object.values(sim.S.fuse[id] || {}).some(Boolean)) sim.fuseFix(id);
     else if (T.act === 'plug') return appSheet(id);
-    else if (T.act === 'toggle' || T.act === 'toggle3') {
+    else if (T.act === 'toggle' || T.act === 'toggle3' || T.act === 'toggle4') {
       sim.toggle(id);
       if (d.ty === 'dj' || d.ty === 'qf3' || d.ty === 'km3m') sound('clac');
     } else if (T.act === 'toggle2') sim.toggle(id, p.x < d.x + bacG(d).w / 2 ? 0 : 1);
@@ -29076,6 +30341,46 @@ ${endRow('a')}${endRow('b')}
     else srcs.forEach(d => sim.breaker(d.id));
     sound('clac');
     after();
+  };
+  // couleur et section proposées automatiquement (code des couleurs, calibre du disjoncteur)
+  const PH_OUT = { src: ['L', 'L1', 'L2', 'L3'], src3: ['L1', 'L2', 'L3'], dj: ['1', '2'], id2: ['1', '2'] };
+  const CMD = [
+    'sw',
+    'sw2',
+    'vv',
+    'perm',
+    'bp',
+    'bpnc',
+    'minu',
+    'det',
+    'tl',
+    'km',
+    'kmi',
+    'inv',
+    'com3',
+    'cjn',
+    'linky',
+    'rt'
+  ];
+  const autoCol = (a, b) => {
+    const E = [a, b].filter(e => e && e.d).map(e => ({ d: devOf(e.d), k: e.k }));
+    if (E.some(e => e.k === 'PE' || (e.d.ty === 'bar6' && (e.d.p || {}).kind === 'pe'))) return 'PE';
+    if (E.some(e => e.k === 'N' || (['dj', 'id2'].includes(e.d.ty) && ['3', '4'].includes(e.k)))) return 'N';
+    if (E.some(e => e.k === 'FP')) return 'L2';
+    if (E.some(e => e.d.ty === 'pile')) return E.some(e => e.k === '-') ? 'L2' : 'C';
+    if (E.some(e => e.d.ty === 'src3'))
+      return { L2: 'L2', L3: 'L3' }[E.find(e => e.d.ty === 'src3').k] || 'L';
+    if (E.some(e => (PH_OUT[e.d.ty] || []).includes(e.k))) return 'L';
+    if (E.some(e => CMD.includes(e.d.ty) && !['L', 'C', 'A1', 'A2', 'N'].includes(e.k))) return 'R';
+    if (E.some(e => e.d.ty === 'trf' || e.d.ty === 'lbt' || e.d.ty === 'car')) return 'R';
+    return 'L';
+  };
+  const autoSec = (a, b) => {
+    const ids = [a, b].filter(e => e && e.d).map(e => e.d);
+    let In = 0;
+    for (const c of bacCircuits(B))
+      if (ids.includes(c.p.id) || c.devs.some(d => ids.includes(d.id))) In = Math.max(In, c.In);
+    return In ? BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10 : 1.5;
   };
   const connect = (from, to) => {
     // from / to : { node, d, k } (borne) · { fe: [i, e] } (bout libre) · { x, y } (point du plan)
@@ -29104,10 +30409,12 @@ ${endRow('a')}${endRow('b')}
         const a = from.d ? { d: from.d, k: from.k } : { x: from.x, y: from.y },
           b = to.d ? { d: to.d, k: to.k } : { x: Math.round(to.x), y: Math.round(to.y) };
         if (a.d && b.d && a.d === b.d && a.k === b.k) return;
-        const w = bacMkWire(B, a, b, col, sec);
+        const c = col === 'auto' ? autoCol(a, b) : col,
+          sc = sec === 'auto' ? autoSec(a, b) : sec,
+          w = bacMkWire(B, a, b, c, sc);
         B.wires.push(w);
         jpush(
-          `Fil ${bacFilN(col)} ${fr(sec, 1)} mm² (${fr(w.len, 1)} m) : ${endLab(w, 'a')} → ${endLab(w, 'b')}.`
+          `Fil ${bacFilN(c)} ${fr(sc, 1)} mm² (${fr(w.len, 1)} m) : ${endLab(w, 'a')} → ${endLab(w, 'b')}.`
         );
       }
     });
@@ -29222,7 +30529,9 @@ ${endRow('a')}${endRow('b')}
   };
   const endSpec = h => (h.k === 't' ? { node: h.node, d: h.d, k: h.k2 } : { fe: [h.i, h.e] });
   svg.onpointerdown = e => {
-    svg.setPointerCapture(e.pointerId);
+    try {
+      svg.setPointerCapture(e.pointerId);
+    } catch (err) {}
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 2) {
       const [p, q] = [...ptrs.values()];
@@ -29281,8 +30590,8 @@ ${endRow('a')}${endRow('b')}
     }
     if (h.k === 'd') {
       const d = devOf(h.d);
-      d.x = Math.round(drag.o.x + w.x - drag.w0.x);
-      d.y = Math.round(drag.o.y + w.y - drag.w0.y);
+      d.x = Math.round((drag.o.x + w.x - drag.w0.x) / 6) * 6;
+      d.y = Math.round((drag.o.y + w.y - drag.w0.y) / 6) * 6;
       draw();
     } else if (h.k === 'fe') {
       const W = B.wires[h.i];
@@ -29425,6 +30734,11 @@ ${endRow('a')}${endRow('b')}
         const d = devOf(h.d);
         if (DEV[d.ty].cl1 && DEV[d.ty].t.includes('PE'))
           return touchNode(d.id + '.PE', 'la carcasse métallique de ' + d.lab);
+        if (d.ty === 'rad')
+          return jpush(
+            `${d.lab} est de classe II (double isolation) : pas de masse à relier à la terre, rien ne passe en touchant son enveloppe.`,
+            'ok'
+          );
         return jpush(
           `${d.lab} est en matière isolante : pas de masse métallique à toucher. Touche une de ses bornes pour un contact direct.`,
           'info'
@@ -29488,7 +30802,7 @@ ${endRow('a')}${endRow('b')}
   requestAnimationFrame(() => {
     fit();
     draw();
-    if (intro) help();
+    if (intro) start();
   });
   window.addEventListener('resize', () => view && setVB());
   const timer = setInterval(() => {

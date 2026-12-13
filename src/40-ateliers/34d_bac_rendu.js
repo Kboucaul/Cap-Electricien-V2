@@ -92,7 +92,7 @@ function bacDevVis(d, g, sim) {
       );
       const pw = sim && d.ty === 'src' ? sim.srcP(d.id) : 0;
       line = !sim
-        ? `${d.ty === 'src3' ? '400 V' : '230 V'} · C${p.In || 16} · ${noId ? 'sans différentiel' : '30 mA'}`
+        ? `${d.ty === 'src3' ? '400 V' : '230 V'} · C${p.In || 16} · ${noId ? 'sans différentiel' : Math.round((p.idS || 0.03) * 1000) + ' mA'}`
         : trip
           ? `DÉCLENCHÉ (${trip === 'cc' ? 'court-circuit' : 'surcharge'}) · touche`
           : idt
@@ -201,7 +201,7 @@ function bacDevVis(d, g, sim) {
       line = burnt
         ? 'GRILLÉE · touche pour la changer'
         : lit
-          ? `${Math.round(U('L', 'N'))} V · ${Math.round(Math.min(1, b) * 100)} % · ${Math.round(U('L', 'N') ** 2 / 881.7)} W`
+          ? `${Math.round(U('L', 'N'))} V · ${Math.round(Math.min(1, b) * 100)} % · ${Math.round(U('L', 'N') ** 2 / ((NET.E * NET.E) / (p.P || 60)))} W`
           : 'éteinte';
       break;
     }
@@ -392,6 +392,137 @@ function bacDevVis(d, g, sim) {
         pe = p.kind === 'pe';
       v = `<rect x="${xs[0] - 16}" y="30" width="${xs[xs.length - 1] - xs[0] + 32}" height="16" rx="3" fill="${pe ? 'url(#vj)' : '#455a64'}" opacity=".9"/><rect x="${xs[0] - 12}" y="24" width="${xs[xs.length - 1] - xs[0] + 24}" height="10" rx="2" fill="${BAC_COL.brass}" stroke="#a07c2c"/>${xs.map(x => `<circle cx="${x}" cy="29" r="4" fill="#bfa14a" stroke="#7d6420"/><path d="M${x - 3} 29h6" stroke="#7d6420"/>`).join('')}`;
       line = pe ? 'toutes les terres ici' : 'bornes reliées entre elles';
+      break;
+    }
+    case 'id2': {
+      const on = !!st,
+        trip = S && S.trip[d.id];
+      v = bacDin(
+        cx - 18,
+        cy - 27,
+        36,
+        54,
+        `${bacLever(18, 22, on, !!trip)}<rect x="12" y="41" width="12" height="7" rx="2" fill="#fdd835" stroke="#999"/><text x="18" y="47" text-anchor="middle" class="bmini">T</text><text x="18" y="7" text-anchor="middle" class="bmini">${Math.round((p.IdS || 0.03) * 1000)}mA ${p.type || 'AC'}</text>`
+      );
+      const res = sim
+        ? cabs(cadd(sim.R.cur['idp:' + d.id + ':L'] || C0, sim.R.cur['idp:' + d.id + ':N'] || C0))
+        : 0;
+      line = trip
+        ? 'DÉCLENCHÉ · touche : réarmer'
+        : on
+          ? `fermé · fuite ${res < 0.001 ? '0' : Math.round(res * 1000)} mA`
+          : 'ouvert';
+      break;
+    }
+    case 'rec': {
+      const on = sim ? sim.lit(d.id) : false,
+        k = p.kind,
+        hot = on ? '#ff5722' : '#546e7a',
+        I = sim ? sim.cur('rec:' + d.id) : 0;
+      if (k === 'plaque')
+        v = `<rect x="${cx - 26}" y="${cy - 24}" width="52" height="48" rx="5" fill="#212121" stroke="#9e9e9e"/>${[
+          [-12, -10, 8],
+          [12, -10, 6],
+          [-12, 11, 6],
+          [12, 11, 8]
+        ]
+          .map(
+            ([x, y, r]) =>
+              `<circle cx="${cx + x}" cy="${cy + y}" r="${r}" fill="none" stroke="${hot}" stroke-width="2"/>`
+          )
+          .join('')}`;
+      else if (k === 'four')
+        v = `<rect x="${cx - 24}" y="${cy - 24}" width="48" height="48" rx="5" fill="#eceff1" stroke="#78909c"/><rect x="${cx - 18}" y="${cy - 12}" width="36" height="28" rx="3" fill="${on ? '#ffab40' : '#37474f'}"/><path d="M${cx - 14} ${cy - 18}h28" stroke="#78909c" stroke-width="3"/>`;
+      else if (k === 'cong')
+        v = `<rect x="${cx - 18}" y="${cy - 28}" width="36" height="56" rx="5" fill="#fafafa" stroke="#78909c"/><path d="M${cx - 18} ${cy - 6}h36M${cx + 12} ${cy - 22}v10M${cx + 12} ${cy}v14" stroke="#90a4ae" stroke-width="2"/><path d="M${cx - 6} ${cy - 18}l6 6m0-6l-6 6" stroke="${on ? '#29b6f6' : '#b0bec5'}" stroke-width="2"/>`;
+      else
+        v = `<rect x="${cx - 24}" y="${cy - 26}" width="48" height="52" rx="5" fill="#fafafa" stroke="#78909c"/><path d="M${cx - 24} ${cy - 15}h48" stroke="#b0bec5"/>${k === 'lv' ? `<path d="M${cx - 16} ${cy - 6}h32M${cx - 16} ${cy + 4}h32M${cx - 16} ${cy + 14}h32" stroke="${on ? '#4fc3f7' : '#b0bec5'}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy + 6}" r="13" fill="${on ? '#90caf9' : '#cfd8dc'}" stroke="#607d8b" stroke-width="2"${on ? ' class="spin"' : ''}/><path d="M${cx - 6} ${cy + 6}h12" stroke="#607d8b" stroke-width="2"${on ? ' class="spin"' : ''}/>`}`;
+      line =
+        S && S.burnt[d.id]
+          ? 'hors service'
+          : !st
+            ? 'arrêté · touche : marche'
+            : on
+              ? `en marche · ${fr(I, 1)} A · ${Math.round(sim.V(d.id + '.L', d.id + '.N') * I)} W`
+              : 'pas de tension';
+      break;
+    }
+    case 'rad': {
+      const on = sim ? sim.lit(d.id) : false,
+        o = (S && S.fp[d.id]) || 'confort',
+        ssv = p.kind === 'ssv';
+      v = ssv
+        ? `<rect x="${cx - 18}" y="${cy - 26}" width="36" height="52" rx="4" fill="none" stroke="${on ? '#ff7043' : '#90a4ae'}" stroke-width="3"/>${[-16, -6, 4, 14].map(y => `<path d="M${cx - 18} ${cy + y}h36" stroke="${on ? '#ff7043' : '#90a4ae'}" stroke-width="3"/>`).join('')}`
+        : `<rect x="${cx - 30}" y="${cy - 20}" width="60" height="40" rx="5" fill="${on ? '#ffccbc' : '#eceff1'}" stroke="#78909c"/>${[-20, -10, 0, 10, 20].map(x => `<path d="M${cx + x} ${cy - 15}v30" stroke="${on ? '#ff7043' : '#b0bec5'}" stroke-width="3"/>`).join('')}`;
+      if (on)
+        v += `<path class="heatw" d="M${cx - 12} ${cy - 26}q3-4 0-8M${cx} ${cy - 26}q3-4 0-8M${cx + 12} ${cy - 26}q3-4 0-8" fill="none" stroke="#ff7043" stroke-width="1.6"/>`;
+      line = !st
+        ? 'thermostat satisfait'
+        : `${FP_N[o]}${on ? ' · ' + fr(sim.cur('rad:' + d.id), 1) + ' A' : sim && sim.V(d.id + '.L', d.id + '.N') > 150 ? ' · ne chauffe pas' : ''}`;
+      break;
+    }
+    case 'prog': {
+      const o = FP_ORD[st || 0];
+      v = bacDin(
+        cx - 22,
+        cy - 27,
+        44,
+        54,
+        `<rect x="5" y="9" width="34" height="16" rx="2" fill="#263238"/><text x="22" y="21" text-anchor="middle" class="bmini" style="fill:#7cfc00">${FP_N[o].toUpperCase()}</text><circle cx="22" cy="40" r="6" fill="#90a4ae"/>`
+      );
+      line = `ordre ${FP_N[o]} · touche : changer`;
+      break;
+    }
+    case 'pile': {
+      const E = p.E || 4.5,
+        dead = S && S.burnt[d.id];
+      if (E >= 12)
+        v = `<rect x="${cx - 26}" y="${cy - 18}" width="52" height="38" rx="4" fill="#37474f"/><rect x="${cx - 20}" y="${cy - 24}" width="10" height="6" fill="#e53935"/><rect x="${cx + 10}" y="${cy - 24}" width="10" height="6" fill="#263238"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">12 V</text>`;
+      else if (E >= 9)
+        v = `<rect x="${cx - 14}" y="${cy - 22}" width="28" height="44" rx="4" fill="#1e88e5"/><rect x="${cx - 10}" y="${cy - 27}" width="8" height="5" fill="#bdbdbd"/><rect x="${cx + 2}" y="${cy - 27}" width="8" height="5" fill="#bdbdbd"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">9 V</text>`;
+      else
+        v = `<rect x="${cx - 30}" y="${cy - 11}" width="56" height="22" rx="5" fill="${E > 2 ? '#ff7043' : '#455a64'}"/><rect x="${cx + 26}" y="${cy - 5}" width="5" height="10" rx="1" fill="#bdbdbd"/><text x="${cx - 2}" y="${cy + 4}" text-anchor="middle" class="bmini" style="fill:#fff;font-size:11px">${fr(E, 1)} V</text>`;
+      if (dead)
+        v += `<path d="M${cx - 18} ${cy - 18}l36 36M${cx + 18} ${cy - 18}l-36 36" stroke="#e53935" stroke-width="4"/>`;
+      const Iext = sim && !dead ? Math.max(0, (E - sim.V(d.id + '.+', d.id + '.-')) / (p.r || 0.5)) : 0;
+      line = dead
+        ? 'DÉTRUITE'
+        : `${fr(E, 1)} V continu${Iext > 0.005 ? ' · débite ' + fr(Iext, Iext < 10 ? 2 : 0) + ' A' : ''}`;
+      break;
+    }
+    case 'lbt': {
+      const burnt = S && S.burnt[d.id],
+        b = sim ? Math.min(1.2, sim.bright(d.id)) : 0,
+        lit = b > 0.02;
+      v = `${lit ? `<circle cx="${cx}" cy="${cy - 4}" r="${14 + b * 20}" fill="url(#bglow)" opacity="${0.3 + 0.6 * Math.min(1, b)}"/>` : ''}<circle cx="${cx}" cy="${cy - 4}" r="11" fill="${burnt ? '#616161' : lit ? `rgba(255,214,0,${0.35 + 0.65 * Math.min(1, b)})` : '#eef3f8'}" stroke="#7a8595" stroke-width="1.5"/><path d="M${cx - 4} ${cy - 2}l2-5 2 4 2-4 2 5" fill="none" stroke="${lit ? '#ff6f00' : '#9e9e9e'}" stroke-width="1.3"/><rect x="${cx - 6}" y="${cy + 6}" width="12" height="9" rx="2" fill="#a0a6ad"/>`;
+      line = burnt
+        ? 'GRILLÉE'
+        : lit
+          ? `${fr(sim.V(d.id + '.1', d.id + '.2'), 1)} V · ${Math.round(Math.min(1, b) * 100)} %`
+          : `éteinte · prévue pour ${fr(p.U || 12, 1)} V`;
+      break;
+    }
+    case 'car': {
+      const on = sim ? sim.lit(d.id) : false;
+      v = `<rect x="${cx - 22}" y="${cy - 20}" width="44" height="40" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="8" fill="${on ? '#ffd54f' : '#cfd8dc'}"/>${on ? `<path class="heatw" d="M${cx - 28} ${cy - 8}q-5 8 0 16M${cx + 28} ${cy - 8}q5 8 0 16" fill="none" stroke="#ff9800" stroke-width="2"/>` : ''}`;
+      line = S && S.burnt[d.id] ? 'hors service' : on ? 'DING DONG' : 'silencieux';
+      break;
+    }
+    case 'trf': {
+      const T = (S && S.trf[d.id]) || {},
+        cut = S && S.burnt[d.id];
+      v = bacDin(
+        cx - 26,
+        cy - 27,
+        52,
+        54,
+        `<path d="M14 12v30M38 12v30" stroke="#90a4ae"/>${[0, 1, 2, 3].map(k => `<path d="M14 ${14 + k * 7}a4 3.5 0 0 1 0 7M38 ${14 + k * 7}a4 3.5 0 0 0 0 7" fill="none" stroke="${BAC_COL.cu}" stroke-width="2"/>`).join('')}<text x="26" y="50" text-anchor="middle" class="bmini">230/${p.U2 || 12} V</text>`
+      );
+      line = cut
+        ? 'PROTECTION THERMIQUE · touche'
+        : sim && T.E2
+          ? `${fr(cabs(T.E2), 1)} V à vide · ${fr(T.Io || 0, 2)} A / ${fr((p.S || 60) / (p.U2 || 12), 1)} A`
+          : `${p.S || 60} VA · sans tension`;
       break;
     }
     case 'gtbo':

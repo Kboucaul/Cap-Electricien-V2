@@ -245,6 +245,232 @@ const BAC_EXP = [
     ]
   },
   {
+    id: 'prises',
+    t: 'Combien de prises ?',
+    d: 'Un circuit de prises 16 A en 1,5 mm² : jusqu’où peut-on aller ?',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
+      ['P1', 'prise', 'Prise 1', 20, 240],
+      ['P2', 'prise', 'Prise 2', 190, 240],
+      ['P3', 'prise', 'Prise 3', 360, 240],
+      ['P4', 'prise', 'Prise 4', 530, 240],
+      ['P5', 'prise', 'Prise 5', 20, 420],
+      ['P6', 'prise', 'Prise 6', 190, 420],
+      ['P7', 'prise', 'Prise 7', 360, 420],
+      ['P8', 'prise', 'Prise 8', 530, 420]
+    ],
+    w: [
+      ['Q.L', 'P1.L', 'L'],
+      ['Q.N', 'P1.N', 'N'],
+      ['Q.PE', 'P1.PE', 'PE'],
+      ['P1.L', 'P2.L', 'L'],
+      ['P1.N', 'P2.N', 'N'],
+      ['P1.PE', 'P2.PE', 'PE'],
+      ['P2.L', 'P3.L', 'L'],
+      ['P2.N', 'P3.N', 'N'],
+      ['P2.PE', 'P3.PE', 'PE'],
+      ['P3.L', 'P4.L', 'L'],
+      ['P3.N', 'P4.N', 'N'],
+      ['P3.PE', 'P4.PE', 'PE'],
+      ['P4.L', 'P5.L', 'L'],
+      ['P4.N', 'P5.N', 'N'],
+      ['P4.PE', 'P5.PE', 'PE'],
+      ['P5.L', 'P6.L', 'L'],
+      ['P5.N', 'P6.N', 'N'],
+      ['P5.PE', 'P6.PE', 'PE'],
+      ['P6.L', 'P7.L', 'L'],
+      ['P6.N', 'P7.N', 'N'],
+      ['P6.PE', 'P7.PE', 'PE'],
+      ['P7.L', 'P8.L', 'L'],
+      ['P7.N', 'P8.N', 'N'],
+      ['P7.PE', 'P8.PE', 'PE']
+    ],
+    obs: [
+      'Touche ✓ (Analyser) : 8 prises en 16 A / 1,5 mm², c’est le maximum autorisé.',
+      'Ouvre la fiche de la prise 8 (roue dentée) et touche « Repiquer une prise » : l’analyse signale la 9ᵉ.',
+      'Passe le disjoncteur en 20 A : l’analyse exige alors du 2,5 mm² (fiche de chaque fil). En 20 A / 2,5 mm², on va jusqu’à 12 prises.',
+      'Branche des appareils sur plusieurs prises et regarde le courant dans le premier fil : c’est lui qui transporte tout.'
+    ]
+  },
+  {
+    id: 'plaque',
+    t: 'Plaque de cuisson',
+    d: '7 200 W sur un circuit de prises : que se passe-t-il ?',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 20 A', 20, 20, { In: 20, idg: 'ID1' }],
+      ['K', 'rec', 'Plaque de cuisson', 40, 240, { P: 7200, kind: 'plaque' }]
+    ],
+    w: [
+      ['Q.L', 'K.L', 'L', 2.5],
+      ['Q.N', 'K.N', 'N', 2.5],
+      ['Q.PE', 'K.PE', 'PE', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : la plaque tire environ 31 A. Le disjoncteur 20 A finit par déclencher (surcharge).',
+      'Passe le disjoncteur en 32 A : il tient, mais les fils de 2,5 mm² dépassent les 20 A prévus pour leur section et rougissent.',
+      'Passe les trois fils en 6 mm² (fiche du fil) : c’est le circuit réglementaire, 32 A / 6 mm², circuit dédié.',
+      'Touche ✓ : l’analyse vérifie le calibre, la section et qu’aucun autre appareil ne partage ce circuit.'
+    ]
+  },
+  {
+    id: 'vmc',
+    t: 'VMC 2 vitesses',
+    d: 'Disjoncteur 2 A et commande de grande vitesse en cuisine.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur VMC 2 A', 20, 20, { In: 2, idg: 'ID1' }],
+      ['S', 'vv', 'Commande cuisine', 20, 240],
+      ['V', 'vmc', 'VMC', 200, 240]
+    ],
+    w: [
+      ['Q.L', 'S.C', 'L'],
+      ['S.1', 'V.V1', 'R'],
+      ['S.2', 'V.V2', 'R'],
+      ['V.N', 'Q.N', 'N'],
+      ['V.PE', 'Q.PE', 'PE']
+    ],
+    obs: [
+      'Mets sous tension : la VMC tourne en petite vitesse (V1), en permanence.',
+      'Touche la commande cuisine : grande vitesse (V2). Une seule vitesse à la fois grâce au va-et-vient.',
+      'Relie V1 et V2 ensemble avec un fil : les deux bobinages sont alimentés en même temps, c’est ce qu’il ne faut jamais faire.',
+      'Circuit VMC : disjoncteur 2 A, 1,5 mm², circuit dédié.'
+    ]
+  },
+  {
+    id: 'filpilote',
+    t: 'Radiateurs et fil pilote',
+    d: 'Deux radiateurs commandés par un programmateur.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur chauffage 20 A', 20, 20, { In: 20, idg: 'ID1' }],
+      ['PG', 'prog', 'Programmateur', 220, 20],
+      ['R1', 'rad', 'Radiateur séjour', 20, 260, { P: 1500, kind: 'rad' }],
+      ['R2', 'rad', 'Radiateur chambre', 200, 260, { P: 1500, kind: 'rad' }]
+    ],
+    w: [
+      ['Q.L', 'R1.L', 'L', 2.5],
+      ['Q.N', 'R1.N', 'N', 2.5],
+      ['R1.L', 'R2.L', 'L', 2.5],
+      ['R1.N', 'R2.N', 'N', 2.5],
+      ['Q.L', 'PG.L', 'L', 2.5],
+      ['Q.N', 'PG.N', 'N', 2.5],
+      ['PG.FP', 'R1.FP', 'L2', 2.5],
+      ['R1.FP', 'R2.FP', 'L2', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : ordre Confort, les deux radiateurs chauffent (environ 6,5 A chacun).',
+      'Touche le programmateur : Éco (230 V sur le fil pilote), puis Hors-gel et Arrêt. Regarde les radiateurs et le journal.',
+      'Débranche le fil pilote d’un radiateur : sans signal, il repasse en Confort.',
+      'Radiateurs classe II : pas de borne de terre. Circuit chauffage 20 A / 2,5 mm² jusqu’à 4 500 W : repique des radiateurs et lance ✓.'
+    ]
+  },
+  {
+    id: 'tableau',
+    t: 'Mini tableau électrique',
+    d: 'AGCP, interrupteur différentiel, deux disjoncteurs divisionnaires.',
+    dev: [
+      ['A', 'src', 'AGCP 500 mA', 20, 20, { In: 45, idg: 'AGCP', idS: 0.5, kind: 'agcp' }],
+      ['I', 'id2', 'ID 30 mA', 40, 230, { IdS: 0.03, In: 40, type: 'AC' }],
+      ['D1', 'dj', 'Éclairage 16 A', 20, 430, { In: 16 }],
+      ['D2', 'dj', 'Prises 20 A', 190, 430, { In: 20 }],
+      ['S', 'sw', 'Interrupteur', 20, 650],
+      ['E', 'lamp', 'Lampe', 170, 650],
+      ['P', 'prise', 'Prise', 330, 650]
+    ],
+    w: [
+      ['A.L', 'I.1', 'L', 10],
+      ['A.N', 'I.3', 'N', 10],
+      ['I.2', 'D1.1', 'L', 10],
+      ['I.4', 'D1.3', 'N', 10],
+      ['I.2', 'D2.1', 'L', 10],
+      ['I.4', 'D2.3', 'N', 10],
+      ['D1.2', 'S.L', 'L'],
+      ['S.1', 'E.L', 'R'],
+      ['D1.4', 'E.N', 'N'],
+      ['A.PE', 'E.PE', 'PE'],
+      ['D2.2', 'P.L', 'L', 2.5],
+      ['D2.4', 'P.N', 'N', 2.5],
+      ['A.PE', 'P.PE', 'PE', 2.5]
+    ],
+    obs: [
+      'Enclenche l’AGCP (touche-le) : l’ID et les deux disjoncteurs sont déjà fermés. Allume la lampe.',
+      'Branche « Lave-linge avec défaut d’isolement » sur la prise : l’ID 30 mA déclenche, l’AGCP 500 mA (retardé) reste fermé.',
+      'Branche la rallonge écrasée : c’est le disjoncteur 20 A des prises qui coupe, l’éclairage reste allumé (sélectivité).',
+      'Touche ✓ : la fiche de chaque circuit, et la règle de l’aval pour l’ID.'
+    ]
+  },
+  {
+    id: 'sonnette',
+    t: 'Sonnette',
+    d: 'Transformateur 8 V, bouton poussoir, carillon.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 2 A', 20, 20, { In: 2, idg: 'ID1' }],
+      ['T', 'trf', 'Transfo sonnerie', 200, 20, { U2: 8, S: 8 }],
+      ['BP', 'bp', 'Bouton de porte', 60, 260],
+      ['C', 'car', 'Carillon', 240, 260, { U: 8, P: 4 }]
+    ],
+    w: [
+      ['Q.L', 'T.L', 'L'],
+      ['Q.N', 'T.N', 'N'],
+      ['T.S1', 'BP.1', 'R'],
+      ['BP.2', 'C.1', 'R'],
+      ['C.2', 'T.S2', 'R']
+    ],
+    obs: [
+      'Mets sous tension et maintiens le bouton de porte : ding dong.',
+      'Mesure entre S1 et S2 : environ 8 V, bien en dessous de 50 V (TBTS).',
+      'Outil Toucher sur S1 : le secondaire n’est relié ni au réseau ni à la terre, aucun courant ne te traverse.',
+      'Relie le carillon directement au 230 V (déplace ses fils) : il grille.'
+    ]
+  },
+  {
+    id: 'spots',
+    t: 'Spots 12 V',
+    d: 'Un transformateur 60 VA et des spots halogènes de 20 W.',
+    dev: [
+      ['Q', 'src', 'Disjoncteur 16 A', 20, 20, { In: 16, idg: 'ID1' }],
+      ['T', 'trf', 'Transfo 12 V 60 VA', 200, 20, { U2: 12, S: 60 }],
+      ['S1', 'lbt', 'Spot 1', 20, 260, { U: 12, P: 20 }],
+      ['S2', 'lbt', 'Spot 2', 170, 260, { U: 12, P: 20 }],
+      ['S3', 'lbt', 'Spot 3', 320, 260, { U: 12, P: 20 }]
+    ],
+    w: [
+      ['Q.L', 'T.L', 'L'],
+      ['Q.N', 'T.N', 'N'],
+      ['T.S1', 'S1.1', 'R', 2.5],
+      ['T.S2', 'S1.2', 'R', 2.5],
+      ['S1.1', 'S2.1', 'R', 2.5],
+      ['S1.2', 'S2.2', 'R', 2.5],
+      ['S2.1', 'S3.1', 'R', 2.5],
+      ['S2.2', 'S3.2', 'R', 2.5]
+    ],
+    obs: [
+      'Mets sous tension : 3 × 20 W = 60 W, le transformateur est à sa puissance nominale (5 A au secondaire).',
+      'Repique un 4ᵉ spot (fiche d’un spot) : 80 W pour 60 VA, la protection thermique du transformateur coupe au bout de quelques secondes.',
+      'En très basse tension, le courant est fort : 5 A pour 60 W. Regarde la chute de tension dans les fils fins ou longs.',
+      'Branche un spot 12 V directement en 230 V : il grille aussitôt.'
+    ]
+  },
+  {
+    id: 'pile',
+    t: 'Pile et ampoule',
+    d: 'Le circuit le plus simple : une pile, un interrupteur, une ampoule.',
+    dev: [
+      ['B', 'pile', 'Pile 4,5 V', 20, 20, { E: 4.5, r: 0.6 }],
+      ['S', 'sw', 'Interrupteur', 20, 230],
+      ['L1', 'lbt', 'Ampoule 3,5 V', 200, 230, { U: 3.5, P: 0.7 }]
+    ],
+    w: [
+      ['B.+', 'S.L', 'C'],
+      ['S.1', 'L1.1', 'C'],
+      ['L1.2', 'B.-', 'L2']
+    ],
+    obs: [
+      'Ferme l’interrupteur : l’ampoule s’allume. Mesure la tension de la pile à vide puis en charge : elle baisse (résistance interne).',
+      'Ajoute une seconde ampoule 3,5 V en série (bouton +, puis câble) : chacune brille moins. En parallèle : chacune brille normalement, la pile débite plus.',
+      'Relie + et − avec un fil : court-circuit de la pile.',
+      'Remplace la pile par une 9 V : l’ampoule de 3,5 V grille.'
+    ]
+  },
+  {
     id: 'vv',
     t: 'Va-et-vient à câbler',
     d: 'Tout le matériel est posé : à toi de câbler.',
@@ -325,4 +551,16 @@ const BAC_EXP = [
       'Coupe le disjoncteur : l’onduleur s’arrête aussitôt. Sinon, un technicien travaillant sur le réseau serait en danger.'
     ]
   }
+];
+
+// classement des expériences dans le menu
+const BAC_EXP_G = [
+  ['Les bases', ['allumage', 'pile', 'vv', 'telerupteur', 'reparer']],
+  [
+    'Protections et dangers',
+    ['cc', 'surcharge', 'defaut', 'sansterre', 'sansdiff', 'neutre', 'longueur', 'serrage', 'calibre']
+  ],
+  ['Circuits du logement', ['tableau', 'prises', 'plaque', 'filpilote', 'vmc']],
+  ['Très basse tension', ['sonnette', 'spots']],
+  ['Moteurs et énergie', ['etoile', 'pv']]
 ];

@@ -77,10 +77,10 @@ sur le moteur de `22_cablage.js` :
 
 - `34b_bac_catalogue.js` : matériel de la palette, sections et calibres (NF C 15-100), états d'un bout de fil,
   effets du courant sur le corps, géométrie des appareils ;
-- `34c_bac_experiences.js` : expériences guidées (court-circuit, surcharge, défaut d'isolement…) ;
+- `34c_bac_experiences.js` : expériences guidées (court-circuit, surcharge, défaut d'isolement, tableau, plaque de cuisson, fil pilote, sonnette, piles…) et leur classement ;
 - `34d_bac_rendu.js` : dessin réaliste de chaque appareil selon son état calculé ;
 - `34e_bac_modele.js` : passage du montage au moteur (chaque fil devient R = ρ × L / S), récit de ce qui change,
-  « pourquoi ? », analyse du montage et contrôle à l'ohmmètre ;
+  « pourquoi ? », découpage en circuits (ce que protège chaque disjoncteur), analyse NF C 15-100 et contrôle à l'ohmmètre ;
 - `34f_bac.js` : l'écran (gestes, outils, fiches, sauvegarde dans `S.bac`).
 
 Pour ajouter un appareil : son type dans `DEV` et `build()` (`22_cablage.js`), une entrée dans `BAC_CAT`,

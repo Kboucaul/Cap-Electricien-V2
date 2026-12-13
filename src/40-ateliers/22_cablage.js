@@ -174,8 +174,38 @@ const DEV = {
     act: 'toggle'
   },
   gtbo: { t: ['C', 'Q1', 'Q2'], act: 'toggle2' },
-  m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true }
+  m3b: { t: ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'PE'], cl1: true },
+  // --- bac à sable : appareillage complémentaire ---
+  // interrupteur différentiel bipolaire : 1-2 phase, 3-4 neutre
+  id2: {
+    t: [
+      ['1', 't'],
+      ['3', 't'],
+      ['2', 'b'],
+      ['4', 'b']
+    ],
+    act: 'toggle'
+  },
+  rec: { t: ['L', 'N', 'PE'], act: 'toggle', cl1: true }, // appareil raccordé (plaque, four, lave-linge…)
+  rad: { t: ['L', 'N', 'FP'], act: 'toggle' }, // radiateur classe II à fil pilote
+  prog: { t: ['L', 'N', 'FP'], act: 'toggle4' }, // programmateur fil pilote
+  pile: { t: ['+', '-'] },
+  lbt: { t: ['1', '2'] }, // lampe très basse tension
+  car: { t: ['1', '2'] }, // carillon de sonnette
+  // transformateur de sécurité TBTS : primaire L N, secondaire S1 S2 (séparé du réseau)
+  trf: {
+    t: [
+      ['L', 't'],
+      ['N', 't'],
+      ['S1', 'b'],
+      ['S2', 'b']
+    ],
+    act: 'toggle'
+  }
 };
+// ordres du fil pilote (6 ordres réduits aux 4 de base)
+const FP_ORD = ['confort', 'eco', 'hg', 'arret'];
+const FP_N = { confort: 'Confort', eco: 'Éco', hg: 'Hors-gel', arret: 'Arrêt' };
 const termsOf = d =>
   DEV[d.ty].t.map(x =>
     Array.isArray(x) ? { k: x[0], s: x[1] } : { k: x, s: d.side || DEV[d.ty].side || 't' }
@@ -212,6 +242,8 @@ function makeSim(circ, wires, opts = {}) {
       coil: {},
       last: {},
       plug: {},
+      fp: {},
+      trf: {},
       touch: null,
       man: {},
       ve: {},
@@ -227,7 +259,7 @@ function makeSim(circ, wires, opts = {}) {
       st[d.id] =
         d.ty === 'sw2' || d.ty === 'gtbo'
           ? [0, 0]
-          : d.ty === 'qf3' || d.ty === 'dj'
+          : ['qf3', 'dj', 'id2', 'rec', 'rad', 'trf'].includes(d.ty)
             ? 1
             : d.ty === 'cjn'
               ? 1
@@ -241,6 +273,8 @@ function makeSim(circ, wires, opts = {}) {
   init();
   const gid = d => P(d).idg || 'ID1';
   const srcOn = d => S.man[d.id] && !S.trip[d.id] && !S.idTrip[gid(d)];
+  // appareil alimenté d'après la dernière résolution (programmateur…)
+  const devPow = i => !!R && cabs(csub(R.v(i + '.L'), R.v(i + '.N'))) > 150;
   // ---- construction du réseau ----
   function build(meas, noInj) {
     const M = [],
@@ -311,7 +345,7 @@ function makeSim(circ, wires, opts = {}) {
           if (!p && hs !== 'hs') mg(t('1'), t('2'));
           break;
         case 'lamp':
-          if (!S.burnt[i]) add(t('L'), t('N'), ZLAMP, 'lamp:' + i);
+          if (!S.burnt[i]) add(t('L'), t('N'), P(d).P ? [(NET.E * NET.E) / P(d).P, 0] : ZLAMP, 'lamp:' + i);
           if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i);
           break;
         case 'voy':
@@ -387,6 +421,57 @@ function makeSim(circ, wires, opts = {}) {
             add(t('3'), t('4'), [0.004, 0], 'djp:' + i + ':N');
           }
           break;
+        case 'id2':
+          if (s) {
+            add(t('1'), t('2'), [0.004, 0], 'idp:' + i + ':L');
+            add(t('3'), t('4'), [0.004, 0], 'idp:' + i + ':N');
+          }
+          break;
+        case 'rec':
+          if (s && !S.burnt[i]) add(t('L'), t('N'), [(NET.E * NET.E) / (P(d).P || 2000), 0], 'rec:' + i);
+          if (hs === 'isol') add(t('L'), t('PE'), [2, 0], 'leak:' + i);
+          break;
+        case 'rad':
+          add(t('FP'), t('N'), [100000, 0], 'fp:' + i);
+          if (s && ['confort', 'eco'].includes(S.fp[i] || 'confort'))
+            add(t('L'), t('N'), [(NET.E * NET.E) / (P(d).P || 1000), 0], 'rad:' + i);
+          break;
+        case 'prog':
+          add(t('L'), t('N'), [60000, 0], 'in:' + i);
+          // Éco = pleine alternance 230 V sur le fil pilote (les demi-alternances ne se calculent pas ici)
+          if ((s || 0) === 1 && devPow(i)) mg(t('L'), t('FP'));
+          break;
+        case 'pile':
+          if (!S.burnt[i]) {
+            const r = P(d).r || 0.5;
+            add(t('+'), t('-'), [r, 0], 'pile:' + i);
+            if (!noInj && !meas) J.push({ a: t('+'), b: t('-'), j: [(P(d).E || 4.5) / r, 0] });
+          }
+          break;
+        case 'lbt':
+          if (!S.burnt[i]) add(t('1'), t('2'), [(P(d).U || 12) ** 2 / (P(d).P || 20), 0], 'lbt:' + i);
+          break;
+        case 'car':
+          if (!S.burnt[i]) add(t('1'), t('2'), [(P(d).U || 8) ** 2 / (P(d).P || 4), 0], 'car:' + i);
+          break;
+        case 'trf': {
+          const U2 = P(d).U2 || 12,
+            Sn = P(d).S || 60,
+            Z2 = (0.1 * U2 * U2) / Sn,
+            T = S.trf[i] || {};
+          if (meas) {
+            add(t('L'), t('N'), [(0.05 * NET.E * NET.E) / Sn, 0], 'trp:' + i);
+            add(t('S1'), t('S2'), [Z2, 0], 'trs:' + i);
+            break;
+          }
+          add(t('L'), t('N'), [(NET.E * NET.E) / (0.03 * Sn), 0], 'trm:' + i);
+          if (s && !S.burnt[i]) {
+            add(t('S1'), t('S2'), [Z2, 0], 'trs:' + i);
+            if (T.E2) J.push({ a: t('S1'), b: t('S2'), j: cdiv(T.E2, [Z2, 0]) });
+            if (T.Ip) J.push({ a: t('N'), b: t('L'), j: T.Ip });
+          }
+          break;
+        }
         case 've':
           add(t('L'), t('N'), [60000, 0], 'in:' + i);
           if (S.ve[i]) add(t('L'), t('N'), [(NET.E * NET.E) / ((P(d).P || 7.4) * 1000), 0], 've:' + i);
@@ -537,18 +622,93 @@ function makeSim(circ, wires, opts = {}) {
     };
     const cur = {};
     for (const e of net.E) cur[e.tag] = cdiv(csub(v(e.a), v(e.b)), e.z);
-    return { v, cur, same: (a, b) => f(a) === f(b) };
+    // liaison par des conducteurs (fusions + fils résistifs du bac à sable)
+    const p2 = {},
+      g = x => {
+        x = f(x);
+        if (p2[x] === undefined) p2[x] = x;
+        while (p2[x] !== x) x = p2[x] = p2[p2[x]];
+        return x;
+      };
+    for (const e of net.E) if (e.tag.startsWith('wireR:')) p2[g(e.a)] = g(e.b);
+    return { v, cur, same: (a, b) => f(a) === f(b), link: (a, b) => g(a) === g(b) };
   }
   const vd = (a, b) => cabs(csub(R.v(a), R.v(b)));
   const devV = (i, a, b) => vd(i + '.' + a, i + '.' + b);
+  // résolution complète : les transformateurs couplent primaire et secondaire (point fixe)
+  const trfs = devs.filter(d => d.ty === 'trf');
+  function solveAll() {
+    let r = solveNet(build());
+    for (let k = 0; k < 8 && trfs.length; k++) {
+      R = r;
+      let dlt = 0;
+      for (const d of trfs) {
+        const U2 = P(d).U2 || 12,
+          m = U2 / NET.E,
+          Z2 = [(0.1 * U2 * U2) / (P(d).S || 60), 0],
+          on = st[d.id] && !S.burnt[d.id],
+          E2 = on ? cmul(csub(r.v(d.id + '.L'), r.v(d.id + '.N')), [m, 0]) : null,
+          Io =
+            on && S.trf[d.id] && S.trf[d.id].E2
+              ? cdiv(csub(S.trf[d.id].E2, csub(r.v(d.id + '.S1'), r.v(d.id + '.S2'))), Z2)
+              : C0,
+          Ip = cmul(Io, [m, 0]),
+          old = S.trf[d.id] || {};
+        dlt += cabs(csub(E2 || C0, old.E2 || C0)) + cabs(csub(Ip, old.Ip || C0));
+        S.trf[d.id] = { E2, Ip, Io: cabs(Io) };
+      }
+      r = solveNet(build());
+      if (dlt < 1e-3) break;
+    }
+    return r;
+  }
   // ---- mise à l'équilibre (bobines, protections) ----
   function settle() {
     let osc = 0,
       prev = '';
     for (let it = 0; it < 14; it++) {
-      R = solveNet(build());
+      R = solveAll();
       let ch = false;
       S.pw = { ...(S.pwPrev || {}) };
+      // piles : une pile ne se raccorde jamais au réseau
+      if (devs.some(d => d.ty === 'pile' && !S.burnt[d.id])) {
+        const R0 = solveNet(build(false, true));
+        for (const d of devs.filter(x => x.ty === 'pile' && !S.burnt[x.id])) {
+          if (cabs(R0.v(d.id + '.+')) > 50 || cabs(R0.v(d.id + '.-')) > 50) {
+            S.burnt[d.id] = true;
+            ch = true;
+            tlog(
+              `${d.lab} se retrouve sur le réseau 230 V : elle est détruite (échauffement, fuite, risque d'explosion). Une pile ne se raccorde jamais au réseau.`,
+              'ko'
+            );
+            continue;
+          }
+          const E = P(d).E || 4.5,
+            r = P(d).r || 0.5,
+            Iext = (E - devV(d.id, '+', '-')) / r,
+            cc = Iext > (0.5 * E) / r;
+          if (cc && !S.hum[d.id])
+            tlog(
+              `${d.lab} en court-circuit : ${fr(Iext, 1)} A. Elle chauffe et se vide${E >= 12 ? ' ; avec une batterie, arc violent et câbles qui fondent' : ''}.`,
+              'ko'
+            );
+          S.hum[d.id] = cc;
+        }
+      }
+      // fil pilote : ordre reçu par chaque radiateur
+      for (const d of devs.filter(x => x.ty === 'rad')) {
+        let o = 'confort';
+        const pg = devs.find(
+          x => x.ty === 'prog' && devV(x.id, 'L', 'N') > 150 && R.link(x.id + '.FP', d.id + '.FP')
+        );
+        if (pg) o = FP_ORD[st[pg.id] || 0];
+        else if (devV(d.id, 'FP', 'N') > 150) o = 'eco';
+        if (o !== (S.fp[d.id] || 'confort')) {
+          S.fp[d.id] = o;
+          ch = true;
+          if (devV(d.id, 'L', 'N') > 150) tlog(`${d.lab} reçoit l'ordre « ${FP_N[o]} » par le fil pilote.`);
+        }
+      }
       if (devs.some(d => d.ty === 'ond')) {
         const R0 = solveNet(build(false, true));
         for (const d of devs.filter(x => x.ty === 'ond')) {
@@ -570,7 +730,7 @@ function makeSim(circ, wires, opts = {}) {
       }
       for (const d of devs.filter(x => x.ty === 've')) {
         const pw = devV(d.id, 'L', 'N') > 200,
-          earth = R.same(d.id + '.PE', 'G.PE'),
+          earth = R.link(d.id + '.PE', 'G.PE'),
           want = !!st[d.id] && pw && earth;
         if (want !== !!S.ve[d.id]) {
           S.ve[d.id] = want;
@@ -609,6 +769,18 @@ function makeSim(circ, wires, opts = {}) {
           if (pw !== !!(S.pwPrev || {})[i]) ch = true;
           S.pw[i] = pw;
         }
+        if (
+          (d.ty === 'lbt' || d.ty === 'car') &&
+          !S.burnt[i] &&
+          devV(i, '1', '2') > (d.ty === 'lbt' ? 1.3 : 2) * (P(d).U || 12)
+        ) {
+          S.burnt[i] = true;
+          ch = true;
+          tlog(
+            `${d.lab} a grillé : ${Math.round(devV(i, '1', '2'))} V pour un appareil de ${P(d).U || 12} V.`,
+            'ko'
+          );
+        }
         if ((d.ty === 'lamp' || d.ty === 'ce') && !S.burnt[i] && devV(i, 'L', 'N') > 290) {
           S.burnt[i] = true;
           ch = true;
@@ -616,6 +788,7 @@ function makeSim(circ, wires, opts = {}) {
         }
       }
       // protections instantanées
+      let idJust = false;
       for (const d of devs) {
         if (d.ty === 'src' || d.ty === 'src3') {
           if (!srcOn(d)) continue;
@@ -649,6 +822,21 @@ function makeSim(circ, wires, opts = {}) {
             tlog(`Court-circuit ! ${d.lab} déclenche : ${Math.round(I)} A.`, 'ko');
           }
         }
+        if (d.ty === 'id2' && st[d.id]) {
+          const res = cabs(cadd(R.cur['idp:' + d.id + ':L'] || C0, R.cur['idp:' + d.id + ':N'] || C0)),
+            sn = P(d).IdS || 0.03;
+          if (res > sn) {
+            idJust = true;
+            st[d.id] = 0;
+            S.trip[d.id] = 'dd';
+            S.dd = R.cur;
+            ch = true;
+            tlog(
+              `${d.lab} déclenche : courant différentiel de ${res < 1 ? Math.round(res * 1000) + ' mA' : fr(res, 1) + ' A'} (seuil ${Math.round(sn * 1000)} mA).`,
+              'ko'
+            );
+          }
+        }
         if (d.ty === 'qf3')
           for (let k = 0; k < 3; k++) {
             const c = R.cur['fuse:' + d.id + ':' + k];
@@ -674,7 +862,9 @@ function makeSim(circ, wires, opts = {}) {
           for (const [k, c] of Object.entries(R.cur))
             if (k.startsWith('pole:' + d.id + ':')) grp[g] = cadd(grp[g], c);
         }
-      const gs = Object.entries(grp).filter(([g, s]) => cabs(s) > sens[g]);
+      // un différentiel de tête de plus de 30 mA (AGCP 500 mA) est retardé (type S) :
+      // si un interrupteur différentiel en aval vient de couper, il ne déclenche pas (sélectivité)
+      const gs = Object.entries(grp).filter(([g, s]) => cabs(s) > sens[g] && !(idJust && sens[g] > 0.03));
       if (gs.length) {
         const body = R.cur.body ? cabs(R.cur.body) : 0,
           earth = cabs(R.cur.earth || C0);
@@ -706,7 +896,7 @@ function makeSim(circ, wires, opts = {}) {
           }
       }
     }
-    R = solveNet(build());
+    R = solveAll();
   }
   // ---- moteurs ----
   function motor(id) {
@@ -789,6 +979,21 @@ function makeSim(circ, wires, opts = {}) {
           tlog(`Surcharge : ${d.lab} déclenche.`, 'ko');
         }
       }
+      if (d.ty === 'trf' && st[i] && !S.burnt[i]) {
+        const In2 = (P(d).S || 60) / (P(d).U2 || 12),
+          I = (S.trf[i] || {}).Io || 0;
+        S.heat[i] =
+          I > 1.1 * In2 ? (S.heat[i] || 0) + dt * ((I / In2) ** 2 - 1) : Math.max(0, (S.heat[i] || 0) - dt);
+        if (S.heat[i] > 3) {
+          S.burnt[i] = 'th';
+          S.heat[i] = 0;
+          ch = true;
+          tlog(
+            `${d.lab} : sa protection thermique coupe le secondaire (${fr(I, 1)} A pour ${fr(In2, 1)} A nominal). Touche-le pour réarmer une fois la cause supprimée.`,
+            'ko'
+          );
+        }
+      }
       if (d.ty === 'rt3' && !S.rtTrip[i]) {
         const Ir = P(d).Ir || 3.4,
           I = Math.max(...[0, 1, 2].map(k => cabs(R.cur['rtp:' + i + ':' + k] || C0)));
@@ -819,8 +1024,23 @@ function makeSim(circ, wires, opts = {}) {
       }
     }
     if (ch) settle();
-    else R = solveNet(build());
+    else R = solveAll();
   }
+  // reprise de l'état d'une simulation précédente (bac à sable : le câblage vient de changer)
+  function copyFrom(prev) {
+    for (const d of devs) {
+      const i = d.id,
+        had = prev && prev.circ.dev.some(x => x.id === i && x.ty === d.ty);
+      if (had) {
+        const v = prev.st[i];
+        st[i] = Array.isArray(v) ? [...v] : v;
+        for (const k of ['man', 'trip', 'burnt', 'plug', 'rtTrip', 'fuse', 'timer', 'heat', 'hum', 'fp'])
+          if (prev.S[k] && prev.S[k][i] !== undefined) S[k][i] = prev.S[k][i];
+      } else if (d.ty === 'src' || d.ty === 'src3') S.man[i] = 0;
+    }
+    if (prev) Object.assign(S.idTrip, prev.S.idTrip);
+  }
+  if ('prev' in opts) copyFrom(opts.prev);
   settle();
   const api = {
     st,
@@ -844,9 +1064,16 @@ function makeSim(circ, wires, opts = {}) {
       if (d.ty === 'ce') return !S.burnt[id] && devV(id, 'L', 'N') > 200;
       if (d.ty === 've') return !!S.ve[id];
       if (d.ty === 'ond') return !!S.ond[id];
+      if (d.ty === 'lbt') return api.bright(id) > 0.3;
+      if (d.ty === 'car') return !S.burnt[id] && devV(id, '1', '2') > 0.6 * ((d.p || {}).U || 8);
+      if (d.ty === 'rec') return !S.burnt[id] && !!st[id] && devV(id, 'L', 'N') > 200;
+      if (d.ty === 'rad')
+        return !!st[id] && ['confort', 'eco'].includes(S.fp[id] || 'confort') && devV(id, 'L', 'N') > 200;
       return devV(id, 'L', 'N') > 200;
     },
     bright(id) {
+      const d = byId[id];
+      if (d.ty === 'lbt') return S.burnt[id] ? 0 : (devV(id, '1', '2') / ((d.p || {}).U || 12)) ** 2;
       const u = devV(id, 'L', 'N');
       return S.burnt[id] ? 0 : (u / NET.E) ** 2;
     },
@@ -903,15 +1130,23 @@ function makeSim(circ, wires, opts = {}) {
     },
     toggle(id, k) {
       const t = byId[id].ty;
-      if (t === 'dj' && S.trip[id]) {
+      if ((t === 'dj' || t === 'id2') && S.trip[id]) {
         delete S.trip[id];
         tlog(`Réarmement de ${byId[id].lab}.`);
+      }
+      if (t === 'trf') {
+        if (S.burnt[id]) {
+          delete S.burnt[id];
+          tlog(`${byId[id].lab} réarmé.`);
+        }
+        return settle();
       }
       if (Array.isArray(st[id])) {
         const v = [...st[id]];
         v[k || 0] = v[k || 0] ? 0 : 1;
         st[id] = v;
       } else if (DEV[t].act === 'toggle3') st[id] = (st[id] + 1) % 3;
+      else if (DEV[t].act === 'toggle4') st[id] = ((st[id] || 0) + 1) % 4;
       else if (t === 'det') S.timer[id] = (byId[id].p && byId[id].p.T) || 20;
       else st[id] = st[id] ? 0 : 1;
       settle();
@@ -986,7 +1221,7 @@ function makeSim(circ, wires, opts = {}) {
     touch(id) {
       const d = byId[id];
       S.touch = id + '.PE';
-      R = solveNet(build());
+      R = solveAll();
       const I = cabs(R.cur.body || C0),
         mA = Math.round(I * 1000),
         U = Math.round(cabs(R.v(id + '.PE')));
@@ -1006,30 +1241,25 @@ function makeSim(circ, wires, opts = {}) {
     },
     // contact direct : une main sur un point quelconque (nœud), les pieds à la terre
     touchAt(node) {
-      const before = new Set(Object.keys(S.idTrip).filter(g => S.idTrip[g]));
+      const before = new Set([
+        ...Object.keys(S.idTrip).filter(g => S.idTrip[g]),
+        ...Object.keys(S.trip).filter(k => S.trip[k] === 'dd')
+      ]);
       S.touch = node;
-      R = solveNet(build());
+      R = solveAll();
       const I = cabs(R.cur.body || C0),
         U = cabs(R.v(node));
       settle();
       S.touch = null;
       settle();
-      const cut = Object.keys(S.idTrip).some(g => S.idTrip[g] && !before.has(g));
+      const cut =
+        Object.keys(S.idTrip).some(g => S.idTrip[g] && !before.has(g)) ||
+        Object.keys(S.trip).some(k => S.trip[k] === 'dd' && !before.has(k));
       return { mA: I * 1000, U, cut };
     },
     // reprend l'état d'une simulation précédente (après une modification du câblage)
     adopt(prev) {
-      for (const d of devs) {
-        const i = d.id,
-          had = prev && prev.circ.dev.some(x => x.id === i && x.ty === d.ty);
-        if (had) {
-          const v = prev.st[i];
-          st[i] = Array.isArray(v) ? [...v] : v;
-          for (const k of ['man', 'trip', 'burnt', 'plug', 'rtTrip', 'fuse', 'timer', 'heat'])
-            if (prev.S[k] && prev.S[k][i] !== undefined) S[k][i] = prev.S[k][i];
-        } else if (d.ty === 'src' || d.ty === 'src3') S.man[i] = 0;
-      }
-      if (prev) Object.assign(S.idTrip, prev.S.idTrip);
+      copyFrom(prev);
       settle();
     },
     reset() {

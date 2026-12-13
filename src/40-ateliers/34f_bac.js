@@ -34,14 +34,15 @@
 // réglages proposés dans la fiche d'un appareil : [clé, nom, valeurs, affichage, valeur par défaut]
 const BAC_PARAMS = {
   src: [
-    ['In', 'Calibre', [10, 16, 20, 25, 32, 40], v => v + ' A', 16],
+    ['In', 'Calibre', [2, 10, 16, 20, 25, 32, 40, 45], v => v + ' A', 16],
     [
       'idg',
       'Différentiel',
-      ['ID1', 'ID2', 'none'],
-      v => (v === 'none' ? 'aucun' : v === 'ID1' ? '30 mA n° 1' : '30 mA n° 2'),
+      ['ID1', 'ID2', 'AGCP', 'none'],
+      v => ({ ID1: 'groupe n° 1', ID2: 'groupe n° 2', AGCP: 'propre (AGCP)', none: 'aucun' })[v],
       'ID1'
     ],
+    ['idS', 'Sensibilité', [0.03, 0.3, 0.5], v => v * 1000 + ' mA', 0.03],
     ['ph', 'Phase du réseau', [1, 2, 3], v => 'L' + v, 1]
   ],
   src3: [
@@ -49,12 +50,25 @@ const BAC_PARAMS = {
     [
       'idg',
       'Différentiel',
-      ['ID1', 'ID2', 'none'],
-      v => (v === 'none' ? 'aucun' : v === 'ID1' ? '30 mA n° 1' : '30 mA n° 2'),
+      ['ID1', 'ID2', 'AGCP', 'none'],
+      v => ({ ID1: 'groupe n° 1', ID2: 'groupe n° 2', AGCP: 'propre (AGCP)', none: 'aucun' })[v],
       'ID1'
-    ]
+    ],
+    ['idS', 'Sensibilité', [0.03, 0.3, 0.5], v => v * 1000 + ' mA', 0.03]
   ],
-  dj: [['In', 'Calibre', [2, 10, 16, 20, 32], v => v + ' A', 16]],
+  id2: [
+    ['IdS', 'Sensibilité', [0.03, 0.3], v => v * 1000 + ' mA', 0.03],
+    ['In', 'Calibre', [25, 40, 63], v => v + ' A', 40],
+    ['type', 'Type', ['AC', 'A'], v => (v === 'A' ? 'A (plaque, lave-linge)' : 'AC'), 'AC']
+  ],
+  rec: [['P', 'Puissance', [200, 1000, 2000, 2200, 2500, 3500, 7200], v => bacNb(v) + ' W', 2000]],
+  rad: [['P', 'Puissance', [500, 750, 1000, 1500, 2000], v => bacNb(v) + ' W', 1000]],
+  trf: [
+    ['U2', 'Tension secondaire', [8, 12, 24], v => v + ' V', 12],
+    ['S', 'Puissance', [8, 60, 150], v => v + ' VA', 60]
+  ],
+  lamp: [['P', 'Puissance', [7, 60, 100], v => v + ' W', 60]],
+  dj: [['In', 'Calibre', [2, 10, 16, 20, 25, 32, 40], v => v + ' A', 16]],
   qf3: [['In', 'Fusibles aM', [2, 4, 6, 10], v => v + ' A', 6]],
   minu: [['T', 'Durée', [10, 30, 60, 180], v => v + ' s', 20]],
   det: [['T', 'Temporisation', [10, 30, 60, 180], v => v + ' s', 20]],
@@ -110,8 +124,8 @@ function bacOpen(B0, back, intro) {
     tool = 'main',
     mm = 'V',
     probes = [],
-    col = 'L',
-    sec = 1.5,
+    col = 'auto',
+    sec = 'auto',
     selT = null,
     view = null,
     pressed = null,
@@ -471,7 +485,7 @@ function bacOpen(B0, back, intro) {
       if (p.x != null) P.push(`<circle cx="${R1(p.x)}" cy="${R1(p.y)}" r="11" class="bprobe pr${k}"/>`);
     if (preview)
       P.push(
-        `<path d="M${R1(preview.a.x)} ${R1(preview.a.y)}L${R1(preview.b.x)} ${R1(preview.b.y)}" class="bprev" stroke="${fil(col).c}"/>`
+        `<path d="M${R1(preview.a.x)} ${R1(preview.a.y)}L${R1(preview.b.x)} ${R1(preview.b.y)}" class="bprev" stroke="${col === 'auto' ? '#888' : fil(col).c}"/>`
       );
     const html = P.join('');
     if (html !== lastSvg) {
@@ -531,9 +545,11 @@ function bacOpen(B0, back, intro) {
     $$('#btl [data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === tool));
     const sb = $('#bsb');
     if (tool === 'wire') {
-      sb.innerHTML = `<div class="bac-cols">${FILS.map(f => `<button data-col="${f.k}" aria-pressed="${col === f.k}" aria-label="${esc(f.n)}"><i style="background:${f.c.startsWith('url') ? 'repeating-linear-gradient(45deg,#2e9d57 0 5px,#ffd400 5px 10px)' : f.c}"></i></button>`).join('')}<span class="bac-sep"></span>${BAC_SECTIONS.map(s => `<button data-sec="${s}" aria-pressed="${sec === s}">${fr(s, 1)}</button>`).join('')}</div><small>${selT ? `Départ : ${esc(termLabN(selT))}. Touche l'arrivée (ou le vide pour un bout libre).` : `${esc(fil(col).n)}, ${fr(sec, 1)} mm² · touche deux bornes, ou glisse d'une borne à l'autre.`}</small>`;
+      sb.innerHTML = `<div class="bac-cols"><button data-col="auto" aria-pressed="${col === 'auto'}">Auto</button>${FILS.map(f => `<button data-col="${f.k}" aria-pressed="${col === f.k}" aria-label="${esc(f.n)}"><i style="background:${f.c.startsWith('url') ? 'repeating-linear-gradient(45deg,#2e9d57 0 5px,#ffd400 5px 10px)' : f.c}"></i></button>`).join('')}<span class="bac-sep"></span><button data-sec="auto" aria-pressed="${sec === 'auto'}">Auto</button>${BAC_SECTIONS.map(s => `<button data-sec="${s}" aria-pressed="${sec === s}">${fr(s, 1)}</button>`).join('')}</div><small>${selT ? `Départ : ${esc(termLabN(selT))}. Touche l'arrivée (ou le vide pour un bout libre).` : `${col === 'auto' ? 'Couleur selon la borne' : esc(fil(col).n)}, ${sec === 'auto' ? 'section selon le disjoncteur' : fr(sec, 1) + ' mm²'} · touche deux bornes, ou glisse d'une borne à l'autre.`}</small>`;
       $$('[data-col]', sb).forEach(b => (b.onclick = () => ((col = b.dataset.col), renderSub(), draw())));
-      $$('[data-sec]', sb).forEach(b => (b.onclick = () => ((sec = +b.dataset.sec), renderSub())));
+      $$('[data-sec]', sb).forEach(
+        b => (b.onclick = () => ((sec = b.dataset.sec === 'auto' ? 'auto' : +b.dataset.sec), renderSub()))
+      );
     } else if (tool === 'meter') {
       sb.innerHTML = `<div class="bac-seg">${[
         ['V', 'Voltmètre'],
@@ -591,6 +607,79 @@ function bacOpen(B0, back, intro) {
     `<div class="chips">${vals.map(v => `<button data-${key}='${JSON.stringify(v)}' aria-pressed="${v === cur}">${esc(f(v))}</button>`).join('')}</div>`;
   const fmtA = I => (I < 0.01 ? Math.round(I * 1000) + ' mA' : fr(I, I < 10 ? 2 : 1) + ' A');
 
+  // ---------- câblage rapide ----------
+  const prots = () => B.devs.filter(x => ['src', 'dj'].includes(x.ty));
+  const feedable = d =>
+    d.ty !== 'src' && d.ty !== 'dj' && termsOf(d).some(t => t.k === 'L') && termsOf(d).some(t => t.k === 'N');
+  const peOf = () => {
+    const bar = B.devs.find(x => x.ty === 'bar6' && (x.p || {}).kind === 'pe');
+    if (bar) {
+      const k = DEV.bar6.t.find(
+        k => !B.wires.some(w => ['a', 'b'].some(e => w[e].d === bar.id && w[e].k === k))
+      );
+      if (k) return { d: bar.id, k };
+    }
+    const s0 = B.devs.find(x => x.ty === 'src' || x.ty === 'src3');
+    return s0 ? { d: s0.id, k: 'PE' } : null;
+  };
+  // pose phase, neutre et terre entre une protection et un appareil
+  const feed = (d, P) => {
+    const In = (P.p || {}).In || 16,
+      sc = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10,
+      L = P.ty === 'dj' ? '2' : 'L',
+      N = P.ty === 'dj' ? '4' : 'N',
+      pe = P.ty === 'dj' ? peOf() : { d: P.id, k: 'PE' },
+      hasPE = termsOf(d).some(t => t.k === 'PE');
+    mutate(() => {
+      B.wires.push(bacMkWire(B, { d: P.id, k: L }, { d: d.id, k: 'L' }, 'L', sc));
+      B.wires.push(bacMkWire(B, { d: P.id, k: N }, { d: d.id, k: 'N' }, 'N', sc));
+      if (hasPE && pe) B.wires.push(bacMkWire(B, pe, { d: d.id, k: 'PE' }, 'PE', sc));
+    });
+    jpush(`${d.lab} raccordé à ${P.lab} en ${fr(sc, 1)} mm² (phase, neutre${hasPE ? ', terre' : ''}).`);
+  };
+  // ajoute le même appareil à côté, câblé en parallèle depuis celui-ci (repiquage)
+  const repiquer = d => {
+    const g = bacG(d),
+      nd = JSON.parse(JSON.stringify(d)),
+      inW = B.wires.find(w => w.c !== 'PE' && (w.a.d === d.id || w.b.d === d.id)),
+      sc = inW ? inW.s : 1.5;
+    nd.id = 'D' + B.n++;
+    const base = d.lab.replace(/\s*(n° )?\d+$/, '') || bacItem(d).lab;
+    let k = 2;
+    while (B.devs.some(x => x.lab === `${base} ${k}`)) k++;
+    nd.lab = `${base} ${k}`;
+    let x = d.x + g.w + 36,
+      y = d.y;
+    const clash = (x, y) =>
+      B.devs.some(
+        o => x < o.x + bacG(o).w + 20 && x + g.w + 20 > o.x && y < o.y + bacG(o).h + 60 && y + g.h + 60 > o.y
+      );
+    for (let k = 0; k < 30 && clash(x, y); k++) {
+      x += g.w + 36;
+      if (k % 4 === 3) {
+        x = d.x;
+        y += g.h + 90;
+      }
+    }
+    nd.x = x;
+    nd.y = y;
+    mutate(() => {
+      B.devs.push(nd);
+      for (const t of termsOf(d))
+        B.wires.push(
+          bacMkWire(
+            B,
+            { d: d.id, k: t.k },
+            { d: nd.id, k: t.k },
+            { L: 'L', N: 'N', PE: 'PE', FP: 'L2' }[t.k] || 'R',
+            sc
+          )
+        );
+    });
+    jpush(
+      `Repiquage : ${nd.lab} raccordé sur ${d.lab} (${fr(sc, 1)} mm²). Touche ✓ pour compter les points du circuit.`
+    );
+  };
   const devSheet = id => {
     const d = devOf(id);
     if (!d) return;
@@ -616,7 +705,16 @@ ${prm.map(([k, n, vals, f, def]) => `<div class="bac-row"><span>${esc(n)}</span>
 ${d.ty === 'prise' ? `<div class="bac-row"><span>Appareil branché</span><button class="btn small" id="bplug">${esc(APPS[sim.S.plug[id] || 'rien'].n)}</button></div>` : ''}
 ${d.ty === 'lamp' && sim.S.burnt[id] ? '<button class="btn small" id="bfix">Changer l’ampoule</button>' : ''}
 <div class="bac-live"><h4>Mesures ${on ? 'en direct' : '(hors tension)'}</h4><div class="bac-pots"><small>Potentiel de chaque borne par rapport à la terre</small>${pots}</div>${curs ? `<div class="bac-pots"><small>Courants calculés</small>${curs}</div>` : ''}${why ? `<p class="bac-why">${esc(why)}</p>` : ''}</div>
-<div class="bac-acts"><button class="btn small" id="bdup">${ic('copy')} Dupliquer</button><button class="btn small ko" id="bdel">${ic('trash')} Supprimer</button></div>`,
+${
+  feedable(d)
+    ? `<div class="bac-row"><span>Alimenter directement depuis</span><div class="chips">${
+        prots()
+          .map(x => `<button data-feed="${x.id}">${esc(x.lab)}</button>`)
+          .join('') || '<small>Ajoute d’abord un disjoncteur.</small>'
+      }</div><small>Pose la phase, le neutre${termsOf(d).some(t => t.k === 'PE') ? ' et la terre' : ''} avec la section adaptée au calibre.</small></div>`
+    : ''
+}
+<div class="bac-acts">${['prise', 'lamp', 'rad', 'lbt'].includes(d.ty) ? `<button class="btn small" id="brep">${ic('plus')} Repiquer ${{ prise: 'une prise', lamp: 'un point lumineux', rad: 'un radiateur', lbt: 'un spot' }[d.ty]}</button>` : ''}<button class="btn small" id="bdup">${ic('copy')} Dupliquer</button><button class="btn small ko" id="bdel">${ic('trash')} Supprimer</button></div>`,
       r => {
         $('#bnm', r).onchange = e => {
           const v = e.target.value.trim();
@@ -636,6 +734,19 @@ ${d.ty === 'lamp' && sim.S.burnt[id] ? '<button class="btn small" id="bfix">Chan
           );
         const pl = $('#bplug', r);
         if (pl) pl.onclick = () => appSheet(id);
+        $$('[data-feed]', r).forEach(
+          b =>
+            (b.onclick = () => {
+              closeSheet();
+              feed(d, devOf(b.dataset.feed));
+            })
+        );
+        const rp = $('#brep', r);
+        if (rp)
+          rp.onclick = () => {
+            closeSheet();
+            repiquer(d);
+          };
         const fx = $('#bfix', r);
         if (fx)
           fx.onclick = () => {
@@ -769,11 +880,21 @@ ${endRow('a')}${endRow('b')}
   };
   const palette = () => {
     sheet(
-      `<h3>Ajouter du matériel</h3>${BAC_CAT.map(
+      `<h3>Ajouter du matériel</h3><input class="bac-search" id="bps" type="search" placeholder="Chercher : prise, radiateur, Wago, pile…" aria-label="Chercher du matériel">${BAC_CAT.map(
         (g, gi) =>
-          `<h4 class="bac-cat">${esc(g.g)}</h4><div class="bac-pal">${g.items.map((it, k) => `<button data-it="${gi}:${k}">${bacThumb(it)}<span>${esc(it.n)}</span></button>`).join('')}</div>`
+          `<div class="bac-pg"><h4 class="bac-cat">${esc(g.g)}</h4><div class="bac-pal">${g.items.map((it, k) => `<button data-it="${gi}:${k}" data-q="${esc((it.n + ' ' + it.lab + ' ' + g.g).toLowerCase())}">${bacThumb(it)}<span>${esc(it.n)}</span></button>`).join('')}</div></div>`
       ).join('')}`,
-      r =>
+      r => {
+        const norm = t =>
+          t
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+        $('#bps', r).oninput = e => {
+          const q = norm(e.target.value.trim());
+          $$('[data-it]', r).forEach(b => (b.hidden = !!q && !norm(b.dataset.q).includes(q)));
+          $$('.bac-pg', r).forEach(g => (g.hidden = !$$('[data-it]', g).some(b => !b.hidden)));
+        };
         $$('[data-it]', r).forEach(
           b =>
             (b.onclick = () => {
@@ -781,7 +902,8 @@ ${endRow('a')}${endRow('b')}
               closeSheet();
               addDev(BAC_CAT[gi].items[k]);
             })
-        )
+        );
+      }
     );
   };
   // première place libre autour du centre de l'écran (en spirale), sans chevaucher un appareil
@@ -815,11 +937,57 @@ ${endRow('a')}${endRow('b')}
     mutate(() => B.devs.push({ id: 'D' + B.n++, ty: it.ty, lab, p, x: pos.x, y: pos.y }));
     jpush(`${lab} posé sur le plan. Fais-le glisser où tu veux.`);
   };
+  const expList = () =>
+    BAC_EXP_G.map(
+      ([g, ids]) =>
+        `<p class="bac-sg">${esc(g)}</p><div class="bac-list">${ids
+          .map(id => BAC_EXP.find(e => e.id === id))
+          .filter(Boolean)
+          .map(e => `<button data-exp="${e.id}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`)
+          .join('')}</div>`
+    ).join('');
+  // écran d'accueil du bac à sable : par où commencer
+  const start = () =>
+    sheet(
+      `<h3>Bac à sable</h3><p class="bac-desc">Un plan de travail où tout est simulé : pose le matériel, câble, coupe, dénude, mets sous tension, mesure, provoque des défauts.</p>
+<div class="bac-start"><button data-go="exp">${ic('flask')}<b>Expériences guidées</b><small>${BAC_EXP.length} montages prêts à tester, avec les étapes</small></button><button data-go="cap">${ic('plug')}<b>Montages du CAP</b><small>${Object.keys(CIRCUITS).length} schémas, câblés ou à câbler</small></button><button data-go="new">${ic('plus')}<b>Plan libre</b><small>Pars de zéro et construis ce que tu veux</small></button><button data-go="help">${ic('info')}<b>Mode d'emploi</b><small>Les outils et les gestes</small></button></div>`,
+      r =>
+        $$('[data-go]', r).forEach(
+          b =>
+            (b.onclick = () => {
+              const g = b.dataset.go;
+              if (g === 'new') return load(bacNew());
+              if (g === 'help') return help();
+              sheet(
+                g === 'exp'
+                  ? `<h3>Expériences guidées</h3>${expList()}`
+                  : `<h3>Montages du CAP</h3><div class="bac-list">${capList()}</div>`,
+                r2 => bindLoads(r2)
+              );
+            })
+        )
+    );
+  const capList = () =>
+    Object.entries(CIRCUITS)
+      .map(
+        ([id, C]) =>
+          `<div class="bac-li"><span><b>${esc(C.t)}</b><small>${esc(C.cat)} · ${'★'.repeat(C.lvl)}</small></span><button class="btn small" data-cir="${id}:1">câblé</button><button class="btn small" data-cir="${id}:0">à câbler</button></div>`
+      )
+      .join('');
+  const bindLoads = r => {
+    $$('[data-exp]', r).forEach(
+      b => (b.onclick = () => load(bacFromExp(BAC_EXP.find(e => e.id === b.dataset.exp))))
+    );
+    $$('[data-cir]', r).forEach(b => {
+      const [id, wd] = b.dataset.cir.split(':');
+      b.onclick = () => load(bacFromCircuit(id, wd === '1'));
+    });
+  };
   const menu = () => {
     const saves = S.bac.saves || [];
     sheet(
       `<h3>Bac à sable</h3>
-<h4 class="bac-cat">${ic('flask')} Expériences guidées</h4><div class="bac-list">${BAC_EXP.map(e => `<button data-exp="${e.id}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`).join('')}</div>
+<h4 class="bac-cat">${ic('flask')} Expériences guidées</h4>${expList()}
 <h4 class="bac-cat">${ic('plug')} Montages du CAP</h4><p class="bac-desc">Les ${Object.keys(CIRCUITS).length} montages de l'atelier de câblage : déjà câblés pour les tester et les casser, ou à câbler toi-même.</p><div class="bac-list">${Object.entries(
         CIRCUITS
       )
@@ -838,7 +1006,7 @@ ${endRow('a')}${endRow('b')}
               .join('')
           : '<p class="bac-desc">Aucun montage enregistré.</p>'
       }</div>
-<div class="bac-acts"><button class="btn small" id="bnew">Nouveau plan vide</button><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button><button class="btn small" id="bhelp">${ic('info')} Mode d'emploi</button></div>`,
+<div class="bac-acts"><button class="btn small" id="bnew">Nouveau plan vide</button><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button><button class="btn small" id="bmemo">${ic('book')} Mémo sections et calibres</button><button class="btn small" id="bhelp">${ic('info')} Mode d'emploi</button></div>`,
       r => {
         $$('[data-exp]', r).forEach(
           b => (b.onclick = () => load(bacFromExp(BAC_EXP.find(e => e.id === b.dataset.exp))))
@@ -876,26 +1044,45 @@ ${endRow('a')}${endRow('b')}
           menu();
         };
         $('#bhelp', r).onclick = help;
+        $('#bmemo', r).onclick = memo;
       }
     );
   };
   const help = () =>
     sheet(`<h3>Mode d'emploi</h3><ul class="bac-help">
 <li><b>Ajouter</b> : choisis du matériel, il apparaît au centre. Fais-le glisser pour le placer. Deux doigts pour zoomer, glisse le fond pour te déplacer.</li>
-<li><b>Câbler</b> : choisis la couleur et la section, puis touche deux bornes (ou glisse de l'une à l'autre, avec n'importe quel outil). Lâche dans le vide : le fil garde un bout libre, à raccorder plus tard.</li>
+<li><b>Câbler</b> : touche deux bornes (ou glisse de l'une à l'autre, avec n'importe quel outil). En mode Auto, la couleur suit la borne (bleu pour N, vert-jaune pour PE, orange pour un retour…) et la section suit le calibre du disjoncteur. Lâche dans le vide : le fil garde un bout libre. Plus rapide : dans la fiche d'un appareil, « Alimenter directement depuis » pose phase, neutre et terre, et « Repiquer » ajoute une prise, un point lumineux ou un radiateur câblé en parallèle.</li>
 <li><b>Couper</b> : touche un fil. Les deux bouts coupés ne sont pas dénudés : avec <b>Dénuder</b>, prépare-les, puis fais glisser chaque bout dans une borne ou une Wago.</li>
 <li><b>Dénuder</b> : pour chaque bout, choisis bien dénudé, isolant laissé (pas de contact), trop dénudé (cuivre apparent) ou mal serré (contact qui chauffe).</li>
 <li><b>Main</b> : actionne les appareils (disjoncteurs, interrupteurs, poussoirs maintenus, prises…). La roue dentée ouvre la fiche : réglages, potentiels de chaque borne, courants, explication.</li>
 <li><b>Mesurer</b> : voltmètre et ohmmètre entre deux points, pince ampèremétrique sur un fil.</li>
 <li><b>Toucher</b> : ta main sur une borne, un bout nu ou une carcasse. Le courant dans le corps est calculé, avec ses effets.</li>
 <li><b>Tensions</b> entoure de rouge ce qui est à plus de 50 V de la terre. <b>Courants</b> anime les fils parcourus par un courant (va-et-vient : c'est de l'alternatif) et affiche sa valeur.</li>
-<li><b>✓ Analyser</b> vérifie le montage (couleurs, terre, coupure de la phase, sections et calibres, différentiel, bouts nus, chute de tension) et fait le contrôle à l'ohmmètre avant la mise sous tension.</li>
-<li>Calculs : réseau 230/400 V, fils en cuivre ρ = 0,0225 Ω·mm²/m, corps humain environ 1 000 Ω, différentiels 30 mA, disjoncteurs thermiques et magnétiques.</li></ul>`);
+<li><b>✓ Analyser</b> donne la fiche de chaque circuit (calibre, section, nombre de prises et de points lumineux, appareils) et vérifie le montage (couleurs, terre, coupure de la phase, sections et calibres, différentiel, bouts nus, chute de tension) et fait le contrôle à l'ohmmètre avant la mise sous tension.</li>
+<li><b>Menu</b> : expériences guidées, montages du CAP, tes montages enregistrés, et le mémo des sections et calibres.</li>
+<li>Calculs : réseau 230/400 V, piles en courant continu, transformateurs de sécurité, fils en cuivre ρ = 0,0225 Ω·mm²/m, corps humain environ 1 000 Ω, différentiels 30 mA, disjoncteurs thermiques et magnétiques.</li></ul>`);
+  const memo = () =>
+    sheet(
+      `<h3>Mémo : circuits du logement</h3><p class="bac-desc">NF C 15-100, conducteurs cuivre. Le disjoncteur protège le câble : on choisit son calibre d'après la section.</p><div class="bac-memo">${BAC_MEMO.map(
+        ([a, b, c, d]) =>
+          `<div><b>${esc(a)}</b><span>${esc(b)} · ${esc(c)}</span><small>${esc(d)}</small></div>`
+      ).join('')}</div>`
+    );
   const analyse = () => {
     const A = bacAnalyse(B, sim),
-      pc = bacPreCheck(B, sim);
+      pc = bacPreCheck(B, sim),
+      cs = bacCircuits(B).filter(c => c.loads.length);
     sheet(
-      `<h3>Analyse du montage</h3><ul class="bac-res">${A.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>${
+      `<h3>Analyse du montage</h3>${
+        cs.length
+          ? `<h4 class="bac-cat">Tes circuits</h4><div class="bac-circs">${cs
+              .map(
+                c =>
+                  `<div class="bac-circ ${c.msgs.some(m => m.k === 'ko') ? 'ko' : c.msgs.some(m => m.k === 'warn') ? 'warn' : 'ok'}"><b>${esc(c.p.lab)}</b><span>${c.In} A · ${c.minS ? fr(c.minS, 1) + ' mm²' : '—'}${c.has30 ? ' · 30 mA' : ' · sans 30 mA'}</span><small>${esc(bacCircDesc(c))}</small></div>`
+              )
+              .join('')}</div><h4 class="bac-cat">Remarques</h4>`
+          : ''
+      }<ul class="bac-res">${A.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>${
         pc.length
           ? `<h4 class="bac-cat">Contrôle avant mise sous tension (ohmmètre, disjoncteurs ouverts)</h4><ul class="bac-res">${pc.map(r => `<li class="${r.k}">${esc(r.m)}</li>`).join('')}</ul>`
           : ''
@@ -949,7 +1136,7 @@ ${endRow('a')}${endRow('b')}
     } else if (d.ty === 'lamp') return sim.S.burnt[id] ? (sim.lampFix(id), after()) : devSheet(id);
     else if (d.ty === 'qf3' && Object.values(sim.S.fuse[id] || {}).some(Boolean)) sim.fuseFix(id);
     else if (T.act === 'plug') return appSheet(id);
-    else if (T.act === 'toggle' || T.act === 'toggle3') {
+    else if (T.act === 'toggle' || T.act === 'toggle3' || T.act === 'toggle4') {
       sim.toggle(id);
       if (d.ty === 'dj' || d.ty === 'qf3' || d.ty === 'km3m') sound('clac');
     } else if (T.act === 'toggle2') sim.toggle(id, p.x < d.x + bacG(d).w / 2 ? 0 : 1);
@@ -966,6 +1153,46 @@ ${endRow('a')}${endRow('b')}
     else srcs.forEach(d => sim.breaker(d.id));
     sound('clac');
     after();
+  };
+  // couleur et section proposées automatiquement (code des couleurs, calibre du disjoncteur)
+  const PH_OUT = { src: ['L', 'L1', 'L2', 'L3'], src3: ['L1', 'L2', 'L3'], dj: ['1', '2'], id2: ['1', '2'] };
+  const CMD = [
+    'sw',
+    'sw2',
+    'vv',
+    'perm',
+    'bp',
+    'bpnc',
+    'minu',
+    'det',
+    'tl',
+    'km',
+    'kmi',
+    'inv',
+    'com3',
+    'cjn',
+    'linky',
+    'rt'
+  ];
+  const autoCol = (a, b) => {
+    const E = [a, b].filter(e => e && e.d).map(e => ({ d: devOf(e.d), k: e.k }));
+    if (E.some(e => e.k === 'PE' || (e.d.ty === 'bar6' && (e.d.p || {}).kind === 'pe'))) return 'PE';
+    if (E.some(e => e.k === 'N' || (['dj', 'id2'].includes(e.d.ty) && ['3', '4'].includes(e.k)))) return 'N';
+    if (E.some(e => e.k === 'FP')) return 'L2';
+    if (E.some(e => e.d.ty === 'pile')) return E.some(e => e.k === '-') ? 'L2' : 'C';
+    if (E.some(e => e.d.ty === 'src3'))
+      return { L2: 'L2', L3: 'L3' }[E.find(e => e.d.ty === 'src3').k] || 'L';
+    if (E.some(e => (PH_OUT[e.d.ty] || []).includes(e.k))) return 'L';
+    if (E.some(e => CMD.includes(e.d.ty) && !['L', 'C', 'A1', 'A2', 'N'].includes(e.k))) return 'R';
+    if (E.some(e => e.d.ty === 'trf' || e.d.ty === 'lbt' || e.d.ty === 'car')) return 'R';
+    return 'L';
+  };
+  const autoSec = (a, b) => {
+    const ids = [a, b].filter(e => e && e.d).map(e => e.d);
+    let In = 0;
+    for (const c of bacCircuits(B))
+      if (ids.includes(c.p.id) || c.devs.some(d => ids.includes(d.id))) In = Math.max(In, c.In);
+    return In ? BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10 : 1.5;
   };
   const connect = (from, to) => {
     // from / to : { node, d, k } (borne) · { fe: [i, e] } (bout libre) · { x, y } (point du plan)
@@ -994,10 +1221,12 @@ ${endRow('a')}${endRow('b')}
         const a = from.d ? { d: from.d, k: from.k } : { x: from.x, y: from.y },
           b = to.d ? { d: to.d, k: to.k } : { x: Math.round(to.x), y: Math.round(to.y) };
         if (a.d && b.d && a.d === b.d && a.k === b.k) return;
-        const w = bacMkWire(B, a, b, col, sec);
+        const c = col === 'auto' ? autoCol(a, b) : col,
+          sc = sec === 'auto' ? autoSec(a, b) : sec,
+          w = bacMkWire(B, a, b, c, sc);
         B.wires.push(w);
         jpush(
-          `Fil ${bacFilN(col)} ${fr(sec, 1)} mm² (${fr(w.len, 1)} m) : ${endLab(w, 'a')} → ${endLab(w, 'b')}.`
+          `Fil ${bacFilN(c)} ${fr(sc, 1)} mm² (${fr(w.len, 1)} m) : ${endLab(w, 'a')} → ${endLab(w, 'b')}.`
         );
       }
     });
@@ -1112,7 +1341,9 @@ ${endRow('a')}${endRow('b')}
   };
   const endSpec = h => (h.k === 't' ? { node: h.node, d: h.d, k: h.k2 } : { fe: [h.i, h.e] });
   svg.onpointerdown = e => {
-    svg.setPointerCapture(e.pointerId);
+    try {
+      svg.setPointerCapture(e.pointerId);
+    } catch (err) {}
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 2) {
       const [p, q] = [...ptrs.values()];
@@ -1171,8 +1402,8 @@ ${endRow('a')}${endRow('b')}
     }
     if (h.k === 'd') {
       const d = devOf(h.d);
-      d.x = Math.round(drag.o.x + w.x - drag.w0.x);
-      d.y = Math.round(drag.o.y + w.y - drag.w0.y);
+      d.x = Math.round((drag.o.x + w.x - drag.w0.x) / 6) * 6;
+      d.y = Math.round((drag.o.y + w.y - drag.w0.y) / 6) * 6;
       draw();
     } else if (h.k === 'fe') {
       const W = B.wires[h.i];
@@ -1315,6 +1546,11 @@ ${endRow('a')}${endRow('b')}
         const d = devOf(h.d);
         if (DEV[d.ty].cl1 && DEV[d.ty].t.includes('PE'))
           return touchNode(d.id + '.PE', 'la carcasse métallique de ' + d.lab);
+        if (d.ty === 'rad')
+          return jpush(
+            `${d.lab} est de classe II (double isolation) : pas de masse à relier à la terre, rien ne passe en touchant son enveloppe.`,
+            'ok'
+          );
         return jpush(
           `${d.lab} est en matière isolante : pas de masse métallique à toucher. Touche une de ses bornes pour un contact direct.`,
           'info'
@@ -1378,7 +1614,7 @@ ${endRow('a')}${endRow('b')}
   requestAnimationFrame(() => {
     fit();
     draw();
-    if (intro) help();
+    if (intro) start();
   });
   window.addEventListener('resize', () => view && setVB());
   const timer = setInterval(() => {
