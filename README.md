@@ -87,6 +87,11 @@ sur le moteur de `22_cablage.js` :
 Pour ajouter un appareil : son type dans `DEV` et `build()` (`22_cablage.js`), une entrée dans `BAC_CAT`,
 son dessin dans `bacDevVis()`. Pour une expérience : une entrée dans `BAC_EXP`.
 
+### Mini calculatrice
+
+`src/60-outils/43_calculette.js` : fenêtre flottante (barre du haut, bac à sable), analyseur sans `eval`
+(priorités, parenthèses, puissances, √, %, π, Ans), historique dans `S.calc`.
+
 ## Version à vendre (déblocage par code)
 
 `python3 build.py` produit deux versions à partir du même code :

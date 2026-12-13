@@ -165,6 +165,7 @@ function bacOpen(B0, back, intro) {
    <button id="bpow" class="bac-pow" aria-label="Interrupteur général">${ic('power')}<span>Général</span></button>
    <button id="bvt" class="bac-fb" aria-label="Vue des tensions">${ic('eye')}<span>Tensions</span></button>
    <button id="bvi" class="bac-fb" aria-label="Vue des courants">${ic('wave')}<span>Courants</span></button>
+   <button id="bcalc" class="bac-fb sm" aria-label="Calculatrice">${ic('calc')}</button>
    <button id="bzi" class="bac-fb sm" aria-label="Zoom avant">${ic('zin')}</button>
    <button id="bzo" class="bac-fb sm" aria-label="Zoom arrière">${ic('zout')}</button>
    <button id="bfit" class="bac-fb sm" aria-label="Tout voir">${ic('fit')}</button>
@@ -1754,6 +1755,7 @@ ${endRow('a')}${endRow('b')}
     draw();
   };
   $('#bzi').onclick = () => zoomAt(1.25);
+  $('#bcalc').onclick = () => calcOpen();
   $('#bzo').onclick = () => zoomAt(0.8);
   $('#bfit').onclick = fit;
   $$('#btl [data-tool]').forEach(
