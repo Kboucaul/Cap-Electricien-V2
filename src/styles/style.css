@@ -5575,3 +5575,115 @@ label,
   cursor: grab;
   touch-action: none;
 }
+
+/* --- retravailler ses erreurs --- */
+.btn.gwork {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+  border-color: var(--ko);
+  color: var(--ko);
+}
+.btn.gwork b {
+  margin-left: 4px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--ko);
+  color: #fff;
+  font-size: 13px;
+}
+.res .btn.gwork {
+  width: auto;
+}
+.gsum .btn.gwork + small {
+  margin-top: 8px;
+}
+/* --- rappel de cours pendant les exercices --- */
+.tocours {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 2px dashed currentColor;
+  font-weight: 800;
+  font-size: 14px;
+  color: inherit;
+  text-align: left;
+}
+.tocours svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.tocours small {
+  font-weight: 700;
+  opacity: 0.75;
+}
+.csheet {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  background: #0007;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.csheet[hidden] {
+  display: none;
+}
+.csheet-in {
+  width: 100%;
+  max-width: 760px;
+  max-height: 84vh;
+  overflow: auto;
+  background: var(--paper);
+  border-radius: 20px 20px 0 0;
+  border: 2.5px solid var(--ink);
+  border-top: 6px solid var(--c);
+  border-bottom: 0;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+}
+.csheet-h {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+  background: var(--paper);
+  z-index: 1;
+}
+.csheet-h span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.csheet-h svg {
+  width: 20px;
+  height: 20px;
+}
+.csheet-h small {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.csheet-h button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  color: var(--ink);
+}
+.csheet-f {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0 4px;
+  background: var(--paper);
+  display: flex;
+  justify-content: center;
+}

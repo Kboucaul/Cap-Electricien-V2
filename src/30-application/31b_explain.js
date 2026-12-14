@@ -10,9 +10,11 @@ const STOPW = new Set(
   )
 );
 const nrm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// mots courts du métier qu'on garde malgré leur longueur
+const SHORTW = new Set('ohm vmc kva kwh cos tbt ddr ups bt ht dj id pe ve pv gtb'.split(' '));
 const tokz = s =>
   (nrm(s).match(/[a-z0-9]+(?:,[0-9]+)?/g) || []).filter(
-    w => (w.length >= 4 || /\d/.test(w)) && !STOPW.has(w)
+    w => (w.length >= 4 || /\d/.test(w) || SHORTW.has(w)) && !STOPW.has(w)
   );
 let CIDX = null;
 function cIdx() {
@@ -82,11 +84,21 @@ function answerText(it) {
       return '';
   }
 }
-function courseFor(it) {
+function courseFor(it, min = 7) {
   const { L, idf } = cIdx(),
     mid = it._m || (it.m && it.m.id);
-  const q = new Set(tokz(String(it.t || '').replace(/[\[\]{}|]/g, ' ') + ' ' + answerText(it)));
-  const ans = new Set(tokz(answerText(it)));
+  // formules et unités : on les traduit en mots pour retrouver la bonne section
+  const formula = t =>
+    t
+      .replace(/Ω/g, ' ohm ')
+      .replace(/\b([UIR])\s*=\s*[UIR]\s*[×x*\/]\s*[UIR]\b/g, " loi d'ohm ")
+      .replace(/\bP\s*=\s*U\s*[×x*]\s*I\b/g, ' puissance ')
+      .replace(/\bkWh\b/g, ' énergie ');
+  const q = new Set(
+    tokz(formula(String(it.t || '').replace(/[\[\]{}|]/g, ' ') + ' ' + answerText(it) + ' ' + String(it.x || '')))
+  );
+  // mots de la réponse (sans les nombres seuls, trop fréquents pour départager les sections)
+  const ans = new Set(tokz(formula(answerText(it))).filter(w => !/^[\d,]+$/.test(w)));
   if (!q.size) return null;
   let best = null,
     bs = 0;
@@ -99,14 +111,19 @@ function courseFor(it) {
         if (ans.has(w)) hitA++;
       }
     });
+    // un mot de la question présent dans le titre de la section compte davantage
+    const ht = l.htk || (l.htk = new Set(tokz(l.h)));
+    q.forEach(w => {
+      if (ht.has(w)) s += idf(w) * 2;
+    });
     if (ans.size && !hitA) s *= 0.35;
-    if (l.m === mid) s *= 1.5;
+    if (l.m === mid) s *= 2.5;
     if (s > bs) {
       bs = s;
       best = l;
     }
   }
-  return bs >= 7 ? best : null;
+  return bs >= min ? best : null;
 }
 const FMTN = v => String(Math.round(v * 1000) / 1000).replace('.', ',');
 function correctionHTML(it) {
@@ -167,5 +184,17 @@ function explainHTML(it, ok, extra) {
     );
   else if (x && /^Cours :|^Tableau du cours|^Vocabulaire :/.test(x))
     parts.push(`<span class="ex"><small>${esc(x)}</small></span>`);
+  // bouton de rappel : le passage du cours concerné, sinon le cours du chapitre
+  const link =
+      c || (['cw', 'mem', 'ws', 'hang', 'multi'].includes(it.k) ? null : courseFor(it, 3)),
+    mid = it._m || (it.m && it.m.id);
+  if (link)
+    parts.push(
+      `<button class="tocours" data-cm="${esc(link.m)}" data-ch="${esc(link.h)}" data-ct="${esc(link.txt.slice(0, 80))}">${ic('book')} Revoir ce point du cours <small>${esc(link.h)}</small></button>`
+    );
+  else if (mid && MODS.some(m => m.id === mid))
+    parts.push(
+      `<button class="tocours" data-cm="${esc(mid)}" data-ch="" data-ct="">${ic('book')} Revoir le cours du chapitre</button>`
+    );
   return parts.join('');
 }

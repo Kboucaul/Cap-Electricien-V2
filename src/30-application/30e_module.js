@@ -66,12 +66,13 @@ function modView(id, tab = 'cours') {
         nOk = m.ex.filter(e => exState(e) === 'ok').length,
         nNew = m.ex.filter(e => exState(e) === 'new').length,
         nWork = m.ex.length - nOk - nNew,
+        nErr = workList(m.ex).length,
         next =
           GL.find(([k]) => k !== 'mix' && stats[k].status === 'todo' && stats[k].tot) ||
           GL.filter(([k]) => k !== 'mix' && stats[k].tot && stats[k].status !== 'done').sort(
             ([a], [b]) => stats[a].ok / stats[a].tot - stats[b].ok / stats[b].tot
           )[0];
-      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div><small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites d'affilée. Les jeux marqués <span class="gpct in">%</span> font avancer la jauge du chapitre.</small>${
+      tb.innerHTML = `<div class="gsum"><div class="gsum-n"><span class="ok"><b>${nOk}</b>maîtrisés</span><span class="work"><b>${nWork}</b>à retravailler</span><span class="new"><b>${nNew}</b>jamais faits</span></div>${nErr ? `<button class="btn gwork" id="gwork">${ic('err')} Retravailler mes erreurs <b>${nErr}</b></button>` : ''}<small>Sur les ${m.ex.length} exercices du module. Un exercice est maîtrisé après 2 réussites d'affilée. Les jeux marqués <span class="gpct in">%</span> font avancer la jauge du chapitre.</small>${
         next
           ? `<button class="btn y" id="gnext">${ic('bolt')} Conseillé : ${esc(next[1])}</button>`
           : nOk === m.ex.length
@@ -82,6 +83,10 @@ function modView(id, tab = 'cours') {
           `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}">${countsPct(k, stats[k]) ? '<span class="gpct" title="Compte dans la jauge du chapitre" aria-label="Compte dans la jauge du chapitre">%</span>' : ''}<span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
       ).join('')}</div>`;
       $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
+      const gw = $('#gwork');
+      if (gw)
+        gw.onclick = () =>
+          playWork(m.ex, { title: m.t + ' · mes erreurs', c: m.col, back: () => modView(m.id, 'jeux') });
       const gn = $('#gnext');
       if (gn) gn.onclick = () => go(() => startGame(m, next[0]));
     }
@@ -148,6 +153,23 @@ function gameBadge(st) {
         ? `<em class="grec">joué ${st.opened} fois</em>`
         : '';
   return `<span class="gst"><span class="gchip ${chip[1]}">${chip[0]}</span>${bar}${rec}</span>`;
+}
+// exercices qui posent problème : déjà ratés au moins une fois et pas encore maîtrisés, les plus ratés d'abord
+function workList(exs) {
+  return exs
+    .filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok)
+    .sort((a, b) => {
+      const A = S.items[a.id],
+        B = S.items[b.id];
+      return B.n - B.ok - (A.n - A.ok) || A.b - B.b;
+    });
+}
+// enchaîne les exercices à retravailler (tous types mélangés), 12 par série
+function playWork(exs, o) {
+  const L = workList(exs);
+  if (!L.length) return toast('Rien à retravailler : tout ce que tu as raté est rattrapé !');
+  const more = { n: () => workList(exs).length, go: () => playWork(exs, o) };
+  go(() => play(shuf(L.slice(0, 12)), { ...o, more }));
 }
 function startGame(m, g) {
   const back = () => modView(m.id, 'jeux'),

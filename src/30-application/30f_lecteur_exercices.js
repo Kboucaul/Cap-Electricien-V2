@@ -51,8 +51,16 @@ function play(items, o) {
           ? `<p class="oldrec">Ton record : ${S.best[o.key].ok} / ${S.best[o.key].n}</p>`
           : ''
     }<p style="font-weight:700">Exercices réussis du premier coup. Les erreurs reviendront dans ta page du jour.</p>
-  <div class="acts" style="justify-content:center">${res.some(r => !r) ? '<button class="btn" id="again-err">Refaire mes erreurs</button>' : ''}<button class="btn" id="again">Rejouer</button><button class="btn y" id="fin">Continuer</button></div></div></div>`;
+  <div class="acts" style="justify-content:center">${res.some(r => !r) ? '<button class="btn" id="again-err">Refaire mes erreurs</button>' : ''}<button class="btn" id="again">Rejouer</button><button class="btn y" id="fin">Continuer</button></div>${
+    o.more && o.more.n()
+      ? `<div class="acts" style="justify-content:center"><button class="btn gwork" id="more">${ic('err')} Encore ${o.more.n()} exercice${o.more.n() > 1 ? 's' : ''} à rattraper</button></div>`
+      : o.more
+        ? '<p class="newrec">Toutes tes erreurs sont rattrapées !</p>'
+        : ''
+  }</div></div>`;
     $('#fin').onclick = () => go(o.back || home);
+    const mo = $('#more');
+    if (mo) mo.onclick = () => o.more.go();
     $('#again').onclick = () =>
       go(() =>
         play(

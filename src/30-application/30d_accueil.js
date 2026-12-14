@@ -235,9 +235,8 @@ function home() {
     )
   );
   on('#t-errs', () => {
-    const w = ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok);
-    if (!w.length) return toast("Aucune erreur à retravailler pour l'instant !");
-    go(() => play(shuf(w).slice(0, 12), { title: 'Mes erreurs', c: '#d32f2f', back: home }));
+    if (!workList(ALL).length) return toast("Aucune erreur à retravailler pour l'instant !");
+    playWork(ALL, { title: 'Mes erreurs', c: '#d32f2f', back: home });
   });
   on('#bkf', backupFile);
   proDecorateHome();
