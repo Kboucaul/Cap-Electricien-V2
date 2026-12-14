@@ -5,6 +5,79 @@
  */
 
 const R = {};
+// Glisser-déposer au doigt ou à la souris, sans gêner le simple toucher (qui reste un clic).
+// root : conteneur ; sel : ce qu'on peut prendre ; tgt : sélecteur des zones de dépôt ;
+// drop(source, zone ou null) est appelé au lâcher.
+function dnd(root, sel, tgt, drop) {
+  $$(sel, root).forEach(src => {
+    if (src.disabled) return;
+    src.classList.add('dndable');
+    src.addEventListener(
+      'click',
+      ev => {
+        if (Date.now() - (+src.dataset.dragt || 0) < 450) {
+          ev.stopImmediatePropagation();
+          ev.preventDefault();
+        }
+      },
+      true
+    );
+    src.addEventListener('pointerdown', e => {
+      if (e.button > 0 || src.disabled) return;
+      const x0 = e.clientX,
+        y0 = e.clientY;
+      let ghost = null,
+        over = null;
+      const mv = ev => {
+        if (!ghost) {
+          if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 7) return;
+          const r = src.getBoundingClientRect();
+          ghost = src.cloneNode(true);
+          ghost.classList.add('dndghost');
+          ghost.style.width = r.width + 'px';
+          document.body.append(ghost);
+          src.classList.add('dndsrc');
+          root.classList.add('dnding');
+        }
+        if (ev.cancelable) ev.preventDefault();
+        ghost.style.transform = `translate(${ev.clientX}px,${ev.clientY}px) translate(-50%,-60%) rotate(-3deg) scale(1.06)`;
+        ghost.style.visibility = 'hidden';
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        ghost.style.visibility = '';
+        let z = el && el.closest(tgt);
+        if (z && !root.contains(z)) z = null;
+        if (z !== over) {
+          if (over) over.classList.remove('dndover');
+          over = z;
+          if (over) over.classList.add('dndover');
+        }
+      };
+      const up = ev => {
+        removeEventListener('pointermove', mv);
+        removeEventListener('pointerup', up);
+        removeEventListener('pointercancel', up);
+        if (!ghost) return;
+        src.dataset.dragt = Date.now();
+        ghost.remove();
+        src.classList.remove('dndsrc');
+        root.classList.remove('dnding');
+        if (over) over.classList.remove('dndover');
+        if (ev.type !== 'pointercancel') drop(src, over);
+      };
+      addEventListener('pointermove', mv, { passive: false });
+      addEventListener('pointerup', up);
+      addEventListener('pointercancel', up);
+    });
+  });
+}
+// petite secousse d'un élément
+const shakeEl = el => {
+  if (!el) return;
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 420);
+};
 R.qcm = (it, h, done) => {
   const op = shuf(it.a.map((t, k) => ({ t, ok: k === 0 })));
   h.innerHTML = `<div class="qt">${esc(it.t)}</div><div class="opts">${op.map((o, k) => `<button class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span>${esc(o.t)}</button>`).join('')}</div>`;
@@ -121,11 +194,13 @@ R.trou = (it, h, done) => {
     ans = parts.filter((_, k) => k % 2);
   const bank = shuf([...ans, ...it.d].map((w, k) => ({ w, k })));
   const fill = ans.map(() => null);
-  let cur = 0;
+  let cur = 0,
+    just = -1;
   const draw = () => {
-    h.innerHTML = `<div class="qt" style="margin-bottom:6px">Complète avec les étiquettes.</div><div class="holes">${parts.map((p, k) => (k % 2 ? `<button class="slot${(k - 1) / 2 === cur ? ' cur' : ''}" data-s="${(k - 1) / 2}">${fill[(k - 1) / 2] != null ? esc(bank[fill[(k - 1) / 2]].w) : '&nbsp;'}</button>` : esc(p))).join('')}</div>
+    h.innerHTML = `<div class="qt" style="margin-bottom:6px">Complète avec les étiquettes : touche-les ou fais-les glisser dans les trous.</div><div class="holes">${parts.map((p, k) => (k % 2 ? `<button class="slot${(k - 1) / 2 === cur ? ' cur' : ''}${(k - 1) / 2 === just ? ' just' : ''}" data-s="${(k - 1) / 2}">${fill[(k - 1) / 2] != null ? esc(bank[fill[(k - 1) / 2]].w) : '&nbsp;'}</button>` : esc(p))).join('')}</div>
   <div class="bank">${bank.map((b, k) => `<button class="chip${fill.includes(k) ? ' used' : ''}" data-b="${k}">${esc(b.w)}</button>`).join('')}</div>
   <div class="acts"><button class="btn y" id="ok" ${fill.includes(null) ? 'disabled' : ''}>Valider</button></div>`;
+    just = -1;
     $$('.slot', h).forEach(
       s =>
         (s.onclick = () => {
@@ -135,17 +210,26 @@ R.trou = (it, h, done) => {
           draw();
         })
     );
+    const put = (b, k) => {
+      const old = fill.indexOf(b);
+      if (old >= 0) fill[old] = null;
+      fill[k] = b;
+      just = k;
+      const nx = fill.indexOf(null);
+      cur = nx < 0 ? k : nx;
+      draw();
+    };
     $$('.chip', h).forEach(
       c =>
         (c.onclick = () => {
           let k = fill[cur] == null ? cur : fill.indexOf(null);
           if (k < 0) return;
-          fill[k] = +c.dataset.b;
-          const nx = fill.indexOf(null);
-          cur = nx < 0 ? k : nx;
-          draw();
+          put(+c.dataset.b, k);
         })
     );
+    dnd(h, '.bank .chip:not(.used)', '.slot', (src, z) => {
+      if (z) put(+src.dataset.b, +z.dataset.s);
+    });
     $('#ok', h).onclick = check;
   };
   const check = () => {
@@ -169,44 +253,137 @@ R.trou = (it, h, done) => {
 R.rel = (it, h, done) => {
   const L = shuf(it.p.map((p, k) => ({ t: p[0], k }))),
     Rr = shuf(it.p.map((p, k) => ({ t: p[1], k })));
+  const COLS = ['#2457c5', '#e65100', '#2e9d3a', '#8e24aa', '#00838f', '#c62828', '#6d4c41', '#c79100'];
   let sel = null,
     err = 0,
-    n = 0;
-  h.innerHTML = `<div class="qt">${esc(it.t)}</div><div class="cols"><div class="opts">${L.map(x => `<button class="opt" data-l="${x.k}">${esc(x.t)}</button>`).join('')}</div><div class="opts">${Rr.map(x => `<button class="opt" data-r="${x.k}">${esc(x.t)}</button>`).join('')}</div></div>`;
-  $$('[data-l]', h).forEach(
-    b =>
-      (b.onclick = () => {
-        $$('[data-l]', h).forEach(x => x.classList.remove('sel'));
-        b.classList.add('sel');
-        sel = +b.dataset.l;
-      })
-  );
-  $$('[data-r]', h).forEach(
-    b =>
-      (b.onclick = () => {
-        if (sel == null) {
-          b.classList.add('shake');
-          setTimeout(() => b.classList.remove('shake'), 400);
-          return toast("Touche d'abord un élément à gauche");
+    rub = null,
+    flash = null;
+  const pairs = [];
+  h.innerHTML = `<div class="qt">${esc(it.t)}</div><div class="relw"><svg class="rellines" aria-hidden="true"></svg><div class="cols"><div class="opts">${L.map(x => `<button class="opt" data-l="${x.k}"><span class="pb"></span>${esc(x.t)}</button>`).join('')}</div><div class="opts">${Rr.map(x => `<button class="opt" data-r="${x.k}"><span class="pb"></span>${esc(x.t)}</button>`).join('')}</div></div></div><p class="relhint">Touche un élément de chaque colonne, ou relie-les d’un trait.</p>`;
+  const wrap = $('.relw', h),
+    svg = $('.rellines', h);
+  const btn = (side, k) => $(`[data-${side}="${k}"]`, h);
+  const anchor = (b, side) => {
+    const r = b.getBoundingClientRect(),
+      w = wrap.getBoundingClientRect();
+    return [(side === 'l' ? r.right : r.left) - w.left, r.top + r.height / 2 - w.top];
+  };
+  const curve = (a, b) => {
+    const m = (a[0] + b[0]) / 2;
+    return `M${a[0]} ${a[1]}C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`;
+  };
+  const lines = () => {
+    if (!wrap.isConnected) return;
+    const w = wrap.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${w.width} ${w.height}`);
+    let s = pairs
+      .map(
+        p =>
+          `<path d="${curve(anchor(btn('l', p.l), 'l'), anchor(btn('r', p.r), 'r'))}" stroke="${p.col}" class="rl"/>`
+      )
+      .join('');
+    if (flash)
+      s += `<path d="${curve(anchor(btn('l', flash.l), 'l'), anchor(btn('r', flash.r), 'r'))}" class="rl bad"/>`;
+    if (rub) s += `<path d="${curve(rub.a, rub.b)}" class="rl rub"/>`;
+    svg.innerHTML = s;
+  };
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(lines) : null;
+  if (ro) ro.observe(wrap);
+  const selectB = (side, k) => {
+    $$('.cols .opt', h).forEach(x => x.classList.remove('sel'));
+    sel = { side, k };
+    btn(side, k).classList.add('sel');
+  };
+  const tryPair = (l, r) => {
+    const lb = btn('l', l),
+      rbn = btn('r', r);
+    $$('.cols .opt', h).forEach(x => x.classList.remove('sel'));
+    sel = null;
+    if (it.p[r][1] === it.p[l][1]) {
+      const col = COLS[pairs.length % COLS.length];
+      pairs.push({ l, r, col });
+      [lb, rbn].forEach(b => {
+        b.classList.add('done');
+        b.style.setProperty('--pc', col);
+        $('.pb', b).textContent = pairs.length;
+      });
+      lines();
+      if (typeof fxSound === 'function') fxSound('tick');
+      if (pairs.length === it.p.length) {
+        if (ro) ro.disconnect();
+        setTimeout(lines, 50);
+        done(err === 0, err ? `${err} erreur${err > 1 ? 's' : ''} en route.` : '');
+      }
+    } else {
+      err++;
+      shakeEl(lb);
+      shakeEl(rbn);
+      flash = { l, r };
+      lines();
+      setTimeout(() => {
+        flash = null;
+        lines();
+      }, 450);
+    }
+  };
+  const onPick = (side, k) => {
+    const b = btn(side, k);
+    if (b.classList.contains('done')) return;
+    if (!sel || sel.side === side) return selectB(side, k);
+    side === 'r' ? tryPair(sel.k, k) : tryPair(k, sel.k);
+  };
+  $$('[data-l]', h).forEach(b => (b.onclick = () => onPick('l', +b.dataset.l)));
+  $$('[data-r]', h).forEach(b => (b.onclick = () => onPick('r', +b.dataset.r)));
+  // relier d'un trait : on part d'un élément et on lâche sur l'autre colonne
+  $$('.cols .opt', h).forEach(b =>
+    b.addEventListener('pointerdown', e => {
+      if (e.button > 0 || b.classList.contains('done')) return;
+      const side = b.dataset.l != null ? 'l' : 'r',
+        k = +(b.dataset.l ?? b.dataset.r);
+      const x0 = e.clientX,
+        y0 = e.clientY;
+      let moving = false;
+      const mv = ev => {
+        if (!moving && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+        if (!moving) {
+          moving = true;
+          selectB(side, k);
         }
-        const lb = $(`[data-l="${sel}"]`, h);
-        if (it.p[+b.dataset.r][1] === it.p[sel][1]) {
-          lb.classList.remove('sel');
-          lb.classList.add('done');
-          b.classList.add('done');
-          sel = null;
-          if (++n === it.p.length) done(err === 0, err ? `${err} erreur${err > 1 ? 's' : ''} en route.` : '');
-        } else {
-          err++;
-          b.classList.add('shake');
-          lb.classList.add('shake');
-          setTimeout(() => {
-            b.classList.remove('shake');
-            lb.classList.remove('shake');
-          }, 400);
-        }
-      })
+        if (ev.cancelable) ev.preventDefault();
+        const w = wrap.getBoundingClientRect();
+        rub = { a: anchor(b, side), b: [ev.clientX - w.left, ev.clientY - w.top] };
+        lines();
+      };
+      const up = ev => {
+        removeEventListener('pointermove', mv);
+        removeEventListener('pointerup', up);
+        removeEventListener('pointercancel', up);
+        if (!moving) return;
+        b.dataset.dragt = Date.now();
+        rub = null;
+        lines();
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const t = el && el.closest('.cols .opt');
+        if (!t || !h.contains(t) || t.classList.contains('done')) return;
+        const s2 = t.dataset.l != null ? 'l' : 'r';
+        if (s2 === side) return selectB(s2, +(t.dataset.l ?? t.dataset.r));
+        side === 'l' ? tryPair(k, +t.dataset.r) : tryPair(+t.dataset.l, k);
+      };
+      addEventListener('pointermove', mv, { passive: false });
+      addEventListener('pointerup', up);
+      addEventListener('pointercancel', up);
+    })
   );
+  $$('.cols .opt', h).forEach(b =>
+    b.addEventListener(
+      'click',
+      ev => {
+        if (Date.now() - (+b.dataset.dragt || 0) < 450) ev.stopImmediatePropagation();
+      },
+      true
+    )
+  );
+  requestAnimationFrame(lines);
 };
 R.err = (it, h, done) => {
   const m = it.t.match(/^(.*?)\{(.+?)\|(.+?)\}(.*)$/),
@@ -237,50 +414,108 @@ R.err = (it, h, done) => {
 R.ord = (it, h, done) => {
   let pool = shuf(it.s.map((s, k) => ({ s, k })));
   if (pool.every((p, k) => p.k === k)) pool.reverse();
-  const ans = [];
-  const draw = () => {
-    h.innerHTML = `<div class="qt">${esc(it.t)}</div><div class="lbl">Ton ordre (touche pour retirer)</div><div class="olist">${ans.map((a, k) => `<button class="oitem" data-a="${k}"><span class="n">${k + 1}</span>${esc(a.s)}</button>`).join('') || '<p style="color:var(--ink2);margin:4px 0">Touche les étapes ci-dessous dans le bon ordre.</p>'}</div>
-  <div class="lbl">Étapes à placer</div><div class="olist">${pool.map((p, k) => `<button class="oitem" data-p="${k}"><span class="n" style="background:var(--line2);color:var(--ink)">?</span>${esc(p.s)}</button>`).join('')}</div>
-  <div class="acts"><button class="btn y" id="ok" ${pool.length ? 'disabled' : ''}>Valider</button></div>`;
-    $$('[data-p]', h).forEach(
-      b =>
-        (b.onclick = () => {
-          ans.push(pool.splice(+b.dataset.p, 1)[0]);
-          draw();
-        })
-    );
-    $$('[data-a]', h).forEach(
-      b =>
-        (b.onclick = () => {
-          pool.push(ans.splice(+b.dataset.a, 1)[0]);
-          draw();
-        })
-    );
-    $('#ok', h).onclick = () => {
-      let all = true;
-      $$('[data-a]', h).forEach((b, k) => {
-        const g = ans[k].k === k;
-        if (!g) all = false;
-        b.classList.add(g ? 'ok' : 'ko');
-        b.disabled = true;
-      });
-      $('#ok', h).remove();
-      done(all, all ? '' : 'Bon ordre : ' + it.s.map((s, k) => `${k + 1}) ${s}`).join(' · '));
-    };
+  let locked = false;
+  h.innerHTML = `<div class="qt">${esc(it.t)}</div><p class="ordhint">Fais glisser les étapes (poignée ⠿) ou utilise les flèches pour les remettre dans l’ordre.</p><div class="olist sortl">${pool
+    .map(
+      (p, k) =>
+        `<div class="oitem" data-k="${p.k}"><span class="grip" aria-hidden="true">⠿</span><span class="n">${k + 1}</span><span class="ot">${esc(p.s)}</span><span class="oarr"><button data-mv="-1" aria-label="Monter">▲</button><button data-mv="1" aria-label="Descendre">▼</button></span></div>`
+    )
+    .join('')}</div><div class="acts"><button class="btn y" id="ok">Valider</button></div>`;
+  const list = $('.sortl', h);
+  const renum = () => $$('.oitem', list).forEach((el, k) => ($('.n', el).textContent = k + 1));
+  // animation douce quand un élément change de place
+  const flip = (els, mutate) => {
+    const a = els.map(e => e.getBoundingClientRect().top);
+    mutate();
+    if (FX_CALM && FX_CALM()) return;
+    els.forEach((e, k) => {
+      const d = a[k] - e.getBoundingClientRect().top;
+      if (d && e.animate)
+        e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], {
+          duration: 170,
+          easing: 'ease-out'
+        });
+    });
   };
-  draw();
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-mv]');
+    if (!b || locked) return;
+    const el = b.closest('.oitem'),
+      d = +b.dataset.mv;
+    const other = d < 0 ? el.previousElementSibling : el.nextElementSibling;
+    if (!other) return;
+    flip([el, other], () => (d < 0 ? list.insertBefore(el, other) : list.insertBefore(other, el)));
+    renum();
+  });
+  let drag = null;
+  list.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.oitem');
+    if (!el || locked || e.button > 0 || e.target.closest('button')) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.grip')) return;
+    e.preventDefault();
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch (er) {}
+    drag = { el, y0: e.clientY, top0: el.getBoundingClientRect().top, id: e.pointerId };
+    el.classList.add('lift');
+  });
+  list.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const el = drag.el;
+    const want = drag.top0 + (e.clientY - drag.y0);
+    el.style.transform = '';
+    const mid = want + el.offsetHeight / 2;
+    const prev = el.previousElementSibling,
+      next = el.nextElementSibling;
+    if (next) {
+      const r = next.getBoundingClientRect();
+      if (mid > r.top + r.height / 2) flip([next], () => list.insertBefore(next, el));
+    }
+    if (prev) {
+      const r = prev.getBoundingClientRect();
+      if (mid < r.top + r.height / 2) flip([prev], () => list.insertBefore(el, prev));
+    }
+    el.style.transform = `translateY(${want - el.getBoundingClientRect().top}px)`;
+    renum();
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const el = drag.el;
+    drag = null;
+    const d = el.style.transform;
+    el.style.transform = '';
+    el.classList.remove('lift');
+    if (d && el.animate && !(FX_CALM && FX_CALM()))
+      el.animate([{ transform: d }, { transform: 'none' }], { duration: 150, easing: 'ease-out' });
+  };
+  list.addEventListener('pointerup', drop);
+  list.addEventListener('pointercancel', drop);
+  $('#ok', h).onclick = () => {
+    locked = true;
+    let all = true;
+    $$('.oitem', list).forEach((el, k) => {
+      const g = +el.dataset.k === k;
+      if (!g) all = false;
+      el.classList.add(g ? 'ok' : 'ko');
+      $$('button', el).forEach(b => (b.disabled = true));
+    });
+    $('#ok', h).remove();
+    done(all, all ? '' : 'Bon ordre : ' + it.s.map((s, k) => `${k + 1}) ${s}`).join(' · '));
+  };
 };
 R.tri = (it, h, done) => {
   const cats = Object.keys(it.g),
     chips = shuf(cats.flatMap(c => it.g[c].map(w => ({ w, c }))));
   const where = chips.map(() => null);
-  let sel = null;
+  let sel = null,
+    just = -1;
   const draw = () => {
     const chipH = k =>
-      `<button class="chip${sel === k ? ' sel' : ''}" data-c="${k}">${esc(chips[k].w)}</button>`;
-    h.innerHTML = `<div class="qt">${esc(it.t)}</div><p style="margin:-6px 0 8px;color:var(--ink2);font-weight:700;font-size:14px">Touche une étiquette, puis la case où la ranger.</p><div class="bank">${chips.map((c, k) => (where[k] == null ? chipH(k) : '')).join('') || '<span style="color:var(--ink2)">Tout est rangé !</span>'}</div>
+      `<button class="chip${sel === k ? ' sel' : ''}${just === k ? ' just' : ''}" data-c="${k}">${esc(chips[k].w)}</button>`;
+    h.innerHTML = `<div class="qt">${esc(it.t)}</div><p style="margin:-6px 0 8px;color:var(--ink2);font-weight:700;font-size:14px">Fais glisser chaque étiquette dans sa case (ou touche l’étiquette, puis la case).</p><div class="bank" data-k="-1">${chips.map((c, k) => (where[k] == null ? chipH(k) : '')).join('') || '<span style="color:var(--ink2)">Tout est rangé !</span>'}</div>
   <div class="buckets">${cats.map((c, ci) => `<div class="bucket${sel != null ? ' hot' : ''}" data-k="${ci}" role="button" tabindex="0"><h4>${esc(c)}</h4>${chips.map((x, k) => (where[k] === ci ? chipH(k) : '')).join('')}</div>`).join('')}</div>
   <div class="acts"><button class="btn y" id="ok" ${where.includes(null) ? 'disabled' : ''}>Valider</button></div>`;
+    just = -1;
     $$('.chip', h).forEach(
       b =>
         (b.onclick = e => {
@@ -290,15 +525,27 @@ R.tri = (it, h, done) => {
           draw();
         })
     );
-    $$('.bucket', h).forEach(
-      b =>
-        (b.onclick = () => {
-          if (sel == null) return;
-          where[sel] = +b.dataset.k;
-          sel = null;
-          draw();
-        })
-    );
+    const place = (k, zone) => {
+      where[k] = zone < 0 ? null : zone;
+      just = k;
+      sel = null;
+      draw();
+    };
+    $$('.bucket', h).forEach(b => {
+      b.onclick = () => {
+        if (sel == null) return;
+        place(sel, +b.dataset.k);
+      };
+      b.onkeydown = e => {
+        if ((e.key === 'Enter' || e.key === ' ') && sel != null) {
+          e.preventDefault();
+          place(sel, +b.dataset.k);
+        }
+      };
+    });
+    dnd(h, '.chip', '.bucket, .bank', (src, z) => {
+      if (z) place(+src.dataset.c, +z.dataset.k);
+    });
     $('#ok', h).onclick = () => {
       let all = true;
       $$('.bucket .chip', h).forEach(b => {
@@ -633,52 +880,131 @@ R.ws = (it, h, done) => {
   const avail = Math.min(h.clientWidth || 320, 560),
     cs = Math.max(22, Math.min(40, Math.floor((avail - (n - 1) * 3) / n)));
   const found = new Set();
-  let a = null;
-  h.innerHTML = `<div class="qt">Retrouve les ${placed.length} mots cachés (→, ↓ ou en diagonale ↘). Touche la 1re lettre puis la dernière.</div><div class="ws" style="--cs:${cs}px;grid-template-columns:repeat(${n},var(--cs))">${G.flatMap((row, r) => row.map((ch, c) => `<button data-r="${r}" data-c="${c}">${ch}</button>`)).join('')}</div><div class="wlist">${placed.map(p => `<span data-w="${p.w}">${p.w}</span>`).join('')}</div><div class="acts"><button class="btn ghost" id="give">J'abandonne</button></div>`;
+  const HUES = [205, 25, 130, 285, 180, 345, 45, 95, 240, 0, 160, 310];
+  let a = null,
+    over = false;
+  h.innerHTML = `<div class="qt">Retrouve les ${placed.length} mots cachés (→, ↓ ou en diagonale ↘). Fais glisser du doigt sur le mot, ou touche sa 1re lettre puis la dernière.</div><div class="ws" style="--cs:${cs}px;grid-template-columns:repeat(${n},var(--cs))">${G.flatMap((row, r) => row.map((ch, c) => `<button data-r="${r}" data-c="${c}">${ch}</button>`)).join('')}</div><div class="wlist">${placed.map(p => `<span data-w="${p.w}">${p.w}</span>`).join('')}</div><div class="acts"><button class="btn ghost" id="give">J'abandonne</button></div>`;
   const cell = (r, c) => $(`.ws button[data-r="${r}"][data-c="${c}"]`, h);
-  const mark = p => {
-    for (let i = 0; i < p.w.length; i++) cell(p.r + p.dr * i, p.c + p.dc * i).classList.add('f');
-    $(`.wlist span[data-w="${p.w}"]`, h).classList.add('f');
+  const mark = (p, hue) => {
+    for (let i = 0; i < p.w.length; i++) {
+      const b = cell(p.r + p.dr * i, p.c + p.dc * i);
+      b.classList.add('f');
+      b.style.setProperty('--wh', hue);
+      b.style.animationDelay = i * 40 + 'ms';
+    }
+    const s = $(`.wlist span[data-w="${p.w}"]`, h);
+    s.classList.add('f');
+    s.style.setProperty('--wh', hue);
   };
-  $$('.ws button', h).forEach(
-    b =>
-      (b.onclick = () => {
-        const r = +b.dataset.r,
-          c = +b.dataset.c;
-        if (!a) {
-          a = [r, c];
-          b.classList.add('a');
-          return;
-        }
-        cell(a[0], a[1]).classList.remove('a');
-        const p = placed.find(
-          p =>
-            !found.has(p.w) &&
-            ((p.r === a[0] &&
-              p.c === a[1] &&
-              p.r + p.dr * (p.w.length - 1) === r &&
-              p.c + p.dc * (p.w.length - 1) === c) ||
-              (p.r === r &&
-                p.c === c &&
-                p.r + p.dr * (p.w.length - 1) === a[0] &&
-                p.c + p.dc * (p.w.length - 1) === a[1]))
-        );
-        a = null;
-        if (p) {
-          found.add(p.w);
-          mark(p);
-          if (found.size === placed.length) {
-            $('#give', h).remove();
-            done(true, 'Tous les mots sont trouvés !');
-          }
-        } else {
-          b.classList.add('shake');
-          setTimeout(() => b.classList.remove('shake'), 350);
-        }
-      })
-  );
+  // cases entre deux points (droite, bas, diagonale, ou l'inverse)
+  const path = (r0, c0, r1, c1) => {
+    const dr = Math.sign(r1 - r0),
+      dc = Math.sign(c1 - c0),
+      len = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0));
+    if (!(r0 === r1 || c0 === c1 || Math.abs(r1 - r0) === Math.abs(c1 - c0))) return null;
+    return Array.from({ length: len + 1 }, (_, i) => [r0 + dr * i, c0 + dc * i]);
+  };
+  const paint = cells => {
+    $$('.ws button.a', h).forEach(b => b.classList.remove('a'));
+    (cells || []).forEach(([r, c]) => cell(r, c).classList.add('a'));
+  };
+  const tryPair = (s, e) => {
+    const p = placed.find(
+      p =>
+        !found.has(p.w) &&
+        ((p.r === s[0] &&
+          p.c === s[1] &&
+          p.r + p.dr * (p.w.length - 1) === e[0] &&
+          p.c + p.dc * (p.w.length - 1) === e[1]) ||
+          (p.r === e[0] &&
+            p.c === e[1] &&
+            p.r + p.dr * (p.w.length - 1) === s[0] &&
+            p.c + p.dc * (p.w.length - 1) === s[1]))
+    );
+    paint(null);
+    if (p) {
+      found.add(p.w);
+      mark(p, HUES[(found.size - 1) % HUES.length]);
+      if (typeof fxSound === 'function') fxSound('tick');
+      if (found.size === placed.length) {
+        over = true;
+        $('#give', h).remove();
+        done(true, 'Tous les mots sont trouvés !');
+      }
+      return true;
+    }
+    shakeEl(cell(e[0], e[1]));
+    return false;
+  };
+  const grid = $('.ws', h);
+  let dr = null;
+  const at = ev => {
+    const el = document.elementFromPoint(ev.clientX, ev.clientY);
+    const b = el && el.closest('.ws button');
+    return b && grid.contains(b) ? [+b.dataset.r, +b.dataset.c] : null;
+  };
+  grid.addEventListener('pointerdown', e => {
+    if (over || e.button > 0) return;
+    const p = at(e);
+    if (!p) return;
+    e.preventDefault();
+    dr = { s: p, e: p, id: e.pointerId };
+    try {
+      grid.setPointerCapture(e.pointerId);
+    } catch (er) {}
+    paint([p]);
+  });
+  grid.addEventListener('pointermove', e => {
+    if (!dr || e.pointerId !== dr.id) return;
+    const p = at(e);
+    if (!p) return;
+    const cells = path(dr.s[0], dr.s[1], p[0], p[1]);
+    if (cells) {
+      dr.e = p;
+      paint(cells);
+    }
+  });
+  const up = e => {
+    if (!dr || e.pointerId !== dr.id) return;
+    const d = dr;
+    dr = null;
+    if (e.type === 'pointercancel') return paint(a ? [a] : null);
+    if (d.e[0] !== d.s[0] || d.e[1] !== d.s[1]) {
+      a = null;
+      tryPair(d.s, d.e);
+      return;
+    }
+    tap(d.s);
+  };
+  // simple toucher : première lettre, puis dernière
+  const tap = q => {
+    if (!a) {
+      a = q;
+      paint([a]);
+    } else if (a[0] === q[0] && a[1] === q[1]) {
+      a = null;
+      paint(null);
+    } else {
+      const s = a;
+      a = null;
+      if (!path(s[0], s[1], q[0], q[1])) {
+        paint(null);
+        shakeEl(cell(q[0], q[1]));
+      } else tryPair(s, q);
+    }
+  };
+  grid.addEventListener('pointerup', up);
+  grid.addEventListener('pointercancel', up);
+  // au clavier (Entrée / Espace sur une lettre)
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (e.detail !== 0 || !b || over) return;
+    tap([+b.dataset.r, +b.dataset.c]);
+  });
   $('#give', h).onclick = () => {
-    placed.forEach(mark);
+    over = true;
+    placed.forEach((p, k) => !found.has(p.w) && mark(p, 0));
+    $$('.ws button', h).forEach(b => b.classList.add('gave'));
     $('#give', h).remove();
     done(found.size === placed.length, `${found.size} mot(s) trouvé(s) sur ${placed.length}.`);
   };
@@ -689,32 +1015,48 @@ R.hang = (it, h, done) => {
     clue = it.w[1],
     got = new Set();
   let lives = 7,
-    over = false;
-  const fuse = on =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="${on ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" style="opacity:${on ? 1 : 0.4}">${on ? IC.fuse : IC.fuse + '<path d="M10 9l4 6"/>'}</svg>`;
+    over = false,
+    last = null;
+  const fuse = (on, blown) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="${on ? 'var(--ink)' : 'var(--ko)'}" stroke-width="2" class="${blown ? 'blown' : ''}" style="opacity:${on ? 1 : 0.4}">${on ? IC.fuse : IC.fuse + '<path d="M10 9l4 6"/>'}</svg>`;
   const draw = () => {
     const win = [...w].every(ch => got.has(ch));
-    h.innerHTML = `<div class="qt">Indice : ${esc(clue)}</div><div class="fuses" aria-label="${lives} fusibles restants">${Array.from({ length: 7 }, (_, i) => fuse(i < lives)).join('')}</div><div class="mystery">${[...w].map(ch => `<span>${got.has(ch) || over ? ch : ''}</span>`).join('')}</div><div class="kbd">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    const hit = last && w.includes(last);
+    h.innerHTML = `<div class="qt">Indice : ${esc(clue)}</div><div class="fuses${last && !hit ? ' zap' : ''}" aria-label="${lives} fusibles restants">${Array.from({ length: 7 }, (_, i) => fuse(i < lives, last && !hit && i === lives)).join('')}</div><div class="mystery">${[...w].map(ch => `<span class="${ch === last ? 'pop' : ''}${over && !got.has(ch) ? ' miss' : ''}">${got.has(ch) || over ? ch : ''}</span>`).join('')}</div><div class="kbd">${'AZERTYUIOPQSDFGHJKLMWXCVBN'
       .split('')
       .map(
         ch =>
-          `<button data-l="${ch}" ${got.has(ch) || over || win ? 'disabled' : ''} class="${got.has(ch) && w.includes(ch) ? 'ok' : ''}">${ch}</button>`
+          `<button data-l="${ch}" ${got.has(ch) || over || win ? 'disabled' : ''} class="${got.has(ch) ? (w.includes(ch) ? 'ok' : 'no') : ''}">${ch}</button>`
       )
-      .join('')}</div>`;
-    $$('.kbd button', h).forEach(
-      b =>
-        (b.onclick = () => {
-          const l = b.dataset.l;
-          got.add(l);
-          if (!w.includes(l)) lives--;
-          if (lives <= 0) over = true;
-          draw();
-          const win2 = [...w].every(ch => got.has(ch));
-          if (win2) done(true, `Le mot était ${w}.`);
-          else if (over) done(false, `Le mot était ${w}.`);
-        })
-    );
+      .join('')}</div><p class="kbdh">Tu peux aussi taper les lettres au clavier.</p>`;
+    $$('.kbd button', h).forEach(b => (b.onclick = () => guess(b.dataset.l)));
   };
+  const guess = l => {
+    if (over || got.has(l)) return;
+    got.add(l);
+    last = l;
+    if (!w.includes(l)) {
+      lives--;
+      if (typeof fxSound === 'function') fxSound('ko');
+    } else if (typeof fxSound === 'function') fxSound('tick');
+    if (lives <= 0) over = true;
+    const win2 = [...w].every(ch => got.has(ch));
+    if (win2) over = true;
+    draw();
+    if (win2) done(true, `Le mot était ${w}.`);
+    else if (lives <= 0) done(false, `Le mot était ${w}.`);
+    if (over) removeEventListener('keydown', key);
+  };
+  const key = e => {
+    if (!h.isConnected) return removeEventListener('keydown', key);
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const l = norm(e.key);
+    if (l.length === 1 && e.key.length === 1) {
+      e.preventDefault();
+      guess(l);
+    }
+  };
+  addEventListener('keydown', key);
   draw();
 };
 // --- memory ---
@@ -731,22 +1073,27 @@ R.mem = (it, h, done) => {
     got = 0,
     moves = 0,
     lock = false;
-  h.innerHTML = `<div class="qt">Retourne deux cartes qui vont ensemble.</div><div class="mem">${cards.map((c, i) => `<button class="mc" data-i="${i}"><span class="back">?</span></button>`).join('')}</div><p id="mv" style="font-weight:800;color:var(--ink2)">0 coup</p>`;
   const face = c => (c.s ? symSvg(c.s) : esc(c.t));
+  h.innerHTML = `<div class="qt">Retourne deux cartes qui vont ensemble.</div><div class="mem">${cards.map((c, i) => `<button class="mc" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mci"><span class="mcf"><span class="back">?</span></span><span class="mcb">${face(c)}</span></span></button>`).join('')}</div><p id="mv" class="memmv">0 coup</p>`;
+  const el = j => $(`.mc[data-i="${j}"]`, h);
   $$('.mc', h).forEach(
     b =>
       (b.onclick = () => {
         const i = +b.dataset.i;
         if (lock || up.includes(i) || b.classList.contains('done')) return;
         b.classList.add('up');
-        b.innerHTML = face(cards[i]);
         up.push(i);
         if (up.length === 2) {
           moves++;
-          $('#mv', h).textContent = moves + ' coups';
+          $('#mv', h).textContent = moves + (moves > 1 ? ' coups' : ' coup');
           const [a, c] = up;
           if (pairOK(cards[a], cards[c])) {
-            [a, c].forEach(j => $(`.mc[data-i="${j}"]`, h).classList.add('done'));
+            lock = true;
+            setTimeout(() => {
+              [a, c].forEach(j => el(j).classList.add('done'));
+              if (typeof fxSound === 'function') fxSound('tick');
+              lock = false;
+            }, 380);
             up = [];
             if (++got === it.p.length) {
               // Le Memory fait aussi appel à la chance : on ne perd jamais, on note le nombre de coups.
@@ -756,28 +1103,29 @@ R.mem = (it, h, done) => {
                 prev = S.best[key];
               if (!prev || moves < prev) S.best[key] = moves;
               save();
-              done(
-                true,
-                `Terminé en ${moves} coups (minimum possible : ${n}) ${'★'.repeat(st)}${'☆'.repeat(3 - st)}. ${
-                  !prev
-                    ? ''
-                    : moves < prev
-                      ? `Nouveau record, l'ancien était ${prev} coups.`
-                      : `Ton record : ${prev} coups.`
-                }`
+              setTimeout(
+                () =>
+                  done(
+                    true,
+                    `Terminé en ${moves} coups (minimum possible : ${n}) ${'★'.repeat(st)}${'☆'.repeat(3 - st)}. ${
+                      !prev
+                        ? ''
+                        : moves < prev
+                          ? `Nouveau record, l'ancien était ${prev} coups.`
+                          : `Ton record : ${prev} coups.`
+                    }`
+                  ),
+                450
               );
             }
           } else {
             lock = true;
+            setTimeout(() => [a, c].forEach(j => el(j).classList.add('nope')), 350);
             setTimeout(() => {
-              [a, c].forEach(j => {
-                const e = $(`.mc[data-i="${j}"]`, h);
-                e.classList.remove('up');
-                e.innerHTML = '<span class="back">?</span>';
-              });
+              [a, c].forEach(j => el(j).classList.remove('up', 'nope'));
               up = [];
               lock = false;
-            }, 900);
+            }, 1000);
           }
         }
       })

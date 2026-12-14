@@ -595,9 +595,11 @@ function ascChrono(back) {
     };
     tick();
     let done = false;
+    $('#ex').closest('.card').classList.add('pcard', 'enter');
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (done || stop) return;
       done = true;
+      fxAnswer($('#ex').closest('.card'), ok, false);
       bump(ok, ok ? 1 : 0);
       if (ok) {
         n++;
@@ -670,11 +672,13 @@ function ascRun(start, lives, back) {
       }
       over();
     };
+    $('#ex').closest('.card').classList.add('pcard', 'enter');
     let done = false;
     withSeed(777 + i, () =>
       R[it.k](it, $('#ex'), (ok, extra) => {
         if (done) return;
         done = true;
+        fxAnswer($('#ex').closest('.card'), ok);
         bump(ok, ok ? 2 : 0);
         if (ok) {
           okRun++;

@@ -43,6 +43,7 @@ function runItems(ctx, title, items, end) {
     R[it.k](it, $('#ex'), (good, extra) => {
       if (done) return;
       done = true;
+      fxAnswer($('#ex').closest('.card'), good);
       if (good) ok++;
       bump(good, good ? 5 : 1);
       $('#fb').innerHTML =
@@ -159,6 +160,8 @@ function actCalc(ctx, end) {
   draw();
 }
 function flash(h, good, txt) {
+  fxSound(good ? 'ok' : 'ko');
+  fxBuzz(good ? 20 : [40, 60, 40]);
   const d = document.createElement('div');
   d.className = 'flashfb ' + (good ? 'ok' : 'ko');
   d.innerHTML = good ? '✓' : '✗ ' + esc(txt);

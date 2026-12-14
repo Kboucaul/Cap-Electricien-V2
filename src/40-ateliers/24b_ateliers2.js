@@ -148,6 +148,7 @@ function readTab(back) {
     R[Qs[i].k](Qs[i], $('#ex'), (g, extra) => {
       if (done) return;
       done = true;
+      fxAnswer($('#ex').closest('.card'), g);
       if (g) ok++;
       $('#fb').innerHTML = `<div class="fb ${g ? 'ok' : 'ko'}">${g ? pick(BRAVO) : pick(OUPS)}${[
         extra,
