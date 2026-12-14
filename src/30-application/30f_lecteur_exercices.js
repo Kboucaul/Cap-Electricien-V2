@@ -88,6 +88,12 @@ function fxSound(kind) {
       tone(165, 0.28, 0.1, 'triangle', 0.1);
     } else if (kind === 'win') [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.25, k * 0.09));
     else if (kind === 'tick') tone(880, 0.05, 0, 'sine', 0.06);
+    else if (kind === 'ring')
+      [0, 0.18, 0.6, 0.78].forEach(at => {
+        tone(1180, 0.14, at, 'sine', 0.07);
+        tone(940, 0.14, at + 0.07, 'sine', 0.05);
+      });
+    else if (kind === 'pop') tone(620, 0.07, 0, 'sine', 0.05);
   } catch (e) {}
 }
 const fxBuzz = p => {

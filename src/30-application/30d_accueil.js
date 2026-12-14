@@ -78,7 +78,8 @@ function home() {
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
    ['brain', 'bolt', 'Prise de tension'],
-   ['work', 'wrench', 'Exercices et ateliers'],
+   ['work', 'wrench', 'Ateliers'],
+   ['games', 'cw', 'Exercices'],
    ['relax', 'coffee', 'Détente']
  ]
    .map(
@@ -105,15 +106,25 @@ function home() {
  }
  ${
    tab === 'work'
-     ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
+     ? `<h2 class="sec">Ateliers pratiques <small>câbler, composer, contrôler, chiffrer</small></h2>
  <div class="tools">
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
-  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
-  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
   <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
+ </div>
+ <h2 class="sec">Dépannage <small>trouver la panne comme un pro</small></h2>
+ <div class="tools">
+  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne chez le client</small></span></button>
+  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
+ </div>`
+     : ''
+ }
+ ${
+   tab === 'games'
+     ? `<h2 class="sec">Exercices <small>mots, symboles et calculs, à l'infini</small></h2>
+ <div class="tools">
   <button class="tool" id="t-bul">${ic('bubbles')}<span>Bulles de mots<small>regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes du CAP</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>

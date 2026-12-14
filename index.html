@@ -3368,7 +3368,7 @@ th {
   top: 58px;
   z-index: 5;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   margin: 16px 0 4px;
   padding: 6px;
@@ -9480,6 +9480,945 @@ label,
 }
 .cab-acts .btn {
   flex: 1 1 200px;
+}
+
+/* ===== Diagnostic express v2 : l'appel ===== */
+.dxh-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.dxh-hero h2 {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 32px);
+}
+.dxh-hero p {
+  margin: 4px 0 0;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.dxh-ph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #7e57c2, #4527a0);
+  color: #fff;
+  box-shadow: 0 8px 20px color-mix(in srgb, #5e35b1 35%, transparent);
+}
+.dxh-ph span {
+  display: grid;
+  animation: dxShake 2.6s ease-in-out infinite;
+}
+.dxh-ph svg {
+  width: 34px;
+  height: 34px;
+}
+@keyframes dxShake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  64%,
+  72%,
+  80% {
+    transform: rotate(-14deg);
+  }
+  68%,
+  76%,
+  84% {
+    transform: rotate(14deg);
+  }
+}
+.dxh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dxh-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line);
+}
+.dxh-stats b {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.dxh-stats small {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink2);
+  text-align: center;
+}
+.dxh-go {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #5e35b1, #7e57c2);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.dxh-go b {
+  display: block;
+  font-size: 19px;
+}
+.dxh-go small {
+  font-weight: 700;
+  opacity: 0.85;
+}
+.dxh-ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #2e9d57;
+  animation: dxPulse 1.6s ease-out infinite;
+}
+@keyframes dxPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 157, 87, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(46, 157, 87, 0);
+  }
+}
+.dxh-fams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.dxh-fams button {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 12px 12px 16px;
+  overflow: hidden;
+  border: 2px solid var(--line2);
+  border-radius: 14px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.dxh-fams button:hover {
+  border-color: var(--c);
+}
+.dxh-fams small {
+  font-weight: 800;
+  color: var(--ink2);
+}
+.dxh-fams i {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--c) calc(var(--p) * 1%), var(--line) 0);
+}
+/* sonnerie */
+.dx-ringing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(100dvh - 64px);
+  padding: 30px 20px;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(120% 80% at 50% 0, #7e57c2, #311b92);
+}
+.dx-ringing h2 {
+  margin: 6px 0 0;
+  font-size: 32px;
+}
+.dx-ringing p {
+  margin: 0 0 30px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.dx-ringing small {
+  font-weight: 800;
+  opacity: 0.8;
+}
+.dx-ringing .dx-x {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #fff2;
+  color: #fff;
+  border-color: transparent;
+}
+.dx-av {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 24px;
+  background: color-mix(in srgb, var(--c) 18%, var(--paper2));
+}
+.dx-av.big {
+  width: 120px;
+  height: 120px;
+  font-size: 66px;
+  background: #fff2;
+  margin-top: 16px;
+  animation: dxRingAv 1.4s ease-out infinite;
+}
+@keyframes dxRingAv {
+  0% {
+    box-shadow:
+      0 0 0 0 #fff5,
+      0 0 0 0 #fff3;
+  }
+  100% {
+    box-shadow:
+      0 0 0 26px #fff0,
+      0 0 0 52px #fff0;
+  }
+}
+.dx-rbtns {
+  display: flex;
+  gap: 70px;
+  margin: 10px 0 8px;
+}
+.dx-rbtns button {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+}
+.dx-rbtns svg {
+  width: 32px;
+  height: 32px;
+}
+.dx-no {
+  background: #e53935;
+}
+.dx-yes {
+  background: #2e9d57;
+  animation: dxBounce 1.2s ease-in-out infinite;
+}
+.dx-yes svg {
+  animation: dxShake 1.2s ease-in-out infinite;
+}
+@keyframes dxBounce {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* conversation */
+.dx {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: calc(100dvh - 64px);
+}
+.dx-top {
+  position: sticky;
+  top: 62px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--line);
+}
+.dx-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+}
+.dx-x.sm {
+  float: right;
+  width: 36px;
+  height: 36px;
+}
+.dx-who {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.dx-who small {
+  color: var(--ink2);
+  font-weight: 700;
+}
+.dx-stars {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.dx-stars .stars svg {
+  width: 20px;
+  height: 20px;
+}
+.dx-stars small {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink2);
+  max-width: 120px;
+  line-height: 1.15;
+}
+.dx-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px 20px;
+}
+.dx-msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: dxMsg 0.28s ease-out;
+  scroll-margin-bottom: 260px;
+}
+.dx-msg.c {
+  align-self: flex-start;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  border-bottom-left-radius: 6px;
+}
+.dx-msg.c.first {
+  font-size: 18px;
+  border-color: var(--c);
+}
+.dx-msg.m {
+  align-self: flex-end;
+  background: var(--c);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+@keyframes dxMsg {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+.dx-msg.typing {
+  display: flex;
+  gap: 4px;
+  padding: 14px 16px;
+}
+.dx-msg.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink2);
+  animation: dxDot 1s infinite;
+}
+.dx-msg.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dx-msg.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dxDot {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+.dx-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  box-shadow: 0 -8px 20px var(--shadow);
+}
+.dx-dock:empty {
+  display: none;
+}
+.dx-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 8px;
+}
+.dx-tabs button {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.dx-tabs button[aria-pressed='true'] {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+.dx-qs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.dx-qs button {
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px dashed color-mix(in srgb, var(--c) 55%, var(--line2));
+  background: color-mix(in srgb, var(--c) 7%, var(--paper2));
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  animation: dxMsg 0.2s ease-out;
+}
+.dx-qs button:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--c);
+}
+.dx-qs button:disabled {
+  opacity: 0.45;
+}
+.dx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.dx-bar small {
+  font-weight: 800;
+  color: var(--ink2);
+}
+.dx-found {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 2px solid #1d2b4f;
+  background: var(--volt);
+  color: #1d2b4f;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 3px 0 #1d2b4f;
+}
+/* fiche du diagnostic */
+.dx-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 20, 35, 0.45);
+  animation: dxFade 0.2s;
+}
+@keyframes dxFade {
+  from {
+    opacity: 0;
+  }
+}
+.dx-shi {
+  position: relative;
+  width: min(100%, 640px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  animation: dxUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes dxUp {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+.dx-shi h3 {
+  margin: 4px 0 2px;
+  font-size: 22px;
+}
+.dx-sub {
+  margin: 0 0 12px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.dx-sub .stars svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+.dx-opts {
+  display: grid;
+  gap: 8px;
+}
+.dx-opts button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 800;
+  animation: dxMsg 0.3s backwards;
+}
+.dx-opts button:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.dx-opts button:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.dx-opts button:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+.dx-opts button:hover {
+  border-color: var(--c);
+}
+.dx-opts i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 15%, var(--paper));
+  color: var(--c);
+  font-style: normal;
+  font-weight: 900;
+}
+.dx-res {
+  text-align: center;
+  padding: 6px 0 4px;
+}
+.dx-emo {
+  font-size: 54px;
+  line-height: 1;
+  animation: cabPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.dx-res.ok h3 {
+  color: var(--ok);
+}
+.dx-res.ko h3 {
+  color: var(--ko);
+}
+.dx-st .stars svg {
+  width: 34px;
+  height: 34px;
+}
+.dx-good {
+  display: flex;
+  flex-direction: column;
+  margin: 8px auto;
+  padding: 10px 14px;
+  max-width: 480px;
+  border-radius: 14px;
+  background: var(--okbg);
+  color: var(--ok);
+}
+.dx-why {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--paper2);
+  border: 2px solid var(--line);
+}
+.dx-why b {
+  display: block;
+  color: var(--c);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.dx-why p {
+  margin: 2px 0 10px;
+  font-weight: 600;
+}
+.dx-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.dx-keys span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--paper);
+  border: 2px dashed var(--line2);
+  color: var(--ink2);
+}
+.dx-keys span.on {
+  border: 2px solid var(--ok);
+  background: var(--okbg);
+  color: var(--ok);
+}
+.dx-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.dx-acts .btn {
+  flex: 1;
+}
+
+/* ===== Simulateur de dépannage v2 ===== */
+.sm-ph {
+  background: linear-gradient(145deg, #e53935, #8e0000);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.35);
+}
+.sm-go {
+  background: linear-gradient(120deg, #b71c1c, #e53935);
+}
+.sm-go .dxh-ring {
+  background: #ffcf1a;
+  color: #1d2b4f;
+  animation-name: smPulse;
+}
+@keyframes smPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 207, 26, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(255, 207, 26, 0);
+  }
+}
+.dxh-stats:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sm-fams button {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sm-fi {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 14%, var(--paper));
+  color: var(--c);
+}
+.sm-fams b {
+  flex: 1;
+}
+.sm-list {
+  margin-top: 16px;
+  border: 2px solid var(--line2);
+  border-radius: 14px;
+  background: var(--paper2);
+}
+.sm-list summary {
+  padding: 12px 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.sm-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 12px;
+  display: grid;
+  gap: 6px;
+}
+.sm-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 700;
+  font-size: 15px;
+}
+.sm-list .stars {
+  flex: none;
+}
+.sm-list .stars svg {
+  width: 15px;
+  height: 15px;
+}
+.sm-rules {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--volt2);
+}
+.sm-rules svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.sm-rules p {
+  margin: 0;
+  font-size: 15px;
+}
+.sm-top {
+  position: sticky;
+  top: 62px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -12px 10px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--line);
+}
+.sm-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.sm-chips span {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  white-space: nowrap;
+}
+.sm-chips .good {
+  background: var(--okbg);
+  border-color: transparent;
+  color: var(--ok);
+}
+.sm-chips .bad {
+  background: var(--kobg);
+  border-color: transparent;
+  color: var(--ko);
+  animation: cabPop 0.4s;
+}
+.sm-call {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sm-call .dx-msg {
+  max-width: 100%;
+}
+.sm-call small {
+  color: var(--ink2);
+  font-weight: 700;
+}
+.sm-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 8px;
+  font-size: 20px;
+}
+.tb.off:not(.lock) {
+  animation: smTrip 1.6s ease-in-out infinite;
+}
+@keyframes smTrip {
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ko) 30%, transparent);
+  }
+}
+.tb.chg {
+  animation: smChg 0.9s ease-out;
+}
+@keyframes smChg {
+  0% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px var(--volt);
+  }
+}
+.sm-tabs {
+  position: sticky;
+  top: 128px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 16px 0 10px;
+  padding: 4px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--line) 70%, var(--paper));
+}
+.sm-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 900;
+}
+.sm-tabs button svg {
+  width: 20px;
+  height: 20px;
+}
+.sm-tabs button[aria-selected='true'] {
+  background: var(--paper2);
+  color: var(--c);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.sm-pane {
+  margin-bottom: 12px;
+}
+.sm-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 0 -12px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  box-shadow: 0 -8px 20px var(--shadow);
+}
+.sm-feed {
+  display: grid;
+  gap: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.sm-feed .lg {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.sm-feed .lg.new {
+  animation: dxMsg 0.35s ease-out;
+}
+.sm-feed .lg.new:first-child {
+  box-shadow: 0 0 0 2px var(--volt);
+}
+.sm-dacts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sm-jr {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  font-weight: 800;
+}
+/* fiches (appareil, diagnostic) en panneau du bas */
+.sm #sheet:not(:empty) {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 20, 35, 0.45);
+  animation: dxFade 0.2s;
+}
+.sm #sheet > * {
+  width: min(100%, 680px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  border: 0;
+  background: var(--paper);
+  animation: dxUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.sm #sheet .note.sheet > b:first-child {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.sm-ver {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.sm-ver span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+.sm-ver .ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+.sm-ver .ko {
+  background: var(--kobg);
+  color: var(--ko);
+}
+.res .dx-emo {
+  margin-bottom: 4px;
+}
+.dxh-fams.sm-fams button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'i b' 'i s';
+  column-gap: 10px;
+  row-gap: 0;
+  align-items: center;
+}
+.sm-fams .sm-fi {
+  grid-area: i;
+}
+.sm-fams b {
+  grid-area: b;
+  line-height: 1.2;
+}
+.sm-fams small {
+  grid-area: s;
 }
 
 </style>
@@ -24122,18 +25061,27 @@ function measPoint(st, c, p) {
 function simHome(back = home) {
   carnetAtelier('depannage');
   const n = simCount(),
-    sd = S.sim || { n: 0, ok: 0, best: {} };
-  app.innerHTML = `<div class="wrap" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Simulateur de dépannage</h2><p style="margin:6px 0 0;font-weight:700">${n} scénarios de panne dans 3 logements virtuels. Tu arrives chez le client : questionne, observe le tableau, manipule, mesure, consigne… puis pose ton diagnostic.</p>
- <div class="prog"><span>${sd.n} intervention${sd.n > 1 ? 's' : ''} · ${sd.ok} réussie${sd.ok > 1 ? 's' : ''}</span></div></header>
- <div class="games" style="margin-top:16px"><button class="game big" data-f=""><span class="gi">${ic('wrench')}</span><span><b>Intervention surprise</b><small>une panne au hasard, tous types confondus</small></span></button>
- ${FAM_ORDER.map(f => {
-   const ks = FAULTS.filter(x => x.fam === f);
-   const done = ks.filter(x => sd.best[x.k]).length;
-   return `<button class="game" data-f="${esc(f)}"><span class="gi">${ic({ 'Panne générale': 'house', Différentiel: 'shield', Disjoncteur: 'bolt', Prises: 'plug', Éclairage: 'bulb', 'Chauffe-eau et cuisson': 'flame' }[f])}</span><span><b>${esc(f)}</b><small>${ks.length} types de panne · ${done} maîtrisé${done > 1 ? 's' : ''}</small></span></button>`;
+    sd = S.sim || { n: 0, ok: 0, best: {} },
+    mast = FAULTS.filter(f => (sd.best[f.k] || 0) >= 2).length,
+    ICF = {
+      'Panne générale': 'house',
+      Différentiel: 'shield',
+      Disjoncteur: 'bolt',
+      Prises: 'plug',
+      Éclairage: 'bulb',
+      'Chauffe-eau et cuisson': 'flame'
+    };
+  app.innerHTML = `<div class="wrap dxh" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="dxh-hero"><div class="dxh-ph sm-ph" aria-hidden="true"><span>${ic('wrench')}</span></div><div><h2>Simulateur de dépannage</h2><p>Tu arrives chez le client. Observe le tableau, manipule, mesure, consigne… puis pose ton diagnostic. ${n} scénarios dans 3 logements.</p></div></header>
+ <div class="dxh-stats"><div><b>${sd.n}</b><small>interventions</small></div><div><b>${sd.ok}</b><small>réussies</small></div><div><b>${mast}/${FAULTS.length}</b><small>pannes maîtrisées</small></div></div>
+ <button class="dxh-go sm-go" data-f=""><span class="dxh-ring">${ic('wrench')}</span><span><b>Intervention surprise</b><small>Une panne au hasard, tous types confondus</small></span></button>
+ <h3 class="cab-h">Choisis un type de panne</h3><div class="dxh-fams sm-fams">${FAM_ORDER.map(f => {
+   const ks = FAULTS.filter(x => x.fam === f),
+     done = ks.filter(x => (sd.best[x.k] || 0) >= 2).length;
+   return `<button data-f="${esc(f)}"><span class="sm-fi">${ic(ICF[f])}</span><b>${esc(f)}</b><small>${done}/${ks.length}</small><i style="--p:${Math.round((done / ks.length) * 100)}"></i></button>`;
  }).join('')}</div>
- <h2 class="sec">Les pannes à maîtriser</h2><div class="note"><ul class="chk">${FAULTS.map(f => `<li>${sd.best[f.k] ? starsH(sd.best[f.k]) : starsH(0)} ${esc(f.name)}</li>`).join('')}</ul></div>
- <div class="note" style="margin-top:12px"><b>Règles du jeu.</b> Chaque action compte. Les mesures hors tension et le démontage exigent une consignation. Réarmer en boucle un court-circuit, oublier de consigner ou choisir un remède dangereux te coûtent des points de sécurité.</div></div>`;
+ <details class="sm-list"><summary>Les ${FAULTS.length} pannes à maîtriser</summary><ul>${FAULTS.map(f => `<li>${starsH(sd.best[f.k] || 0)}<span>${esc(f.name)}</span></li>`).join('')}</ul></details>
+ <div class="sm-rules">${ic('helmet')}<p><b>Règles du jeu.</b> Chaque action compte. Mesures hors tension et démontage : consignation obligatoire. Réarmer en boucle un court-circuit, oublier de consigner ou choisir un remède dangereux coûte des points de sécurité.</p></div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-f]').forEach(
     b => (b.onclick = () => go(() => simRun(newSim({ fam: b.dataset.f || null }), () => simHome(back))))
@@ -24162,9 +25110,17 @@ function simRun(st, back) {
     F = st.F,
     t = st.t;
   const sel = { tab: 'act' };
+  let prevDev = null,
+    seenLog = st.log.length - 1;
   const rnd = () => {
-    const devB = (lab, on, sub, act, cls = '') =>
-      `<button class="tb ${on ? 'on' : 'off'} ${cls}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    const cur = {},
+      newN = st.log.length - seenLog;
+    seenLog = st.log.length;
+    const devB = (lab, on, sub, act, cls = '') => {
+      cur[act] = on ? 1 : 0;
+      const chg = prevDev && act in prevDev && prevDev[act] !== cur[act];
+      return `<button class="tb ${on ? 'on' : 'off'} ${cls}${chg ? ' chg' : ''}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    };
     const rows = H.ids
       .map(
         i =>
@@ -24188,23 +25144,34 @@ function simRun(st, back) {
       : st.linkyCut
         ? 'COUPURE · Dépassement de puissance'
         : `${st.night ? 'Heures creuses' : 'Heures pleines'} · ${f1(H.C.reduce((s, c) => s + circI(st, c.id) * 230, 0) / 1000)} kVA`;
-    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c;max-width:820px">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Intervention chez ${esc(H.client)}</h2><span class="tag">${st.n} action${st.n > 1 ? 's' : ''}</span></div>
-  <div class="card" style="padding:14px 16px"><div class="kind">${ic('wrench')} Appel du client · ${esc(H.lab)}</div><p class="qt" style="margin:8px 0 4px">« ${esc(F.call(H, t))} »</p><p style="margin:0;color:var(--ink2);font-weight:700;font-size:14px">${st.rain ? 'Il pleut. ' : ''}${st.night ? 'Il est 22 h 45 (heures creuses).' : 'Il est 10 h.'} Abonnement ${H.kva} kVA, AGCP ${H.agcp} A.</p></div>
-  <h3 class="sec" style="font-size:24px">Le tableau</h3>
+    const saf = [...new Set(st.safety)].length,
+      fresh = st.log.slice(0, Math.max(1, Math.min(3, newN)));
+    app.innerHTML = `<div class="wrap player sm" style="--c:#b71c1c;max-width:820px">
+  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div></div>
+  <div class="sm-call"><div class="dx-msg c first">« ${esc(F.call(H, t))} »</div><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
+  <h3 class="sm-h">${ic('bolt')} Le tableau</h3>
   <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
   <div id="sheet"></div>
-  <div class="tabs" role="tablist" style="margin-top:14px">${[
-    ['act', 'Agir'],
-    ['mes', 'Mesurer'],
-    ['ask', 'Questionner'],
-    ['log', `Journal (${st.log.length})`]
+  <div class="sm-tabs" role="tablist">${[
+    ['act', 'Agir', 'hand'],
+    ['mes', 'Mesurer', 'meter'],
+    ['ask', 'Questionner', 'phone'],
+    ['log', `Journal · ${st.log.length}`, 'book']
   ]
-    .map(([k, n]) => `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${n}</button>`)
+    .map(
+      ([k, n, i]) =>
+        `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${IC[i] ? ic(i) : ''}<span>${n}</span></button>`
+    )
     .join('')}</div>
-  <div id="pane" class="note"></div>
-  <div class="acts"><button class="btn y" id="diag">${ic('exam')} Poser mon diagnostic</button></div>
-  <h3 class="sec" style="font-size:22px">Dernières observations</h3><div class="logbox">${st.log.slice(0, 6).map(lg).join('') || '<p style="color:var(--ink2)">Rien encore. Commence par observer et questionner.</p>'}</div></div>`;
+  <div id="pane" class="note sm-pane"></div>
+  <div class="sm-dock"><div class="sm-feed">${fresh.map((l, k) => `<div class="lg ${l.t}${newN > 0 && k < newN ? ' new' : ''}">${esc(l.m)}</div>`).join('')}</div><div class="sm-dacts"><button class="sm-jr" id="jr">${ic('book')} Journal</button><button class="dx-found" id="diag">${ic('exam')} Mon diagnostic</button></div></div></div>`;
+    prevDev = cur;
+    $('#jr').onclick = () => {
+      sel.tab = 'log';
+      rnd();
+      $('#pane').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    $('#sheet').onclick = e => e.target.id === 'sheet' && ($('#sheet').innerHTML = '');
     $('#quit').onclick = () => go(back);
     $('#diag').onclick = () => diag();
     $$('[data-tb]').forEach(
@@ -24802,9 +25769,18 @@ function simRun(st, back) {
     if (stars >= 2) sd.ok++;
     sd.best[F.k] = Math.max(sd.best[F.k] || 0, stars);
     bump(stars >= 2, Math.round(20 + sc / 2));
-    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c"><div class="card res"><h2>${stars === 3 ? "Dépannage d'expert !" : stars === 2 ? 'Panne trouvée !' : stars === 1 ? 'Presque…' : 'Panne non résolue'}</h2><div class="big">${sc}/100</div><p>${starsH(stars)}</p><p style="font-weight:700">${nAct} actions${nAct <= ideal ? ' : démarche efficace.' : ' : tu peux être plus direct (objectif : ' + ideal + ' environ).'}</p></div>
+    window.scrollTo(0, 0);
+    if (stars >= 2) setTimeout(() => (fxConfetti(app, stars === 3 ? 70 : 40), fxSound('win')), 250);
+    else setTimeout(() => fxSound('ko'), 250);
+    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c"><div class="card res"><div class="dx-emo">${['😬', '🤔', '✅', '🏆'][stars]}</div><h2>${stars === 3 ? "Dépannage d'expert !" : stars === 2 ? 'Panne trouvée !' : stars === 1 ? 'Presque…' : 'Panne non résolue'}</h2><div class="big">${sc}/100</div><p>${starsH(stars)}</p><p style="font-weight:700">${nAct} actions${nAct <= ideal ? ' : démarche efficace.' : ' : tu peux être plus direct (objectif : ' + ideal + ' environ).'}</p></div>
   <div class="note" style="margin-top:14px"><p style="margin:0 0 6px"><b>La panne :</b> ${esc(F.name)}</p><p style="margin:0 0 6px"><b>Où :</b> ${esc(F.where(H, t))}</p><p style="margin:0"><b>Remède :</b> ${esc(F.fix)}</p>
-  <ul class="chk"><li>${okC ? '✓' : '✗'} Cause</li><li>${okL ? '✓' : '✗'} Localisation</li><li>${okF ? '✓' : '✗'} Remède</li></ul></div>
+  <div class="sm-ver">${[
+    [okC, 'Cause'],
+    [okL, 'Localisation'],
+    [okF, 'Remède']
+  ]
+    .map(([o, n]) => `<span class="${o ? 'ok' : 'ko'}">${o ? '✓' : '✗'} ${n}</span>`)
+    .join('')}</div></div>
   ${saf.length ? `<div class="fb ko">Points de sécurité (–10 chacun) :<ul class="chk ex">${saf.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '<div class="fb ok">Aucune faute de sécurité. Bravo.</div>'}
   <h3 class="sec" style="font-size:24px">La démarche experte</h3><ol class="note" style="padding-left:34px">${F.expert(
     H,
@@ -27481,7 +28457,8 @@ function home() {
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
    ['brain', 'bolt', 'Prise de tension'],
-   ['work', 'wrench', 'Exercices et ateliers'],
+   ['work', 'wrench', 'Ateliers'],
+   ['games', 'cw', 'Exercices'],
    ['relax', 'coffee', 'Détente']
  ]
    .map(
@@ -27508,15 +28485,25 @@ function home() {
  }
  ${
    tab === 'work'
-     ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
+     ? `<h2 class="sec">Ateliers pratiques <small>câbler, composer, contrôler, chiffrer</small></h2>
  <div class="tools">
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
-  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
-  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
   <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
   <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
   <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
+ </div>
+ <h2 class="sec">Dépannage <small>trouver la panne comme un pro</small></h2>
+ <div class="tools">
+  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne chez le client</small></span></button>
+  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
+ </div>`
+     : ''
+ }
+ ${
+   tab === 'games'
+     ? `<h2 class="sec">Exercices <small>mots, symboles et calculs, à l'infini</small></h2>
+ <div class="tools">
   <button class="tool" id="t-bul">${ic('bubbles')}<span>Bulles de mots<small>regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes du CAP</small></span></button>
   <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
   <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
@@ -28026,6 +29013,12 @@ function fxSound(kind) {
       tone(165, 0.28, 0.1, 'triangle', 0.1);
     } else if (kind === 'win') [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.25, k * 0.09));
     else if (kind === 'tick') tone(880, 0.05, 0, 'sine', 0.06);
+    else if (kind === 'ring')
+      [0, 0.18, 0.6, 0.78].forEach(at => {
+        tone(1180, 0.14, at, 'sine', 0.07);
+        tone(940, 0.14, at + 0.07, 'sine', 0.05);
+      });
+    else if (kind === 'pop') tone(620, 0.07, 0, 'sine', 0.05);
   } catch (e) {}
 }
 const fxBuzz = p => {
@@ -38642,21 +39635,24 @@ const DSC = DCASES.flatMap((c, ci) => c.calls.map((call, k) => ({ ci, k, call })
 
 function diagHome(back = home) {
   carnetAtelier('depannage');
-  const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
-  app.innerHTML = `<div class="wrap" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Diagnostic express</h2><p style="margin:6px 0 0;font-weight:700">Le téléphone sonne : un client décrit ce qu'il voit, avec ses mots. Tu lis son problème, tu peux demander des indices (chaque question coûte des points), et tu donnes ton diagnostic avec le moins de questions possible. Comme un vrai dépanneur avant de prendre la route.</p>
- <div class="ascstats"><div><b>${st.n}</b><small>appels traités</small></div><div><b>${st.ok}</b><small>bons diagnostics</small></div><div><b>${Object.keys(st.done).length}/${DSC.length}</b><small>cas découverts</small></div></div></header>
- <div class="games" style="margin-top:16px"><button class="game big" id="go"><span class="gi">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>un appel au hasard parmi ${DSC.length} situations réelles, tous niveaux</small></span></button></div>
- <h3 class="sec" style="font-size:24px">Par niveau</h3><div class="dlevels">${DLVL.map((n, i) => {
+  const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} }),
+    seenOf = L => L.filter(x => st.done[x.ci + '-' + x.k]).length,
+    pc = Math.round((Object.keys(st.done).length / DSC.length) * 100);
+  app.innerHTML = `<div class="wrap dxh" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="dxh-hero"><div class="dxh-ph" aria-hidden="true"><span>${ic('phone')}</span></div><div><h2>Diagnostic express</h2><p>Un client appelle et décrit sa panne avec ses mots. Pose les bonnes questions, le moins possible, et trouve la panne avant de prendre la route.</p></div></header>
+ <div class="dxh-stats"><div><b>${st.n}</b><small>appels</small></div><div><b>${st.ok}</b><small>bons diagnostics</small></div><div><b>${st.perfect || 0}</b><small>★★★</small></div><div><b>${pc} %</b><small>des ${DSC.length} cas</small></div></div>
+ <button class="dxh-go" id="go"><span class="dxh-ring">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>Un appel au hasard, tous niveaux</small></span></button>
+ <h3 class="cab-h">Par niveau</h3><div class="dlevels">${DLVL.map((n, i) => {
    const cs = DCASES.map((c, ci) => [c, ci]).filter(([c]) => c.lvl === i + 1),
      seen = cs.filter(([, ci]) => Object.keys(st.done).some(k => k.startsWith(ci + '-'))).length;
-   return `<button class="dlv l${i + 1}" data-l="${i + 1}"><b>${n}</b><small>${cs.length} pannes · ${seen} vues</small><span class="dots">${'●'.repeat(i + 1)}${'○'.repeat(3 - i)}</span></button>`;
+   return `<button class="dlv l${i + 1}" data-l="${i + 1}"><b>${n}</b><small>${seen}/${cs.length} pannes vues</small><span class="dots">${'●'.repeat(i + 1)}${'○'.repeat(3 - i)}</span></button>`;
  }).join('')}</div>
- <h3 class="sec" style="font-size:24px">Par famille de pannes</h3><div class="games">${Object.entries(DFAM)
-   .map(
-     ([k, n]) =>
-       `<button class="game" data-f="${k}"><span class="gi">${ic('phone')}</span><span><b>${n.charAt(0).toUpperCase() + n.slice(1)}</b><small>${DSC.filter(x => DCASES[x.ci].fam === k).length} appels</small></span></button>`
-   )
+ <h3 class="cab-h">Par famille de pannes</h3><div class="dxh-fams">${Object.entries(DFAM)
+   .map(([k, n]) => {
+     const L = DSC.filter(x => DCASES[x.ci].fam === k),
+       sn = seenOf(L);
+     return `<button data-f="${k}"><b>${n.charAt(0).toUpperCase() + n.slice(1)}</b><small>${sn}/${L.length}</small><i style="--p:${Math.round((sn / L.length) * 100)}"></i></button>`;
+   })
    .join('')}</div></div>`;
   $('#bk').onclick = () => go(back);
   const me = () => diagHome(back);
@@ -38727,86 +39723,175 @@ function diagCall(fam, back, lvl = 0) {
       .slice(0, nOpt - 1);
   const opts = shuf([c.diag, ...picks.map(x => x.diag)]);
   const asked = [],
-    MAXQ = 10;
-  let answered = false;
+    MAXQ = 10,
+    calm = FX_CALM(),
+    av = indus ? '👷' : who[0].startsWith('Mme') ? '👩' : '👨',
+    groups = DQ_GROUPS.map(([t, keys]) => [t, keys.filter(k => DQ.some(q => q[0] === k))]),
+    gShort = ['Ce qui se passe', 'Contexte', 'Il remarque', 'Vérifier'];
+  let answered = false,
+    grp = 0,
+    busy = false,
+    t0 = 0,
+    timer = null;
+  const qTxt = k => DQS[k] || DQ.find(x => x[0] === k)[1];
+  const mm = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-  const draw = () => {
-    const n = asked.length;
-    app.innerHTML = `<div class="wrap player" style="--c:#5e35b1">
-  <div class="phead"><button class="x" id="quit" aria-label="Raccrocher">${ic('x')}</button>
-   <div class="alt"><b>Diagnostic express · ${DLVL[c.lvl - 1]}</b><small>${n} indice${n > 1 ? 's' : ''} utilisé${n > 1 ? 's' : ''} · gain possible ${starsH(diagStars(n))}</small></div></div>
-  <section class="card dcall"><div class="kind">${ic('phone')} L'appel de ${esc(who[0])} · ${esc(who[1])}</div>
-   <p class="dsay">« ${esc(sc.call)} »</p></section>
-  ${n ? `<div class="call">${asked.map(k => `<div class="msg m">${esc(DQ.find(x => x[0] === k)[1])}</div><div class="msg c">${esc(ans[k])}</div>`).join('')}</div>` : ''}
-  ${
-    answered
-      ? ''
-      : n < MAXQ
-        ? `<h3 class="dh">Demander un indice <small>chaque indice coûte des points : 2 au plus pour 3 étoiles</small></h3>
-  ${DQ_GROUPS.map(
-    ([t, keys]) =>
-      `<p class="mlab">${t}</p><div class="dclues${t.startsWith('Lui') ? ' chk' : ''}">${keys
-        .filter(k => !asked.includes(k) && DQ.some(q => q[0] === k))
-        .map(k => `<button data-q="${k}">${esc(DQS[k] || k)}</button>`)
-        .join('')}</div>`
-  ).join('')}`
-        : `<div class="fb ko">« Bon, écoutez, j'ai assez répondu ! Vous en pensez quoi ? »</div>`
-  }
-  <h3 class="dh" id="dgsec">Ton diagnostic <small>${answered ? '' : 'choisis dès que tu es sûr de toi'}</small></h3>
-  <div class="opts">${opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>
-  <div id="fb"></div>
-  ${answered ? '' : `<button class="btn y dgo" id="todg">Donner mon diagnostic ↓</button>`}</div>`;
-    $('#quit').onclick = () => go(back);
-    const todg = $('#todg');
-    if (todg) todg.onclick = () => $('#dgsec').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    $$('[data-q]').forEach(
-      b =>
-        (b.onclick = () => {
-          asked.push(b.dataset.q);
-          draw();
-          const last = $$('.call .msg');
-          if (last.length) last[last.length - 2].scrollIntoView({ block: 'center', behavior: 'smooth' });
-        })
-    );
-    $$('[data-o]').forEach(b => (b.onclick = () => answer(b)));
+  // ---------- 1. le téléphone sonne ----------
+  const ring = () => {
+    app.innerHTML = `<div class="dx-ringing" style="--c:#5e35b1"><button class="dx-x" id="quit" aria-label="Retour">${ic('x')}</button>
+  <small>Appel entrant · ${DLVL[c.lvl - 1]}</small><div class="dx-av big">${av}</div><h2>${esc(who[0])}</h2><p>${esc(who[1])}</p>
+  <div class="dx-rbtns"><button class="dx-no" id="no" aria-label="Refuser">${ic('x')}</button><button class="dx-yes" id="yes" aria-label="Décrocher">${ic('phone')}</button></div><small>Décroche pour écouter le client</small></div>`;
+    $('#quit').onclick = $('#no').onclick = () => go(back);
+    $('#yes').onclick = start;
+    fxSound('ring');
+    fxBuzz([120, 80, 120]);
   };
-
-  const answer = b => {
+  // ---------- 2. la conversation ----------
+  const start = () => {
+    t0 = Date.now();
+    app.innerHTML = `<div class="dx" style="--c:#5e35b1">
+  <div class="dx-top"><button class="dx-x" id="quit" aria-label="Raccrocher">${ic('x')}</button><div class="dx-av">${av}</div><div class="dx-who"><b>${esc(who[0])}</b><small>${esc(who[1])} · <span id="tm">0:00</span></small></div><div class="dx-stars" id="stars"></div></div>
+  <div class="dx-chat" id="chat"></div>
+  <div class="dx-dock" id="dock"></div></div>`;
+    $('#quit').onclick = () => go(back);
+    timer = setInterval(() => {
+      const e = $('#tm');
+      if (!e) return clearInterval(timer);
+      if (!answered) e.textContent = mm(Math.round((Date.now() - t0) / 1000));
+    }, 1000);
+    bubble('c', `« ${sc.call} »`, true);
+    dock();
+  };
+  const bubble = (who, txt, first) => {
+    const ch = $('#chat');
+    ch.insertAdjacentHTML(
+      'beforeend',
+      `<div class="dx-msg ${who}${first ? ' first' : ''}">${esc(txt)}</div>`
+    );
+    ch.lastElementChild.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+  };
+  const starsLive = () => {
+    const n = asked.length,
+      s = diagStars(n),
+      left = n <= 2 ? 2 - n : n <= 4 ? 4 - n : -1;
+    $('#stars').innerHTML =
+      `${starsH(s)}<small>${left > 0 ? `encore ${left} question${left > 1 ? 's' : ''} sans perdre d'étoile` : left === 0 ? 'la prochaine question coûte une étoile' : 'gain minimum'}</small>`;
+  };
+  const dock = () => {
+    starsLive();
+    const n = asked.length,
+      d = $('#dock');
+    if (answered) return;
+    d.innerHTML =
+      n < MAXQ
+        ? `<div class="dx-tabs">${groups.map(([, keys], i) => (keys.some(k => !asked.includes(k)) ? `<button data-g="${i}" aria-pressed="${i === grp}">${gShort[i] || groups[i][0]}</button>` : '')).join('')}</div>
+  <div class="dx-qs">${groups[grp][1]
+    .filter(k => !asked.includes(k))
+    .map(k => `<button data-q="${k}"${busy ? ' disabled' : ''}>${esc(qTxt(k))}</button>`)
+    .join('')}</div>
+  <div class="dx-bar"><small>${n}/${MAXQ} questions</small><button class="dx-found" id="found">${ic('okc')} J'ai trouvé !</button></div>`
+        : `<div class="dx-bar"><small>Le client n'a plus de temps.</small><button class="dx-found" id="found">${ic('okc')} Donner mon diagnostic</button></div>`;
+    $$('[data-g]', d).forEach(b => (b.onclick = () => ((grp = +b.dataset.g), dock())));
+    $$('[data-q]', d).forEach(b => (b.onclick = () => askQ(b.dataset.q)));
+    $('#found', d).onclick = choose;
+  };
+  const askQ = k => {
+    if (busy || answered) return;
+    busy = true;
+    asked.push(k);
+    if (!groups[grp][1].some(x => !asked.includes(x)))
+      grp = groups.findIndex(([, ks]) => ks.some(x => !asked.includes(x)));
+    if (grp < 0) grp = 0;
+    bubble('m', qTxt(k));
+    fxSound('tick');
+    dock();
+    const ch = $('#chat');
+    ch.insertAdjacentHTML('beforeend', '<div class="dx-msg c typing"><i></i><i></i><i></i></div>');
+    ch.lastElementChild.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(
+      () => {
+        const ty = $('.dx-msg.typing');
+        if (!ty) return;
+        ty.remove();
+        bubble(
+          'c',
+          asked.length === MAXQ
+            ? ans[k] + ' Bon, écoutez, j’ai assez répondu ! Vous en pensez quoi ?'
+            : ans[k]
+        );
+        fxSound('pop');
+        busy = false;
+        dock();
+      },
+      calm ? 80 : 650 + Math.min(700, ans[k].length * 6)
+    );
+  };
+  // ---------- 3. le diagnostic ----------
+  const sheet = (html, bind) => {
+    let sh = $('#dxs');
+    if (!sh) {
+      $('.dx').insertAdjacentHTML(
+        'beforeend',
+        '<div class="dx-sheet" id="dxs"><div class="dx-shi" id="dxsi"></div></div>'
+      );
+      sh = $('#dxs');
+      sh.onclick = e => e.target === sh && !answered && sh.remove();
+    }
+    $('#dxsi').innerHTML = html;
+    bind && bind($('#dxsi'));
+  };
+  const choose = () =>
+    sheet(
+      `<button class="dx-x sm" id="shx" aria-label="Revenir à l'appel">${ic('x')}</button><h3>Ton diagnostic</h3><p class="dx-sub">${asked.length ? `Avec ${asked.length} question${asked.length > 1 ? 's' : ''}` : 'Sans aucune question'} : ${starsH(diagStars(asked.length))} si c'est juste.</p>
+  <div class="dx-opts">${opts.map((o, i) => `<button data-o="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(o)}</span></button>`).join('')}</div>`,
+      r => {
+        $('#shx', r).onclick = () => $('#dxs').remove();
+        $$('[data-o]', r).forEach(b => (b.onclick = () => answer(+b.dataset.o)));
+      }
+    );
+  const answer = i => {
     if (answered) return;
     answered = true;
-    const ok = opts[+b.dataset.o] === c.diag,
+    clearInterval(timer);
+    const ok = opts[i] === c.diag,
       n = asked.length,
       nu = asked.filter(k => useful.has(k)).length,
-      stars = ok ? diagStars(n) : 0;
+      stars = ok ? diagStars(n) : 0,
+      xp = ok ? 10 + stars * 5 : 2;
     st.n++;
     st.done[sc.ci + '-' + sc.k] = 1;
     if (ok) st.ok++;
-    if (stars === 3) st.perfect++;
-    bump(ok, ok ? 10 + stars * 5 : 2);
+    if (stars === 3) st.perfect = (st.perfect || 0) + 1;
+    bump(ok, xp);
     save();
-    $$('[data-o]').forEach(x => {
-      x.disabled = true;
-      if (opts[+x.dataset.o] === c.diag) x.classList.add('ok');
-      else if (x === b) x.classList.add('ko');
-    });
-    $$('[data-q]').forEach(x => (x.disabled = true));
-    const tb = $('#todg');
-    if (tb) tb.remove();
-    $('#fb').innerHTML =
-      `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? `Bon diagnostic avec ${n} indice${n > 1 ? 's' : ''} ! ${starsH(stars)}` : 'Raté : c’était « ' + esc(c.diag) + ' ».'}<span class="ex"><b>Pourquoi :</b> ${esc(c.why)}<br><b>Sur place :</b> ${esc(c.fix)}<br><small>Les questions qui donnaient la piste : ${[
-        ...useful
-      ]
-        .filter(k => DQS[k])
-        .map(k => '« ' + esc(DQS[k]) + ' »')
-        .join(
-          ', '
-        )}.</small>${n ? `<br><small>${nu} de tes ${n} question${n > 1 ? 's' : ''} étai${nu > 1 ? 'ent' : 't'} utile${nu > 1 ? 's' : ''}.</small>` : ''}</span></div>
-   <div class="acts"><button class="btn" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`;
-    $('#fin').onclick = () => go(back);
-    $('#nx').onclick = () => go(() => diagCall(fam, back, lvl));
-    $('#fb').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#dock').innerHTML = '';
+    bubble('m', opts[i]);
+    sheet(
+      `<div class="dx-res ${ok ? 'ok' : 'ko'}"><div class="dx-emo">${ok ? (stars === 3 ? '🏆' : '✅') : '🤔'}</div><h3>${ok ? (stars === 3 ? 'Diagnostic parfait !' : 'Bon diagnostic !') : 'Pas tout à fait…'}</h3>
+  ${ok ? `<div class="dx-st">${starsH(stars)}</div>` : `<p class="dx-good"><small>C'était :</small><b>${esc(c.diag)}</b></p>`}
+  <p class="dx-sub">${n} question${n > 1 ? 's' : ''}${n ? ` · ${nu} utile${nu > 1 ? 's' : ''}` : ''} · ${mm(Math.round((Date.now() - t0) / 1000))} au téléphone · +${xp} XP</p></div>
+  <div class="dx-why"><b>Pourquoi</b><p>${esc(c.why)}</p><b>Sur place</b><p>${esc(c.fix)}</p><b>Les questions qui menaient à la piste</b><div class="dx-keys">${[
+    ...useful
+  ]
+    .filter(k => DQ.some(q => q[0] === k))
+    .map(
+      k =>
+        `<span class="${asked.includes(k) ? 'on' : ''}">${asked.includes(k) ? '✓ ' : ''}${esc(qTxt(k))}</span>`
+    )
+    .join('')}</div></div>
+  <div class="dx-acts"><button class="btn ghost" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`,
+      r => {
+        $('#fin', r).onclick = () => go(back);
+        $('#nx', r).onclick = () => go(() => diagCall(fam, back, lvl));
+        if (ok) {
+          fxConfetti($('#dxsi'), stars === 3 ? 70 : 35);
+          fxSound('win');
+        } else fxSound('ko');
+        fxBuzz(ok ? 30 : [60, 40, 60]);
+      }
+    );
   };
-  draw();
+  ring();
 }
 
 // ─── src/40-ateliers/35b_diag2.js ───

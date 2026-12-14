@@ -1235,18 +1235,27 @@ function measPoint(st, c, p) {
 function simHome(back = home) {
   carnetAtelier('depannage');
   const n = simCount(),
-    sd = S.sim || { n: 0, ok: 0, best: {} };
-  app.innerHTML = `<div class="wrap" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Simulateur de dépannage</h2><p style="margin:6px 0 0;font-weight:700">${n} scénarios de panne dans 3 logements virtuels. Tu arrives chez le client : questionne, observe le tableau, manipule, mesure, consigne… puis pose ton diagnostic.</p>
- <div class="prog"><span>${sd.n} intervention${sd.n > 1 ? 's' : ''} · ${sd.ok} réussie${sd.ok > 1 ? 's' : ''}</span></div></header>
- <div class="games" style="margin-top:16px"><button class="game big" data-f=""><span class="gi">${ic('wrench')}</span><span><b>Intervention surprise</b><small>une panne au hasard, tous types confondus</small></span></button>
- ${FAM_ORDER.map(f => {
-   const ks = FAULTS.filter(x => x.fam === f);
-   const done = ks.filter(x => sd.best[x.k]).length;
-   return `<button class="game" data-f="${esc(f)}"><span class="gi">${ic({ 'Panne générale': 'house', Différentiel: 'shield', Disjoncteur: 'bolt', Prises: 'plug', Éclairage: 'bulb', 'Chauffe-eau et cuisson': 'flame' }[f])}</span><span><b>${esc(f)}</b><small>${ks.length} types de panne · ${done} maîtrisé${done > 1 ? 's' : ''}</small></span></button>`;
+    sd = S.sim || { n: 0, ok: 0, best: {} },
+    mast = FAULTS.filter(f => (sd.best[f.k] || 0) >= 2).length,
+    ICF = {
+      'Panne générale': 'house',
+      Différentiel: 'shield',
+      Disjoncteur: 'bolt',
+      Prises: 'plug',
+      Éclairage: 'bulb',
+      'Chauffe-eau et cuisson': 'flame'
+    };
+  app.innerHTML = `<div class="wrap dxh" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="dxh-hero"><div class="dxh-ph sm-ph" aria-hidden="true"><span>${ic('wrench')}</span></div><div><h2>Simulateur de dépannage</h2><p>Tu arrives chez le client. Observe le tableau, manipule, mesure, consigne… puis pose ton diagnostic. ${n} scénarios dans 3 logements.</p></div></header>
+ <div class="dxh-stats"><div><b>${sd.n}</b><small>interventions</small></div><div><b>${sd.ok}</b><small>réussies</small></div><div><b>${mast}/${FAULTS.length}</b><small>pannes maîtrisées</small></div></div>
+ <button class="dxh-go sm-go" data-f=""><span class="dxh-ring">${ic('wrench')}</span><span><b>Intervention surprise</b><small>Une panne au hasard, tous types confondus</small></span></button>
+ <h3 class="cab-h">Choisis un type de panne</h3><div class="dxh-fams sm-fams">${FAM_ORDER.map(f => {
+   const ks = FAULTS.filter(x => x.fam === f),
+     done = ks.filter(x => (sd.best[x.k] || 0) >= 2).length;
+   return `<button data-f="${esc(f)}"><span class="sm-fi">${ic(ICF[f])}</span><b>${esc(f)}</b><small>${done}/${ks.length}</small><i style="--p:${Math.round((done / ks.length) * 100)}"></i></button>`;
  }).join('')}</div>
- <h2 class="sec">Les pannes à maîtriser</h2><div class="note"><ul class="chk">${FAULTS.map(f => `<li>${sd.best[f.k] ? starsH(sd.best[f.k]) : starsH(0)} ${esc(f.name)}</li>`).join('')}</ul></div>
- <div class="note" style="margin-top:12px"><b>Règles du jeu.</b> Chaque action compte. Les mesures hors tension et le démontage exigent une consignation. Réarmer en boucle un court-circuit, oublier de consigner ou choisir un remède dangereux te coûtent des points de sécurité.</div></div>`;
+ <details class="sm-list"><summary>Les ${FAULTS.length} pannes à maîtriser</summary><ul>${FAULTS.map(f => `<li>${starsH(sd.best[f.k] || 0)}<span>${esc(f.name)}</span></li>`).join('')}</ul></details>
+ <div class="sm-rules">${ic('helmet')}<p><b>Règles du jeu.</b> Chaque action compte. Mesures hors tension et démontage : consignation obligatoire. Réarmer en boucle un court-circuit, oublier de consigner ou choisir un remède dangereux coûte des points de sécurité.</p></div></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-f]').forEach(
     b => (b.onclick = () => go(() => simRun(newSim({ fam: b.dataset.f || null }), () => simHome(back))))
@@ -1275,9 +1284,17 @@ function simRun(st, back) {
     F = st.F,
     t = st.t;
   const sel = { tab: 'act' };
+  let prevDev = null,
+    seenLog = st.log.length - 1;
   const rnd = () => {
-    const devB = (lab, on, sub, act, cls = '') =>
-      `<button class="tb ${on ? 'on' : 'off'} ${cls}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    const cur = {},
+      newN = st.log.length - seenLog;
+    seenLog = st.log.length;
+    const devB = (lab, on, sub, act, cls = '') => {
+      cur[act] = on ? 1 : 0;
+      const chg = prevDev && act in prevDev && prevDev[act] !== cur[act];
+      return `<button class="tb ${on ? 'on' : 'off'} ${cls}${chg ? ' chg' : ''}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    };
     const rows = H.ids
       .map(
         i =>
@@ -1301,23 +1318,34 @@ function simRun(st, back) {
       : st.linkyCut
         ? 'COUPURE · Dépassement de puissance'
         : `${st.night ? 'Heures creuses' : 'Heures pleines'} · ${f1(H.C.reduce((s, c) => s + circI(st, c.id) * 230, 0) / 1000)} kVA`;
-    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c;max-width:820px">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><h2 style="font-size:26px;flex:1">Intervention chez ${esc(H.client)}</h2><span class="tag">${st.n} action${st.n > 1 ? 's' : ''}</span></div>
-  <div class="card" style="padding:14px 16px"><div class="kind">${ic('wrench')} Appel du client · ${esc(H.lab)}</div><p class="qt" style="margin:8px 0 4px">« ${esc(F.call(H, t))} »</p><p style="margin:0;color:var(--ink2);font-weight:700;font-size:14px">${st.rain ? 'Il pleut. ' : ''}${st.night ? 'Il est 22 h 45 (heures creuses).' : 'Il est 10 h.'} Abonnement ${H.kva} kVA, AGCP ${H.agcp} A.</p></div>
-  <h3 class="sec" style="font-size:24px">Le tableau</h3>
+    const saf = [...new Set(st.safety)].length,
+      fresh = st.log.slice(0, Math.max(1, Math.min(3, newN)));
+    app.innerHTML = `<div class="wrap player sm" style="--c:#b71c1c;max-width:820px">
+  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div></div>
+  <div class="sm-call"><div class="dx-msg c first">« ${esc(F.call(H, t))} »</div><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
+  <h3 class="sm-h">${ic('bolt')} Le tableau</h3>
   <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
   <div id="sheet"></div>
-  <div class="tabs" role="tablist" style="margin-top:14px">${[
-    ['act', 'Agir'],
-    ['mes', 'Mesurer'],
-    ['ask', 'Questionner'],
-    ['log', `Journal (${st.log.length})`]
+  <div class="sm-tabs" role="tablist">${[
+    ['act', 'Agir', 'hand'],
+    ['mes', 'Mesurer', 'meter'],
+    ['ask', 'Questionner', 'phone'],
+    ['log', `Journal · ${st.log.length}`, 'book']
   ]
-    .map(([k, n]) => `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${n}</button>`)
+    .map(
+      ([k, n, i]) =>
+        `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${IC[i] ? ic(i) : ''}<span>${n}</span></button>`
+    )
     .join('')}</div>
-  <div id="pane" class="note"></div>
-  <div class="acts"><button class="btn y" id="diag">${ic('exam')} Poser mon diagnostic</button></div>
-  <h3 class="sec" style="font-size:22px">Dernières observations</h3><div class="logbox">${st.log.slice(0, 6).map(lg).join('') || '<p style="color:var(--ink2)">Rien encore. Commence par observer et questionner.</p>'}</div></div>`;
+  <div id="pane" class="note sm-pane"></div>
+  <div class="sm-dock"><div class="sm-feed">${fresh.map((l, k) => `<div class="lg ${l.t}${newN > 0 && k < newN ? ' new' : ''}">${esc(l.m)}</div>`).join('')}</div><div class="sm-dacts"><button class="sm-jr" id="jr">${ic('book')} Journal</button><button class="dx-found" id="diag">${ic('exam')} Mon diagnostic</button></div></div></div>`;
+    prevDev = cur;
+    $('#jr').onclick = () => {
+      sel.tab = 'log';
+      rnd();
+      $('#pane').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    $('#sheet').onclick = e => e.target.id === 'sheet' && ($('#sheet').innerHTML = '');
     $('#quit').onclick = () => go(back);
     $('#diag').onclick = () => diag();
     $$('[data-tb]').forEach(
@@ -1915,9 +1943,18 @@ function simRun(st, back) {
     if (stars >= 2) sd.ok++;
     sd.best[F.k] = Math.max(sd.best[F.k] || 0, stars);
     bump(stars >= 2, Math.round(20 + sc / 2));
-    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c"><div class="card res"><h2>${stars === 3 ? "Dépannage d'expert !" : stars === 2 ? 'Panne trouvée !' : stars === 1 ? 'Presque…' : 'Panne non résolue'}</h2><div class="big">${sc}/100</div><p>${starsH(stars)}</p><p style="font-weight:700">${nAct} actions${nAct <= ideal ? ' : démarche efficace.' : ' : tu peux être plus direct (objectif : ' + ideal + ' environ).'}</p></div>
+    window.scrollTo(0, 0);
+    if (stars >= 2) setTimeout(() => (fxConfetti(app, stars === 3 ? 70 : 40), fxSound('win')), 250);
+    else setTimeout(() => fxSound('ko'), 250);
+    app.innerHTML = `<div class="wrap player" style="--c:#b71c1c"><div class="card res"><div class="dx-emo">${['😬', '🤔', '✅', '🏆'][stars]}</div><h2>${stars === 3 ? "Dépannage d'expert !" : stars === 2 ? 'Panne trouvée !' : stars === 1 ? 'Presque…' : 'Panne non résolue'}</h2><div class="big">${sc}/100</div><p>${starsH(stars)}</p><p style="font-weight:700">${nAct} actions${nAct <= ideal ? ' : démarche efficace.' : ' : tu peux être plus direct (objectif : ' + ideal + ' environ).'}</p></div>
   <div class="note" style="margin-top:14px"><p style="margin:0 0 6px"><b>La panne :</b> ${esc(F.name)}</p><p style="margin:0 0 6px"><b>Où :</b> ${esc(F.where(H, t))}</p><p style="margin:0"><b>Remède :</b> ${esc(F.fix)}</p>
-  <ul class="chk"><li>${okC ? '✓' : '✗'} Cause</li><li>${okL ? '✓' : '✗'} Localisation</li><li>${okF ? '✓' : '✗'} Remède</li></ul></div>
+  <div class="sm-ver">${[
+    [okC, 'Cause'],
+    [okL, 'Localisation'],
+    [okF, 'Remède']
+  ]
+    .map(([o, n]) => `<span class="${o ? 'ok' : 'ko'}">${o ? '✓' : '✗'} ${n}</span>`)
+    .join('')}</div></div>
   ${saf.length ? `<div class="fb ko">Points de sécurité (–10 chacun) :<ul class="chk ex">${saf.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '<div class="fb ok">Aucune faute de sécurité. Bravo.</div>'}
   <h3 class="sec" style="font-size:24px">La démarche experte</h3><ol class="note" style="padding-left:34px">${F.expert(
     H,
