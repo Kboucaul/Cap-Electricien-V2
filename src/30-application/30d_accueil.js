@@ -1,7 +1,7 @@
 /**
  * Page d'accueil
  *
- * Couverture, onglets Préparation / Cerveau / Exercices et ateliers / Détente, plan sur 18 mois, sauvegarde.
+ * Couverture, onglets Préparation / Sous tension / Exercices et ateliers / Détente, plan sur 18 mois, sauvegarde.
  */
 
 const PLAN = [
@@ -77,7 +77,7 @@ function home() {
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
-   ['brain', 'brain', "Cerveau d'électricien"],
+   ['brain', 'bolt', 'Sous tension'],
    ['work', 'wrench', 'Exercices et ateliers'],
    ['relax', 'coffee', 'Détente']
  ]
@@ -92,7 +92,7 @@ function home() {
          const B = S.brainS || {},
            dn = (B.days || {})[today()],
            lastA = (B.hist || []).slice(-1)[0];
-         return `<h2 class="sec">Cerveau d'électricien <small>le test du jour, quelques minutes chaque jour</small></h2>
+         return `<h2 class="sec">Sous tension <small>quelques minutes par jour pour garder tes réflexes d'électricien</small></h2>
  <div class="tools">
   <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Le test du jour${dn != null ? ' · fait ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan()
     .map(x => ACT[x].n)

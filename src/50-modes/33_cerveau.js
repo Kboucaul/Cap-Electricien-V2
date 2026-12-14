@@ -1,5 +1,5 @@
 /**
- * Cerveau d'électricien
+ * Sous tension (ex-« Cerveau d'électricien »)
  *
  * 12 mini-jeux rapides, test « Quel est ton calibre ? », programme du jour et séries à la carte.
  */
@@ -623,7 +623,7 @@ function dayPlan(d = today()) {
   });
 }
 
-// ---------- L'accueil du cerveau ----------
+// ---------- L'accueil de « Sous tension » ----------
 function brainHome(back = home) {
   const B = S.brainS || (S.brainS = { hist: [], days: {}, best: {} });
   const plan = dayPlan(),
@@ -632,7 +632,7 @@ function brainHome(back = home) {
   const cfg = S.serie || (S.serie = { acts: ['cw', 'pairs'], ids: null });
   const ids0 = cfg.ids && cfg.ids.length === 1 ? cfg.ids[0] : cfg.ids ? 'pro' : 'all';
   app.innerHTML = `<div class="wrap" style="--c:#00897b;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Cerveau d'électricien</h2><p style="margin:6px 0 0;font-weight:700">Quelques minutes par jour pour garder les réflexes du métier. Mesure ton calibre, fais le programme du jour ou compose ta propre série.</p>
+ <header class="mhead"><h2>${ic('bolt')} Sous tension</h2><p style="margin:6px 0 0;font-weight:700">Quelques minutes par jour pour garder les réflexes du métier. Mesure ton calibre, fais le programme du jour ou compose ta propre série.</p>
  <div class="ascstats"><div><b>${last ? calibreDe(calSc(last)).a + ' A' : '–'}</b><small>calibre au dernier test</small></div><div><b>${dn != null ? fr(dn) + '/20' : '–'}</b><small>programme du jour</small></div><div><b>${Object.keys(B.days).length}</b><small>jours entraînés</small></div></div></header>
  <div class="games" style="margin-top:16px">
   <button class="game big" id="g-test"><span class="gi">${ic('fuse')}</span><span><b>Quel est ton calibre ?</b><small>5 épreuves de réflexes (${BRAIN.map(x => ACT[x].n).join(', ')}) : de 2 A à 63 A, monte en calibre jour après jour</small></span></button>
