@@ -28,7 +28,7 @@ function daily() {
   ).slice(0, 10 - weak.length - due.length - 1);
   const items = shuf([...weak, ...due, ...fresh2]);
   items.push(
-    ...genItems((curMods[0] || MODS[0]).gens.length ? (curMods[0] || MODS[0]).gens : ['ohm', 'pui'], 1)
+    ...genItems(allGens(curMods[0] || MODS[0]).length ? allGens(curMods[0] || MODS[0]) : ['ohm', 'pui'], 1)
   );
   play(items, { title: 'Page du jour', c: '#f4b400', back: home, showMod: true });
 }

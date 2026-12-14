@@ -227,7 +227,7 @@ function home() {
     go(() =>
       play(
         genItems(
-          MODS.flatMap(m => m.gens || []),
+          MODS.flatMap(m => allGens(m)),
           10
         ),
         { title: "Calculs à l'infini", c: '#00838f', back: home }

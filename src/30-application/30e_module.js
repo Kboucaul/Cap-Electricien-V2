@@ -96,11 +96,27 @@ function modView(id, tab = 'cours') {
   $$('.tabs button').forEach(b => (b.onclick = () => show(b.dataset.t)));
   show(tab);
 }
+// calculs générés : on fait tourner tous les types de calcul (sans retirage du même tant que tous
+// ne sont pas passés) et on évite de reposer un énoncé vu récemment (S.genSeen, 150 derniers)
+const allGens = m => [...new Set([...(m.gens || []), ...(m.gens2 || [])])];
 function genItems(ids, n) {
   const out = [];
   ids = ids.filter(i => GENS[i]);
   if (!ids.length) return out;
-  for (let i = 0; i < n; i++) out.push(GENS[pick(ids)]());
+  const seen = S.genSeen || (S.genSeen = []);
+  let bag = [];
+  for (let i = 0; i < n; i++) {
+    if (!bag.length) bag = shuf(ids);
+    const g = bag.pop();
+    let it,
+      k = 0;
+    do it = GENS[g]();
+    while (++k < 10 && (seen.includes(it.t) || out.some(o => o.t === it.t)));
+    if (!it.g) it.g = g;
+    out.push(it);
+    seen.push(it.t);
+    if (seen.length > 150) seen.splice(0, seen.length - 150);
+  }
   return out;
 }
 // ---------- suivi des jeux : ce qui est fait, ce qui reste ----------
@@ -203,7 +219,7 @@ function startGame(m, g) {
     const pool = shuf(m.ex.filter(e => e.k !== 'cw'));
     const weak = pool.filter(e => !S.items[e.id] || S.items[e.id].b < 2);
     const items = [...weak, ...pool.filter(e => !weak.includes(e))].slice(0, 9);
-    items.push(...genItems(m.gens || [], 1));
+    items.push(...genItems(allGens(m), 1));
     if (by('cw').length && Math.random() < 0.3) items.push(pick(by('cw')));
     return play(shuf(items), o);
   }
@@ -215,7 +231,7 @@ function startGame(m, g) {
   }
   if (g === 'num') {
     const fixed = by('num');
-    const items = [...shuf(fixed).slice(0, 3), ...genItems(m.gens || [], 10 - Math.min(3, fixed.length))];
+    const items = [...shuf(fixed).slice(0, 3), ...genItems(allGens(m), 10 - Math.min(3, fixed.length))];
     return play(shuf(items), o);
   }
   if (g === 'ws') return play([{ k: 'ws', w: shuf(cwWords(m)).slice(0, 8), m }], o);
