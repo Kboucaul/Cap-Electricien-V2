@@ -20,7 +20,10 @@ function toast(m) {
   document.body.append(t);
   setTimeout(() => t.remove(), 2200);
 }
+// chaque changement d'écran incrémente GO_N (le carnet sait ainsi si son contexte est encore à l'écran)
+let GO_N = 0;
 const go = f => {
+  GO_N++;
   window.scrollTo(0, 0);
   f();
 };

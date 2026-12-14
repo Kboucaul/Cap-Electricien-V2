@@ -757,6 +757,7 @@ const DPERS = [
 const DSC = DCASES.flatMap((c, ci) => c.calls.map((call, k) => ({ ci, k, call })));
 
 function diagHome(back = home) {
+  carnetAtelier('depannage');
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   app.innerHTML = `<div class="wrap" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><h2>Diagnostic express</h2><p style="margin:6px 0 0;font-weight:700">Le téléphone sonne : un client décrit ce qu'il voit, avec ses mots. Tu lis son problème, tu peux demander des indices (chaque question coûte des points), et tu donnes ton diagnostic avec le moins de questions possible. Comme un vrai dépanneur avant de prendre la route.</p>
@@ -808,6 +809,7 @@ const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
  * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
  */
 function diagCall(fam, back, lvl = 0) {
+  carnetAtelier('depannage');
   if (!isPro()) lvl = FREE.diagLevel; // version découverte : niveau Facile seulement
   const st = S.diag || (S.diag = { n: 0, ok: 0, perfect: 0, done: {} });
   const pool = DSC.filter(x => (!fam || DCASES[x.ci].fam === fam) && (!lvl || DCASES[x.ci].lvl === lvl)),

@@ -117,6 +117,7 @@ const BAC_TOOLS = [
 ];
 
 function bacHome(back = home) {
+  carnetAtelier('eclairage');
   S.bac = S.bac || { cur: null, saves: [] };
   const first = !(S.bac.cur && S.bac.cur.devs);
   bacOpen(first ? bacFromExp(BAC_EXP[0]) : S.bac.cur, back, first);
@@ -155,7 +156,7 @@ function bacOpen(B0, back, intro) {
     J = [];
 
   app.innerHTML = `<div class="bac" id="bac">
- <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>Bac à sable</b><small id="bsub"></small></div><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
+ <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>Bac à sable</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
  <div class="bac-goal" id="bgoal" hidden></div>
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
@@ -1748,6 +1749,7 @@ ${endRow('a')}${endRow('b')}
   };
 
   // ---------- boutons ----------
+  $('#bcn').onclick = () => carnetOpen();
   $('#bq').onclick = () => {
     clearInterval(timer);
     clearTimeout(persistT);

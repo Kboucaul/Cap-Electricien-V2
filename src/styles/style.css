@@ -8559,3 +8559,257 @@ label,
 .cn-mod {
   scroll-margin-top: 74px;
 }
+
+/* ==========================================================================
+   Atelier consignation : le chantier interactif
+   ========================================================================== */
+:root {
+  --cs-wall: light-dark(#f6f1e7, #1f2838);
+  --cs-floor: light-dark(#d7c3a5, #2a2f3a);
+}
+.csw.player {
+  max-width: 1180px;
+}
+.cs-err {
+  margin-left: auto;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  white-space: nowrap;
+}
+.cs-grid {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .cs-grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .cs-side {
+    position: sticky;
+    top: 70px;
+  }
+}
+.cs-stage {
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--c);
+}
+.cs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.cs-h {
+  font:
+    900 15px Nunito,
+    sans-serif;
+  fill: #1d2b4f;
+}
+.cs-s {
+  font:
+    800 11px Nunito,
+    sans-serif;
+  fill: #37474f;
+}
+.cs-l {
+  font:
+    800 9.5px Nunito,
+    sans-serif;
+  fill: #1d2b4f;
+}
+.cs-t {
+  font:
+    900 12px Nunito,
+    sans-serif;
+  fill: #1d2b4f;
+}
+.cs-pan {
+  font:
+    900 10px Nunito,
+    sans-serif;
+  fill: #c62828;
+}
+.cs-ok {
+  font:
+    900 22px Nunito,
+    sans-serif;
+  fill: #2e9d3a;
+}
+.cs-vat {
+  font:
+    900 15px ui-monospace,
+    Menlo,
+    monospace;
+  fill: #1d2b4f;
+}
+.cs-hit {
+  cursor: pointer;
+}
+.cs-hit:hover > rect:first-child,
+.cs-hit:focus > rect:first-child {
+  filter: drop-shadow(0 0 4px #ff6f00);
+}
+.cs-brk .cs-lev {
+  transition: y 0.25s;
+}
+.cs-pop {
+  animation: okpop 0.35s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cs-read {
+  animation: pnin 0.2s;
+}
+.cs-worker {
+  animation: n3bounce2 0.6s ease-in-out infinite;
+}
+.cs-spin {
+  animation: rot 1s linear infinite;
+}
+.cs-msg {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  font-weight: 700;
+  font-size: 15px;
+  min-height: 46px;
+}
+.cs-msg.ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+  color: var(--ok);
+}
+.cs-msg.ko {
+  border-color: var(--ko);
+  background: var(--kobg);
+  color: var(--ko);
+}
+.cs-msg.info {
+  border-color: #e6a800;
+  background: var(--volt2);
+}
+.cs-msg i {
+  display: block;
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.cs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cs-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  box-shadow: 0 3px 0 var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+}
+.cs-tool span {
+  font-size: 20px;
+  line-height: 1;
+}
+.cs-tool.on {
+  background: var(--volt);
+  color: #1d2b4f;
+  transform: translateY(-2px);
+}
+.cs-tool.act {
+  border-color: var(--ok);
+  box-shadow: 0 3px 0 var(--ok);
+}
+.cs-dec {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2.5px solid #e6a800;
+  background: var(--volt2);
+  animation: pnin 0.3s;
+}
+.cs-dec div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cs-hint {
+  margin: 8px 2px 0;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.cs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cs-list {
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.cs-list h4 {
+  font-size: 19px;
+  margin: 4px 0;
+}
+.cs-list ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: grid;
+  gap: 4px;
+}
+.cs-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.cs-list li i {
+  font-style: normal;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  border: 2px solid var(--line2);
+  font-size: 11px;
+  font-weight: 900;
+}
+.cs-list li.done {
+  color: var(--ink);
+}
+.cs-list li.done i {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.cs-list li.cur {
+  color: #e65100;
+}
+.cs-list li.cur i {
+  border-color: #e65100;
+  background: #fff3e0;
+  color: #e65100;
+}

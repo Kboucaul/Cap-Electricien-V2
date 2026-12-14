@@ -255,6 +255,7 @@ function checkTab(B, L, U) {
   return { errs, warns, row, mods };
 }
 function tabHome(back = home) {
+  carnetAtelier('tableau');
   const sd = S.tab || { n: 0, ok: 0, f: 0 };
   app.innerHTML = `<div class="wrap" style="--c:#0d47a1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><h2>Atelier tableau</h2><p style="margin:6px 0 0;font-weight:700">Des logements générés à l'infini : compose le tableau complet (sections, calibres, différentiels, coffret) ou débusque les erreurs d'un tableau piégé.</p><div class="prog"><span>${sd.ok} tableau${sd.ok > 1 ? 'x' : ''} réussi${sd.ok > 1 ? 's' : ''} · ${sd.f} erreur${sd.f > 1 ? 's' : ''} débusquée${sd.f > 1 ? 's' : ''}</span></div></header>
@@ -539,6 +540,7 @@ const INJ = [
   }
 ];
 function hunt(back) {
+  carnetAtelier('tableau');
   let B, L, T, errs;
   for (let a = 0; a < 20; a++) {
     B = mkBrief();

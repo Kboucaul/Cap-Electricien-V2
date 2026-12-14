@@ -165,6 +165,7 @@ function layoutC(C) {
 
 // ---------- liste des montages ----------
 function wireList(back = home, only) {
+  carnetAtelier('eclairage');
   const ids = only || Object.keys(CIRCUITS),
     n = platineCount();
   const card = id => {
@@ -192,6 +193,7 @@ function wireList(back = home, only) {
   }
 }
 function platine(cid, back) {
+  carnetAtelier('depannage');
   const ids = Object.keys(CIRCUITS).filter(id => platineFaults(id).length);
   cid = cid || pick(ids);
   const F = platineFaults(cid),
@@ -203,6 +205,7 @@ function platine(cid, back) {
 
 // ---------- le banc ----------
 function bench(cid, back, opt = {}) {
+  carnetAtelier('eclairage', carnetGuess('eclairage', CIRCUITS[cid] && CIRCUITS[cid].t));
   const C = CIRCUITS[cid],
     L = layoutC(C),
     dep = !!opt.fault;

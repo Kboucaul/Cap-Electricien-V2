@@ -129,6 +129,7 @@ function readQs(X) {
 }
 const numQ = (t, r) => num(t, r, '', 0, `Réponse : ${r}.`);
 function readTab(back) {
+  carnetAtelier('tableau');
   const X = tabNumbered(),
     Qs = readQs(X);
   let i = 0,
@@ -169,6 +170,7 @@ function readTab(back) {
 }
 // ---------- Équilibrage triphasé ----------
 function balance(back) {
+  carnetAtelier('tableau', 'Le tableau triphasé');
   const pool = [
     ['Éclairage rez-de-chaussée', 3],
     ['Éclairage étage', 2.5],
@@ -232,6 +234,7 @@ function balance(back) {
 }
 // ---------- Départ moteur ----------
 function departMoteur(back) {
+  carnetAtelier('moteurs');
   const [p, i400] = pick(MOTEURS),
     plq = pick(['230/400', '400/690']),
     cos = pick([0.78, 0.8, 0.82, 0.84, 0.85]),

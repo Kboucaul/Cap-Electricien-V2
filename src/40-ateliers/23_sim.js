@@ -1233,6 +1233,7 @@ function measPoint(st, c, p) {
 
 // ---------- Interface ----------
 function simHome(back = home) {
+  carnetAtelier('depannage');
   const n = simCount(),
     sd = S.sim || { n: 0, ok: 0, best: {} };
   app.innerHTML = `<div class="wrap" style="--c:#b71c1c;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
@@ -1259,6 +1260,7 @@ const short = n =>
     .replace(' plan de travail', '')
     .split(/[,:]/)[0];
 function simRun(st, back) {
+  carnetAtelier('depannage');
   {
     const tb = [
       ...st.H.ids.filter(i => !st.ids[i.id]).map(i => `${i.id} (toute la rangée)`),

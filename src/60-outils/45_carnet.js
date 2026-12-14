@@ -21,11 +21,27 @@ function carnetSetCtx(it, el) {
   const m = cf && carnetMod(cf.m) ? cf.m : mid && carnetMod(mid) ? mid : null;
   CARNET_CTX = m ? { m, h: cf ? cf.h : null, el: el || null } : null;
 }
+// contexte d'un atelier : le carnet s'ouvrira sur ce chapitre (et cette partie), tant qu'on reste dans l'écran
+function carnetAtelier(m, h = null) {
+  if (!carnetMod(m)) return;
+  CARNET_CTX = { m, h: h && carnetSecOf(carnetMod(m), h) ? h : null, scr: GO_N };
+}
+// partie d'un chapitre dont le titre contient un des mots donnés
+function carnetGuess(m, txt) {
+  const mod = carnetMod(m);
+  if (!mod || !txt) return null;
+  const words = carnetN(txt)
+    .split(/[^a-z0-9]+/)
+    .filter(w => w.length > 3);
+  const sec = carnetSecs(mod).find(s => words.some(w => carnetN(s.h).includes(w)));
+  return sec ? sec.h : null;
+}
 const carnetCtx = () => {
   const c = CARNET_CTX;
   if (!c) return null;
   if (typeof c === 'string') return { m: c, h: null };
   if (c.el && !c.el.isConnected) return (CARNET_CTX = null);
+  if (c.scr != null && c.scr !== GO_N) return (CARNET_CTX = null);
   return c;
 };
 // partie de premier niveau qui contient le titre h (titre de partie ou de sous-partie)

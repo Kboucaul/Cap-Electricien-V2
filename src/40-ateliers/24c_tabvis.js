@@ -180,6 +180,7 @@ function tvLegend(P, L, num, st = {}, keyOf) {
 
 // ---------- jeu 1 : monte et raccorde le tableau ----------
 function tabBuild(B, back) {
+  carnetAtelier('tableau', 'Répartir les circuits entre les ID');
   const L = needCircuits(B);
   const P = { agcp: B.agcp, rows: 2, mods: [] };
   const sec = L.map(() => '');
@@ -471,6 +472,7 @@ function tabBuild(B, back) {
 
 // ---------- jeu 2 : trouve les erreurs sur le coffret ----------
 function tabHuntVis(back) {
+  carnetAtelier('tableau');
   let B, L, T, errs;
   for (let a = 0; a < 20; a++) {
     B = mkBrief();

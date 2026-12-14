@@ -2130,6 +2130,15 @@ const N3MIS = {
     ]
   }
 };
+const N3SEC = {
+  sdb1: 'La salle de bains',
+  sdb2: 'La salle de bains',
+  cuisine: 'La cuisine',
+  chambre: 'Séjour, chambres, circulations',
+  sejour: 'Séjour, chambres, circulations',
+  garage: 'Extérieur, dépendances, garage',
+  terrasse: 'Extérieur, dépendances, garage'
+};
 const N3ORDER = ['sdb1', 'sdb2', 'cuisine', 'chambre', 'sejour', 'garage', 'terrasse'];
 const N3SUB = {
   sdb1: 'volumes autour de la baignoire',
@@ -2153,6 +2162,7 @@ const n3star = n =>
 
 // ---------- accueil de l'atelier ----------
 function normeHome(back = home) {
+  carnetAtelier('pieces');
   const st = n3St();
   app.innerHTML = `<div class="wrap n3home" style="--c:${N3C};--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead n3hero"><div class="n3herot"><h2>Atelier NF C 15-100</h2>
@@ -2205,6 +2215,7 @@ document.addEventListener('touchmove', e => n3Dragging && e.cancelable && e.prev
   passive: false
 });
 function normePlace(rk, back) {
+  carnetAtelier('pieces', N3SEC[rk]);
   const R = ROOMS[rk],
     M = N3MIS[rk],
     st = n3St();
@@ -2668,6 +2679,7 @@ function normePlace(rk, back) {
 
 // ---------- mode « le contrôleur » ----------
 function normeErr(rk, back) {
+  carnetAtelier('pieces', N3SEC[rk]);
   const R = ROOMS[rk],
     G = genErrors(rk),
     st = n3St();
@@ -2839,6 +2851,7 @@ function normeErr(rk, back) {
 
 // ---------- mode « les volumes » ----------
 function normeVol(rk, back, defi = false) {
+  carnetAtelier('pieces', 'La salle de bains');
   const R = ROOMS[rk],
     st = n3St();
   let probe = null,
