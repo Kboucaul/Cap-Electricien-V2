@@ -133,15 +133,16 @@ Installation (une fois) :
 
 1. Crée un projet sur supabase.com.
 2. SQL Editor : colle et exécute `supabase/installation.sql`.
-3. Authentication > Sign In / Providers > Email : désactive « Confirm email » (sinon chaque
-   inscription attend un e-mail de confirmation, et l'envoi d'e-mails intégré de Supabase ne part
-   qu'aux membres de ton équipe Supabase).
+3. Confirmation par e-mail (« Confirm email », activée par défaut) : l'envoi d'e-mails intégré de
+   Supabase ne part qu'aux membres de ton équipe Supabase. Pour de vrais élèves, configure un envoi
+   (Authentication > Emails > SMTP Settings : Gmail avec un mot de passe d'application, Brevo…) et,
+   dans Authentication > URL Configuration, mets `https://kboucaul.github.io/Cap-Electricien-V2/` en
+   Site URL et `https://kboucaul.github.io/Cap-Electricien-V2/**` dans Redirect URLs. Sans envoi
+   d'e-mails, désactive « Confirm email ». L'appli gère les deux cas (renvoi de l'e-mail compris).
 4. Project Settings > API (ou « API Keys ») : copie l'URL du projet et la clé publique
    (`sb_publishable_…` ou `anon`) dans `COMPTE_URL` et `COMPTE_CLE`. Cette clé est faite pour être
    publique ; ne mets jamais la clé secrète (`service_role` / `sb_secret_…`) dans l'appli.
-5. Plus tard, pour « Mot de passe oublié » : configure un envoi d'e-mails (Authentication > Emails >
-   SMTP, avec Brevo, Resend…), puis dans Authentication > URL Configuration mets l'adresse du site en
-   Site URL et `https://kboucaul.github.io/Cap-Electricien-V2/**` dans Redirect URLs.
+5. « Mot de passe oublié » utilise le même envoi d'e-mails et les mêmes adresses de retour.
 
 ## Mise en ligne
 

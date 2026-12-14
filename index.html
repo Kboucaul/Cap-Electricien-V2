@@ -41835,11 +41835,34 @@ function cMsg(e) {
     return "Confirme d'abord ton e-mail avec le lien reçu, puis reconnecte-toi.";
   if (c === 'email_address_invalid' || m.includes('invalid format'))
     return "Cette adresse e-mail n'est pas valide.";
+  if (c === 'email_address_not_authorized' || m.includes('not authorized'))
+    return "L'envoi des e-mails n'est pas encore activé sur le serveur du Cahier. Réessaie plus tard.";
   if (c === 'signup_disabled') return 'Les inscriptions sont fermées pour le moment.';
   if (c === 'same_password') return "C'est déjà ton mot de passe actuel.";
   if (e.st === 429 || c.includes('rate_limit'))
     return "Trop d'essais d'affilée. Réessaie dans quelques minutes.";
   return 'Le serveur a répondu : ' + e.message;
+}
+
+// adresse de retour des liens reçus par e-mail (confirmation, mot de passe oublié)
+const cRetour = () => '?redirect_to=' + encodeURIComponent(location.origin + location.pathname);
+// bouton « Renvoyer l'e-mail de confirmation »
+const cResendHTML = email =>
+  `<button type="button" class="clink" id="cresend" data-mail="${esc(email)}">Renvoyer l'e-mail de confirmation</button>`;
+function cBindResend() {
+  cOn('#cresend', async () => {
+    const b = $('#cresend');
+    b.disabled = true;
+    try {
+      await capi('/auth/v1/resend' + cRetour(), {
+        method: 'POST',
+        body: { type: 'signup', email: b.dataset.mail }
+      });
+      b.outerHTML = '<p class="cline">E-mail renvoyé. Pense à regarder dans les courriers indésirables.</p>';
+    } catch (e) {
+      b.outerHTML = `<p class="cline warn">${esc(cMsg(e))}</p>`;
+    }
+  });
 }
 
 // ---------- Synchronisation ----------
@@ -42026,7 +42049,13 @@ function compteScreen(back = home, msg = '') {
   app.innerHTML = `<div class="wrap" id="cpage" style="--c:#1d2b4f;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><h2>${ic('user')} Mon compte</h2><p style="margin:6px 0 0;font-weight:700">Ta progression à l'abri et sur tous tes appareils.</p></header>${body}</div>`;
   $('#bk').onclick = () => go(back);
-  const say = (h, ok) => ($('#cmsg').innerHTML = `<div class="fb ${ok ? 'ok' : 'ko'}">${h}</div>`);
+  const say = (h, ok) => {
+    $('#cmsg').innerHTML = `<div class="fb ${ok ? 'ok' : 'ko'}">${h}</div>`;
+    cBindResend();
+  };
+  cBindResend();
+  if (msg)
+    setTimeout(() => $('#cmsg') && $('#cmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
   if (!C.uid) {
     $$('[data-ct]').forEach(b => (b.onclick = () => ((cTab = b.dataset.ct), compteScreen(back))));
     $('#ceye').onclick = () => {
@@ -42047,7 +42076,7 @@ function compteScreen(back = home, msg = '') {
       g.textContent = up ? 'Création…' : 'Connexion…';
       try {
         const j = up
-          ? await capi('/auth/v1/signup', { method: 'POST', body: { email, password } })
+          ? await capi('/auth/v1/signup' + cRetour(), { method: 'POST', body: { email, password } })
           : await capi('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
         if (!j || !j.access_token) {
           C.email = email;
@@ -42055,7 +42084,7 @@ function compteScreen(back = home, msg = '') {
           cTab = 'in';
           return compteScreen(
             back,
-            `<div class="fb ok">Compte créé. Un e-mail de confirmation t'a été envoyé : touche le lien qu'il contient, puis connecte-toi ici.</div>`
+            `<div class="fb ok"><b>Compte créé, plus qu'une étape.</b> Un e-mail de confirmation vient de partir vers ${esc(email)}. Ouvre-le et touche le lien qu'il contient, puis reviens ici et connecte-toi. Rien reçu ? Regarde dans les courriers indésirables. ${cResendHTML(email)}</div>`
           );
         }
         const keepEmail = C.email;
@@ -42070,7 +42099,7 @@ function compteScreen(back = home, msg = '') {
       } catch (er) {
         g.disabled = false;
         g.textContent = up ? 'Créer mon compte' : 'Me connecter';
-        say(cMsg(er));
+        say(cMsg(er) + (er.code === 'email_not_confirmed' ? ' ' + cResendHTML(email) : ''));
       }
     };
     cOn('#cforgot', async () => {
@@ -42078,13 +42107,10 @@ function compteScreen(back = home, msg = '') {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
         return say('Écris d’abord ton adresse e-mail ci-dessus.');
       try {
-        await capi(
-          '/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname),
-          {
-            method: 'POST',
-            body: { email }
-          }
-        );
+        await capi('/auth/v1/recover' + cRetour(), {
+          method: 'POST',
+          body: { email }
+        });
         say(
           `Si un compte existe avec cette adresse, un e-mail vient de partir. Touche le lien qu'il contient : tu pourras choisir un nouveau mot de passe.`,
           true
