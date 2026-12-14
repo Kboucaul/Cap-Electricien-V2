@@ -10,8 +10,8 @@
  */
 
 // ---------- À personnaliser ----------
-const COMPTE_URL = ''; // ex. 'https://abcdefgh.supabase.co'
-const COMPTE_CLE = ''; // clé publique du projet (« publishable » sb_publishable_… ou « anon »)
+const COMPTE_URL = 'https://zrjirhlfhvoojqsuxwcj.supabase.co'; // ex. 'https://abcdefgh.supabase.co'
+const COMPTE_CLE = 'sb_publishable_zT3IFEKiVOuIuV9x3Fdy1A_QqSFmYvN'; // clé publique du projet (« publishable » sb_publishable_… ou « anon »)
 
 const CKEY = 'capelec-compte-v1';
 const LOCAL_ONLY = ['calc']; // réglages propres à l'appareil, jamais envoyés
