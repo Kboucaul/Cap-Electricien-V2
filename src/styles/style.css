@@ -8350,3 +8350,169 @@ label,
 .x.crs {
   color: var(--c, var(--blue));
 }
+
+/* ==========================================================================
+   Atelier tableau : coffret et départs côte à côte, progression, guidage
+   ========================================================================== */
+.tbw.player {
+  max-width: 1200px;
+}
+.tbgrid {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .tbgrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .tbleft {
+    position: sticky;
+    top: 66px;
+  }
+  .tbleft .tvsvg {
+    max-height: calc(100vh - 300px);
+  }
+}
+.tbtools {
+  background: var(--paper2);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 10px;
+  margin: 0 0 10px !important;
+  box-shadow: 3px 3px 0 var(--c);
+}
+@media (max-width: 979px) {
+  .tbtools .tvrow {
+    gap: 5px;
+  }
+  .tbtools .chip {
+    min-height: 34px;
+    padding: 3px 9px;
+    font-size: 13px;
+  }
+}
+.tbsep {
+  width: 10px;
+}
+.tbhint {
+  margin: 2px 0 0;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink2);
+  min-height: 18px;
+}
+.tbhint.link {
+  color: #e65100;
+  animation: blinkl 1.2s steps(2) 3;
+}
+.tvmod.pick .mbody {
+  stroke: #e65100;
+  stroke-width: 3;
+  animation: tbpick 1s ease-in-out infinite;
+}
+@keyframes tbpick {
+  50% {
+    fill: #ffe0b2;
+  }
+}
+.tvwrap.tblive {
+  box-shadow:
+    0 0 0 3px var(--ok),
+    0 0 24px color-mix(in srgb, var(--ok) 45%, transparent);
+  transition: box-shadow 0.4s;
+}
+.tbbrief {
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.tbbrief > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-weight: 900;
+}
+.tbbrief > summary svg {
+  width: 20px;
+  height: 20px;
+}
+.tbbrief > summary small {
+  font-weight: 700;
+  color: var(--ink2);
+}
+.tbbrief .card {
+  border: 0;
+  box-shadow: none;
+  padding: 0 12px 10px !important;
+  background: none;
+}
+.tbbrief .card .kind {
+  display: none;
+}
+.tbmeters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.tbm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 6px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  font-size: 13px;
+  font-weight: 800;
+}
+.tbm span {
+  color: var(--ink2);
+}
+.tbm b {
+  font-variant-numeric: tabular-nums;
+}
+.tbm i {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.tbm u {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  transition: width 0.4s;
+}
+.tbm.ok {
+  border-color: var(--ok);
+}
+.tbm.ok u {
+  background: var(--ok);
+}
+.tvc.lnkd:not(.bad) {
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--line2));
+}
+.lnk.done {
+  border-color: var(--ok);
+  background: var(--okbg);
+  color: var(--ok);
+}
+.tvc.on {
+  animation: okpop 0.35s;
+}
+@media (min-width: 980px) {
+  .tbacts {
+    position: sticky;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 3;
+    padding: 8px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(4px);
+  }
+}

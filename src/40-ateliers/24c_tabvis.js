@@ -127,7 +127,7 @@ function tvSvg(P, L, o = {}) {
     const x = X0 + m.pos * SW,
       y = rowY(m.row),
       w = m.w * SW - 2,
-      cl = st[m.k] || '';
+      cl = (st[m.k] || '') + (o.pick && o.pick(m) ? ' pick' : '');
     let body = `<rect x="${x + 1}" y="${y}" width="${w}" height="${MH}" rx="4" class="mbody"/>`;
     for (let p = 0; p < m.w * 2; p++) {
       const sx = x + 6 + (p * (w - 10)) / Math.max(1, m.w * 2 - 1);
@@ -194,27 +194,48 @@ function tabBuild(B, back) {
   const num = Object.fromEntries(L.map((_, i) => [i, String(i + 1)]));
   const draw = () => {
     const st = res ? res.st : {};
-    app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:860px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Monte le tableau</b><small>${esc(B.lab)} · AGCP ${B.agcp} A</small></div></div>
-  ${briefH(B)}
-  <div class="tvtools">
+    const ids = P.mods.filter(m => m.ty === 'id'),
+      nFeed = ids.filter(m => m.feed).length,
+      nLink = L.filter((_, i) => P.mods.some(x => x.circ === i)).length,
+      nSec = sec.filter(Boolean).length,
+      used = P.mods.reduce((a, m) => a + m.w, 0);
+    const meter = (lab, v, n, ok) =>
+      `<div class="tbm${ok ? ' ok' : ''}"><span>${lab}</span><b>${v}${n != null ? `/${n}` : ''}</b><i><u style="width:${n ? Math.min(100, (v / n) * 100) : v ? 100 : 0}%"></u></i></div>`;
+    const hint =
+      {
+        id: `Touche un emplacement libre du rail pour poser un ID ${idTyp} ${idCal} A (2 modules).`,
+        dj: `Touche un emplacement libre pour poser un disjoncteur ${djCal} A. Ceux placés après un ID (à sa droite, puis rangée suivante) sont sur son peigne.`,
+        cjn: 'Pose le contacteur jour/nuit juste après le disjoncteur du chauffe-eau.',
+        erase: 'Touche un module pour le retirer.',
+        feed: 'Touche un interrupteur différentiel pour tirer (ou retirer) ses câbles depuis l’AGCP.',
+        link:
+          link != null
+            ? `Raccorde « ${L[link].n} » : touche son disjoncteur (ceux qui clignotent sont libres).`
+            : ''
+      }[tool] || '';
+    app.innerHTML = `<div class="wrap player tbw" style="--c:#0d47a1"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="alt"><b>Monte le tableau</b><small>${esc(B.lab)} · AGCP ${B.agcp} A</small></div></div>
+  <div class="tbgrid"><div class="tbleft">
+  <div class="tvtools tbtools">
    <div class="tvrow"><b>1. Poser</b>
     <button class="chip ${tool === 'id' ? 'on' : ''}" data-t="id">Interrupteur différentiel</button>
-    <select id="ityp">${['AC', 'A', 'F'].map(t => `<option ${t === idTyp ? 'selected' : ''}>${t}</option>`).join('')}</select><select id="ical">${[25, 40, 63].map(c => `<option value="${c}" ${c === idCal ? 'selected' : ''}>${c} A</option>`).join('')}</select>
+    <select id="ityp" aria-label="Type de l'interrupteur différentiel">${['AC', 'A', 'F'].map(t => `<option ${t === idTyp ? 'selected' : ''}>${t}</option>`).join('')}</select><select id="ical" aria-label="Calibre de l'interrupteur différentiel">${[25, 40, 63].map(c => `<option value="${c}" ${c === idCal ? 'selected' : ''}>${c} A</option>`).join('')}</select>
    </div>
    <div class="tvrow"><span class="tvsp"></span>${[2, 10, 16, 20, 32].map(c => `<button class="chip ${tool === 'dj' && djCal === c ? 'on' : ''}" data-dj="${c}">Disj. ${c} A</button>`).join('')}${B.ce ? `<button class="chip ${tool === 'cjn' ? 'on' : ''}" data-t="cjn">Contacteur J/N</button>` : ''}<button class="chip ${tool === 'erase' ? 'on' : ''}" data-t="erase">Retirer</button></div>
-   <div class="tvrow"><b>2. Alimenter</b><button class="chip ${tool === 'feed' ? 'on' : ''}" data-t="feed">Câbler AGCP → ID (touche un ID)</button></div>
-   <div class="tvrow"><b>Coffret</b><button class="chip" id="rm">− rangée</button><button class="chip" id="ra">+ rangée</button><span class="tvsp">${P.rows} rangée${P.rows > 1 ? 's' : ''}</span></div>
+   <div class="tvrow"><b>2. Alimenter</b><button class="chip ${tool === 'feed' ? 'on' : ''}" data-t="feed">Câbler AGCP → ID</button><span class="tbsep"></span><b>Coffret</b><button class="chip" id="rm" aria-label="Retirer une rangée">−</button><span class="tvsp">${P.rows} rangée${P.rows > 1 ? 's' : ''}</span><button class="chip" id="ra" aria-label="Ajouter une rangée">+</button></div>
+   <p class="tbhint ${tool === 'link' ? 'link' : ''}">${esc(hint)}</p>
   </div>
-  <div class="tvwrap">${tvSvg(P, L, { st, live, num, slots: ['id', 'dj', 'cjn'].includes(tool) })}</div>
-  <p class="toolhint" style="padding:6px 2px">${{ id: `Touche un emplacement libre du rail pour poser un ID ${idTyp} ${idCal} A (2 modules).`, dj: `Touche un emplacement libre pour poser un disjoncteur ${djCal} A. Les disjoncteurs placés après un ID (à sa droite, puis rangée suivante) sont sur son peigne.`, cjn: 'Pose le contacteur jour/nuit juste après le disjoncteur du chauffe-eau.', erase: 'Touche un module pour le retirer.', feed: 'Touche un interrupteur différentiel pour tirer (ou retirer) ses câbles depuis l’AGCP.', link: link != null ? `Raccorde « ${L[link].n} » : touche son disjoncteur.` : '' }[tool] || ''}</p>
-  <h3 class="sec" style="font-size:22px">3. Raccorder les ${L.length} départs</h3>
+  <div class="tvwrap ${live ? 'tblive' : ''}">${tvSvg(P, L, { st, live, num, slots: ['id', 'dj', 'cjn'].includes(tool), pick: tool === 'link' ? m => m.ty === 'dj' && m.circ == null : null })}</div>
+  </div><div class="tbright">
+  <details class="tbbrief"${nLink ? '' : ' open'}><summary>${ic('house')} Cahier des charges <small>${esc(B.lab)}</small></summary>${briefH(B)}</details>
+  <div class="tbmeters">${meter('Modules posés', used, null, used > 0)}${meter('ID alimentés', nFeed, ids.length || null, ids.length && nFeed === ids.length)}${meter('Câbles choisis', nSec, L.length, nSec === L.length)}${meter('Départs raccordés', nLink, L.length, nLink === L.length)}</div>
+  <h3 class="sec" style="font-size:22px;margin-top:10px">3. Raccorder les ${L.length} départs <small>choisis le câble : le raccordement démarre</small></h3>
   <div class="tvcircs">${L.map((c, i) => {
     const m = P.mods.find(x => x.circ === i);
     const e = res && res.row[i] && res.row[i].length;
-    return `<div class="tvc ${link === i ? 'on' : ''} ${res ? (e ? 'bad' : 'good') : ''}" data-ci="${i}"><div><em>${i + 1}</em> <b>${esc(c.n)}</b></div><div class="tvcs">Câble ${['1,5', '2,5', '4', '6', '10'].map(s => `<button class="tsec ${sec[i] === s ? 'on' : ''}" data-s="${i}" data-v="${s}"><i style="height:${secW(s) * 2}px"></i>${s}</button>`).join('')}<button class="lnk" data-l="${i}">${m ? `✓ sur C${m.cal}` : 'Raccorder'}</button></div>${e ? `<small class="why">${esc(res.row[i].join(' '))}</small>` : ''}</div>`;
+    return `<div class="tvc ${link === i ? 'on' : ''} ${m ? 'lnkd' : ''} ${res ? (e ? 'bad' : 'good') : ''}" data-ci="${i}"><div><em>${i + 1}</em> <b>${esc(c.n)}</b></div><div class="tvcs">Câble ${['1,5', '2,5', '4', '6', '10'].map(s => `<button class="tsec ${sec[i] === s ? 'on' : ''}" data-s="${i}" data-v="${s}"><i style="height:${secW(s) * 2}px"></i>${s}</button>`).join('')}<button class="lnk ${m ? 'done' : ''}" data-l="${i}">${m ? `✓ sur C${m.cal}` : link === i ? 'Touche un disjoncteur…' : 'Raccorder'}</button></div>${e ? `<small class="why">${esc(res.row[i].join(' '))}</small>` : ''}</div>`;
   }).join('')}</div>
   <div id="out">${res ? outH() : ''}</div>
-  <div class="acts"><button class="btn ghost" id="sol">Voir une solution</button><button class="btn y" id="chk">${ic('bolt')} Mettre sous tension et vérifier</button></div></div>`;
+  <div class="acts tbacts"><button class="btn ghost" id="sol">Voir une solution</button><button class="btn y" id="chk">${ic('bolt')} Mettre sous tension et vérifier</button></div></div></div></div>`;
     bind();
   };
   const outH = () => {
@@ -307,9 +328,16 @@ function tabBuild(B, back) {
             if (m.circ != null) toast(`Le circuit ${m.circ + 1} est débranché de ce disjoncteur.`);
             m.circ = link;
             m.sec = sec[link] || '?';
+            const done = link;
             link = null;
             tool = 'dj';
-            return draw();
+            fxSound('tick');
+            draw();
+            if (innerWidth < 980) {
+              const c = $(`[data-ci="${done}"]`);
+              if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+            return;
           }
           draw();
         })
@@ -322,7 +350,13 @@ function tabBuild(B, back) {
           const m = P.mods.find(x => x.circ === i);
           if (m) m.sec = sec[i];
           res = null;
+          if (!m && P.mods.some(x => x.ty === 'dj' && x.circ == null)) {
+            link = i;
+            tool = 'link';
+          }
           draw();
+          if (link === i && innerWidth < 980)
+            $('.tvwrap').scrollIntoView({ block: 'center', behavior: 'smooth' });
         })
     );
     $$('[data-l]').forEach(
@@ -333,7 +367,7 @@ function tabBuild(B, back) {
           link = i;
           tool = 'link';
           draw();
-          window.scrollTo({ top: $('.tvwrap').offsetTop - 80, behavior: 'smooth' });
+          if (innerWidth < 980) $('.tvwrap').scrollIntoView({ block: 'center', behavior: 'smooth' });
         })
     );
     $('#chk').onclick = check;
@@ -422,6 +456,14 @@ function tabBuild(B, back) {
       bump(true, 60);
     } else save();
     draw();
+    if (live) {
+      fxConfetti($('.tvwrap'), 70);
+      fxSound('win');
+      fxBuzz(40);
+    } else {
+      fxSound('ko');
+      fxBuzz([40, 60, 40]);
+    }
     $('#out').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   draw();
