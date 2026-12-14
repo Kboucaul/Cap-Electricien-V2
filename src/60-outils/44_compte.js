@@ -17,7 +17,9 @@ const CKEY = 'capelec-compte-v1';
 const LOCAL_ONLY = ['calc']; // réglages propres à l'appareil, jamais envoyés
 // seulement sur le site publié (GitHub Pages) ou en local : pas dans les aperçus (réseau bloqué)
 function compteOn() {
-  return !!(COMPTE_URL && COMPTE_CLE) && (/github\.io$/.test(location.hostname) || location.protocol === 'file:');
+  return (
+    !!(COMPTE_URL && COMPTE_CLE) && (/github\.io$/.test(location.hostname) || location.protocol === 'file:')
+  );
 }
 var C = {};
 try {
@@ -158,6 +160,16 @@ function cBindResend() {
   });
 }
 
+// après un changement de mot de passe : on coupe les sessions des autres appareils
+// (Supabase le fait déjà côté serveur ; l'appel explicite garantit le résultat)
+const CPW_OK =
+  'Mot de passe changé. Tes autres appareils sont déconnectés : reconnecte-toi dessus avec le nouveau mot de passe.';
+async function cOthersOut() {
+  try {
+    await capi('/auth/v1/logout?scope=others', { method: 'POST', auth: true });
+  } catch (e) {}
+}
+
 // ---------- Synchronisation ----------
 const cData = () => {
   const d = { ...S };
@@ -222,6 +234,16 @@ async function compteSync({ first = false } = {}) {
   cStatus();
   let applied = false;
   try {
+    // la session existe-t-elle encore ? (mot de passe changé ou « déconnecter tous mes appareils » ailleurs)
+    try {
+      await capi('/auth/v1/user', { auth: true });
+    } catch (e) {
+      if (e.st === 401 || e.st === 403) {
+        cLost();
+        return;
+      }
+      throw e;
+    }
     const rows = await capi(`/rest/v1/profils?id=eq.${C.uid}&select=data,maj,premium`, { auth: true });
     const r = rows && rows[0];
     if (r && !!r.premium !== !!C.prem) {
@@ -292,7 +314,7 @@ function compteHome() {
   if (!compteOn()) return '';
   if (!C.uid)
     return `<h2 class="sec">Mon compte</h2><div class="note cbox" id="cbox">
- <p style="margin:0 0 10px">${C.lost ? 'Ta session a expiré : reconnecte-toi pour reprendre la synchronisation.' : 'Crée un compte gratuit pour retrouver ta progression sur tous tes appareils, sans fichier ni code à copier.'}</p>
+ <p style="margin:0 0 10px">${C.lost ? 'Tu as été déconnecté (mot de passe changé ou session expirée) : reconnecte-toi pour reprendre la synchronisation.' : 'Crée un compte gratuit pour retrouver ta progression sur tous tes appareils, sans fichier ni code à copier.'}</p>
  <button class="btn y" id="cacc">${ic('user')} ${C.lost ? 'Me reconnecter' : 'Se connecter ou créer un compte'}</button></div>`;
   return `<h2 class="sec">Mon compte</h2><div class="note cbox" id="cbox"><div class="crow">
  <span class="cav">${ic('cloud')}</span><span class="cinfo"><b>${esc(C.email || '')}</b><small class="cstat">${esc(cStatusTxt())}</small></span>
@@ -323,13 +345,13 @@ function compteScreen(back = home, msg = '') {
   ${cRemote ? `<button class="btn y" id="cchoose">Choisir quelle progression garder</button>` : `<button class="btn ghost" id="csync">Synchroniser maintenant</button>`}</div>
   <p class="muted">Ta progression s'enregistre toute seule sur ton compte dès que tu as du réseau. Connecte-toi avec le même e-mail sur ton autre téléphone, ta tablette ou un ordinateur pour la retrouver.</p>
   <div class="card cpanel"><b>Mot de passe</b><div id="cpwbox"><button class="btn ghost" id="cpw">Changer mon mot de passe</button></div></div>
-  <div class="cacts"><button class="btn ghost" id="cout">Se déconnecter</button><button class="btn ghost cdel" id="cdel">Supprimer mon compte</button></div>
+  <div class="cacts"><button class="btn ghost" id="cout">Se déconnecter</button><button class="btn ghost" id="call">Déconnecter tous mes appareils</button><button class="btn ghost cdel" id="cdel">Supprimer mon compte</button></div>
   <div id="cmsg">${msg}</div>${prive}`;
   } else {
     const up = cTab === 'up';
     body = `<div class="ctabs"><button class="${up ? '' : 'on'}" data-ct="in">Se connecter</button><button class="${up ? 'on' : ''}" data-ct="up">Créer un compte</button></div>
   <form class="card cpanel cform" id="cform" novalidate>
-   ${C.lost && !up ? '<p class="cline warn">Ta session a expiré. Reconnecte-toi, ta progression est toujours sur cet appareil.</p>' : ''}
+   ${C.lost && !up ? '<p class="cline warn">Tu as été déconnecté de ce compte : mot de passe changé ou session expirée. Reconnecte-toi, ta progression est toujours sur cet appareil.</p>' : ''}
    <label class="mlab" for="cmail">Adresse e-mail</label><input id="cmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" value="${esc(C.email || '')}">
    <label class="mlab" for="cpass">Mot de passe${up ? ' <small>(8 caractères minimum)</small>' : ''}</label>
    <div class="cpwrow"><input id="cpass" type="password" autocomplete="${up ? 'new-password' : 'current-password'}"><button type="button" class="btn ghost" id="ceye">Afficher</button></div>
@@ -432,26 +454,32 @@ function compteScreen(back = home, msg = '') {
       if (p.length < 8) return say('Choisis un mot de passe d’au moins 8 caractères.');
       try {
         await capi('/auth/v1/user', { method: 'PUT', auth: true, body: { password: p } });
-        compteScreen(back, '<div class="fb ok">Mot de passe changé.</div>');
+        await cOthersOut();
+        compteScreen(back, `<div class="fb ok">${CPW_OK}</div>`);
       } catch (er) {
         say(cMsg(er));
       }
     };
   };
-  $('#cout').onclick = async () => {
+  const out = async scope => {
     try {
       if (C.dirty) await cPush();
     } catch (e) {}
     try {
-      await capi('/auth/v1/logout', { method: 'POST', auth: true });
+      await capi('/auth/v1/logout' + (scope ? '?scope=' + scope : ''), { method: 'POST', auth: true });
     } catch (e) {}
     C = { email: C.email };
     cRemote = null;
     cSave();
     topbar();
     cTab = 'in';
-    compteScreen(back, '<div class="fb ok">Déconnecté. Ta progression reste sur cet appareil.</div>');
+    compteScreen(
+      back,
+      `<div class="fb ok">${scope ? 'Tous tes appareils sont déconnectés.' : 'Déconnecté.'} Ta progression reste sur cet appareil.</div>`
+    );
   };
+  $('#cout').onclick = () => out();
+  $('#call').onclick = () => out('global');
   $('#cdel').onclick = () => {
     const b = $('#cdel');
     if (!b.classList.contains('arm')) {
@@ -523,7 +551,8 @@ function compteNewPass() {
     if (p.length < 8) return say('Choisis un mot de passe d’au moins 8 caractères.');
     try {
       await capi('/auth/v1/user', { method: 'PUT', auth: true, body: { password: p } });
-      toast('Mot de passe changé');
+      await cOthersOut();
+      toast('Mot de passe changé, autres appareils déconnectés');
       go(() => compteScreen(home));
       compteSync({ first: true }).then(() => cRemote && go(() => compteChoix(home)));
     } catch (er) {

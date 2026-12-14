@@ -50,6 +50,7 @@ def bundle_css():
 
 
 HTML = """<!DOCTYPE html>
+<!-- © 2026 Kboucaul. Tous droits réservés. Reproduction ou réutilisation interdites sans autorisation écrite. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">

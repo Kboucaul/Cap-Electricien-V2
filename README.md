@@ -151,3 +151,7 @@ Sur iPhone : ouvre le site dans Safari, Partager › Sur l'écran d'accueil.
 Après une mise à jour, ferme complètement l'app et rouvre-la.
 
 Contenu basé sur le référentiel du CAP Électricien et la NF C 15-100. En cas de doute, la norme et le formateur font foi.
+
+## Droits
+
+© 2026 Kboucaul. Tous droits réservés : voir `LICENSE`. Aucune réutilisation sans autorisation écrite.
