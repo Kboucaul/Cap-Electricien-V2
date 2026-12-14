@@ -340,7 +340,7 @@ function compteScreen(back = home, msg = '') {
   const prive = `<details class="cpriv"><summary>Ce qui est enregistré</summary><p>Ton adresse e-mail, ton mot de passe (chiffré, personne ne peut le lire) et ta progression dans le Cahier. Rien n'est revendu ni partagé. Tu peux supprimer ton compte à tout moment depuis cet écran : tout est effacé du serveur, ta progression reste seulement sur ton appareil.</p></details>`;
   let body;
   if (C.uid) {
-    body = `<div class="card cpanel"><div class="crow"><span class="cav big">${avatarSvg(S.avatar, 44, 'face')}</span><span class="cinfo"><small>Connecté avec</small><b>${esc(C.email || '')}</b></span></div>
+    body = `<div class="card cpanel"><div class="crow"><span class="cav big">${avatarSvg(null, 52)}</span><span class="cinfo"><small>Connecté avec</small><b>${esc(C.email || '')}</b></span></div>
   <p class="cline">${ic('cloud')} <span class="cstat">${esc(cStatusTxt())}</span></p>${vente}
   ${cRemote ? `<button class="btn y" id="cchoose">Choisir quelle progression garder</button>` : `<button class="btn ghost" id="csync">Synchroniser maintenant</button>`}</div>
   <p class="muted">Ta progression s'enregistre toute seule sur ton compte dès que tu as du réseau. Connecte-toi avec le même e-mail sur ton autre téléphone, ta tablette ou un ordinateur pour la retrouver.</p>

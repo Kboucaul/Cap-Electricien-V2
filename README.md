@@ -20,7 +20,7 @@ src/
   10-cours/              les 25 modules : cours, vocabulaire, exercices (un fichier par thème)
   20-generateurs/        calculs générés à l'infini (GENS) et symboles normalisés en SVG
   30-application/        socle de l'appli : état et sauvegarde, accueil, vue module, moteurs de jeux,
-                         correction expliquée, page du jour, examen blanc, fiches, avatar, icônes
+                         correction expliquée, page du jour, examen blanc, fiches, photo de profil, icônes
   40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
                          simulateur de dépannage, tableaux, mots croisés, bulles de mots, consignation, devis,
                          diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34f)

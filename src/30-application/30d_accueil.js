@@ -68,9 +68,9 @@ function home() {
     gen = MODS.filter(m => ['pse', 'maths', 'general'].includes(m.id));
   app.innerHTML = `<div class="wrap">
  <section class="cover">
-  <button class="cover-av" id="avc" aria-label="Mon avatar">${avatarSvg(S.avatar, 96)}<span>${S.avatar ? 'Modifier' : 'Crée ton avatar'}</span></button>
+  <button class="cover-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 96)}<span>${S.photo ? 'Modifier' : 'Ajouter ma photo'}</span></button>
   <h1>Mon cahier de l'apprentissage</h1>
-  <p class="hello">${S.avatar && S.avatar.nom ? `Salut ${esc(S.avatar.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
+  <p class="hello">${S.nom ? `Salut ${esc(S.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
