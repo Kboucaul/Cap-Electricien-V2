@@ -5687,3 +5687,177 @@ label,
   display: flex;
   justify-content: center;
 }
+
+/* ==========================================================================
+   Compte en ligne (44_compte.js)
+   ========================================================================== */
+.cbox .crow,
+.cpanel .crow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cav {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+.cav svg {
+  width: 22px;
+  height: 22px;
+}
+.cav.big {
+  width: 52px;
+  height: 52px;
+}
+.cav.big svg {
+  width: 52px;
+  height: 52px;
+}
+.cinfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cinfo b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cinfo small {
+  opacity: 0.75;
+  font-weight: 700;
+}
+.cstat.warn,
+.cline.warn {
+  color: #b3261e;
+  opacity: 1;
+}
+.cchoose {
+  margin-top: 10px;
+  width: 100%;
+}
+.cpanel {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cline {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.cline svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.cform input,
+.cpwrow input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  font:
+    700 17px Nunito,
+    sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+.cpwrow {
+  display: flex;
+  gap: 8px;
+}
+.cpwrow input {
+  flex: 1;
+  min-width: 0;
+}
+.cpwrow .btn {
+  flex: none;
+}
+.ctabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.ctabs button {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font:
+    800 15px Nunito,
+    sans-serif;
+  color: inherit;
+}
+.ctabs button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.clink {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font:
+    800 15px Nunito,
+    sans-serif;
+  color: inherit;
+  text-decoration: underline;
+  align-self: flex-start;
+}
+.cacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cdel {
+  color: #b3261e;
+}
+.cdel.arm {
+  background: #b3261e;
+  color: #fff;
+  border-color: #b3261e;
+}
+.cpriv {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.cpriv summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+.cpick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.cpick b {
+  font-size: 18px;
+}
+.cpick small {
+  opacity: 0.7;
+  font-weight: 700;
+}

@@ -28,6 +28,9 @@ const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {}
+  try {
+    compteDirty(); // compte en ligne (44_compte.js) : envoi différé
+  } catch (e) {}
 };
 
 const ORDER = [

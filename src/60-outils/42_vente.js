@@ -33,7 +33,14 @@ const PRO_TOOLS = {
 IC.lock = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 const PEPPER = 'cahier-elec-v1:';
 
-const isPro = () => !VENTE || !!(S.pro && PRO_HASHES.has(S.pro.h));
+const isPro = () => {
+  if (!VENTE || (S.pro && PRO_HASHES.has(S.pro.h))) return true;
+  try {
+    return compteVip(); // version complète liée au compte (44_compte.js)
+  } catch (e) {
+    return false;
+  }
+};
 const normCode = s =>
   String(s || '')
     .toUpperCase()
@@ -85,8 +92,10 @@ function proScreen(back = home, what = '') {
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <button class="btn y" id="pgo">Débloquer</button><div id="pmsg"></div></div>
  ${VENTE_LIEN ? `<a class="btn main pro-buy" href="${esc(VENTE_LIEN)}" target="_blank" rel="noopener">Acheter un code${VENTE_PRIX ? ' · ' + esc(VENTE_PRIX) : ''}</a>` : `<p class="muted" style="margin-top:10px">Pour obtenir un code, contacte ${esc(VENTE_CONTACT)}.</p>`}
- <p class="muted" style="margin-top:10px">Ta progression est gardée : rien n'est perdu en débloquant.</p></div>`;
+ <p class="muted" style="margin-top:10px">Ta progression est gardée : rien n'est perdu en débloquant.</p>
+ ${compteOn() && !C.uid ? `<p class="muted">Version complète déjà liée à ton compte ? <button class="clink" id="plog">Connecte-toi</button></p>` : ''}</div>`;
   $('#bk').onclick = () => go(back);
+  cOn('#plog', () => go(() => compteScreen(() => proScreen(back, what))));
   const run = async () => {
     const ok = await tryCode($('#pcode').value);
     if (ok) {

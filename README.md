@@ -117,6 +117,32 @@ Limites : sans serveur, un code peut être partagé entre plusieurs personnes, e
 qui sait programmer peut contourner le verrou. Pour une vraie protection, il faudrait des comptes
 et une vérification sur un serveur.
 
+## Comptes en ligne (facultatif)
+
+`src/60-outils/44_compte.js` : connexion par e-mail et mot de passe sur [Supabase](https://supabase.com)
+(offre gratuite), sans bibliothèque. Tant que `COMPTE_URL` et `COMPTE_CLE` sont vides, rien n'apparaît.
+
+- Progression synchronisée entre appareils (table `profils`, colonne `data`), envoyée 4 s après chaque
+  changement, récupérée à l'ouverture et au retour dans l'appli. Si l'appareil et le compte ont changé
+  tous les deux, l'élève choisit laquelle garder.
+- Version complète liée au compte : coche `premium` dans la table `profils` (Table Editor). L'appli ne
+  peut pas modifier cette colonne.
+- Suppression du compte depuis l'appli (fonction `supprimer_mon_compte`).
+
+Installation (une fois) :
+
+1. Crée un projet sur supabase.com.
+2. SQL Editor : colle et exécute `supabase/installation.sql`.
+3. Authentication > Sign In / Providers > Email : désactive « Confirm email » (sinon chaque
+   inscription attend un e-mail de confirmation, et l'envoi d'e-mails intégré de Supabase ne part
+   qu'aux membres de ton équipe Supabase).
+4. Project Settings > API (ou « API Keys ») : copie l'URL du projet et la clé publique
+   (`sb_publishable_…` ou `anon`) dans `COMPTE_URL` et `COMPTE_CLE`. Cette clé est faite pour être
+   publique ; ne mets jamais la clé secrète (`service_role` / `sb_secret_…`) dans l'appli.
+5. Plus tard, pour « Mot de passe oublié » : configure un envoi d'e-mails (Authentication > Emails >
+   SMTP, avec Brevo, Resend…), puis dans Authentication > URL Configuration mets l'adresse du site en
+   Site URL et `https://kboucaul.github.io/Cap-Electricien-V2/**` dans Redirect URLs.
+
 ## Mise en ligne
 
 Le workflow `.github/workflows/static.yml` publie le dépôt tel quel sur GitHub Pages à chaque push sur `main`.

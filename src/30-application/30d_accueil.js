@@ -176,11 +176,12 @@ function home() {
  `
      : ''
  }
- <h2 class="sec">Ma sauvegarde</h2>
- <div class="note"><p style="margin:0 0 10px">Ta progression est gardée dans ce navigateur seulement. Pour la mettre à l'abri ou la transférer sur un autre appareil, enregistre un fichier de sauvegarde (dans Fichiers ou iCloud) ou copie ton code.</p>
+ ${compteHome()}
+ <h2 class="sec">${compteLinked() ? 'Sauvegarde de secours' : 'Ma sauvegarde'}</h2>
+ <div class="note"><p style="margin:0 0 10px">${compteLinked() ? 'Ta progression est déjà enregistrée sur ton compte. Tu peux en plus garder un fichier ou un code, par sécurité.' : "Ta progression est gardée dans ce navigateur seulement. Pour la mettre à l'abri ou la transférer sur un autre appareil, enregistre un fichier de sauvegarde (dans Fichiers ou iCloud) ou copie ton code."}</p>
   ${(() => {
     const a = backupAge();
-    return S.xp < 100
+    return S.xp < 100 || compteLinked()
       ? ''
       : `<p class="bkage ${a == null || a > 14 ? 'late' : ''}">${a == null ? "Tu n'as encore jamais sauvegardé ta progression." : a === 0 ? "Dernière sauvegarde : aujourd'hui ✓" : `Dernière sauvegarde : il y a ${a} jour${a > 1 ? 's' : ''}${a > 14 ? ', pense à en refaire une' : ''}.`}</p>`;
   })()}
@@ -191,6 +192,7 @@ function home() {
  </div>`;
   $$('[data-m]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.m))));
   $('#avc').onclick = () => go(() => avatarEditor(home));
+  compteBind();
   on('#tb-day', () =>
     go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home))
   );
