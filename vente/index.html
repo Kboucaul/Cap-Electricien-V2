@@ -10832,6 +10832,45 @@ label,
   }
 }
 
+/* Reprendre où tu en étais */
+.resume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px dashed var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  animation: dxMsg 0.4s ease-out;
+}
+.resume > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--volt);
+  color: #1d2b4f;
+}
+.resume small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 800;
+  font-size: 12px;
+}
+.resume b {
+  font-size: 16px;
+}
+.resume:hover {
+  border-style: solid;
+  border-color: var(--ink);
+}
+
 </style>
 </head>
 <body>
@@ -12577,6 +12616,7 @@ M({
 - Calibre de l'ID : 25 A, 40 A ou 63 A selon le calcul et la surface (40 A et 63 A courants).
 - **20 % de réserve** dans le tableau (modules libres).
 - 1 disjoncteur = 1 circuit ; 1 circuit = 1 disjoncteur.
+- Depuis l'édition 2024 (obligatoire au 1er septembre 2025) : **type F** en tête des circuits à **variateur de vitesse monophasé** (pompe à chaleur, climatisation, pompe de piscine). Le type F protège au moins aussi bien qu'un type A.
 
 # 6. La prise de terre et les liaisons
 - **Prise de terre** : piquet, boucle à fond de fouille (ceinturant les fondations, la meilleure solution en neuf). Résistance **R ≤ 100 Ω** pour un logement avec AGCP 500 mA (on vise le plus bas possible).
@@ -12602,6 +12642,7 @@ M({
 
 # 9. Parafoudre et sélectivité
 - **Parafoudre** (type 2 dans le tableau) : écoule à la terre les surtensions dues à la foudre. Obligatoire dans certaines zones / situations (ligne aérienne, paratonnerre, zone à forte densité de foudroiement…), recommandé ailleurs. Raccordement le plus court possible (règle des 50 cm).
+- Édition 2024 : courant nominal **In ≥ 5 kA** obligatoire ; conducteurs d'au moins **6 mm²** pour un parafoudre de type 2 en tête d'installation (16 mm² pour un type 1) ; parafoudre supplémentaire recommandé près d'un équipement à plus de **10 m** du tableau (30 m avant) ; s'il y a un parafoudre sur l'installation, il en faut aussi un sur la ligne de communication cuivre.
 - **Sélectivité** : en cas de défaut, seul l'appareil **juste en amont** du défaut doit couper, pas toute l'installation. Ex : AGCP 500 mA sélectif « S » (retardé) en amont des ID 30 mA.
 `,
   gloss: [
@@ -13534,7 +13575,7 @@ C'est la norme française des installations électriques **basse tension**. Elle
 |Volets roulants|1,5 mm²|16 A|au moins 1 circuit dédié|
 |VMC|1,5 mm²|2 A|circuit dédié|
 |Prise de recharge véhicule électrique|2,5 mm²|20 A|circuit dédié (borne : selon puissance)|
-! Avant 2024, la règle était 5 prises en 1,5 mm² et 8 prises en 2,5 mm². Si un exercice cite l'ancienne norme, adapte-toi à son énoncé.
+! Avant l'amendement A5 (applicable depuis le 27 novembre 2015), la règle était 5 prises en 1,5 mm² et 8 prises en 2,5 mm². Si un exercice cite l'ancienne norme, adapte-toi à son énoncé.
 - Un chargeur USB intégré à une prise ne change pas le décompte des prises.
 
 # 4. Les protections différentielles
@@ -13589,12 +13630,12 @@ C'est la norme française des installations électriques **basse tension**. Elle
     q(
       'Combien de prises maximum sur un circuit 2,5 mm² protégé en 20 A (NF C 15-100 2024) ?',
       ['12', '8', '5', '16'],
-      "C'était 8 avant 2024."
+      "C'était 8 avant l'amendement A5 de 2015."
     ),
     q(
       'Combien de prises maximum sur un circuit 1,5 mm² protégé en 16 A (NF C 15-100 2024) ?',
       ['8', '5', '12', '3'],
-      "C'était 5 avant 2024."
+      "C'était 5 avant l'amendement A5 de 2015."
     ),
     q("Combien de points lumineux maximum par circuit d'éclairage ?", ['8', '5', '12', 'Illimité'], ''),
     q('Combien de prises au minimum dans un séjour ?', ['5', '3', '1', '8'], ''),
@@ -28864,6 +28905,7 @@ function home() {
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
+  ${S.last && S.last.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.last.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
@@ -28992,6 +29034,37 @@ function home() {
  <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.<br>© 2026 Kévin Boucault · Tous droits réservés.</p>
  </div>`;
   $$('[data-m]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.m))));
+  // « Reprendre où tu en étais » : on retient le dernier module ou atelier ouvert
+  $$('[data-m]').forEach(b =>
+    b.addEventListener(
+      'click',
+      () => {
+        const m = MODS.find(x => x.id === b.dataset.m);
+        S.last = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
+        save();
+      },
+      true
+    )
+  );
+  $$('.tool[id]').forEach(b =>
+    b.addEventListener(
+      'click',
+      () => {
+        const sp = b.querySelector('span');
+        S.last = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
+        save();
+      },
+      true
+    )
+  );
+  on('#resume', () => {
+    const L = S.last;
+    if (L.k === 'm') return go(() => modView(L.id));
+    S.htab = L.tab;
+    home();
+    const b = $('#' + L.id);
+    if (b) b.click();
+  });
   $('#avc').onclick = () => go(() => avatarEditor(home));
   compteBind();
   on('#tb-day', () =>
@@ -34057,7 +34130,7 @@ function platine(cid, back) {
     ks = [...new Set(F.map(x => x.k))],
     k = pick(ks),
     f = pick(F.filter(x => x.k === k));
-  bench(cid, back, { fault: f });
+  bacOpen(bacFromPanne(cid, f), back, false, { panne: { cid, f } });
 }
 
 // ---------- le banc ----------
@@ -36345,8 +36418,9 @@ function bacDevVis(d, g, sim) {
       break;
     }
     case 'lamp': {
-      const burnt = S && S.burnt[d.id],
-        b = burnt ? -1 : sim ? Math.min(1.3, sim.bright(d.id)) : 0,
+      // panne cachée du dépannage sur platine : une lampe grillée ne se voit pas, elle reste éteinte
+      const burnt = S && S.burnt[d.id] && !(sim.flt && sim.flt.dev && sim.flt.dev[d.id] === 'burnt'),
+        b = S && S.burnt[d.id] ? (burnt ? -1 : 0) : sim ? Math.min(1.3, sim.bright(d.id)) : 0,
         lit = b > 0.02,
         gx = cx,
         gy = cy - 4;
@@ -36803,6 +36877,33 @@ function bacFromCircuit(cid, wired) {
   return B;
 }
 
+// ---------- dépannage sur platine : le montage câblé avec sa panne cachée ----------
+function bacFromPanne(cid, f) {
+  const C = CIRCUITS[cid],
+    B = bacFromCircuit(cid, false),
+    src = C.dev.find(d => d.ty === 'src' || d.ty === 'src3'),
+    In = (src && src.p && src.p.In) || 16,
+    s = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 1.5;
+  delete B.cir;
+  delete B.cirW;
+  (f.wires || wiresFromNets(C)).forEach((w, i) => {
+    const A = bacParseEnd(w.a),
+      Z = bacParseEnd(w.b),
+      ok = E => {
+        const d = B.devs.find(x => x.id === E.d);
+        return d && bacG(d).term[E.k];
+      };
+    if (ok(A) && ok(Z)) {
+      const nw = bacMkWire(B, A, Z, w.c, s);
+      nw.fi = i;
+      B.wires.push(nw);
+    }
+  });
+  const F = f.faults || {};
+  B.flt = { open: [...(F.wireOpen || [])], R: { ...(F.wireR || {}) }, dev: { ...(F.dev || {}) } };
+  return B;
+}
+
 // ---------- solution d'une expérience ou d'un montage du CAP ----------
 // liste de fils attendus { a, b, c, s, len } (bouts = bornes), ou null s'il n'y a rien à câbler
 function bacSolution(B) {
@@ -36871,13 +36972,24 @@ function bacSim(B, prev) {
     wires = [],
     wireOpen = new Set(),
     wireR = {};
+  const F = B.flt || {};
   B.wires.forEach((w, i) => {
     wires.push({ a: bacNode(w, 'a'), b: bacNode(w, 'b'), c: w.c });
     if (bacWireOpen(w)) wireOpen.add(i);
     wireR[i] = bacWireR(w);
+    // pannes cachées du dépannage sur platine (fil desserré, mal serré)
+    if (w.fi != null) {
+      if ((F.open || []).includes(w.fi)) wireOpen.add(i);
+      if (F.R && F.R[w.fi]) wireR[i] += F.R[w.fi];
+    }
   });
-  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true, prev: prev || null });
+  const sim = makeSim(circ, wires, {
+    faults: { wireOpen, wireR, dev: F.dev || {} },
+    off: true,
+    prev: prev || null
+  });
   sim.li = 0;
+  sim.flt = B.flt || null;
   return sim;
 }
 const bacAnyOn = sim =>
@@ -37521,7 +37633,10 @@ function cablageOpen(cid, back, list) {
 }
 
 function bacOpen(B0, back, intro, opt = {}) {
-  const AT = opt.atelier || null;
+  const AT = opt.atelier || null,
+    PAN = opt.panne || null;
+  let guesses = 0,
+    solved = false;
   let solUsed = false,
     B = JSON.parse(JSON.stringify(B0)),
     sim = null,
@@ -37556,7 +37671,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     J = [];
 
   app.innerHTML = `<div class="bac" id="bac">
- <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>${AT ? 'Atelier de câblage' : 'Bac à sable'}</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
+ <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>${PAN ? 'Dépannage sur platine' : AT ? 'Atelier de câblage' : 'Bac à sable'}</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
  <div class="bac-goal" id="bgoal" hidden></div>
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
@@ -37574,7 +37689,7 @@ function bacOpen(B0, back, intro, opt = {}) {
  </div>
  <div class="bac-sub" id="bsb"></div>
  <button class="bac-jr" id="bjr" aria-label="Journal : ce qui se passe"></button>
- <div class="bac-tools" id="btl">${BAC_TOOLS.map(([k, i, n]) => `<button data-tool="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
+ <div class="bac-tools" id="btl">${(PAN ? [...BAC_TOOLS.filter(t => ['main', 'meter', 'touch'].includes(t[0])), ['pick', 'target', 'Désigner']] : BAC_TOOLS).map(([k, i, n]) => `<button data-tool="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
  <div class="bac-sheet" id="bsh" hidden><div class="bac-sh-in" id="bshi"></div></div>
 </div>`;
   const svg = $('#bsv'),
@@ -37663,7 +37778,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     draw();
   };
   const persist = () => {
-    if (AT) return;
+    if (AT || PAN) return;
     clearTimeout(persistT);
     persistT = setTimeout(() => {
       S.bac.cur = B;
@@ -37928,9 +38043,39 @@ function bacOpen(B0, back, intro, opt = {}) {
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
-    $('#bsub').textContent = e ? 'Expérience : ' + e.t : C ? 'Montage du CAP : ' + C.t : 'Plan libre';
+    $('#bsub').textContent = PAN
+      ? CIRCUITS[PAN.cid].t
+      : e
+        ? 'Expérience : ' + e.t
+        : C
+          ? 'Montage du CAP : ' + C.t
+          : 'Plan libre';
     const g = $('#bgoal');
     renderCoach();
+    if (PAN) {
+      g.hidden = false;
+      g.innerHTML = `<button class="bac-gh" id="bgt"><b>${solved ? '✓ Panne trouvée' : '📞 Appel client'}${guesses && !solved ? ` <em class="bac-prog">${guesses} essai${guesses > 1 ? 's' : ''}</em>` : ''}</b><small>${esc(symptom(PAN.f.sym))}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+        goalOpen
+          ? `<div class="bac-gb pan">${
+              solved
+                ? `<button class="btn" id="pfix">Réparer et réessayer</button><button class="btn y" id="pnx">Panne suivante</button>`
+                : `<p>Mets sous tension avec la <b>Main</b>, essaie, mesure… puis touche <b>Désigner</b> et le fil ou l'appareil en défaut.</p><button class="btn${tool === 'pick' ? ' y' : ''}" id="ppick">${ic('target')} ${tool === 'pick' ? 'Touche la panne sur la platine' : 'Désigner la panne'}</button>`
+            }</div>`
+          : ''
+      }`;
+      $('#bgt').onclick = () => {
+        goalOpen = !goalOpen;
+        renderGoal();
+        fit();
+      };
+      const pp = $('#ppick');
+      if (pp) pp.onclick = () => ((tool = tool === 'pick' ? 'main' : 'pick'), renderSub(), renderGoal());
+      const pf = $('#pfix');
+      if (pf) pf.onclick = repair;
+      const pn = $('#pnx');
+      if (pn) pn.onclick = () => go(() => platine(null, back));
+      return;
+    }
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
     const dn = e ? stepsDone[e.id] || (stepsDone[e.id] = new Set()) : null;
@@ -38101,6 +38246,67 @@ function bacOpen(B0, back, intro, opt = {}) {
         !e && B.cir ? `<div class="bac-ret"><b>À retenir</b><p>${esc(CIRCUITS[B.cir].but)}</p></div>` : ''
       }`
     );
+  };
+  // ---------- dépannage sur platine : désigner la panne ----------
+  const HINTS = {
+    open: 'un fil semble bien posé mais ne fait pas contact : cherche où la tension disparaît.',
+    loose: 'un fil fait mal contact : cherche une chute de tension sous charge.',
+    swap: 'deux fils sont inversés sur un même appareil.',
+    npe: 'regarde où arrivent les fils bleus.',
+    burnt: 'un récepteur ne consomme plus rien.',
+    hs: 'un contact ne se ferme plus quand on l’actionne.',
+    coil: 'une bobine reçoit sa tension mais ne colle pas.',
+    isol: 'le différentiel saute dès qu’un appareil est alimenté.'
+  };
+  const guess = (k, v) => {
+    const a = PAN.f.ans;
+    guesses++;
+    const ok = k === 'w' ? (a.w || []).includes(v) : a.d === v;
+    if (ok) {
+      solved = true;
+      tool = 'main';
+      const stp = S.platine || (S.platine = { n: 0, perfect: 0 }),
+        stars = guesses === 1 ? 3 : guesses === 2 ? 2 : 1;
+      stp.n++;
+      if (guesses === 1) stp.perfect++;
+      bump(true, guesses === 1 ? 30 : 15);
+      save();
+      sheet(
+        `<div class="cab-win"><b>Bien vu, c'était ça !</b><span>${starsH(stars)} · +${guesses === 1 ? 30 : 15} XP · ${guesses} essai${guesses > 1 ? 's' : ''}</span></div><div class="bac-ret"><b>La panne</b><p>${esc(PAN.f.txt)}</p></div><div class="cab-acts"><button class="btn" id="pfix2">Réparer et réessayer</button><button class="btn y" id="pnx2">Panne suivante ›</button></div>`,
+        r => {
+          $('#pfix2', r).onclick = repair;
+          $('#pnx2', r).onclick = () => go(() => platine(null, back));
+        }
+      );
+      fxConfetti(stage, 60);
+      fxSound('win');
+      fxBuzz(30);
+    } else {
+      bump(false, 0);
+      fxSound('ko');
+      fxBuzz([50, 40, 50]);
+      sheet(
+        `<h3>Ce n'est pas ça</h3><p class="bac-desc">${guesses} essai${guesses > 1 ? 's' : ''}. Continue tes essais et tes mesures, puis désigne à nouveau.</p>${guesses >= 2 ? `<div class="bac-ret"><b>Indice</b><p>${esc(HINTS[PAN.f.k] || '')}</p></div>` : ''}`
+      );
+    }
+    renderSub();
+    renderGoal();
+    draw();
+  };
+  const repair = () => {
+    closeSheet();
+    const dead = Object.keys((B.flt && B.flt.dev) || {});
+    B.flt = null;
+    B.wires = bacFromCircuit(PAN.cid, true).wires;
+    rebuild();
+    if (sim) dead.forEach(id => sim.S.burnt[id] && sim.lampFix(id));
+    renderGoal();
+    draw();
+    jpush(
+      'Réparé : la platine est recâblée comme le schéma. Mets sous tension et vérifie que tout fonctionne.',
+      'ok'
+    );
+    toast('Réparé ! Remets sous tension pour vérifier.');
   };
   const runCheck = () => {
     const C = CIRCUITS[B.cir],
@@ -38556,10 +38762,10 @@ ${endRow('a')}${endRow('b')}
   // écran d'accueil du bac à sable : par où commencer
   // menu allégé de l'atelier de câblage
   const atMenu = () => {
-    const C = CIRCUITS[AT];
+    const C = CIRCUITS[AT || PAN.cid];
     sheet(
       `<h3>${esc(C.t)}</h3><p class="bac-desc">${esc(C.but)}</p>
-<div class="bac-start"><button data-go="brief">${ic('info')}<b>Comment faire</b><small>Les 3 étapes du montage</small></button><button data-go="help">${ic('book')}<b>Mode d'emploi</b><small>Tous les outils et les gestes</small></button><button data-go="memo">${ic('schema')}<b>Mémo</b><small>Sections et calibres</small></button><button data-go="list">${ic('plug')}<b>Autres montages</b><small>Retour à la liste de l'atelier</small></button></div>
+<div class="bac-start">${PAN ? '' : `<button data-go="brief">${ic('info')}<b>Comment faire</b><small>Les 3 étapes du montage</small></button>`}<button data-go="help">${ic('book')}<b>Mode d'emploi</b><small>Tous les outils et les gestes</small></button><button data-go="memo">${ic('schema')}<b>Mémo</b><small>Sections et calibres</small></button><button data-go="list">${ic('plug')}<b>Autres montages</b><small>Retour à la liste de l'atelier</small></button></div>
 <div class="bac-acts"><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button></div>`,
       r => {
         $$('[data-go]', r).forEach(
@@ -38635,7 +38841,7 @@ ${endRow('a')}${endRow('b')}
     });
   };
   const menu = () => {
-    if (AT) return atMenu();
+    if (AT || PAN) return atMenu();
     const saves = S.bac.saves || [];
     sheet(
       `<h3>Bac à sable</h3>
@@ -38788,7 +38994,8 @@ ${endRow('a')}${endRow('b')}
     if (d.ty === 'src' || d.ty === 'src3') {
       sim.breaker(id);
       sound('clac');
-    } else if (d.ty === 'lamp') return sim.S.burnt[id] ? (sim.lampFix(id), after()) : devSheet(id);
+    } else if (d.ty === 'lamp')
+      return sim.S.burnt[id] && !(PAN && !solved) ? (sim.lampFix(id), after()) : devSheet(id);
     else if (d.ty === 'qf3' && Object.values(sim.S.fuse[id] || {}).some(Boolean)) sim.fuseFix(id);
     else if (T.act === 'plug') return appSheet(id);
     else if (T.act === 'toggle' || T.act === 'toggle3' || T.act === 'toggle4') {
@@ -38853,6 +39060,7 @@ ${endRow('a')}${endRow('b')}
     return In ? BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10 : 1.5;
   };
   const connect = (from, to) => {
+    if (PAN) return toast('Sur la platine, on ne recâble pas : teste, mesure, puis désigne la panne.');
     // from / to : { node, d, k } (borne) · { fe: [i, e] } (bout libre) · { x, y } (point du plan)
     if (
       to.d &&
@@ -39121,6 +39329,12 @@ ${endRow('a')}${endRow('b')}
     { passive: false }
   );
   const tap = (h, p) => {
+    if (tool === 'pick') {
+      if (solved) return toast('Panne trouvée : répare ou passe à la suivante.');
+      if (h.k === 'd' || h.k === 'g') return guess('d', h.d);
+      if (h.k === 'w') return guess('w', B.wires[h.i].fi != null ? B.wires[h.i].fi : -1);
+      return toast("Touche le fil ou l'appareil que tu soupçonnes.");
+    }
     if (tool === 'main') {
       if (h.k === 'g') return devSheet(h.d);
       if (h.k === 'd') return act(h.d, p);
@@ -39222,7 +39436,7 @@ ${endRow('a')}${endRow('b')}
   $('#bq').onclick = () => {
     clearInterval(timer);
     clearTimeout(persistT);
-    if (!AT) S.bac.cur = B;
+    if (!AT && !PAN) S.bac.cur = B;
     save();
     go(back);
   };
@@ -39235,6 +39449,7 @@ ${endRow('a')}${endRow('b')}
     after();
   };
   $('#ban').onclick = analyse;
+  if (PAN) ['#bun', '#ban'].forEach(q => ($(q).style.display = 'none'));
   $('#bmn').onclick = menu;
   $('#bjr').onclick = journal;
   $('#bpow').onclick = general;
@@ -39276,6 +39491,8 @@ ${endRow('a')}${endRow('b')}
     draw();
     if (intro) start();
     else if (AT) toast('Câble, essaie sous tension, puis « Vérifier ». Le menu ☰ rappelle les étapes.');
+    else if (PAN)
+      toast('Le montage est déjà câblé. Mets sous tension, essaie, mesure, puis désigne la panne.');
   });
   window.addEventListener('resize', () => view && setVB());
   const timer = setInterval(() => {

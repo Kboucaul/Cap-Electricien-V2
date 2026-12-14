@@ -36,7 +36,7 @@ C'est la norme française des installations électriques **basse tension**. Elle
 |Volets roulants|1,5 mm²|16 A|au moins 1 circuit dédié|
 |VMC|1,5 mm²|2 A|circuit dédié|
 |Prise de recharge véhicule électrique|2,5 mm²|20 A|circuit dédié (borne : selon puissance)|
-! Avant 2024, la règle était 5 prises en 1,5 mm² et 8 prises en 2,5 mm². Si un exercice cite l'ancienne norme, adapte-toi à son énoncé.
+! Avant l'amendement A5 (applicable depuis le 27 novembre 2015), la règle était 5 prises en 1,5 mm² et 8 prises en 2,5 mm². Si un exercice cite l'ancienne norme, adapte-toi à son énoncé.
 - Un chargeur USB intégré à une prise ne change pas le décompte des prises.
 
 # 4. Les protections différentielles
@@ -91,12 +91,12 @@ C'est la norme française des installations électriques **basse tension**. Elle
     q(
       'Combien de prises maximum sur un circuit 2,5 mm² protégé en 20 A (NF C 15-100 2024) ?',
       ['12', '8', '5', '16'],
-      "C'était 8 avant 2024."
+      "C'était 8 avant l'amendement A5 de 2015."
     ),
     q(
       'Combien de prises maximum sur un circuit 1,5 mm² protégé en 16 A (NF C 15-100 2024) ?',
       ['8', '5', '12', '3'],
-      "C'était 5 avant 2024."
+      "C'était 5 avant l'amendement A5 de 2015."
     ),
     q("Combien de points lumineux maximum par circuit d'éclairage ?", ['8', '5', '12', 'Illimité'], ''),
     q('Combien de prises au minimum dans un séjour ?', ['5', '3', '1', '8'], ''),

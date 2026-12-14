@@ -190,8 +190,9 @@ function bacDevVis(d, g, sim) {
       break;
     }
     case 'lamp': {
-      const burnt = S && S.burnt[d.id],
-        b = burnt ? -1 : sim ? Math.min(1.3, sim.bright(d.id)) : 0,
+      // panne cachée du dépannage sur platine : une lampe grillée ne se voit pas, elle reste éteinte
+      const burnt = S && S.burnt[d.id] && !(sim.flt && sim.flt.dev && sim.flt.dev[d.id] === 'burnt'),
+        b = S && S.burnt[d.id] ? (burnt ? -1 : 0) : sim ? Math.min(1.3, sim.bright(d.id)) : 0,
         lit = b > 0.02,
         gx = cx,
         gy = cy - 4;

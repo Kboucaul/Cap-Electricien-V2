@@ -141,7 +141,10 @@ function cablageOpen(cid, back, list) {
 }
 
 function bacOpen(B0, back, intro, opt = {}) {
-  const AT = opt.atelier || null;
+  const AT = opt.atelier || null,
+    PAN = opt.panne || null;
+  let guesses = 0,
+    solved = false;
   let solUsed = false,
     B = JSON.parse(JSON.stringify(B0)),
     sim = null,
@@ -176,7 +179,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     J = [];
 
   app.innerHTML = `<div class="bac" id="bac">
- <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>${AT ? 'Atelier de câblage' : 'Bac à sable'}</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
+ <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>${PAN ? 'Dépannage sur platine' : AT ? 'Atelier de câblage' : 'Bac à sable'}</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
  <div class="bac-goal" id="bgoal" hidden></div>
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
@@ -194,7 +197,7 @@ function bacOpen(B0, back, intro, opt = {}) {
  </div>
  <div class="bac-sub" id="bsb"></div>
  <button class="bac-jr" id="bjr" aria-label="Journal : ce qui se passe"></button>
- <div class="bac-tools" id="btl">${BAC_TOOLS.map(([k, i, n]) => `<button data-tool="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
+ <div class="bac-tools" id="btl">${(PAN ? [...BAC_TOOLS.filter(t => ['main', 'meter', 'touch'].includes(t[0])), ['pick', 'target', 'Désigner']] : BAC_TOOLS).map(([k, i, n]) => `<button data-tool="${k}">${ic(i)}<span>${n}</span></button>`).join('')}</div>
  <div class="bac-sheet" id="bsh" hidden><div class="bac-sh-in" id="bshi"></div></div>
 </div>`;
   const svg = $('#bsv'),
@@ -283,7 +286,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     draw();
   };
   const persist = () => {
-    if (AT) return;
+    if (AT || PAN) return;
     clearTimeout(persistT);
     persistT = setTimeout(() => {
       S.bac.cur = B;
@@ -548,9 +551,39 @@ function bacOpen(B0, back, intro, opt = {}) {
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
-    $('#bsub').textContent = e ? 'Expérience : ' + e.t : C ? 'Montage du CAP : ' + C.t : 'Plan libre';
+    $('#bsub').textContent = PAN
+      ? CIRCUITS[PAN.cid].t
+      : e
+        ? 'Expérience : ' + e.t
+        : C
+          ? 'Montage du CAP : ' + C.t
+          : 'Plan libre';
     const g = $('#bgoal');
     renderCoach();
+    if (PAN) {
+      g.hidden = false;
+      g.innerHTML = `<button class="bac-gh" id="bgt"><b>${solved ? '✓ Panne trouvée' : '📞 Appel client'}${guesses && !solved ? ` <em class="bac-prog">${guesses} essai${guesses > 1 ? 's' : ''}</em>` : ''}</b><small>${esc(symptom(PAN.f.sym))}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+        goalOpen
+          ? `<div class="bac-gb pan">${
+              solved
+                ? `<button class="btn" id="pfix">Réparer et réessayer</button><button class="btn y" id="pnx">Panne suivante</button>`
+                : `<p>Mets sous tension avec la <b>Main</b>, essaie, mesure… puis touche <b>Désigner</b> et le fil ou l'appareil en défaut.</p><button class="btn${tool === 'pick' ? ' y' : ''}" id="ppick">${ic('target')} ${tool === 'pick' ? 'Touche la panne sur la platine' : 'Désigner la panne'}</button>`
+            }</div>`
+          : ''
+      }`;
+      $('#bgt').onclick = () => {
+        goalOpen = !goalOpen;
+        renderGoal();
+        fit();
+      };
+      const pp = $('#ppick');
+      if (pp) pp.onclick = () => ((tool = tool === 'pick' ? 'main' : 'pick'), renderSub(), renderGoal());
+      const pf = $('#pfix');
+      if (pf) pf.onclick = repair;
+      const pn = $('#pnx');
+      if (pn) pn.onclick = () => go(() => platine(null, back));
+      return;
+    }
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
     const dn = e ? stepsDone[e.id] || (stepsDone[e.id] = new Set()) : null;
@@ -721,6 +754,67 @@ function bacOpen(B0, back, intro, opt = {}) {
         !e && B.cir ? `<div class="bac-ret"><b>À retenir</b><p>${esc(CIRCUITS[B.cir].but)}</p></div>` : ''
       }`
     );
+  };
+  // ---------- dépannage sur platine : désigner la panne ----------
+  const HINTS = {
+    open: 'un fil semble bien posé mais ne fait pas contact : cherche où la tension disparaît.',
+    loose: 'un fil fait mal contact : cherche une chute de tension sous charge.',
+    swap: 'deux fils sont inversés sur un même appareil.',
+    npe: 'regarde où arrivent les fils bleus.',
+    burnt: 'un récepteur ne consomme plus rien.',
+    hs: 'un contact ne se ferme plus quand on l’actionne.',
+    coil: 'une bobine reçoit sa tension mais ne colle pas.',
+    isol: 'le différentiel saute dès qu’un appareil est alimenté.'
+  };
+  const guess = (k, v) => {
+    const a = PAN.f.ans;
+    guesses++;
+    const ok = k === 'w' ? (a.w || []).includes(v) : a.d === v;
+    if (ok) {
+      solved = true;
+      tool = 'main';
+      const stp = S.platine || (S.platine = { n: 0, perfect: 0 }),
+        stars = guesses === 1 ? 3 : guesses === 2 ? 2 : 1;
+      stp.n++;
+      if (guesses === 1) stp.perfect++;
+      bump(true, guesses === 1 ? 30 : 15);
+      save();
+      sheet(
+        `<div class="cab-win"><b>Bien vu, c'était ça !</b><span>${starsH(stars)} · +${guesses === 1 ? 30 : 15} XP · ${guesses} essai${guesses > 1 ? 's' : ''}</span></div><div class="bac-ret"><b>La panne</b><p>${esc(PAN.f.txt)}</p></div><div class="cab-acts"><button class="btn" id="pfix2">Réparer et réessayer</button><button class="btn y" id="pnx2">Panne suivante ›</button></div>`,
+        r => {
+          $('#pfix2', r).onclick = repair;
+          $('#pnx2', r).onclick = () => go(() => platine(null, back));
+        }
+      );
+      fxConfetti(stage, 60);
+      fxSound('win');
+      fxBuzz(30);
+    } else {
+      bump(false, 0);
+      fxSound('ko');
+      fxBuzz([50, 40, 50]);
+      sheet(
+        `<h3>Ce n'est pas ça</h3><p class="bac-desc">${guesses} essai${guesses > 1 ? 's' : ''}. Continue tes essais et tes mesures, puis désigne à nouveau.</p>${guesses >= 2 ? `<div class="bac-ret"><b>Indice</b><p>${esc(HINTS[PAN.f.k] || '')}</p></div>` : ''}`
+      );
+    }
+    renderSub();
+    renderGoal();
+    draw();
+  };
+  const repair = () => {
+    closeSheet();
+    const dead = Object.keys((B.flt && B.flt.dev) || {});
+    B.flt = null;
+    B.wires = bacFromCircuit(PAN.cid, true).wires;
+    rebuild();
+    if (sim) dead.forEach(id => sim.S.burnt[id] && sim.lampFix(id));
+    renderGoal();
+    draw();
+    jpush(
+      'Réparé : la platine est recâblée comme le schéma. Mets sous tension et vérifie que tout fonctionne.',
+      'ok'
+    );
+    toast('Réparé ! Remets sous tension pour vérifier.');
   };
   const runCheck = () => {
     const C = CIRCUITS[B.cir],
@@ -1176,10 +1270,10 @@ ${endRow('a')}${endRow('b')}
   // écran d'accueil du bac à sable : par où commencer
   // menu allégé de l'atelier de câblage
   const atMenu = () => {
-    const C = CIRCUITS[AT];
+    const C = CIRCUITS[AT || PAN.cid];
     sheet(
       `<h3>${esc(C.t)}</h3><p class="bac-desc">${esc(C.but)}</p>
-<div class="bac-start"><button data-go="brief">${ic('info')}<b>Comment faire</b><small>Les 3 étapes du montage</small></button><button data-go="help">${ic('book')}<b>Mode d'emploi</b><small>Tous les outils et les gestes</small></button><button data-go="memo">${ic('schema')}<b>Mémo</b><small>Sections et calibres</small></button><button data-go="list">${ic('plug')}<b>Autres montages</b><small>Retour à la liste de l'atelier</small></button></div>
+<div class="bac-start">${PAN ? '' : `<button data-go="brief">${ic('info')}<b>Comment faire</b><small>Les 3 étapes du montage</small></button>`}<button data-go="help">${ic('book')}<b>Mode d'emploi</b><small>Tous les outils et les gestes</small></button><button data-go="memo">${ic('schema')}<b>Mémo</b><small>Sections et calibres</small></button><button data-go="list">${ic('plug')}<b>Autres montages</b><small>Retour à la liste de l'atelier</small></button></div>
 <div class="bac-acts"><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button></div>`,
       r => {
         $$('[data-go]', r).forEach(
@@ -1255,7 +1349,7 @@ ${endRow('a')}${endRow('b')}
     });
   };
   const menu = () => {
-    if (AT) return atMenu();
+    if (AT || PAN) return atMenu();
     const saves = S.bac.saves || [];
     sheet(
       `<h3>Bac à sable</h3>
@@ -1408,7 +1502,8 @@ ${endRow('a')}${endRow('b')}
     if (d.ty === 'src' || d.ty === 'src3') {
       sim.breaker(id);
       sound('clac');
-    } else if (d.ty === 'lamp') return sim.S.burnt[id] ? (sim.lampFix(id), after()) : devSheet(id);
+    } else if (d.ty === 'lamp')
+      return sim.S.burnt[id] && !(PAN && !solved) ? (sim.lampFix(id), after()) : devSheet(id);
     else if (d.ty === 'qf3' && Object.values(sim.S.fuse[id] || {}).some(Boolean)) sim.fuseFix(id);
     else if (T.act === 'plug') return appSheet(id);
     else if (T.act === 'toggle' || T.act === 'toggle3' || T.act === 'toggle4') {
@@ -1473,6 +1568,7 @@ ${endRow('a')}${endRow('b')}
     return In ? BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 10 : 1.5;
   };
   const connect = (from, to) => {
+    if (PAN) return toast('Sur la platine, on ne recâble pas : teste, mesure, puis désigne la panne.');
     // from / to : { node, d, k } (borne) · { fe: [i, e] } (bout libre) · { x, y } (point du plan)
     if (
       to.d &&
@@ -1741,6 +1837,12 @@ ${endRow('a')}${endRow('b')}
     { passive: false }
   );
   const tap = (h, p) => {
+    if (tool === 'pick') {
+      if (solved) return toast('Panne trouvée : répare ou passe à la suivante.');
+      if (h.k === 'd' || h.k === 'g') return guess('d', h.d);
+      if (h.k === 'w') return guess('w', B.wires[h.i].fi != null ? B.wires[h.i].fi : -1);
+      return toast("Touche le fil ou l'appareil que tu soupçonnes.");
+    }
     if (tool === 'main') {
       if (h.k === 'g') return devSheet(h.d);
       if (h.k === 'd') return act(h.d, p);
@@ -1842,7 +1944,7 @@ ${endRow('a')}${endRow('b')}
   $('#bq').onclick = () => {
     clearInterval(timer);
     clearTimeout(persistT);
-    if (!AT) S.bac.cur = B;
+    if (!AT && !PAN) S.bac.cur = B;
     save();
     go(back);
   };
@@ -1855,6 +1957,7 @@ ${endRow('a')}${endRow('b')}
     after();
   };
   $('#ban').onclick = analyse;
+  if (PAN) ['#bun', '#ban'].forEach(q => ($(q).style.display = 'none'));
   $('#bmn').onclick = menu;
   $('#bjr').onclick = journal;
   $('#bpow').onclick = general;
@@ -1896,6 +1999,8 @@ ${endRow('a')}${endRow('b')}
     draw();
     if (intro) start();
     else if (AT) toast('Câble, essaie sous tension, puis « Vérifier ». Le menu ☰ rappelle les étapes.');
+    else if (PAN)
+      toast('Le montage est déjà câblé. Mets sous tension, essaie, mesure, puis désigne la panne.');
   });
   window.addEventListener('resize', () => view && setVB());
   const timer = setInterval(() => {

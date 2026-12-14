@@ -74,6 +74,7 @@ function home() {
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
+  ${S.last && S.last.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.last.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
@@ -202,6 +203,37 @@ function home() {
  <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.<br>© 2026 Kévin Boucault · Tous droits réservés.</p>
  </div>`;
   $$('[data-m]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.m))));
+  // « Reprendre où tu en étais » : on retient le dernier module ou atelier ouvert
+  $$('[data-m]').forEach(b =>
+    b.addEventListener(
+      'click',
+      () => {
+        const m = MODS.find(x => x.id === b.dataset.m);
+        S.last = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
+        save();
+      },
+      true
+    )
+  );
+  $$('.tool[id]').forEach(b =>
+    b.addEventListener(
+      'click',
+      () => {
+        const sp = b.querySelector('span');
+        S.last = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
+        save();
+      },
+      true
+    )
+  );
+  on('#resume', () => {
+    const L = S.last;
+    if (L.k === 'm') return go(() => modView(L.id));
+    S.htab = L.tab;
+    home();
+    const b = $('#' + L.id);
+    if (b) b.click();
+  });
   $('#avc').onclick = () => go(() => avatarEditor(home));
   compteBind();
   on('#tb-day', () =>

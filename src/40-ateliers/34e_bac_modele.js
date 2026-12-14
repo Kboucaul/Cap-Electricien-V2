@@ -91,6 +91,33 @@ function bacFromCircuit(cid, wired) {
   return B;
 }
 
+// ---------- dépannage sur platine : le montage câblé avec sa panne cachée ----------
+function bacFromPanne(cid, f) {
+  const C = CIRCUITS[cid],
+    B = bacFromCircuit(cid, false),
+    src = C.dev.find(d => d.ty === 'src' || d.ty === 'src3'),
+    In = (src && src.p && src.p.In) || 16,
+    s = BAC_SECTIONS.find(k => BAC_INMAX[k] >= In) || 1.5;
+  delete B.cir;
+  delete B.cirW;
+  (f.wires || wiresFromNets(C)).forEach((w, i) => {
+    const A = bacParseEnd(w.a),
+      Z = bacParseEnd(w.b),
+      ok = E => {
+        const d = B.devs.find(x => x.id === E.d);
+        return d && bacG(d).term[E.k];
+      };
+    if (ok(A) && ok(Z)) {
+      const nw = bacMkWire(B, A, Z, w.c, s);
+      nw.fi = i;
+      B.wires.push(nw);
+    }
+  });
+  const F = f.faults || {};
+  B.flt = { open: [...(F.wireOpen || [])], R: { ...(F.wireR || {}) }, dev: { ...(F.dev || {}) } };
+  return B;
+}
+
 // ---------- solution d'une expérience ou d'un montage du CAP ----------
 // liste de fils attendus { a, b, c, s, len } (bouts = bornes), ou null s'il n'y a rien à câbler
 function bacSolution(B) {
@@ -159,13 +186,24 @@ function bacSim(B, prev) {
     wires = [],
     wireOpen = new Set(),
     wireR = {};
+  const F = B.flt || {};
   B.wires.forEach((w, i) => {
     wires.push({ a: bacNode(w, 'a'), b: bacNode(w, 'b'), c: w.c });
     if (bacWireOpen(w)) wireOpen.add(i);
     wireR[i] = bacWireR(w);
+    // pannes cachées du dépannage sur platine (fil desserré, mal serré)
+    if (w.fi != null) {
+      if ((F.open || []).includes(w.fi)) wireOpen.add(i);
+      if (F.R && F.R[w.fi]) wireR[i] += F.R[w.fi];
+    }
   });
-  const sim = makeSim(circ, wires, { faults: { wireOpen, wireR }, off: true, prev: prev || null });
+  const sim = makeSim(circ, wires, {
+    faults: { wireOpen, wireR, dev: F.dev || {} },
+    off: true,
+    prev: prev || null
+  });
   sim.li = 0;
+  sim.flt = B.flt || null;
   return sim;
 }
 const bacAnyOn = sim =>

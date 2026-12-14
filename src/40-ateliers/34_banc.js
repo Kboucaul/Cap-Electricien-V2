@@ -239,7 +239,7 @@ function platine(cid, back) {
     ks = [...new Set(F.map(x => x.k))],
     k = pick(ks),
     f = pick(F.filter(x => x.k === k));
-  bench(cid, back, { fault: f });
+  bacOpen(bacFromPanne(cid, f), back, false, { panne: { cid, f } });
 }
 
 // ---------- le banc ----------

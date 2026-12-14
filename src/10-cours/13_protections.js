@@ -56,6 +56,7 @@ M({
 - Calibre de l'ID : 25 A, 40 A ou 63 A selon le calcul et la surface (40 A et 63 A courants).
 - **20 % de réserve** dans le tableau (modules libres).
 - 1 disjoncteur = 1 circuit ; 1 circuit = 1 disjoncteur.
+- Depuis l'édition 2024 (obligatoire au 1er septembre 2025) : **type F** en tête des circuits à **variateur de vitesse monophasé** (pompe à chaleur, climatisation, pompe de piscine). Le type F protège au moins aussi bien qu'un type A.
 
 # 6. La prise de terre et les liaisons
 - **Prise de terre** : piquet, boucle à fond de fouille (ceinturant les fondations, la meilleure solution en neuf). Résistance **R ≤ 100 Ω** pour un logement avec AGCP 500 mA (on vise le plus bas possible).
@@ -81,6 +82,7 @@ M({
 
 # 9. Parafoudre et sélectivité
 - **Parafoudre** (type 2 dans le tableau) : écoule à la terre les surtensions dues à la foudre. Obligatoire dans certaines zones / situations (ligne aérienne, paratonnerre, zone à forte densité de foudroiement…), recommandé ailleurs. Raccordement le plus court possible (règle des 50 cm).
+- Édition 2024 : courant nominal **In ≥ 5 kA** obligatoire ; conducteurs d'au moins **6 mm²** pour un parafoudre de type 2 en tête d'installation (16 mm² pour un type 1) ; parafoudre supplémentaire recommandé près d'un équipement à plus de **10 m** du tableau (30 m avant) ; s'il y a un parafoudre sur l'installation, il en faut aussi un sur la ligne de communication cuivre.
 - **Sélectivité** : en cas de défaut, seul l'appareil **juste en amont** du défaut doit couper, pas toute l'installation. Ex : AGCP 500 mA sélectif « S » (retardé) en amont des ID 30 mA.
 `,
   gloss: [
