@@ -8516,3 +8516,46 @@ label,
     backdrop-filter: blur(4px);
   }
 }
+.x.crs {
+  width: auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 900;
+  font-size: 13.5px;
+}
+.x.crs svg {
+  width: 20px;
+  height: 20px;
+}
+.cn-whole {
+  display: block;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 2px solid var(--k);
+  background: var(--paper);
+  font-weight: 800;
+  font-size: 13px;
+}
+.cn-sec.tgt {
+  border: 2.5px solid var(--k);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 20%, transparent);
+}
+.cn-sec > summary em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--k);
+  color: #fff;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.cn-sec,
+.cn-sb h4,
+.cn-mod {
+  scroll-margin-top: 74px;
+}

@@ -230,15 +230,16 @@ function play(items, o) {
     const it = items[i];
     const [kn, ki] = KINDS[it.k] || ['Exercice', 'bolt'];
     // chapitre de l'exercice : le carnet s'ouvrira dessus (sans montrer la réponse)
-    const mid = (it.m && it.m.id) || it._m || null;
-    CARNET_CTX = mid && MODS.some(m => m.id === mid) ? mid : null;
+    carnetSetCtx(it);
+    const mid = CARNET_CTX ? CARNET_CTX.m : null;
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de ce chapitre (sans la réponse)">${ic('book')}</button>` : ''}${sndBtn()}</div>
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de cet exercice (sans la réponse)">${ic('book')}<span>Cours</span></button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
   <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
     const pc = $('#pc');
     pc.classList.add('enter');
+    if (CARNET_CTX) CARNET_CTX.el = $('#ex');
     $('#quit').onclick = () => {
       clearInterval(timer);
       stopKeys();
@@ -246,7 +247,7 @@ function play(items, o) {
       go(o.back || home);
     };
     const cb = $('#crs');
-    if (cb) cb.onclick = () => carnetOpen({ m: CARNET_CTX, tab: 'cours' });
+    if (cb) cb.onclick = () => carnetOpen({ tab: 'cours' });
     const sndClick = () => {
       S.snd = !S.snd;
       save();

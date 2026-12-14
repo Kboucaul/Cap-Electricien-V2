@@ -144,6 +144,7 @@ function readTab(back) {
     app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><span class="bar"><i style="width:${Math.round((i / Qs.length) * 100)}%"></i></span><b>${i + 1}/${Qs.length}</b></div>
   ${briefH(X.B)}<h3 class="sec" style="font-size:22px">Le coffret</h3>${tabVisCard(X)}<div class="card" style="margin-top:12px"><div class="kind">${ic('tab')} Lis le tableau</div><div id="ex"></div><div id="fb"></div></div></div>`;
     $('#quit').onclick = () => go(back);
+    carnetSetCtx(Qs[i], $('#ex'));
     let done = false;
     R[Qs[i].k](Qs[i], $('#ex'), (g, extra) => {
       if (done) return;

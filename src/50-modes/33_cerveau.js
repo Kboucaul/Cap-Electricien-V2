@@ -39,6 +39,7 @@ function runItems(ctx, title, items, end) {
     const it = items[i],
       h = actFrame(ctx, title, `<b>${i + 1}/${items.length}</b><small>exercice</small>`);
     h.innerHTML = `<div class="kind">${ic(KINDS[it.k][1])} ${KINDS[it.k][0]}</div><div id="ex"></div><div id="fb"></div>`;
+    carnetSetCtx(it, $('#ex'));
     let done = false;
     R[it.k](it, $('#ex'), (good, extra) => {
       if (done) return;

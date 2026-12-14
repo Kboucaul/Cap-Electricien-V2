@@ -9,8 +9,30 @@
  *    rattachées au chapitre en cours ; une partie du cours peut être épinglée dans une note.
  */
 
-// chapitre de l'exercice affiché (posé par le lecteur d'exercices, effacé en sortant)
+// exercice affiché : { m: chapitre, h: partie du cours liée, el: zone de l'exercice }
+// (posé à chaque exercice ; ignoré dès que l'exercice n'est plus à l'écran)
 let CARNET_CTX = null;
+function carnetSetCtx(it, el) {
+  const mid = (it && ((it.m && it.m.id) || it._m)) || null;
+  let cf = null;
+  try {
+    cf = it ? courseFor(it, 3) : null;
+  } catch (e) {}
+  const m = cf && carnetMod(cf.m) ? cf.m : mid && carnetMod(mid) ? mid : null;
+  CARNET_CTX = m ? { m, h: cf ? cf.h : null, el: el || null } : null;
+}
+const carnetCtx = () => {
+  const c = CARNET_CTX;
+  if (!c) return null;
+  if (typeof c === 'string') return { m: c, h: null };
+  if (c.el && !c.el.isConnected) return (CARNET_CTX = null);
+  return c;
+};
+// partie de premier niveau qui contient le titre h (titre de partie ou de sous-partie)
+function carnetSecOf(m, h) {
+  if (!h) return null;
+  return carnetSecs(m).find(s => s.md.split('\n').some(l => /^\s*#/.test(l) && crH(l.trim()) === h)) || null;
+}
 const carnetMod = id => MODS.find(m => m.id === id);
 const carnetMods = () => [
   ...ORDER.map(carnetMod).filter(Boolean),
@@ -59,8 +81,14 @@ function carnetOpen(opt = {}) {
     el._st = { tab: 'cours', q: '', open: null, ctx: null, focus: null };
   }
   const st = el._st;
-  st.ctx = opt.m !== undefined ? opt.m : CARNET_CTX;
-  if (st.ctx) st.open = st.ctx;
+  const cx = opt.m !== undefined ? (typeof opt.m === 'string' ? { m: opt.m, h: null } : opt.m) : carnetCtx();
+  st.ctx = cx ? cx.m : null;
+  st.ctxH = cx ? cx.h : null;
+  st.whole = false;
+  if (st.ctx) {
+    st.open = st.ctx;
+    st.q = '';
+  }
   if (opt.tab) st.tab = opt.tab;
   else if (st.ctx) st.tab = 'cours';
   st.scrollTo = null;
@@ -87,9 +115,14 @@ function carnetRender() {
   });
   if (st.tab === 'notes') return carnetNotes(body, st);
   const cm = st.ctx && carnetMod(st.ctx);
+  const tsec = cm && !st.whole ? carnetSecOf(cm, st.ctxH) : null;
   body.innerHTML = `${
     cm
-      ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>Ton exercice porte sur le chapitre <b>${esc(cm.t)}</b>. Ouvre la partie qui te semble utile : la réponse est quelque part dedans 😉</span></div>`
+      ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>${
+          tsec
+            ? `La partie du cours liée à ton exercice est ouverte ci-dessous : <b>${esc(tsec.h)}</b> (chapitre ${esc(cm.t)}). Relis-la, la réponse est à toi de la trouver 😉`
+            : `Ton exercice porte sur le chapitre <b>${esc(cm.t)}</b>. Ouvre la partie qui te semble utile 😉`
+        }${tsec ? `<button class="cn-whole">Voir tout le chapitre</button>` : ''}</span></div>`
       : ''
   }<div class="cn-search">${ic('search')}<input type="search" placeholder="Chercher dans tout le cours : disjoncteur, 2,5 mm², IP44…" value="${esc(st.q)}" aria-label="Chercher dans le cours"></div><div class="cn-mods"></div>`;
   const list = body.querySelector('.cn-mods');
@@ -109,7 +142,7 @@ function carnetRender() {
       html += `<details class="cn-mod${st.ctx === m.id ? ' ctx' : ''}" data-m="${m.id}" style="--k:${m.col}"${open ? ' open' : ''}><summary><i>${ic(m.ic || 'book')}</i><span><b>${esc(m.t)}</b><small>${q ? `${match.length} partie${match.length > 1 ? 's' : ''} trouvée${match.length > 1 ? 's' : ''}` : `${secs.length} partie${secs.length > 1 ? 's' : ''}${m.ep ? ' · ' + esc(m.ep) : ''}`}</small></span></summary><div class="cn-secs">${match
         .map(
           s =>
-            `<details class="cn-sec" data-h="${esc(s.h)}"><summary>${esc(s.h)}</summary><div class="cn-sb"></div></details>`
+            `<details class="cn-sec${tsec && m.id === st.ctx && s.h === tsec.h ? ' tgt' : ''}" data-h="${esc(s.h)}"><summary>${esc(s.h)}${tsec && m.id === st.ctx && s.h === tsec.h ? ' <em>🎯 ton exercice</em>' : ''}</summary><div class="cn-sb"></div></details>`
         )
         .join('')}</div></details>`;
     }
@@ -151,6 +184,27 @@ function carnetRender() {
     );
   };
   draw();
+  const wb = body.querySelector('.cn-whole');
+  if (wb)
+    wb.onclick = () => {
+      st.whole = true;
+      carnetRender();
+    };
+  // ouvre directement la partie liée à l'exercice (sans surligner la réponse)
+  if (tsec && !st.q) {
+    const d = list.querySelector('.cn-sec.tgt');
+    if (d) {
+      d.open = true;
+      setTimeout(() => {
+        const sub =
+          st.ctxH !== tsec.h &&
+          [...d.querySelectorAll('h4')].find(x =>
+            carnetN(x.textContent).includes(carnetN(st.ctxH).slice(0, 40))
+          );
+        (sub || d).scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, 120);
+    }
+  }
   let tq = 0;
   inp.oninput = () => {
     st.q = inp.value;

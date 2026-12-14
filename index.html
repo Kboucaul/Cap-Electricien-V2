@@ -8534,6 +8534,49 @@ label,
     backdrop-filter: blur(4px);
   }
 }
+.x.crs {
+  width: auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 900;
+  font-size: 13.5px;
+}
+.x.crs svg {
+  width: 20px;
+  height: 20px;
+}
+.cn-whole {
+  display: block;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 2px solid var(--k);
+  background: var(--paper);
+  font-weight: 800;
+  font-size: 13px;
+}
+.cn-sec.tgt {
+  border: 2.5px solid var(--k);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 20%, transparent);
+}
+.cn-sec > summary em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--k);
+  color: #fff;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.cn-sec,
+.cn-sb h4,
+.cn-mod {
+  scroll-margin-top: 74px;
+}
 
 </style>
 </head>
@@ -24619,6 +24662,7 @@ function readTab(back) {
     app.innerHTML = `<div class="wrap player" style="--c:#0d47a1;max-width:820px"><div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button><span class="bar"><i style="width:${Math.round((i / Qs.length) * 100)}%"></i></span><b>${i + 1}/${Qs.length}</b></div>
   ${briefH(X.B)}<h3 class="sec" style="font-size:22px">Le coffret</h3>${tabVisCard(X)}<div class="card" style="margin-top:12px"><div class="kind">${ic('tab')} Lis le tableau</div><div id="ex"></div><div id="fb"></div></div></div>`;
     $('#quit').onclick = () => go(back);
+    carnetSetCtx(Qs[i], $('#ex'));
     let done = false;
     R[Qs[i].k](Qs[i], $('#ex'), (g, extra) => {
       if (done) return;
@@ -25969,6 +26013,7 @@ function ascChrono(back) {
     };
     tick();
     let done = false;
+    carnetSetCtx(it, $('#ex'));
     $('#ex').closest('.card').classList.add('pcard', 'enter');
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (done || stop) return;
@@ -26046,6 +26091,7 @@ function ascRun(start, lives, back) {
       }
       over();
     };
+    carnetSetCtx(it, $('#ex'));
     $('#ex').closest('.card').classList.add('pcard', 'enter');
     let done = false;
     withSeed(777 + i, () =>
@@ -27194,15 +27240,16 @@ function play(items, o) {
     const it = items[i];
     const [kn, ki] = KINDS[it.k] || ['Exercice', 'bolt'];
     // chapitre de l'exercice : le carnet s'ouvrira dessus (sans montrer la réponse)
-    const mid = (it.m && it.m.id) || it._m || null;
-    CARNET_CTX = mid && MODS.some(m => m.id === mid) ? mid : null;
+    carnetSetCtx(it);
+    const mid = CARNET_CTX ? CARNET_CTX.m : null;
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de ce chapitre (sans la réponse)">${ic('book')}</button>` : ''}${sndBtn()}</div>
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de cet exercice (sans la réponse)">${ic('book')}<span>Cours</span></button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
   <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
     const pc = $('#pc');
     pc.classList.add('enter');
+    if (CARNET_CTX) CARNET_CTX.el = $('#ex');
     $('#quit').onclick = () => {
       clearInterval(timer);
       stopKeys();
@@ -27210,7 +27257,7 @@ function play(items, o) {
       go(o.back || home);
     };
     const cb = $('#crs');
-    if (cb) cb.onclick = () => carnetOpen({ m: CARNET_CTX, tab: 'cours' });
+    if (cb) cb.onclick = () => carnetOpen({ tab: 'cours' });
     const sndClick = () => {
       S.snd = !S.snd;
       save();
@@ -29689,6 +29736,7 @@ function runItems(ctx, title, items, end) {
     const it = items[i],
       h = actFrame(ctx, title, `<b>${i + 1}/${items.length}</b><small>exercice</small>`);
     h.innerHTML = `<div class="kind">${ic(KINDS[it.k][1])} ${KINDS[it.k][0]}</div><div id="ex"></div><div id="fb"></div>`;
+    carnetSetCtx(it, $('#ex'));
     let done = false;
     R[it.k](it, $('#ex'), (good, extra) => {
       if (done) return;
@@ -47392,8 +47440,30 @@ function compteInit() {
  *    rattachées au chapitre en cours ; une partie du cours peut être épinglée dans une note.
  */
 
-// chapitre de l'exercice affiché (posé par le lecteur d'exercices, effacé en sortant)
+// exercice affiché : { m: chapitre, h: partie du cours liée, el: zone de l'exercice }
+// (posé à chaque exercice ; ignoré dès que l'exercice n'est plus à l'écran)
 let CARNET_CTX = null;
+function carnetSetCtx(it, el) {
+  const mid = (it && ((it.m && it.m.id) || it._m)) || null;
+  let cf = null;
+  try {
+    cf = it ? courseFor(it, 3) : null;
+  } catch (e) {}
+  const m = cf && carnetMod(cf.m) ? cf.m : mid && carnetMod(mid) ? mid : null;
+  CARNET_CTX = m ? { m, h: cf ? cf.h : null, el: el || null } : null;
+}
+const carnetCtx = () => {
+  const c = CARNET_CTX;
+  if (!c) return null;
+  if (typeof c === 'string') return { m: c, h: null };
+  if (c.el && !c.el.isConnected) return (CARNET_CTX = null);
+  return c;
+};
+// partie de premier niveau qui contient le titre h (titre de partie ou de sous-partie)
+function carnetSecOf(m, h) {
+  if (!h) return null;
+  return carnetSecs(m).find(s => s.md.split('\n').some(l => /^\s*#/.test(l) && crH(l.trim()) === h)) || null;
+}
 const carnetMod = id => MODS.find(m => m.id === id);
 const carnetMods = () => [
   ...ORDER.map(carnetMod).filter(Boolean),
@@ -47442,8 +47512,14 @@ function carnetOpen(opt = {}) {
     el._st = { tab: 'cours', q: '', open: null, ctx: null, focus: null };
   }
   const st = el._st;
-  st.ctx = opt.m !== undefined ? opt.m : CARNET_CTX;
-  if (st.ctx) st.open = st.ctx;
+  const cx = opt.m !== undefined ? (typeof opt.m === 'string' ? { m: opt.m, h: null } : opt.m) : carnetCtx();
+  st.ctx = cx ? cx.m : null;
+  st.ctxH = cx ? cx.h : null;
+  st.whole = false;
+  if (st.ctx) {
+    st.open = st.ctx;
+    st.q = '';
+  }
   if (opt.tab) st.tab = opt.tab;
   else if (st.ctx) st.tab = 'cours';
   st.scrollTo = null;
@@ -47470,9 +47546,14 @@ function carnetRender() {
   });
   if (st.tab === 'notes') return carnetNotes(body, st);
   const cm = st.ctx && carnetMod(st.ctx);
+  const tsec = cm && !st.whole ? carnetSecOf(cm, st.ctxH) : null;
   body.innerHTML = `${
     cm
-      ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>Ton exercice porte sur le chapitre <b>${esc(cm.t)}</b>. Ouvre la partie qui te semble utile : la réponse est quelque part dedans 😉</span></div>`
+      ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>${
+          tsec
+            ? `La partie du cours liée à ton exercice est ouverte ci-dessous : <b>${esc(tsec.h)}</b> (chapitre ${esc(cm.t)}). Relis-la, la réponse est à toi de la trouver 😉`
+            : `Ton exercice porte sur le chapitre <b>${esc(cm.t)}</b>. Ouvre la partie qui te semble utile 😉`
+        }${tsec ? `<button class="cn-whole">Voir tout le chapitre</button>` : ''}</span></div>`
       : ''
   }<div class="cn-search">${ic('search')}<input type="search" placeholder="Chercher dans tout le cours : disjoncteur, 2,5 mm², IP44…" value="${esc(st.q)}" aria-label="Chercher dans le cours"></div><div class="cn-mods"></div>`;
   const list = body.querySelector('.cn-mods');
@@ -47492,7 +47573,7 @@ function carnetRender() {
       html += `<details class="cn-mod${st.ctx === m.id ? ' ctx' : ''}" data-m="${m.id}" style="--k:${m.col}"${open ? ' open' : ''}><summary><i>${ic(m.ic || 'book')}</i><span><b>${esc(m.t)}</b><small>${q ? `${match.length} partie${match.length > 1 ? 's' : ''} trouvée${match.length > 1 ? 's' : ''}` : `${secs.length} partie${secs.length > 1 ? 's' : ''}${m.ep ? ' · ' + esc(m.ep) : ''}`}</small></span></summary><div class="cn-secs">${match
         .map(
           s =>
-            `<details class="cn-sec" data-h="${esc(s.h)}"><summary>${esc(s.h)}</summary><div class="cn-sb"></div></details>`
+            `<details class="cn-sec${tsec && m.id === st.ctx && s.h === tsec.h ? ' tgt' : ''}" data-h="${esc(s.h)}"><summary>${esc(s.h)}${tsec && m.id === st.ctx && s.h === tsec.h ? ' <em>🎯 ton exercice</em>' : ''}</summary><div class="cn-sb"></div></details>`
         )
         .join('')}</div></details>`;
     }
@@ -47534,6 +47615,27 @@ function carnetRender() {
     );
   };
   draw();
+  const wb = body.querySelector('.cn-whole');
+  if (wb)
+    wb.onclick = () => {
+      st.whole = true;
+      carnetRender();
+    };
+  // ouvre directement la partie liée à l'exercice (sans surligner la réponse)
+  if (tsec && !st.q) {
+    const d = list.querySelector('.cn-sec.tgt');
+    if (d) {
+      d.open = true;
+      setTimeout(() => {
+        const sub =
+          st.ctxH !== tsec.h &&
+          [...d.querySelectorAll('h4')].find(x =>
+            carnetN(x.textContent).includes(carnetN(st.ctxH).slice(0, 40))
+          );
+        (sub || d).scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, 120);
+    }
+  }
   let tq = 0;
   inp.oninput = () => {
     st.q = inp.value;

@@ -595,6 +595,7 @@ function ascChrono(back) {
     };
     tick();
     let done = false;
+    carnetSetCtx(it, $('#ex'));
     $('#ex').closest('.card').classList.add('pcard', 'enter');
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (done || stop) return;
@@ -672,6 +673,7 @@ function ascRun(start, lives, back) {
       }
       over();
     };
+    carnetSetCtx(it, $('#ex'));
     $('#ex').closest('.card').classList.add('pcard', 'enter');
     let done = false;
     withSeed(777 + i, () =>
