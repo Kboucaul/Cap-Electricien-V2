@@ -1,7 +1,7 @@
 /**
  * Page d'accueil
  *
- * Couverture, onglets Préparation / Sous tension / Exercices et ateliers / Détente, plan sur 18 mois, sauvegarde.
+ * Couverture, onglets Préparation / Prise de tension / Exercices et ateliers / Détente, plan sur 18 mois, sauvegarde.
  */
 
 const PLAN = [
@@ -77,7 +77,7 @@ function home() {
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
-   ['brain', 'bolt', 'Sous tension'],
+   ['brain', 'bolt', 'Prise de tension'],
    ['work', 'wrench', 'Exercices et ateliers'],
    ['relax', 'coffee', 'Détente']
  ]
@@ -92,9 +92,9 @@ function home() {
          const B = S.brainS || {},
            dn = (B.days || {})[today()],
            lastA = (B.hist || []).slice(-1)[0];
-         return `<h2 class="sec">Sous tension <small>quelques minutes par jour pour garder tes réflexes d'électricien</small></h2>
+         return `<h2 class="sec">Prise de tension <small>ton check-up quotidien d'électricien, quelques minutes par jour</small></h2>
  <div class="tools">
-  <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Le test du jour${dn != null ? ' · fait ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan()
+  <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Ta prise de tension du jour${dn != null ? ' · faite ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan()
     .map(x => ACT[x].n)
     .join(' · ')}</small></span></button>
   <button class="tool" id="tb-age">${ic('fuse')}<span>Quel est ton calibre ?<small>${lastA ? `dernier test : ${calibreDe(calSc(lastA)).a} A · ${calibreDe(calSc(lastA)).t.toLowerCase()}` : '5 épreuves de réflexes, de 2 A à 63 A'}</small></span></button>
@@ -194,7 +194,7 @@ function home() {
   $('#avc').onclick = () => go(() => avatarEditor(home));
   compteBind();
   on('#tb-day', () =>
-    go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home))
+    go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Prise de tension du jour' }, home))
   );
   on('#tb-age', () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, home)));
   $$('[data-htab]').forEach(

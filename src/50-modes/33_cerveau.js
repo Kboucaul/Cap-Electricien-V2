@@ -1,7 +1,7 @@
 /**
- * Sous tension (ex-« Cerveau d'électricien »)
+ * Prise de tension (ex-« Cerveau d'électricien ») : le check-up quotidien de l'électricien
  *
- * 12 mini-jeux rapides, test « Quel est ton calibre ? », programme du jour et séries à la carte.
+ * 12 mini-jeux rapides, test « Quel est ton calibre ? », prise de tension du jour et séries à la carte.
  */
 
 IC.brain =
@@ -600,7 +600,7 @@ function runSeries(cfg, back) {
           .join('')}</div>`
       : ''
   }
-  <div class="acts" style="justify-content:center"><button class="btn" id="fin">Terminer</button><button class="btn y" id="re">${cfg.mode === 'day' ? 'Refaire le programme' : 'Recommencer'}</button></div></div></div>`;
+  <div class="acts" style="justify-content:center"><button class="btn" id="fin">Terminer</button><button class="btn y" id="re">${cfg.mode === 'day' ? 'Reprendre ma tension' : 'Recommencer'}</button></div></div></div>`;
     $('#fin').onclick = () => go(back);
     $('#re').onclick = () => go(() => runSeries(cfg, back));
     const tr = $('#train');
@@ -613,7 +613,7 @@ function runSeries(cfg, back) {
   next();
 }
 
-// ---------- Programme du jour ----------
+// ---------- Prise de tension du jour ----------
 function dayPlan(d = today()) {
   const seed = +d.replace(/-/g, '');
   return withSeed(seed, () => {
@@ -623,7 +623,7 @@ function dayPlan(d = today()) {
   });
 }
 
-// ---------- L'accueil de « Sous tension » ----------
+// ---------- L'accueil de « Prise de tension » ----------
 function brainHome(back = home) {
   const B = S.brainS || (S.brainS = { hist: [], days: {}, best: {} });
   const plan = dayPlan(),
@@ -632,11 +632,11 @@ function brainHome(back = home) {
   const cfg = S.serie || (S.serie = { acts: ['cw', 'pairs'], ids: null });
   const ids0 = cfg.ids && cfg.ids.length === 1 ? cfg.ids[0] : cfg.ids ? 'pro' : 'all';
   app.innerHTML = `<div class="wrap" style="--c:#00897b;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>${ic('bolt')} Sous tension</h2><p style="margin:6px 0 0;font-weight:700">Quelques minutes par jour pour garder les réflexes du métier. Mesure ton calibre, fais le programme du jour ou compose ta propre série.</p>
- <div class="ascstats"><div><b>${last ? calibreDe(calSc(last)).a + ' A' : '–'}</b><small>calibre au dernier test</small></div><div><b>${dn != null ? fr(dn) + '/20' : '–'}</b><small>programme du jour</small></div><div><b>${Object.keys(B.days).length}</b><small>jours entraînés</small></div></div></header>
+ <header class="mhead"><h2>${ic('bolt')} Prise de tension</h2><p style="margin:6px 0 0;font-weight:700">Ton check-up quotidien d'électricien : quelques minutes par jour pour garder les réflexes du métier. Prends ta tension du jour, mesure ton calibre ou compose ta propre série.</p>
+ <div class="ascstats"><div><b>${last ? calibreDe(calSc(last)).a + ' A' : '–'}</b><small>calibre au dernier test</small></div><div><b>${dn != null ? fr(dn) + '/20' : '–'}</b><small>tension du jour</small></div><div><b>${Object.keys(B.days).length}</b><small>jours entraînés</small></div></div></header>
  <div class="games" style="margin-top:16px">
   <button class="game big" id="g-test"><span class="gi">${ic('fuse')}</span><span><b>Quel est ton calibre ?</b><small>5 épreuves de réflexes (${BRAIN.map(x => ACT[x].n).join(', ')}) : de 2 A à 63 A, monte en calibre jour après jour</small></span></button>
-  <button class="game big day" id="g-day"><span class="gi">${ic('sun')}</span><span><b>Le programme du jour${dn != null ? ' · fait ✓' : ''}</b><small>Au menu aujourd'hui : ${plan.map(x => ACT[x].n).join(' · ')}</small></span></button>
+  <button class="game big day" id="g-day"><span class="gi">${ic('sun')}</span><span><b>Ta prise de tension du jour${dn != null ? ' · faite ✓' : ''}</b><small>Au menu aujourd'hui : ${plan.map(x => ACT[x].n).join(' · ')}</small></span></button>
  </div>
  <h3 class="sec" style="font-size:24px">Ma série à la carte</h3>
  <div class="note"><p style="margin:0 0 8px;font-weight:700">Touche les activités dans l'ordre où tu veux les faire.</p>
@@ -664,7 +664,7 @@ function brainHome(back = home) {
   $('#g-test').onclick = () =>
     go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, me));
   $('#g-day').onclick = () =>
-    go(() => runSeries({ acts: plan, mode: 'day', title: 'Programme du jour' }, me));
+    go(() => runSeries({ acts: plan, mode: 'day', title: 'Prise de tension du jour' }, me));
   $$('[data-a]').forEach(
     b =>
       (b.onclick = () => {
