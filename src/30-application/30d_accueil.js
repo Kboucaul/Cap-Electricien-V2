@@ -188,7 +188,7 @@ function home() {
   <div style="display:flex;flex-wrap:wrap;gap:8px">${canSaveFiles() ? `<button class="btn ghost" id="bkf">${ic('file')} Enregistrer un fichier</button><button class="btn ghost" id="rsf">Ouvrir un fichier</button>` : ''}<button class="btn ghost" id="exp">${ic('save')} Copier mon code</button><button class="btn ghost" id="imp">Coller un code</button></div>
   <div id="impbox"></div>
  </div>
- <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.<br>© 2026 Kboucaul · Tous droits réservés.</p>
+ <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.<br>© 2026 Kévin Boucault · Tous droits réservés.</p>
  </div>`;
   $$('[data-m]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.m))));
   $('#avc').onclick = () => go(() => avatarEditor(home));

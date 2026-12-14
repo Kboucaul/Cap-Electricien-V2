@@ -154,4 +154,4 @@ Contenu basé sur le référentiel du CAP Électricien et la NF C 15-100. En cas
 
 ## Droits
 
-© 2026 Kboucaul. Tous droits réservés : voir `LICENSE`. Aucune réutilisation sans autorisation écrite.
+© 2026 Kévin Boucault. Tous droits réservés : voir `LICENSE`. Aucune réutilisation sans autorisation écrite.
