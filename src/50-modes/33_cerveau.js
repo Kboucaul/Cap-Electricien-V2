@@ -1,7 +1,7 @@
 /**
  * Cerveau d'électricien
  *
- * 12 mini-jeux rapides, test d'âge du cerveau, programme du jour et séries à la carte (inspiré du Dr Kawashima).
+ * 12 mini-jeux rapides, test « Quel est ton calibre ? », programme du jour et séries à la carte.
  */
 
 IC.brain =
@@ -110,7 +110,14 @@ function actCalc(ctx, end) {
   const draw = () => {
     busy = false;
     const [q, , u] = Q[i];
-    h.innerHTML = `<div class="kind">${ic('calc')} Calcul éclair · ${i + 1} / ${N}</div><div class="flashq">${esc(q).replace(/ (?=(Ω|A|V|W|kW|kWh|mA|h)(\s|\.|,|$))/g, '&nbsp;')}</div><div class="kpv"><span id="v">${esc(v) || '&nbsp;'}</span> <small>${u}</small></div>
+    h.innerHTML = `<div class="kind">${ic('calc')} Calcul éclair · ${i + 1} / ${N}</div><div class="flashq">${esc(
+      q
+    )
+      .replace(/ (?=(Ω|A|V|W|kW|kWh|mA|h)(\s|\.|,|$))/g, '&nbsp;')
+      .replace(
+        / = /g,
+        '&nbsp;=&nbsp;'
+      )}</div><div class="kpv"><span id="v">${esc(v) || '&nbsp;'}</span> <small>${u}</small></div>
   <div class="kp">${['7', '8', '9', '4', '5', '6', '1', '2', '3', ',', '0', '⌫'].map(x => `<button data-x="${x}">${x}</button>`).join('')}</div><div class="acts"><button class="btn ghost" id="pass">Passer</button><button class="btn y" id="go">OK</button></div>`;
     $$('.kp button', h).forEach(
       b =>
@@ -479,6 +486,45 @@ const ACT = {
 };
 const BRAIN = ['calc', 'color', 'sym', 'memo', 'rafale'];
 
+// ---------- « Quel est ton calibre ? » ----------
+// Le score moyen des 5 épreuves (sur 100) donne un calibre de disjoncteur : plus il est haut, plus
+// tu « tiens la charge ». Chaque calibre correspond à un vrai usage (NF C 15-100).
+const CALIBRES = [
+  {
+    a: 2,
+    min: 0,
+    t: 'Calibre VMC',
+    m: 'Ça tourne, mais tout doucement. Refais le test demain : tu vas vite monter en calibre.'
+  },
+  {
+    a: 10,
+    min: 30,
+    t: 'Calibre éclairage',
+    m: 'La lumière est là ! Encore un peu d’entraînement pour passer au calibre des prises.'
+  },
+  { a: 16, min: 50, t: 'Calibre prises', m: 'Tu tiens la charge du quotidien. Vise le 20 A !' },
+  {
+    a: 20,
+    min: 65,
+    t: 'Calibre prises en 2,5 mm²',
+    m: 'Solide et rapide : les réflexes du métier sont bien là.'
+  },
+  { a: 32, min: 78, t: 'Calibre plaque de cuisson', m: 'Tu chauffes ! Des réflexes de pro.' },
+  {
+    a: 63,
+    min: 90,
+    t: 'Calibre interrupteur différentiel de tête',
+    m: 'Tu chapeautes toute la rangée : niveau maître électricien !'
+  }
+];
+const calibreDe = sc => CALIBRES.filter(c => sc >= c.min).pop();
+// score d'un test enregistré (les anciens tests « âge du cerveau » sont convertis)
+const calSc = x => (x.sc != null ? x.sc : clamp(Math.round(100 - (x.age - 20) / 0.6), 0, 100));
+const calLast = () => {
+  const h = ((S.brainS || {}).hist || []).slice(-1)[0];
+  return h ? calibreDe(calSc(h)) : null;
+};
+
 // ---------- Enchaînement d'une série ----------
 function runSeries(cfg, back) {
   const res = [],
@@ -513,13 +559,22 @@ function runSeries(cfg, back) {
     let head = '';
     const B = S.brainS || (S.brainS = { hist: [], days: {}, best: {} });
     res.forEach(r => (B.best[r.id] = Math.max(B.best[r.id] || 0, r.sc)));
+    let weak = null;
     if (cfg.mode === 'brain') {
-      const age = clamp(Math.round(20 + (100 - avg) * 0.6), 20, 80);
+      const sc = Math.round(avg),
+        cal = calibreDe(sc),
+        nx = CALIBRES[CALIBRES.indexOf(cal) + 1],
+        prev = B.hist.filter(x => x.d !== today()).slice(-1)[0],
+        best = Math.max(0, ...B.hist.map(calSc));
       B.hist = B.hist
         .filter(x => x.d !== today())
-        .concat([{ d: today(), age }])
+        .concat([{ d: today(), sc, cal: cal.a }])
         .slice(-30);
-      head = `<p class="mlab">Âge de ton cerveau d'électricien</p><div class="age">${age}<small> ans</small></div><p style="font-weight:800">${age <= 22 ? 'Cerveau de maître électricien ! Rien ne t’échappe.' : age <= 30 ? 'Très vif : les réflexes du métier sont là.' : age <= 42 ? 'Bon niveau. Encore un peu d’entraînement et tu rajeunis.' : age <= 60 ? 'Le courant passe, mais avec de la résistance. Entraîne-toi chaque jour !' : 'Ton cerveau a besoin d’un bon coup de jus : refais le test demain.'}</p>`;
+      weak = res.reduce((a, r) => (r.sc < a.sc ? r : a));
+      const dp = prev ? CALIBRES.indexOf(cal) - CALIBRES.indexOf(calibreDe(calSc(prev))) : 0;
+      head = `<p class="mlab">Ton calibre d'électricien</p><div class="age">${cal.a}<small> A</small></div><p class="calname">${cal.t}</p><p style="font-weight:800">${cal.m}</p>
+  <div class="calsteps" role="img" aria-label="Calibres de 2 à 63 A">${CALIBRES.map(c => `<span class="${c === cal ? 'on' : c.a < cal.a ? 'past' : ''}">${c.a} A</span>`).join('')}</div>
+  <p class="calnext"><b>${sc} points</b> sur 100${nx ? ` · calibre ${nx.a} A à partir de ${nx.min} points` : ' · calibre maximum atteint'}${prev ? `<br>${dp > 0 ? `+${dp} calibre${dp > 1 ? 's' : ''} depuis ton dernier test` : dp < 0 ? `${dp} calibre${dp < -1 ? 's' : ''} depuis ton dernier test : ça arrive, on se remet en charge` : 'Même calibre qu’au dernier test'}${sc > best ? ' · nouveau record de points !' : ''}` : ''}</p>`;
     } else
       head = `<p class="mlab">Note globale</p><div class="age">${fr(note)}<small> / 20</small></div><p style="font-weight:800">${note >= 16 ? 'Excellent travail !' : note >= 12 ? 'Bien joué, c’est solide.' : note >= 8 ? 'Pas mal, continue comme ça.' : 'On recommence demain, ça va venir.'}</p>`;
     if (cfg.mode === 'day') {
@@ -528,21 +583,32 @@ function runSeries(cfg, back) {
     save();
     bump(avg >= 50, Math.round(avg / 5));
     app.innerHTML = `<div class="wrap player" style="--c:#00897b"><div class="card res">${head}
-  <div class="scores">${res.map(r => `<div><span>${ic(ACT[r.id].ic)} ${esc(ACT[r.id].n)}<small>${esc(r.det || '')}</small></span><b>${r.sc}</b><i style="width:${r.sc}%"></i></div>`).join('')}</div>
+  <div class="scores">${res.map(r => `<div><span><em class="sn">${ic(ACT[r.id].ic)} ${esc(ACT[r.id].n)}</em><small>${esc(r.det || '')}</small></span><b>${r.sc}</b><i style="width:${r.sc}%"></i></div>`).join('')}</div>
+  ${
+    weak && weak.sc < 100
+      ? `<div class="note caltip"><b>Pour monter en calibre</b><p>Ton épreuve la plus faible : <b>${esc(ACT[weak.id].n)}</b> (${weak.sc} points). Entraîne-toi dessus quelques fois, puis refais le test demain.</p><button class="btn ghost" id="train">${ic(ACT[weak.id].ic)} M'entraîner à ${esc(ACT[weak.id].n)}</button></div>`
+      : ''
+  }
   ${
     cfg.mode === 'brain' && B.hist.length > 1
       ? `<p class="mlab">Tes derniers tests</p><div class="hist">${B.hist
           .slice(-10)
-          .map(
-            x =>
-              `<div title="${x.d}"><i style="height:${((80 - x.age) / 60) * 100}%"></i><small>${x.age}</small></div>`
-          )
+          .map(x => {
+            const v = calSc(x);
+            return `<div title="${x.d} · ${v} points"><i style="height:${Math.max(4, v)}%"></i><small>${calibreDe(v).a} A</small></div>`;
+          })
           .join('')}</div>`
       : ''
   }
   <div class="acts" style="justify-content:center"><button class="btn" id="fin">Terminer</button><button class="btn y" id="re">${cfg.mode === 'day' ? 'Refaire le programme' : 'Recommencer'}</button></div></div></div>`;
     $('#fin').onclick = () => go(back);
     $('#re').onclick = () => go(() => runSeries(cfg, back));
+    const tr = $('#train');
+    if (tr && weak)
+      tr.onclick = () =>
+        go(() =>
+          runSeries({ acts: [weak.id], mode: 'solo', title: ACT[weak.id].n }, () => runSeries(cfg, back))
+        );
   };
   next();
 }
@@ -566,10 +632,10 @@ function brainHome(back = home) {
   const cfg = S.serie || (S.serie = { acts: ['cw', 'pairs'], ids: null });
   const ids0 = cfg.ids && cfg.ids.length === 1 ? cfg.ids[0] : cfg.ids ? 'pro' : 'all';
   app.innerHTML = `<div class="wrap" style="--c:#00897b;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Cerveau d'électricien</h2><p style="margin:6px 0 0;font-weight:700">Quelques minutes par jour pour garder les réflexes du métier. Teste l'âge de ton cerveau, fais le programme du jour ou compose ta propre série.</p>
- <div class="ascstats"><div><b>${last ? last.age : '–'}</b><small>âge au dernier test</small></div><div><b>${dn != null ? fr(dn) + '/20' : '–'}</b><small>programme du jour</small></div><div><b>${Object.keys(B.days).length}</b><small>jours entraînés</small></div></div></header>
+ <header class="mhead"><h2>Cerveau d'électricien</h2><p style="margin:6px 0 0;font-weight:700">Quelques minutes par jour pour garder les réflexes du métier. Mesure ton calibre, fais le programme du jour ou compose ta propre série.</p>
+ <div class="ascstats"><div><b>${last ? calibreDe(calSc(last)).a + ' A' : '–'}</b><small>calibre au dernier test</small></div><div><b>${dn != null ? fr(dn) + '/20' : '–'}</b><small>programme du jour</small></div><div><b>${Object.keys(B.days).length}</b><small>jours entraînés</small></div></div></header>
  <div class="games" style="margin-top:16px">
-  <button class="game big" id="g-test"><span class="gi">${ic('brain')}</span><span><b>Test : l'âge de ton cerveau</b><small>5 mini-jeux de vitesse : ${BRAIN.map(x => ACT[x].n).join(', ')}</small></span></button>
+  <button class="game big" id="g-test"><span class="gi">${ic('fuse')}</span><span><b>Quel est ton calibre ?</b><small>5 épreuves de réflexes (${BRAIN.map(x => ACT[x].n).join(', ')}) : de 2 A à 63 A, monte en calibre jour après jour</small></span></button>
   <button class="game big day" id="g-day"><span class="gi">${ic('sun')}</span><span><b>Le programme du jour${dn != null ? ' · fait ✓' : ''}</b><small>Au menu aujourd'hui : ${plan.map(x => ACT[x].n).join(' · ')}</small></span></button>
  </div>
  <h3 class="sec" style="font-size:24px">Ma série à la carte</h3>
@@ -595,7 +661,8 @@ function brainHome(back = home) {
   $('#subj').value = ids0;
   const me = () => brainHome(back);
   $('#bk').onclick = () => go(back);
-  $('#g-test').onclick = () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test d’âge' }, me));
+  $('#g-test').onclick = () =>
+    go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, me));
   $('#g-day').onclick = () =>
     go(() => runSeries({ acts: plan, mode: 'day', title: 'Programme du jour' }, me));
   $$('[data-a]').forEach(

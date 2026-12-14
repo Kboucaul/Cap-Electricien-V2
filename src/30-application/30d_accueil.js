@@ -97,7 +97,7 @@ function home() {
   <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Le test du jour${dn != null ? ' · fait ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan()
     .map(x => ACT[x].n)
     .join(' · ')}</small></span></button>
-  <button class="tool" id="tb-age">${ic('brain')}<span>L'âge de ton cerveau<small>${lastA ? `dernier test : ${lastA.age} ans` : '5 mini-jeux de vitesse'}</small></span></button>
+  <button class="tool" id="tb-age">${ic('fuse')}<span>Quel est ton calibre ?<small>${lastA ? `dernier test : ${calibreDe(calSc(lastA)).a} A · ${calibreDe(calSc(lastA)).t.toLowerCase()}` : '5 épreuves de réflexes, de 2 A à 63 A'}</small></span></button>
   <button class="tool" id="t-brain">${ic('cards')}<span>Séries à la carte<small>choisis tes mini-jeux, historique et records</small></span></button>
  </div>`;
        })()
@@ -196,7 +196,7 @@ function home() {
   on('#tb-day', () =>
     go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Programme du jour' }, home))
   );
-  on('#tb-age', () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test d’âge' }, home)));
+  on('#tb-age', () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, home)));
   $$('[data-htab]').forEach(
     b =>
       (b.onclick = () => {

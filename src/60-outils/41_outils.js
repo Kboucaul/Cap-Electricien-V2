@@ -234,7 +234,7 @@ function bilan(back = home) {
  <div class="note mlist">${mods.map(x => `<button class="mrow" data-go="${x.m.id}" style="--c:${x.m.col}"><span class="mt">${esc(x.m.t)}</span><span class="bar"><i style="width:${Math.max(2, Math.round(x.p * 100))}%"></i></span><span class="mp">${Math.round(x.p * 100)} %</span></button>`).join('')}</div>
  <h2 class="sec">Examens blancs et records</h2>
  <div class="note">${ex.length ? `${exSvg}<p style="margin:6px 0 0">Dernier examen blanc : <b>${fr(ex[ex.length - 1].s)}/20</b> · moyenne des ${ex.length} derniers : <b>${fr(ex.reduce((a, e) => a + e.s, 0) / ex.length, 1)}/20</b></p>` : '<p style="margin:0">Pas encore d\'examen blanc : lance-le depuis l\'accueil quand tu as fini 2 ou 3 modules.</p>'}
-  <ul class="recs"><li>L'Ascension : record <b>${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</b> questions</li><li>Âge du cerveau : <b>${lastA ? lastA.age + ' ans' : 'pas encore testé'}</b></li><li>Montages câblés : <b>${Object.keys(S.wiring || {}).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length}</b></li><li>Série de jours actuelle : <b>${S.streak || 0}</b></li></ul></div>
+  <ul class="recs"><li>L'Ascension : record <b>${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</b> questions</li><li>Ton calibre : <b>${lastA ? calibreDe(calSc(lastA)).a + ' A' : 'pas encore testé'}</b></li><li>Montages câblés : <b>${Object.keys(S.wiring || {}).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length}</b></li><li>Série de jours actuelle : <b>${S.streak || 0}</b></li></ul></div>
  </div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-go]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.go, 'jeux'))));

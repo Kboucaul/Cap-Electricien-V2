@@ -5861,3 +5861,109 @@ label,
   opacity: 0.7;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   « Quel est ton calibre ? » (33_cerveau.js)
+   ========================================================================== */
+.calname {
+  margin: 4px 0 2px;
+  font-weight: 900;
+  font-size: 18px;
+}
+.calsteps {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 6px;
+}
+.calsteps span {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 2px solid var(--line2);
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink2);
+}
+.calsteps span.past {
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: var(--ink);
+}
+.calsteps span.on {
+  border-color: var(--ink);
+  background: var(--c);
+  color: #fff;
+}
+.calnext {
+  margin: 6px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.caltip {
+  text-align: left;
+  margin: 4px 0 14px;
+}
+.caltip p {
+  margin: 4px 0 10px;
+}
+
+/* --- Cerveau d'électricien : petits écrans --- */
+.flashq {
+  font-size: clamp(25px, 7.5vw, 34px);
+  overflow-wrap: anywhere;
+}
+.memw span,
+.memw button {
+  font-size: clamp(13px, 4vw, 17px);
+  letter-spacing: 0.02em;
+  padding: 12px 4px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.scores .sn {
+  font-style: normal;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scores .sn svg {
+  flex: none;
+}
+@media (max-width: 520px) {
+  /* l'avatar passe à droite du titre, le texte l'entoure au lieu de passer dessous */
+  .cover-av {
+    position: relative;
+    right: auto;
+    top: auto;
+    float: right;
+    margin: -6px -6px 6px 8px;
+  }
+  .cover h1 {
+    max-width: none;
+  }
+}
+@media (max-width: 380px) {
+  .cover h1 {
+    font-size: 27px;
+  }
+  .cover-av svg {
+    width: 56px;
+  }
+  .calsteps {
+    gap: 3px;
+  }
+  .calsteps span {
+    font-size: 11.5px;
+    padding: 5px 0;
+  }
+  .age {
+    font-size: 72px;
+  }
+  .kp button {
+    font-size: 23px;
+    padding: 10px 0;
+  }
+}
