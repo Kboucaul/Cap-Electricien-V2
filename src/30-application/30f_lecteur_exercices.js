@@ -94,6 +94,8 @@ function fxSound(kind) {
         tone(940, 0.14, at + 0.07, 'sine', 0.05);
       });
     else if (kind === 'pop') tone(620, 0.07, 0, 'sine', 0.05);
+    else if (kind === 'hang') [0, 0.32, 0.64].forEach(at => tone(440, 0.2, at, 'sine', 0.07));
+    else if (kind === 'stamp') tone(110, 0.12, 0, 'square', 0.08);
   } catch (e) {}
 }
 const fxBuzz = p => {

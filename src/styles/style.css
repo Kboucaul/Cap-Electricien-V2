@@ -10402,3 +10402,414 @@ label,
 .sm-fams small {
   grid-area: s;
 }
+
+/* ===== Diagnostic express : le téléphone ===== */
+.dx-sb {
+  display: none;
+}
+.dx-x.hang {
+  background: #e53935;
+  border-color: #e53935;
+  color: #fff;
+}
+.dx-x.hang svg {
+  transform: rotate(135deg);
+}
+.dx-av {
+  position: relative;
+}
+.dx-av em {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.dx-av em.pop {
+  animation: cabPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.dx-who .rec {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #2e9d57;
+  animation: dxBlink 1.4s infinite;
+}
+@keyframes dxBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.dx-top {
+  position: sticky;
+  flex-wrap: nowrap;
+}
+.dx-top.off .rec {
+  background: #e53935;
+  animation: none;
+}
+.dx-pat {
+  --p: 100;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, hsl(calc(var(--p) * 1.2) 70% 45%) calc(var(--p) * 1%), transparent 0);
+  transition: background 0.5s;
+}
+.dx-spk {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.dx-spk.on {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--paper2));
+}
+.dx-top .dx-spk span {
+  display: none;
+}
+.dx-ringing .dx-spk {
+  margin-top: 18px;
+  background: #fff2;
+  border-color: #fff4;
+  color: #fff;
+}
+.dx-ringing .dx-spk.on {
+  background: #fff;
+  color: #4527a0;
+}
+.dx-sys {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 800;
+}
+.dx-sys svg {
+  width: 14px;
+  height: 14px;
+}
+.dx-msg.typing {
+  align-items: center;
+  gap: 8px;
+}
+.dx-msg.typing small {
+  color: var(--ink2);
+  font-size: 12px;
+}
+.dx-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+.dx-wave i {
+  width: 4px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--c);
+  animation: dxWave 0.9s ease-in-out infinite;
+}
+.dx-wave i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.dx-wave i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.dx-wave i:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.dx-wave i:nth-child(5) {
+  animation-delay: 0.48s;
+}
+@keyframes dxWave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.dx-ended {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: #e53935;
+  font-weight: 900;
+}
+.dx-ended svg {
+  transform: rotate(135deg);
+}
+/* fiche d'appel */
+.dx-fiche {
+  position: relative;
+  margin: 6px 0 12px;
+  padding: 14px 16px 16px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, #2457c5 14%, transparent) 27px 28px),
+    light-dark(#fffef6, #20283a);
+  border: 1px solid var(--line2);
+  box-shadow:
+    0 1px 0 var(--line2),
+    0 6px 14px var(--shadow);
+  font-family: 'Courier New', ui-monospace, monospace;
+  overflow: hidden;
+}
+.dx-fh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+}
+.dx-fh b {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.dx-fiche dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.dx-fiche dt {
+  font-weight: 900;
+  color: var(--ink2);
+  text-transform: uppercase;
+  font-size: 12px;
+  padding-top: 2px;
+}
+.dx-fiche dd {
+  margin: 0;
+  font-weight: 700;
+}
+.dx-fiche dd.good {
+  color: var(--ok);
+}
+.dx-fiche dd.bad {
+  color: var(--ko);
+  text-decoration: line-through;
+}
+.dx-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  border: 4px double currentColor;
+  border-radius: 8px;
+  font:
+    900 22px/1 Nunito,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  animation: dxStamp 0.35s 0.6s cubic-bezier(0.2, 1.4, 0.5, 1) backwards;
+  mix-blend-mode: multiply;
+}
+.dx-fiche.ok .dx-stamp {
+  color: #1f8a4c;
+}
+.dx-fiche.ko .dx-stamp {
+  color: #d23a3a;
+}
+@keyframes dxStamp {
+  from {
+    transform: rotate(-12deg) scale(3);
+    opacity: 0;
+  }
+}
+/* ordinateur : un vrai téléphone posé sur le bureau */
+@media (min-width: 700px) {
+  .dx-phone {
+    position: relative;
+    width: 410px;
+    height: min(840px, calc(100dvh - 86px));
+    margin: 12px auto 20px;
+    padding: 11px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #2b2b30, #0d0d10);
+    box-shadow:
+      0 0 0 2px #45454c,
+      0 0 0 5px #18181b,
+      0 40px 70px -20px rgba(0, 0, 0, 0.5),
+      inset 0 0 3px rgba(255, 255, 255, 0.25);
+  }
+  .dx-phone::before,
+  .dx-phone::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    border-radius: 3px;
+    background: #2b2b30;
+  }
+  .dx-phone::before {
+    left: -7px;
+    top: 150px;
+    height: 70px;
+    box-shadow: 0 90px 0 #2b2b30;
+  }
+  .dx-phone::after {
+    right: -7px;
+    top: 190px;
+    height: 100px;
+  }
+  .dx-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 46px;
+    background: var(--paper);
+    isolation: isolate;
+  }
+  .dx-screen::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    z-index: 80;
+    width: 112px;
+    height: 32px;
+    border-radius: 20px;
+    transform: translateX(-50%);
+    background: #000;
+  }
+  .dx-sb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 75;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 30px 0 34px;
+    font-size: 15px;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .dx-screen.dark .dx-sb {
+    color: #fff;
+  }
+  .dx-sb span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .dx-sb .sig {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+  }
+  .dx-sb .sig i {
+    width: 3px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .dx-sb .sig i:nth-child(1) {
+    height: 4px;
+  }
+  .dx-sb .sig i:nth-child(2) {
+    height: 6px;
+  }
+  .dx-sb .sig i:nth-child(3) {
+    height: 8px;
+  }
+  .dx-sb .sig i:nth-child(4) {
+    height: 11px;
+  }
+  .dx-sb .bat {
+    position: relative;
+    width: 24px;
+    height: 12px;
+    padding: 1.5px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    opacity: 0.9;
+  }
+  .dx-sb .bat i {
+    display: block;
+    width: 72%;
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .dx-screen > .dx,
+  .dx-screen > .dx-ringing {
+    flex: 1;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .dx-screen > .dx-ringing {
+    padding-top: 60px;
+  }
+  .dx-screen .dx-ringing .dx-x {
+    top: 54px;
+  }
+  .dx-screen .dx-top {
+    position: relative;
+    top: 0;
+    padding-top: 54px;
+  }
+  .dx-screen .dx-chat {
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: thin;
+  }
+  .dx-screen .dx-dock {
+    position: relative;
+    padding-bottom: 22px;
+  }
+  .dx-screen .dx-dock::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 130px;
+    height: 5px;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    background: var(--ink);
+    opacity: 0.6;
+  }
+  .dx-screen .dx-sheet {
+    position: absolute;
+  }
+  .dx-screen .dx-shi {
+    max-height: 90%;
+  }
+  .dx-screen .dx-stars small {
+    display: none;
+  }
+}

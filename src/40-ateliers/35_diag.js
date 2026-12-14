@@ -859,46 +859,130 @@ function diagCall(fam, back, lvl = 0) {
   const qTxt = k => DQS[k] || DQ.find(x => x[0] === k)[1];
   const mm = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
+  // ---------- le téléphone : cadre, barre d'état, voix du client ----------
+  const hhmm = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const phone = (inner, dark) =>
+    `<div class="dx-phone"><div class="dx-screen${dark ? ' dark' : ''}"><div class="dx-sb" aria-hidden="true"><b>${hhmm()}</b><span><i class="sig"><i></i><i></i><i></i><i></i></i>4G<i class="bat"><i></i></i></span></div>${inner}</div></div>`;
+  const fem = av === '👩';
+  const voiceOf = () => {
+    const V = (speechSynthesis.getVoices() || []).filter(v => /^fr/i.test(v.lang));
+    if (!V.length) return null;
+    const rx = fem
+      ? /female|femme|amelie|amélie|audrey|marie|julie|virginie|celine|céline|denise|hortense|aurelie|léa|lea/i
+      : /\bmale|homme|thomas|nicolas|paul|henri|claude|daniel|mathieu|antoine|remy|rémy|guillaume/i;
+    return V.find(v => rx.test(v.name)) || V[0];
+  };
+  const say = t => {
+    if (!S.dxVoice || !window.speechSynthesis) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t.replace(/[«»]/g, ''));
+      u.lang = 'fr-FR';
+      const v = voiceOf();
+      if (v) u.voice = v;
+      u.rate = 1.05;
+      u.pitch = fem ? 1.15 : 0.85;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  const hush = () => {
+    try {
+      window.speechSynthesis && speechSynthesis.cancel();
+    } catch (e) {}
+  };
+  const spk = () =>
+    `<button class="dx-spk${S.dxVoice ? ' on' : ''}" id="spk" aria-pressed="${!!S.dxVoice}">${S.dxVoice ? '🔊' : '🔈'}<span>Haut-parleur</span></button>`;
+  const bindSpk = () => {
+    const b = $('#spk');
+    if (b)
+      b.onclick = () => {
+        S.dxVoice = !S.dxVoice;
+        save();
+        b.outerHTML = spk();
+        bindSpk();
+        if (S.dxVoice && t0) say(lastSaid);
+        else hush();
+      };
+  };
+  let lastSaid = '';
+  // humeur du client : sa patience baisse à chaque question
+  const MOODS = [
+    [0, '😊', 'calme'],
+    [3, '🙂', 'attentif'],
+    [6, '😐', "s'impatiente"],
+    [8, '😤', 'pressé']
+  ];
+  const mood = () => MOODS.filter(m => asked.length >= m[0]).pop();
+  const leave = () => {
+    hush();
+    go(back);
+  };
+
   // ---------- 1. le téléphone sonne ----------
   const ring = () => {
-    app.innerHTML = `<div class="dx-ringing" style="--c:#5e35b1"><button class="dx-x" id="quit" aria-label="Retour">${ic('x')}</button>
+    app.innerHTML = phone(
+      `<div class="dx-ringing" style="--c:#5e35b1"><button class="dx-x" id="quit" aria-label="Retour">${ic('x')}</button>
   <small>Appel entrant · ${DLVL[c.lvl - 1]}</small><div class="dx-av big">${av}</div><h2>${esc(who[0])}</h2><p>${esc(who[1])}</p>
-  <div class="dx-rbtns"><button class="dx-no" id="no" aria-label="Refuser">${ic('x')}</button><button class="dx-yes" id="yes" aria-label="Décrocher">${ic('phone')}</button></div><small>Décroche pour écouter le client</small></div>`;
-    $('#quit').onclick = $('#no').onclick = () => go(back);
+  <div class="dx-rbtns"><button class="dx-no" id="no" aria-label="Refuser">${ic('x')}</button><button class="dx-yes" id="yes" aria-label="Décrocher">${ic('phone')}</button></div><small>Décroche pour écouter le client</small>${window.speechSynthesis ? spk() : ''}</div>`,
+      true
+    );
+    $('#quit').onclick = $('#no').onclick = leave;
     $('#yes').onclick = start;
+    bindSpk();
     fxSound('ring');
     fxBuzz([120, 80, 120]);
   };
   // ---------- 2. la conversation ----------
   const start = () => {
     t0 = Date.now();
-    app.innerHTML = `<div class="dx" style="--c:#5e35b1">
-  <div class="dx-top"><button class="dx-x" id="quit" aria-label="Raccrocher">${ic('x')}</button><div class="dx-av">${av}</div><div class="dx-who"><b>${esc(who[0])}</b><small>${esc(who[1])} · <span id="tm">0:00</span></small></div><div class="dx-stars" id="stars"></div></div>
-  <div class="dx-chat" id="chat"></div>
-  <div class="dx-dock" id="dock"></div></div>`;
-    $('#quit').onclick = () => go(back);
+    app.innerHTML = phone(`<div class="dx" style="--c:#5e35b1">
+  <div class="dx-top"><button class="dx-x hang" id="quit" aria-label="Raccrocher">${ic('phone')}</button><div class="dx-av">${av}<em id="mood">😊</em></div><div class="dx-who"><b>${esc(who[0])}</b><small><span class="rec"></span><span id="tm">0:00</span> · <span id="md">calme</span></small></div>${window.speechSynthesis ? spk() : ''}<div class="dx-stars" id="stars"></div><i class="dx-pat" id="pat"></i></div>
+  <div class="dx-chat" id="chat"><div class="dx-sys">${ic('phone')} Appel de ${esc(who[0])} · ${esc(who[1])} · ${hhmm()}</div></div>
+  <div class="dx-dock" id="dock"></div></div>`);
+    $('#quit').onclick = leave;
+    bindSpk();
     timer = setInterval(() => {
       const e = $('#tm');
-      if (!e) return clearInterval(timer);
+      if (!e) {
+        hush();
+        return clearInterval(timer);
+      }
       if (!answered) e.textContent = mm(Math.round((Date.now() - t0) / 1000));
     }, 1000);
     bubble('c', `« ${sc.call} »`, true);
     dock();
   };
-  const bubble = (who, txt, first) => {
+  const toEnd = () => {
     const ch = $('#chat');
-    ch.insertAdjacentHTML(
+    if (!ch || !ch.lastElementChild) return;
+    if (getComputedStyle(ch).overflowY === 'auto')
+      ch.scrollTo({ top: ch.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
+    else ch.lastElementChild.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+  };
+  const bubble = (wh, txt, first) => {
+    $('#chat').insertAdjacentHTML(
       'beforeend',
-      `<div class="dx-msg ${who}${first ? ' first' : ''}">${esc(txt)}</div>`
+      `<div class="dx-msg ${wh}${first ? ' first' : ''}">${esc(txt)}</div>`
     );
-    ch.lastElementChild.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+    toEnd();
+    if (wh === 'c') say((lastSaid = txt));
   };
   const starsLive = () => {
     const n = asked.length,
       s = diagStars(n),
-      left = n <= 2 ? 2 - n : n <= 4 ? 4 - n : -1;
+      left = n <= 2 ? 2 - n : n <= 4 ? 4 - n : -1,
+      M = mood();
     $('#stars').innerHTML =
       `${starsH(s)}<small>${left > 0 ? `encore ${left} question${left > 1 ? 's' : ''} sans perdre d'étoile` : left === 0 ? 'la prochaine question coûte une étoile' : 'gain minimum'}</small>`;
+    const me = $('#mood');
+    if (me && me.textContent !== M[1]) {
+      me.textContent = M[1];
+      me.classList.remove('pop');
+      void me.offsetWidth;
+      me.classList.add('pop');
+    }
+    $('#md').textContent = M[2];
+    $('#pat').style.setProperty('--p', Math.max(0, 100 - n * 10));
   };
   const dock = () => {
     starsLive();
@@ -925,28 +1009,35 @@ function diagCall(fam, back, lvl = 0) {
     if (!groups[grp][1].some(x => !asked.includes(x)))
       grp = groups.findIndex(([, ks]) => ks.some(x => !asked.includes(x)));
     if (grp < 0) grp = 0;
+    hush();
     bubble('m', qTxt(k));
     fxSound('tick');
     dock();
-    const ch = $('#chat');
-    ch.insertAdjacentHTML('beforeend', '<div class="dx-msg c typing"><i></i><i></i><i></i></div>');
-    ch.lastElementChild.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+    $('#chat').insertAdjacentHTML(
+      'beforeend',
+      '<div class="dx-msg c typing"><span class="dx-wave"><i></i><i></i><i></i><i></i><i></i></span><small>parle…</small></div>'
+    );
+    toEnd();
+    const n = asked.length,
+      extra =
+        n === MAXQ
+          ? ' Bon, écoutez, j’ai assez répondu ! Vous en pensez quoi ?'
+          : n === 6
+            ? ' … Vous en avez encore pour longtemps ?'
+            : n === 8
+              ? ' Faites vite s’il vous plaît, je n’ai pas toute la journée !'
+              : '';
     setTimeout(
       () => {
         const ty = $('.dx-msg.typing');
         if (!ty) return;
         ty.remove();
-        bubble(
-          'c',
-          asked.length === MAXQ
-            ? ans[k] + ' Bon, écoutez, j’ai assez répondu ! Vous en pensez quoi ?'
-            : ans[k]
-        );
+        bubble('c', ans[k] + extra);
         fxSound('pop');
         busy = false;
         dock();
       },
-      calm ? 80 : 650 + Math.min(700, ans[k].length * 6)
+      calm ? 80 : 700 + Math.min(800, ans[k].length * 7)
     );
   };
   // ---------- 3. le diagnostic ----------
@@ -961,6 +1052,7 @@ function diagCall(fam, back, lvl = 0) {
       sh.onclick = e => e.target === sh && !answered && sh.remove();
     }
     $('#dxsi').innerHTML = html;
+    $('#dxsi').scrollTop = 0;
     bind && bind($('#dxsi'));
   };
   const choose = () =>
@@ -976,23 +1068,32 @@ function diagCall(fam, back, lvl = 0) {
     if (answered) return;
     answered = true;
     clearInterval(timer);
+    hush();
     const ok = opts[i] === c.diag,
       n = asked.length,
       nu = asked.filter(k => useful.has(k)).length,
       stars = ok ? diagStars(n) : 0,
-      xp = ok ? 10 + stars * 5 : 2;
+      xp = ok ? 10 + stars * 5 : 2,
+      dur = mm(Math.round((Date.now() - t0) / 1000)),
+      now = new Date();
     st.n++;
     st.done[sc.ci + '-' + sc.k] = 1;
     if (ok) st.ok++;
     if (stars === 3) st.perfect = (st.perfect || 0) + 1;
     bump(ok, xp);
     save();
-    $('#dock').innerHTML = '';
-    bubble('m', opts[i]);
-    sheet(
-      `<div class="dx-res ${ok ? 'ok' : 'ko'}"><div class="dx-emo">${ok ? (stars === 3 ? '🏆' : '✅') : '🤔'}</div><h3>${ok ? (stars === 3 ? 'Diagnostic parfait !' : 'Bon diagnostic !') : 'Pas tout à fait…'}</h3>
-  ${ok ? `<div class="dx-st">${starsH(stars)}</div>` : `<p class="dx-good"><small>C'était :</small><b>${esc(c.diag)}</b></p>`}
-  <p class="dx-sub">${n} question${n > 1 ? 's' : ''}${n ? ` · ${nu} utile${nu > 1 ? 's' : ''}` : ''} · ${mm(Math.round((Date.now() - t0) / 1000))} au téléphone · +${xp} XP</p></div>
+    $('#dock').innerHTML = `<div class="dx-ended">${ic('phone')} Appel terminé · ${dur}</div>`;
+    bubble('m', 'Je pense que c’est : ' + opts[i]);
+    fxSound('hang');
+    $('.dx-top').classList.add('off');
+    setTimeout(
+      () => {
+        if (!$('.dx')) return;
+        sheet(
+          `<div class="dx-res ${ok ? 'ok' : 'ko'}"><div class="dx-emo">${ok ? (stars === 3 ? '🏆' : '✅') : '🤔'}</div><h3>${ok ? (stars === 3 ? 'Diagnostic parfait !' : 'Bon diagnostic !') : 'Pas tout à fait…'}</h3>${ok ? `<div class="dx-st">${starsH(stars)}</div>` : ''}<p class="dx-sub">+${xp} XP</p></div>
+  <div class="dx-fiche ${ok ? 'ok' : 'ko'}"><div class="dx-fh"><b>Fiche d'appel</b><small>N° ${now.getFullYear()}-${String(st.n).padStart(4, '0')}</small></div>
+  <dl><dt>Date</dt><dd>${now.toLocaleDateString('fr-FR')} à ${hhmm()}</dd><dt>Client</dt><dd>${esc(who[0])} · ${esc(who[1])}</dd><dt>Motif</dt><dd>« ${esc(sc.call)} »</dd><dt>Échange</dt><dd>${n} question${n > 1 ? 's' : ''}${n ? `, dont ${nu} utile${nu > 1 ? 's' : ''}` : ''} · ${dur}</dd><dt>Diagnostic</dt><dd class="${ok ? 'good' : 'bad'}">${esc(opts[i])}</dd>${ok ? '' : `<dt>La panne</dt><dd class="good">${esc(c.diag)}</dd>`}</dl>
+  <div class="dx-stamp">${ok ? 'Validé' : 'À revoir'}</div></div>
   <div class="dx-why"><b>Pourquoi</b><p>${esc(c.why)}</p><b>Sur place</b><p>${esc(c.fix)}</p><b>Les questions qui menaient à la piste</b><div class="dx-keys">${[
     ...useful
   ]
@@ -1003,15 +1104,19 @@ function diagCall(fam, back, lvl = 0) {
     )
     .join('')}</div></div>
   <div class="dx-acts"><button class="btn ghost" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`,
-      r => {
-        $('#fin', r).onclick = () => go(back);
-        $('#nx', r).onclick = () => go(() => diagCall(fam, back, lvl));
-        if (ok) {
-          fxConfetti($('#dxsi'), stars === 3 ? 70 : 35);
-          fxSound('win');
-        } else fxSound('ko');
-        fxBuzz(ok ? 30 : [60, 40, 60]);
-      }
+          r => {
+            $('#fin', r).onclick = leave;
+            $('#nx', r).onclick = () => go(() => diagCall(fam, back, lvl));
+            setTimeout(() => fxSound('stamp'), calm ? 0 : 650);
+            if (ok) {
+              fxConfetti($('#dxsi'), stars === 3 ? 70 : 35);
+              fxSound('win');
+            } else fxSound('ko');
+            fxBuzz(ok ? 30 : [60, 40, 60]);
+          }
+        );
+      },
+      calm ? 0 : 900
     );
   };
   ring();
