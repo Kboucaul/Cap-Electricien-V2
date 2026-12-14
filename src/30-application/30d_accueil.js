@@ -73,7 +73,7 @@ function home() {
   <p class="hello">${S.nom ? `Salut ${esc(S.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
-  <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
+  <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
   ${S.last && S.last.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.last.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
@@ -251,6 +251,7 @@ function home() {
       })
   );
   $('#daily').onclick = () => go(daily);
+  $('#xpress').onclick = () => express(home);
   $('#exam').onclick = () => go(examIntro);
   $('#flash').onclick = () => go(() => flashView());
   on('#t-wire', () => go(wireList));
