@@ -164,31 +164,70 @@ function layoutC(C) {
 }
 
 // ---------- liste des montages ----------
-function wireList(back = home, only) {
+function wireList(back = home, only, flt = 'all') {
   carnetAtelier('eclairage');
   const ids = only || Object.keys(CIRCUITS),
-    n = platineCount();
-  const card = id => {
-    const C = CIRCUITS[id];
-    return `<button class="game" data-c="${id}"><span class="gi">${ic(C.cat === 'Moteurs' ? 'motor' : C.cat === 'Industrie' ? 'schema' : 'plug')}</span><span><b>${esc(C.t)} <span class="lvst">${'★'.repeat(C.lvl)}${'☆'.repeat(3 - C.lvl)}</span>${S.wiring[id] ? ' ✓' : ''}</b><small>${esc(C.but)}</small></span></button>`;
+    all = Object.keys(CIRCUITS),
+    n = platineCount(),
+    ok = ids.filter(id => S.wiring[id]).length,
+    pc = ids.length ? Math.round((ok / ids.length) * 100) : 0,
+    free = id => isPro() || all.indexOf(id) < FREE.wiring,
+    nx = cabNext(null, ids.filter(free).length ? ids : null);
+  // aperçu : le matériel du montage (sans l'alimentation)
+  const mat = (C, k = 3) => {
+    const seen = new Set();
+    return C.dev
+      .filter(
+        d => !['src', 'src3', 'wago', 'dj', 'linky'].includes(d.ty) && !seen.has(d.ty) && seen.add(d.ty)
+      )
+      .slice(0, k)
+      .map(d => bacThumb(d))
+      .join('');
   };
-  app.innerHTML = `<div class="wrap" style="--c:#2e7d32;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="mhead"><h2>Atelier de câblage</h2><p style="margin:6px 0 0;font-weight:700">Câble, mets sous tension et essaie pour de vrai : les lampes s'allument, les disjoncteurs sautent, les moteurs tournent, et tu peux mesurer au multimètre.</p>
- <div class="ascstats"><div><b>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length}/${Object.keys(CIRCUITS).length}</b><small>montages réussis</small></div><div><b>${(S.platine || {}).n || 0}</b><small>pannes trouvées</small></div><div><b>${n}</b><small>pannes possibles</small></div></div></header>
- ${only ? '' : `<div class="games" style="margin-top:16px"><button class="game big" id="dep"><span class="gi">${ic('wrench')}</span><span><b>Dépannage sur platine</b><small>un montage déjà câblé avec une panne cachée (fil desserré, inversion, lampe grillée, bobine coupée, défaut d'isolement…). Teste, mesure, trouve-la.</small></span></button></div>`}
- ${CATS.map(([k, t, d]) => {
-   const L = ids.filter(id => CIRCUITS[id].cat === k);
-   return L.length
-     ? `<h3 class="sec" style="font-size:24px">${t}</h3><p style="margin:-6px 0 10px;color:var(--ink2);font-weight:700">${d}</p><div class="games">${L.map(card).join('')}</div>`
-     : '';
- }).join('')}</div>`;
+  const stars = C => `<span class="cab-st">${'★'.repeat(C.lvl)}<i>${'★'.repeat(3 - C.lvl)}</i></span>`;
+  const card = id => {
+    const C = CIRCUITS[id],
+      d = !!S.wiring[id];
+    return `<button class="cab-card${d ? ' done' : ''}" data-c="${id}"><div class="cab-th">${mat(C)}</div><div class="cab-tx"><b>${esc(C.t)}</b><small>${esc(C.but)}</small><span class="cab-ft">${stars(C)}${d ? '<em>✓ Réussi</em>' : '<em class="todo">À câbler</em>'}</span></div></button>`;
+  };
+  const ORD = ['Habitat', 'Industrie', 'Moteurs', 'Énergies'],
+    cats = [...CATS]
+      .sort((a, b) => ORD.indexOf(a[0]) - ORD.indexOf(b[0]))
+      .filter(([k]) => ids.some(id => CIRCUITS[id].cat === k)),
+    chip = (k, t) => `<button data-f="${k}" aria-pressed="${flt === k}">${t}</button>`,
+    show = id => flt === 'all' || (flt === 'todo' ? !S.wiring[id] : CIRCUITS[id].cat === flt);
+  const N = nx && CIRCUITS[nx];
+  app.innerHTML = `<div class="wrap cab" style="--c:#2e7d32;--on:#fff"><svg width="0" height="0" style="position:absolute" aria-hidden="true">${BAC_DEFS}</svg><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="cab-hero"><div class="cab-ring" style="--p:${pc}"><b>${ok}<small>/${ids.length}</small></b></div><div><h2>Atelier de câblage</h2><p>Choisis un montage, câble-le sur le plan de travail, essaie-le sous tension, puis fais-le valider.</p></div></header>
+ ${
+   N
+     ? `<button class="cab-next" data-c="${nx}"><span class="cab-nl">${ok ? 'Prochain défi' : 'Premier montage'}</span><div class="cab-th">${mat(N, 4)}</div><b>${esc(N.t)}</b><small>${esc(N.but)}</small><span class="cab-go">${S.wiring[nx] ? 'Refaire' : 'Câbler'} ›</span></button>`
+     : ''
+ }
+ ${
+   only
+     ? ''
+     : `<button class="cab-dep" id="dep"><span class="gi">${ic('wrench')}</span><span><b>Dépannage sur platine</b><small>Un montage déjà câblé cache une panne. Teste, mesure, trouve-la. · ${(S.platine || {}).n || 0} trouvée(s) sur ${n} possibles</small></span></button>`
+ }
+ <div class="cab-chips">${chip('all', 'Tout')}${chip('todo', 'À faire')}${cats.map(([k]) => chip(k, k)).join('')}</div>
+ ${
+   cats
+     .map(([k, t, d]) => {
+       const L = ids.filter(id => CIRCUITS[id].cat === k && show(id));
+       return L.length
+         ? `<h3 class="cab-h">${t}</h3><p class="cab-d">${d}</p><div class="cab-grid">${L.map(card).join('')}</div>`
+         : '';
+     })
+     .join('') || '<p class="cab-d" style="text-align:center;margin:30px 0">Tout est réussi ici. Bravo !</p>'
+ }</div>`;
   $('#bk').onclick = () => go(back);
-  const me = () => wireList(back, only);
-  $$('[data-c]').forEach(b => (b.onclick = () => go(() => bench(b.dataset.c, me))));
+  const me = () => wireList(back, only, flt);
+  $$('[data-f]').forEach(b => (b.onclick = () => wireList(back, only, b.dataset.f)));
+  $$('[data-c]').forEach(b => (b.onclick = () => go(() => cablageOpen(b.dataset.c, me, only))));
   const dp = $('#dep');
   if (dp) dp.onclick = () => go(() => platine(null, me));
   if (!isPro()) {
-    $$('[data-c]').forEach((b, i) => i >= FREE.wiring && lockBtn(b, 'tous les montages', me));
+    $$('.cab-card[data-c]').forEach(b => !free(b.dataset.c) && lockBtn(b, 'tous les montages', me));
     lockBtn(dp, 'le dépannage sur platine', me);
   }
 }

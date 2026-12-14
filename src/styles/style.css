@@ -9066,3 +9066,400 @@ label,
   color: var(--ink);
   font-weight: 700;
 }
+
+/* ===== Atelier de câblage v2 ===== */
+.cab-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 16px;
+}
+.cab-hero h2 {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 32px);
+}
+.cab-hero p {
+  margin: 4px 0 0;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.cab-ring {
+  --p: 0;
+  flex: none;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--paper) 76%, transparent 77%),
+    conic-gradient(var(--c) calc(var(--p) * 1%), var(--line) 0);
+  animation: cabRing 0.9s ease-out;
+}
+.cab-ring b {
+  font-size: 24px;
+  line-height: 1;
+}
+.cab-ring small {
+  font-size: 13px;
+  color: var(--ink2);
+}
+@keyframes cabRing {
+  from {
+    transform: scale(0.7) rotate(-90deg);
+    opacity: 0;
+  }
+}
+.cab-th {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.cab-th .bthumb {
+  width: 64px;
+  height: 48px;
+  flex: none;
+}
+.cab-next {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'l l l' 'th b go' 'th s go';
+  align-items: center;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  text-align: left;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 140% at 100% 0, color-mix(in srgb, var(--c) 26%, transparent), transparent 60%),
+    var(--paper2);
+  box-shadow: 4px 4px 0 var(--c);
+  transition: transform 0.15s;
+}
+.cab-next:hover {
+  transform: translate(-1px, -2px);
+}
+.cab-nl {
+  grid-area: l;
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin-bottom: 4px;
+}
+.cab-next .cab-th {
+  grid-area: th;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.cab-next b {
+  grid-area: b;
+  font-size: 19px;
+}
+.cab-next small {
+  grid-area: s;
+  color: var(--ink2);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cab-go {
+  grid-area: go;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-weight: 900;
+  white-space: nowrap;
+  animation: cabPulse 2.2s ease-in-out infinite;
+}
+@keyframes cabPulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 22%, transparent);
+  }
+}
+@media (max-width: 560px) {
+  .cab-next {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'l' 'th' 'b' 's' 'go';
+    text-align: center;
+  }
+  .cab-nl {
+    justify-self: center;
+  }
+  .cab-go {
+    justify-self: center;
+    margin-top: 8px;
+  }
+}
+.cab-dep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 2px dashed var(--line2);
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.cab-dep .gi {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  background: #e65100;
+  color: #fff;
+}
+.cab-dep small {
+  display: block;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.cab-chips {
+  position: sticky;
+  top: 60px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 18px -4px 4px;
+  padding: 6px 4px;
+  background: var(--paper);
+  scrollbar-width: none;
+}
+.cab-chips button {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+  color: var(--ink);
+  font-weight: 800;
+}
+.cab-chips button[aria-pressed='true'] {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+.cab-h {
+  margin: 18px 0 0;
+  font-size: 21px;
+}
+.cab-d {
+  margin: 0 0 10px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.cab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+.cab-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--line2);
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  animation: cabIn 0.35s backwards;
+}
+.cab-card:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.cab-card:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.cab-card:nth-child(n + 4) {
+  animation-delay: 0.12s;
+}
+@keyframes cabIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.cab-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+.cab-card .cab-th {
+  padding: 10px 8px 6px;
+  background:
+    radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    var(--paper);
+  border-bottom: 2px solid var(--line);
+  min-height: 70px;
+}
+.cab-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  flex: 1;
+}
+.cab-tx b {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.cab-tx small {
+  color: var(--ink2);
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cab-ft {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.cab-st {
+  color: #f5a400;
+  letter-spacing: 1px;
+}
+.cab-st i {
+  font-style: normal;
+  color: var(--line2);
+}
+.cab-ft em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--okbg);
+  color: var(--ok);
+}
+.cab-ft em.todo {
+  background: var(--volt2);
+  color: var(--ink);
+}
+.cab-card.done {
+  border-color: color-mix(in srgb, var(--ok) 55%, var(--line2));
+}
+.cab-card.locked .cab-ft em {
+  display: none;
+}
+/* fiches de l'atelier dans le plan de travail */
+.cab-brief > small {
+  font-weight: 900;
+  color: #2e7d32;
+}
+.cab-brief h3 {
+  margin-top: 2px;
+}
+.cab-mat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.cab-mat figure {
+  margin: 0;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  text-align: center;
+}
+.cab-mat .bthumb {
+  width: 70px;
+  height: 52px;
+}
+.cab-mat figcaption {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink2);
+  max-width: 80px;
+  line-height: 1.15;
+}
+.cab-steps {
+  list-style: none;
+  margin: 8px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.cab-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.cab-steps i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: #fff;
+  font-style: normal;
+  font-weight: 900;
+}
+.cab-win {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 6px 0 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--okbg);
+  color: var(--ok);
+  text-align: center;
+  animation: cabPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.cab-win b {
+  font-size: 22px;
+}
+.cab-win span {
+  font-weight: 800;
+}
+.cab-win.sol {
+  background: var(--volt2);
+  color: var(--ink);
+}
+.cab-win.sol b {
+  font-size: 18px;
+}
+@keyframes cabPop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.cab-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cab-acts .btn {
+  flex: 1 1 200px;
+}

@@ -123,8 +123,27 @@ function bacHome(back = home) {
   bacOpen(first ? bacFromExp(BAC_EXP[0]) : S.bac.cur, back, first);
 }
 
-function bacOpen(B0, back, intro) {
-  let B = JSON.parse(JSON.stringify(B0)),
+// ---------- atelier de câblage : un montage du CAP à câbler dans le plan de travail ----------
+function cabIds(list) {
+  const all = list || Object.keys(CIRCUITS);
+  return isPro() ? all : all.filter(id => Object.keys(CIRCUITS).indexOf(id) < FREE.wiring);
+}
+function cabNext(cid, list) {
+  const L = cabIds(list),
+    i = L.indexOf(cid),
+    R = [...L.slice(i + 1), ...L.slice(0, Math.max(0, i))];
+  return R.find(id => !S.wiring[id]) || R[0] || null;
+}
+function cablageOpen(cid, back, list) {
+  carnetAtelier('eclairage', carnetGuess('eclairage', CIRCUITS[cid] && CIRCUITS[cid].t));
+  S.bac = S.bac || { cur: null, saves: [] };
+  bacOpen(bacFromCircuit(cid, false), back, !S.cabSeen, { atelier: cid, list });
+}
+
+function bacOpen(B0, back, intro, opt = {}) {
+  const AT = opt.atelier || null;
+  let solUsed = false,
+    B = JSON.parse(JSON.stringify(B0)),
     sim = null,
     tool = 'main',
     mm = 'V',
@@ -146,6 +165,7 @@ function bacOpen(B0, back, intro) {
     dragging = false,
     persistT = null,
     actx = null;
+  S.bac = S.bac || { cur: null, saves: [] };
   const st0 = S.bac;
   let vueT = st0.vueT !== false,
     vueI = st0.vueI !== false,
@@ -156,7 +176,7 @@ function bacOpen(B0, back, intro) {
     J = [];
 
   app.innerHTML = `<div class="bac" id="bac">
- <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>Bac à sable</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
+ <div class="bac-top"><button class="bac-ib" id="bq" aria-label="Quitter">${ic('x')}</button><div class="bac-tt"><b>${AT ? 'Atelier de câblage' : 'Bac à sable'}</b><small id="bsub"></small></div><button class="bac-ib" id="bcn" aria-label="Le cours (carnet)" title="Le cours">${ic('book')}</button><button class="bac-ib" id="bun" aria-label="Annuler">${ic('undo')}</button><button class="bac-ib" id="ban" aria-label="Analyser le montage">${ic('okc')}</button><button class="bac-ib" id="bmn" aria-label="Menu">${ic('menu')}</button></div>
  <div class="bac-goal" id="bgoal" hidden></div>
  <div class="bac-stage" id="bst">
   <svg id="bsv" class="bac-svg" role="application" aria-label="Plan de travail"></svg>
@@ -263,6 +283,7 @@ function bacOpen(B0, back, intro) {
     draw();
   };
   const persist = () => {
+    if (AT) return;
     clearTimeout(persistT);
     persistT = setTimeout(() => {
       S.bac.cur = B;
@@ -624,6 +645,7 @@ function bacOpen(B0, back, intro) {
   };
   const endsTxt = t => `de ${termLab(t.a.d, t.a.k)} à ${termLab(t.b.d, t.b.k)}`;
   const stepSol = () => {
+    solUsed = true;
     const sp = bacSolP(B);
     if (sp.length) {
       const [id, k, v] = sp[0],
@@ -676,6 +698,7 @@ function bacOpen(B0, back, intro) {
     jpush('Ton câblage correspond à la solution. Mets sous tension et essaie !', 'ok');
   };
   const fullSol = () => {
+    solUsed = true;
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       sol = bacSolution(B),
       sp = bacSolP(B);
@@ -711,12 +734,33 @@ function bacOpen(B0, back, intro) {
     } catch (e) {
       errs = ['Le montage ne correspond plus aux appareils de cet exercice.'];
     }
+    // atelier de câblage : réussite enregistrée et XP (sauf si la solution a été utilisée)
+    let rw = '';
+    if (AT && B.cir === AT && !errs.length) {
+      const first = !S.wiring[AT];
+      if (!solUsed) {
+        S.wiring[AT] = true;
+        const xp = first ? 50 : 10;
+        bump(true, xp);
+        save();
+        rw = `<div class="cab-win"><b>${first ? 'Montage validé !' : 'Encore réussi !'}</b><span>+${xp} XP${first ? ' · nouveau montage dans ta collection' : ''}</span></div>`;
+      } else
+        rw = `<div class="cab-win sol"><b>Montage conforme</b><span>Tu as utilisé la solution : pas d'XP cette fois. Touche « Recommencer » et refais-le seul pour le valider.</span></div>`;
+      const nx = cabNext(AT, opt.list);
+      rw += `<div class="cab-acts">${nx ? `<button class="btn" id="cnx">Montage suivant : ${esc(CIRCUITS[nx].t)} ›</button>` : ''}<button class="btn ghost" id="cls">Retour à la liste</button></div>`;
+    }
     sheet(
-      `<h3>Essais de l'atelier : ${esc(C.t)}</h3>${
+      `<h3>Essais de l'atelier : ${esc(C.t)}</h3>${rw}${
         errs.length
           ? `<ul class="bac-res">${errs.map(m => `<li class="ko">${esc(m)}</li>`).join('')}</ul>`
           : '<ul class="bac-res"><li class="ok">Tous les essais passent : montage conforme et fonctionnel.</li></ul>'
-      }`
+      }`,
+      r => {
+        const nb = $('#cnx', r),
+          lb = $('#cls', r);
+        if (nb) nb.onclick = () => go(() => cablageOpen(cabNext(AT, opt.list), back, opt.list));
+        if (lb) lb.onclick = () => go(back);
+      }
     );
     if (!errs.length) {
       fxConfetti(stage, 60);
@@ -1130,26 +1174,70 @@ ${endRow('a')}${endRow('b')}
           .join('')}</div>`
     ).join('');
   // écran d'accueil du bac à sable : par où commencer
-  const start = () =>
+  // menu allégé de l'atelier de câblage
+  const atMenu = () => {
+    const C = CIRCUITS[AT];
     sheet(
-      `<h3>Bac à sable</h3><p class="bac-desc">Un plan de travail où tout est simulé : pose le matériel, câble, coupe, dénude, mets sous tension, mesure, provoque des défauts.</p>
-<div class="bac-start"><button data-go="exp">${ic('flask')}<b>Expériences guidées</b><small>${BAC_EXP.length} montages prêts à tester, avec les étapes</small></button><button data-go="cap">${ic('plug')}<b>Montages du CAP</b><small>${Object.keys(CIRCUITS).length} schémas, câblés ou à câbler</small></button><button data-go="new">${ic('plus')}<b>Plan libre</b><small>Pars de zéro et construis ce que tu veux</small></button><button data-go="help">${ic('info')}<b>Mode d'emploi</b><small>Les outils et les gestes</small></button></div>`,
-      r =>
+      `<h3>${esc(C.t)}</h3><p class="bac-desc">${esc(C.but)}</p>
+<div class="bac-start"><button data-go="brief">${ic('info')}<b>Comment faire</b><small>Les 3 étapes du montage</small></button><button data-go="help">${ic('book')}<b>Mode d'emploi</b><small>Tous les outils et les gestes</small></button><button data-go="memo">${ic('schema')}<b>Mémo</b><small>Sections et calibres</small></button><button data-go="list">${ic('plug')}<b>Autres montages</b><small>Retour à la liste de l'atelier</small></button></div>
+<div class="bac-acts"><button class="btn small" id="bsnd">Son : ${snd ? 'activé' : 'coupé'}</button></div>`,
+      r => {
         $$('[data-go]', r).forEach(
           b =>
             (b.onclick = () => {
               const g = b.dataset.go;
-              if (g === 'new') return load(bacNew());
+              if (g === 'brief') return start();
               if (g === 'help') return help();
-              sheet(
-                g === 'exp'
-                  ? `<h3>Expériences guidées</h3>${expList()}`
-                  : `<h3>Montages du CAP</h3><div class="bac-list">${capList()}</div>`,
-                r2 => bindLoads(r2)
-              );
+              if (g === 'memo') return memo();
+              go(back);
             })
-        )
+        );
+        $('#bsnd', r).onclick = () => {
+          snd = !snd;
+          S.bac.snd = snd;
+          save();
+          atMenu();
+        };
+      }
     );
+  };
+  // fiche de départ de l'atelier : le but, le matériel et les 3 étapes
+  const atStart = () => {
+    const C = CIRCUITS[AT],
+      seen = new Set(),
+      mat = C.dev.filter(d => !seen.has(d.ty) && seen.add(d.ty)).slice(0, 6);
+    S.cabSeen = true;
+    save();
+    sheet(
+      `<div class="cab-brief"><small>${esc(C.cat)} · ${'★'.repeat(C.lvl)}${'☆'.repeat(3 - C.lvl)}</small><h3>${esc(C.t)}</h3><p class="bac-desc">${esc(C.but)}</p>
+<div class="cab-mat">${mat.map(d => `<figure>${bacThumb(d)}<figcaption>${esc(d.lab)}</figcaption></figure>`).join('')}</div>
+<ol class="cab-steps"><li><i>1</i><span><b>Câble</b> : touche une borne puis une autre, ou glisse de l'une à l'autre. La couleur et la section se choisissent toutes seules (modifiables en bas).</span></li><li><i>2</i><span><b>Essaie</b> : avec l'outil <b>Main</b>, enclenche le disjoncteur et actionne les interrupteurs ou les boutons.</span></li><li><i>3</i><span><b>Valide</b> : touche « Vérifier avec les essais de l'atelier ». Bloqué ? « Indice » ou « Pas à pas » (sans XP si tu prends la solution).</span></li></ol>
+<button class="btn" id="cgo" style="width:100%">C'est parti !</button></div>`,
+      r => ($('#cgo', r).onclick = closeSheet)
+    );
+  };
+  const start = () =>
+    AT
+      ? atStart()
+      : sheet(
+          `<h3>Bac à sable</h3><p class="bac-desc">Un plan de travail où tout est simulé : pose le matériel, câble, coupe, dénude, mets sous tension, mesure, provoque des défauts.</p>
+<div class="bac-start"><button data-go="exp">${ic('flask')}<b>Expériences guidées</b><small>${BAC_EXP.length} montages prêts à tester, avec les étapes</small></button><button data-go="cap">${ic('plug')}<b>Montages du CAP</b><small>${Object.keys(CIRCUITS).length} schémas, câblés ou à câbler</small></button><button data-go="new">${ic('plus')}<b>Plan libre</b><small>Pars de zéro et construis ce que tu veux</small></button><button data-go="help">${ic('info')}<b>Mode d'emploi</b><small>Les outils et les gestes</small></button></div>`,
+          r =>
+            $$('[data-go]', r).forEach(
+              b =>
+                (b.onclick = () => {
+                  const g = b.dataset.go;
+                  if (g === 'new') return load(bacNew());
+                  if (g === 'help') return help();
+                  sheet(
+                    g === 'exp'
+                      ? `<h3>Expériences guidées</h3>${expList()}`
+                      : `<h3>Montages du CAP</h3><div class="bac-list">${capList()}</div>`,
+                    r2 => bindLoads(r2)
+                  );
+                })
+            )
+        );
   const capList = () =>
     Object.entries(CIRCUITS)
       .map(
@@ -1167,6 +1255,7 @@ ${endRow('a')}${endRow('b')}
     });
   };
   const menu = () => {
+    if (AT) return atMenu();
     const saves = S.bac.saves || [];
     sheet(
       `<h3>Bac à sable</h3>
@@ -1753,7 +1842,7 @@ ${endRow('a')}${endRow('b')}
   $('#bq').onclick = () => {
     clearInterval(timer);
     clearTimeout(persistT);
-    S.bac.cur = B;
+    if (!AT) S.bac.cur = B;
     save();
     go(back);
   };
@@ -1806,6 +1895,7 @@ ${endRow('a')}${endRow('b')}
     fit();
     draw();
     if (intro) start();
+    else if (AT) toast('Câble, essaie sous tension, puis « Vérifier ». Le menu ☰ rappelle les étapes.');
   });
   window.addEventListener('resize', () => view && setVB());
   const timer = setInterval(() => {
