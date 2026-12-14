@@ -11366,6 +11366,183 @@ label,
   white-space: nowrap;
 }
 
+/* ===== Titres ===== */
+.stat.xpb,
+.stat.lv {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+.titre-c {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid #1d2b4f;
+  background: #1d2b4f;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.titre-c .ti-e {
+  font-size: 34px;
+  line-height: 1;
+  flex: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+.ti-b {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ti-b small {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.ti-b > b {
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--volt);
+}
+.titre-c .ti-bar {
+  display: block;
+  height: 8px;
+  border-radius: 6px;
+  background: #ffffff2e;
+  overflow: hidden;
+}
+.titre-c .ti-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ffcf1a, #ff9800);
+}
+.ti-sheet,
+.ti-up {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 20, 35, 0.5);
+  animation: dxFade 0.2s;
+}
+.ti-in {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  animation: dxUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.ti-in h3 {
+  margin: 4px 0 2px;
+  font-size: 22px;
+}
+.ti-sub {
+  margin: 0 0 12px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.ti-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ti-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--paper2);
+  opacity: 0.6;
+}
+.ti-list li.got {
+  opacity: 1;
+}
+.ti-list li.cur {
+  opacity: 1;
+  border-color: #1d2b4f;
+  background: var(--volt2);
+  box-shadow: 0 3px 0 #1d2b4f;
+}
+.ti-list .ti-e {
+  font-size: 26px;
+  flex: none;
+  width: 34px;
+  text-align: center;
+}
+.ti-list li > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ti-list small {
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.ti-list i {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--ok);
+}
+.ti-up {
+  align-items: center;
+}
+.ti-upin {
+  position: relative;
+  width: min(92%, 380px);
+  padding: 26px 20px 20px;
+  border-radius: 24px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(120% 90% at 50% 0, #2c3e7a, #111a33);
+  border: 3px solid var(--volt);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  animation: cabPop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ti-upin small {
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+.ti-big {
+  font-size: 84px;
+  line-height: 1.1;
+  margin: 8px 0;
+  animation: tiSpin 0.9s cubic-bezier(0.2, 1.2, 0.4, 1);
+  filter: drop-shadow(0 0 18px rgba(255, 207, 26, 0.6));
+}
+@keyframes tiSpin {
+  from {
+    transform: scale(0.2) rotate(-200deg);
+    opacity: 0;
+  }
+}
+.ti-upin > b {
+  display: block;
+  font-size: 24px;
+}
+.ti-upin p {
+  margin: 6px 0 16px;
+  opacity: 0.85;
+  font-weight: 700;
+}
+
 </style>
 </head>
 <body>
@@ -29120,6 +29297,30 @@ try {
   const v = JSON.parse(localStorage.getItem(KEY));
   if (v && typeof v === 'object') S = Object.assign(fresh(), v);
 } catch (e) {}
+// réparations de l'état : « S.last » est la date du dernier jour actif (série de jours)
+function stateFix() {
+  if (S.last && typeof S.last === 'object') {
+    if (!S.resume) S.resume = S.last;
+    S.last = null;
+  }
+  if (!S.last) {
+    const ds = Object.keys(S.days || {}).sort();
+    if (ds.length) S.last = ds[ds.length - 1];
+  }
+  if (!S.fix1) {
+    // série recalculée une fois depuis l'historique des jours
+    let n = 0;
+    const d = new Date();
+    if (!S.days[today(d)]) d.setDate(d.getDate() - 1);
+    while (S.days[today(d)]) {
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
+    if (n > (S.streak || 0)) S.streak = n;
+    S.fix1 = 1;
+  }
+}
+stateFix();
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
@@ -29173,9 +29374,12 @@ function bump(ok, xp) {
     S.last = d;
   }
   S.days[d] = (S.days[d] || 0) + 1;
+  const t0 = level()[3];
   S.xp += xp != null ? xp : ok ? 10 : 2;
   save();
   topbar();
+  const t1 = level()[3];
+  if (t1 !== t0) setTimeout(() => titreUp(t1), 700);
 }
 function rec(it, ok) {
   if (it.id) {
@@ -29211,10 +29415,34 @@ const totPct = () => MODS.reduce((a, m) => a + modPct(m), 0) / MODS.length;
 const nStars = p => (p >= 0.9 ? 3 : p >= 0.6 ? 2 : p >= 0.3 ? 1 : 0);
 const starsH = (n, max = 3) =>
   `<span class="stars">${Array.from({ length: max }, (_, i) => `<svg viewBox="0 0 24 24" style="fill:${i < n ? '#ffcf1a' : 'none'};stroke:${i < n ? '#b8860b' : 'currentColor'};stroke-width:1.6;opacity:${i < n ? 1 : 0.35}">${IC.star}</svg>`).join('')}</span>`;
+// Titres : on gravit les échelons du métier (niveaux des conventions collectives du bâtiment :
+// ouvrier d'exécution N1, ouvrier professionnel N2, compagnon professionnel N3, chef d'équipe N4)
+const TITRES = [
+  [1, '🔌', 'Stagiaire découverte', 'Tu découvres le métier et ses dangers.'],
+  [2, '🎒', 'Apprenti 1re année', 'Les bases : tension, courant, sécurité.'],
+  [3, '📘', 'Apprenti 2e année', 'Tu lis un schéma et tu câbles un montage simple.'],
+  [4, '🧵', 'Tire-câble', 'Gaines, aiguille, tire-fil : le câble passe partout.'],
+  [5, '🪛', 'Aide-électricien', 'On te confie les raccordements sous surveillance.'],
+  [6, '🔧', "Ouvrier d'exécution (N1)", 'Tu exécutes les travaux courants.'],
+  [7, '🛠️', 'Ouvrier professionnel (N2)', 'Tu travailles seul sur un chantier simple.'],
+  [8, '⚡', 'Électricien qualifié', 'Tableau, circuits, mise en service : tu maîtrises.'],
+  [9, '🦺', 'Compagnon professionnel (N3)', 'Tu organises ton travail et tu formes les apprentis.'],
+  [10, '🔍', 'Dépanneur confirmé', 'Méthode, mesures, diagnostic : la panne ne te résiste pas.'],
+  [11, '👷', "Chef d'équipe (N4)", 'Tu mènes une petite équipe sur le chantier.'],
+  [12, '🏗️', 'Chef de chantier', 'Planning, approvisionnement, réception des travaux.'],
+  [14, '🎖️', 'Maître électricien', 'Ton savoir-faire est une référence.'],
+  [16, '📋', 'Conducteur de travaux', 'Plusieurs chantiers, devis, clients et sous-traitants.'],
+  [18, '🏢', 'Artisan électricien', 'Ta propre entreprise, ton nom sur le camion.'],
+  [20, '📐', 'Expert NF C 15-100', 'On t’appelle quand personne ne sait.'],
+  [25, '🏆', 'Légende du tableau électrique', 'Ton tableau est cité en exemple.'],
+  [30, '👑', 'Ampère en personne', 'Tu ES le courant électrique.']
+];
+const lvXp = l => 60 * (l - 1) * (l - 1); // XP pour atteindre le niveau l
+const titreOf = l => TITRES.filter(x => x[0] <= l).pop();
 const level = () => {
-  const l = Math.floor(Math.sqrt(S.xp / 60)) + 1;
-  const t = l < 4 ? 'Apprenti' : l < 7 ? 'Compagnon' : l < 10 ? 'Électricien confirmé' : 'Maître électricien';
-  return [l, t];
+  const l = Math.floor(Math.sqrt(S.xp / 60)) + 1,
+    T = titreOf(l);
+  return [l, T[2], T[1], T];
 };
 
 // ─── src/30-application/30b_barre.js ───
@@ -29227,10 +29455,11 @@ const level = () => {
 function topbar() {
   const [l, t] = level();
   $('#stats').innerHTML =
-    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span><button class="stat calcb" id="carb" aria-label="Carnet : le cours et mes notes" title="Carnet : le cours et mes notes">${ic('book')}</button><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
+    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><button class="stat xpb" id="xpb" title="${esc(t)} · mes titres" aria-label="${S.xp} XP, ${esc(t)} : voir mes titres">${ic('bolt')} ${S.xp} XP</button><button class="stat lv" id="lvb" title="${esc(t)}" aria-label="Niveau ${l}, ${esc(t)}">${level()[2]} Niv. ${l}</button><button class="stat calcb" id="carb" aria-label="Carnet : le cours et mes notes" title="Carnet : le cours et mes notes">${ic('book')}</button><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
   const ab = $('#avb');
   if (ab) ab.onclick = () => go(() => avatarEditor(home));
   $('#calcb').onclick = () => calcOpen();
+  $('#xpb').onclick = $('#lvb').onclick = () => titresOpen();
   $('#carb').onclick = () => carnetOpen();
 }
 function toast(m) {
@@ -29378,6 +29607,7 @@ function monthIdx() {
   return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1);
 }
 function home() {
+  stateFix();
   const tab = S.htab || 'prep',
     on = (q, f) => {
       const e = $(q);
@@ -29396,11 +29626,12 @@ function home() {
  <section class="cover">
   <button class="cover-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 96)}<span>${S.photo ? 'Modifier' : 'Ajouter ma photo'}</span></button>
   <h1>Mon cahier de l'apprentissage</h1>
-  <p class="hello">${S.nom ? `Salut ${esc(S.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
+  <p class="hello">${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue, futur électricien !'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
+  ${titreCard()}
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
-  ${S.last && S.last.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.last.n)}</b></span></button>` : ''}
+  ${S.resume && S.resume.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.resume.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
@@ -29535,7 +29766,7 @@ function home() {
       'click',
       () => {
         const m = MODS.find(x => x.id === b.dataset.m);
-        S.last = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
+        S.resume = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
         save();
       },
       true
@@ -29546,14 +29777,14 @@ function home() {
       'click',
       () => {
         const sp = b.querySelector('span');
-        S.last = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
+        S.resume = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
         save();
       },
       true
     )
   );
   on('#resume', () => {
-    const L = S.last;
+    const L = S.resume;
     if (L.k === 'm') return go(() => modView(L.id));
     S.htab = L.tab;
     home();
@@ -29578,6 +29809,7 @@ function home() {
   );
   $('#daily').onclick = () => go(daily);
   $('#xpress').onclick = () => express(home);
+  $('#titc').onclick = titresOpen;
   $('#exam').onclick = () => go(examIntro);
   $('#flash').onclick = () => go(() => flashView());
   on('#t-wire', () => go(wireList));
@@ -31678,6 +31910,64 @@ function symView(back = home) {
             play([{ k: 'mem', p: S2.slice(0, 6).map(s => Object.assign([s.n, s.n], { s0: s })) }], o);
         }))
   );
+}
+
+// ─── src/30-application/30j_titres.js ───
+/**
+ * Titres
+ *
+ * Plus tu gagnes d'XP, plus tu montes dans le métier : de stagiaire à artisan électricien.
+ */
+
+function titreNext() {
+  const [l, , , T] = level(),
+    N = TITRES.find(x => x[0] > l) || null,
+    a = lvXp(T[0]),
+    b = N ? lvXp(N[0]) : a,
+    p = N ? Math.min(1, Math.max(0, (S.xp - a) / (b - a))) : 1;
+  return { l, T, N, p, need: N ? Math.max(0, b - S.xp) : 0 };
+}
+
+// carte de l'accueil : ton titre et la marche suivante
+function titreCard() {
+  const { l, T, N, p, need } = titreNext();
+  return `<button class="titre-c" id="titc"><span class="ti-e">${T[1]}</span><span class="ti-b"><small>Ton titre · niveau ${l}</small><b>${esc(T[2])}</b><span class="ti-bar"><i style="width:${Math.max(3, Math.round(p * 100))}%"></i></span><small>${N ? `Encore ${need.toLocaleString('fr-FR')} XP pour devenir <b>${esc(N[2])}</b> ${N[1]}` : 'Tu as atteint le sommet du métier !'}</small></span></button>`;
+}
+
+function titresOpen() {
+  const { l, T } = titreNext(),
+    box = document.createElement('div');
+  box.className = 'ti-sheet';
+  box.innerHTML = `<div class="ti-in" role="dialog" aria-label="Mes titres"><button class="dx-x sm" id="tix" aria-label="Fermer">${ic('x')}</button>
+  <h3>Mes titres d'électricien</h3><p class="ti-sub">Chaque exercice, atelier et appel te fait gagner de l'XP. Grimpe les échelons du métier !</p>
+  <ol class="ti-list">${TITRES.map(x => {
+    const got = x[0] <= l,
+      cur = x === T;
+    return `<li class="${cur ? 'cur' : got ? 'got' : ''}"><span class="ti-e">${got ? x[1] : '🔒'}</span><span><b>${esc(x[2])}</b><small>${cur ? 'Ton titre actuel · ' : ''}${got ? esc(x[3]) : `Niveau ${x[0]} · ${lvXp(x[0]).toLocaleString('fr-FR')} XP`}</small></span>${got && !cur ? '<i>✓</i>' : ''}</li>`;
+  }).join('')}</ol></div>`;
+  document.body.append(box);
+  const close = () => box.remove();
+  box.onclick = e => e.target === box && close();
+  $('#tix', box).onclick = close;
+  const c = $('.ti-list .cur', box);
+  if (c) c.scrollIntoView({ block: 'center' });
+}
+
+// passage à un nouveau titre : la petite cérémonie
+function titreUp(T) {
+  if (document.querySelector('.ti-up')) return;
+  const box = document.createElement('div');
+  box.className = 'ti-up';
+  box.innerHTML = `<div class="ti-upin"><small>Nouveau titre !</small><div class="ti-big">${T[1]}</div><b>${esc(T[2])}</b><p>${esc(T[3])}</p><button class="btn y" id="tiok">Trop bien !</button></div>`;
+  document.body.append(box);
+  try {
+    fxConfetti(box.firstChild, 80);
+    fxSound('win');
+    fxBuzz([40, 30, 80]);
+  } catch (e) {}
+  const close = () => box.remove();
+  $('#tiok', box).onclick = close;
+  box.onclick = e => e.target === box && close();
 }
 
 // ─── src/30-application/31_multi.js ───

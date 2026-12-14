@@ -52,6 +52,7 @@ function monthIdx() {
   return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1);
 }
 function home() {
+  stateFix();
   const tab = S.htab || 'prep',
     on = (q, f) => {
       const e = $(q);
@@ -70,11 +71,12 @@ function home() {
  <section class="cover">
   <button class="cover-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 96)}<span>${S.photo ? 'Modifier' : 'Ajouter ma photo'}</span></button>
   <h1>Mon cahier de l'apprentissage</h1>
-  <p class="hello">${S.nom ? `Salut ${esc(S.nom)}, apprenti électricien !` : 'Apprenti électricien'}</p>
+  <p class="hello">${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue, futur électricien !'}</p>
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
+  ${titreCard()}
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
   <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
-  ${S.last && S.last.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.last.n)}</b></span></button>` : ''}
+  ${S.resume && S.resume.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.resume.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
    ['prep', 'book', 'Préparation CAP'],
@@ -209,7 +211,7 @@ function home() {
       'click',
       () => {
         const m = MODS.find(x => x.id === b.dataset.m);
-        S.last = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
+        S.resume = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
         save();
       },
       true
@@ -220,14 +222,14 @@ function home() {
       'click',
       () => {
         const sp = b.querySelector('span');
-        S.last = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
+        S.resume = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
         save();
       },
       true
     )
   );
   on('#resume', () => {
-    const L = S.last;
+    const L = S.resume;
     if (L.k === 'm') return go(() => modView(L.id));
     S.htab = L.tab;
     home();
@@ -252,6 +254,7 @@ function home() {
   );
   $('#daily').onclick = () => go(daily);
   $('#xpress').onclick = () => express(home);
+  $('#titc').onclick = titresOpen;
   $('#exam').onclick = () => go(examIntro);
   $('#flash').onclick = () => go(() => flashView());
   on('#t-wire', () => go(wireList));
