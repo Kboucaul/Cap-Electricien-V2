@@ -41723,8 +41723,9 @@ const COMPTE_CLE = 'sb_publishable_zT3IFEKiVOuIuV9x3Fdy1A_QqSFmYvN'; // clé pub
 
 const CKEY = 'capelec-compte-v1';
 const LOCAL_ONLY = ['calc']; // réglages propres à l'appareil, jamais envoyés
+// seulement sur le site publié (GitHub Pages) ou en local : pas dans les aperçus (réseau bloqué)
 function compteOn() {
-  return !!(COMPTE_URL && COMPTE_CLE);
+  return !!(COMPTE_URL && COMPTE_CLE) && (/github\.io$/.test(location.hostname) || location.protocol === 'file:');
 }
 var C = {};
 try {
