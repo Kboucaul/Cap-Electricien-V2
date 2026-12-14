@@ -107,7 +107,6 @@ function home() {
    tab === 'work'
      ? `<h2 class="sec">Exercices et ateliers <small>pour s'entraîner en pratique</small></h2>
  <div class="tools">
-  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>tableau, prises, plaque, radiateurs, VMC, sonnette, piles… tout se câble et tout est simulé</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne</small></span></button>
@@ -128,6 +127,7 @@ function home() {
  <div class="tools">
   <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>${ANEC.length} anecdotes sur l'électricité</small></span></button>
   <button class="tool" id="t-yt">${ic('play')}<span>Espace lecteur<small>vidéos des Disjonctés et tes chaînes YouTube</small></span></button>
+  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>tableau, prises, plaque, radiateurs, VMC, sonnette, piles… tout se câble et tout est simulé</small></span></button>
  </div>`
      : ''
  }
