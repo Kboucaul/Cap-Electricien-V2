@@ -309,18 +309,22 @@ function play(items, o) {
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (answered) return;
       answered = true;
-      res[i] = ok;
+      // cours consulté avant de répondre : pas d'XP ni de progression (l'exercice reste à réussir seul)
+      const peek = carnetPeeked();
+      carnetDone();
+      res[i] = ok && !peek;
       const xp0 = S.xp;
-      rec(it, ok);
+      if (!peek) rec(it, ok);
       const gain = S.xp - xp0;
-      streak = ok ? streak + 1 : 0;
+      streak = peek ? streak : ok ? streak + 1 : 0;
       bestStreak = Math.max(bestStreak, streak);
       pc.classList.remove('enter');
       void pc.offsetWidth;
       pc.classList.add(ok ? 'good' : 'bad');
       const dot = $(`.pdots i:nth-child(${i + 1})`);
       if (dot) dot.className = ok ? 'ok pop' : 'ko pop';
-      if (ok) {
+      if (ok && peek) fxSound('tick');
+      else if (ok) {
         fxConfetti(pc, streak >= 3 ? 40 : 24);
         fxSound('ok');
         fxBuzz(25);
@@ -335,10 +339,10 @@ function play(items, o) {
         sk.innerHTML = streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : '';
       }
       $('#fb').innerHTML =
-        `<div class="fb ${ok ? 'ok' : 'ko'}"><span class="fbh">${ok ? '✓ ' + pick(BRAVO) : pick(OUPS)}</span>${explainHTML(it, ok, extra)}</div>`;
+        `<div class="fb ${ok ? 'ok' : 'ko'}"><span class="fbh">${ok ? (peek ? '✓ Juste, avec l’aide du cours' : '✓ ' + pick(BRAVO)) : pick(OUPS)}</span>${peek ? '<span class="ex fbpeek">📖 Cours consulté pendant l’exercice : pas d’XP ni de progression pour cette question. Réessaie-la plus tard sans le cours pour la valider.</span>' : ''}${explainHTML(it, ok, extra)}</div>`;
       const last = i + 1 >= items.length;
       $('#pn').innerHTML =
-        `<div class="pnbar ${ok ? 'ok' : 'ko'}"><span>${ok ? '✓ Juste' : '✗ À revoir'}</span><button class="btn y" id="nx">${last ? 'Voir mon score' : 'Suivant'} →</button></div>`;
+        `<div class="pnbar ${ok ? 'ok' : 'ko'}"><span>${ok ? (peek ? '📖 Juste avec le cours' : '✓ Juste') : '✗ À revoir'}</span><button class="btn y" id="nx">${last ? 'Voir mon score' : 'Suivant'} →</button></div>`;
       $('#pn').classList.add('on');
       $('#nx').onclick = next;
       $('#nx').focus({ preventScroll: true });

@@ -71,6 +71,14 @@ __CSS__
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="bk"><div class="bk-in">
+<div class="bk-r"><div class="bk-lines"></div><b>Cahier de l'apprentissage</b><i>Électricien · CAP</i><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="bk-p" style="--d:4"><div class="f"><div class="bk-lines"></div><em>Les protections</em><svg viewBox="0 0 120 60"><path d="M6 30h22m20 0h66M28 22h20v16H28z" fill="none" stroke="#2457c5" stroke-width="3"/><path d="M60 14l-8 16h10l-6 16" fill="none" stroke="#e65100" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:3"><div class="f"><div class="bk-lines"></div><em>P = U × I</em><svg viewBox="0 0 120 60"><circle cx="60" cy="30" r="18" fill="#fff59d" stroke="#1d2b4f" stroke-width="3"/><path d="M47 17l26 26M73 17L47 43" stroke="#1d2b4f" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:2"><div class="f"><div class="bk-lines"></div><em>U = R × I</em><svg viewBox="0 0 120 60"><path d="M6 30h30l6-10 12 20 12-20 12 20 6-10h30" fill="none" stroke="#d23a3a" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:1"><div class="f"><div class="bk-lines"></div><em>Mes révisions</em><svg viewBox="0 0 120 60"><path d="M10 48c20-30 40 10 60-18s30-8 40-14" fill="none" stroke="#1f8a4c" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-c"><div class="f"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Cahier de l'apprentissage</b><i>Électricien</i></div><div class="b"></div></div>
+</div></div></div>
 <header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>

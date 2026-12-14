@@ -21,6 +21,11 @@ function carnetSetCtx(it, el) {
   const m = cf && carnetMod(cf.m) ? cf.m : mid && carnetMod(mid) ? mid : null;
   CARNET_CTX = m ? { m, h: cf ? cf.h : null, el: el || null } : null;
 }
+// cours ouvert pendant un exercice pas encore répondu : la réponse ne comptera ni en XP ni en progression
+const carnetPeeked = () => !!(CARNET_CTX && CARNET_CTX.peek && !CARNET_CTX.scr);
+const carnetDone = () => {
+  if (CARNET_CTX && CARNET_CTX.el) CARNET_CTX.done = true;
+};
 // contexte d'un atelier : le carnet s'ouvrira sur ce chapitre (et cette partie), tant qu'on reste dans l'écran
 function carnetAtelier(m, h = null) {
   if (!carnetMod(m)) return;
@@ -98,6 +103,12 @@ function carnetOpen(opt = {}) {
   }
   const st = el._st;
   const cx = opt.m !== undefined ? (typeof opt.m === 'string' ? { m: opt.m, h: null } : opt.m) : carnetCtx();
+  // un exercice est à l'écran et pas encore répondu : le cours ouvert compte comme une aide
+  st.peek = false;
+  if (cx && cx.el && !cx.done) {
+    cx.peek = true;
+    st.peek = true;
+  }
   st.ctx = cx ? cx.m : null;
   st.ctxH = cx ? cx.h : null;
   st.whole = false;
@@ -133,6 +144,10 @@ function carnetRender() {
   const cm = st.ctx && carnetMod(st.ctx);
   const tsec = cm && !st.whole ? carnetSecOf(cm, st.ctxH) : null;
   body.innerHTML = `${
+    st.peek
+      ? `<div class="cn-peek">📖 Tu consultes le cours pendant l’exercice : c’est permis, mais ta réponse ne te rapportera <b>pas d’XP</b> et ne fera <b>pas avancer le chapitre</b>. Réussis-la plus tard sans le cours pour la valider.</div>`
+      : ''
+  }${
     cm
       ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>${
           tsec

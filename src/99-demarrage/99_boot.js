@@ -7,6 +7,18 @@
 topbar();
 home();
 compteInit();
+// fin de l'animation d'ouverture (le livre) : au plus tôt 2 s après le début du chargement
+(() => {
+  const el = document.getElementById('intro');
+  if (!el) return;
+  const out = () => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 700);
+  };
+  el.onclick = out;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(out, Math.max(calm ? 0 : 150, (calm ? 300 : 2700) - performance.now()));
+})();
 // Mode hors ligne : seulement sur le site publié (GitHub Pages), pas dans un aperçu
 try {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname))

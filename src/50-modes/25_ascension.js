@@ -600,8 +600,10 @@ function ascChrono(back) {
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (done || stop) return;
       done = true;
+      const pk = carnetPeeked();
+      carnetDone();
       fxAnswer($('#ex').closest('.card'), ok, false);
-      bump(ok, ok ? 1 : 0);
+      bump(ok, ok && !pk ? 1 : 0);
       if (ok) {
         n++;
         setTimeout(step, 350);
@@ -680,8 +682,10 @@ function ascRun(start, lives, back) {
       R[it.k](it, $('#ex'), (ok, extra) => {
         if (done) return;
         done = true;
+        const pk = carnetPeeked();
+        carnetDone();
         fxAnswer($('#ex').closest('.card'), ok);
-        bump(ok, ok ? 2 : 0);
+        bump(ok, ok && !pk ? 2 : 0);
         if (ok) {
           okRun++;
           i++;

@@ -44,9 +44,11 @@ function runItems(ctx, title, items, end) {
     R[it.k](it, $('#ex'), (good, extra) => {
       if (done) return;
       done = true;
+      const pk = carnetPeeked();
+      carnetDone();
       fxAnswer($('#ex').closest('.card'), good);
       if (good) ok++;
-      bump(good, good ? 5 : 1);
+      bump(good, pk ? 0 : good ? 5 : 1);
       $('#fb').innerHTML =
         `<div class="fb ${good ? 'ok' : 'ko'}">${good ? pick(BRAVO) : pick(OUPS)}${explainHTML(it, good, extra)}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`;
       $('#nx').onclick = () => {

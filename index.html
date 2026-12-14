@@ -8832,9 +8832,270 @@ label,
   color: #e65100;
 }
 
+/* ==========================================================================
+   Ouverture : le cahier s'ouvre et ses pages défilent
+   ========================================================================== */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--volt) 22%, var(--paper)) 0,
+    var(--paper) 62%
+  );
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+  cursor: pointer;
+}
+#intro.out {
+  opacity: 0;
+  visibility: hidden;
+}
+#intro.out .bk {
+  transform: scale(1.25);
+  transition: transform 0.6s ease-in;
+}
+.bk {
+  --w: min(250px, 42vw);
+  --h: calc(var(--w) * 1.34);
+  perspective: 1700px;
+}
+.bk-in {
+  position: relative;
+  width: calc(var(--w) * 2);
+  height: var(--h);
+  transform-style: preserve-3d;
+  animation: bkslide 1.05s 0.15s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes bkslide {
+  from {
+    transform: translateX(calc(var(--w) * -0.5)) rotateX(14deg) scale(0.88);
+  }
+  to {
+    transform: rotateX(8deg);
+  }
+}
+/* le fondu se fait sur le conteneur : une opacité sur l'élément 3D l'aplatirait */
+.bk {
+  animation: bkfade 0.35s 0.1s both;
+}
+@keyframes bkfade {
+  from {
+    opacity: 0;
+  }
+}
+.bk-in::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -26px;
+  height: 26px;
+  background: radial-gradient(ellipse at center, #1d2b4f40, transparent 70%);
+  filter: blur(4px);
+}
+.bk-r,
+.bk-p,
+.bk-c {
+  position: absolute;
+  top: 0;
+  left: var(--w);
+  width: var(--w);
+  height: 100%;
+}
+.bk-r,
+.bk-p .f,
+.bk-p .b,
+.bk-c .b {
+  background: #fffdf5;
+  border-radius: 2px 10px 10px 2px;
+  box-shadow: inset 10px 0 18px -10px #1d2b4f40;
+  overflow: hidden;
+}
+.bk-p .b,
+.bk-c .b {
+  border-radius: 10px 2px 2px 10px;
+  box-shadow: inset -10px 0 18px -10px #1d2b4f40;
+}
+.bk-lines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 18%,
+      #f2a6a0 18%,
+      #f2a6a0 calc(18% + 1.5px),
+      transparent calc(18% + 1.5px)
+    ),
+    repeating-linear-gradient(180deg, transparent 0 15px, #b9d2ee 15px 16px);
+  opacity: 0.85;
+}
+.bk-r {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: #1d2b4f;
+  border: 1px solid #d7e6f6;
+  transform: translateZ(-1px);
+}
+.bk-r b,
+.bk-c b {
+  position: relative;
+  font:
+    400 calc(var(--w) * 0.12) / 1.05 'Patrick Hand',
+    'Comic Neue',
+    system-ui,
+    sans-serif;
+  padding: 0 12%;
+}
+.bk-r i,
+.bk-c i {
+  position: relative;
+  font:
+    800 calc(var(--w) * 0.065) Nunito,
+    system-ui,
+    sans-serif;
+  font-style: normal;
+  opacity: 0.8;
+}
+.bk-r svg {
+  position: relative;
+  width: 26%;
+  fill: #ffcf1a;
+  stroke: #1d2b4f;
+  stroke-width: 1.2;
+  animation: bkpulse 1.2s 1.6s ease-in-out both;
+}
+@keyframes bkpulse {
+  50% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+}
+.bk-p,
+.bk-c {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.bk-p .f,
+.bk-p .b,
+.bk-c .f,
+.bk-c .b {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.bk-p .b,
+.bk-c .b {
+  transform: rotateY(180deg);
+}
+.bk-p {
+  top: 1.5%;
+  height: 97%;
+  width: calc(var(--w) - 4px);
+  transform: translateZ(calc(var(--d) * 3px));
+  animation: bkflip 0.75s calc(0.75s + (5 - var(--d)) * 0.17s) cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+.bk-p .f {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bk-p em {
+  position: relative;
+  font:
+    400 calc(var(--w) * 0.11) 'Patrick Hand',
+    'Comic Neue',
+    system-ui,
+    sans-serif;
+  font-style: normal;
+  color: #1d2b4f;
+}
+.bk-p .f svg {
+  position: relative;
+  width: 64%;
+}
+@keyframes bkflip {
+  to {
+    transform: translateZ(calc((5 - var(--d)) * 3px + 2px)) rotateY(calc(-179deg + var(--d) * 0.2deg));
+  }
+}
+.bk-c {
+  transform: translateZ(16px);
+  animation: bkcover 0.95s 0.3s cubic-bezier(0.5, 0.05, 0.3, 1) both;
+}
+.bk-c .f {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: #1d2b4f;
+  background:
+    linear-gradient(90deg, #00000026 0 7%, transparent 7%),
+    radial-gradient(circle at 70% 20%, #ffffff55, transparent 55%), #ffcf1a;
+  border: 3px solid #1d2b4f;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 6px 8px 0 #1d2b4f;
+}
+.bk-c .f svg {
+  width: 30%;
+  fill: #1d2b4f;
+}
+.bk-c .b {
+  background: #f2e3a6;
+  border: 3px solid #1d2b4f;
+}
+@keyframes bkcover {
+  to {
+    transform: translateZ(1px) rotateY(-179.8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-in,
+  .bk-p,
+  .bk-c {
+    animation: none !important;
+  }
+}
+.cn-peek {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #e6a800;
+  background: var(--volt2);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.fb .fbpeek {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--volt2);
+  color: var(--ink);
+  font-weight: 700;
+}
+
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="bk"><div class="bk-in">
+<div class="bk-r"><div class="bk-lines"></div><b>Cahier de l'apprentissage</b><i>Électricien · CAP</i><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="bk-p" style="--d:4"><div class="f"><div class="bk-lines"></div><em>Les protections</em><svg viewBox="0 0 120 60"><path d="M6 30h22m20 0h66M28 22h20v16H28z" fill="none" stroke="#2457c5" stroke-width="3"/><path d="M60 14l-8 16h10l-6 16" fill="none" stroke="#e65100" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:3"><div class="f"><div class="bk-lines"></div><em>P = U × I</em><svg viewBox="0 0 120 60"><circle cx="60" cy="30" r="18" fill="#fff59d" stroke="#1d2b4f" stroke-width="3"/><path d="M47 17l26 26M73 17L47 43" stroke="#1d2b4f" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:2"><div class="f"><div class="bk-lines"></div><em>U = R × I</em><svg viewBox="0 0 120 60"><path d="M6 30h30l6-10 12 20 12-20 12 20 6-10h30" fill="none" stroke="#d23a3a" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:1"><div class="f"><div class="bk-lines"></div><em>Mes révisions</em><svg viewBox="0 0 120 60"><path d="M10 48c20-30 40 10 60-18s30-8 40-14" fill="none" stroke="#1f8a4c" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-c"><div class="f"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Cahier de l'apprentissage</b><i>Électricien</i></div><div class="b"></div></div>
+</div></div></div>
 <header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
@@ -26281,8 +26542,10 @@ function ascChrono(back) {
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (done || stop) return;
       done = true;
+      const pk = carnetPeeked();
+      carnetDone();
       fxAnswer($('#ex').closest('.card'), ok, false);
-      bump(ok, ok ? 1 : 0);
+      bump(ok, ok && !pk ? 1 : 0);
       if (ok) {
         n++;
         setTimeout(step, 350);
@@ -26361,8 +26624,10 @@ function ascRun(start, lives, back) {
       R[it.k](it, $('#ex'), (ok, extra) => {
         if (done) return;
         done = true;
+        const pk = carnetPeeked();
+        carnetDone();
         fxAnswer($('#ex').closest('.card'), ok);
-        bump(ok, ok ? 2 : 0);
+        bump(ok, ok && !pk ? 2 : 0);
         if (ok) {
           okRun++;
           i++;
@@ -27585,18 +27850,22 @@ function play(items, o) {
     R[it.k](it, $('#ex'), (ok, extra) => {
       if (answered) return;
       answered = true;
-      res[i] = ok;
+      // cours consulté avant de répondre : pas d'XP ni de progression (l'exercice reste à réussir seul)
+      const peek = carnetPeeked();
+      carnetDone();
+      res[i] = ok && !peek;
       const xp0 = S.xp;
-      rec(it, ok);
+      if (!peek) rec(it, ok);
       const gain = S.xp - xp0;
-      streak = ok ? streak + 1 : 0;
+      streak = peek ? streak : ok ? streak + 1 : 0;
       bestStreak = Math.max(bestStreak, streak);
       pc.classList.remove('enter');
       void pc.offsetWidth;
       pc.classList.add(ok ? 'good' : 'bad');
       const dot = $(`.pdots i:nth-child(${i + 1})`);
       if (dot) dot.className = ok ? 'ok pop' : 'ko pop';
-      if (ok) {
+      if (ok && peek) fxSound('tick');
+      else if (ok) {
         fxConfetti(pc, streak >= 3 ? 40 : 24);
         fxSound('ok');
         fxBuzz(25);
@@ -27611,10 +27880,10 @@ function play(items, o) {
         sk.innerHTML = streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : '';
       }
       $('#fb').innerHTML =
-        `<div class="fb ${ok ? 'ok' : 'ko'}"><span class="fbh">${ok ? '✓ ' + pick(BRAVO) : pick(OUPS)}</span>${explainHTML(it, ok, extra)}</div>`;
+        `<div class="fb ${ok ? 'ok' : 'ko'}"><span class="fbh">${ok ? (peek ? '✓ Juste, avec l’aide du cours' : '✓ ' + pick(BRAVO)) : pick(OUPS)}</span>${peek ? '<span class="ex fbpeek">📖 Cours consulté pendant l’exercice : pas d’XP ni de progression pour cette question. Réessaie-la plus tard sans le cours pour la valider.</span>' : ''}${explainHTML(it, ok, extra)}</div>`;
       const last = i + 1 >= items.length;
       $('#pn').innerHTML =
-        `<div class="pnbar ${ok ? 'ok' : 'ko'}"><span>${ok ? '✓ Juste' : '✗ À revoir'}</span><button class="btn y" id="nx">${last ? 'Voir mon score' : 'Suivant'} →</button></div>`;
+        `<div class="pnbar ${ok ? 'ok' : 'ko'}"><span>${ok ? (peek ? '📖 Juste avec le cours' : '✓ Juste') : '✗ À revoir'}</span><button class="btn y" id="nx">${last ? 'Voir mon score' : 'Suivant'} →</button></div>`;
       $('#pn').classList.add('on');
       $('#nx').onclick = next;
       $('#nx').focus({ preventScroll: true });
@@ -30404,9 +30673,11 @@ function runItems(ctx, title, items, end) {
     R[it.k](it, $('#ex'), (good, extra) => {
       if (done) return;
       done = true;
+      const pk = carnetPeeked();
+      carnetDone();
       fxAnswer($('#ex').closest('.card'), good);
       if (good) ok++;
-      bump(good, good ? 5 : 1);
+      bump(good, pk ? 0 : good ? 5 : 1);
       $('#fb').innerHTML =
         `<div class="fb ${good ? 'ok' : 'ko'}">${good ? pick(BRAVO) : pick(OUPS)}${explainHTML(it, good, extra)}</div><div class="acts"><button class="btn y" id="nx">Suivant →</button></div>`;
       $('#nx').onclick = () => {
@@ -48135,6 +48406,11 @@ function carnetSetCtx(it, el) {
   const m = cf && carnetMod(cf.m) ? cf.m : mid && carnetMod(mid) ? mid : null;
   CARNET_CTX = m ? { m, h: cf ? cf.h : null, el: el || null } : null;
 }
+// cours ouvert pendant un exercice pas encore répondu : la réponse ne comptera ni en XP ni en progression
+const carnetPeeked = () => !!(CARNET_CTX && CARNET_CTX.peek && !CARNET_CTX.scr);
+const carnetDone = () => {
+  if (CARNET_CTX && CARNET_CTX.el) CARNET_CTX.done = true;
+};
 // contexte d'un atelier : le carnet s'ouvrira sur ce chapitre (et cette partie), tant qu'on reste dans l'écran
 function carnetAtelier(m, h = null) {
   if (!carnetMod(m)) return;
@@ -48212,6 +48488,12 @@ function carnetOpen(opt = {}) {
   }
   const st = el._st;
   const cx = opt.m !== undefined ? (typeof opt.m === 'string' ? { m: opt.m, h: null } : opt.m) : carnetCtx();
+  // un exercice est à l'écran et pas encore répondu : le cours ouvert compte comme une aide
+  st.peek = false;
+  if (cx && cx.el && !cx.done) {
+    cx.peek = true;
+    st.peek = true;
+  }
   st.ctx = cx ? cx.m : null;
   st.ctxH = cx ? cx.h : null;
   st.whole = false;
@@ -48247,6 +48529,10 @@ function carnetRender() {
   const cm = st.ctx && carnetMod(st.ctx);
   const tsec = cm && !st.whole ? carnetSecOf(cm, st.ctxH) : null;
   body.innerHTML = `${
+    st.peek
+      ? `<div class="cn-peek">📖 Tu consultes le cours pendant l’exercice : c’est permis, mais ta réponse ne te rapportera <b>pas d’XP</b> et ne fera <b>pas avancer le chapitre</b>. Réussis-la plus tard sans le cours pour la valider.</div>`
+      : ''
+  }${
     cm
       ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>${
           tsec
@@ -48443,6 +48729,18 @@ function carnetNotes(body, st) {
 topbar();
 home();
 compteInit();
+// fin de l'animation d'ouverture (le livre) : au plus tôt 2 s après le début du chargement
+(() => {
+  const el = document.getElementById('intro');
+  if (!el) return;
+  const out = () => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 700);
+  };
+  el.onclick = out;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(out, Math.max(calm ? 0 : 150, (calm ? 300 : 2700) - performance.now()));
+})();
 // Mode hors ligne : seulement sur le site publié (GitHub Pages), pas dans un aperçu
 try {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname))
