@@ -7891,3 +7891,462 @@ label,
   font-weight: 800;
   color: var(--ink2);
 }
+
+/* bac à sable : étapes des expériences à cocher */
+.bac-steps {
+  list-style: none;
+  margin: 0 10px 10px !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 4px;
+}
+.bac-steps li {
+  margin: 0 !important;
+}
+.bst {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.bst:hover {
+  border-color: var(--line2);
+  background: var(--paper2);
+}
+.bst i {
+  font-style: normal;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+}
+.bst.on {
+  color: var(--ink2);
+}
+.bst.on span {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ok) 60%, transparent);
+}
+.bst.on i {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+  animation: okpop 0.35s;
+}
+.bac-prog {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--paper);
+  border: 1.5px solid var(--line2);
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.bac-prog.all {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Carnet : le cours et mes notes (45_carnet.js)
+   ========================================================================== */
+.carnet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.carnet[hidden] {
+  display: none;
+}
+.cn-bg {
+  position: absolute;
+  inset: 0;
+  background: #0d1b2a66;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.carnet.on .cn-bg {
+  opacity: 1;
+}
+.cn-in {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  box-shadow: -10px 0 30px #0003;
+  transform: translateX(104%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.carnet.on .cn-in {
+  transform: none;
+}
+@media (max-width: 600px) {
+  .cn-in {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 92dvh;
+    border-left: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 20px 20px 0 0;
+    transform: translateY(104%);
+  }
+}
+.cn-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 14px;
+  border-bottom: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.cn-h > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    400 24px 'Patrick Hand',
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.cn-h > b svg {
+  width: 22px;
+  height: 22px;
+}
+.cn-tabs {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.cn-tabs button {
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 2px solid var(--line2);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cn-tabs button[aria-selected='true'] {
+  background: var(--volt);
+  color: #1d2b4f;
+  border-color: #1d2b4f;
+}
+.cn-tabs i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: #1d2b4f;
+  color: #fff;
+  font-size: 11.5px;
+  margin-left: 2px;
+}
+.cn-x {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper);
+  flex: none;
+}
+.cn-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+.cn-ctx {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--k);
+  background: color-mix(in srgb, var(--k) 10%, var(--paper2));
+  font-weight: 600;
+  font-size: 14px;
+}
+.cn-ctx svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--k);
+}
+.cn-search {
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper2);
+}
+.cn-search svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ink2);
+  flex: none;
+}
+.cn-search input {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+.cn-hits {
+  margin: 0;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.cn-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cn-mod {
+  border: 2px solid var(--line2);
+  border-left: 6px solid var(--k);
+  border-radius: 12px;
+  background: var(--paper2);
+}
+.cn-mod.ctx {
+  border-color: var(--k);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--k) 30%, transparent);
+}
+.cn-mod > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.cn-mod > summary::-webkit-details-marker,
+.cn-sec > summary::-webkit-details-marker {
+  display: none;
+}
+.cn-mod > summary i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--k);
+  color: #fff;
+  flex: none;
+}
+.cn-mod > summary i svg {
+  width: 20px;
+  height: 20px;
+}
+.cn-mod > summary span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.cn-mod > summary b {
+  font-size: 15px;
+}
+.cn-mod > summary small {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.cn-secs {
+  padding: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cn-sec {
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line2);
+}
+.cn-sec > summary {
+  padding: 8px 10px 8px 30px;
+  position: relative;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 14px;
+  list-style: none;
+}
+.cn-sec > summary::before {
+  content: '▸';
+  position: absolute;
+  left: 11px;
+  color: var(--k);
+  transition: transform 0.15s;
+}
+.cn-sec[open] > summary::before {
+  transform: rotate(90deg);
+}
+.cn-sb {
+  padding: 0 10px 10px;
+}
+.cn-sb .cours {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 14.5px;
+}
+.cn-sb .cours h4 {
+  font-size: 18px;
+}
+.cn-sb .found {
+  background: var(--volt2);
+  box-shadow: inset 4px 0 0 var(--volt);
+  border-radius: 4px;
+}
+.cn-pin {
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--line2);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.cn-new {
+  align-self: stretch;
+}
+.cn-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cn-note {
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  border-top: 5px solid var(--k);
+  background: var(--paper2);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cn-note.fresh {
+  animation: okpop 0.4s;
+  border-color: var(--volt);
+}
+.cn-nt {
+  border: 0;
+  background: none;
+  font:
+    400 21px 'Patrick Hand',
+    system-ui,
+    sans-serif;
+  padding: 2px 0;
+  outline: none;
+  color: var(--ink);
+}
+.cn-nx {
+  border: 0;
+  border-radius: 8px;
+  resize: vertical;
+  font:
+    600 15px/1.5 Nunito,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  padding: 6px 8px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 21.5px, var(--line) 21.5px 22.5px), var(--paper);
+  outline: none;
+}
+.cn-nx:focus,
+.cn-nt:focus {
+  box-shadow: inset 0 -2px 0 var(--volt);
+}
+.cn-nf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cn-nf small {
+  flex: 1;
+  font-weight: 700;
+  color: var(--ink2);
+  font-size: 12px;
+}
+.cn-nf button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line2);
+  font-weight: 800;
+  font-size: 12.5px;
+}
+.cn-nf button svg {
+  width: 15px;
+  height: 15px;
+}
+.cn-del.sure {
+  border-color: var(--ko);
+  color: var(--ko);
+  background: var(--kobg);
+}
+.cn-empty {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--ink2);
+}
+.cn-empty svg {
+  width: 44px;
+  height: 44px;
+}
+.cn-empty b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin: 6px 0;
+}
+.cn-empty p {
+  font-weight: 600;
+  font-size: 14px;
+}
+.x.crs {
+  color: var(--c, var(--blue));
+}

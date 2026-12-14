@@ -1050,6 +1050,8 @@ R.hang = (it, h, done) => {
   const key = e => {
     if (!h.isConnected) return removeEventListener('keydown', key);
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tg = e.target;
+    if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
     const l = norm(e.key);
     if (l.length === 1 && e.key.length === 1) {
       e.preventDefault();

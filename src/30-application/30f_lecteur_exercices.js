@@ -160,6 +160,7 @@ function play(items, o) {
   const end = () => {
     clearInterval(timer);
     stopKeys();
+    CARNET_CTX = null;
     const ok = res.filter(Boolean).length,
       n = res.length || 1,
       pc = ok / n;
@@ -228,8 +229,11 @@ function play(items, o) {
     if (i >= items.length) return end();
     const it = items[i];
     const [kn, ki] = KINDS[it.k] || ['Exercice', 'bolt'];
+    // chapitre de l'exercice : le carnet s'ouvrira dessus (sans montrer la réponse)
+    const mid = (it.m && it.m.id) || it._m || null;
+    CARNET_CTX = mid && MODS.some(m => m.id === mid) ? mid : null;
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${sndBtn()}</div>
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de ce chapitre (sans la réponse)">${ic('book')}</button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
   <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
@@ -238,8 +242,11 @@ function play(items, o) {
     $('#quit').onclick = () => {
       clearInterval(timer);
       stopKeys();
+      CARNET_CTX = null;
       go(o.back || home);
     };
+    const cb = $('#crs');
+    if (cb) cb.onclick = () => carnetOpen({ m: CARNET_CTX, tab: 'cours' });
     const sndClick = () => {
       S.snd = !S.snd;
       save();
@@ -275,6 +282,8 @@ function play(items, o) {
     stopKeys();
     onKey = e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const cn = document.getElementById('carnet');
+      if (cn && !cn.hidden) return;
       const tg = e.target;
       if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
       if (answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {

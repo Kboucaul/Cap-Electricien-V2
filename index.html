@@ -7910,6 +7910,465 @@ label,
   color: var(--ink2);
 }
 
+/* bac à sable : étapes des expériences à cocher */
+.bac-steps {
+  list-style: none;
+  margin: 0 10px 10px !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 4px;
+}
+.bac-steps li {
+  margin: 0 !important;
+}
+.bst {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.bst:hover {
+  border-color: var(--line2);
+  background: var(--paper2);
+}
+.bst i {
+  font-style: normal;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+}
+.bst.on {
+  color: var(--ink2);
+}
+.bst.on span {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ok) 60%, transparent);
+}
+.bst.on i {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+  animation: okpop 0.35s;
+}
+.bac-prog {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--paper);
+  border: 1.5px solid var(--line2);
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.bac-prog.all {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Carnet : le cours et mes notes (45_carnet.js)
+   ========================================================================== */
+.carnet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.carnet[hidden] {
+  display: none;
+}
+.cn-bg {
+  position: absolute;
+  inset: 0;
+  background: #0d1b2a66;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.carnet.on .cn-bg {
+  opacity: 1;
+}
+.cn-in {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  box-shadow: -10px 0 30px #0003;
+  transform: translateX(104%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.carnet.on .cn-in {
+  transform: none;
+}
+@media (max-width: 600px) {
+  .cn-in {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 92dvh;
+    border-left: 0;
+    border-top: 3px solid var(--ink);
+    border-radius: 20px 20px 0 0;
+    transform: translateY(104%);
+  }
+}
+.cn-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 14px;
+  border-bottom: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.cn-h > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    400 24px 'Patrick Hand',
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.cn-h > b svg {
+  width: 22px;
+  height: 22px;
+}
+.cn-tabs {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.cn-tabs button {
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 2px solid var(--line2);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cn-tabs button[aria-selected='true'] {
+  background: var(--volt);
+  color: #1d2b4f;
+  border-color: #1d2b4f;
+}
+.cn-tabs i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: #1d2b4f;
+  color: #fff;
+  font-size: 11.5px;
+  margin-left: 2px;
+}
+.cn-x {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+  background: var(--paper);
+  flex: none;
+}
+.cn-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+.cn-ctx {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--k);
+  background: color-mix(in srgb, var(--k) 10%, var(--paper2));
+  font-weight: 600;
+  font-size: 14px;
+}
+.cn-ctx svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--k);
+}
+.cn-search {
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper2);
+}
+.cn-search svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ink2);
+  flex: none;
+}
+.cn-search input {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+.cn-hits {
+  margin: 0;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.cn-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cn-mod {
+  border: 2px solid var(--line2);
+  border-left: 6px solid var(--k);
+  border-radius: 12px;
+  background: var(--paper2);
+}
+.cn-mod.ctx {
+  border-color: var(--k);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--k) 30%, transparent);
+}
+.cn-mod > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.cn-mod > summary::-webkit-details-marker,
+.cn-sec > summary::-webkit-details-marker {
+  display: none;
+}
+.cn-mod > summary i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--k);
+  color: #fff;
+  flex: none;
+}
+.cn-mod > summary i svg {
+  width: 20px;
+  height: 20px;
+}
+.cn-mod > summary span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.cn-mod > summary b {
+  font-size: 15px;
+}
+.cn-mod > summary small {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.cn-secs {
+  padding: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cn-sec {
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line2);
+}
+.cn-sec > summary {
+  padding: 8px 10px 8px 30px;
+  position: relative;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 14px;
+  list-style: none;
+}
+.cn-sec > summary::before {
+  content: '▸';
+  position: absolute;
+  left: 11px;
+  color: var(--k);
+  transition: transform 0.15s;
+}
+.cn-sec[open] > summary::before {
+  transform: rotate(90deg);
+}
+.cn-sb {
+  padding: 0 10px 10px;
+}
+.cn-sb .cours {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 14.5px;
+}
+.cn-sb .cours h4 {
+  font-size: 18px;
+}
+.cn-sb .found {
+  background: var(--volt2);
+  box-shadow: inset 4px 0 0 var(--volt);
+  border-radius: 4px;
+}
+.cn-pin {
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--line2);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.cn-new {
+  align-self: stretch;
+}
+.cn-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cn-note {
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  border-top: 5px solid var(--k);
+  background: var(--paper2);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cn-note.fresh {
+  animation: okpop 0.4s;
+  border-color: var(--volt);
+}
+.cn-nt {
+  border: 0;
+  background: none;
+  font:
+    400 21px 'Patrick Hand',
+    system-ui,
+    sans-serif;
+  padding: 2px 0;
+  outline: none;
+  color: var(--ink);
+}
+.cn-nx {
+  border: 0;
+  border-radius: 8px;
+  resize: vertical;
+  font:
+    600 15px/1.5 Nunito,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  padding: 6px 8px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 21.5px, var(--line) 21.5px 22.5px), var(--paper);
+  outline: none;
+}
+.cn-nx:focus,
+.cn-nt:focus {
+  box-shadow: inset 0 -2px 0 var(--volt);
+}
+.cn-nf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cn-nf small {
+  flex: 1;
+  font-weight: 700;
+  color: var(--ink2);
+  font-size: 12px;
+}
+.cn-nf button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line2);
+  font-weight: 800;
+  font-size: 12.5px;
+}
+.cn-nf button svg {
+  width: 15px;
+  height: 15px;
+}
+.cn-del.sure {
+  border-color: var(--ko);
+  color: var(--ko);
+  background: var(--kobg);
+}
+.cn-empty {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--ink2);
+}
+.cn-empty svg {
+  width: 44px;
+  height: 44px;
+}
+.cn-empty b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin: 6px 0;
+}
+.cn-empty p {
+  font-weight: 600;
+  font-size: 14px;
+}
+.x.crs {
+  color: var(--c, var(--blue));
+}
+
 </style>
 </head>
 <body>
@@ -25666,10 +26125,11 @@ const level = () => {
 function topbar() {
   const [l, t] = level();
   $('#stats').innerHTML =
-    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
+    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span><button class="stat calcb" id="carb" aria-label="Carnet : le cours et mes notes" title="Carnet : le cours et mes notes">${ic('book')}</button><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
   const ab = $('#avb');
   if (ab) ab.onclick = () => go(() => avatarEditor(home));
   $('#calcb').onclick = () => calcOpen();
+  $('#carb').onclick = () => carnetOpen();
 }
 function toast(m) {
   const t = document.createElement('div');
@@ -26456,6 +26916,7 @@ function play(items, o) {
   const end = () => {
     clearInterval(timer);
     stopKeys();
+    CARNET_CTX = null;
     const ok = res.filter(Boolean).length,
       n = res.length || 1,
       pc = ok / n;
@@ -26524,8 +26985,11 @@ function play(items, o) {
     if (i >= items.length) return end();
     const it = items[i];
     const [kn, ki] = KINDS[it.k] || ['Exercice', 'bolt'];
+    // chapitre de l'exercice : le carnet s'ouvrira dessus (sans montrer la réponse)
+    const mid = (it.m && it.m.id) || it._m || null;
+    CARNET_CTX = mid && MODS.some(m => m.id === mid) ? mid : null;
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
-  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${sndBtn()}</div>
+  <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de ce chapitre (sans la réponse)">${ic('book')}</button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
   <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
@@ -26534,8 +26998,11 @@ function play(items, o) {
     $('#quit').onclick = () => {
       clearInterval(timer);
       stopKeys();
+      CARNET_CTX = null;
       go(o.back || home);
     };
+    const cb = $('#crs');
+    if (cb) cb.onclick = () => carnetOpen({ m: CARNET_CTX, tab: 'cours' });
     const sndClick = () => {
       S.snd = !S.snd;
       save();
@@ -26571,6 +27038,8 @@ function play(items, o) {
     stopKeys();
     onKey = e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const cn = document.getElementById('carnet');
+      if (cn && !cn.hidden) return;
       const tg = e.target;
       if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
       if (answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
@@ -27687,6 +28156,8 @@ R.hang = (it, h, done) => {
   const key = e => {
     if (!h.isConnected) return removeEventListener('keydown', key);
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tg = e.target;
+    if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
     const l = norm(e.key);
     if (l.length === 1 && e.key.length === 1) {
       e.preventDefault();
@@ -34396,6 +34867,7 @@ function bacOpen(B0, back, intro) {
       return `Fil ${bacFilN(c)} : relie ${ends.join(', ')}.`;
     });
   };
+  const stepsDone = {};
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
@@ -34404,10 +34876,11 @@ function bacOpen(B0, back, intro) {
     renderCoach();
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+    const dn = e ? stepsDone[e.id] || (stepsDone[e.id] = new Set()) : null;
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}${e ? ` <em class="bac-prog${dn.size === e.obs.length ? ' all' : ''}">${dn.size}/${e.obs.length}</em>` : ''}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
       goalOpen
         ? e
-          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
+          ? `<ol class="bac-steps">${e.obs.map((o, k) => `<li><button class="bst${dn.has(k) ? ' on' : ''}" data-o="${k}" aria-pressed="${dn.has(k)}"><i>${dn.has(k) ? '✓' : k + 1}</i><span>${esc(o)}</span></button></li>`).join('')}</ol>`
           : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
         : ''
     }`;
@@ -34416,6 +34889,22 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
+    // étapes à cocher : on suit sa progression dans l'expérience
+    $$('#bgoal [data-o]').forEach(
+      b =>
+        (b.onclick = () => {
+          const k = +b.dataset.o;
+          dn.has(k) ? dn.delete(k) : dn.add(k);
+          if (dn.has(k)) fxSound('tick');
+          if (dn.size === e.obs.length) {
+            fxConfetti(stage, 50);
+            fxSound('win');
+            fxBuzz(30);
+            toast('Expérience terminée, bravo !');
+          }
+          renderGoal();
+        })
+    );
     const ck = $('#bchk');
     if (ck) ck.onclick = runCheck;
   };
@@ -34573,6 +35062,11 @@ function bacOpen(B0, back, intro) {
           : '<ul class="bac-res"><li class="ok">Tous les essais passent : montage conforme et fonctionnel.</li></ul>'
       }`
     );
+    if (!errs.length) {
+      fxConfetti(stage, 60);
+      fxSound('win');
+      fxBuzz(30);
+    } else fxSound('ko');
   };
   const renderSub = () => {
     $$('#btl [data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === tool));
@@ -46676,6 +47170,258 @@ function compteInit() {
     }
   });
   addEventListener('online', () => compteLinked() && compteSync());
+}
+
+// ─── src/60-outils/45_carnet.js ───
+/**
+ * Carnet : tout le cours et mes notes, à portée de main partout
+ *
+ * S'ouvre depuis la barre du haut (comme la calculatrice) dans un volet latéral, sans quitter la page.
+ *  - Onglet Cours : tous les chapitres, partie par partie, avec une recherche.
+ *    Pendant un exercice, le carnet s'ouvre sur le chapitre de l'exercice, parties repliées :
+ *    il guide vers le bon endroit sans montrer la réponse.
+ *  - Onglet Mes notes : des notes libres, enregistrées au fil de la frappe (S.notes),
+ *    rattachées au chapitre en cours ; une partie du cours peut être épinglée dans une note.
+ */
+
+// chapitre de l'exercice affiché (posé par le lecteur d'exercices, effacé en sortant)
+let CARNET_CTX = null;
+const carnetMod = id => MODS.find(m => m.id === id);
+const carnetMods = () => [
+  ...ORDER.map(carnetMod).filter(Boolean),
+  ...MODS.filter(m => !ORDER.includes(m.id))
+];
+// parties de premier niveau d'un chapitre (# Titre … jusqu'au titre suivant)
+function carnetSecs(m) {
+  const out = [];
+  let cur = null;
+  for (const ln of m.cours.split('\n')) {
+    const t = ln.trim();
+    if (/^# /.test(t)) out.push((cur = { h: crH(t), md: [ln] }));
+    else if (cur) cur.md.push(ln);
+  }
+  return out.map(s => ({ h: s.h, md: s.md.join('\n') }));
+}
+const carnetN = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let carnetSaveT = 0;
+const carnetSave = () => {
+  clearTimeout(carnetSaveT);
+  carnetSaveT = setTimeout(save, 400);
+};
+
+function carnetOpen(opt = {}) {
+  if (!Array.isArray(S.notes)) S.notes = [];
+  let el = document.getElementById('carnet');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'carnet';
+    el.className = 'carnet';
+    el.hidden = true;
+    el.innerHTML = `<div class="cn-bg"></div><aside class="cn-in" role="dialog" aria-label="Carnet : cours et notes"><div class="cn-h"><b>${ic('book')} Carnet</b><div class="cn-tabs" role="tablist"><button data-tab="cours" role="tab">Le cours</button><button data-tab="notes" role="tab">Mes notes</button></div><button class="cn-x" aria-label="Fermer le carnet">${ic('x')}</button></div><div class="cn-body"></div></aside>`;
+    document.body.append(el);
+    el.querySelector('.cn-bg').onclick = carnetClose;
+    el.querySelector('.cn-x').onclick = carnetClose;
+    el.querySelectorAll('[data-tab]').forEach(
+      b =>
+        (b.onclick = () => {
+          el._st.tab = b.dataset.tab;
+          carnetRender();
+        })
+    );
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !el.hidden) carnetClose();
+    });
+    el._st = { tab: 'cours', q: '', open: null, ctx: null, focus: null };
+  }
+  const st = el._st;
+  st.ctx = opt.m !== undefined ? opt.m : CARNET_CTX;
+  if (st.ctx) st.open = st.ctx;
+  if (opt.tab) st.tab = opt.tab;
+  else if (st.ctx) st.tab = 'cours';
+  st.scrollTo = null;
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('on'));
+  carnetRender();
+}
+function carnetClose() {
+  const el = document.getElementById('carnet');
+  if (!el) return;
+  el.classList.remove('on');
+  setTimeout(() => {
+    if (!el.classList.contains('on')) el.hidden = true;
+  }, 260);
+}
+function carnetRender() {
+  const el = document.getElementById('carnet'),
+    st = el._st,
+    body = el.querySelector('.cn-body');
+  el.querySelectorAll('[data-tab]').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.tab === st.tab);
+    if (b.dataset.tab === 'notes')
+      b.innerHTML = `Mes notes${S.notes.length ? ` <i>${S.notes.length}</i>` : ''}`;
+  });
+  if (st.tab === 'notes') return carnetNotes(body, st);
+  const cm = st.ctx && carnetMod(st.ctx);
+  body.innerHTML = `${
+    cm
+      ? `<div class="cn-ctx" style="--k:${cm.col}">${ic('target')}<span>Ton exercice porte sur le chapitre <b>${esc(cm.t)}</b>. Ouvre la partie qui te semble utile : la réponse est quelque part dedans 😉</span></div>`
+      : ''
+  }<div class="cn-search">${ic('search')}<input type="search" placeholder="Chercher dans tout le cours : disjoncteur, 2,5 mm², IP44…" value="${esc(st.q)}" aria-label="Chercher dans le cours"></div><div class="cn-mods"></div>`;
+  const list = body.querySelector('.cn-mods');
+  const inp = body.querySelector('input');
+  const draw = () => {
+    const q = carnetN(st.q.trim());
+    // le chapitre de l'exercice passe en tête de liste
+    const mods = carnetMods().sort((a, b) => (!q && st.ctx ? (b.id === st.ctx) - (a.id === st.ctx) : 0));
+    let html = '',
+      hits = 0;
+    for (const m of mods) {
+      const secs = carnetSecs(m);
+      const match = q ? secs.filter(s => carnetN(s.md).includes(q)) : secs;
+      if (q && !match.length) continue;
+      hits += q ? match.length : 0;
+      const open = q ? true : st.open === m.id;
+      html += `<details class="cn-mod${st.ctx === m.id ? ' ctx' : ''}" data-m="${m.id}" style="--k:${m.col}"${open ? ' open' : ''}><summary><i>${ic(m.ic || 'book')}</i><span><b>${esc(m.t)}</b><small>${q ? `${match.length} partie${match.length > 1 ? 's' : ''} trouvée${match.length > 1 ? 's' : ''}` : `${secs.length} partie${secs.length > 1 ? 's' : ''}${m.ep ? ' · ' + esc(m.ep) : ''}`}</small></span></summary><div class="cn-secs">${match
+        .map(
+          s =>
+            `<details class="cn-sec" data-h="${esc(s.h)}"><summary>${esc(s.h)}</summary><div class="cn-sb"></div></details>`
+        )
+        .join('')}</div></details>`;
+    }
+    list.innerHTML =
+      (q
+        ? `<p class="cn-hits">${hits ? `${hits} partie${hits > 1 ? 's' : ''} du cours contien${hits > 1 ? 'nent' : 't'} « ${esc(st.q.trim())} ».` : `Rien trouvé pour « ${esc(st.q.trim())} ».`}</p>`
+        : '') + html;
+    // ouverture d'un chapitre : un seul à la fois
+    list.querySelectorAll('.cn-mod').forEach(d =>
+      d.addEventListener('toggle', () => {
+        if (d.open && !q) {
+          st.open = d.dataset.m;
+          list.querySelectorAll('.cn-mod[open]').forEach(o => o !== d && (o.open = false));
+        }
+      })
+    );
+    // une partie n'est mise en page qu'à son ouverture (le cours complet est long)
+    list.querySelectorAll('.cn-sec').forEach(d =>
+      d.addEventListener('toggle', () => {
+        if (!d.open) return;
+        const sb = d.querySelector('.cn-sb');
+        if (sb.dataset.done) return;
+        sb.dataset.done = 1;
+        const m = carnetMod(d.closest('.cn-mod').dataset.m);
+        const s = carnetSecs(m).find(x => x.h === d.dataset.h);
+        sb.innerHTML = `<article class="cours" style="--c:${m.col}">${md(s.md.replace(/^\s*# .*$/m, ''))}</article><button class="cn-pin" data-m="${m.id}" data-h="${esc(s.h)}">📌 Prendre une note sur cette partie</button>`;
+        if (q) {
+          const words = st.q.trim();
+          sb.querySelectorAll('p,li,td,.key,.warn,.fx').forEach(x => {
+            if (carnetN(x.textContent).includes(q)) x.classList.add('found');
+          });
+          const f = sb.querySelector('.found');
+          if (f && words) setTimeout(() => f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60);
+        }
+        sb.querySelector('.cn-pin').onclick = () => {
+          carnetNewNote({ t: s.h, m: m.id });
+        };
+      })
+    );
+  };
+  draw();
+  let tq = 0;
+  inp.oninput = () => {
+    st.q = inp.value;
+    clearTimeout(tq);
+    tq = setTimeout(draw, 160);
+  };
+  if (st.scrollTo) {
+    const d = list.querySelector(`.cn-mod[data-m="${st.scrollTo}"]`);
+    st.scrollTo = null;
+    if (d) setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'smooth' }), 120);
+  }
+}
+function carnetNewNote(o = {}) {
+  const el = document.getElementById('carnet'),
+    st = el._st;
+  const n = { id: Date.now().toString(36), t: o.t || '', x: '', m: o.m || st.ctx || null, d: Date.now() };
+  S.notes.unshift(n);
+  save();
+  st.tab = 'notes';
+  st.focus = n.id;
+  carnetRender();
+}
+function carnetNotes(body, st) {
+  const cm = st.ctx && carnetMod(st.ctx);
+  const notes = [...S.notes].sort((a, b) => (b.m === st.ctx) - (a.m === st.ctx) || b.d - a.d);
+  const when = t => {
+    const d = new Date(t);
+    return today(d) === today()
+      ? 'aujourd’hui ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  };
+  body.innerHTML = `<button class="btn y cn-new">＋ Nouvelle note${cm ? ` sur « ${esc(cm.t)} »` : ''}</button>
+  ${
+    notes.length
+      ? `<div class="cn-notes">${notes
+          .map(n => {
+            const m = n.m && carnetMod(n.m);
+            return `<div class="cn-note" data-id="${n.id}" style="--k:${m ? m.col : 'var(--line2)'}"><input class="cn-nt" value="${esc(n.t)}" placeholder="Titre de la note" aria-label="Titre"><textarea class="cn-nx" rows="${Math.min(12, Math.max(3, (n.x.match(/\n/g) || []).length + 2))}" placeholder="Écris ici : une formule, un piège, une astuce de ton formateur…" aria-label="Texte de la note">${esc(n.x)}</textarea><div class="cn-nf"><small>${m ? `${esc(m.t)} · ` : ''}${when(n.d)}</small>${m ? `<button class="cn-go" data-m="${m.id}">${ic('book')} Le cours</button>` : ''}<button class="cn-del">Supprimer</button></div></div>`;
+          })
+          .join('')}</div>`
+      : `<div class="cn-empty">${ic('book')}<b>Ton carnet est vide.</b><p>Note ici ce que tu veux retenir : les formules, les pièges, les astuces de ton formateur. Dans le cours, le bouton 📌 crée une note sur la partie que tu lis.</p></div>`
+  }`;
+  body.querySelector('.cn-new').onclick = () => carnetNewNote({});
+  body.querySelectorAll('.cn-note').forEach(c => {
+    const n = S.notes.find(x => x.id === c.dataset.id);
+    const t = c.querySelector('.cn-nt'),
+      x = c.querySelector('.cn-nx');
+    t.oninput = () => {
+      n.t = t.value;
+      n.d = Date.now();
+      carnetSave();
+    };
+    x.oninput = () => {
+      n.x = x.value;
+      n.d = Date.now();
+      x.rows = Math.min(12, Math.max(3, (x.value.match(/\n/g) || []).length + 2));
+      carnetSave();
+    };
+    const del = c.querySelector('.cn-del');
+    del.onclick = () => {
+      if (!del.classList.contains('sure')) {
+        del.classList.add('sure');
+        del.textContent = 'Sûr ? Touche encore';
+        setTimeout(() => {
+          if (del.isConnected) {
+            del.classList.remove('sure');
+            del.textContent = 'Supprimer';
+          }
+        }, 3000);
+        return;
+      }
+      S.notes = S.notes.filter(z => z !== n);
+      save();
+      carnetRender();
+    };
+    const gm = c.querySelector('.cn-go');
+    if (gm)
+      gm.onclick = () => {
+        st.tab = 'cours';
+        st.open = gm.dataset.m;
+        st.scrollTo = gm.dataset.m;
+        carnetRender();
+      };
+  });
+  if (st.focus) {
+    const c = body.querySelector(`.cn-note[data-id="${st.focus}"]`);
+    st.focus = null;
+    if (c) {
+      c.classList.add('fresh');
+      const f = c.querySelector(c.querySelector('.cn-nt').value ? '.cn-nx' : '.cn-nt');
+      setTimeout(() => {
+        c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        f.focus({ preventScroll: true });
+      }, 60);
+    }
+  }
 }
 
 // ─── src/99-demarrage/99_boot.js ───

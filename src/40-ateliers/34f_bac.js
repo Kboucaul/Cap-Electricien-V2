@@ -522,6 +522,7 @@ function bacOpen(B0, back, intro) {
       return `Fil ${bacFilN(c)} : relie ${ends.join(', ')}.`;
     });
   };
+  const stepsDone = {};
   const renderGoal = () => {
     const e = B.exp && BAC_EXP.find(x => x.id === B.exp),
       C = B.cir && CIRCUITS[B.cir];
@@ -530,10 +531,11 @@ function bacOpen(B0, back, intro) {
     renderCoach();
     if (!e && !C) return (g.hidden = true);
     g.hidden = false;
-    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
+    const dn = e ? stepsDone[e.id] || (stepsDone[e.id] = new Set()) : null;
+    g.innerHTML = `<button class="bac-gh" id="bgt"><b>${esc(e ? e.t : C.t)}${e ? ` <em class="bac-prog${dn.size === e.obs.length ? ' all' : ''}">${dn.size}/${e.obs.length}</em>` : ''}</b><small>${esc(e ? e.d : C.but)}</small><span>${goalOpen ? '▴' : '▾'}</span></button>${
       goalOpen
         ? e
-          ? `<ol>${e.obs.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`
+          ? `<ol class="bac-steps">${e.obs.map((o, k) => `<li><button class="bst${dn.has(k) ? ' on' : ''}" data-o="${k}" aria-pressed="${dn.has(k)}"><i>${dn.has(k) ? '✓' : k + 1}</i><span>${esc(o)}</span></button></li>`).join('')}</ol>`
           : `<div class="bac-gb"><button class="btn" id="bchk">Vérifier avec les essais de l'atelier</button></div>`
         : ''
     }`;
@@ -542,6 +544,22 @@ function bacOpen(B0, back, intro) {
       renderGoal();
       fit();
     };
+    // étapes à cocher : on suit sa progression dans l'expérience
+    $$('#bgoal [data-o]').forEach(
+      b =>
+        (b.onclick = () => {
+          const k = +b.dataset.o;
+          dn.has(k) ? dn.delete(k) : dn.add(k);
+          if (dn.has(k)) fxSound('tick');
+          if (dn.size === e.obs.length) {
+            fxConfetti(stage, 50);
+            fxSound('win');
+            fxBuzz(30);
+            toast('Expérience terminée, bravo !');
+          }
+          renderGoal();
+        })
+    );
     const ck = $('#bchk');
     if (ck) ck.onclick = runCheck;
   };
@@ -699,6 +717,11 @@ function bacOpen(B0, back, intro) {
           : '<ul class="bac-res"><li class="ok">Tous les essais passent : montage conforme et fonctionnel.</li></ul>'
       }`
     );
+    if (!errs.length) {
+      fxConfetti(stage, 60);
+      fxSound('win');
+      fxBuzz(30);
+    } else fxSound('ko');
   };
   const renderSub = () => {
     $$('#btl [data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === tool));

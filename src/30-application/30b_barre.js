@@ -7,10 +7,11 @@
 function topbar() {
   const [l, t] = level();
   $('#stats').innerHTML =
-    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
+    `<button class="stat avmini" id="avb" aria-label="Ma photo">${avatarSvg(null, 34)}</button><span class="stat" title="Série de jours">${ic('flame')} ${S.streak || 0} j</span><span class="stat" title="${t}">${ic('bolt')} ${S.xp} XP</span><span class="stat lv" title="Niveau">Niv. ${l}</span><button class="stat calcb" id="carb" aria-label="Carnet : le cours et mes notes" title="Carnet : le cours et mes notes">${ic('book')}</button><button class="stat calcb" id="calcb" aria-label="Calculatrice" title="Calculatrice">${ic('calc')}</button>`;
   const ab = $('#avb');
   if (ab) ab.onclick = () => go(() => avatarEditor(home));
   $('#calcb').onclick = () => calcOpen();
+  $('#carb').onclick = () => carnetOpen();
 }
 function toast(m) {
   const t = document.createElement('div');
