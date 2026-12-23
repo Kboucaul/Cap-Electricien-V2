@@ -117,6 +117,10 @@ Après un changement de version : nouveau nom de fichier dans `lib/`, dans `L3_L
 - `60_expert_banque.js` : 12 domaines (`XPB`), études de cas (`XPC`), calculs générés (`XPG`). Suivi séparé (`x:…` dans
   `S.items`) : la jauge des modules ne bouge pas. Dans un QCM, garder des réponses de longueur voisine.
 - `61_gestes.js` : modes opératoires (`GST`), passeport (`PASS`), atelier RJ45.
+- `68_examen.js` : onglet **Examen** (CAP blanc complet, écrits, jour J, résultats).
+- `64_annales.js` : 100 sujets numérotés (`AN_N`). Les premiers sont rédigés dans `66_epreuves.js`, les suivants composés par
+  tirage reproductible (`anSujet(k, n)`). Attention : modifier les listes change les sujets composés.
+- `63_jury.js` : questions du jury (`JQ`), réponse modèle et points attendus ; `juryOral()` simule l'oral.
 - `66_epreuves.js` : sujets `EP1`, `EP2`, `EP3`, notés par compétence (CO1 à CO9). Les parties pratiques réutilisent les
   ateliers : `bench(…, { exam })`, `consPlay(…, exam)`, `msvView(…, exam)` rendent une note entre 0 et 1.
 - Résultats dans `S.xp2`.

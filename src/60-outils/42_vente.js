@@ -23,7 +23,16 @@ const FREE = {
 // Ateliers fermés en découverte : id du bouton d'accueil → nom affiché
 const PRO_TOOLS = {
   't-lab': 'le labo 3D',
-  't-ep': 'les épreuves pratiques',
+  'x-full': 'le CAP blanc complet',
+  'x-ep1': 'les épreuves pratiques',
+  'x-ep2': 'les épreuves pratiques',
+  'x-ep3': 'les épreuves pratiques',
+  'x-pro': "l'examen blanc",
+  'x-w-pse': 'les écrits blancs',
+  'x-w-mat': 'les écrits blancs',
+  'x-w-gen': 'les écrits blancs',
+  'x-w-tec': 'les écrits blancs',
+  't-jury': 'les questions du jury',
   't-xp': 'le niveau Expert',
   't-gest': 'les gestes du métier',
   't-bac': 'le bac à sable',
@@ -92,7 +101,7 @@ function proScreen(back = home, what = '') {
   <li>Les ${nDiag} pannes du Diagnostic express, du niveau Facile à Expert</li>
   <li>Les 400 niveaux de Bulles de mots</li>
   <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
-  <li>Les épreuves pratiques EP1, EP2, EP3, le niveau Expert et les gestes du métier</li>
+  <li>L'espace Examen : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
   <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -142,7 +151,6 @@ function proDecorateHome() {
   const pb = $('#pband');
   if (pb) pb.onclick = () => go(() => proScreen(home));
   for (const id in PRO_TOOLS) lockBtn($('#' + id), PRO_TOOLS[id]);
-  lockBtn($('#exam'), "l'examen blanc");
   const free = ORDER.slice(0, FREE.modules);
   $$('[data-m]').forEach(b => {
     if (!free.includes(b.dataset.m)) lockBtn(b, 'ce module');
@@ -165,7 +173,11 @@ if (VENTE) {
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
   gate('labHome', 'le labo 3D');
-  gate('epHome', 'les épreuves pratiques');
+  gate('epSujet', 'les épreuves pratiques');
+  gate('epCopie', 'les épreuves pratiques');
+  gate('capBlanc', 'le CAP blanc complet');
+  gate('ecrit', 'les écrits blancs');
+  gate('juryHome', 'les questions du jury');
   gate('expertHome', 'le niveau Expert');
   gate('gestesHome', 'les gestes du métier');
   gate('consHome', "l'atelier consignation");

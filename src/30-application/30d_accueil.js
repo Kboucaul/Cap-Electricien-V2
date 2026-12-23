@@ -75,11 +75,12 @@ function home() {
   <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
   ${titreCard()}
   <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
-  <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Examen blanc</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
+  <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Mon examen</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
   ${S.resume && S.resume.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.resume.n)}</b></span></button>` : ''}
  </section>
  <div class="htabs">${[
-   ['prep', 'book', 'Préparation CAP'],
+   ['prep', 'book', 'Prépa CAP'],
+   ['exam', 'exam', 'Examen'],
    ['brain', 'bolt', 'Prise de tension'],
    ['work', 'wrench', 'Ateliers'],
    ['games', 'cw', 'Exercices'],
@@ -90,6 +91,7 @@ function home() {
        `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`
    )
    .join('')}</div>
+ ${tab === 'exam' ? examTabHtml() : ''}
  ${
    tab === 'brain'
      ? (() => {
@@ -148,9 +150,8 @@ function home() {
  }
  ${
    tab === 'prep'
-     ? `<h2 class="sec">Viser l'excellence <small>examen pratique, expertise, gestes</small></h2>
+     ? `<h2 class="sec">Devenir expert <small>terrain, études de cas, gestes</small></h2>
  <div class="tools">
-  <button class="tool ep-t" id="t-ep">${ic('exam')}<span>Épreuves pratiques EP1 · EP2 · EP3<small>un sujet, un chrono, une note sur 20 par compétence${xS().hist.length ? ' · ' + xS().hist.length + ' passée' + (xS().hist.length > 1 ? 's' : '') : ''}</small></span></button>
   <button class="tool" id="t-xp">${ic('trophy')}<span>Niveau Expert<small>${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés</small></span></button>
   <button class="tool" id="t-gest">${ic('wrench')}<span>Gestes du métier<small>${GST.length} modes opératoires, atelier RJ45, passeport</small></span></button>
  </div>
@@ -182,18 +183,6 @@ function home() {
      }</span></div>`
  ).join('')}</div>
  <p style="color:var(--ink2);font-size:14px;margin-top:8px">Rythme conseillé : 20 à 30 minutes par jour, 5 jours sur 7. Lis le cours d'un module, puis joue jusqu'à 3 étoiles. La page du jour te fait revoir automatiquement ce que tu oublies.</p>
- <h2 class="sec">L'examen en bref</h2>
- <div class="note">
-  <div class="scroll"><table><thead><tr><th>Épreuve</th><th>Coef.</th><th>En candidat libre (ponctuel)</th></tr></thead><tbody>
-  <tr><td><b>EP1</b> Réalisation d'une installation (dont PSE)</td><td>7 (dont 1 PSE)</td><td>écrit et pratique, 9 h dont 1 h de PSE</td></tr>
-  <tr><td><b>EP2</b> Mise en service d'une installation</td><td>4</td><td>pratique, 2 h</td></tr>
-  <tr><td><b>EP3</b> Maintenance d'une installation</td><td>2</td><td>pratique, 2 h</td></tr>
-  <tr><td>Français, histoire-géographie, EMC</td><td>3</td><td>écrit et oral</td></tr>
-  <tr><td>Mathématiques - physique-chimie</td><td>2</td><td>écrit</td></tr>
-  <tr><td>EPS · Langue vivante</td><td>1 · 1</td><td>selon ta situation</td></tr>
-  </tbody></table></div>
-  <p style="margin:10px 0 0">Pour avoir le CAP : au moins <b>10/20 de moyenne générale</b> et <b>10/20 de moyenne aux épreuves professionnelles</b>. Si tu as déjà un diplôme (CAP, BEP, bac…), tu peux être dispensé des matières générales : vérifie-le au moment de ton inscription. Les modalités exactes figurent sur ta convocation.</p>
- </div>
  `
      : ''
  }
@@ -262,7 +251,11 @@ function home() {
   $('#daily').onclick = () => go(daily);
   $('#xpress').onclick = () => express(home);
   $('#titc').onclick = titresOpen;
-  $('#exam').onclick = () => go(examIntro);
+  $('#exam').onclick = () => {
+    examTab();
+    scrollTo(0, $('.htabs').offsetTop - 66);
+  };
+  if (tab === 'exam') examTabBind(on);
   $('#flash').onclick = () => go(() => flashView());
   on('#t-wire', () => go(wireList));
   on('#t-bac', () => go(() => bacHome(home)));
@@ -275,7 +268,6 @@ function home() {
   on('#t-brain', () => go(brainHome));
   on('#t-zen', () => go(zen));
   on('#t-yt', () => go(lecteur));
-  on('#t-ep', () => go(() => epHome(home)));
   on('#t-xp', () => go(() => expertHome(home)));
   on('#t-gest', () => go(() => gestesHome(home)));
   on('#t-lab', () => go(() => labHome(home)));

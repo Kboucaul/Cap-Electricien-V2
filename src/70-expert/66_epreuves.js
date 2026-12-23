@@ -701,6 +701,36 @@ const EP3 = [
 ];
 
 let EPC = null; // copie en cours
+/** Partie orale : une question par thème demandé, sans doublon. */
+const epOral = (P, th) => {
+  const L = [];
+  th.forEach(t => L.push(pick(JQ.filter(x => x.th === t && !L.includes(x)))));
+  go(() => juryOral(L, epCopie, n => epNote(P, n)));
+};
+/** Garde la copie en cours : les sujets sont reproductibles, il suffit du numéro, des notes et de l'heure de fin. */
+const epSave = () => {
+  xS().cur = EPC
+    ? { k: EPC.k, num: EPC.sj.no, end: EPC.end, full: EPC.full, s: EPC.parts.map(p => p.s) }
+    : null;
+  save();
+};
+function epRestore() {
+  const c = xS().cur;
+  if (EPC || !c) return;
+  if (c.end <= Date.now()) return (xS().cur = null);
+  const sj = anSujet(c.k, c.num);
+  EPC = { k: c.k, sj, end: c.end, full: c.full, parts: epBuild(c.k, sj) };
+  EPC.parts.forEach((p, i) => (p.s = c.s[i] == null ? null : c.s[i]));
+}
+/** Démarre le sujet n° num ; full : épreuve d'un CAP blanc complet. */
+function epStart(k, num, full) {
+  const sj = anSujet(k, num),
+    r = EPR[xS().ry || 'n'][1];
+  EPC = { k, sj, full: !!full, end: Date.now() + Math.round(EPD[k].min * r) * 60e3, parts: epBuild(k, sj) };
+  epSave();
+  go(epCopie);
+}
+const EPR = { t: ['Tranquille', 1.6], n: ['Normal', 1], s: ['Serré', 0.7] };
 const epLeft = () => Math.max(0, Math.round((EPC.end - Date.now()) / 1000));
 const epPlay = (P, items) =>
   go(() =>
@@ -713,8 +743,9 @@ const epPlay = (P, items) =>
   );
 /** Range la note (0 à 1) d'une partie et revient à la copie. */
 function epNote(P, n) {
-  if (!EPC) return go(epHome);
+  if (!EPC) return go(examTab);
   if (epLeft() > 0 && P.s == null) P.s = n;
+  epSave();
   go(epCopie);
 }
 function epBuild(k, sj) {
@@ -722,6 +753,7 @@ function epBuild(k, sj) {
     L = [];
   const add = (n, co, w, d, run) => L.push({ n, co, w, d, run, s: null });
   if (k === 'ep1') {
+    const ind = sj.wire.some(w => CIRCUITS[w].cat === 'Industrie' || CIRCUITS[w].cat === 'Moteurs');
     add('Étude du dossier', 'CO1', 3, `${sj.ex.length} questions sur le chantier et ses risques`, P =>
       epPlay(P, cl(sj.ex))
     );
@@ -729,14 +761,21 @@ function epBuild(k, sj) {
       go(() => epMat(P, sj))
     );
     sj.wire.forEach((w, i) =>
-      add(`Câblage ${i + 1} : ${CIRCUITS[w].t}`, 'CO3', 4, 'Sur le banc, puis autocontrôle', P =>
-        go(() => bench(w, epCopie, { exam: n => epNote(P, n) }))
+      add(
+        `Câblage ${i + 1} : ${CIRCUITS[w].t}`,
+        'CO3',
+        8 / sj.wire.length,
+        'Sur le banc, puis autocontrôle',
+        P => go(() => bench(w, epCopie, { exam: n => epNote(P, n) }))
       )
     );
     add('Tableau : sections et calibres', 'CO3', 3, `${sj.circ.length} circuits à définir`, P =>
       go(() => epTab(P, sj))
     );
-    add('Compte rendu à la hiérarchie', 'CO8', 3, 'Informer vite et bien', P => epPlay(P, cl(pick(EP_CR))));
+    add('Compte rendu à la hiérarchie', 'CO8', 2, 'Informer vite et bien', P => epPlay(P, cl(pick(EP_CR))));
+    add('Explications au jury', 'CO8', 2, '3 questions à l’oral sur ton travail', P =>
+      epOral(P, ['dem', ind ? 'mot' : 'nor', pick(['pro', 'sec', 'env'])])
+    );
     add('Partie écrite de PSE', 'PSE', 0, '8 questions de prévention, santé, environnement', P =>
       epPlay(
         P,
@@ -751,8 +790,13 @@ function epBuild(k, sj) {
       go(() => msvView(epCopie, n => epNote(P, n)))
     );
     add('Réglages et essais', 'CO5', 5, sj.not, P => epPlay(P, cl(sj.reg)));
-    add('Levée des réserves', 'CO5', 3, '3 réserves au procès-verbal', P => epPlay(P, cl(sj.res)));
+    add('Levée des réserves', 'CO5', 3, `${sj.res.length} réserves au procès-verbal`, P =>
+      epPlay(P, cl(sj.res))
+    );
     add('Outils numériques', 'CO7', 4, 'Notice, application, données du client', P => epPlay(P, cl(sj.num)));
+    add('Explications au jury', 'CO5', 2, '3 questions sur tes mesures et réglages', P =>
+      epOral(P, ['mes', 'mes', 'pro'])
+    );
   } else {
     const cid = pick(sj.pan),
       F = platineFaults(cid),
@@ -767,7 +811,12 @@ function epBuild(k, sj) {
     );
     add('Choix de la pièce et remplacement', 'CO6', 4, sj.dev, P => epPlay(P, cl(sj.ex)));
     add('Carnet de maintenance', 'CO6', 2, 'Remplis la fiche', P => go(() => epCarnet(P, sj)));
-    add('Explication au client', 'CO9', 5, '3 situations de dialogue', P => epPlay(P, cl(sj.cli)));
+    add('Explication au client', 'CO9', 5, `${sj.cli.length} situations de dialogue`, P =>
+      epPlay(P, cl(sj.cli))
+    );
+    add('Explications à l’oral', 'CO9', 2, '3 questions du client et du jury', P =>
+      epOral(P, ['cli', 'dep', 'sec'])
+    );
   }
   return L;
 }
@@ -789,65 +838,48 @@ function epScore(C) {
   };
 }
 
-function epHome(back = home) {
-  const h = xS().hist,
-    best = k => h.filter(x => x.k === k).reduce((m, x) => Math.max(m, x.n), -1),
-    B = Object.keys(EPD).map(k => best(k)),
-    all = B.every(b => b >= 0),
-    moy = all ? rd((B[0] * 7 + B[1] * 4 + B[2] * 2) / 13, 1) : null;
-  const co = {};
-  Object.keys(EPD).forEach(k => {
-    const l = h.filter(x => x.k === k).slice(-1)[0];
-    if (l) Object.assign(co, l.co);
-  });
-  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><header class="l3-hero"><h2>Épreuves pratiques</h2><p>EP1, EP2 et EP3 en version d’entraînement : un sujet, un dossier, des postes de travail, un chrono et une note sur 20 par compétence.</p>${moy != null ? `<div class="l3-xp"><b>Moyenne pro simulée : ${fr(moy, 1)} / 20</b></div>` : ''}</header>
- ${EPC ? `<button class="btn y" id="epr" style="margin-top:14px">Reprendre ma copie : ${esc(EPD[EPC.k].n)}</button>` : ''}
- <h3 class="cab-h">Choisis une épreuve</h3><div class="l3-cards">${Object.entries(EPD)
-   .map(
-     ([k, e], i) =>
-       `<button class="l3-card" data-e="${k}" style="--c:${e.c}"><span class="l3-ci">${ic(e.i)}</span><span><b>${e.n}</b><small>Coefficient ${e.coef} · ici ${e.min} min · à l’examen : ${e.off}</small><em>${B[i] >= 0 ? `meilleure note ${fr(B[i], 1)} / 20` : 'jamais passée'}</em></span></button>`
-   )
-   .join('')}</div>
- ${
-   Object.keys(co).length
-     ? `<h3 class="cab-h">Mes compétences, aux dernières épreuves</h3><div class="xp-co">${Object.entries(co)
-         .map(
-           ([c, v]) =>
-             `<div><span><b>${c}</b> ${esc(CO_N[c] || 'Prévention, santé, environnement')}</span><span class="bar"><i style="width:${Math.max(2, Math.round(v * 100))}%"></i></span><b>${Math.round(v * 100)} %</b></div>`
-         )
-         .join('')}</div>`
-     : ''
- }
- <details class="l3-ret" style="margin-top:14px"><summary>Le jour J : ma check-list</summary><ul><li>Convocation et pièce d’identité.</li><li>Vêtements de travail et chaussures de sécurité ; lunettes, gants et outillage si la convocation le demande.</li><li>Lire tout le dossier avant de toucher un outil.</li><li>Garder le poste rangé et trier les déchets du début à la fin : c’est évalué.</li><li>Ne jamais mettre sous tension sans l’accord du jury.</li><li>S’autocontrôler avant d’appeler l’examinateur.</li><li>S’il manque du temps : une partie finie, propre et sûre vaut mieux que tout à moitié.</li></ul></details>
- <p class="l3-note" style="margin-top:12px">Entraînement inspiré du référentiel, sans valeur officielle : les vrais sujets sont plus longs et se passent sur du matériel réel. Coefficients et durées : règlement d’examen des candidats en contrôle ponctuel. Vérifie toujours ta convocation.</p></div>`;
-  $('#bk').onclick = () => go(back);
-  if ($('#epr')) $('#epr').onclick = () => go(epCopie);
-  $$('[data-e]').forEach(b => (b.onclick = () => go(() => epSujet(b.dataset.e))));
+/** Ancienne entrée : tout l'examen est maintenant dans l'onglet Examen de l'accueil. */
+function epHome() {
+  examTab();
 }
+/** Liste des sujets d'une épreuve. */
 function epSujet(k) {
   const E = EPD[k],
-    L = { ep1: EP1, ep2: EP2, ep3: EP3 }[k];
-  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Épreuves</button><h2 class="l3-t">${E.n}</h2><p class="l3-sub">Choisis un sujet. Le chrono de ${E.min} minutes démarre aussitôt.${EPC ? ' <b class="ko">Ta copie en cours sera abandonnée.</b>' : ''}</p><div class="l3-panel">${L.map((s, i) => `<button class="xp-suj" data-s="${i}" style="--c:${E.c}"><small>Sujet ${i + 1}</small><b>${esc(s.n)}</b><span>${esc(s.ctx)}</span></button>`).join('')}</div></div>`;
-  $('#bk').onclick = () => go(epHome);
-  $$('[data-s]').forEach(
-    b =>
-      (b.onclick = () => {
-        const sj = L[+b.dataset.s];
-        EPC = { k, sj, end: Date.now() + E.min * 60e3, parts: epBuild(k, sj) };
-        go(epCopie);
-      })
-  );
+    A = xS().ann || {},
+    N = AN_N[k],
+    fait = n => A[k + '-' + n],
+    free = [];
+  for (let n = 1; n <= N; n++) if (fait(n) == null) free.push(n);
+  const ry = xS().ry || 'n';
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Examen</button><h2 class="l3-t">${E.n}</h2><p class="l3-sub">${N} sujets différents · ${N - free.length} déjà passé${N - free.length > 1 ? 's' : ''}. Le sujet n° 12 reste toujours le même : tu peux le refaire pour comparer tes notes.${EPC ? ' <b class="ko">Commencer un sujet remplace ta copie en cours.</b>' : ''}</p>
+ <div class="l3-panel"><div><div class="l3-lbl" style="margin-bottom:6px">Rythme</div>${l3Seg(
+   'ry',
+   Object.entries(EPR).map(([a, [n, x]]) => [a, `${n}<br><small>${Math.round(E.min * x)} min</small>`]),
+   ry
+ )}</div><button class="btn y" id="sur">${ic('bolt')} Tirer un sujet au sort</button>
+ <div class="xp-ann">${Array.from({ length: N }, (_, i) => {
+   const s = anSujet(k, i + 1),
+     v = fait(i + 1);
+   return `<button data-s="${i + 1}" class="${v == null ? '' : v >= 10 ? 'ok' : 'ko'}" style="--c:${E.c}"><i>${i + 1}</i><span><b>${esc(s.n)}</b><small>${esc(s.sub)}</small></span><em>${v == null ? '' : fr(v, 1) + '/20'}</em></button>`;
+ }).join('')}</div></div></div>`;
+  $('#bk').onclick = () => go(examTab);
+  l3SegOn('ry', v => {
+    xS().ry = v;
+    save();
+  });
+  $('#sur').onclick = () => epStart(k, pick(free.length ? free : Array.from({ length: N }, (_, i) => i + 1)));
+  $$('[data-s]').forEach(b => (b.onclick = () => epStart(k, +b.dataset.s)));
 }
 function epCopie() {
-  if (!EPC) return epHome();
+  if (!EPC) return examTab();
   const E = EPD[EPC.k],
     P = EPC.parts,
     fait = P.filter(p => p.s != null).length;
   carnetAtelier({ ep1: 'logement', ep2: 'maintenance', ep3: 'depannage' }[EPC.k]);
-  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Épreuves</button><div class="xp-cop" style="--c:${E.c}"><header><div><small>${E.n}</small><h2>${esc(EPC.sj.n)}</h2></div><b id="ept"></b></header><p>${esc(EPC.sj.ctx)}</p>
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Examen</button><div class="xp-cop" style="--c:${E.c}"><header><div><small>${E.n} · sujet n° ${EPC.sj.no}${EPC.full ? ' · CAP blanc' : ''}</small><h2>${esc(EPC.sj.n)}</h2></div><b id="ept"></b></header><p>${esc(EPC.sj.ctx)}</p>
  ${P.map((p, i) => `<button data-i="${i}" class="${p.s != null ? 'fini' : ''}" ${p.s != null ? 'disabled' : ''}><i>${p.s != null ? '✓' : i + 1}</i><span><b>${esc(p.n)}</b><small>${p.co}${CO_N[p.co] ? ' · ' + CO_N[p.co] : ''}</small><small>${esc(p.d)}</small></span><em>${p.s != null ? fr(p.s * 20, 1) + '/20' : ''}</em></button>`).join('')}</div>
  <button class="btn ${fait === P.length ? 'y' : 'ghost'}" id="epf" style="margin-top:14px">Rendre ma copie (${fait} / ${P.length})</button><p class="l3-note">Tu choisis l’ordre des parties. Quitter une partie avant la fin ne la note pas, mais le temps tourne.</p></div>`;
-  $('#bk').onclick = () => go(epHome);
+  $('#bk').onclick = () => go(examTab);
   $$('[data-i]').forEach(b => (b.onclick = () => P[+b.dataset.i].run(P[+b.dataset.i])));
   let sure = fait === P.length;
   $('#epf').onclick = e => {
@@ -875,13 +907,18 @@ function epCopie() {
 }
 function epRendre() {
   const C = EPC;
-  if (!C) return go(epHome);
+  if (!C) return go(examTab);
   EPC = null;
+  xS().cur = null;
   const r = epScore(C),
     s = xS(),
     L = C.parts.filter(p => (p.s || 0) < 0.9).sort((a, b) => (a.s || 0) - (b.s || 0)),
     st = r.n >= 16 ? 3 : r.n >= 12 ? 2 : r.n >= 10 ? 1 : 0;
-  s.hist.push({ k: C.k, sj: C.sj.n, n: r.n, co: r.co, d: today() });
+  s.hist.push({ k: C.k, sj: C.sj.n, num: C.sj.no, n: r.n, co: r.co, d: today() });
+  const an = s.ann || (s.ann = {}),
+    ak = C.k + '-' + C.sj.no;
+  an[ak] = Math.max(an[ak] || 0, r.n);
+  if (C.full && s.full) s.full.n[C.k] = r.n;
   if (s.hist.length > 60) s.hist.shift();
   bump(r.n >= 10, Math.round(r.n * 4));
   go(() => {
@@ -899,9 +936,9 @@ function epRendre() {
          .join('')}</ul></div>`
      : ''
  }
- <div class="l3-row"><button class="btn y" id="xa">Un autre sujet</button><button class="btn" id="xb">Épreuves</button></div></div></div>`;
-    $('#xa').onclick = () => go(() => epSujet(C.k));
-    $('#xb').onclick = () => go(epHome);
+ <div class="l3-row"><button class="btn y" id="xa">${C.full ? 'Suite du CAP blanc' : 'Un autre sujet'}</button><button class="btn" id="xb">Examen</button></div></div></div>`;
+    $('#xa').onclick = () => go(C.full ? capBlanc : () => epSujet(C.k));
+    $('#xb').onclick = () => go(examTab);
   });
 }
 

@@ -33,7 +33,7 @@ function daily() {
   play(items, { title: 'Page du jour', c: '#f4b400', back: home, showMod: true });
 }
 function examIntro() {
-  app.innerHTML = `<div class="wrap player"><button class="back" id="bk">${ic('back')} Accueil</button><div class="card" style="--c:#1d2b4f"><div class="kind">${ic('exam')} Examen blanc</div><h2 style="font-size:36px;margin:8px 0">20 questions, 30 minutes</h2><p>Questions tirées de tout le programme pro (et un peu de PSE) : QCM, vrai/faux, textes à trous, calculs, erreurs à trouver. À la fin, tu obtiens une note sur 20 et le détail par module pour savoir quoi retravailler.</p>${
+  app.innerHTML = `<div class="wrap player"><button class="back" id="bk">${ic('back')} Examen</button><div class="card" style="--c:#1d2b4f"><div class="kind">${ic('exam')} Examen blanc</div><h2 style="font-size:36px;margin:8px 0">20 questions, 30 minutes</h2><p>Questions tirées de tout le programme pro (et un peu de PSE) : QCM, vrai/faux, textes à trous, calculs, erreurs à trouver. À la fin, tu obtiens une note sur 20 et le détail par module pour savoir quoi retravailler.</p>${
     S.exams.length
       ? `<p style="font-weight:800">Tes derniers examens : ${S.exams
           .slice(-5)
