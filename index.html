@@ -35468,7 +35468,7 @@ const TOOLS = {
     i: 'cable',
     n: 'Grosse section',
     d: () =>
-      `fusionne les fils, de 1,5 à 240 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
+      `fusionne les fils, de 1,5 à 300 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
@@ -63660,6 +63660,7 @@ L3_DEV.tl = {
         cm.emissive.set('#ff7a1f');
         cm.emissiveIntensity = dn ? 0.35 + Math.min(0.9, s.hold * 0.12) : 0;
         bm.emissiveIntensity += ((c ? 2.3 : 0) - bm.emissiveIntensity) * Math.min(1, dt * 12);
+        bm.color.set(c ? '#ffd23d' : '#dfe4ec');
         li.intensity = bm.emissiveIntensity * 12;
         cmd.set(dn ? 3 : 0);
         pui.set(c ? 2.2 : 0);

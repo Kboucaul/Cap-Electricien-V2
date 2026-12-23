@@ -351,7 +351,7 @@ const TOOLS = {
     i: 'cable',
     n: 'Grosse section',
     d: () =>
-      `fusionne les fils, de 1,5 à 240 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
+      `fusionne les fils, de 1,5 à 300 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
