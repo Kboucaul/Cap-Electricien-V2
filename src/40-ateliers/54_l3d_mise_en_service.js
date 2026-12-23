@@ -195,7 +195,7 @@ const msvOk = (f, v) =>
             ? v < 50
             : v <= 300;
 
-function msvView(back) {
+function msvView(back, exam) {
   l3Screen(
     {
       t: 'Mise en service',
@@ -643,6 +643,7 @@ function msvView(back) {
         s.note = Math.max(s.note || 0, note);
         s.best = Math.max(s.best || 0, stars);
         save();
+        if (exam) return exam(note / 20);
         l3End(pan, {
           stars,
           t: `${note} / 20`,

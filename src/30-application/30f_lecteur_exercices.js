@@ -243,7 +243,7 @@ function play(items, o) {
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
   <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de cet exercice (sans la réponse)">${ic('book')}<span>Cours</span></button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
-  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
+  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div>${it.dos ? `<div class="xp-dos">${esc(it.dos)}</div>` : ''}<div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
     const pc = $('#pc');
     pc.classList.add('enter');

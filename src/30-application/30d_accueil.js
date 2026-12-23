@@ -148,7 +148,13 @@ function home() {
  }
  ${
    tab === 'prep'
-     ? `<h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
+     ? `<h2 class="sec">Viser l'excellence <small>examen pratique, expertise, gestes</small></h2>
+ <div class="tools">
+  <button class="tool ep-t" id="t-ep">${ic('exam')}<span>Épreuves pratiques EP1 · EP2 · EP3<small>un sujet, un chrono, une note sur 20 par compétence${xS().hist.length ? ' · ' + xS().hist.length + ' passée' + (xS().hist.length > 1 ? 's' : '') : ''}</small></span></button>
+  <button class="tool" id="t-xp">${ic('trophy')}<span>Niveau Expert<small>${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés</small></span></button>
+  <button class="tool" id="t-gest">${ic('wrench')}<span>Gestes du métier<small>${GST.length} modes opératoires, atelier RJ45, passeport</small></span></button>
+ </div>
+ <h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
  <div class="tools">
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>${ASC_TARGET} questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-search">${ic('search')}<span>Chercher dans le cours<small>un mot, une valeur, une règle : retrouve le passage</small></span></button>
@@ -269,6 +275,9 @@ function home() {
   on('#t-brain', () => go(brainHome));
   on('#t-zen', () => go(zen));
   on('#t-yt', () => go(lecteur));
+  on('#t-ep', () => go(() => epHome(home)));
+  on('#t-xp', () => go(() => expertHome(home)));
+  on('#t-gest', () => go(() => gestesHome(home)));
   on('#t-lab', () => go(() => labHome(home)));
   on('#t-cons', () => go(consHome));
   on('#t-devis', () => go(devis));

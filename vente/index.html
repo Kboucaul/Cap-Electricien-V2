@@ -12223,6 +12223,371 @@ label,
   }
 }
 
+/* ---------- Niveau Expert, gestes, épreuves pratiques ---------- */
+.ep-t {
+  grid-column: 1 / -1;
+  border: 2px solid #1d2b4f;
+  background: var(--volt);
+  color: #1d2b4f;
+}
+.tool.ep-t span small {
+  color: #1d2b4f;
+}
+.xp-dos {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--volt2);
+  font-weight: 600;
+}
+.xp-dos p {
+  margin: 6px 0 0;
+}
+.pcard .xp-dos {
+  margin-bottom: 12px;
+  font-size: 14.5px;
+}
+.xp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+  display: grid;
+  gap: 8px;
+}
+.xp-steps li {
+  counter-increment: n;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.xp-steps li::before {
+  content: counter(n);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--volt);
+  color: #1d2b4f;
+  font-weight: 800;
+}
+.xp-trap {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--kobg);
+}
+.xp-trap b {
+  color: var(--ko);
+}
+.xp-trap ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.xp-pass {
+  display: grid;
+  gap: 6px;
+}
+.xp-pass button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 12px;
+  text-align: left;
+  border-radius: 10px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  font-weight: 700;
+}
+.xp-pass b {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.xp-pass .n1 {
+  background: var(--volt2);
+}
+.xp-pass .n2 {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.xp-pass .n2 b {
+  color: var(--ok);
+}
+.l3 > .l3-xp b {
+  white-space: nowrap;
+}
+.xp-suj {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: var(--r);
+  background: var(--paper2);
+  border: 2px solid var(--c);
+}
+.xp-suj b {
+  font-size: 19px;
+}
+.xp-suj small {
+  font-weight: 800;
+  color: var(--ink2);
+}
+.xp-cop {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--paper2);
+  border: 2px solid var(--ink);
+  display: grid;
+  gap: 8px;
+}
+.xp-cop header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.xp-cop h2 {
+  font-size: 30px;
+}
+.xp-cop small {
+  display: block;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.xp-cop p {
+  margin: 0 0 6px;
+}
+#ept {
+  flex: none;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+#ept.low {
+  color: var(--ko);
+}
+.xp-cop > button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+}
+.xp-cop > button > span {
+  flex: 1;
+}
+.xp-cop i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+}
+.xp-cop .fini {
+  background: var(--okbg);
+}
+.xp-cop em {
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.xp-co {
+  display: grid;
+  gap: 10px;
+}
+.xp-co > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  font-size: 14.5px;
+}
+.xp-co .bar {
+  grid-row: 2;
+  align-self: center;
+}
+.xp-mat {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 700px) {
+  .xp-mat {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.xp-mat button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+}
+.xp-mat i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink2);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.xp-mat .on {
+  background: var(--volt2);
+}
+.xp-mat .ok,
+.xp-fic .ok,
+.xp-tab .ok {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.xp-mat .ko,
+.xp-fic .ko,
+.xp-tab .ko {
+  background: var(--kobg);
+  border-color: var(--ko);
+}
+.xp-mat small {
+  margin-left: auto;
+}
+.xp-tab {
+  display: grid;
+  gap: 8px;
+}
+.xp-tab > div {
+  display: grid;
+  grid-template-columns: 1fr 104px 88px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  font-weight: 700;
+}
+.xp-tab select {
+  min-height: 46px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line2);
+  border-radius: 10px;
+}
+.xp-tab small {
+  grid-column: 1 / -1;
+  color: var(--ko);
+}
+.xp-fic {
+  display: grid;
+  gap: 6px;
+}
+.xp-fic button {
+  min-height: 54px;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+}
+.xp-fic small {
+  display: block;
+  color: var(--ink2);
+}
+.rj-j {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  padding: 14px 10px 8px;
+  border-radius: 14px;
+  background: #26303f;
+}
+.rj-j button {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  color: #fff;
+  min-width: 0;
+}
+.rj-w {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  height: 120px;
+  border-radius: 7px;
+  background: linear-gradient(#d8b45a 0 26px, var(--w) 26px);
+}
+.rj-w[data-s='1'] {
+  background:
+    linear-gradient(#d8b45a 0 26px, transparent 26px),
+    repeating-linear-gradient(135deg, #fff 0 9px, var(--w) 9px 14px);
+}
+.rj-w.vide {
+  background: none;
+  border: 2px dashed #8fa0ba;
+}
+.rj-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  vertical-align: -4px;
+  border-radius: 50%;
+  border: 1px solid #0005;
+  background: var(--w);
+}
+.rj-dot[data-s='1'] {
+  background: linear-gradient(135deg, #fff 50%, var(--w) 50%);
+}
+.rj-t {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #26303f;
+  color: #fff;
+}
+.rj-t > div {
+  display: grid;
+  grid-template-columns: 74px repeat(8, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+.rj-t b {
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 8px;
+  background: #3b475a;
+  font-size: 14px;
+}
+.rj-t .ok {
+  background: #1f8a4c;
+  color: #fff;
+}
+.rj-t .ko {
+  background: #c62828;
+  color: #fff;
+}
+
 </style>
 </head>
 <body>
@@ -30383,7 +30748,13 @@ function home() {
  }
  ${
    tab === 'prep'
-     ? `<h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
+     ? `<h2 class="sec">Viser l'excellence <small>examen pratique, expertise, gestes</small></h2>
+ <div class="tools">
+  <button class="tool ep-t" id="t-ep">${ic('exam')}<span>Épreuves pratiques EP1 · EP2 · EP3<small>un sujet, un chrono, une note sur 20 par compétence${xS().hist.length ? ' · ' + xS().hist.length + ' passée' + (xS().hist.length > 1 ? 's' : '') : ''}</small></span></button>
+  <button class="tool" id="t-xp">${ic('trophy')}<span>Niveau Expert<small>${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés</small></span></button>
+  <button class="tool" id="t-gest">${ic('wrench')}<span>Gestes du métier<small>${GST.length} modes opératoires, atelier RJ45, passeport</small></span></button>
+ </div>
+ <h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
  <div class="tools">
   <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>${ASC_TARGET} questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
   <button class="tool" id="t-search">${ic('search')}<span>Chercher dans le cours<small>un mot, une valeur, une règle : retrouve le passage</small></span></button>
@@ -30504,6 +30875,9 @@ function home() {
   on('#t-brain', () => go(brainHome));
   on('#t-zen', () => go(zen));
   on('#t-yt', () => go(lecteur));
+  on('#t-ep', () => go(() => epHome(home)));
+  on('#t-xp', () => go(() => expertHome(home)));
+  on('#t-gest', () => go(() => gestesHome(home)));
   on('#t-lab', () => go(() => labHome(home)));
   on('#t-cons', () => go(consHome));
   on('#t-devis', () => go(devis));
@@ -31062,7 +31436,7 @@ function play(items, o) {
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
   <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de cet exercice (sans la réponse)">${ic('book')}<span>Cours</span></button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
-  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div><div id="ex"></div><div id="fb"></div></div>
+  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div>${it.dos ? `<div class="xp-dos">${esc(it.dos)}</div>` : ''}<div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
     const pc = $('#pc');
     pc.classList.add('enter');
@@ -33530,7 +33904,7 @@ const CONS_TOOLS = [
   ['multi', '🟨', 'Multimètre'],
   ['maltk', '⏚', 'Kit MALT-CC']
 ];
-function consPlay(s, back) {
+function consPlay(s, back, exam) {
   carnetAtelier('securite', 'La consignation (avant de travailler hors tension)');
   const st = S.cons || (S.cons = { n: 0, perfect: 0 });
   const steps0 = consSteps(s),
@@ -33873,6 +34247,7 @@ function consPlay(s, back) {
     if (!sc) st.perfect++;
     bump(!sc, sc ? 8 : 25);
     save();
+    if (exam) return exam(Math.max(0, 1 - sc * 0.15), errs, hints);
     const secs = Math.round((Date.now() - t0) / 1000);
     app.innerHTML = `<div class="wrap player" style="--c:#d32f2f"><div class="card res res2 go"><h2>${sc ? 'Ouvrage rendu !' : 'Consignation parfaite !'}</h2><p class="rstars">${starsH(sc === 0 ? 3 : sc <= 2 ? 2 : 1)}</p>
   <div class="rchips"><span>✗ ${errs} erreur${errs > 1 ? 's' : ''}</span><span>💡 ${hints} indice${hints > 1 ? 's' : ''}</span><span>⏱ ${secs < 60 ? secs + ' s' : Math.floor(secs / 60) + ' min ' + String(secs % 60).padStart(2, '0')}</span></div>
@@ -36351,6 +36726,13 @@ function bench(cid, back, opt = {}) {
     } else meter = null;
     draw();
   };
+  // épreuve pratique (66_epreuves.js) : note entre 0 et 1 rendue à la copie
+  let tries = 0;
+  const exEnd = n => {
+    clearInterval(timer);
+    window.removeEventListener('pointerup', relAll);
+    opt.exam(n);
+  };
   const guessIt = (k, v) => {
     const a = opt.fault.ans;
     guesses++;
@@ -36358,6 +36740,13 @@ function bench(cid, back, opt = {}) {
     if (ok) {
       solved = true;
       tool = 'act';
+      if (opt.exam) {
+        bump(true, 20);
+        $('#msg').innerHTML =
+          `<div class="fb ok">Panne trouvée en ${guesses} essai${guesses > 1 ? 's' : ''}.<span class="ex">${esc(opt.fault.txt)}</span></div><div class="acts"><button class="btn y" id="exk">Retour à ma copie</button></div>`;
+        $('#exk').onclick = () => exEnd(Math.max(0.25, 1 - (guesses - 1) * 0.25));
+        return draw();
+      }
       const st = S.platine || (S.platine = { n: 0, perfect: 0 });
       st.n++;
       if (guesses === 1) st.perfect++;
@@ -36608,8 +36997,22 @@ function bench(cid, back, opt = {}) {
       selT = null;
       draw();
     });
+    if (opt.exam && $('#sol')) $('#sol').remove();
     on('chk', () => {
       const e = checkWiring(C, wires);
+      if (opt.exam) {
+        if (e.length) tries++;
+        const n = Math.max(0.25, 1 - tries * 0.2);
+        $('#msg').innerHTML = e.length
+          ? `<div class="fb ko">Autocontrôle : ${e.length} point${e.length > 1 ? 's' : ''} à reprendre.<ul class="chk ex">${e.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+          : `<div class="fb ok">Montage conforme.${tries ? ` ${tries} contrôle${tries > 1 ? 's' : ''} raté${tries > 1 ? 's' : ''} avant.` : ' Du premier coup !'}</div><div class="acts"><button class="btn y" id="exk">Retour à ma copie</button></div>`;
+        if (!e.length) {
+          S.wiring[cid] = true;
+          bump(true, 25);
+          $('#exk').onclick = () => exEnd(n);
+        }
+        return $('#msg').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
       if (!e.length) {
         const first = !S.wiring[cid];
         if (!C.shown) {
@@ -51107,6 +51510,9 @@ const FREE = {
 // Ateliers fermés en découverte : id du bouton d'accueil → nom affiché
 const PRO_TOOLS = {
   't-lab': 'le labo 3D',
+  't-ep': 'les épreuves pratiques',
+  't-xp': 'le niveau Expert',
+  't-gest': 'les gestes du métier',
   't-bac': 'le bac à sable',
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
@@ -51173,6 +51579,7 @@ function proScreen(back = home, what = '') {
   <li>Les ${nDiag} pannes du Diagnostic express, du niveau Facile à Expert</li>
   <li>Les 400 niveaux de Bulles de mots</li>
   <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
+  <li>Les épreuves pratiques EP1, EP2, EP3, le niveau Expert et les gestes du métier</li>
   <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -51245,6 +51652,9 @@ if (VENTE) {
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
   gate('labHome', 'le labo 3D');
+  gate('epHome', 'les épreuves pratiques');
+  gate('expertHome', 'le niveau Expert');
+  gate('gestesHome', 'les gestes du métier');
   gate('consHome', "l'atelier consignation");
   gate('devis', "l'atelier devis");
   gate('platine', 'le dépannage sur platine');
@@ -56294,7 +56704,7 @@ const msvOk = (f, v) =>
             ? v < 50
             : v <= 300;
 
-function msvView(back) {
+function msvView(back, exam) {
   l3Screen(
     {
       t: 'Mise en service',
@@ -56742,6 +57152,7 @@ function msvView(back) {
         s.note = Math.max(s.note || 0, note);
         s.best = Math.max(s.best || 0, stars);
         save();
+        if (exam) return exam(note / 20);
         l3End(pan, {
           stars,
           t: `${note} / 20`,
@@ -57681,6 +58092,3693 @@ function labHome(back = home) {
         );
       })
   );
+}
+
+// ─── src/70-expert/60_expert_banque.js ───
+/**
+ * Niveau Expert — banque de questions
+ *
+ * Questions de raisonnement et de pratique, au-dessus du niveau des modules, rangées en 12 domaines.
+ * Elles ont leur propre suivi (identifiants « x:… » dans S.items) et ne changent ni la jauge
+ * des modules, ni l'ordre de l'Ascension.
+ */
+
+const XPB = [
+  {
+    id: 'prot',
+    n: 'Protections et coordination',
+    i: 'fuse',
+    c: '#e65100',
+    m: 'protections',
+    ex: [
+      q(
+        'Quelle double condition garantit que le disjoncteur protège le câble contre les surcharges ?',
+        ['Ib ≤ In ≤ Iz', 'In ≤ Ib ≤ Iz', 'Iz ≤ In ≤ Ib', 'Ib ≤ Iz ≤ In'],
+        'Ib : courant d’emploi. In : calibre. Iz : courant admissible du câble dans ses conditions de pose. Le calibre se place toujours entre les deux.'
+      ),
+      q(
+        'Un câble supporte 27 A seul. On le pose avec d’autres circuits : facteur de groupement 0,7. Quel est son nouveau courant admissible ?',
+        ['18,9 A', '38,6 A', '27 A', '20 A'],
+        'Iz = 27 × 0,7 = 18,9 A. Un disjoncteur 20 A ne le protégerait plus : il faut un calibre inférieur ou une section supérieure.'
+      ),
+      q(
+        'Au point d’installation, le courant de court-circuit présumé est de 5,2 kA. Quel pouvoir de coupure choisir ?',
+        ['6 kA', '3 kA', '4,5 kA', '5 kA'],
+        'Le pouvoir de coupure doit être supérieur ou égal au courant de court-circuit présumé à cet endroit.'
+      ),
+      q(
+        'Deux disjoncteurs en série déclenchent ensemble sur un court-circuit en bout de ligne. Que manque-t-il ?',
+        ['La sélectivité', 'Le pouvoir de coupure', 'La terre', 'La filiation'],
+        'La sélectivité fait couper seulement l’appareil situé juste en amont du défaut.'
+      ),
+      q(
+        'La filiation (coordination) entre deux disjoncteurs permet :',
+        [
+          'D’installer en aval un appareil de pouvoir de coupure plus faible, selon le fabricant',
+          'De supprimer le différentiel si les deux disjoncteurs sont de la même marque',
+          'D’augmenter le calibre en aval sans changer la section du câble alimenté',
+          'De regrouper deux circuits sur un disjoncteur si l’amont est assez puissant'
+        ],
+        'Le disjoncteur amont limite le courant et aide l’aval. C’est valable uniquement pour les associations testées par le fabricant.'
+      ),
+      q(
+        'Un interrupteur différentiel 40 A alimente 5 disjoncteurs de 20 A et 16 A. Pourquoi peut-il être en danger ?',
+        [
+          'Il ne se protège pas lui-même contre les surcharges',
+          'Il déclenche en surcharge avant les disjoncteurs',
+          'Il ne supporte pas plus de trois disjoncteurs',
+          'Il devient insensible aux fuites au-delà de 20 A'
+        ],
+        'Un interrupteur différentiel n’a ni bilame ni bobine : son calibre doit être choisi selon l’amont ou la somme pondérée des circuits aval.'
+      ),
+      q(
+        'Pour obtenir la sélectivité avec un différentiel 30 mA en aval, l’appareil général 500 mA est :',
+        [
+          'De type S (sélectif), légèrement retardé',
+          'De courbe D, moins sensible aux appels',
+          'De type B, sensible au courant continu',
+          'De même type que l’aval, mais instantané'
+        ],
+        'Il attend un peu : le 30 mA instantané a le temps de couper d’abord.'
+      ),
+      q(
+        'Un parafoudre de tableau est arrivé en fin de vie. Comment le voit-on le plus souvent ?',
+        ['Son voyant change de couleur', 'Le disjoncteur général saute', 'Les lampes clignotent', 'Il sonne'],
+        'On remplace la cartouche ou l’appareil. Pendant ce temps, l’installation marche mais n’est plus protégée contre les surtensions.'
+      ),
+      q(
+        'Pourquoi garder les fils du parafoudre le plus courts possible (repère : 50 cm au total) ?',
+        [
+          'Le fil ajoute une forte tension pendant le coup de foudre',
+          'Un fil long ferait déclencher le différentiel à chaque orage',
+          'La chute de tension à 50 Hz dépasserait les 3 % autorisés',
+          'Le fil long limite trop le courant normal de l’installation'
+        ],
+        'Le courant de foudre varie très vite : l’inductance du fil crée une tension qui s’ajoute à celle du parafoudre.'
+      ),
+      q(
+        'Quel disjoncteur choisir pour un transformateur dont l’appel de courant à la mise sous tension est très élevé ?',
+        ['Courbe D', 'Courbe B', 'Courbe Z', 'Un calibre double en courbe B'],
+        'La courbe D ne déclenche en magnétique qu’entre 10 et 20 In : elle laisse passer l’appel.'
+      ),
+      q(
+        'Un disjoncteur C16 alimente une ligne très longue. Le court-circuit en bout de ligne ne fait que 70 A. Que risque-t-on ?',
+        [
+          'Le magnétique ne coupe pas : le câble chauffe jusqu’à la coupure thermique',
+          'Rien : à 70 A, le magnétique d’un C16 coupe en quelques millisecondes',
+          'Le différentiel voit le défaut et coupe à la place du disjoncteur',
+          'La tension monte en bout de ligne et détruit les appareils branchés'
+        ],
+        'Le magnétique d’un C16 n’est garanti qu’à 160 A. Il faut une section plus forte ou une courbe B (80 A au maximum).'
+      ),
+      vf(
+        'On peut remplacer un disjoncteur C16 par un C20 sur un circuit en 1,5 mm² si l’on raccourcit le câble.',
+        false,
+        'La longueur n’y change rien : 16 A est le maximum pour du 1,5 mm² en logement. C’est l’échauffement du câble qui est en jeu.'
+      ),
+      vf(
+        'Un fusible gG protège à la fois contre les surcharges et les courts-circuits.',
+        true,
+        'gG = usage général. Le aM, lui, ne protège que contre les courts-circuits et s’associe à un relais thermique.'
+      ),
+      ord(
+        'Remets dans l’ordre le choix d’une protection et d’un câble.',
+        [
+          'Calculer le courant d’emploi Ib',
+          'Choisir le calibre In ≥ Ib',
+          'Appliquer les facteurs de correction de pose',
+          'Choisir une section dont Iz ≥ In',
+          'Vérifier la chute de tension',
+          'Vérifier le pouvoir de coupure et la coupure en bout de ligne'
+        ],
+        'C’est la démarche d’un bureau d’études, à refaire si une vérification échoue.'
+      )
+    ]
+  },
+  {
+    id: 'cab',
+    n: 'Câbles et canalisations',
+    i: 'plug',
+    c: '#6d4c41',
+    m: 'cables',
+    ex: [
+      q(
+        'Un câble de phase fait 25 mm² cuivre. Quelle section minimale pour le conducteur de protection du même câble ?',
+        ['16 mm²', '25 mm²', '10 mm²', '6 mm²'],
+        'Jusqu’à 16 mm² : PE = phase. De 16 à 35 mm² : PE = 16 mm². Au-delà : la moitié de la phase.'
+      ),
+      q(
+        'Un circuit phase en 10 mm² : quelle section pour le PE ?',
+        ['10 mm²', '6 mm²', '4 mm²', '16 mm²'],
+        'Jusqu’à 16 mm², le PE a la même section que la phase.'
+      ),
+      q(
+        'À quelle profondeur minimale enterre-t-on un câble sous fourreau, hors passage de véhicules ?',
+        ['0,60 m', '0,20 m', '0,30 m', '1,50 m'],
+        '0,60 m en terrain normal, 1 m sous une zone accessible aux véhicules.'
+      ),
+      q(
+        'Tu croises une canalisation d’eau enterrée. Quelle distance minimale avec ton câble ?',
+        ['0,20 m', '2 cm', '5 cm', '1 m'],
+        '20 cm au minimum lors d’un croisement ou d’un voisinage avec les autres canalisations enterrées.'
+      ),
+      q(
+        'Dans une goulotte avec du 230 V et du réseau informatique, tu places :',
+        [
+          'Chacun dans son compartiment',
+          'Tout ensemble si c’est court',
+          'Les câbles RJ45 autour du câble 230 V',
+          'Un seul câble mélangé'
+        ],
+        'La séparation évite un contact accidentel et limite les perturbations.'
+      ),
+      q(
+        'Un conduit a une section intérieure utile de 200 mm². Quelle surface maximale de conducteurs (isolant compris) y tirer ?',
+        ['Environ 67 mm²', 'Environ 100 mm²', 'Environ 150 mm²', 'Environ 200 mm²'],
+        'Règle du tiers : 200 / 3 ≈ 67 mm². On garde ainsi de la place pour tirer et pour évacuer la chaleur.'
+      ),
+      q(
+        'Quel rayon de courbure minimal retenir pour un câble R2V rigide ?',
+        [
+          'Environ 6 fois son diamètre',
+          'Environ 1 fois son diamètre',
+          'Environ 2 fois son diamètre',
+          'Environ 50 fois son diamètre'
+        ],
+        'Plus serré, on blesse l’isolant. La valeur exacte se lit dans la notice du câble.'
+      ),
+      q(
+        'Pour une même intensité, une même longueur et une même chute de tension, un câble aluminium doit avoir une section :',
+        [
+          'Environ 1,6 fois plus grande',
+          'Exactement identique',
+          'Environ 1,6 fois plus petite',
+          'Environ 10 fois plus grande'
+        ],
+        'L’aluminium est moins conducteur : ρ ≈ 0,036 à 0,037 contre 0,0225 Ω·mm²/m pour le cuivre en service.'
+      ),
+      q(
+        'Tu raccordes de l’aluminium sur du cuivre. Quelle précaution ?',
+        [
+          'Utiliser une connexion bimétal prévue pour cela',
+          'Torsader les deux et mettre un domino plus gros',
+          'Étamer l’aluminium avant de le serrer sur le cuivre',
+          'Interposer du ruban isolant entre les deux métaux'
+        ],
+        'Le contact direct provoque une corrosion et un échauffement. On emploie des cosses ou des bornes bimétal.'
+      ),
+      q(
+        'Pourquoi laisser environ 15 à 20 cm de conducteur dans une boîte d’appareillage ?',
+        [
+          'Pour raccorder à l’aise et pouvoir refaire une extrémité',
+          'Pour compenser l’allongement du cuivre quand il chauffe',
+          'Pour réduire l’échauffement dans la boîte en l’aérant',
+          'Pour pouvoir ajouter un deuxième circuit dans la boîte'
+        ],
+        'Trop court, on ne peut plus intervenir ; trop long, on bourre la boîte et on blesse les fils.'
+      ),
+      q(
+        'Que désigne « 5G6 » sur un câble ?',
+        [
+          '5 conducteurs de 6 mm² dont un vert-jaune',
+          '5 conducteurs de 6 mm² sans vert-jaune',
+          '6 conducteurs de 5 mm²',
+          'Un câble de 5 m'
+        ],
+        'G = avec vert-jaune ; X = sans vert-jaune (par exemple 5X6).'
+      ),
+      vf(
+        'Un câble enroulé sur son touret peut fondre s’il est chargé à pleine puissance.',
+        true,
+        'La chaleur ne s’évacue plus. On déroule toujours complètement un enrouleur avant de l’utiliser fortement.'
+      ),
+      vf(
+        'On peut tirer deux circuits différents dans le même conduit s’ils viennent du même tableau et sont isolés pour la même tension.',
+        true,
+        'C’est admis si tous les conducteurs sont isolés pour la tension la plus élevée présente. On applique alors le facteur de groupement et la règle du tiers.'
+      ),
+      tri(
+        'Range chaque câble ou conduit à son usage le plus adapté.',
+        {
+          Enterré: ['TPC rouge', 'U1000 R2V sous fourreau'],
+          'Encastré dans la maçonnerie': ['ICTA'],
+          'Apparent, garage ou cave': ['IRL'],
+          'Liaison mobile': ['H07RN-F']
+        },
+        'Le TPC est fait pour l’enterré, l’ICTA pour l’encastré, l’IRL pour l’apparent, le H07RN-F souple pour les usages mobiles.'
+      )
+    ]
+  },
+  {
+    id: 'ddr',
+    n: 'Terre et différentiels',
+    i: 'shield',
+    c: '#2e7d32',
+    m: 'protections',
+    ex: [
+      q(
+        'Chez un client, le 30 mA déclenche sans défaut franc. Chaque appareil fuit un peu : 8, 7, 6 et 5 mA. Solution ?',
+        [
+          'Répartir les circuits sur plusieurs différentiels',
+          'Remplacer le 30 mA par un 300 mA de même calibre',
+          'Débrancher la terre des appareils qui fuient le plus',
+          'Passer les disjoncteurs de ce groupe en courbe D'
+        ],
+        '8 + 7 + 6 + 5 = 26 mA : on est dans la zone où il a le droit de couper (15 à 30 mA). On répartit, sans baisser la protection des personnes.'
+      ),
+      q(
+        'Un défaut peut produire un courant continu lissé supérieur à 6 mA. Quel type de différentiel ?',
+        ['Type B', 'Type AC', 'Type A', 'Type S'],
+        'Un courant continu lissé peut « aveugler » les types AC et A. Le type B le détecte.'
+      ),
+      q(
+        'Quelle est la particularité du type F ?',
+        [
+          'Il supporte les courants à fréquences mélangées des variateurs monophasés',
+          'Il est réservé aux circuits triphasés avec un neutre distribué',
+          'Il coupe uniquement les défauts qui durent plus d’une seconde',
+          'Il protège aussi contre les surcharges, comme un disjoncteur'
+        ],
+        'On le rencontre par exemple pour certains lave-linge ou pompes à chaleur à variateur. Il fait tout ce que fait le type A.'
+      ),
+      q(
+        'La prise de terre mesure 160 Ω avec un appareil général 500 mA. Que conclus-tu ?',
+        [
+          'Non conforme : 100 Ω au maximum',
+          'Conforme : il y a des 30 mA',
+          'Conforme en été',
+          'Il suffit de mettre un disjoncteur plus gros'
+        ],
+        '50 V / 0,5 A = 100 Ω. On améliore la prise de terre.'
+      ),
+      q(
+        'Pourquoi mesure-t-on la prise de terre avec la barrette ouverte ?',
+        [
+          'Pour mesurer la prise de terre seule, sans les autres liaisons',
+          'Pour éviter que le telluromètre ne soit alimenté en 230 V',
+          'Pour laisser le sol se décharger avant la mesure',
+          'Pour ajouter la résistance des liaisons équipotentielles'
+        ],
+        'Sinon les canalisations métalliques et les liaisons équipotentielles faussent la mesure. L’installation doit être hors tension pendant ce temps.'
+      ),
+      q(
+        'Tu mesures 230 V entre phase et neutre, 230 V entre phase et terre, et 0 V entre neutre et terre. Cette prise est :',
+        [
+          'Normale en schéma TT',
+          'Privée de conducteur de terre',
+          'Câblée phase et neutre inversés',
+          'Alimentée par deux phases'
+        ],
+        'Le neutre est relié à la terre au transformateur : neutre et terre sont presque au même potentiel.'
+      ),
+      q(
+        'Tu mesures environ 110 V entre phase et terre avec un multimètre à haute impédance, et 230 V entre phase et neutre. Tu suspectes :',
+        [
+          'Un conducteur de terre non raccordé',
+          'Une inversion entre phase et neutre',
+          'Un neutre coupé en amont de la prise',
+          'Une surtension venant du réseau'
+        ],
+        'Un fil de terre en l’air prend une tension fantôme par couplage. Un contrôleur basse impédance ou un test de continuité le confirme.'
+      ),
+      q(
+        'Neutre et terre se touchent en aval d’un différentiel 30 mA. Que se passe-t-il ?',
+        [
+          'Il déclenche dès qu’un appareil consomme un peu',
+          'Rien tant que la phase ne touche pas la terre',
+          'Le disjoncteur du circuit coupe aussitôt en court-circuit',
+          'Il devient plus sensible et coupe à partir de 5 mA'
+        ],
+        'Une partie du courant revient par la terre : le différentiel voit une différence. C’est un défaut classique et déroutant, car il existe même disjoncteurs divisionnaires ouverts s’ils ne coupent pas le neutre.'
+      ),
+      q(
+        'Les neutres de deux circuits sous deux différentiels différents ont été mélangés. Quel symptôme ?',
+        [
+          'Les deux différentiels déclenchent dès qu’on utilise un des circuits',
+          'Les lampes reçoivent 400 V dès que les deux circuits fonctionnent',
+          'Un seul des deux disjoncteurs coupe, toujours le plus petit calibre',
+          'Rien tant que les deux circuits ne fonctionnent pas ensemble'
+        ],
+        'Le courant part par l’un et revient par l’autre : chacun voit une différence. Chaque neutre doit revenir sous son propre différentiel.'
+      ),
+      q(
+        'La liaison équipotentielle principale relie à la borne de terre :',
+        [
+          'Les canalisations métalliques et la structure métallique du bâtiment',
+          'Les neutres de tous les circuits et la borne du compteur',
+          'Les blindages des câbles réseau et les prises RJ45 seulement',
+          'Les carcasses des appareils de classe II et leurs prises'
+        ],
+        'Elle empêche une différence de potentiel dangereuse entre des éléments que l’on peut toucher en même temps.'
+      ),
+      vf(
+        'Un différentiel 30 mA protège quelqu’un qui touche à la fois la phase et le neutre.',
+        false,
+        'Le courant repasse par le neutre : aucune différence. Seule la mise hors tension protège.'
+      ),
+      vf(
+        'Une installation sans terre avec un différentiel 30 mA est aussi sûre qu’une installation avec terre.',
+        false,
+        'Sans terre, la coupure ne vient qu’au moment où quelqu’un touche. C’est une mesure compensatoire, pas une équivalence.'
+      ),
+      num(
+        'Un différentiel 300 mA protège un atelier. Résistance maximale de la prise de terre (UL = 50 V) ?',
+        167,
+        'Ω',
+        0.02,
+        'RA ≤ 50 / 0,3 = 167 Ω.'
+      )
+    ]
+  },
+  {
+    id: 'log',
+    n: 'Logement : cas de terrain',
+    i: 'house',
+    c: '#00695c',
+    m: 'logement',
+    ex: [
+      q(
+        'Le client veut remplacer sa plaque par un modèle de 7 400 W en monophasé. Son circuit est en 6 mm² sous 32 A. Verdict ?',
+        [
+          'Adapté : environ 32 A au maximum, le circuit est prévu pour cela',
+          'Insuffisant : au-delà de 7 000 W, il faut du 10 mm² sous 40 A',
+          'Surdimensionné : on peut repasser en 2,5 mm² sous 20 A',
+          'Interdit : une plaque de cette puissance exige le triphasé'
+        ],
+        'C’est le circuit standard d’une plaque monophasée. On vérifie dans la notice que l’appareil est prévu pour 32 A.'
+      ),
+      q(
+        'Fil pilote d’un radiateur : quel ordre correspond à l’absence de signal ?',
+        ['Confort', 'Éco', 'Hors-gel', 'Arrêt'],
+        'Pas de signal : confort. Signal complet : éco. Demi-alternance négative : hors-gel. Demi-alternance positive : arrêt.'
+      ),
+      q(
+        'Avant d’ouvrir un radiateur à fil pilote, le disjoncteur du radiateur est ouvert. Reste-t-il un risque ?',
+        [
+          'Oui : le fil pilote peut encore être à 230 V',
+          'Non : le fil pilote est toujours en très basse tension',
+          'Non : le disjoncteur coupe forcément tous les fils',
+          'Oui : la résistance garde une charge plusieurs minutes'
+        ],
+        'Le fil pilote vient du programmateur, parfois alimenté par un autre circuit. Il doit être coupé lui aussi ; on vérifie l’absence de tension sur tous les conducteurs.'
+      ),
+      q(
+        'Le chauffe-eau ne chauffe que si l’on force le contacteur sur « I ». Que contrôles-tu ?',
+        [
+          'L’arrivée du signal heures creuses sur la bobine',
+          'La valeur en ohms de la résistance chauffante',
+          'Le réglage du thermostat et son bilame de sécurité',
+          'Le calibre du disjoncteur 20 A du chauffe-eau'
+        ],
+        'Le chauffe-eau et le contact fonctionnent. C’est l’ordre du compteur, ou le petit disjoncteur 2 A qui protège la commande, qui manque.'
+      ),
+      q(
+        'Quel module place-t-on à côté d’un contacteur jour-nuit qui chauffe dans un tableau serré ?',
+        ['Un intercalaire d’aération', 'Un parafoudre', 'Un deuxième différentiel', 'Rien, jamais'],
+        'La bobine alimentée des heures dégage de la chaleur. Beaucoup de notices demandent un espace pour l’évacuer.'
+      ),
+      q(
+        'Un va-et-vient ne marche que si l’autre interrupteur est dans une certaine position. Cause classique ?',
+        [
+          'Un commun et une navette inversés sur un appareil',
+          'Un conducteur de neutre coupé dans la boîte du plafond',
+          'Une navette dont la section est trop faible',
+          'Une phase et un neutre inversés au tableau'
+        ],
+        'On repère le commun (borne L ou P, souvent de couleur différente) et on permute les fils, hors tension.'
+      ),
+      q(
+        'Des lampes LED restent faiblement allumées interrupteur ouvert. Cause fréquente ?',
+        [
+          'Un interrupteur à voyant ou un couplage entre fils longs',
+          'Une tension du réseau supérieure à 240 V la nuit',
+          'Une prise de terre dont la résistance est trop élevée',
+          'Un disjoncteur qui laisse passer un courant de fuite'
+        ],
+        'Le petit courant du voyant suffit à alimenter l’électronique d’une LED. Un module compensateur ou un voyant à trois fils règle le problème.'
+      ),
+      q(
+        'Le client veut une prise dans le volume 2 de sa salle de bains pour son sèche-cheveux. Tu réponds :',
+        [
+          'Non : une prise ordinaire se place hors volumes, sous 30 mA',
+          'Oui, si elle est équipée d’un clapet et marquée IP44',
+          'Oui, si elle est à plus de 1,20 m du sol fini',
+          'Oui, si elle a son propre disjoncteur de 10 A'
+        ],
+        'Seule une prise rasoir avec transformateur de séparation est admise en volume 2.'
+      ),
+      q(
+        'Un logement a une VMC qui s’est arrêtée. Pourquoi ne pas la laisser coupée ?',
+        [
+          'L’humidité et le CO ne sont plus évacués : danger',
+          'Le moteur se bloque s’il ne tourne pas chaque jour',
+          'Le différentiel déclenche si la VMC reste coupée',
+          'Le chauffage consomme davantage sans la VMC'
+        ],
+        'La VMC doit fonctionner en permanence. Avec un appareil à gaz raccordé, c’est une question de vie ou de mort.'
+      ),
+      q(
+        'La sonnette bourdonne sans arrêt. Diagnostic le plus probable ?',
+        [
+          'Le bouton-poussoir est resté collé',
+          'Le neutre est coupé',
+          'Le transformateur est absent',
+          'La terre est coupée'
+        ],
+        'Le circuit reste fermé en permanence ; à la longue, le transformateur ou la bobine chauffe.'
+      ),
+      q(
+        'Le volet roulant monte quand on appuie sur « descente ». Que faire ?',
+        [
+          'Consigner, puis permuter les deux fils de marche',
+          'Consigner, puis permuter la phase et le neutre',
+          'Régler à nouveau les deux fins de course',
+          'Remplacer le condensateur du moteur'
+        ],
+        'Noir et marron commandent chacun un sens. Bleu reste au neutre et vert-jaune à la terre.'
+      ),
+      vf(
+        'Deux moteurs de volet roulant peuvent être mis directement en parallèle sur le même interrupteur.',
+        false,
+        'Les fins de course et condensateurs se renvoient de la tension : un moteur peut repartir ou griller. Il faut des relais ou des commandes prévues pour cela.'
+      ),
+      vf(
+        'Une prise commandée par un interrupteur peut servir de point d’éclairage dans une chambre.',
+        true,
+        'Elle remplace un point lumineux, avec les conditions de la norme sur le nombre de prises et la commande.'
+      )
+    ]
+  },
+  {
+    id: 'mot',
+    n: 'Moteurs et automatismes',
+    i: 'motor',
+    c: '#1565c0',
+    m: 'moteurs',
+    ex: [
+      q(
+        'Plaque : 230/400 V, 8,3/4,8 A. Réseau 400 V. Sur quelle valeur règles-tu le relais thermique (démarrage direct) ?',
+        ['4,8 A', '8,3 A', '13,1 A', '6,5 A'],
+        'En 400 V, ce moteur est couplé en étoile et absorbe 4,8 A : c’est le courant nominal à régler.'
+      ),
+      q(
+        'Un moteur 400/690 V est prévu en étoile-triangle sur un réseau 400 V. Est-ce possible ?',
+        [
+          'Oui : en triangle, ses enroulements reçoivent leurs 400 V',
+          'Non : le réseau devrait fournir 690 V entre phases',
+          'Oui, à condition de le laisser toujours en étoile',
+          'Non : ce démarrage est réservé aux moteurs 230/400 V'
+        ],
+        'Le démarrage étoile-triangle demande que le couplage normal du moteur soit le triangle sur le réseau disponible.'
+      ),
+      q(
+        'En étoile-triangle, que devient le couple au démarrage ?',
+        [
+          'Il est divisé par 3 environ',
+          'Il est multiplié par 3 environ',
+          'Il est divisé par 1,7 environ',
+          'Il reste identique au direct'
+        ],
+        'Tension par enroulement divisée par √3 : courant de ligne et couple divisés par 3. C’est réservé aux démarrages à faible charge.'
+      ),
+      q(
+        'À quoi sert la temporisation entre l’ouverture du contacteur étoile et la fermeture du triangle ?',
+        [
+          'À éviter un court-circuit entre phases',
+          'À laisser refroidir les enroulements',
+          'À laisser le moteur s’arrêter complètement',
+          'À réarmer le relais thermique'
+        ],
+        'Étoile et triangle fermés ensemble mettraient les trois phases en court-circuit. On ajoute un verrouillage électrique et mécanique.'
+      ),
+      q(
+        'Le relais thermique déclenche au bout de 15 minutes. La pince indique 7 A pour un nominal de 4,8 A. Ta priorité ?',
+        [
+          'Chercher ce qui force le moteur ou une phase absente',
+          'Régler le relais à 7 A, puisque c’est le courant réel',
+          'Remplacer le relais, qui est devenu trop sensible',
+          'Mettre des cartouches aM du calibre supérieur'
+        ],
+        'Le relais fait son travail. Roulement grippé, charge bloquée, phase absente : c’est la cause qu’il faut supprimer.'
+      ),
+      q(
+        'Le contacteur vibre bruyamment. Causes possibles ?',
+        [
+          'Tension de bobine trop faible ou entrefer sale',
+          'Relais thermique réglé trop bas ou mal réarmé',
+          'Moteur trop peu chargé ou couplé en étoile',
+          'Calibre des fusibles aM trop élevé en amont'
+        ],
+        'Le noyau est mal attiré. On mesure la tension sur A1-A2 en charge et on contrôle l’état des surfaces.'
+      ),
+      q(
+        'Pourquoi un bouton d’arrêt d’urgence s’accroche-t-il en position enfoncée ?',
+        [
+          'Pour interdire tout redémarrage avant un déverrouillage volontaire',
+          'Pour que la machine reparte seule dès qu’on le déverrouille',
+          'Pour maintenir la bobine alimentée pendant l’arrêt',
+          'Pour remplacer la consignation pendant le nettoyage'
+        ],
+        'Le déverrouiller ne doit pas non plus relancer la machine : il faut un nouvel ordre de marche.'
+      ),
+      q(
+        'Pour relier un variateur à son moteur, on utilise un câble :',
+        [
+          'Blindé, blindage relié à la masse aux deux bouts',
+          'Souple non blindé, le plus long possible',
+          'Blindé, blindage isolé et laissé en l’air',
+          'Rigide non blindé, tiré avec les fils de commande'
+        ],
+        'Le découpage rapide du variateur rayonne. Le blindage limite les perturbations ; on suit la notice du fabricant.'
+      ),
+      q(
+        'Que faut-il attendre avant d’ouvrir un variateur que l’on vient de consigner ?',
+        [
+          'La décharge des condensateurs, durée donnée par la notice',
+          'Le refroidissement complet du moteur et de son câble',
+          'Rien, puisque l’absence de tension côté réseau suffit',
+          'L’extinction de l’afficheur, qui prouve l’absence de tension'
+        ],
+        'Le bus continu reste dangereux plusieurs minutes. On attend, puis on vérifie l’absence de tension.'
+      ),
+      q(
+        'Un détecteur inductif PNP à fermeture est au repos. Que donne sa sortie ?',
+        [
+          '0 V : elle passe au + quand il détecte',
+          '24 V : elle passe à 0 V quand il détecte',
+          '0 V : elle passe à la masse quand il détecte',
+          '24 V : elle ne change jamais d’état'
+        ],
+        'PNP : la sortie envoie le + vers la charge ou l’entrée automate au moment de la détection.'
+      ),
+      q(
+        'Quel type de circuit alimente la commande d’une armoire de machine le plus couramment aujourd’hui ?',
+        ['24 V continu', '400 V alternatif', '230 V continu', '5 V alternatif'],
+        'La très basse tension limite le risque et convient aux automates et capteurs.'
+      ),
+      num(
+        'Moteur triphasé : P utile 4 kW, rendement 0,85, cos φ 0,82, U = 400 V. Courant absorbé ?',
+        8.28,
+        'A',
+        0.03,
+        'P absorbée = 4 000 / 0,85 = 4 706 W. I = 4 706 / (1,732 × 400 × 0,82) ≈ 8,3 A.'
+      ),
+      num(
+        'Un moteur à 3 paires de pôles tourne à 960 tr/min sous 50 Hz. Glissement en % ?',
+        4,
+        '%',
+        0.02,
+        'ns = 60 × 50 / 3 = 1 000 tr/min. g = (1 000 − 960) / 1 000 = 4 %.'
+      )
+    ]
+  },
+  {
+    id: 'mes',
+    n: 'Mesures et diagnostic',
+    i: 'probe',
+    c: '#c62828',
+    m: 'depannage',
+    ex: [
+      q(
+        'Dans une prise en charge, tu mesures 212 V, et 229 V au tableau au même moment. Que cherches-tu ?',
+        [
+          'Une connexion desserrée ou une ligne trop longue',
+          'Une fuite à la terre sur l’appareil branché',
+          'Un interrupteur différentiel devenu trop sensible',
+          'Une inversion entre la phase et le neutre'
+        ],
+        '17 V de chute, soit plus de 7 % : un contact chauffe ou la section ne convient pas. Mesure de point en point, en charge.'
+      ),
+      q(
+        'À vide tu lis 230 V, mais dès que tu branches un appareil la tension s’effondre à 40 V. C’est :',
+        [
+          'Un mauvais contact à forte résistance',
+          'Un court-circuit entre phase et neutre',
+          'Un défaut d’isolement de l’appareil',
+          'Un appareil trop puissant pour la prise'
+        ],
+        'Sans courant, un mauvais contact ne fait pas de chute de tension. C’est pourquoi on teste toujours en charge.'
+      ),
+      q(
+        'Entre les deux bornes d’un interrupteur fermé, sous tension et lampe branchée, tu lis 230 V. Conclusion ?',
+        [
+          'Son contact ne se ferme pas : il est défectueux',
+          'Il fonctionne : il laisse passer toute la tension',
+          'La lampe est grillée, l’interrupteur est bon',
+          'Le neutre est coupé entre la lampe et le tableau'
+        ],
+        'Un contact fermé donne environ 0 V. Lire toute la tension à ses bornes prouve qu’il est resté ouvert.'
+      ),
+      q(
+        'Lampe éteinte, interrupteur fermé : 230 V entre phase et terre à la douille, 0 V entre phase et neutre. Panne ?',
+        ['Neutre coupé', 'Phase coupée', 'Terre coupée', 'Court-circuit'],
+        'La phase arrive (mesure par rapport à la terre) mais le neutre n’est pas là : c’est lui qu’il faut suivre.'
+      ),
+      q(
+        'La pince autour de la phase et du neutre d’un circuit indique 0,04 A. Que mesures-tu ?',
+        [
+          'Le courant de fuite du circuit',
+          'Le courant absorbé par la charge',
+          'La moitié du courant de la charge',
+          'Le courant réactif du circuit'
+        ],
+        'Les deux courants s’annulent : il reste la différence, ici 40 mA. Il faut une pince assez sensible.'
+      ),
+      q(
+        'Résistance d’isolement d’un circuit : 0,3 MΩ avec tout branché, 45 MΩ après avoir débranché le lave-vaisselle. Conclusion ?',
+        [
+          'Le lave-vaisselle est en défaut',
+          'Le câble du circuit est à remplacer',
+          'La prise de terre est trop résistante',
+          'Le circuit et l’appareil sont conformes'
+        ],
+        'Débrancher un à un permet de désigner le coupable. La ligne elle-même est saine.'
+      ),
+      q(
+        'Un défaut n’apparaît que les jours de pluie. Où chercher d’abord ?',
+        [
+          'Circuits extérieurs, boîtes étanches, câbles enterrés',
+          'Circuits de cuisson, plaques et four de la cuisine',
+          'Tableau principal, peignes et borniers de terre',
+          'Circuits de chauffage et thermostats des chambres'
+        ],
+        'L’eau crée une fuite temporaire. On isole ces circuits et on mesure l’isolement juste après la pluie.'
+      ),
+      q(
+        'Quel appareil trouve un point chaud dans un tableau en service sans rien démonter ?',
+        ['Une caméra thermique', 'Un mégohmmètre', 'Un luxmètre', 'Un testeur de continuité'],
+        'Elle montre une borne desserrée ou une phase surchargée. On compare des appareils semblables sous des charges semblables.'
+      ),
+      q(
+        'Pourquoi un multimètre ordinaire peut-il afficher 60 V sur un fil débranché ?',
+        [
+          'Sa grande impédance lui fait capter une tension induite',
+          'Sa pile usée fausse toutes les mesures de tension',
+          'Le fil garde une charge continue pendant des heures',
+          'La terre du bâtiment remonte par son boîtier'
+        ],
+        'Un appareil à basse impédance (LoZ) ou un VAT fait disparaître cette tension fantôme.'
+      ),
+      q(
+        'Mesure de résistance d’un chauffe-eau de 2 400 W : tu lis 22 Ω. La résistance est :',
+        [
+          'Bonne : 230² / 2 400 ≈ 22 Ω',
+          'Coupée : elle devrait valoir 0 Ω',
+          'En court-circuit : il faudrait 220 Ω',
+          'Faible : 2 400 / 230 ≈ 10,4 Ω attendus'
+        ],
+        'R = U² / P. On vérifie aussi l’isolement par rapport à la masse.'
+      ),
+      q(
+        'Dans une recherche par moitiés sur une ligne de 8 boîtes, où mesures-tu d’abord ?',
+        ['À la boîte 4', 'À la boîte 1', 'À la boîte 8', 'Au hasard'],
+        'Chaque mesure élimine la moitié de la ligne : trois mesures suffisent pour 8 boîtes.'
+      ),
+      ord(
+        'Un différentiel ne tient plus. Remets la recherche dans l’ordre.',
+        [
+          'Ouvrir tous les disjoncteurs qu’il alimente',
+          'Réarmer le différentiel seul',
+          'Refermer les disjoncteurs un par un',
+          'Laisser ouvert le circuit qui le fait tomber',
+          'Débrancher les appareils de ce circuit',
+          'Mesurer l’isolement de la ligne hors tension'
+        ],
+        'Du tableau vers l’appareil : on n’ouvre une boîte qu’une fois le circuit désigné.'
+      ),
+      vf(
+        'Une mesure d’isolement correcte prouve que le conducteur de protection est bien raccordé.',
+        false,
+        'Si le PE est coupé, l’isolement peut sembler excellent. C’est pour cela qu’on contrôle la continuité du PE en premier.'
+      )
+    ]
+  },
+  {
+    id: 'ter',
+    n: 'Tertiaire et sécurité incendie',
+    i: 'exam',
+    c: '#4527a0',
+    m: 'industriel',
+    ex: [
+      q(
+        'Quelle autonomie minimale pour un bloc autonome d’éclairage de sécurité (BAES) d’évacuation ?',
+        ['1 heure', '10 minutes', '24 heures', '3 heures'],
+        'Il doit éclairer au moins une heure. Dans les locaux à sommeil, des blocs d’habitation peuvent assurer 5 heures.'
+      ),
+      q(
+        'Que balise l’éclairage d’évacuation ?',
+        [
+          'Les sorties, changements de direction et obstacles',
+          'Les tableaux électriques et les armoires de commande',
+          'Les postes de travail pour y finir sa tâche',
+          'Les places de stationnement et les accès livraison'
+        ],
+        'Il permet de sortir du bâtiment en cas de coupure ou de fumée.'
+      ),
+      q(
+        'À quoi sert la télécommande de mise au repos des blocs de secours ?',
+        [
+          'À éviter qu’ils se déchargent quand on coupe volontairement',
+          'À augmenter leur flux lumineux pendant l’évacuation',
+          'À les remplacer par l’éclairage normal la nuit',
+          'À supprimer l’obligation des essais périodiques'
+        ],
+        'On l’utilise quand l’établissement est fermé et vide.'
+      ),
+      q(
+        'Les blocs de secours se branchent :',
+        [
+          'Après la protection et avant la commande d’éclairage du local',
+          'Après l’interrupteur du local, avec les luminaires',
+          'Sur un circuit de prises de courant du même étage',
+          'Directement en amont de la protection du circuit'
+        ],
+        'Ainsi le bloc réagit à une coupure du circuit d’éclairage, mais pas à l’extinction normale par l’interrupteur.'
+      ),
+      q(
+        'SELV est le nom anglais de :',
+        ['TBTS', 'TBTP', 'HTA', 'BT'],
+        'TBTS = très basse tension de sécurité, séparée des autres circuits et sans liaison à la terre.'
+      ),
+      q(
+        'Dans un ERP, un câble « CR1 » est :',
+        [
+          'Résistant au feu : il fonctionne encore un certain temps',
+          'Non propagateur de la flamme, sans autre garantie',
+          'Sans halogène, mais sans résistance au feu exigée',
+          'Armé, pour résister aux chocs et aux rongeurs'
+        ],
+        'On l’emploie pour les circuits de sécurité. Le C2 est seulement non propagateur de la flamme.'
+      ),
+      q(
+        'Quel niveau d’éclairement moyen vise-t-on couramment sur un plan de travail de bureau ?',
+        ['500 lux', '50 lux', '5 000 lux', '100 lux'],
+        'C’est la valeur habituelle pour l’écriture, la lecture et l’écran. Une circulation se contente d’environ 100 lux.'
+      ),
+      q(
+        'Qu’est-ce qu’un schéma TN-S ?',
+        [
+          'Neutre à la terre, PE séparé du neutre',
+          'Neutre à la terre, PE et neutre confondus',
+          'Neutre isolé, masses reliées à la terre',
+          'Neutre à la terre, masses sur une autre terre'
+        ],
+        'TN-C : conducteur commun PEN. TN-S : deux conducteurs séparés. On ne repasse jamais de S à C vers l’aval.'
+      ),
+      q(
+        'En schéma IT, que faut-il faire au premier défaut d’isolement ?',
+        [
+          'Le rechercher et le supprimer avant le second',
+          'Ne rien faire : l’installation est conçue pour deux défauts',
+          'Couper aussitôt toute l’installation, dans tous les cas',
+          'Relier le neutre à la terre pour l’éliminer'
+        ],
+        'Le premier défaut est signalé par un contrôleur permanent d’isolement. Le second devient un court-circuit.'
+      ),
+      q(
+        'Pourquoi repérer chaque câble des deux côtés dans une armoire ?',
+        [
+          'Pour intervenir vite et sans erreur pendant toute sa vie',
+          'Pour réduire les perturbations entre les câbles voisins',
+          'Pour respecter le facteur de groupement des câbles',
+          'Pour remplacer le schéma, qui devient alors inutile'
+        ],
+        'Le repère doit correspondre au schéma : c’est une exigence de réception.'
+      ),
+      q(
+        'Un local serveur est protégé par un onduleur (ASI). Que se passe-t-il pour toi si tu coupes seulement le disjoncteur du réseau ?',
+        [
+          'Les circuits aval peuvent rester sous tension par les batteries',
+          'Tout est hors tension dès que le disjoncteur est ouvert',
+          'Les batteries se déchargent dans la prise de terre',
+          'Seul le conducteur neutre reste alimenté en aval'
+        ],
+        'Il faut séparer toutes les sources : réseau, onduleur, groupe électrogène, photovoltaïque.'
+      ),
+      vf(
+        'Dans un établissement recevant du public, l’arrêt d’urgence général doit être accessible aux services de secours.',
+        true,
+        'Son emplacement dépend du type d’établissement et du règlement de sécurité ; il ne doit pas être manœuvré par le public.'
+      ),
+      vf(
+        'On peut accrocher un câble électrique sur un tuyau de sprinkler si l’on n’a pas d’autre support.',
+        false,
+        'Une canalisation de protection incendie ne sert jamais de support.'
+      )
+    ]
+  },
+  {
+    id: 'hab',
+    n: 'Habilitation et prévention',
+    i: 'lock',
+    c: '#d32f2f',
+    m: 'securite',
+    ex: [
+      q(
+        'Quelle habilitation vise-t-on au CAP pour exécuter des travaux hors tension avec voisinage possible ?',
+        ['B1V', 'B0', 'BC', 'H2'],
+        'B : basse tension. 1 : exécutant. V : travaux autorisés dans la zone de voisinage renforcé. La formation prépare, l’employeur délivre le titre.'
+      ),
+      q(
+        'Quelle personne reçoit l’ouvrage consigné et dirige ses exécutants ?',
+        [
+          'Le chargé de travaux B2',
+          'Le chargé de consignation BC',
+          'L’exécutant électricien B1',
+          'Le chargé d’intervention BS'
+        ],
+        'Le BC consigne et remet une attestation ; le B2 organise le travail et surveille son équipe.'
+      ),
+      q(
+        'Un agent de maintenance remplace une prise et une ampoule, hors tension, sur un circuit de 16 A. Habilitation adaptée ?',
+        ['BS', 'BC', 'B0', 'BE Essai'],
+        'BS : interventions élémentaires hors tension, sur circuits terminaux de 32 A au plus en alternatif.'
+      ),
+      q(
+        'La limite d’une intervention générale BR en alternatif est :',
+        ['63 A', '32 A', '125 A', '10 A'],
+        'BR : dépannage et connexion en BT, jusqu’à 63 A en alternatif et 125 A en continu.'
+      ),
+      q(
+        'En basse tension, la zone de voisinage renforcé s’étend jusqu’à :',
+        ['30 cm de la pièce nue sous tension', '3 m', '10 cm', '1 m'],
+        'En deçà de 30 cm : outils isolés, gants, écran facial, tapis ou nappe, et habilitation avec V.'
+      ),
+      q(
+        'Avant d’enfiler des gants isolants, tu dois :',
+        [
+          'Contrôler la date, l’état et l’étanchéité en les gonflant',
+          'Les talquer et vérifier qu’ils sont à la bonne taille',
+          'Les tester en touchant une pièce sous très basse tension',
+          'Les passer sous l’eau pour chercher une fuite'
+        ],
+        'Le moindre trou les rend inutiles. On met par-dessus des surgants en cuir si nécessaire.'
+      ),
+      q(
+        'Ton collègue est parti en pause en laissant son cadenas de consignation. Tu fais quoi ?',
+        [
+          'Je n’y touche pas et je préviens le responsable',
+          'Je le coupe après avoir vérifié la zone',
+          'Je pose le mien et je retire le sien',
+          'Je remets sous tension par un autre circuit'
+        ],
+        'Chacun est maître de son cadenas. Il existe une procédure écrite pour les cas exceptionnels.'
+      ),
+      q(
+        'Le VAT indique « absence de tension », mais il ne s’allume plus au second test. Que vaut ta vérification ?',
+        [
+          'Rien : on recommence avec un appareil en bon état',
+          'Elle est valable',
+          'Elle est valable à 50 %',
+          'Elle est valable si le disjoncteur est ouvert'
+        ],
+        'Le test avant et après est justement là pour ça.'
+      ),
+      q(
+        'Quel document encadre l’intervention d’une entreprise extérieure sur un site occupé ?',
+        ['Le plan de prévention', 'Le devis', 'La facture', 'Le schéma unifilaire'],
+        'Il recense les risques liés à la présence des deux entreprises. Sur un chantier de bâtiment avec coordonnateur, c’est le PPSPS.'
+      ),
+      q(
+        'Tu perces un mur dans un immeuble de 1970 et tu trouves une plaque fibreuse suspecte. Réflexe ?',
+        [
+          'Arrêter, baliser et prévenir',
+          'Aspirer et continuer',
+          'Mouiller et casser',
+          'Mettre un masque en papier et finir'
+        ],
+        'Suspicion d’amiante : il faut le repérage avant travaux et du personnel formé.'
+      ),
+      q(
+        'Un escabeau est-il un poste de travail pour câbler un plafond toute la journée ?',
+        [
+          'Non : on installe une plateforme ou un échafaudage roulant',
+          'Oui, à condition qu’un collègue le tienne en permanence',
+          'Oui, si l’on porte un harnais relié à l’escabeau',
+          'Oui, si la hauteur sous plafond est inférieure à 4 m'
+        ],
+        'Échelles et escabeaux sont réservés aux interventions courtes, faute de mieux. On cherche d’abord une protection collective.'
+      ),
+      ord(
+        'Le collègue est électrisé et reste collé au câble. Remets tes gestes dans l’ordre.',
+        [
+          'Protéger : couper le courant sans le toucher',
+          'S’assurer que la zone est sûre',
+          'Examiner s’il répond et s’il respire',
+          'Faire alerter le 15 ou le 112',
+          'Secourir : massage et défibrillateur s’il ne respire pas'
+        ],
+        'Protéger, examiner, alerter, secourir. Une victime d’électrisation doit toujours voir un médecin.'
+      ),
+      vf(
+        'Le recyclage de l’habilitation est recommandé tous les 3 ans.',
+        true,
+        'C’est la périodicité conseillée par la norme NF C 18-510 ; l’employeur peut la réduire.'
+      )
+    ]
+  },
+  {
+    id: 'ren',
+    n: 'Rénovation et installations anciennes',
+    i: 'wrench',
+    c: '#795548',
+    m: 'pieces',
+    ex: [
+      q(
+        'Dans une maison de 1955, un fil rouge et un fil gris arrivent dans une boîte. Que vaut la couleur ?',
+        [
+          'Rien de sûr : on identifie par la mesure',
+          'Le rouge est la phase, le gris le neutre',
+          'Le rouge est une navette, le gris la terre',
+          'Le rouge est la phase, le gris la phase L3'
+        ],
+        'Avant les couleurs actuelles, le rouge a servi à la terre et le gris au neutre, entre autres. On ne se fie qu’à l’appareil de mesure.'
+      ),
+      q(
+        'Tu trouves des conducteurs isolés au tissu dans des tubes métalliques. Ta proposition au client ?',
+        [
+          'Remplacer ces canalisations',
+          'Remettre du ruban isolant',
+          'Ajouter un différentiel et ne rien dire',
+          'Les peindre'
+        ],
+        'L’isolant sèche et tombe. C’est un matériel vétuste, signalé comme anomalie dans un diagnostic.'
+      ),
+      q(
+        'Un tableau à fusibles sans différentiel alimente un logement. Première mesure de mise en sécurité ?',
+        [
+          'Une protection différentielle en tête, adaptée à la terre',
+          'Des fusibles d’un calibre supérieur pour éviter les coupures',
+          'Des prises 2P+T neuves dans toutes les pièces',
+          'Un parafoudre de type 2 en tête de tableau'
+        ],
+        'La mise en sécurité vise d’abord les dangers : coupure générale, différentiel et terre, surintensités, salle de bains, matériels vétustes.'
+      ),
+      q(
+        'Peux-tu poser une prise 2P+T sans conducteur de terre dans la boîte ?',
+        [
+          'Non : elle ferait croire à une protection absente',
+          'Oui, si l’on relie sa terre au conducteur neutre',
+          'Oui, si le circuit est protégé par un 10 A',
+          'Oui, dans une pièce au sol isolant comme une chambre'
+        ],
+        'On tire un PE, ou l’on conserve un matériel cohérent avec l’installation en informant le client. Jamais de liaison neutre-terre.'
+      ),
+      q(
+        'Le client te demande de relier la borne de terre d’une prise au tuyau d’eau. Tu réponds :',
+        [
+          'Non : une canalisation d’eau n’est pas une prise de terre',
+          'Oui, si la canalisation est en cuivre et en eau froide',
+          'Oui, si la liaison est faite avec un collier et du 6 mm²',
+          'Oui, si la résistance mesurée est inférieure à 100 Ω'
+        ],
+        'Un tronçon en plastique suffit à tout rendre dangereux. Les tuyaux se relient à la liaison équipotentielle, pas l’inverse.'
+      ),
+      q(
+        'Avant toute démolition dans un bâtiment dont le permis date d’avant juillet 1997, tu demandes :',
+        [
+          'Le repérage amiante avant travaux',
+          'Le diagnostic de performance énergétique',
+          'L’attestation de conformité du Consuel',
+          'Le contrat du fournisseur d’énergie'
+        ],
+        'L’amiante est interdit en France depuis 1997. Le donneur d’ordre doit fournir ce repérage.'
+      ),
+      q(
+        'Tu dois saigner un mur porteur en béton. Ta réaction ?',
+        [
+          'Je demande l’accord ou je cherche un autre passage',
+          'Je saigne verticalement sur la moitié de l’épaisseur',
+          'Je saigne horizontalement près du plafond, c’est moins risqué',
+          'Je saigne, puis je rebouche au mortier résistant'
+        ],
+        'On ne fragilise pas la structure. Plinthe, goulotte ou cloison permettent souvent de l’éviter.'
+      ),
+      q(
+        'Le diagnostic électrique est exigé à la vente ou à la location si l’installation a plus de :',
+        ['15 ans', '5 ans', '30 ans', '50 ans'],
+        'Il informe l’acquéreur ou le locataire ; ce n’est pas un certificat de conformité.'
+      ),
+      q(
+        'Tu ajoutes un circuit neuf dans un logement ancien. Quelle règle s’applique à ta partie ?',
+        [
+          'La NF C 15-100 en vigueur',
+          'La norme de l’année de construction',
+          'Aucune',
+          'Celle choisie par le client'
+        ],
+        'La partie neuve respecte la norme actuelle et ne doit pas aggraver la sécurité du reste.'
+      ),
+      q(
+        'Tu découvres un défaut dangereux qui n’est pas dans ton devis. Que fais-tu ?',
+        [
+          'J’informe le client par écrit et je sécurise si nécessaire',
+          'Je le répare aussitôt et je l’ajoute à la facture',
+          'Je n’en parle pas, puisque ce n’est pas dans mon devis',
+          'Je le signale à l’oral et je laisse l’installation en service'
+        ],
+        'C’est ton devoir de conseil : une trace écrite te protège aussi.'
+      ),
+      vf(
+        'On peut mélanger dans une même boîte des fils anciens identifiés et des fils neufs si les connexions sont faites dans des bornes adaptées.',
+        true,
+        'À condition que l’état de l’isolant, les sections et la protection du circuit soient corrects, et que la boîte reste accessible.'
+      ),
+      vf(
+        'Remplacer un tableau oblige à vérifier la prise de terre.',
+        true,
+        'Les différentiels neufs n’ont de sens qu’avec une terre correcte. On mesure et on note la valeur.'
+      )
+    ]
+  },
+  {
+    id: 'ene',
+    n: 'Photovoltaïque, recharge, énergie',
+    i: 'sun',
+    c: '#f9a825',
+    m: 'pv',
+    ex: [
+      q(
+        'Pourquoi un court-circuit côté panneaux est-il difficile à détecter par un fusible ?',
+        [
+          'Son courant dépasse à peine le courant normal',
+          'Son courant est limité à 30 mA par l’onduleur',
+          'Sa tension monte trop vite pour un fusible',
+          'Son courant alternatif s’annule 100 fois par seconde'
+        ],
+        'Isc n’est que légèrement supérieur à Impp. La protection repose surtout sur l’isolation et la qualité des connexions.'
+      ),
+      q(
+        'Un arc électrique est plus tenace en courant continu parce que :',
+        [
+          'Le courant ne passe jamais par zéro',
+          'Le courant change de sens trop vite',
+          'La tension est toujours plus élevée',
+          'Le câble solaire est moins isolé'
+        ],
+        'En 50 Hz, le passage par zéro aide à éteindre l’arc. D’où l’interdiction de déconnecter en charge.'
+      ),
+      q(
+        '10 modules de 410 Wc avec Voc = 37 V sont en série. Tension à vide à 25 °C ?',
+        ['370 V', '37 V', '4 100 V', '41 V'],
+        '10 × 37 = 370 V, et davantage par grand froid. On vérifie que l’onduleur le supporte.'
+      ),
+      q(
+        'Quelle étiquette trouve-t-on au disjoncteur d’une maison qui produit et consomme ?',
+        [
+          'Attention, présence de deux sources de tension',
+          'Attention, installation sans mise à la terre',
+          'Attention, tableau réservé au courant continu',
+          'Attention, neutre relié au conducteur de protection'
+        ],
+        'Réseau et photovoltaïque : il faut séparer les deux avant de travailler.'
+      ),
+      q(
+        'Une borne de 7,4 kW en monophasé tire en continu environ :',
+        ['32 A', '16 A', '10 A', '63 A'],
+        '7 400 / 230 ≈ 32 A pendant des heures : section, serrage et ventilation du tableau comptent vraiment.'
+      ),
+      q(
+        'Le client a 6 kVA et veut une borne de 7,4 kW. Ta réponse ?',
+        [
+          'Augmenter l’abonnement ou piloter la charge, après bilan',
+          'Poser un disjoncteur de branchement plus gros soi-même',
+          'Charger la nuit : le compteur ne limite plus la puissance',
+          'Brancher la borne en amont du compteur'
+        ],
+        'La borne dépasse à elle seule l’abonnement. Un gestionnaire d’énergie peut limiter sa puissance.'
+      ),
+      q(
+        'À partir de quelle puissance de borne la qualification IRVE est-elle exigée ?',
+        ['Au-delà de 3,7 kW', 'Au-delà de 22 kW', 'Dès 1 kW', 'Jamais'],
+        'La règle vise les points de recharge installés dans les bâtiments privés et sur le domaine public, avec quelques exceptions.'
+      ),
+      q(
+        'Quel différentiel pour un point de recharge en mode 3 dont la borne ne détecte pas 6 mA continu ?',
+        ['30 mA type B', '30 mA type AC', '300 mA type A', '500 mA type S'],
+        'Si la borne intègre la détection de 6 mA continu, un type A suffit. Chaque point de recharge a son propre 30 mA.'
+      ),
+      q(
+        'Une pompe à chaleur de COP 4 fournit 8 kW de chaleur. Puissance électrique absorbée ?',
+        ['2 kW', '32 kW', '4 kW', '8 kW'],
+        '8 / 4 = 2 kW. Le reste vient de l’air, de l’eau ou du sol.'
+      ),
+      q(
+        'Le délesteur coupe le chauffage quand :',
+        [
+          'La puissance appelée approche la limite de l’abonnement',
+          'La température extérieure passe sous un seuil réglé',
+          'Le différentiel du chauffage détecte une fuite',
+          'Le tarif passe des heures creuses aux heures pleines'
+        ],
+        'Il évite la coupure générale en arrêtant quelques instants les circuits non prioritaires.'
+      ),
+      num(
+        '20 tubes de 58 W, 12 h par jour, 250 jours. Remplacés par des tubes LED de 24 W. Économie annuelle ?',
+        2040,
+        'kWh',
+        0.02,
+        '(58 − 24) × 20 = 680 W. 0,68 × 12 × 250 = 2 040 kWh.'
+      ),
+      vf(
+        'Le soir, un champ photovoltaïque déconnecté du réseau n’a plus du tout de tension, même en plein jour le lendemain.',
+        false,
+        'Dès qu’il y a de la lumière, les modules produisent une tension continue dangereuse, onduleur arrêté ou non.'
+      )
+    ]
+  },
+  {
+    id: 'vdi',
+    n: 'Réseaux et courants faibles',
+    i: 'phone',
+    c: '#0277bd',
+    m: 'comm',
+    ex: [
+      q(
+        'En T568B, quel fil va sur la broche 3 ?',
+        ['Blanc-vert', 'Vert', 'Blanc-orange', 'Bleu'],
+        '1 blanc-orange, 2 orange, 3 blanc-vert, 4 bleu, 5 blanc-bleu, 6 vert, 7 blanc-marron, 8 marron.'
+      ),
+      q(
+        'Quelle paire est à cheval sur les broches 3 et 6 en T568B ?',
+        ['La verte', 'L’orange', 'La bleue', 'La marron'],
+        'C’est l’erreur classique : ranger les fils « deux par deux » casse cette paire et le débit s’effondre.'
+      ),
+      q(
+        'Le testeur montre 1-2-3-6 bons et 4-5-7-8 absents. Quel débit au mieux ?',
+        ['100 Mbit/s', '1 Gbit/s', '10 Gbit/s', '0'],
+        'Le 100 Mbit/s utilise deux paires ; le gigabit demande les quatre.'
+      ),
+      q(
+        'Pour garder les performances, on détorsade chaque paire sur au plus :',
+        ['Environ 13 mm', '10 cm', '5 cm', 'Toute la longueur du connecteur et du câble'],
+        'Plus on détorsade, plus les paires se perturbent entre elles.'
+      ),
+      q(
+        'Longueur maximale d’un canal Ethernet cuivre, cordons compris ?',
+        ['100 m', '30 m', '500 m', '1 000 m'],
+        'En pratique 90 m de câble fixe et 10 m de cordons.'
+      ),
+      q(
+        'PoE signifie que le câble réseau :',
+        [
+          'Alimente aussi l’appareil, en très basse tension',
+          'Est protégé contre les surtensions de foudre',
+          'Transporte le 230 V sur deux de ses paires',
+          'Est blindé paire par paire et relié à la terre'
+        ],
+        'Power over Ethernet : données et alimentation en très basse tension continue par le même câble.'
+      ),
+      q(
+        'Le DTIo d’un logement fibré sert à :',
+        [
+          'Raccorder la fibre qui arrive dans le logement',
+          'Distribuer la fibre vers toutes les prises RJ45',
+          'Convertir le signal de la télévision en Wi-Fi',
+          'Protéger la box contre les surtensions'
+        ],
+        'Dispositif de terminaison intérieur optique : c’est le point de livraison de la fibre, dans ou près du tableau de communication.'
+      ),
+      q(
+        'Pourquoi ne regarde-t-on jamais le bout d’une fibre raccordée ?',
+        [
+          'Le laser infrarouge est invisible et blesse l’œil',
+          'La lumière visible très vive éblouit longtemps',
+          'La fibre porte une tension continue dangereuse',
+          'Le souffle ferait entrer de la poussière dans la fibre'
+        ],
+        'On utilise un stylo optique ou un mesureur, connecteurs protégés.'
+      ),
+      q(
+        'Un interphone à deux fils ne s’entend plus depuis qu’on a tiré un 230 V dans la même gaine. Solution ?',
+        [
+          'Séparer les deux canalisations',
+          'Augmenter la tension de l’interphone',
+          'Relier l’interphone à la terre du 230 V',
+          'Permuter les deux fils de l’interphone'
+        ],
+        'En plus des perturbations, la cohabitation dans le même conduit n’est pas admise.'
+      ),
+      q(
+        'Une étoile VDI au départ du tableau de communication signifie :',
+        [
+          'Un câble séparé par prise RJ45',
+          'Toutes les prises en chaîne',
+          'Un seul câble pour deux prises',
+          'Un câble en boucle'
+        ],
+        'Un défaut sur une prise ne touche pas les autres, et chaque prise peut changer d’usage au brassage.'
+      ),
+      vf(
+        'Un câble en T568A d’un côté et T568B de l’autre donne un câble croisé.',
+        true,
+        'Les appareils récents s’adaptent souvent, mais en câblage fixe on garde le même code aux deux bouts.'
+      )
+    ]
+  },
+  {
+    id: 'cha',
+    n: 'Chantier, client et organisation',
+    i: 'euro',
+    c: '#37474f',
+    m: 'maintenance',
+    ex: [
+      q(
+        'Un plan au 1/50 montre un mur de 8,4 cm. Longueur réelle ?',
+        ['4,20 m', '8,40 m', '1,68 m', '42 m'],
+        '8,4 × 50 = 420 cm = 4,20 m.'
+      ),
+      q(
+        'Que contient un DOE remis en fin de chantier ?',
+        [
+          'Plans à jour, notices et fiches des matériels posés',
+          'Devis, factures et bons de commande du chantier',
+          'Planning, effectifs et comptes rendus de réunion',
+          'Analyse des risques et consignes de sécurité du chantier'
+        ],
+        'Dossier des ouvrages exécutés : il permet d’exploiter et d’entretenir l’installation.'
+      ),
+      q(
+        'Une réserve à la réception, c’est :',
+        [
+          'Un défaut noté au procès-verbal, à corriger par l’entreprise',
+          'Une somme que l’entreprise garde pour ses imprévus',
+          'Un stock de matériel laissé au client pour l’entretien',
+          'Un délai supplémentaire accordé pour finir le chantier'
+        ],
+        'Quand elle est corrigée, on signe la levée de réserve.'
+      ),
+      q(
+        'Le client demande une prise en plus pendant les travaux. La bonne méthode ?',
+        [
+          'Chiffrer et faire signer un avenant avant la pose',
+          'La poser, puis l’ajouter à la facture finale',
+          'La poser et noter son accord oral dans un carnet',
+          'Refuser, car un devis signé ne se modifie jamais'
+        ],
+        'Un accord écrit évite les litiges, sur le prix comme sur la technique.'
+      ),
+      q(
+        'Tu termines à 17 h et le tableau est ouvert dans une maison occupée. Avant de partir :',
+        [
+          'Refermer, isoler les fils en attente et informer l’occupant',
+          'Laisser ouvert, avec une pancarte et un ruban de balisage',
+          'Couper le disjoncteur général et repasser le lendemain',
+          'Laisser l’occupant refermer après lui avoir montré'
+        ],
+        'Rien ne doit rester accessible sous tension, et l’occupant doit savoir ce qui marche.'
+      ),
+      q(
+        'Où vont les chutes de câble cuivre du chantier ?',
+        [
+          'Au tri des métaux, pour être recyclées',
+          'À la benne des gravats, si elles sont courtes',
+          'Aux déchets dangereux, à cause du cuivre',
+          'Au brûlage, pour récupérer le cuivre propre'
+        ],
+        'Brûler les câbles est interdit. Le tri est évalué à l’examen.'
+      ),
+      q(
+        'À qui signales-tu d’abord une difficulté technique qui bloque ton chantier ?',
+        [
+          'À ton chef d’équipe ou responsable',
+          'Au client, pour qu’il choisisse la solution',
+          'Au fournisseur du matériel concerné',
+          'À l’électricien du chantier voisin'
+        ],
+        'On remonte l’information vite et précisément : lieu, problème, ce qui est déjà fait, ce qu’il faut décider.'
+      ),
+      q(
+        'Un client te demande : « Pourquoi ça a sauté ? » La meilleure réponse :',
+        [
+          'Dire simplement la cause, la réparation et comment l’éviter',
+          'Donner tous les détails techniques avec les sigles exacts',
+          'Le rassurer en disant que cela arrive partout',
+          'Lui conseiller de lire la NF C 15-100 sur ce point'
+        ],
+        'La communication avec le client est une compétence évaluée en EP3.'
+      ),
+      q(
+        'Quel document prouve la conformité d’une installation neuve avant sa mise sous tension par le distributeur ?',
+        [
+          'L’attestation de conformité visée par le Consuel',
+          'Le diagnostic électrique remis lors de la vente',
+          'Le procès-verbal de réception signé par le client',
+          'Le bilan de puissance validé par le fournisseur'
+        ],
+        'C’est l’installateur qui l’établit et la signe.'
+      ),
+      num(
+        'Une plinthe suit deux murs de 4,35 m et 3,20 m, avec une porte de 0,83 m à déduire et 10 % de chutes. Longueur à commander ?',
+        7.39,
+        'm',
+        0.02,
+        '(4,35 + 3,20 − 0,83) × 1,10 = 6,72 × 1,10 = 7,39 m, donc 4 barres de 2 m.'
+      ),
+      num(
+        'Main-d’œuvre : 2 électriciens pendant 6 h 30 à 42 € HT de l’heure chacun. Montant HT ?',
+        546,
+        '€',
+        0.01,
+        '2 × 6,5 × 42 = 546 €.'
+      ),
+      ord(
+        'Remets dans l’ordre une journée de chantier réussie.',
+        [
+          'Lire le dossier et repérer les risques',
+          'Vérifier et approvisionner le matériel',
+          'Installer et baliser le poste',
+          'Réaliser et s’autocontrôler',
+          'Trier les déchets et nettoyer',
+          'Rendre compte de l’avancement'
+        ],
+        'Ce sont les compétences CO1, CO2, CO3 et CO8 du référentiel.'
+      )
+    ]
+  }
+];
+XPB.forEach(d => d.ex.forEach((e, i) => ((e.id = `x:${d.id}:${i}`), (e._m = d.m))));
+
+// ---------- études de cas : un dossier, plusieurs questions qui s'enchaînent ----------
+const XPC = [
+  {
+    id: 'pac',
+    n: 'La maison des Morel',
+    s: 'Bilan de puissance et choix de l’abonnement',
+    d: 'Maison de 110 m², tout électrique, monophasé 230 V. Radiateurs : 7 000 W. Chauffe-eau : 2 400 W (heures creuses). Plaque : 7 200 W. Lave-linge, four, lave-vaisselle : 2 000 W chacun. Éclairage et divers : 800 W.',
+    ex: [
+      num('Puissance totale installée ?', 23.4, 'kW', 0.01, '7 + 2,4 + 7,2 + 3 × 2 + 0,8 = 23,4 kW.'),
+      q(
+        'Faut-il un abonnement de 24 kVA ?',
+        [
+          'Non : tout ne fonctionne pas en même temps',
+          'Oui : l’abonnement couvre toujours le total installé',
+          'Oui : un logement tout électrique l’exige',
+          'Non : le chauffage ne compte pas dans le bilan'
+        ],
+        'On applique un facteur de simultanéité et on gère les gros consommateurs.'
+      ),
+      num(
+        'Un soir d’hiver : radiateurs à 70 %, plaque à 50 %, four, éclairage. Puissance appelée ?',
+        11.3,
+        'kW',
+        0.01,
+        '4,9 + 3,6 + 2 + 0,8 = 11,3 kW.'
+      ),
+      q(
+        'Quel abonnement monophasé convient à cette soirée ?',
+        ['12 kVA', '9 kVA', '6 kVA', '3 kVA'],
+        '11,3 kW < 12 kVA. Un délesteur sur le chauffage permettrait de rester à 9 kVA.'
+      ),
+      num(
+        'Combien de circuits de chauffage de 20 A au minimum (4 500 W par circuit) ?',
+        2,
+        'circuits',
+        0,
+        '7 000 / 4 500 = 1,56, donc 2 circuits.'
+      )
+    ]
+  },
+  {
+    id: 'gar',
+    n: 'L’atelier au fond du jardin',
+    s: 'Liaison enterrée, chute de tension, terre',
+    d: 'Un client veut alimenter son atelier depuis le tableau de la maison, à 48 m. Besoin : 4 600 W en 230 V monophasé, cos φ = 1. Liaison enterrée en cuivre, ρ = 0,023 Ω·mm²/m.',
+    ex: [
+      num('Courant d’emploi ?', 20, 'A', 0.01, 'I = 4 600 / 230 = 20 A.'),
+      num(
+        'Chute de tension en 2,5 mm² ?',
+        17.7,
+        'V',
+        0.02,
+        'ΔU = 2 × 48 × 0,023 × 20 / 2,5 = 17,7 V, soit 7,7 % : trop.'
+      ),
+      num(
+        'Section minimale calculée pour ne pas dépasser 5 % (11,5 V) ?',
+        3.84,
+        'mm²',
+        0.02,
+        'S = 2 × 48 × 0,023 × 20 / 11,5 = 3,84 mm².'
+      ),
+      q(
+        'Si l’on vise 3 % sur la liaison pour garder de la marge dans l’atelier, on prend :',
+        ['10 mm²', '4 mm²', '2,5 mm²', '6 mm²'],
+        '3 % = 6,9 V. S = 44,16 / 6,9 = 6,4 mm² : 6 mm² est juste en dessous, on passe à 10 mm².'
+      ),
+      q(
+        'Comment poses-tu la liaison ?',
+        [
+          'Sous fourreau TPC rouge, à 60 cm, avec grillage rouge',
+          'Sous fourreau TPC bleu, à 60 cm, avec grillage bleu',
+          'En H07V-U directement en terre, à 80 cm, avec grillage rouge',
+          'Sous fourreau ICTA, à 20 cm, dans une tranchée sablée'
+        ],
+        'Et on note le tracé sur un plan pour les travaux futurs.'
+      ),
+      q(
+        'Que devient la protection différentielle de l’atelier ?',
+        [
+          'Les prises restent sous 30 mA et le PE va jusqu’à l’atelier',
+          'Un 500 mA suffit, car l’atelier est un local séparé',
+          'Le 30 mA est inutile avec une prise de terre à l’atelier',
+          'Le neutre est relié à la terre dans l’atelier'
+        ],
+        'En TT, on ne relie jamais neutre et terre en aval.'
+      )
+    ]
+  },
+  {
+    id: 'pom',
+    n: 'La pompe qui s’arrête',
+    s: 'Diagnostic d’un départ moteur',
+    d: 'Station de pompage. Moteur 3 kW, 230/400 V, 11/6,4 A, 1 440 tr/min, réseau 3 × 400 V. Le relais thermique déclenche toutes les 10 minutes. Mesures : L1 = 9,8 A, L2 = 9,6 A, L3 = 0 A.',
+    ex: [
+      q(
+        'Quel est le couplage correct de ce moteur ?',
+        ['Étoile', 'Triangle', 'Étoile-triangle', 'Parallèle'],
+        'Enroulements prévus pour 230 V, réseau de 400 V entre phases : étoile.'
+      ),
+      q(
+        'Que disent les mesures de courant ?',
+        [
+          'Il manque la phase L3',
+          'Le moteur est en surcharge équilibrée',
+          'La terre est coupée',
+          'Tout est normal'
+        ],
+        'Marche en deux phases : les deux autres sont surchargées.'
+      ),
+      q(
+        'Tu débranches le moteur et tu refermes le contacteur pour l’essai : 400 V entre toutes les phases en amont ; en aval, 400 V entre L1 et L2 mais presque rien entre L3 et L1. Le défaut est :',
+        [
+          'Dans le contacteur : pôle L3',
+          'Dans le moteur',
+          'Chez le distributeur',
+          'Dans le relais thermique'
+        ],
+        'La tension entre et ne ressort pas : le contact L3 ne se ferme plus.'
+      ),
+      q(
+        'Avant de remplacer le contacteur :',
+        [
+          'Consigner et vérifier l’absence de tension',
+          'Appuyer sur l’arrêt d’urgence et le laisser enfoncé',
+          'Débrancher la bobine A1-A2 du contacteur',
+          'Mettre des gants isolants et travailler vite'
+        ],
+        'Le bouton d’arrêt n’est pas un organe de séparation.'
+      ),
+      q(
+        'Quel contacteur commandes-tu ?',
+        [
+          'AC-3, au moins 9 A, même bobine, mêmes auxiliaires',
+          'AC-1, au moins 9 A, même bobine, mêmes auxiliaires',
+          'AC-3, 6 A, même bobine, mêmes auxiliaires',
+          'AC-3, 9 A, bobine d’une autre tension, sans auxiliaire'
+        ],
+        'AC-3 est la catégorie des moteurs à cage. 9 A AC-3 couvre les 6,4 A de ce moteur.'
+      ),
+      q(
+        'Après remplacement, sur quelle valeur contrôles-tu le réglage du thermique ?',
+        ['6,4 A', '11 A', '9,8 A', '17 A'],
+        'Le courant nominal en 400 V.'
+      )
+    ]
+  },
+  {
+    id: 'app',
+    n: 'Appartement à remettre en sécurité',
+    s: 'Lecture d’un constat et priorités',
+    d: 'T3 de 1968. Constat : pas de différentiel, prises 2P sans terre au séjour, prise à 40 cm de la baignoire, fusibles 25 A sur du 1,5 mm², fils sous tissu dans l’entrée, prise de terre de l’immeuble mesurée à 18 Ω.',
+    ex: [
+      q(
+        'Quelle anomalie peut mettre le feu en silence ?',
+        [
+          'Les fusibles 25 A sur du 1,5 mm²',
+          'La prise de terre à 18 Ω',
+          'Les prises 2P sans terre au séjour',
+          'La prise à 40 cm de la baignoire'
+        ],
+        'Le câble peut chauffer sans que rien ne coupe : il faut 16 A au maximum.'
+      ),
+      q(
+        'La prise de terre de 18 Ω est :',
+        ['Bonne', 'Trop faible', 'Dangereuse', 'À débrancher'],
+        'Très en dessous de 100 Ω. Il reste à distribuer le PE dans l’appartement.'
+      ),
+      q(
+        'Que fais-tu de la prise près de la baignoire ?',
+        [
+          'Je la supprime ou la déplace hors volumes',
+          'J’ajoute un cache',
+          'Je mets une prise 2P+T au même endroit',
+          'Je baisse le calibre'
+        ],
+        'À 40 cm, elle est en volume 2.'
+      ),
+      ord(
+        'Classe les travaux par priorité de sécurité.',
+        [
+          'Installer la protection différentielle et la coupure générale',
+          'Supprimer la prise de la salle de bains',
+          'Remettre des protections adaptées aux sections',
+          'Remplacer les fils sous tissu',
+          'Distribuer la terre et poser des prises 2P+T',
+          'Ajouter des prises de confort'
+        ],
+        'On supprime d’abord ce qui peut tuer ou brûler, puis on améliore le confort.'
+      ),
+      q(
+        'Le client ne veut payer que les prises de confort. Tu :',
+        [
+          'Expliques les dangers par écrit et refuses d’étendre le danger',
+          'Poses les prises et notes les dangers sur la facture',
+          'Poses les prises sur les circuits existants, sans rien changer',
+          'Fais signer une décharge, puis poses les prises'
+        ],
+        'Ta responsabilité d’homme de métier est engagée.'
+      )
+    ]
+  },
+  {
+    id: 'bur',
+    n: 'Bureaux : éclairage à refaire',
+    s: 'Calcul d’éclairement et économies',
+    d: 'Plateau de 10 m × 6 m. On vise 500 lux. Dalles LED de 4 000 lm, 32 W. Coefficient global (utilisation et maintien) : 0,6. Utilisation : 2 500 h par an. Ancienne installation : 16 luminaires de 72 W. Électricité : 0,20 €/kWh.',
+    ex: [
+      num(
+        'Flux lumineux total à installer ?',
+        50000,
+        'lm',
+        0.01,
+        'Φ = E × S / 0,6 = 500 × 60 / 0,6 = 50 000 lm.'
+      ),
+      num(
+        'Nombre de dalles ?',
+        13,
+        'dalles',
+        0,
+        '50 000 / 4 000 = 12,5 : on arrondit à 13 (souvent 14 ou 15 pour une implantation régulière).'
+      ),
+      num('Avec 15 dalles, puissance installée ?', 480, 'W', 0.01, '15 × 32 = 480 W, soit 8 W/m².'),
+      num(
+        'Économie annuelle d’énergie par rapport à l’ancienne installation ?',
+        1680,
+        'kWh',
+        0.02,
+        '(16 × 72 − 480) = 672 W. 0,672 × 2 500 = 1 680 kWh.'
+      ),
+      num('Économie annuelle en euros ?', 336, '€', 0.02, '1 680 × 0,20 = 336 €.'),
+      q(
+        'Quel équipement réduit encore la consommation près des fenêtres ?',
+        [
+          'Une gradation selon la lumière du jour',
+          'Un disjoncteur plus petit',
+          'Des câbles plus gros',
+          'Une minuterie de cage d’escalier'
+        ],
+        'Le capteur maintient 500 lux en baissant les dalles quand le soleil suffit.'
+      )
+    ]
+  },
+  {
+    id: 'inv',
+    n: 'Le différentiel fantôme',
+    s: 'Une vraie enquête',
+    d: 'Le 30 mA n° 2 saute deux ou trois fois par semaine, surtout le matin. Il protège : chauffe-eau, prises chambres, lave-linge, éclairage extérieur, box et ordinateurs. Aucun appareil n’est en panne franche. Courant de fuite mesuré à la pince vers 7 h : 19 mA ; vers 15 h : 9 mA.',
+    ex: [
+      q(
+        'Pourquoi 19 mA est-elle une valeur suspecte ?',
+        [
+          'Entre 15 et 30 mA, il a le droit de déclencher',
+          'Au-delà de 10 mA, un 30 mA doit toujours couper',
+          'Sous 30 mA, elle prouve qu’il n’y a aucune fuite',
+          'Elle montre que le tore est saturé'
+        ],
+        'Une petite perturbation suffit alors à le faire tomber.'
+      ),
+      q(
+        'Qu’est-ce qui change entre 15 h et 7 h ?',
+        [
+          'Humidité du matin et chauffe-eau en fin de nuit',
+          'Tension du réseau plus basse et fréquence instable',
+          'Résistance de la prise de terre plus faible à 15 h',
+          'Courbe de déclenchement modifiée par le froid'
+        ],
+        'Rosée sur l’éclairage extérieur, résistance du chauffe-eau vieillissante : deux suspects.'
+      ),
+      q(
+        'Quelle mesure les départage ?',
+        [
+          'L’isolement de chaque circuit, le matin, hors tension',
+          'La tension de chaque circuit, le matin, en charge',
+          'La résistance de la prise de terre, l’après-midi',
+          'Le courant de chaque phase, la nuit, à la pince'
+        ],
+        'On mesure dans les conditions où le défaut apparaît.'
+      ),
+      q(
+        'Résultats : extérieur 0,6 MΩ, chauffe-eau 0,08 MΩ, le reste au-dessus de 50 MΩ. Verdict ?',
+        [
+          'Le chauffe-eau est en défaut, l’extérieur est à surveiller',
+          'L’extérieur est en défaut, le chauffe-eau est à surveiller',
+          'Les deux sont conformes, le différentiel est à remplacer',
+          'Les deux sont en défaut, tout le câblage est à refaire'
+        ],
+        '0,08 MΩ est sous le minimum de 0,5 MΩ. Sous 230 V, cela laisse fuir environ 3 mA en résistif, davantage quand la résistance est chaude et humide.'
+      ),
+      q(
+        'Quelle amélioration proposes-tu ensuite ?',
+        [
+          'Répartir ces circuits sur deux différentiels',
+          'Remplacer le 30 mA par un modèle 300 mA',
+          'Débrancher la terre du chauffe-eau neuf',
+          'Regrouper ces circuits sur un seul disjoncteur'
+        ],
+        'On évite de cumuler les petites fuites naturelles, surtout celles de l’électronique.'
+      )
+    ]
+  }
+];
+XPC.forEach(c => c.ex.forEach((e, i) => (e.id = `x:c-${c.id}:${i}`)));
+const XPALL = [...XPB, ...XPC].flatMap(d => d.ex);
+
+// ---------- calculs d'expert (à l'infini) ----------
+const xpS = n => [1.5, 2.5, 4, 6, 10, 16, 25, 35].find(s => s >= n - 1e-9);
+Object.assign(GENS, {
+  xSection() {
+    const L = pick([18, 25, 32, 40, 55, 70]),
+      I = pick([10, 16, 20, 25, 32]),
+      p = pick([3, 5]),
+      S0 = (2 * 0.023 * L * I) / ((230 * p) / 100);
+    return num(
+      `Liaison cuivre monophasée 230 V de ${L} m, ${I} A, chute maximale ${p} %. Section minimale calculée (ρ = 0,023) ?`,
+      rd(S0, 3),
+      'mm²',
+      0.03,
+      `ΔU max = 230 × ${p} / 100 = ${fr((230 * p) / 100)} V. S = 2 × 0,023 × ${L} × ${I} / ${fr((230 * p) / 100)} = ${fr(S0)} mm². Section normalisée au-dessus : ${xpS(S0) ? fr(xpS(S0)) + ' mm²' : 'plus de 35 mm²'} (à vérifier aussi avec le courant admissible).`
+    );
+  },
+  xDuTri() {
+    const L = pick([30, 45, 60, 80]),
+      I = pick([16, 25, 32, 40]),
+      S = pick([4, 6, 10, 16]),
+      d = (Math.sqrt(3) * 0.023 * L * I) / S;
+    return num(
+      `Ligne triphasée 400 V cuivre : ${L} m, ${I} A, ${S} mm², cos φ = 1. Chute de tension entre phases (ρ = 0,023) ?`,
+      rd(d, 3),
+      'V',
+      0.03,
+      `ΔU = √3 × ρ × L × I / S = 1,732 × 0,023 × ${L} × ${I} / ${S} = ${fr(d)} V, soit ${fr((d / 400) * 100)} %.`
+    );
+  },
+  xMoteur() {
+    const P = pick([1.5, 2.2, 3, 4, 5.5, 7.5]),
+      r = pick([0.8, 0.84, 0.87]),
+      c = pick([0.78, 0.82, 0.85]),
+      I = (P * 1000) / (r * Math.sqrt(3) * 400 * c);
+    return num(
+      `Moteur triphasé 400 V : ${fr(P)} kW utiles, rendement ${fr(r)}, cos φ ${fr(c)}. Courant absorbé ?`,
+      rd(I, 3),
+      'A',
+      0.03,
+      `P absorbée = ${fr(P * 1000)} / ${fr(r)} = ${fr((P * 1000) / r, 0)} W. I = P / (√3 × U × cos φ) = ${fr(I)} A.`
+    );
+  },
+  xGliss() {
+    const p = pick([1, 2, 3]),
+      ns = 3000 / p,
+      g = pick([2, 3, 4, 5, 6]),
+      n = ns * (1 - g / 100);
+    return num(
+      `Un moteur à ${p} paire${p > 1 ? 's' : ''} de pôles tourne à ${fr(n, 0)} tr/min sous 50 Hz. Glissement en % ?`,
+      g,
+      '%',
+      0.02,
+      `ns = 60 × 50 / ${p} = ${ns} tr/min. g = (${ns} − ${fr(n, 0)}) / ${ns} = ${g} %.`
+    );
+  },
+  xQc() {
+    const P = pick([5, 10, 15, 20, 30]),
+      a = pick([0.65, 0.7, 0.75, 0.8]),
+      t = x => Math.sqrt(1 - x * x) / x,
+      Q = P * (t(a) - t(0.93));
+    return num(
+      `Installation de ${P} kW avec cos φ = ${fr(a)}. Batterie de condensateurs pour atteindre 0,93 ?`,
+      rd(Q, 3),
+      'kvar',
+      0.04,
+      `Qc = P × (tan φ1 − tan φ2) = ${P} × (${fr(t(a), 3)} − ${fr(t(0.93), 3)}) = ${fr(Q)} kvar.`
+    );
+  },
+  xCorr() {
+    const Iz = pick([24, 27, 32, 36, 41, 57]),
+      k = pick([0.65, 0.7, 0.8]),
+      t = pick([0.87, 0.94]);
+    return num(
+      `Un câble admet ${Iz} A. Facteur de groupement ${fr(k)}, facteur de température ${fr(t)}. Courant admissible corrigé ?`,
+      rd(Iz * k * t, 3),
+      'A',
+      0.02,
+      `Iz' = ${Iz} × ${fr(k)} × ${fr(t)} = ${fr(Iz * k * t)} A.`
+    );
+  },
+  xLux() {
+    const l = pick([5, 6, 8, 10]),
+      w = pick([4, 5, 6]),
+      E = pick([200, 300, 500]),
+      F = pick([3000, 3600, 4000]),
+      n = Math.ceil((E * l * w) / 0.6 / F - 1e-9);
+    return num(
+      `Local de ${l} × ${w} m, ${E} lux visés, coefficient global 0,6, luminaires de ${F} lm. Combien de luminaires au minimum ?`,
+      n,
+      '',
+      0,
+      `Flux = ${E} × ${l * w} / 0,6 = ${fr((E * l * w) / 0.6, 0)} lm. ${fr((E * l * w) / 0.6, 0)} / ${F} = ${fr((E * l * w) / 0.6 / F)}, arrondi à ${n}.`
+    );
+  },
+  xRa() {
+    const d = pick([0.03, 0.1, 0.3, 0.5, 0.65, 1]),
+      u = pick([50, 50, 25]);
+    return num(
+      `Différentiel de ${d * 1000} mA, tension limite ${u} V. Résistance maximale de la prise de terre ?`,
+      rd(u / d, 3),
+      'Ω',
+      0.02,
+      `RA ≤ UL / IΔn = ${u} / ${fr(d, 3)} = ${fr(u / d, 0)} Ω.`
+    );
+  },
+  xDefaut() {
+    const RA = pick([20, 35, 50, 70, 90]),
+      RB = pick([5, 10, 15]),
+      I = 230 / (RA + RB);
+    return Math.random() < 0.5
+      ? num(
+          `Schéma TT, défaut franc : RA = ${RA} Ω, RB = ${RB} Ω, 230 V. Courant de défaut ?`,
+          rd(I, 3),
+          'A',
+          0.02,
+          `Id = 230 / (${RA} + ${RB}) = ${fr(I)} A.`
+        )
+      : num(
+          `Schéma TT, défaut franc : RA = ${RA} Ω, RB = ${RB} Ω, 230 V. Tension de contact ?`,
+          rd(RA * I, 3),
+          'V',
+          0.02,
+          `Id = 230 / (${RA} + ${RB}) = ${fr(I)} A. Uc = RA × Id = ${fr(RA * I, 0)} V : ${RA * I > 50 ? 'dangereux, d’où la coupure automatique' : 'sous 50 V'}.`
+        );
+  },
+  xPvC() {
+    const n = pick([8, 9, 10, 12, 14]),
+      v = pick([37, 37.5, 41, 49.5]),
+      b = pick([0.27, 0.29]);
+    return num(
+      `Chaîne de ${n} modules, Voc = ${fr(v)} V à 25 °C, coefficient −${fr(b)} %/°C. Tension à vide à −10 °C ?`,
+      rd(n * v * (1 + (b * 35) / 100), 3),
+      'V',
+      0.02,
+      `Écart de 35 °C : + ${fr(b * 35)} %. U = ${n} × ${fr(v)} × ${fr(1 + (b * 35) / 100, 3)} = ${fr(n * v * (1 + (b * 35) / 100), 0)} V, à comparer au maximum de l’onduleur.`
+    );
+  },
+  xBilan() {
+    const a = pick([3, 4, 5]),
+      pr = pick([5, 8]),
+      n = pick([4, 6, 8]),
+      p = pick([500, 700, 1000]);
+    return num(
+      `Un tableau alimente ${a} kW d’éclairage (simultanéité 1), ${n} postes de ${p} W (0,7) et un chauffage de ${pr} kW (1). Puissance d’emploi ?`,
+      a + (n * p * 0.7) / 1000 + pr,
+      'kW',
+      0.01,
+      `${a} + ${n} × ${fr(p / 1000)} × 0,7 + ${pr} = ${fr(a + (n * p * 0.7) / 1000 + pr)} kW.`
+    );
+  },
+  xLong() {
+    const c = [ri(12, 38), ri(8, 26), ri(5, 19)].map(x => x / 2),
+      s = c.reduce((x, y) => x + y, 0);
+    return num(
+      `Trois lignes : ${c.map(x => fr(x)).join(' m, ')} m. Tu ajoutes 10 % de marge. Longueur de câble à commander ?`,
+      rd(s * 1.1, 3),
+      'm',
+      0.01,
+      `(${c.map(x => fr(x)).join(' + ')}) × 1,10 = ${fr(s * 1.1)} m.`
+    );
+  }
+});
+const XPG = [
+  'xSection',
+  'xDuTri',
+  'xMoteur',
+  'xGliss',
+  'xQc',
+  'xCorr',
+  'xLux',
+  'xRa',
+  'xDefaut',
+  'xPvC',
+  'xBilan',
+  'xLong'
+];
+
+// ─── src/70-expert/61_gestes.js ───
+/**
+ * Gestes du métier
+ *
+ * Modes opératoires pas à pas : outils, étapes, pièges, autocontrôle. Chaque geste a son petit entraînement
+ * (remettre les étapes dans l'ordre + une question) et une case dans le passeport de compétences.
+ * co : compétence du référentiel du CAP (CO1 à CO9).
+ */
+
+const CO_N = {
+  CO1: 'Analyser l’opération et son contexte',
+  CO2: 'Organiser l’opération',
+  CO3: 'Réaliser l’installation',
+  CO4: 'Contrôler les grandeurs',
+  CO5: 'Valider le fonctionnement',
+  CO6: 'Remplacer un matériel',
+  CO7: 'Exploiter les outils numériques',
+  CO8: 'Communiquer entre professionnels',
+  CO9: 'Communiquer avec le client'
+};
+const GST = [
+  {
+    id: 'denud',
+    n: 'Dégainer et dénuder',
+    f: 'Raccorder',
+    co: 'CO3',
+    o: 'Couteau à dégainer ou dégaine-câble, pince à dénuder réglée',
+    e: [
+      'Mesurer la longueur utile dans la boîte (15 à 20 cm)',
+      'Inciser légèrement la gaine extérieure, sans toucher les conducteurs',
+      'Retirer la gaine et couper le bourrage',
+      'Contrôler l’isolant de chaque conducteur',
+      'Dénuder à la longueur gravée sur l’appareillage',
+      'Vérifier que le cuivre n’est ni entaillé ni apparent hors de la borne'
+    ],
+    p: [
+      'Un cuivre entaillé casse et chauffe : on recoupe et on recommence.',
+      'Trop long : cuivre accessible. Trop court : la borne serre l’isolant.'
+    ],
+    q: [
+      'Le cuivre est entaillé par la pince. Que fais-tu ?',
+      [
+        'Je recoupe et je dénude à nouveau',
+        'Je le replie en deux dans la borne',
+        'J’enroule du ruban sur l’entaille',
+        'Je le serre davantage pour compenser'
+      ],
+      'La section est réduite à cet endroit : point chaud et risque de casse.'
+    ]
+  },
+  {
+    id: 'embout',
+    n: 'Sertir un embout sur du fil souple',
+    f: 'Raccorder',
+    co: 'CO3',
+    o: 'Pince à dénuder, embouts à la bonne section, pince à sertir',
+    e: [
+      'Choisir l’embout de la section du conducteur',
+      'Dénuder à la longueur du tube métallique',
+      'Enfiler tous les brins sans en laisser dehors',
+      'Sertir avec la pince adaptée',
+      'Tirer sur le conducteur pour contrôler la tenue'
+    ],
+    p: [
+      'Un brin oublié peut toucher la borne voisine.',
+      'On n’étame pas un fil avant de le mettre sous une vis : l’étain s’écrase et la borne se desserre.'
+    ],
+    q: [
+      'Pourquoi ne pas étamer un fil souple avant une borne à vis ?',
+      [
+        'L’étain flue avec le temps et la borne se desserre',
+        'L’étain est un isolant et coupe le contact',
+        'L’étain rend le cuivre cassant à basse température',
+        'L’étain attaque le laiton de la borne'
+      ],
+      'La pression diminue, la résistance de contact monte et la borne chauffe.'
+    ]
+  },
+  {
+    id: 'borne',
+    n: 'Raccorder une borne à vis ou à ressort',
+    f: 'Raccorder',
+    co: 'CO3',
+    o: 'Tournevis adapté, tournevis dynamométrique si le couple est indiqué',
+    e: [
+      'Vérifier l’absence de tension',
+      'Contrôler le nombre et la section des conducteurs admis par la borne',
+      'Introduire le conducteur à fond',
+      'Serrer au couple indiqué par le fabricant',
+      'Tirer sur chaque conducteur',
+      'Ranger les conducteurs sans contrainte'
+    ],
+    p: [
+      'Trop serré, on écrase le fil ; pas assez, la borne chauffe.',
+      'Pas de souple dans une borne automatique prévue seulement pour du rigide.'
+    ],
+    q: [
+      'Où trouves-tu le couple de serrage d’une borne ?',
+      [
+        'Sur l’appareil ou dans sa notice',
+        'Dans la NF C 15-100, par calibre',
+        'Sur le tournevis, selon sa taille',
+        'Dans le code du travail'
+      ],
+      'En modulaire, il est souvent de l’ordre de 2 N·m, mais seule la notice fait foi.'
+    ]
+  },
+  {
+    id: 'prise',
+    n: 'Poser une prise 2P+T',
+    f: 'Appareillage',
+    co: 'CO3',
+    o: 'Niveau, scie cloche 67 ou 68 mm, boîte, tournevis, contrôleur',
+    e: [
+      'Tracer l’axe à la hauteur du plan',
+      'Percer après avoir vérifié qu’aucun réseau ne passe',
+      'Poser et fixer la boîte',
+      'Amener la gaine jusque dans la boîte',
+      'Raccorder phase, neutre et terre',
+      'Fixer le mécanisme de niveau et poser la plaque',
+      'Contrôler la continuité de la terre, puis la tension'
+    ],
+    p: [
+      'Le conducteur de terre se laisse un peu plus long : il s’arrache en dernier.',
+      'Jamais de prise 2P+T sans terre raccordée.'
+    ],
+    q: [
+      'Pourquoi laisser le fil de terre un peu plus long que les autres ?',
+      [
+        'En cas d’arrachement, il lâche en dernier',
+        'Sa résistance diminue avec sa longueur',
+        'Il doit faire une boucle contre la foudre',
+        'Sa section est plus faible que la phase'
+      ],
+      'La protection reste assurée le plus longtemps possible.'
+    ]
+  },
+  {
+    id: 'dcl',
+    n: 'Équiper un point lumineux (DCL)',
+    f: 'Appareillage',
+    co: 'CO3',
+    o: 'Boîte DCL, socle, fiche, perceuse, tournevis',
+    e: [
+      'Fixer solidement la boîte au support',
+      'Passer phase commandée, neutre et terre',
+      'Raccorder le socle DCL',
+      'Fixer le socle dans la boîte',
+      'Raccorder la fiche au luminaire',
+      'Accrocher le luminaire au piton, puis brancher la fiche'
+    ],
+    p: [
+      'Le luminaire est porté par le piton, jamais par les fils.',
+      'Le conducteur de terre est amené même si la lampe est de classe II.'
+    ],
+    q: [
+      'Le client pose une suspension de classe II. Amènes-tu la terre au point lumineux ?',
+      ['Oui, toujours', 'Non, inutile', 'Seulement en cuisine', 'Seulement si elle est métallique'],
+      'Le prochain luminaire sera peut-être de classe I.'
+    ]
+  },
+  {
+    id: 'irl',
+    n: 'Poser du tube IRL',
+    f: 'Cheminement',
+    co: 'CO3',
+    o: 'Cordeau, niveau, scie à onglet ou coupe-tube, ébavureur, ressort à cintrer',
+    e: [
+      'Tracer l’axe au cordeau ou au laser',
+      'Poser les attaches à intervalles réguliers',
+      'Mesurer et couper le tube d’équerre',
+      'Ébavurer l’intérieur et l’extérieur',
+      'Cintrer au ressort ou poser les accessoires',
+      'Emboîter et clipser les tubes',
+      'Tirer les conducteurs'
+    ],
+    p: [
+      'Une bavure blesse l’isolant pendant le tirage.',
+      'Attaches trop espacées : le tube se déforme (repère : environ 60 cm).'
+    ],
+    q: [
+      'À quoi sert l’ébavurage du tube ?',
+      [
+        'À ne pas blesser l’isolant des conducteurs',
+        'À améliorer l’étanchéité des manchons',
+        'À faciliter le collage des accessoires',
+        'À augmenter la section utile du tube'
+      ],
+      'L’arête d’une coupe est tranchante, surtout sous l’effort du tirage.'
+    ]
+  },
+  {
+    id: 'goul',
+    n: 'Poser goulottes et moulures',
+    f: 'Cheminement',
+    co: 'CO3',
+    o: 'Mètre, niveau, scie et boîte à onglets, perceuse, chevilles',
+    e: [
+      'Relever les cotes et tracer',
+      'Couper le socle, à 45° aux angles sans accessoire',
+      'Fixer le socle de niveau',
+      'Répartir courants forts et faibles par compartiment',
+      'Poser les conducteurs sans croisement inutile',
+      'Clipser le couvercle et les accessoires de finition'
+    ],
+    p: [
+      'Chevilles adaptées au support : le poids des câbles compte.',
+      'Des conducteurs H07V sans gaine n’y sont admis que si le couvercle ne s’ouvre pas sans outil.'
+    ],
+    q: [
+      'Tu coupes une moulure pour un angle de 90° sans accessoire. Chaque morceau est coupé à :',
+      ['45°', '90°', '30°', '60°'],
+      'Deux coupes à 45° forment l’angle droit.'
+    ]
+  },
+  {
+    id: 'aig',
+    n: 'Tirer des conducteurs dans une gaine',
+    f: 'Cheminement',
+    co: 'CO3',
+    o: 'Aiguille ou tire-fil, lubrifiant de tirage, adhésif',
+    e: [
+      'Contrôler que la gaine n’est pas écrasée',
+      'Vérifier la règle du tiers',
+      'Attacher les conducteurs en décalé sur le tire-fil',
+      'Tirer à deux : un pousse et guide, l’autre tire',
+      'Laisser la longueur utile à chaque bout',
+      'Repérer les conducteurs aussitôt',
+      'Contrôler la continuité et l’isolement'
+    ],
+    p: [
+      'Pas d’huile ni de graisse : elles attaquent l’isolant.',
+      'Une gaine avec trop de coudes serrés se tire mal : on prévoit une boîte.'
+    ],
+    q: [
+      'Quel produit facilite le tirage sans abîmer l’isolant ?',
+      [
+        'Un lubrifiant prévu pour câbles',
+        'De l’huile de vidange',
+        'De la graisse de roulement',
+        'De la colle'
+      ],
+      'Les graisses et huiles minérales dégradent le PVC.'
+    ]
+  },
+  {
+    id: 'tab',
+    n: 'Câbler un tableau de logement',
+    f: 'Tableau',
+    co: 'CO3',
+    o: 'Tournevis isolé, peignes, embouts, repères, schéma unifilaire',
+    e: [
+      'Implanter les modules selon le schéma',
+      'Poser les peignes et leurs embouts isolants',
+      'Alimenter les différentiels depuis l’appareil général',
+      'Raccorder les terres sur leur bornier, une par une',
+      'Raccorder chaque circuit : neutre et phase sur le même disjoncteur',
+      'Repérer tous les circuits',
+      'Poser les obturateurs et le capot',
+      'Contrôler les serrages puis les mesures'
+    ],
+    p: [
+      'Un neutre sur le mauvais différentiel les fait déclencher tous les deux.',
+      'Une dent de peigne coupée doit être isolée.'
+    ],
+    q: [
+      'Le neutre du circuit Q3 est sous le différentiel 2, sa phase sous le 1. Que va-t-il se passer ?',
+      [
+        'Déclenchement dès que le circuit consomme',
+        'Fonctionnement normal, sans aucun symptôme',
+        'Déclenchement du disjoncteur Q3 en surcharge',
+        'Tension de 400 V sur le circuit Q3'
+      ],
+      'Chaque différentiel voit un courant qui part et ne revient pas.'
+    ]
+  },
+  {
+    id: 'terre',
+    n: 'Réaliser une prise de terre par piquet',
+    f: 'Tableau',
+    co: 'CO3',
+    o: 'Piquet, masse ou perforateur, regard, câble de cuivre, telluromètre',
+    e: [
+      'Vérifier les réseaux enterrés avant de planter',
+      'Enfoncer le piquet verticalement, sur toute sa longueur',
+      'Raccorder le conducteur de terre avec un collier adapté',
+      'Protéger la connexion dans un regard visitable',
+      'Amener le conducteur à la barrette de mesure',
+      'Mesurer la résistance barrette ouverte, installation hors tension',
+      'Refermer la barrette et noter la valeur'
+    ],
+    p: [
+      'On oublie parfois de refermer la barrette : toute l’installation perd sa terre.',
+      'Valeur trop haute : piquets supplémentaires, écartés, ou plus profonds.'
+    ],
+    q: [
+      'Après la mesure, quel oubli est le plus dangereux ?',
+      [
+        'Ne pas refermer la barrette de terre',
+        'Ne pas nettoyer le piquet',
+        'Ne pas peindre le regard',
+        'Ne pas recompter les colliers'
+      ],
+      'Barrette ouverte = plus aucune masse reliée à la terre.'
+    ]
+  },
+  {
+    id: 'rj',
+    n: 'Raccorder une prise RJ45',
+    f: 'Courants faibles',
+    co: 'CO3',
+    o: 'Dénudeur de câble réseau, connecteur, testeur',
+    e: [
+      'Dégainer sur environ 4 cm sans blesser les paires',
+      'Retourner l’écran et le fil de masse si le câble est blindé',
+      'Placer chaque fil selon le code couleur choisi',
+      'Garder les paires torsadées au plus près des contacts',
+      'Refermer le connecteur et couper l’excédent',
+      'Repérer et tester le lien'
+    ],
+    p: ['Même code (A ou B) aux deux bouts.', 'Détorsader trop long fait chuter le débit.'],
+    q: [
+      'Le testeur montre que 3 et 6 sont inversés à un seul bout. Que fais-tu ?',
+      [
+        'Je refais le connecteur de ce bout',
+        'Je change la box',
+        'J’inverse aussi une autre paire',
+        'Je laisse, ça marchera'
+      ],
+      'Les deux fils de la paire verte sont croisés : la liaison sera mauvaise ou absente.'
+    ]
+  },
+  {
+    id: 'vat',
+    n: 'Vérifier l’absence de tension',
+    f: 'Contrôler',
+    co: 'CO4',
+    o: 'VAT conforme, gants, écran facial, tapis selon le risque',
+    e: [
+      'Mettre ses EPI',
+      'Contrôler l’état du VAT et de ses cordons',
+      'Tester le VAT sur une source connue',
+      'Mesurer entre chaque conducteur actif et la terre',
+      'Mesurer entre conducteurs actifs, neutre compris',
+      'Retester le VAT sur la source connue'
+    ],
+    p: ['Le multimètre n’est pas un VAT.', 'On vérifie au plus près du lieu de travail.'],
+    q: [
+      'Combien de mesures au minimum sur un circuit triphasé avec neutre (phases, neutre, terre) ?',
+      ['10', '3', '6', '4'],
+      '4 conducteurs actifs par rapport à la terre, plus 6 combinaisons entre eux : 10.'
+    ]
+  },
+  {
+    id: 'iso',
+    n: 'Mesurer l’isolement',
+    f: 'Contrôler',
+    co: 'CO4',
+    o: 'Contrôleur d’installation ou mégohmmètre 500 V continu',
+    e: [
+      'Consigner et vérifier l’absence de tension',
+      'Débrancher les récepteurs et le parafoudre',
+      'Fermer les interrupteurs de commande',
+      'Relier phase et neutre du circuit',
+      'Mesurer sous 500 V continu par rapport à la terre',
+      'Laisser l’appareil décharger le circuit',
+      'Noter la valeur, puis tout rebrancher'
+    ],
+    p: [
+      'Un variateur ou une box laissés branchés peuvent être détruits.',
+      'Interrupteur ouvert : une partie du circuit n’est pas contrôlée.'
+    ],
+    q: [
+      'Pourquoi fermer les interrupteurs avant la mesure ?',
+      [
+        'Pour contrôler aussi les fils situés après eux',
+        'Pour protéger leurs contacts des 500 V',
+        'Pour que les lampes indiquent la fin de l’essai',
+        'Pour décharger le circuit après la mesure'
+      ],
+      'Un retour lampe blessé ne serait pas vu.'
+    ]
+  },
+  {
+    id: 'remp',
+    n: 'Remplacer un appareil modulaire',
+    f: 'Maintenir',
+    co: 'CO6',
+    o: 'EPI, VAT, tournevis isolés, appareil équivalent, repères',
+    e: [
+      'Relever les caractéristiques de l’appareil',
+      'Vérifier l’équivalence du remplaçant',
+      'Consigner et vérifier l’absence de tension',
+      'Repérer et photographier les conducteurs',
+      'Déposer l’appareil',
+      'Poser le nouveau et serrer au couple',
+      'Déconsigner et essayer',
+      'Remplir le carnet de maintenance'
+    ],
+    p: [
+      'Même calibre ne suffit pas : courbe, pouvoir de coupure, nombre de pôles, type de différentiel.',
+      'L’appareil hors service part dans la filière des déchets électriques.'
+    ],
+    q: [
+      'Tu remplaces un différentiel 40 A 30 mA type A. Lequel est acceptable ?',
+      ['63 A, 30 mA, type A', '40 A, 300 mA, type A', '40 A, 30 mA, type AC', '25 A, 30 mA, type A'],
+      'Un courant assigné supérieur convient ; la sensibilité et le type doivent être au moins équivalents.'
+    ]
+  },
+  {
+    id: 'moteur',
+    n: 'Raccorder un moteur triphasé',
+    f: 'Industriel',
+    co: 'CO3',
+    o: 'Clé, barrettes, cosses, presse-étoupe, pince ampèremétrique',
+    e: [
+      'Lire la plaque et la tension du réseau',
+      'Choisir le couplage et poser les barrettes',
+      'Contrôler l’isolement des enroulements',
+      'Entrer le câble par le presse-étoupe',
+      'Raccorder les trois phases et la terre avec des cosses',
+      'Refermer la boîte à bornes',
+      'Régler la protection thermique',
+      'Essayer : sens de rotation, puis courant sur les trois phases'
+    ],
+    p: [
+      'Erreur de couplage : moteur grillé ou sans couple.',
+      'On contrôle le sens moteur désaccouplé quand la machine ne supporte pas l’inversion.'
+    ],
+    q: [
+      'Moteur 230/400 V sur un réseau 400 V, couplé par erreur en triangle. Conséquence ?',
+      [
+        'Il est survolté et grille vite',
+        'Il manque de couple et cale',
+        'Il tourne dans l’autre sens',
+        'Il tourne deux fois plus vite'
+      ],
+      'Chaque enroulement reçoit 400 V au lieu de 230 V.'
+    ]
+  },
+  {
+    id: 'recep',
+    n: 'Livrer l’installation au client',
+    f: 'Communiquer',
+    co: 'CO9',
+    o: 'Procès-verbal, schéma du tableau, notices',
+    e: [
+      'Nettoyer et retirer les protections',
+      'Montrer l’appareil de coupure générale',
+      'Expliquer le tableau et ses repères',
+      'Faire tester le bouton T au client',
+      'Faire essayer les commandes et programmations',
+      'Répondre aux questions simplement',
+      'Remettre les documents et faire signer'
+    ],
+    p: ['Pas de sigles sans explication.', 'On note les réserves au lieu de les promettre à l’oral.'],
+    q: [
+      'Quel message donner sur le bouton test du différentiel ?',
+      [
+        'L’essayer régulièrement, selon la notice : il doit couper',
+        'Ne l’essayer qu’en présence d’un électricien',
+        'S’en servir pour couper le logement avant les vacances',
+        'L’essayer une fois tous les dix ans, lors du diagnostic'
+      ],
+      'C’est le seul contrôle que l’occupant peut faire lui-même.'
+    ]
+  }
+];
+IC.gest = IC.wrench;
+// Passeport : gestes à valider « en vrai », en plus des gestes ci-dessus
+const PASS = [
+  ['CO1', 'Lire un plan architectural et coter une implantation'],
+  ['CO1', 'Repérer les risques et citer les mesures de prévention d’un chantier'],
+  ['CO2', 'Établir la liste du matériel et comparer avec la livraison'],
+  ['CO2', 'Installer, baliser puis ranger mon poste, déchets triés'],
+  ['CO3', 'Câbler un va-et-vient et un télérupteur sans schéma sous les yeux'],
+  ['CO3', 'Câbler un démarrage direct de moteur, puissance et commande'],
+  ['CO4', 'Mesurer continuité, isolement et terre avec un contrôleur'],
+  ['CO4', 'Remplir une fiche d’autocontrôle complète'],
+  ['CO5', 'Régler un relais thermique, une horloge et un détecteur'],
+  ['CO5', 'Lever une réserve et refaire l’essai'],
+  ['CO6', 'Remplacer un contacteur ou un disjoncteur consigné'],
+  ['CO6', 'Remplir un carnet de maintenance'],
+  ['CO7', 'Trouver une notice et une valeur de réglage sur Internet'],
+  ['CO7', 'Paramétrer un appareil connecté avec son application'],
+  ['CO8', 'Rendre compte à mon chef : fait, reste à faire, problème'],
+  ['CO9', 'Expliquer le fonctionnement d’une installation à un client']
+];
+const xS = () => {
+  const s = S.xp2 || (S.xp2 = {});
+  for (const k of ['g', 'pas', 'ep', 'cas']) if (!s[k]) s[k] = {};
+  if (!s.hist) s.hist = [];
+  return s;
+};
+
+function gestesHome(back = home) {
+  const s = xS(),
+    fam = [...new Set(GST.map(g => g.f))],
+    me = () => gestesHome(back);
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><h2 class="l3-t">Gestes du métier</h2><p class="l3-sub">Les bons gestes, les pièges et l’autocontrôle. Lis, entraîne-toi, puis fais-le en vrai et coche ton passeport.</p>
+ <div class="l3-cards" style="margin-top:14px"><button class="l3-card" id="g-rj" style="--c:#0277bd"><span class="l3-ci">${ic('plug')}</span><span><b>Atelier RJ45</b><small>Range les 8 fils, passe au testeur, trouve le défaut</small><em>${starsH(s.g.rj45 || 0)}</em></span></button><button class="l3-card" id="g-pa" style="--c:#2e7d32"><span class="l3-ci">${ic('check')}</span><span><b>Mon passeport de compétences</b><small>Ce que je sais faire en vrai, compétence par compétence</small><em>${passPct()} % validé</em></span></button></div>
+ ${fam
+   .map(
+     f =>
+       `<h3 class="cab-h">${f}</h3><div class="l3-cards">${GST.filter(g => g.f === f)
+         .map(
+           g =>
+             `<button class="l3-card" data-g="${g.id}" style="--c:#455a64"><span class="l3-ci">${ic('gest')}</span><span><b>${esc(g.n)}</b><small>${g.e.length} étapes · ${g.co}</small><em>${starsH(s.g[g.id] || 0)}</em></span></button>`
+         )
+         .join('')}</div>`
+   )
+   .join('')}</div>`;
+  $('#bk').onclick = () => go(back);
+  $('#g-rj').onclick = () => go(() => rjView(me));
+  $('#g-pa').onclick = () => go(() => passView(me));
+  $$('[data-g]').forEach(b => (b.onclick = () => go(() => gesteView(b.dataset.g, me))));
+}
+function gesteView(id, back) {
+  const i = GST.findIndex(g => g.id === id),
+    G = GST[i],
+    s = xS();
+  carnetAtelier(
+    {
+      'Courants faibles': 'comm',
+      Contrôler: 'mesures',
+      Industriel: 'moteurs',
+      Tableau: 'tableau',
+      Maintenir: 'maintenance',
+      Communiquer: 'maintenance'
+    }[G.f] || 'cables'
+  );
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><h2 class="l3-t">${esc(G.n)}</h2><p class="l3-sub">${G.co} · ${CO_N[G.co]}</p><div class="l3-panel">
+ <div class="l3-read"><b>Outillage.</b> ${esc(G.o)}.</div>
+ <ol class="xp-steps">${G.e.map(e => `<li>${esc(e)}</li>`).join('')}</ol>
+ <div class="xp-trap"><b>Les pièges</b><ul>${G.p.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>
+ <button class="btn y" id="gg">${ic('bolt')} Je m’entraîne</button><button class="btn ghost" id="gn">Geste suivant : ${esc(GST[(i + 1) % GST.length].n)}</button>
+ <p class="l3-note">Tout travail se fait hors tension, consigné, avec l’accord et sous le regard de ton formateur ou maître d’apprentissage.</p></div></div>`;
+  $('#bk').onclick = () => go(back);
+  $('#gn').onclick = () => go(() => gesteView(GST[(i + 1) % GST.length].id, back));
+  $('#gg').onclick = () => {
+    const others = shuf(GST.filter(g => g !== G));
+    const items = [
+      {
+        ...ord(
+          `${G.n} : remets les étapes dans l’ordre.`,
+          G.e,
+          'L’ordre évite de démonter ce que tu viens de poser, et garde le contrôle pour la fin.'
+        ),
+        id: 'x:g-' + id + ':0'
+      },
+      { ...q(...G.q), id: 'x:g-' + id + ':1' },
+      {
+        ...q(
+          `Quelle remarque concerne « ${G.n} » ?`,
+          [G.p[0], others[0].p[0], others[1].p[0], others[2].p[0]],
+          G.p.join(' ')
+        )
+      }
+    ];
+    go(() =>
+      play(items, {
+        title: G.n,
+        c: '#455a64',
+        back: () => gesteView(id, back),
+        key: 'x:g-' + id,
+        onEnd: res => {
+          const n = res.filter(Boolean).length;
+          s.g[id] = Math.max(s.g[id] || 0, n);
+          save();
+          xpEnd({
+            stars: n,
+            t: `${n} / 3`,
+            m:
+              n === 3
+                ? 'Le geste est clair dans ta tête. Fais-le maintenant en vrai, puis coche ton passeport.'
+                : 'Relis les étapes et recommence.',
+            again: () => gesteView(id, back),
+            back
+          });
+        }
+      })
+    );
+  };
+}
+/** Écran de fin commun. */
+function xpEnd(o) {
+  app.innerHTML = `<div class="wrap l3 xp"><div class="l3-panel" style="margin-top:20px"><div class="l3-end"><div class="l3-stars">${starsH(o.stars)}</div><h3>${esc(o.t)}</h3><p>${o.m}</p><div class="l3-row"><button class="btn y" id="xa">Revoir</button><button class="btn" id="xb">Continuer</button></div></div></div></div>`;
+  $('#xa').onclick = () => go(o.again);
+  $('#xb').onclick = () => go(o.back);
+}
+
+// ---------- passeport ----------
+const passList = () => [
+  ...PASS.map(([c, n], i) => ['p' + i, c, n]),
+  ...GST.map(g => ['g-' + g.id, g.co, g.n])
+];
+const passPct = () => {
+  const L = passList(),
+    s = xS().pas;
+  return Math.round((L.reduce((a, x) => a + (s[x[0]] || 0), 0) / (L.length * 2)) * 100);
+};
+function passView(back) {
+  const s = xS().pas,
+    L = passList(),
+    lv = ['À apprendre', 'Fait avec aide', 'Fait seul'];
+  const draw = () => {
+    app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><h2 class="l3-t">Mon passeport de compétences</h2><p class="l3-sub">Touche une ligne quand tu as fait le geste <b>en vrai</b>. Les 9 compétences sont celles du référentiel du CAP.</p><div class="l3-xp" style="margin:12px 0"><span class="bar"><i style="width:${Math.max(2, passPct())}%"></i></span><b>${passPct()} %</b></div>
+ ${Object.keys(CO_N)
+   .map(
+     c =>
+       `<h3 class="cab-h">${c} · ${CO_N[c]}</h3><div class="xp-pass">${L.filter(x => x[1] === c)
+         .map(
+           x =>
+             `<button data-p="${x[0]}" class="n${s[x[0]] || 0}"><span>${esc(x[2])}</span><b>${lv[s[x[0]] || 0]}</b></button>`
+         )
+         .join('')}</div>`
+   )
+   .join('')}</div>`;
+    $('#bk').onclick = () => go(back);
+    $$('[data-p]').forEach(
+      b =>
+        (b.onclick = () => {
+          const k = b.dataset.p;
+          s[k] = ((s[k] || 0) + 1) % 3;
+          save();
+          b.className = 'n' + s[k];
+          $('b', b).textContent = lv[s[k]];
+          $('.l3-xp b').textContent = passPct() + ' %';
+          $('.l3-xp i').style.width = Math.max(2, passPct()) + '%';
+        })
+    );
+  };
+  draw();
+}
+
+// ---------- atelier RJ45 ----------
+const RJF = {
+  bo: ['Blanc-orange', '#f57c00', 1],
+  o: ['Orange', '#f57c00', 0],
+  bv: ['Blanc-vert', '#2e7d32', 1],
+  b: ['Bleu', '#1565c0', 0],
+  bb: ['Blanc-bleu', '#1565c0', 1],
+  v: ['Vert', '#2e7d32', 0],
+  bm: ['Blanc-marron', '#6d4c41', 1],
+  m: ['Marron', '#6d4c41', 0]
+};
+const RJ = {
+  B: ['bo', 'o', 'bv', 'b', 'bb', 'v', 'bm', 'm'],
+  A: ['bv', 'v', 'bo', 'b', 'bb', 'o', 'bm', 'm']
+};
+function rjView(back) {
+  carnetAtelier('comm', carnetGuess('comm', 'RJ45'));
+  const s = xS();
+  let step = 0,
+    err = 0,
+    T = pick(['A', 'B']);
+  const wire = (k, cls = '') => `<i class="rj-w ${cls}" style="--w:${RJF[k][1]}" data-s="${RJF[k][2]}"></i>`;
+  const head = t =>
+    `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><h2 class="l3-t">Atelier RJ45</h2><p class="l3-sub">Étape ${step + 1} / 4 · ${t}</p><div class="l3-panel" id="l3p">`;
+  const cable = () => {
+    const slots = new Array(8).fill(null);
+    let sel = null,
+      pool = shuf(RJ.B);
+    const draw = msg => {
+      app.innerHTML = `${head(`Câble le connecteur en <b>T568${T}</b>`)}
+ <div class="rj-j">${slots.map((k, i) => `<button data-i="${i}" aria-label="Broche ${i + 1}${k ? ' : ' + RJF[k][0] : ''}">${k ? wire(k) : '<i class="rj-w vide"></i>'}<b>${i + 1}</b></button>`).join('')}</div>
+ <div class="l3-chips">${pool.map(k => `<button data-k="${k}" class="${sel === k ? 'on' : ''}"><span class="rj-dot" style="--w:${RJF[k][1]}" data-s="${RJF[k][2]}"></span>${RJF[k][0]}</button>`).join('')}</div>
+ <div class="l3-read">${msg || 'Choisis un fil, puis touche sa broche. Touche une broche occupée pour retirer le fil. Vue contacts vers toi, languette derrière.'}</div>
+ <button class="btn y" id="rjt" ${slots.includes(null) ? 'disabled' : ''}>Passer au testeur</button>
+ <details class="l3-ret"><summary>Un indice</summary>Les paires bleue (4-5) et marron (7-8) ne changent jamais. En B, l’orange est sur 1-2 et la verte sur 3-6. En A, c’est l’inverse. Le blanc vient toujours en premier, sauf pour la bleue.</details></div></div>`;
+      $('#bk').onclick = () => go(back);
+      $$('[data-k]').forEach(b => (b.onclick = () => ((sel = b.dataset.k), draw())));
+      $$('[data-i]').forEach(
+        b =>
+          (b.onclick = () => {
+            const i = +b.dataset.i;
+            if (slots[i]) {
+              pool.push(slots[i]);
+              slots[i] = null;
+            } else if (sel) {
+              slots[i] = sel;
+              pool = pool.filter(k => k !== sel);
+              sel = pool[0] || null;
+            } else toast('Choisis d’abord un fil.');
+            draw();
+          })
+      );
+      $('#rjt').onclick = () => {
+        const w = RJ[T],
+          bad = slots.map((k, i) => (k === w[i] ? 0 : i + 1)).filter(Boolean);
+        if (!bad.length) {
+          bump(true, 20);
+          draw(
+            `<b class="ok">1-2-3-4-5-6-7-8 : lien conforme.</b> ${T === 'B' ? 'C’est le code le plus courant en France dans l’habitat.' : 'Le T568A est aussi valable que le B : l’important est de garder le même aux deux bouts.'}`
+          );
+          const b = $('#rjt');
+          b.textContent = 'Continuer';
+          b.onclick = () => next();
+        } else {
+          err++;
+          draw(
+            `<b class="ko">Défaut sur ${bad.length > 1 ? 'les broches' : 'la broche'} ${bad.join(', ')}.</b> Retire et replace ces fils.`
+          );
+        }
+      };
+    };
+    draw();
+  };
+  // lecture du testeur
+  const testeur = () => {
+    const P = pick([
+      [
+        'Fil 4 : aucun voyant au bout distant',
+        [1, 2, 3, 0, 5, 6, 7, 8],
+        'Le fil 4 est coupé ou mal inséré',
+        ['Deux fils sont croisés', 'Le câble est trop long', 'Le lien est conforme'],
+        'Un voyant qui reste éteint : le conducteur est ouvert. On refait le connecteur, bleu sur la broche 4.'
+      ],
+      [
+        '1 s’allume en 3, 2 en 6, 3 en 1, 6 en 2',
+        [3, 6, 1, 4, 5, 2, 7, 8],
+        'Un bout est en A et l’autre en B',
+        ['Le fil 1 est coupé', 'Deux fils se touchent', 'Le lien est conforme'],
+        'Les paires orange et verte sont échangées : c’est un câble croisé. On refait un des deux bouts.'
+      ],
+      [
+        '7 et 8 s’allument ensemble à chaque fois',
+        [1, 2, 3, 4, 5, 6, '7+8', '7+8'],
+        'Les fils 7 et 8 se touchent',
+        ['La paire marron est coupée', 'Le câble est croisé', 'Le lien est conforme'],
+        'Court-circuit dans la paire marron, souvent un isolant écrasé dans le connecteur.'
+      ],
+      [
+        '3 s’allume en 6 et 6 en 3',
+        [1, 2, 6, 4, 5, 3, 7, 8],
+        'Les deux fils de la paire verte sont inversés',
+        ['Un bout est en A et l’autre en B', 'Le fil 3 est coupé', 'Le lien est conforme'],
+        'Une seule paire retournée : il faut reprendre un connecteur.'
+      ]
+    ]);
+    app.innerHTML = `${head('Lis le testeur')}<div class="rj-t"><div><small>Émetteur</small>${[1, 2, 3, 4, 5, 6, 7, 8].map(x => `<b>${x}</b>`).join('')}</div><div><small>Distant</small>${P[1].map((x, i) => `<b class="${x === i + 1 ? 'ok' : 'ko'}">${x || '–'}</b>`).join('')}</div></div><div class="l3-read">${P[0]}.</div><div id="rjq"></div></div></div>`;
+    $('#bk').onclick = () => go(back);
+    l3Ask(
+      $('#rjq'),
+      { t: 'Quel est le défaut ?', a: [P[2], ...P[3]], x: P[4] },
+      ok => (ok || err++, next()),
+      { on: ok => bump(ok, ok ? 12 : 2) }
+    );
+  };
+  const next = () => {
+    step++;
+    if (step === 1) testeur();
+    else if (step === 2) ((T = T === 'A' ? 'B' : 'A'), cable());
+    else if (step === 3) testeur();
+    else {
+      const st = err === 0 ? 3 : err <= 2 ? 2 : 1;
+      s.g.rj45 = Math.max(s.g.rj45 || 0, st);
+      save();
+      xpEnd({
+        stars: st,
+        t: err ? `${err} erreur${err > 1 ? 's' : ''}` : 'Sans faute !',
+        m: 'Tu sais câbler en A comme en B et lire un testeur.',
+        again: () => rjView(back),
+        back
+      });
+    }
+    scrollTo(0, 0);
+  };
+  cable();
+}
+
+// ─── src/70-expert/66_epreuves.js ───
+/**
+ * Épreuves pratiques du CAP — EP1, EP2, EP3
+ *
+ * Trois épreuves blanches construites sur les compétences du référentiel (arrêté du 8 février 2018 modifié) :
+ *   EP1 réalisation : CO1, CO2, CO3, CO8 + PSE (coef. 7 dont 1) · 8 h de pratique + 1 h de PSE
+ *   EP2 mise en service : CO4, CO5, CO7 (coef. 4) · 2 h
+ *   EP3 maintenance : CO6, CO9 (coef. 2) · 2 h
+ * Ici les durées sont réduites : l'entraînement porte sur la méthode, les ateliers de l'appli servent de postes.
+ * Une épreuve = une copie { k, suj, end, parts:[{ n, co, w, s }] } gardée en mémoire jusqu'à sa remise.
+ */
+
+const EPD = {
+  ep1: {
+    n: 'EP1 · Réalisation d’une installation',
+    c: '#1565c0',
+    i: 'plug',
+    coef: 7,
+    off: '8 h de pratique et 1 h de PSE',
+    min: 60
+  },
+  ep2: { n: 'EP2 · Mise en service', c: '#00695c', i: 'check', coef: 4, off: '2 h', min: 40 },
+  ep3: { n: 'EP3 · Maintenance', c: '#c62828', i: 'wrench', coef: 2, off: '2 h', min: 40 }
+};
+
+// ---------- sujets EP1 ----------
+// mat : [désignation, nécessaire ?] · circ : [circuit, section, calibre]
+const EP1 = [
+  {
+    n: 'Studio étudiant',
+    ctx: 'Rénovation complète d’un studio de 24 m² au 2e étage d’un immeuble de 1974 occupé. Alimentation monophasée 230 V, schéma TT. Tu équipes la cellule d’essai : entrée, séjour et coin cuisine.',
+    wire: ['vv', 'repiq'],
+    circ: [
+      ['Éclairage (6 points)', '1,5', '16'],
+      ['Prises séjour (11 prises)', '2,5', '20'],
+      ['Prises plan de travail', '2,5', '20'],
+      ['Plaque de cuisson', '6', '32'],
+      ['VMC', '1,5', '2'],
+      ['Chauffe-eau', '2,5', '20']
+    ],
+    mat: [
+      ['2 mécanismes va-et-vient', 1],
+      ['3 prises 2P+T 16 A', 1],
+      ['Conducteurs H07V-U 1,5 mm² et 2,5 mm²', 1],
+      ['Gaine ICTA et boîtes d’encastrement', 1],
+      ['1 boîte et 1 socle DCL', 1],
+      ['Connexions rapides', 1],
+      ['1 permutateur', 0],
+      ['Câble U1000 R2V 5G16', 0],
+      ['1 contacteur triphasé', 0],
+      ['Prises 32 A triphasées', 0]
+    ],
+    ex: [
+      q(
+        'L’immeuble date de 1974. Quel document exiges-tu avant de percer ?',
+        [
+          'Le repérage amiante avant travaux',
+          'Le diagnostic de performance énergétique',
+          'Le carnet d’entretien de l’immeuble',
+          'Le certificat du Consuel d’origine'
+        ],
+        'Permis antérieur au 1er juillet 1997 : le donneur d’ordre doit le fournir.'
+      ),
+      q(
+        'L’immeuble est occupé. Quelle mesure pour les autres habitants ?',
+        [
+          'Baliser, limiter bruit et poussière, ne rien laisser ouvert',
+          'Couper l’immeuble entier pendant toute la durée des travaux',
+          'Demander aux habitants de rester chez eux la journée',
+          'Travailler le soir, quand les couloirs sont vides'
+        ],
+        'On protège les tiers autant que soi.'
+      ),
+      num(
+        'Au plan 1/50, le mur du séjour mesure 9,6 cm. Longueur réelle ?',
+        4.8,
+        'm',
+        0.01,
+        '9,6 × 50 = 480 cm = 4,80 m.'
+      ),
+      q(
+        'À quelle hauteur poses-tu les commandes d’éclairage ?',
+        ['Entre 0,90 et 1,30 m', 'À 1,80 m', 'À 0,30 m', 'Au choix du client, sans limite'],
+        'Et près de la porte, côté poignée.'
+      ),
+      q(
+        'Tu travailles comme exécutant hors tension, à côté d’un tableau resté alimenté. Quelle habilitation ?',
+        ['B1V', 'B0', 'BS', 'Aucune'],
+        'V autorise la zone de voisinage renforcé ; ton employeur délivre l’habilitation.'
+      )
+    ]
+  },
+  {
+    n: 'Cage d’escalier et caves',
+    ctx: 'Une copropriété de 1992 refait l’éclairage de l’escalier (3 niveaux) et ajoute deux circuits en cave, sous conduits IRL. Local sec, passage fréquent. Schéma TT.',
+    wire: ['tl3', 'deuxcirc'],
+    circ: [
+      ['Éclairage escalier', '1,5', '16'],
+      ['Prises de service (8 prises, 1,5 mm²)', '1,5', '16'],
+      ['Prises atelier (12 prises)', '2,5', '20'],
+      ['VMC collective, circuit dédié 1,5 mm² sous 16 A', '1,5', '16'],
+      ['Borne 7,4 kW monophasée (40 A, notice)', '10', '40']
+    ],
+    mat: [
+      ['1 télérupteur modulaire', 1],
+      ['3 boutons-poussoirs', 1],
+      ['Tube IRL, attaches et accessoires', 1],
+      ['Boîtes de dérivation étanches', 1],
+      ['Conducteurs H07V-U', 1],
+      ['2 interrupteurs différentiels 30 mA', 1],
+      ['2 mécanismes va-et-vient', 0],
+      ['1 permutateur', 0],
+      ['Gaine ICTA orange', 0],
+      ['1 relais thermique', 0]
+    ],
+    ex: [
+      q(
+        'Pourquoi un télérupteur plutôt que des va-et-vient ici ?',
+        [
+          'Avec trois commandes, de simples poussoirs en parallèle suffisent',
+          'Il éteint automatiquement au bout d’une durée réglée',
+          'Il est le seul autorisé dans les parties communes',
+          'Les va-et-vient ne peuvent pas commander plusieurs lampes'
+        ],
+        'Pour une extinction automatique, on prendrait une minuterie.'
+      ),
+      q(
+        'L’escalier est passant. Quel moyen d’accès pour travailler au plafond d’un palier ?',
+        [
+          'Une plateforme adaptée aux escaliers, zone balisée',
+          'Un escabeau à cheval sur deux marches, tenu par un collègue',
+          'Une échelle posée contre la rampe et attachée',
+          'Un échafaudage roulant avec une roue sur la première marche'
+        ],
+        'Le risque de chute est le premier risque mortel du bâtiment.'
+      ),
+      num(
+        'Trois tronçons d’IRL : 6,40 m, 4,75 m et 3,10 m. Avec 10 % de chutes, longueur à prévoir ?',
+        15.7,
+        'm',
+        0.01,
+        '14,25 × 1,10 = 15,7 m, soit 6 barres de 3 m.'
+      ),
+      q(
+        'Dans un conduit IRL de 13 mm intérieur utile (133 mm²), section maximale occupée ?',
+        ['Environ 44 mm²', 'Environ 66 mm²', 'Environ 100 mm²', 'Environ 133 mm²'],
+        'Règle du tiers : 133 / 3 ≈ 44 mm².'
+      ),
+      q(
+        'Qui préviens-tu avant de couper l’éclairage commun ?',
+        [
+          'Le syndic ou le gardien, avec un affichage',
+          'Le fournisseur d’énergie de la copropriété',
+          'Les pompiers, pour chaque coupure prévue',
+          'Le Consuel, avec un formulaire de coupure'
+        ],
+        'Une coupure non annoncée dans un escalier est dangereuse.'
+      )
+    ]
+  },
+  {
+    n: 'Petit atelier de menuiserie',
+    ctx: 'Un artisan s’installe dans un local neuf. Alimentation 3 × 400 V + N. Tu câbles le départ moteur de l’aspirateur à copeaux et un circuit d’éclairage. Poussières de bois : dépoussiérage obligatoire des matériels.',
+    wire: ['auto', 'dd3p'],
+    circ: [
+      ['Éclairage (LED)', '1,5', '16'],
+      ['Prises 16 A établi (10 prises)', '2,5', '20'],
+      ['Scie à ruban triphasée 16 A', '2,5', '16'],
+      ['Prise 32 A triphasée', '6', '32']
+    ],
+    mat: [
+      ['1 contacteur triphasé, bobine à la tension de commande', 1],
+      ['1 relais thermique réglable autour du courant nominal', 1],
+      ['1 porte-fusibles sectionneur avec cartouches aM', 1],
+      ['Boutons Marche et Arrêt', 1],
+      ['Conducteurs souples H07V-K et embouts', 1],
+      ['Bornes et repères', 1],
+      ['1 télérupteur', 0],
+      ['Socles DCL', 0],
+      ['1 minuterie d’escalier', 0],
+      ['Cartouches gG à la place des aM et du thermique', 0]
+    ],
+    ex: [
+      q(
+        'Plaque de l’aspirateur : 230/400 V, 5,9/3,4 A. Couplage et réglage du thermique ?',
+        ['Étoile, 3,4 A', 'Triangle, 5,9 A', 'Étoile, 5,9 A', 'Triangle, 3,4 A'],
+        'Réseau 400 V : étoile, et on règle au courant correspondant.'
+      ),
+      q(
+        'Quel indice de protection viser dans un atelier poussiéreux ?',
+        [
+          'IP5X au minimum, protégé contre les poussières',
+          'IPX5 au minimum, protégé contre les jets d’eau',
+          'IP2X au minimum, protégé contre les doigts',
+          'IK10 au minimum, protégé contre les chocs'
+        ],
+        'Le premier chiffre concerne les corps solides et la poussière. Des poussières combustibles peuvent imposer des règles spéciales (zones ATEX).'
+      ),
+      q(
+        'Quel risque particulier crée la poussière de bois ?',
+        ['Incendie et explosion', 'Corrosion des bornes', 'Brouillage radio', 'Usure du cuivre'],
+        'Elle s’accumule sur les parties chaudes : on nettoie et on ventile.'
+      ),
+      num(
+        'Longueur de câble : 14,5 m et 9,5 m, 10 % de marge. Longueur à couper au total ?',
+        26.4,
+        'm',
+        0.01,
+        '24 × 1,10 = 26,4 m.'
+      ),
+      q(
+        'Que commande le bouton d’arrêt d’urgence ?',
+        [
+          'L’arrêt sûr de la machine, sans redémarrage au déverrouillage',
+          'L’arrêt de la machine, qui repart dès qu’on le déverrouille',
+          'La consignation complète de la machine avant l’entretien',
+          'La coupure du différentiel de tête de l’atelier'
+        ],
+        'Il s’ajoute aux autres protections, il ne les remplace pas.'
+      )
+    ]
+  }
+];
+const EP_CR = [
+  [
+    q(
+      'Fin de journée : que contient un compte rendu utile à ton chef ?',
+      [
+        'Fait, reste à faire, problèmes et décisions attendues',
+        'Heure d’arrivée, heure de départ et temps de pause',
+        'Liste complète des outils utilisés dans la journée',
+        'Prix du matériel posé et marge de l’entreprise'
+      ],
+      'Court, précis, daté, avec le lieu.'
+    ),
+    q(
+      'Il manque 2 mécanismes à la livraison. Le bon message ?',
+      [
+        '« Chantier Studio : il manque 2 va-et-vient. Besoin demain 8 h, sinon l’entrée est bloquée. »',
+        '« Bonjour, la livraison n’est pas complète, il manque des mécanismes, merci de voir. »',
+        '« Le fournisseur s’est encore trompé, je ne peux pas travailler dans ces conditions. »',
+        '« Il manque 2 va-et-vient, mais ce n’est pas grave, je verrai la semaine prochaine. »'
+      ],
+      'Quoi, combien, où, pour quand et la conséquence.'
+    ),
+    ord(
+      'Range les phrases de ton message à la hiérarchie.',
+      [
+        'Je suis sur le chantier du 2e étage',
+        'La saignée tombe sur une gaine non prévue',
+        'J’ai arrêté et protégé la zone',
+        'Je propose de passer en plinthe',
+        'Peux-tu me confirmer avant 14 h ?'
+      ],
+      'Lieu, fait, action, proposition, demande.'
+    )
+  ],
+  [
+    q(
+      'Le plaquiste veut fermer la cloison avant ton contrôle. Tu dis :',
+      [
+        '« Laisse-moi 10 minutes pour contrôler, puis je te libère la zone. »',
+        '« Ferme, on percera s’il y a un problème plus tard. »',
+        '« Ferme ce côté, je contrôlerai par les boîtes. »',
+        '« Attends la semaine prochaine, je n’ai pas le temps. »'
+      ],
+      'Une boîte oubliée derrière une cloison coûte très cher.'
+    ),
+    q(
+      'Tu constates une erreur sur le plan. À qui en parles-tu ?',
+      [
+        'À ton responsable, avec le numéro du plan et l’endroit',
+        'Au client, pour qu’il fasse refaire le plan',
+        'À personne : tu corriges sur place au mieux',
+        'Au plaquiste, qui adaptera ses cloisons'
+      ],
+      'On ne modifie jamais un plan sans validation et sans trace.'
+    ),
+    q(
+      'Où notes-tu une modification réalisée ?',
+      [
+        'Sur le plan de récolement et le compte rendu',
+        'Sur le mur, au crayon, à côté de l’appareil',
+        'Sur ton téléphone, pour t’en souvenir',
+        'Sur le devis, à la ligne des imprévus'
+      ],
+      'Le dossier final doit montrer ce qui existe vraiment.'
+    )
+  ]
+];
+
+// ---------- sujets EP2 : réglages et notices ----------
+const EP2 = [
+  {
+    n: 'Cabinet médical',
+    ctx: 'L’installation du cabinet est terminée. Avant la livraison : contrôles, réglages, essais et levée des réserves.',
+    not: 'Horloge : enseigne allumée de 7 h 30 à 19 h, du lundi au vendredi. — Détecteur du couloir (notice) : LUX = seuil de luminosité, de 5 (nuit) à 2 000 (jour) ; TIME = durée, de 5 s à 10 min ; SENS = portée, de 2 à 8 m. — Volet roulant : fins de course réglables, durée de montée 25 s.',
+    reg: [
+      q(
+        'Le couloir est aveugle (sans fenêtre). Où règles-tu LUX ?',
+        [
+          'Au maximum : il doit détecter même s’il fait clair',
+          'Au minimum : il ne fait jamais assez clair',
+          'Au milieu : c’est le réglage neutre conseillé',
+          'Sur 5 lux : le couloir est considéré comme la nuit'
+        ],
+        'Avec un seuil bas, la lumière d’à côté l’empêcherait de fonctionner.'
+      ),
+      q(
+        'Le client veut que la lumière reste 2 minutes. Tu agis sur :',
+        ['TIME', 'LUX', 'SENS', 'Le disjoncteur'],
+        'TIME règle la durée après la dernière détection.'
+      ),
+      num(
+        'Combien d’heures d’allumage de l’enseigne par semaine ?',
+        57.5,
+        'h',
+        0.005,
+        '11 h 30 par jour × 5 = 57 h 30 = 57,5 h.'
+      ),
+      q(
+        'Pour essayer le détecteur rapidement, tu mets provisoirement TIME sur :',
+        [
+          '5 s, puis je remets la durée demandée',
+          '10 min, puis je chronomètre l’extinction',
+          '2 min, et j’attends à chaque essai',
+          '5 s, et je laisse ce réglage au client'
+        ],
+        'On vérifie la zone de détection sans attendre, puis on fait le réglage définitif.'
+      ),
+      q(
+        'Le volet s’arrête 10 cm avant le bas. Tu règles :',
+        ['La fin de course basse', 'La fin de course haute', 'Le disjoncteur', 'Le condensateur'],
+        'Selon la procédure de la notice du moteur.'
+      )
+    ],
+    num: [
+      q(
+        'Tu cherches la notice du détecteur. La source la plus fiable ?',
+        [
+          'Le site du fabricant, avec la référence exacte',
+          'Un forum, avec une photo de l’appareil',
+          'Une vidéo d’installation très regardée',
+          'La notice d’un modèle voisin de la même marque'
+        ],
+        'La référence complète évite un mauvais réglage.'
+      ),
+      q(
+        'L’horloge se programme par une application. Le client doit :',
+        [
+          'Être propriétaire du compte et choisir son mot de passe',
+          'Utiliser ton compte pour que tu puisses le dépanner',
+          'Garder le mot de passe d’usine pour ne pas l’oublier',
+          'T’envoyer son mot de passe par message pour l’archiver'
+        ],
+        'Usage responsable du numérique : les accès appartiennent au client.'
+      ),
+      q(
+        'Tu photographies le tableau pour le dossier. Précaution ?',
+        [
+          'Ne montrer ni personne ni donnée privée, et prévenir le client',
+          'Publier la photo sur la page de l’entreprise avec l’adresse',
+          'Cadrer large pour montrer le bureau et les dossiers',
+          'Garder la photo sur ton téléphone sans en parler'
+        ],
+        'Un cabinet médical contient des informations confidentielles.'
+      )
+    ],
+    res: [
+      er(
+        'Réserve 1 : le circuit prises en 1,5 mm² est protégé par un disjoncteur {20|16} A.',
+        '1,5 mm² : 16 A au maximum.'
+      ),
+      er(
+        'Réserve 2 : les blocs de secours sont raccordés en {aval|amont} de l’interrupteur d’éclairage.',
+        'Ils doivent rester alimentés quand on éteint la lumière.'
+      ),
+      q(
+        'Réserve 3 : le repérage du tableau est absent. Pour la lever, tu :',
+        [
+          'Repères chaque circuit, l’essaies et mets le schéma à jour',
+          'Recopies le repérage d’un cabinet du même modèle',
+          'Notes les calibres sous chaque disjoncteur, sans les circuits',
+          'Demandes au client de repérer lui-même à l’usage'
+        ],
+        'Un repère faux est pire que pas de repère : on contrôle circuit par circuit.'
+      )
+    ]
+  },
+  {
+    n: 'Atelier de réparation de vélos',
+    ctx: 'Le local comporte un compresseur triphasé, un éclairage et des prises. Tu mets en service et tu règles les protections.',
+    not: 'Compresseur : 2,2 kW, 230/400 V, 8,3/4,8 A, 1 430 tr/min. — Relais thermique : plage 4 à 6 A, bouton RESET manuel ou automatique, bouton TEST. — Interrupteur crépusculaire de la vitrine : seuil 5 à 200 lux, retard à la commutation 60 s. — Pressostat : coupure à 8 bar, reprise à 6 bar.',
+    reg: [
+      q(
+        'Réglage du relais thermique (réseau 3 × 400 V) ?',
+        ['4,8 A', '8,3 A', '6 A', '4 A'],
+        'Couplage étoile en 400 V : 4,8 A.'
+      ),
+      q(
+        'RESET manuel ou automatique ?',
+        [
+          'Manuel : on cherche la cause avant de repartir',
+          'Automatique : le compresseur repart sans perte de temps',
+          'Automatique : cela protège mieux le moteur',
+          'Manuel : cela évite de régler le courant'
+        ],
+        'Un redémarrage automatique après surcharge peut surprendre quelqu’un.'
+      ),
+      q(
+        'À quoi sert le bouton TEST du relais thermique ?',
+        [
+          'À vérifier que 95-96 coupe bien la commande',
+          'À vérifier que le moteur démarre dans le bon sens',
+          'À afficher le courant absorbé par le moteur',
+          'À remettre le relais en service après un défaut'
+        ],
+        'Le contacteur doit retomber.'
+      ),
+      num(
+        'Différentiel de pression du pressostat ?',
+        2,
+        'bar',
+        0.01,
+        '8 − 6 = 2 bar : le moteur ne redémarre qu’à 6 bar.'
+      ),
+      q(
+        'La vitrine s’allume et s’éteint au passage des phares. Tu agis sur :',
+        [
+          'Le retard à la commutation et la place du capteur',
+          'Le calibre du disjoncteur de la vitrine',
+          'Le seuil, réglé au maximum de 200 lux',
+          'La section du câble du capteur'
+        ],
+        'Le retard évite de réagir à une lumière brève.'
+      )
+    ],
+    num: [
+      q(
+        'Quelle recherche donne le plus vite la bonne notice ?',
+        [
+          'Marque + référence exacte + « notice »',
+          'Marque + couleur + « relais compresseur »',
+          '« Relais thermique qui déclenche » + ville',
+          '« Schéma électrique compresseur » + image'
+        ],
+        'La référence est gravée sur l’appareil.'
+      ),
+      q(
+        'La notice trouvée est en anglais. « Rated current » signifie :',
+        ['Courant assigné', 'Courant de fuite', 'Courant de court-circuit', 'Tension de bobine'],
+        'Rated = assigné, nominal.'
+      ),
+      q(
+        'Tu envoies le procès-verbal au client par courriel. Tu vérifies :',
+        [
+          'Le destinataire, le fichier joint et la lisibilité des valeurs',
+          'Que toute l’entreprise est en copie visible',
+          'Que l’objet est vide, pour rester discret',
+          'Que les valeurs non conformes ont été effacées'
+        ],
+        'Un PV contient des données du client.'
+      )
+    ],
+    res: [
+      er(
+        'Réserve 1 : le relais thermique est réglé sur {8,3|4,8} A alors que le moteur est couplé en étoile sous 400 V.',
+        'À 8,3 A, le moteur grillerait avant la coupure.'
+      ),
+      er(
+        'Réserve 2 : le conducteur de protection du compresseur est {bleu|vert-jaune}.',
+        'Le vert-jaune est réservé à la protection, et la protection au vert-jaune.'
+      ),
+      q(
+        'Réserve 3 : le compresseur tourne à l’envers. Tu la lèves ainsi :',
+        [
+          'Consigner, permuter deux phases, déconsigner, essayer',
+          'Consigner, passer en triangle, déconsigner, essayer',
+          'Consigner, décaler les trois phases d’un cran, essayer',
+          'Consigner, inverser A1 et A2, déconsigner, essayer'
+        ],
+        'Puis on note l’essai sur la fiche.'
+      )
+    ]
+  }
+];
+
+// ---------- sujets EP3 ----------
+const EP3 = [
+  {
+    n: 'Éclairage d’un couloir d’école',
+    ctx: 'Le gardien signale un défaut sur l’éclairage. Les enfants sont en classe. Tu diagnostiques, tu remplaces, tu remets en service et tu expliques.',
+    pan: ['vv', 'tl', 'da'],
+    dev: 'Télérupteur unipolaire 16 A, bobine 230 V ~, 1 module',
+    ex: [
+      q(
+        'Tu remplaces un télérupteur 16 A, bobine 230 V ~. Lequel est équivalent ?',
+        [
+          '16 A, 230 V ~, même nombre de contacts',
+          '16 A, 12 V ~, même nombre de contacts',
+          '10 A, 230 V ~, même nombre de contacts',
+          '16 A, 24 V ⎓, même nombre de contacts'
+        ],
+        'Tension de bobine, courant du contact, nombre de pôles.'
+      ),
+      q(
+        'Avant de déposer l’ancien appareil, tu :',
+        [
+          'Repères chaque conducteur et prends une photo',
+          'Coupes les conducteurs au ras des bornes',
+          'Regroupes les conducteurs de même couleur',
+          'Retires d’abord les vis du rail DIN'
+        ],
+        'Un bon repérage évite les erreurs au remontage.'
+      ),
+      ord(
+        'Remets les opérations de remplacement dans l’ordre.',
+        [
+          'Consigner et vérifier l’absence de tension',
+          'Repérer les conducteurs',
+          'Déposer l’appareil',
+          'Poser et raccorder le nouveau',
+          'Contrôler le serrage',
+          'Déconsigner et essayer',
+          'Remplir le carnet de maintenance'
+        ],
+        'L’essai se fait toujours avant de partir.'
+      )
+    ],
+    cli: [
+      q(
+        'Le gardien demande : « C’était quoi ? »',
+        [
+          '« Un contact usé dans l’appareil de commande. Je l’ai remplacé et testé. »',
+          '« Le 1-2 du TL était HS, j’ai mis un 16 A bobine 230, c’est bon. »',
+          '« Une petite panne, rien d’important, ne vous inquiétez pas. »',
+          '« Je l’ai noté sur la fiche, demandez à mon responsable. »'
+        ],
+        'Mots simples, cause, action, résultat.'
+      ),
+      q(
+        'Il te demande de laisser le local technique ouvert « pour la prochaine fois ».',
+        [
+          'Tu refuses et expliques le danger pour les enfants',
+          'Tu acceptes s’il promet de surveiller la porte',
+          'Tu laisses ouvert avec une pancarte « danger »',
+          'Tu lui donnes la clé et le laisses décider'
+        ],
+        'Accès réservé aux personnes autorisées.'
+      ),
+      q(
+        'Quel conseil de prévention lui donnes-tu ?',
+        [
+          'Signaler vite un bruit, une odeur ou un allumage capricieux',
+          'Resserrer lui-même les bornes une fois par an',
+          'Couper le disjoncteur chaque soir pour le reposer',
+          'Mettre des ampoules plus puissantes pour bien voir'
+        ],
+        'Un signalement tôt évite une panne ou un incendie.'
+      )
+    ]
+  },
+  {
+    n: 'Départ moteur d’une boulangerie',
+    ctx: 'Le pétrin ne démarre plus depuis ce matin. Le boulanger est pressé. Tu gardes ta méthode.',
+    pan: ['auto', 'dd3c', 'dd3p'],
+    dev: 'Contacteur triphasé AC-3 9 A, bobine 230 V ~, 1 contact NO',
+    ex: [
+      q(
+        'L’ancien contacteur : AC-3 9 A, bobine 24 V ⎓, 1 NO. Lequel poses-tu ?',
+        [
+          'AC-3 12 A, bobine 24 V ⎓, 1 NO',
+          'AC-3 9 A, bobine 230 V ~, 1 NO',
+          'AC-1 9 A, bobine 24 V ⎓, 1 NO',
+          'AC-3 6 A, bobine 24 V ⎓, 1 NO'
+        ],
+        'Un courant supérieur en AC-3 convient. La bobine doit être à la bonne tension.'
+      ),
+      q(
+        'L’ancien contacteur a les contacts brûlés. Que fais-tu en plus du remplacement ?',
+        [
+          'Je cherche la cause : surcharge, démarrages trop fréquents',
+          'J’augmente le réglage du relais thermique pour soulager',
+          'Je lime les anciens contacts et je les garde en secours',
+          'Je mets un contacteur AC-1 plus robuste à la chaleur'
+        ],
+        'Sinon le neuf subira le même sort.'
+      ),
+      ord(
+        'Remets l’intervention dans l’ordre.',
+        [
+          'Écouter le client et observer',
+          'Mesurer pour localiser la panne',
+          'Consigner et vérifier l’absence de tension',
+          'Remplacer l’appareil défectueux',
+          'Déconsigner et essayer à vide puis en charge',
+          'Compléter la fiche et expliquer'
+        ],
+        'Diagnostic, remplacement, essai, trace, explication.'
+      )
+    ],
+    cli: [
+      q(
+        'Le boulanger dit : « Shuntez la protection, j’ai 200 pains à faire ! »',
+        [
+          '« Non, le moteur ou le câble peut brûler. Je fais vite, en sécurité. »',
+          '« D’accord, mais seulement pour la fournée de ce matin. »',
+          '« Signez-moi une décharge et je vous le fais tout de suite. »',
+          '« Je monte le réglage à fond, c’est moins risqué que de shunter. »'
+        ],
+        'On ne neutralise jamais une protection.'
+      ),
+      q(
+        'Il demande quand il pourra repartir. Tu réponds :',
+        [
+          'Un délai réaliste, et tu préviens si ça change',
+          'Un délai très court, pour qu’il se calme',
+          'Que tu ne peux jamais donner de délai',
+          'Qu’il doit voir cela avec ton entreprise'
+        ],
+        'La confiance vient d’une information honnête.'
+      ),
+      q(
+        'Quelle action préventive lui proposes-tu ?',
+        [
+          'Un dépoussiérage et un contrôle des serrages, notés au carnet',
+          'Un remplacement du moteur chaque année, par précaution',
+          'Un nettoyage du coffret à l’eau savonneuse chaque mois',
+          'Un réglage du thermique au maximum pendant les fêtes'
+        ],
+        'La farine encrasse et surchauffe les appareils.'
+      )
+    ]
+  },
+  {
+    n: 'Chauffe-eau d’un gîte',
+    ctx: 'Plus d’eau chaude au gîte, des clients arrivent ce soir. La propriétaire est présente.',
+    pan: ['ce', 'prise', 'deuxcirc'],
+    dev: 'Contacteur jour-nuit 25 A, bobine 230 V ~, manette Auto / I / O',
+    ex: [
+      q(
+        'L’ancien appareil : contacteur jour-nuit 20 A bipolaire, bobine 230 V ~. Lequel convient ?',
+        [
+          '25 A bipolaire, bobine 230 V ~, 3 positions',
+          '10 A bipolaire, bobine 230 V ~, 3 positions',
+          '25 A bipolaire, bobine 24 V ~, 3 positions',
+          '25 A unipolaire, bobine 230 V ~, 3 positions'
+        ],
+        'Courant au moins égal, même bobine, même nombre de pôles, même fonction.'
+      ),
+      q(
+        'La résistance du chauffe-eau (2 400 W, 230 V) doit mesurer environ :',
+        ['22 Ω', '2 Ω', '220 Ω', '0 Ω'],
+        '230² / 2 400 = 22 Ω.'
+      ),
+      ord(
+        'Remets les contrôles du chauffe-eau dans l’ordre.',
+        [
+          'Vérifier le disjoncteur et la position du contacteur',
+          'Forcer la marche et mesurer la tension au chauffe-eau',
+          'Consigner et vérifier l’absence de tension',
+          'Mesurer la résistance et son isolement',
+          'Remplacer la pièce en défaut',
+          'Remettre en service et mesurer le courant'
+        ],
+        'On va du plus simple au plus invasif.'
+      )
+    ],
+    cli: [
+      q(
+        'La propriétaire demande à quoi servent les positions Auto, I et O.',
+        [
+          '« Auto : heures creuses. I : chauffe forcée. O : arrêt. »',
+          '« Auto : chauffe forcée. I : heures creuses. O : arrêt. »',
+          '« Auto : arrêt. I : heures creuses. O : chauffe forcée. »',
+          '« Laissez sur I, les autres positions servent au dépanneur. »'
+        ],
+        'Et on lui montre, en la laissant essayer.'
+      ),
+      q(
+        'Elle veut économiser. Ton conseil sûr ?',
+        [
+          'Garder l’eau à 55 °C au moins et isoler les tuyaux',
+          'Baisser l’eau à 40 °C et isoler les tuyaux',
+          'Couper le chauffe-eau une nuit sur deux',
+          'Forcer la marche en journée, quand il fait plus chaud'
+        ],
+        'En dessous, des bactéries dangereuses se développent.'
+      ),
+      q(
+        'Que lui remets-tu en partant ?',
+        [
+          'La fiche d’intervention et les consignes d’utilisation',
+          'La clé du tableau et l’ancien contacteur à remonter',
+          'Le schéma complet de la NF C 15-100 du logement',
+          'Rien : la facture arrivera avec les explications'
+        ],
+        'L’appareil usagé part en filière de recyclage.'
+      )
+    ]
+  }
+];
+
+let EPC = null; // copie en cours
+const epLeft = () => Math.max(0, Math.round((EPC.end - Date.now()) / 1000));
+const epPlay = (P, items) =>
+  go(() =>
+    play(items, {
+      title: P.n,
+      c: EPD[EPC.k].c,
+      back: epCopie,
+      onEnd: r => epNote(P, r.filter(Boolean).length / items.length)
+    })
+  );
+/** Range la note (0 à 1) d'une partie et revient à la copie. */
+function epNote(P, n) {
+  if (!EPC) return go(epHome);
+  if (epLeft() > 0 && P.s == null) P.s = n;
+  go(epCopie);
+}
+function epBuild(k, sj) {
+  const cl = a => a.map(e => ({ ...e })),
+    L = [];
+  const add = (n, co, w, d, run) => L.push({ n, co, w, d, run, s: null });
+  if (k === 'ep1') {
+    add('Étude du dossier', 'CO1', 3, `${sj.ex.length} questions sur le chantier et ses risques`, P =>
+      epPlay(P, cl(sj.ex))
+    );
+    add('Bon de sortie du matériel', 'CO2', 3, 'Choisis ce qu’il faut, et rien d’autre', P =>
+      go(() => epMat(P, sj))
+    );
+    sj.wire.forEach((w, i) =>
+      add(`Câblage ${i + 1} : ${CIRCUITS[w].t}`, 'CO3', 4, 'Sur le banc, puis autocontrôle', P =>
+        go(() => bench(w, epCopie, { exam: n => epNote(P, n) }))
+      )
+    );
+    add('Tableau : sections et calibres', 'CO3', 3, `${sj.circ.length} circuits à définir`, P =>
+      go(() => epTab(P, sj))
+    );
+    add('Compte rendu à la hiérarchie', 'CO8', 3, 'Informer vite et bien', P => epPlay(P, cl(pick(EP_CR))));
+    add('Partie écrite de PSE', 'PSE', 0, '8 questions de prévention, santé, environnement', P =>
+      epPlay(
+        P,
+        shuf(MODS.find(m => m.id === 'pse').ex.filter(e => ['qcm', 'vf', 'trou', 'err'].includes(e.k))).slice(
+          0,
+          8
+        )
+      )
+    );
+  } else if (k === 'ep2') {
+    add('Contrôles et mesures', 'CO4', 8, '12 contrôles en 3D, trois défauts cachés', P =>
+      go(() => msvView(epCopie, n => epNote(P, n)))
+    );
+    add('Réglages et essais', 'CO5', 5, sj.not, P => epPlay(P, cl(sj.reg)));
+    add('Levée des réserves', 'CO5', 3, '3 réserves au procès-verbal', P => epPlay(P, cl(sj.res)));
+    add('Outils numériques', 'CO7', 4, 'Notice, application, données du client', P => epPlay(P, cl(sj.num)));
+  } else {
+    const cid = pick(sj.pan),
+      F = platineFaults(cid),
+      kk = pick([...new Set(F.map(x => x.k))]),
+      f = pick(F.filter(x => x.k === kk));
+    const sc = pick(CONS_SC);
+    add('Diagnostic', 'CO6', 5, `${CIRCUITS[cid].t} : essaie, mesure, désigne la panne`, P =>
+      go(() => bench(cid, epCopie, { fault: f, exam: n => epNote(P, n) }))
+    );
+    add('Consignation et déconsignation', 'CO6', 4, sc.t, P =>
+      go(() => consPlay(sc, epCopie, n => epNote(P, n)))
+    );
+    add('Choix de la pièce et remplacement', 'CO6', 4, sj.dev, P => epPlay(P, cl(sj.ex)));
+    add('Carnet de maintenance', 'CO6', 2, 'Remplis la fiche', P => go(() => epCarnet(P, sj)));
+    add('Explication au client', 'CO9', 5, '3 situations de dialogue', P => epPlay(P, cl(sj.cli)));
+  }
+  return L;
+}
+/** Note sur 20, avec le détail par compétence. */
+function epScore(C) {
+  const pr = C.parts.filter(p => p.w),
+    n = (pr.reduce((s, p) => s + p.w * (p.s || 0), 0) / pr.reduce((s, p) => s + p.w, 0)) * 20,
+    ps = C.parts.find(p => p.co === 'PSE'),
+    co = {};
+  C.parts.forEach(p => {
+    const w = p.w || 1,
+      c = co[p.co] || (co[p.co] = [0, 0]);
+    c[0] += w * (p.s || 0);
+    c[1] += w;
+  });
+  return {
+    n: rd(ps ? (n * 6 + (ps.s || 0) * 20) / 7 : n, 1),
+    co: Object.fromEntries(Object.entries(co).map(([k, [a, b]]) => [k, rd(a / b, 2)]))
+  };
+}
+
+function epHome(back = home) {
+  const h = xS().hist,
+    best = k => h.filter(x => x.k === k).reduce((m, x) => Math.max(m, x.n), -1),
+    B = Object.keys(EPD).map(k => best(k)),
+    all = B.every(b => b >= 0),
+    moy = all ? rd((B[0] * 7 + B[1] * 4 + B[2] * 2) / 13, 1) : null;
+  const co = {};
+  Object.keys(EPD).forEach(k => {
+    const l = h.filter(x => x.k === k).slice(-1)[0];
+    if (l) Object.assign(co, l.co);
+  });
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><header class="l3-hero"><h2>Épreuves pratiques</h2><p>EP1, EP2 et EP3 en version d’entraînement : un sujet, un dossier, des postes de travail, un chrono et une note sur 20 par compétence.</p>${moy != null ? `<div class="l3-xp"><b>Moyenne pro simulée : ${fr(moy, 1)} / 20</b></div>` : ''}</header>
+ ${EPC ? `<button class="btn y" id="epr" style="margin-top:14px">Reprendre ma copie : ${esc(EPD[EPC.k].n)}</button>` : ''}
+ <h3 class="cab-h">Choisis une épreuve</h3><div class="l3-cards">${Object.entries(EPD)
+   .map(
+     ([k, e], i) =>
+       `<button class="l3-card" data-e="${k}" style="--c:${e.c}"><span class="l3-ci">${ic(e.i)}</span><span><b>${e.n}</b><small>Coefficient ${e.coef} · ici ${e.min} min · à l’examen : ${e.off}</small><em>${B[i] >= 0 ? `meilleure note ${fr(B[i], 1)} / 20` : 'jamais passée'}</em></span></button>`
+   )
+   .join('')}</div>
+ ${
+   Object.keys(co).length
+     ? `<h3 class="cab-h">Mes compétences, aux dernières épreuves</h3><div class="xp-co">${Object.entries(co)
+         .map(
+           ([c, v]) =>
+             `<div><span><b>${c}</b> ${esc(CO_N[c] || 'Prévention, santé, environnement')}</span><span class="bar"><i style="width:${Math.max(2, Math.round(v * 100))}%"></i></span><b>${Math.round(v * 100)} %</b></div>`
+         )
+         .join('')}</div>`
+     : ''
+ }
+ <details class="l3-ret" style="margin-top:14px"><summary>Le jour J : ma check-list</summary><ul><li>Convocation et pièce d’identité.</li><li>Vêtements de travail et chaussures de sécurité ; lunettes, gants et outillage si la convocation le demande.</li><li>Lire tout le dossier avant de toucher un outil.</li><li>Garder le poste rangé et trier les déchets du début à la fin : c’est évalué.</li><li>Ne jamais mettre sous tension sans l’accord du jury.</li><li>S’autocontrôler avant d’appeler l’examinateur.</li><li>S’il manque du temps : une partie finie, propre et sûre vaut mieux que tout à moitié.</li></ul></details>
+ <p class="l3-note" style="margin-top:12px">Entraînement inspiré du référentiel, sans valeur officielle : les vrais sujets sont plus longs et se passent sur du matériel réel. Coefficients et durées : règlement d’examen des candidats en contrôle ponctuel. Vérifie toujours ta convocation.</p></div>`;
+  $('#bk').onclick = () => go(back);
+  if ($('#epr')) $('#epr').onclick = () => go(epCopie);
+  $$('[data-e]').forEach(b => (b.onclick = () => go(() => epSujet(b.dataset.e))));
+}
+function epSujet(k) {
+  const E = EPD[k],
+    L = { ep1: EP1, ep2: EP2, ep3: EP3 }[k];
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Épreuves</button><h2 class="l3-t">${E.n}</h2><p class="l3-sub">Choisis un sujet. Le chrono de ${E.min} minutes démarre aussitôt.${EPC ? ' <b class="ko">Ta copie en cours sera abandonnée.</b>' : ''}</p><div class="l3-panel">${L.map((s, i) => `<button class="xp-suj" data-s="${i}" style="--c:${E.c}"><small>Sujet ${i + 1}</small><b>${esc(s.n)}</b><span>${esc(s.ctx)}</span></button>`).join('')}</div></div>`;
+  $('#bk').onclick = () => go(epHome);
+  $$('[data-s]').forEach(
+    b =>
+      (b.onclick = () => {
+        const sj = L[+b.dataset.s];
+        EPC = { k, sj, end: Date.now() + E.min * 60e3, parts: epBuild(k, sj) };
+        go(epCopie);
+      })
+  );
+}
+function epCopie() {
+  if (!EPC) return epHome();
+  const E = EPD[EPC.k],
+    P = EPC.parts,
+    fait = P.filter(p => p.s != null).length;
+  carnetAtelier({ ep1: 'logement', ep2: 'maintenance', ep3: 'depannage' }[EPC.k]);
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Épreuves</button><div class="xp-cop" style="--c:${E.c}"><header><div><small>${E.n}</small><h2>${esc(EPC.sj.n)}</h2></div><b id="ept"></b></header><p>${esc(EPC.sj.ctx)}</p>
+ ${P.map((p, i) => `<button data-i="${i}" class="${p.s != null ? 'fini' : ''}" ${p.s != null ? 'disabled' : ''}><i>${p.s != null ? '✓' : i + 1}</i><span><b>${esc(p.n)}</b><small>${p.co}${CO_N[p.co] ? ' · ' + CO_N[p.co] : ''}</small><small>${esc(p.d)}</small></span><em>${p.s != null ? fr(p.s * 20, 1) + '/20' : ''}</em></button>`).join('')}</div>
+ <button class="btn ${fait === P.length ? 'y' : 'ghost'}" id="epf" style="margin-top:14px">Rendre ma copie (${fait} / ${P.length})</button><p class="l3-note">Tu choisis l’ordre des parties. Quitter une partie avant la fin ne la note pas, mais le temps tourne.</p></div>`;
+  $('#bk').onclick = () => go(epHome);
+  $$('[data-i]').forEach(b => (b.onclick = () => P[+b.dataset.i].run(P[+b.dataset.i])));
+  let sure = fait === P.length;
+  $('#epf').onclick = e => {
+    if (!sure) {
+      sure = true;
+      e.currentTarget.textContent = 'Il reste des parties à zéro : toucher encore pour rendre';
+      return;
+    }
+    epRendre();
+  };
+  const tick = () => {
+    const t = $('#ept');
+    if (!t) return clearInterval(iv);
+    const l = epLeft();
+    t.textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, '0')}`;
+    t.classList.toggle('low', l < 300);
+    if (l <= 0) {
+      clearInterval(iv);
+      toast('Temps écoulé : copie ramassée.');
+      epRendre();
+    }
+  };
+  const iv = setInterval(tick, 1000);
+  tick();
+}
+function epRendre() {
+  const C = EPC;
+  if (!C) return go(epHome);
+  EPC = null;
+  const r = epScore(C),
+    s = xS(),
+    L = C.parts.filter(p => (p.s || 0) < 0.9).sort((a, b) => (a.s || 0) - (b.s || 0)),
+    st = r.n >= 16 ? 3 : r.n >= 12 ? 2 : r.n >= 10 ? 1 : 0;
+  s.hist.push({ k: C.k, sj: C.sj.n, n: r.n, co: r.co, d: today() });
+  if (s.hist.length > 60) s.hist.shift();
+  bump(r.n >= 10, Math.round(r.n * 4));
+  go(() => {
+    app.innerHTML = `<div class="wrap l3 xp"><div class="l3-panel" style="margin-top:20px"><div class="l3-end"><div class="l3-stars">${starsH(st)}</div><h3>${fr(r.n, 1)} / 20</h3><p>${EPD[C.k].n} · ${esc(C.sj.n)}<br>${r.n >= 16 ? 'Niveau excellent.' : r.n >= 10 ? 'Au-dessus de la moyenne : consolide les points faibles.' : 'Pas encore. Reprends les parties les plus basses, une par une.'}</p></div>
+ <div class="xp-co">${Object.entries(r.co)
+   .map(
+     ([c, v]) =>
+       `<div><span><b>${c}</b> ${esc(CO_N[c] || 'Prévention, santé, environnement')}</span><span class="bar"><i style="width:${Math.max(2, Math.round(v * 100))}%"></i></span><b>${Math.round(v * 100)} %</b></div>`
+   )
+   .join('')}</div>
+ ${
+   L.length
+     ? `<div class="l3-read"><b>À travailler en premier :</b><ul>${L.slice(0, 2)
+         .map(p => `<li>${esc(p.n)} (${fr((p.s || 0) * 20, 1)}/20)</li>`)
+         .join('')}</ul></div>`
+     : ''
+ }
+ <div class="l3-row"><button class="btn y" id="xa">Un autre sujet</button><button class="btn" id="xb">Épreuves</button></div></div></div>`;
+    $('#xa').onclick = () => go(() => epSujet(C.k));
+    $('#xb').onclick = () => go(epHome);
+  });
+}
+
+// ---------- parties propres aux épreuves ----------
+function epMat(P, sj) {
+  const L = shuf(sj.mat),
+    sel = new Set();
+  const draw = done => {
+    app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Ma copie</button><h2 class="l3-t">Bon de sortie</h2><p class="l3-sub">Chantier : ${sj.wire.map(w => CIRCUITS[w].t.toLowerCase()).join(', puis ')}. Coche le matériel nécessaire à ces montages.</p><div class="l3-panel"><div class="xp-mat">${L.map((m, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${sel.has(i) ? 'on' : ''} ${done ? (sel.has(i) === !!m[1] ? 'ok' : 'ko') : ''}"><i>${sel.has(i) ? '✓' : ''}</i>${esc(m[0])}${done && sel.has(i) !== !!m[1] ? `<small>${m[1] ? 'manquait' : 'inutile ici'}</small>` : ''}</button>`).join('')}</div><button class="btn y" id="ok">${done ? 'Retour à ma copie' : 'Valider le bon'}</button></div></div>`;
+    $('#bk').onclick = () => go(epCopie);
+    $$('[data-i]').forEach(
+      b =>
+        (b.onclick = () => (sel.has(+b.dataset.i) ? sel.delete(+b.dataset.i) : sel.add(+b.dataset.i), draw()))
+    );
+    $('#ok').onclick = () => {
+      const faux = L.filter((m, i) => sel.has(i) !== !!m[1]).length,
+        n = Math.max(0, 1 - faux * 0.2);
+      if (done) return epNote(P, n);
+      bump(n > 0.7, Math.round(n * 20));
+      draw(true);
+    };
+  };
+  draw();
+}
+function epTab(P, sj) {
+  const V = sj.circ.map(() => ['', '']),
+    SE = ['1,5', '2,5', '4', '6', '10'],
+    CA = ['2', '10', '16', '20', '32', '40'];
+  const draw = done => {
+    const sl = (i, j, L, u) =>
+      `<select data-i="${i}" data-j="${j}" aria-label="${j ? 'Calibre' : 'Section'} : ${esc(sj.circ[i][0])}" ${done ? 'disabled' : ''} class="${done ? (V[i][j] === sj.circ[i][j + 1] ? 'ok' : 'ko') : ''}"><option value="">…</option>${L.map(x => `<option ${V[i][j] === x ? 'selected' : ''} value="${x}">${x} ${u}</option>`).join('')}</select>`;
+    app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Ma copie</button><h2 class="l3-t">Sections et calibres</h2><p class="l3-sub">Section en cuivre et calibre <b>maximal</b> ou imposé pour chaque circuit.</p><div class="l3-panel"><div class="xp-tab">${sj.circ.map((c, i) => `<div><span>${esc(c[0])}</span>${sl(i, 0, SE, 'mm²')}${sl(i, 1, CA, 'A')}${done && (V[i][0] !== c[1] || V[i][1] !== c[2]) ? `<small>Attendu : ${c[1]} mm², ${c[2]} A</small>` : ''}</div>`).join('')}</div><button class="btn y" id="ok">${done ? 'Retour à ma copie' : 'Valider'}</button></div></div>`;
+    $('#bk').onclick = () => go(epCopie);
+    $$('select').forEach(s => (s.onchange = () => (V[+s.dataset.i][+s.dataset.j] = s.value)));
+    $('#ok').onclick = () => {
+      const n =
+        V.reduce((a, v, i) => a + (v[0] === sj.circ[i][1] ? 1 : 0) + (v[1] === sj.circ[i][2] ? 1 : 0), 0) /
+        (V.length * 2);
+      if (done) return epNote(P, n);
+      if (V.some(v => !v[0] || !v[1])) return toast('Complète tous les circuits.');
+      bump(n > 0.7, Math.round(n * 25));
+      draw(true);
+    };
+  };
+  draw();
+}
+function epCarnet(P, sj) {
+  // chaque information va dans la bonne rubrique de la fiche
+  const R = {
+      'Date et lieu': `Aujourd’hui, ${sj.n.toLowerCase()}`,
+      'Symptôme constaté': 'Ne fonctionne plus depuis ce matin',
+      'Cause trouvée': 'Contact défectueux, mis en évidence par la mesure',
+      'Action réalisée': `Remplacement : ${sj.dev}`,
+      'Contrôle après travaux': 'Essai de fonctionnement et mesure du courant : bons',
+      'Suite à donner': 'Contrôle des serrages à la prochaine visite'
+    },
+    K = Object.keys(R),
+    L = shuf(K),
+    V = {};
+  let sel = null;
+  const draw = done => {
+    const pris = new Set(Object.values(V));
+    app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Ma copie</button><h2 class="l3-t">Carnet de maintenance</h2><p class="l3-sub">Touche une information, puis la rubrique où elle va.</p><div class="l3-panel"><div class="xp-fic">${K.map(k => `<button data-k="${esc(k)}" ${done ? 'disabled' : ''} class="${done ? (V[k] === k ? 'ok' : 'ko') : ''}"><small>${k}</small>${V[k] ? esc(R[V[k]]) : '…'}</button>`).join('')}</div><div class="l3-as">${L.filter(
+      k => !pris.has(k)
+    )
+      .map(k => `<button data-v="${esc(k)}" class="${sel === k ? 'sel' : ''}">${esc(R[k])}</button>`)
+      .join(
+        ''
+      )}</div><button class="btn y" id="ok">${done ? 'Retour à ma copie' : 'Signer la fiche'}</button></div></div>`;
+    $('#bk').onclick = () => go(epCopie);
+    $$('[data-v]').forEach(b => (b.onclick = () => ((sel = b.dataset.v), draw())));
+    $$('[data-k]').forEach(
+      b => (b.onclick = () => (sel ? ((V[b.dataset.k] = sel), (sel = null)) : delete V[b.dataset.k], draw()))
+    );
+    $('#ok').onclick = () => {
+      const n = K.filter(k => V[k] === k).length / K.length;
+      if (done) return epNote(P, n);
+      if (Object.keys(V).length < K.length) return toast('Remplis toutes les rubriques.');
+      bump(n > 0.7, Math.round(n * 15));
+      draw(true);
+    };
+  };
+  draw();
+}
+
+// ─── src/70-expert/67_expert_accueil.js ───
+/**
+ * Niveau Expert — accueil
+ *
+ * Domaines de la banque d'expert, études de cas et calculs d'expert, avec leur propre progression.
+ */
+
+const xpDone = L => L.filter(e => S.items[e.id] && S.items[e.id].b >= 2).length;
+function expertHome(back = home) {
+  const me = () => expertHome(back),
+    s = xS(),
+    tot = XPALL.length,
+    ok = xpDone(XPALL),
+    fail = XPALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok);
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><header class="l3-hero"><h2>Niveau Expert</h2><p>Fini le par cœur : des situations de terrain, des dossiers et des calculs de bureau d’études. Chaque réponse est expliquée.</p><div class="l3-xp"><span class="bar"><i style="width:${Math.max(2, Math.round((ok / tot) * 100))}%"></i></span><b>${ok} / ${tot} maîtrisés</b></div></header>
+ <div class="l3-row" style="margin-top:14px"><button class="btn y" id="x-mix">${ic('bolt')} 15 questions mélangées</button><button class="btn" id="x-cal">${ic('calc')} Calculs d’expert à l’infini</button>${fail.length ? `<button class="btn ghost" id="x-err">Mes erreurs (${fail.length})</button>` : ''}</div>
+ <h3 class="cab-h">Études de cas</h3><div class="l3-cards">${XPC.map(c => `<button class="l3-card" data-c="${c.id}" style="--c:#1d2b4f"><span class="l3-ci">${ic('search')}</span><span><b>${esc(c.n)}</b><small>${esc(c.s)}</small><em>${starsH(s.cas[c.id] || 0)}</em></span></button>`).join('')}</div>
+ <h3 class="cab-h">Les 12 domaines</h3><div class="l3-cards">${XPB.map(d => `<button class="l3-card" data-d="${d.id}" style="--c:${d.c}"><span class="l3-ci" style="color:${onC(d.c)}">${ic(d.i)}</span><span><b>${esc(d.n)}</b><small>${d.ex.length} exercices</small><em>${xpDone(d.ex)} / ${d.ex.length} maîtrisés</em></span></button>`).join('')}</div>
+ <p class="l3-note" style="margin-top:12px">Un exercice est maîtrisé après deux réussites. Ce niveau ne change pas les pourcentages de tes modules.</p></div>`;
+  $('#bk').onclick = () => go(back);
+  const run = (items, title, c) => go(() => play(items, { title, c, back: me }));
+  $('#x-mix').onclick = () => {
+    const w = e => (S.items[e.id] ? S.items[e.id].b : 0) + Math.random();
+    run(
+      shuf(
+        shuf(XPB.flatMap(d => d.ex))
+          .sort((a, b) => w(a) - w(b))
+          .slice(0, 15)
+      ),
+      'Niveau Expert',
+      '#1d2b4f'
+    );
+  };
+  $('#x-cal').onclick = () => run(genItems(XPG, 10), 'Calculs d’expert', '#00838f');
+  if ($('#x-err'))
+    $('#x-err').onclick = () => run(shuf(fail).slice(0, 15), 'Mes erreurs d’expert', '#d32f2f');
+  $$('[data-d]').forEach(
+    b =>
+      (b.onclick = () => {
+        const d = XPB.find(x => x.id === b.dataset.d);
+        run(shuf(d.ex), d.n, d.c);
+      })
+  );
+  $$('[data-c]').forEach(b => (b.onclick = () => go(() => casView(b.dataset.c, me))));
+}
+function casView(id, back) {
+  const C = XPC.find(c => c.id === id),
+    s = xS();
+  app.innerHTML = `<div class="wrap l3 xp"><button class="back" id="bk">${ic('back')} Retour</button><h2 class="l3-t">${esc(C.n)}</h2><p class="l3-sub">${esc(C.s)}</p><div class="l3-panel"><div class="xp-dos"><b>Le dossier</b><p>${esc(C.d)}</p></div><p class="l3-note">Prends un papier et la calculette. Le dossier est rappelé à chaque question.</p><button class="btn y" id="cg">${ic('bolt')} Commencer (${C.ex.length} questions)</button></div></div>`;
+  $('#bk').onclick = () => go(back);
+  $('#cg').onclick = () =>
+    go(() =>
+      play(
+        C.ex.map(e => ({ ...e, dos: C.d })),
+        {
+          title: C.n,
+          c: '#1d2b4f',
+          back: () => casView(id, back),
+          onEnd: r => {
+            const n = r.filter(Boolean).length,
+              p = n / C.ex.length,
+              st = p === 1 ? 3 : p >= 0.7 ? 2 : p >= 0.4 ? 1 : 0;
+            s.cas[id] = Math.max(s.cas[id] || 0, st);
+            save();
+            xpEnd({
+              stars: st,
+              t: `${n} / ${C.ex.length}`,
+              m:
+                st === 3
+                  ? 'Dossier traité comme un pro.'
+                  : 'Relis les corrections, puis refais le dossier sans aide.',
+              again: () => casView(id, back),
+              back
+            });
+          }
+        }
+      )
+    );
 }
 
 // ─── src/99-demarrage/99_boot.js ───

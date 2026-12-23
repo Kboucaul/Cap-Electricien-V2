@@ -310,7 +310,7 @@ const CONS_TOOLS = [
   ['multi', '🟨', 'Multimètre'],
   ['maltk', '⏚', 'Kit MALT-CC']
 ];
-function consPlay(s, back) {
+function consPlay(s, back, exam) {
   carnetAtelier('securite', 'La consignation (avant de travailler hors tension)');
   const st = S.cons || (S.cons = { n: 0, perfect: 0 });
   const steps0 = consSteps(s),
@@ -653,6 +653,7 @@ function consPlay(s, back) {
     if (!sc) st.perfect++;
     bump(!sc, sc ? 8 : 25);
     save();
+    if (exam) return exam(Math.max(0, 1 - sc * 0.15), errs, hints);
     const secs = Math.round((Date.now() - t0) / 1000);
     app.innerHTML = `<div class="wrap player" style="--c:#d32f2f"><div class="card res res2 go"><h2>${sc ? 'Ouvrage rendu !' : 'Consignation parfaite !'}</h2><p class="rstars">${starsH(sc === 0 ? 3 : sc <= 2 ? 2 : 1)}</p>
   <div class="rchips"><span>✗ ${errs} erreur${errs > 1 ? 's' : ''}</span><span>💡 ${hints} indice${hints > 1 ? 's' : ''}</span><span>⏱ ${secs < 60 ? secs + ' s' : Math.floor(secs / 60) + ' min ' + String(secs % 60).padStart(2, '0')}</span></div>

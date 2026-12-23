@@ -1,0 +1,364 @@
+/* ---------- Niveau Expert, gestes, épreuves pratiques ---------- */
+.ep-t {
+  grid-column: 1 / -1;
+  border: 2px solid #1d2b4f;
+  background: var(--volt);
+  color: #1d2b4f;
+}
+.tool.ep-t span small {
+  color: #1d2b4f;
+}
+.xp-dos {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--volt2);
+  font-weight: 600;
+}
+.xp-dos p {
+  margin: 6px 0 0;
+}
+.pcard .xp-dos {
+  margin-bottom: 12px;
+  font-size: 14.5px;
+}
+.xp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+  display: grid;
+  gap: 8px;
+}
+.xp-steps li {
+  counter-increment: n;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.xp-steps li::before {
+  content: counter(n);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--volt);
+  color: #1d2b4f;
+  font-weight: 800;
+}
+.xp-trap {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--kobg);
+}
+.xp-trap b {
+  color: var(--ko);
+}
+.xp-trap ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.xp-pass {
+  display: grid;
+  gap: 6px;
+}
+.xp-pass button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 12px;
+  text-align: left;
+  border-radius: 10px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  font-weight: 700;
+}
+.xp-pass b {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.xp-pass .n1 {
+  background: var(--volt2);
+}
+.xp-pass .n2 {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.xp-pass .n2 b {
+  color: var(--ok);
+}
+.l3 > .l3-xp b {
+  white-space: nowrap;
+}
+.xp-suj {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: var(--r);
+  background: var(--paper2);
+  border: 2px solid var(--c);
+}
+.xp-suj b {
+  font-size: 19px;
+}
+.xp-suj small {
+  font-weight: 800;
+  color: var(--ink2);
+}
+.xp-cop {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--paper2);
+  border: 2px solid var(--ink);
+  display: grid;
+  gap: 8px;
+}
+.xp-cop header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.xp-cop h2 {
+  font-size: 30px;
+}
+.xp-cop small {
+  display: block;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.xp-cop p {
+  margin: 0 0 6px;
+}
+#ept {
+  flex: none;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+#ept.low {
+  color: var(--ko);
+}
+.xp-cop > button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line2);
+}
+.xp-cop > button > span {
+  flex: 1;
+}
+.xp-cop i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+}
+.xp-cop .fini {
+  background: var(--okbg);
+}
+.xp-cop em {
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.xp-co {
+  display: grid;
+  gap: 10px;
+}
+.xp-co > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  font-size: 14.5px;
+}
+.xp-co .bar {
+  grid-row: 2;
+  align-self: center;
+}
+.xp-mat {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 700px) {
+  .xp-mat {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.xp-mat button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+}
+.xp-mat i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink2);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.xp-mat .on {
+  background: var(--volt2);
+}
+.xp-mat .ok,
+.xp-fic .ok,
+.xp-tab .ok {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.xp-mat .ko,
+.xp-fic .ko,
+.xp-tab .ko {
+  background: var(--kobg);
+  border-color: var(--ko);
+}
+.xp-mat small {
+  margin-left: auto;
+}
+.xp-tab {
+  display: grid;
+  gap: 8px;
+}
+.xp-tab > div {
+  display: grid;
+  grid-template-columns: 1fr 104px 88px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  font-weight: 700;
+}
+.xp-tab select {
+  min-height: 46px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line2);
+  border-radius: 10px;
+}
+.xp-tab small {
+  grid-column: 1 / -1;
+  color: var(--ko);
+}
+.xp-fic {
+  display: grid;
+  gap: 6px;
+}
+.xp-fic button {
+  min-height: 54px;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+}
+.xp-fic small {
+  display: block;
+  color: var(--ink2);
+}
+.rj-j {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  padding: 14px 10px 8px;
+  border-radius: 14px;
+  background: #26303f;
+}
+.rj-j button {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  color: #fff;
+  min-width: 0;
+}
+.rj-w {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  height: 120px;
+  border-radius: 7px;
+  background: linear-gradient(#d8b45a 0 26px, var(--w) 26px);
+}
+.rj-w[data-s='1'] {
+  background:
+    linear-gradient(#d8b45a 0 26px, transparent 26px),
+    repeating-linear-gradient(135deg, #fff 0 9px, var(--w) 9px 14px);
+}
+.rj-w.vide {
+  background: none;
+  border: 2px dashed #8fa0ba;
+}
+.rj-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  vertical-align: -4px;
+  border-radius: 50%;
+  border: 1px solid #0005;
+  background: var(--w);
+}
+.rj-dot[data-s='1'] {
+  background: linear-gradient(135deg, #fff 50%, var(--w) 50%);
+}
+.rj-t {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #26303f;
+  color: #fff;
+}
+.rj-t > div {
+  display: grid;
+  grid-template-columns: 74px repeat(8, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+.rj-t b {
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 8px;
+  background: #3b475a;
+  font-size: 14px;
+}
+.rj-t .ok {
+  background: #1f8a4c;
+  color: #fff;
+}
+.rj-t .ko {
+  background: #c62828;
+  color: #fff;
+}

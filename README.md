@@ -28,6 +28,8 @@ src/
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
+  70-expert/             niveau Expert (questions, études de cas, calculs), gestes du métier, atelier RJ45,
+                         passeport de compétences, épreuves pratiques EP1 / EP2 / EP3
   99-demarrage/          premier affichage, une fois tout chargé
   styles/style.css       toute la mise en page (papier de cahier, clair et sombre)
 ```
@@ -109,6 +111,15 @@ npx esbuild entree.js --bundle --minify --format=iife --global-name=THREE --targ
 ```
 
 Après un changement de version : nouveau nom de fichier dans `lib/`, dans `L3_LIB` (50_l3d_moteur.js) et dans `sw.js`.
+
+### Niveau Expert et épreuves pratiques
+
+- `60_expert_banque.js` : 12 domaines (`XPB`), études de cas (`XPC`), calculs générés (`XPG`). Suivi séparé (`x:…` dans
+  `S.items`) : la jauge des modules ne bouge pas. Dans un QCM, garder des réponses de longueur voisine.
+- `61_gestes.js` : modes opératoires (`GST`), passeport (`PASS`), atelier RJ45.
+- `66_epreuves.js` : sujets `EP1`, `EP2`, `EP3`, notés par compétence (CO1 à CO9). Les parties pratiques réutilisent les
+  ateliers : `bench(…, { exam })`, `consPlay(…, exam)`, `msvView(…, exam)` rendent une note entre 0 et 1.
+- Résultats dans `S.xp2`.
 
 ### Mini calculatrice
 

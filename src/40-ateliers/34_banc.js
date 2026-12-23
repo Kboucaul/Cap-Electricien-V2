@@ -682,6 +682,13 @@ function bench(cid, back, opt = {}) {
     } else meter = null;
     draw();
   };
+  // épreuve pratique (66_epreuves.js) : note entre 0 et 1 rendue à la copie
+  let tries = 0;
+  const exEnd = n => {
+    clearInterval(timer);
+    window.removeEventListener('pointerup', relAll);
+    opt.exam(n);
+  };
   const guessIt = (k, v) => {
     const a = opt.fault.ans;
     guesses++;
@@ -689,6 +696,13 @@ function bench(cid, back, opt = {}) {
     if (ok) {
       solved = true;
       tool = 'act';
+      if (opt.exam) {
+        bump(true, 20);
+        $('#msg').innerHTML =
+          `<div class="fb ok">Panne trouvée en ${guesses} essai${guesses > 1 ? 's' : ''}.<span class="ex">${esc(opt.fault.txt)}</span></div><div class="acts"><button class="btn y" id="exk">Retour à ma copie</button></div>`;
+        $('#exk').onclick = () => exEnd(Math.max(0.25, 1 - (guesses - 1) * 0.25));
+        return draw();
+      }
       const st = S.platine || (S.platine = { n: 0, perfect: 0 });
       st.n++;
       if (guesses === 1) st.perfect++;
@@ -939,8 +953,22 @@ function bench(cid, back, opt = {}) {
       selT = null;
       draw();
     });
+    if (opt.exam && $('#sol')) $('#sol').remove();
     on('chk', () => {
       const e = checkWiring(C, wires);
+      if (opt.exam) {
+        if (e.length) tries++;
+        const n = Math.max(0.25, 1 - tries * 0.2);
+        $('#msg').innerHTML = e.length
+          ? `<div class="fb ko">Autocontrôle : ${e.length} point${e.length > 1 ? 's' : ''} à reprendre.<ul class="chk ex">${e.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+          : `<div class="fb ok">Montage conforme.${tries ? ` ${tries} contrôle${tries > 1 ? 's' : ''} raté${tries > 1 ? 's' : ''} avant.` : ' Du premier coup !'}</div><div class="acts"><button class="btn y" id="exk">Retour à ma copie</button></div>`;
+        if (!e.length) {
+          S.wiring[cid] = true;
+          bump(true, 25);
+          $('#exk').onclick = () => exEnd(n);
+        }
+        return $('#msg').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
       if (!e.length) {
         const first = !S.wiring[cid];
         if (!C.shown) {
