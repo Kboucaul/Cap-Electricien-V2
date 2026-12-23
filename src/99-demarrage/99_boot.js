@@ -5,6 +5,7 @@
  */
 
 topbar();
+S.htab = 'acc'; // toujours l'accueil au lancement
 home();
 compteInit();
 // fin de l'animation d'ouverture (le livre) : au plus tôt 2 s après le début du chargement

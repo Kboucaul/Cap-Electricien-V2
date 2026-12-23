@@ -70,7 +70,7 @@ function cwxPool(mods) {
   for (const m of mods) {
     m.ex.filter(e => e.k === 'cw').forEach(e => e.w.forEach(([w, c]) => push(w, c, 'cw', m)));
     (m.gloss || []).forEach(([t, d]) => push(t, d.replace(new RegExp(esc2(t), 'gi'), '…'), 'gl', m));
-    m.cours.split('\n').forEach(ln => {
+    (m.cours0 || m.cours).split('\n').forEach(ln => {
       const body = ln.trim().replace(/^(- |> |! |= |#+ )/, '');
       (body.match(/\*\*(.+?)\*\*/g) || []).forEach(x => {
         const b = x.slice(2, -2);

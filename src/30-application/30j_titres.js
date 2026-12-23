@@ -40,6 +40,7 @@ function titresOpen() {
 
 // passage à un nouveau titre : la petite cérémonie
 function titreUp(T) {
+  if (RUN) return void (RUN_T = T);
   if (document.querySelector('.ti-up')) return;
   const box = document.createElement('div');
   box.className = 'ti-up';

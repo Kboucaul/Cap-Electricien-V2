@@ -66,8 +66,10 @@ Object.assign(GENS, {
         const s = ri(16, 45);
         return [
           `un séjour de ${s} m²`,
-          s < 28 ? 5 : 7,
-          s < 28 ? 'Séjour < 28 m² : 5 prises.' : 'Séjour ≥ 28 m² : 7 prises.'
+          s < 28 ? Math.max(5, Math.ceil(s / 4)) : 7,
+          s < 28
+            ? `Séjour de moins de 28 m² : 1 prise par tranche de 4 m², avec un minimum de 5. ${s} / 4 = ${fr(s / 4)}, donc ${Math.max(5, Math.ceil(s / 4))} prises.`
+            : 'Séjour de 28 m² ou plus : 7 prises au minimum.'
         ];
       },
       () => {

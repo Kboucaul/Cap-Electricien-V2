@@ -81,7 +81,7 @@ function focusCourse(h, txt) {
   if (!art) return;
   const nh = nrm(h),
     probe = nrm(txt).slice(0, 40);
-  let el = [...art.querySelectorAll('p,li,tr,.key,.warn,.fx')].find(x =>
+  let el = [...art.querySelectorAll('p,li,tr,.key,.warn,.fx,.chant')].find(x =>
     nrm(x.textContent).replace(/\s+/g, ' ').includes(probe.replace(/ : .*/, '').slice(0, 30))
   );
   if (!el) el = [...art.querySelectorAll('h3,h4')].find(x => nrm(x.textContent).includes(nh));
@@ -91,8 +91,8 @@ function focusCourse(h, txt) {
 }
 function searchView(back = home, q0 = '') {
   app.innerHTML = `<div class="wrap"><button class="back" id="bk">${ic('back')} Retour</button>
- <div class="card srch"><div class="kind">${ic('search')} Chercher dans le cours</div>
- <input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="ex. : section cuisson, volume 2, sélectivité" value="${esc(q0)}">
+ <div class="card srch"><div class="kind">${ic('search')} Que cherches-tu ?</div>
+ <input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="un mot, une valeur, un atelier…" value="${esc(q0)}">
  <div class="chips sugg">${['différentiel 30 mA', 'volume 1', 'chute de tension', 'pouvoir de coupure', 'IRVE', 'onduleur', 'consignation', 'étoile triangle'].map(s => `<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
  <div id="sr"></div></div>`;
   $('#bk').onclick = () => go(back);
@@ -100,24 +100,27 @@ function searchView(back = home, q0 = '') {
   const run = () => {
     const qs = inp.value.trim();
     S.lastSearch = qs;
-    const R = qs.length < 2 ? [] : searchIndex(qs);
+    const R = qs.length < 2 ? [] : searchIndex(qs),
+      T = qs.length < 2 ? [] : toolSearch(qs);
     $('#sr').innerHTML =
       qs.length < 2
-        ? `<p class="muted">Tape au moins 2 lettres. La recherche porte sur le cours et le vocabulaire des ${MODS.length} modules.</p>`
-        : !R.length
+        ? `<p class="muted">Tape au moins 2 lettres. La recherche porte sur les ateliers, les jeux, le cours et le vocabulaire des ${MODS.length} chapitres.</p>`
+        : !R.length && !T.length
           ? `<p class="muted">Rien trouvé pour « ${esc(qs)} ». Essaie un autre mot ou une orthographe plus simple.</p>`
-          : `<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''}</p><div class="sres">${R.map(
+          : `${T.length ? `<div class="tools two">${T.map(toolBtn).join('')}</div>` : ''}<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''} du cours</p><div class="sres">${R.map(
               (r, i) => {
                 const m = MODS.find(x => x.id === r.m);
                 return `<button class="sr" data-i="${i}" style="--c:${m.col}"><small>${esc(r.mt)} › ${esc(r.h)}</small><span>${hiQ(r.txt.length > 260 ? r.txt.slice(0, 257) + '…' : r.txt, qs)}</span></button>`;
               }
             ).join('')}</div>`;
+    toolBind($('#sr'));
+    if (!isPro()) T.forEach(id => PRO_TOOLS[id] && lockBtn($('#' + id), PRO_TOOLS[id]));
     $$('[data-i]').forEach(
       b =>
         (b.onclick = () => {
           const r = R[+b.dataset.i];
           go(() => {
-            modView(r.m, r.kind === 'g' ? 'mots' : 'cours');
+            modView(r.m, r.kind === 'g' ? 'mots' : 'cours', r.kind === 'g' ? null : r.h);
             if (r.kind === 'c') focusCourse(r.h, r.txt);
             else {
               const p = [...$$('.cours p')].find(x => x.textContent.startsWith(r.term));

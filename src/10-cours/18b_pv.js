@@ -167,7 +167,7 @@ M({
       "En continu, pas de passage par zéro : l'arc s'entretient et brûle."
     ),
     q(
-      "Avant d'intervenir côté DC, on commence par :",
+      "L'onduleur est arrêté. Côté DC, on commence par :",
       [
         "Ouvrir l'interrupteur-sectionneur DC",
         'Débrancher les connecteurs MC4',

@@ -13,7 +13,7 @@ index.html               l'application prête à l'emploi (publiée par GitHub P
 sw.js                    service worker : fonctionnement hors ligne
 manifest.webmanifest     nom, couleurs et icônes pour l'écran d'accueil
 apple-touch-icon.png, icon-192.png, icon-512.png
-lib/                     three.js (licence MIT), chargé seulement à l'ouverture du labo 3D
+lib/                     three.js (licence MIT), chargé seulement par le labo 3D et la course Survolté
 .prettierrc.json         règles de mise en forme du code
 
 src/
@@ -73,6 +73,26 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 **L'Ascension garde toujours le même ordre** : un exercice ajouté après coup va dans
 `19e_complements.js`, qui le marque `_new` pour ne pas changer les 500 questions.
 
+### Où est rangé quoi (accueil)
+
+`30c_catalogue.js` est la **seule** liste des outils (`TOOLS`) : chaque outil a une place (`t` : onglet, `g` : groupe).
+Les onglets, la recherche, « Reprendre », « Surprends-moi » et les liens cours → pratique (`PRAT`) la lisent tous.
+Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `STAGES` range les chapitres en étapes.
+`30d_accueil.js` dessine les pages, `nextStep()` choisit la carte « À faire maintenant ».
+
+### Cours
+
+- Texte : `m.cours` (`# ` partie, `## ` sous-titre, `- ` liste, `|a|b|` tableau, `> ` à retenir, `! ` danger, `= ` formule,
+  `~ ` cas de chantier). `19f` et `19g` ajoutent les parties approfondies avec `coursPlus()` ; `m.cours0` garde l'essentiel.
+- `19h_figures.js` : schémas (`FIG`) placés sous un titre de partie (`FIGS`).
+- `19i_explications.js` : explications détaillées des exercices ; `31a_methode.js` : méthode affichée pour chaque type de calcul.
+- `19j_verifs.js` : questions « As-tu bien compris ? » ; `31d_lecture.js` : lecture partie par partie (`S.lu`).
+
+### Jeux de l'espace Détente
+
+- `46_survolte.js` : la course infinie en 3D (questions en portes, bonus, bouclier, vies à regagner). Réglages : `RUN_MODES`. Records : `S.run`.
+- `47_jeux_sans_fin.js` : Coupe-Jus (`S.cj`), Tout s'allume (`S.net`), Grosse section (`S.g2k`).
+
 ### Bac à sable
 
 Le plan de travail libre (`src/40-ateliers/34b_bac_catalogue.js` à `34f_bac.js`) s'appuie entièrement
@@ -96,6 +116,7 @@ Fichiers `50_l3d_moteur.js` à `57_l3d_accueil.js` (`src/40-ateliers/`) et `src/
 
 - `50_l3d_moteur.js` : scène WebGL, caméra, étiquettes, matériaux, courant animé, questions, fin d'épreuve ;
 - `51_l3d_autopsie.js` : cinq appareils ouverts (disjoncteur, différentiel, contacteur, moteur, transformateur) ;
+- `51b_l3d_autopsie2.js` : chauffe-eau et télérupteur ;
 - `52_l3d_choc.js` : courant de défaut en schéma TT ; `53_l3d_triphase.js` : triphasé et neutre coupé ;
 - `54_l3d_mise_en_service.js` : contrôles EP2 ; `55_l3d_blackout.js` : jeu d'évasion ; `56_l3d_chaine.js` : jeu de réflexes ;
 - `57_l3d_accueil.js` : accueil du labo. Étoiles et records dans `S.l3`.
@@ -103,7 +124,7 @@ Fichiers `50_l3d_moteur.js` à `57_l3d_accueil.js` (`src/40-ateliers/`) et `src/
 Les références (normes, seuils, hypothèses) sont en tête de chaque fichier. Pour ajouter un appareil à l'autopsie :
 une entrée dans `L3_DEV`.
 
-Le moteur `lib/three-0.188.0.min.js` est fabriqué une fois à partir de `outils/three/entree.js` :
+Le moteur `lib/three-0.188.0-2.min.js` est fabriqué une fois à partir de `outils/three/entree.js` :
 
 ```
 npm i three esbuild

@@ -72,7 +72,7 @@ function needCircuits(B) {
   };
   grp(ecl);
   grp(nuit);
-  const sp = (B.sej < 28 ? 5 : 7) + 2;
+  const sp = (B.sej < 28 ? Math.max(5, Math.ceil(B.sej / 4)) : 7) + 2;
   add(
     `Prises séjour (${sp} prises dont 2 près des RJ45)`,
     'pr',

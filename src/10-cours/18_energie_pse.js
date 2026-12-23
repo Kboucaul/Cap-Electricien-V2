@@ -48,7 +48,7 @@ L'électricien installe de plus en plus d'équipements pour **produire**, **stoc
 |**Déchets dangereux**|lampes fluorescentes (mercure), piles, batteries, aérosols, solvants, condensateurs PCB|collecte spécifique, **bordereau de suivi des déchets dangereux (BSDD)**|
 |**DEEE** (équipements électriques et électroniques)|appareils, luminaires, tableaux, câbles d'appareils|filière de recyclage (éco-organismes), reprise chez le distributeur|
 |**Déchets non dangereux**|chutes de câbles (cuivre recyclable), emballages carton, plastiques, bois|tri sélectif, revalorisation (le cuivre se revend)|
-|**Déchets inertes**|gravats, plâtre de saignée, béton|centre de déchets inertes|
+|**Déchets inertes**|gravats de béton, brique, carrelage|centre de déchets inertes (le **plâtre** n'est pas inerte : filière à part)|
 - Le **producteur** du déchet (l'entreprise) en est **responsable** jusqu'à son élimination.
 - Gestes : commander juste, réutiliser, trier dès le chantier, ne jamais brûler ni jeter dans la nature.
 

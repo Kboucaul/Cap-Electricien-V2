@@ -199,7 +199,7 @@ function carnetRender() {
         sb.dataset.done = 1;
         const m = carnetMod(d.closest('.cn-mod').dataset.m);
         const s = carnetSecs(m).find(x => x.h === d.dataset.h);
-        sb.innerHTML = `<article class="cours" style="--c:${m.col}">${md(s.md.replace(/^\s*# .*$/m, ''))}</article><button class="cn-pin" data-m="${m.id}" data-h="${esc(s.h)}">📌 Prendre une note sur cette partie</button>`;
+        sb.innerHTML = `<article class="cours" style="--c:${m.col}">${FIGS[m.id] && FIGS[m.id][s.h] ? FIG[FIGS[m.id][s.h]]() : ''}${md(s.md.replace(/^\s*# .*$/m, ''))}</article><button class="cn-pin" data-m="${m.id}" data-h="${esc(s.h)}">📌 Prendre une note sur cette partie</button>`;
         if (q) {
           const words = st.q.trim();
           sb.querySelectorAll('p,li,td,.key,.warn,.fx').forEach(x => {

@@ -128,9 +128,13 @@ const LEVELS = [
 const lvl = i => LEVELS[Math.min(9, Math.floor(i / (ASC_N / 10)))];
 function coursQs(m) {
   const out = [],
-    lines = m.cours.split('\n').map(l => l.trim());
+    lines = (m.cours0 || m.cours).split('\n').map(l => l.trim());
   const pool = [
-    ...new Set((m.cours.match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2)).filter(x => x.length <= 45))
+    ...new Set(
+      ((m.cours0 || m.cours).match(/\*\*(.+?)\*\*/g) || [])
+        .map(x => x.slice(2, -2))
+        .filter(x => x.length <= 45)
+    )
   ];
   const dig = s => /\d/.test(s),
     N = lines.length,

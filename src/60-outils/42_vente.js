@@ -35,6 +35,8 @@ const PRO_TOOLS = {
   't-jury': 'les questions du jury',
   't-xp': 'le niveau Expert',
   't-gest': 'les gestes du métier',
+  't-pass': 'les gestes du métier',
+  't-rj': 'les gestes du métier',
   't-bac': 'le bac à sable',
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
@@ -145,7 +147,7 @@ function proDecorateHome() {
   const tabs = $('.htabs');
   if (tabs && !$('.pro-band'))
     tabs.insertAdjacentHTML(
-      'beforebegin',
+      'afterend',
       `<button class="pro-band" id="pband">${ic('lock')}<span><b>Version découverte</b><small>4 modules, les premiers niveaux de chaque jeu. Touche pour débloquer tout le Cahier.</small></span></button>`
     );
   const pb = $('#pband');
@@ -180,6 +182,8 @@ if (VENTE) {
   gate('juryHome', 'les questions du jury');
   gate('expertHome', 'le niveau Expert');
   gate('gestesHome', 'les gestes du métier');
+  gate('passView', 'les gestes du métier');
+  gate('rjView', 'les gestes du métier');
   gate('consHome', "l'atelier consignation");
   gate('devis', "l'atelier devis");
   gate('platine', 'le dépannage sur platine');

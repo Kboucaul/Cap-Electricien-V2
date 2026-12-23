@@ -55,7 +55,7 @@ function cIdx() {
             .slice(1)
             .map((c, i) => (tb[i + 1] ? tb[i + 1].toLowerCase() + ' ' : '') + c)
             .join(' ; ');
-      } else txt = ln.replace(/^(- |> |! |= )/, '').replace(/\*/g, '');
+      } else txt = ln.replace(/^(- |> |! |= |~ )/, '').replace(/\*/g, '');
       if (txt.length < 25) continue;
       const tk = new Set(tokz(txt));
       if (!tk.size) continue;
@@ -95,7 +95,9 @@ function courseFor(it, min = 7) {
       .replace(/\bP\s*=\s*U\s*[×x*]\s*I\b/g, ' puissance ')
       .replace(/\bkWh\b/g, ' énergie ');
   const q = new Set(
-    tokz(formula(String(it.t || '').replace(/[\[\]{}|]/g, ' ') + ' ' + answerText(it) + ' ' + String(it.x || '')))
+    tokz(
+      formula(String(it.t || '').replace(/[\[\]{}|]/g, ' ') + ' ' + answerText(it) + ' ' + String(it.x || ''))
+    )
   );
   // mots de la réponse (sans les nombres seuls, trop fréquents pour départager les sections)
   const ans = new Set(tokz(formula(answerText(it))).filter(w => !/^[\d,]+$/.test(w)));
@@ -168,16 +170,19 @@ function explainHTML(it, ok, extra) {
   const corr = correctionHTML(it);
   const x = it.x && String(it.x).trim();
   const skipExtra = /^(Bonne réponse|C'était|Réponse attendue|Bon ordre)/.test(extra || '');
-  const c = ['rel', 'tri', 'cw', 'ord', 'mem', 'ws', 'hang', 'multi'].includes(it.k)
+  const it2 = it.k === 'rel' ? { ...it, t: it.t + ' ' + it.p.flat().join(' ') } : it,
+    meth = methTxt(it);
+  const c = ['cw', 'mem', 'ws', 'hang', 'multi'].includes(it.k)
     ? null
-    : !x || x.length < 40 || /^Cours :|^Tableau du cours|^Vocabulaire :/.test(x)
-      ? courseFor(it)
+    : !x || x.length < 100 || /^Cours :|^Tableau du cours|^Vocabulaire :/.test(x)
+      ? courseFor(it2)
       : null;
   const parts = [];
   if (corr) parts.push(`<span class="corr"><b>Correction :</b> ${corr}</span>`);
   if (extra && !skipExtra) parts.push(`<span class="ex">${esc(extra)}</span>`);
   if (x && !/^Cours :|^Tableau du cours|^Vocabulaire :/.test(x))
     parts.push(`<span class="ex"><b>Explication :</b> ${esc(x)}</span>`);
+  if (meth) parts.push(`<span class="ex"><b>Méthode :</b> ${esc(meth)}</span>`);
   if (c)
     parts.push(
       `<span class="ex course"><b>Dans le cours</b> <small>(${esc(c.mt)} › ${esc(c.h)})</small> : ${esc(c.txt)}</span>`
@@ -185,8 +190,7 @@ function explainHTML(it, ok, extra) {
   else if (x && /^Cours :|^Tableau du cours|^Vocabulaire :/.test(x))
     parts.push(`<span class="ex"><small>${esc(x)}</small></span>`);
   // bouton de rappel : le passage du cours concerné, sinon le cours du chapitre
-  const link =
-      c || (['cw', 'mem', 'ws', 'hang', 'multi'].includes(it.k) ? null : courseFor(it, 3)),
+  const link = c || (['cw', 'mem', 'ws', 'hang', 'multi'].includes(it.k) ? null : courseFor(it, 3)),
     mid = it._m || (it.m && it.m.id);
   if (link)
     parts.push(

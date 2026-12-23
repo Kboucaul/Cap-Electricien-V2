@@ -46,7 +46,7 @@ C'est la norme française des installations électriques **basse tension**. Elle
 
 # 5. Équipement minimal par pièce (logement)
 |Pièce|Prises (minimum)|Éclairage|
-|Séjour|5 (moins de 28 m²), 7 au-delà|1 point (centre ou applique) commandé|
+|Séjour|1 par 4 m², au moins 5 (moins de 28 m²) ; au moins 7 au-delà|1 point (centre ou applique) commandé|
 |Chambre|3|1 point commandé|
 |Cuisine (> 4 m²)|6 dont 4 au-dessus du plan de travail|1 point commandé|
 |Salle d'eau|1 (hors volumes)|1 point|

@@ -36,7 +36,7 @@ function openCourse(mid, h, txt) {
     el.className = 'csheet';
     document.body.append(el);
   }
-  el.innerHTML = `<div class="csheet-in" style="--c:${m.col}" role="dialog" aria-label="Rappel de cours"><div class="csheet-h"><span>${ic('book')}<small>Rappel de cours · ${esc(m.t)}</small></span><button id="csx" aria-label="Fermer">${ic('x')}</button></div><article class="cours">${md(h ? courseSection(m, h) : m.cours)}</article><div class="csheet-f"><button class="btn y" id="csok">J'ai compris, je reprends</button></div></div>`;
+  el.innerHTML = `<div class="csheet-in" style="--c:${m.col}" role="dialog" aria-label="Rappel de cours"><div class="csheet-h"><span>${ic('book')}<small>Rappel de cours · ${esc(m.t)}</small></span><button id="csx" aria-label="Fermer">${ic('x')}</button></div><article class="cours">${md(h ? courseSection(m, h) : m.cours, FIGS[m.id])}</article><div class="csheet-f"><button class="btn y" id="csok">J'ai compris, je reprends</button></div></div>`;
   el.hidden = false;
   const close = () => (el.hidden = true);
   el.querySelector('#csx').onclick = close;

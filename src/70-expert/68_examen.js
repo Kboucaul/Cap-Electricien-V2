@@ -64,7 +64,7 @@ function ecrit(k) {
       save();
       const ko = L.filter((e, i) => !res[i]);
       app.innerHTML = `<div class="wrap l3 xp"><div class="l3-panel" style="margin-top:20px"><div class="l3-end"><div class="l3-stars">${starsH(note >= 16 ? 3 : note >= 12 ? 2 : note >= 10 ? 1 : 0)}</div><h3>${fr(note, 1)} / 20</h3><p>${n} · ${res.filter(Boolean).length} bonnes réponses sur ${L.length}</p></div>
- ${ko.length ? `<div class="l3-lbl">À revoir</div>${ko.map(e => `<details class="l3-ret"><summary>${esc(exTitle(e))}</summary><p>${correctionHTML(e) || ''}</p>${e.x ? `<p>${esc(e.x)}</p>` : ''}</details>`).join('')}` : ''}
+ ${ko.length ? `<div class="l3-lbl">À revoir</div>${ko.map(e => `<details class="l3-ret"><summary>${esc(exTitle(e))}</summary><div class="fb ko">${explainHTML(e, false, '')}</div></details>`).join('')}` : ''}
  <div class="l3-row"><button class="btn y" id="xa">Recommencer, autres questions</button><button class="btn" id="xb">Examen</button></div></div></div>`;
       $('#xa').onclick = () => go(() => ecrit(k));
       $('#xb').onclick = () => go(examTab);

@@ -281,11 +281,15 @@ function cRefreshUI(full) {
     !!cRemote !== !!document.getElementById('cchoose');
   if (document.getElementById('cpage')) {
     if (changed()) compteScreen(cBack);
+  } else if (full && document.querySelector('.htabs') && !document.getElementById('cbox')) {
+    home();
   } else if (document.querySelector('.htabs') && document.getElementById('cbox')) {
     const linked = !!document.querySelector('#cbox .cstat');
     if (full || linked !== !!C.uid || !!cRemote !== !!document.getElementById('cchoose')) {
-      const y = scrollY;
+      const y = scrollY,
+        op = $('#bkbox') && $('#bkbox').open;
       home();
+      if (op && $('#bkbox')) $('#bkbox').open = true;
       scrollTo(0, y);
     }
   }

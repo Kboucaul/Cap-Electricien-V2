@@ -1,7 +1,8 @@
 /**
  * Page d'accueil
  *
- * Couverture, onglets Préparation / Prise de tension / Exercices et ateliers / Détente, plan sur 18 mois, sauvegarde.
+ * Accueil (« À faire maintenant », ma journée, où aller) puis une page par onglet : Cours, Pratique, Exercices, Examen, Détente.
+ * Le contenu des onglets vient du catalogue (30c_catalogue.js).
  */
 
 const PLAN = [
@@ -51,142 +52,85 @@ function monthIdx() {
     b = new Date();
   return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1);
 }
-function home() {
-  stateFix();
-  const tab = S.htab || 'prep',
-    on = (q, f) => {
-      const e = $(q);
-      if (e) e.onclick = f;
-    };
-  const p = totPct(),
-    [l, t] = level(),
-    mi = monthIdx();
-  const modCard = m => {
-    const pc = modPct(m);
-    return `<button class="mod" style="--c:${m.col};--on:${onC(m.col)}" data-m="${m.id}"><span class="badge">${ic(m.ic)}</span><span style="flex:1"><h3>${esc(m.t)}</h3><span class="meta">${esc(m.ep)} · ${m.ex.length} exercices</span><span class="bar"><i style="width:${Math.round(pc * 100)}%"></i></span><span class="meta">${starsH(nStars(pc))} ${Math.round(pc * 100)} % maîtrisé</span></span></button>`;
-  };
-  const pro = MODS.filter(m => !['pse', 'maths', 'general'].includes(m.id)),
-    gen = MODS.filter(m => ['pse', 'maths', 'general'].includes(m.id));
-  app.innerHTML = `<div class="wrap">
- <section class="cover">
-  <button class="cover-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 96)}<span>${S.photo ? 'Modifier' : 'Ajouter ma photo'}</span></button>
-  <h1>Mon cahier de l'apprentissage</h1>
-  <p class="hello">${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue, futur électricien !'}</p>
-  <p>Toute la théorie du CAP Électricien en cours courts et en jeux : textes à trous, mots croisés, symboles à dessiner, câblage virtuel, trouve l'erreur… Un peu chaque jour, et ça rentre.</p>
-  ${titreCard()}
-  <div class="prog"><span>${Math.round(p * 100)} % du programme</span><span class="bar"><i style="width:${Math.max(2, Math.round(p * 100))}%"></i></span></div>
-  <div class="row"><button class="btn main" id="daily">${ic('sun')} Ma page du jour</button><button class="btn xpr-b" id="xpress">⚡ Révision express <small>5 min</small></button><button class="btn" id="exam">${ic('exam')} Mon examen</button><button class="btn" id="flash">${ic('cards')} Fiches mémo</button></div>
-  ${S.resume && S.resume.n ? `<button class="resume" id="resume"><span>${ic('play')}</span><span><small>Reprendre où tu en étais</small><b>${esc(S.resume.n)}</b></span></button>` : ''}
- </section>
- <div class="htabs">${[
-   ['prep', 'book', 'Prépa CAP'],
-   ['exam', 'exam', 'Examen'],
-   ['brain', 'bolt', 'Prise de tension'],
-   ['work', 'wrench', 'Ateliers'],
-   ['games', 'cw', 'Exercices'],
-   ['relax', 'coffee', 'Détente']
- ]
-   .map(
-     ([k, i, n]) =>
-       `<button class="${tab === k ? 'on' : ''}" data-htab="${k}">${ic(i)}<span>${n}</span></button>`
-   )
-   .join('')}</div>
- ${tab === 'exam' ? examTabHtml() : ''}
- ${
-   tab === 'brain'
-     ? (() => {
-         const B = S.brainS || {},
-           dn = (B.days || {})[today()],
-           lastA = (B.hist || []).slice(-1)[0];
-         return `<h2 class="sec">Prise de tension <small>ton check-up quotidien d'électricien, quelques minutes par jour</small></h2>
- <div class="tools">
-  <button class="tool brain-t" id="tb-day">${ic('sun')}<span>Ta prise de tension du jour${dn != null ? ' · faite ✓ ' + fr(dn) + '/20' : ''}<small>${dayPlan()
-    .map(x => ACT[x].n)
-    .join(' · ')}</small></span></button>
-  <button class="tool" id="tb-age">${ic('fuse')}<span>Quel est ton calibre ?<small>${lastA ? `dernier test : ${calibreDe(calSc(lastA)).a} A · ${calibreDe(calSc(lastA)).t.toLowerCase()}` : '5 épreuves de réflexes, de 2 A à 63 A'}</small></span></button>
-  <button class="tool" id="t-brain">${ic('cards')}<span>Séries à la carte<small>choisis tes mini-jeux, historique et records</small></span></button>
- </div>`;
-       })()
-     : ''
- }
- ${
-   tab === 'work'
-     ? `<h2 class="sec">Ateliers pratiques <small>câbler, composer, contrôler, chiffrer</small></h2>
- <div class="tools">
-  <button class="tool lab-t" id="t-lab">${ic('lab3')}<span>Labo 3D<small>appareils ouverts, mise en service, jeu d'évasion, triphasé · ${l3Stars()} / ${l3Max()} étoiles</small></span></button>
-  <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
-  <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
-  <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
-  <button class="tool" id="t-cons">${ic('lock')}<span>Atelier consignation<small>les 6 étapes dans l'ordre, puis la déconsignation</small></span></button>
-  <button class="tool" id="t-devis">${ic('euro')}<span>Atelier devis<small>métré, matériel, main-d'œuvre, TVA</small></span></button>
- </div>
- <h2 class="sec">Dépannage <small>trouver la panne comme un pro</small></h2>
- <div class="tools">
-  <button class="tool" id="t-sim">${ic('wrench')}<span>Simulateur de dépannage<small>${simCount()} scénarios de panne chez le client</small></span></button>
-  <button class="tool" id="t-diag">${ic('phone')}<span>Diagnostic express<small>${DSC.length} appels de clients à diagnostiquer</small></span></button>
- </div>`
-     : ''
- }
- ${
-   tab === 'games'
-     ? `<h2 class="sec">Exercices <small>mots, symboles et calculs, à l'infini</small></h2>
- <div class="tools">
-  <button class="tool" id="t-bul">${ic('bubbles')}<span>Bulles de mots<small>regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes du CAP</small></span></button>
-  <button class="tool" id="t-cwx">${ic('cw')}<span>Mots croisés<small>3 niveaux, un sujet ou tout mélangé</small></span></button>
-  <button class="tool" id="t-sym">${ic('sym')}<span>Symboles<small>Reconnaître, retrouver, dessiner</small></span></button>
-  <button class="tool" id="t-calc">${ic('calc')}<span>Calculs à l'infini<small>Ohm, puissance, chute de tension…</small></span></button>
- </div>`
-     : ''
- }
- ${
-   tab === 'relax'
-     ? `<h2 class="sec">Détente <small>pour souffler sans arrêter d'apprendre</small></h2>
- <div class="tools">
-  <button class="tool" id="t-zen">${ic('coffee')}<span>Espace détente<small>${ANEC.length} anecdotes sur l'électricité</small></span></button>
-  <button class="tool" id="t-yt">${ic('play')}<span>Espace lecteur<small>vidéos des Disjonctés et tes chaînes YouTube</small></span></button>
-  <button class="tool" id="t-bac">${ic('sand')}<span>Bac à sable<small>tableau, prises, plaque, radiateurs, VMC, sonnette, piles… tout se câble et tout est simulé</small></span></button>
- </div>`
-     : ''
- }
- ${
-   tab === 'prep'
-     ? `<h2 class="sec">Devenir expert <small>terrain, études de cas, gestes</small></h2>
- <div class="tools">
-  <button class="tool" id="t-xp">${ic('trophy')}<span>Niveau Expert<small>${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés</small></span></button>
-  <button class="tool" id="t-gest">${ic('wrench')}<span>Gestes du métier<small>${GST.length} modes opératoires, atelier RJ45, passeport</small></span></button>
- </div>
- <h2 class="sec">Bachotage <small>pour ancrer le cours</small></h2>
- <div class="tools">
-  <button class="tool asc-t" id="t-asc">${ic('flame')}<span>L'Ascension<small>${ASC_TARGET} questions, du plus simple au plus dur · record ${((S.asc || {}).best || 0).toLocaleString('fr-FR')}</small></span></button>
-  <button class="tool" id="t-search">${ic('search')}<span>Chercher dans le cours<small>un mot, une valeur, une règle : retrouve le passage</small></span></button>
-  <button class="tool" id="t-bilan">${ic('chart')}<span>Mon bilan<small>régularité, modules à retravailler, examens blancs</small></span></button>
-  <button class="tool" id="t-errs">${ic('err')}<span>Mes erreurs<small>${ALL.filter(e => S.items[e.id] && S.items[e.id].b < 2 && S.items[e.id].n > S.items[e.id].ok).length} exercices à retravailler</small></span></button>
- </div>
 
- <h2 class="sec">Le programme pro <small>EP1 · EP2 · EP3</small></h2>
- <div class="grid">${pro.map(modCard).join('')}</div>
- <h2 class="sec">Les matières générales <small>PSE, maths-sciences, français, HG, anglais</small></h2>
- <div class="grid">${gen.map(modCard).join('')}</div>
- <h2 class="sec">Mon plan sur 18 mois <small>tu es au mois ${Math.min(mi, 18)}</small></h2>
+// ---------- morceaux de page ----------
+function homeModCard(m) {
+  const pc = modPct(m),
+    n = carnetSecs(m).length,
+    lu = luN(m);
+  return `<button class="mod" style="--c:${m.col};--on:${onC(m.col)}" data-m="${m.id}"><span class="badge">${ic(m.ic)}</span><span style="flex:1"><h3>${esc(m.t)}</h3><span class="meta">${esc(m.ep)} · ${lu ? `${lu} / ${n} parties lues` : `${n} parties`} · ${m.ex.length} exercices</span><span class="bar"><i style="width:${Math.round(pc * 100)}%"></i></span><span class="meta">${starsH(nStars(pc))} ${Math.round(pc * 100)} % maîtrisé</span></span></button>`;
+}
+const homeGroups = tab =>
+  toolGroups(tab)
+    .map(([g, ids]) => `<h2 class="sec">${g}</h2><div class="tools">${ids.map(toolBtn).join('')}</div>`)
+    .join('');
+const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
+
+function homeCours() {
+  const mi = monthIdx(),
+    cur = (nextStep().m || {}).id;
+  return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
+ <div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
+ <div class="stages">${STAGES.map(([t, ids], i) => {
+   const L = ids.map(id => MODS.find(m => m.id === id)),
+     p = L.reduce((s, m) => s + modPct(m), 0) / L.length;
+   return `<details class="stage"${ids.includes(cur) || (!cur && !i) ? ' open' : ''}><summary><span class="sg-n">${i + 1}</span><span class="sg-t"><b>${t}</b><small>${L.map(m => esc(m.t)).join(', ')}</small><span class="bar"><i style="width:${Math.round(p * 100)}%"></i></span></span><em>${Math.round(p * 100)} %</em></summary><div class="grid">${L.map(homeModCard).join('')}</div></details>`;
+ }).join('')}</div>
+ <details class="fold"><summary>${ic('clock')} Mon plan sur 18 mois <small>tu es au mois ${Math.min(mi, 18)}</small></summary>
  <div class="plan">${PLAN.map(
    ([a, b, txt, ids]) =>
-     `<div class="${mi >= a && mi <= b ? 'now' : ''}"><b>Mois ${a === b ? a : a + '-' + b}</b><span>${esc(txt)}${
-       ids.length
-         ? ' — ' +
-           ids
-             .map(i => {
-               const m = MODS.find(x => x.id === i);
-               return starsH(nStars(modPct(m)));
-             })
-             .join(' ')
-         : ''
-     }</span></div>`
+     `<div class="${mi >= a && mi <= b ? 'now' : ''}"><b>Mois ${a === b ? a : a + '-' + b}</b><span>${esc(txt)}${ids.length ? ' ' + ids.map(i => starsH(nStars(modPct(MODS.find(x => x.id === i))))).join(' ') : ''}</span></div>`
  ).join('')}</div>
- <p style="color:var(--ink2);font-size:14px;margin-top:8px">Rythme conseillé : 20 à 30 minutes par jour, 5 jours sur 7. Lis le cours d'un module, puis joue jusqu'à 3 étoiles. La page du jour te fait revoir automatiquement ce que tu oublies.</p>
- `
-     : ''
- }
- ${compteHome()}
+ <p class="muted">Rythme conseillé : 20 à 30 minutes par jour, 5 jours sur 7. Lis une partie du cours, puis joue jusqu'à 3 étoiles. La page du jour te fait revoir ce que tu oublies.</p></details>`;
+}
+
+function homeAcc() {
+  epRestore();
+  const N = EPC
+      ? {
+          t: `Ta copie ${EPD[EPC.k].n} t’attend`,
+          s: 'le chrono tourne toujours',
+          b: 'Reprendre ma copie',
+          go: () => go(epCopie)
+        }
+      : nextStep(),
+    T = titreNext(),
+    p = totPct(),
+    J = dayS(),
+    ten = ((S.brainS || {}).days || {})[today()] != null,
+    todo = [
+      ['page', J.page, 'Ma page du jour', '11 exercices, 5 à 10 min'],
+      ['lire', J.lu, 'Lire une partie du cours', 'et répondre à sa question'],
+      ['ten', ten, 'Ma prise de tension', '5 mini-jeux, 5 min']
+    ],
+    nd = todo.filter(x => x[1]).length,
+    a = withSeed(+today().replace(/-/g, '') + 7, () => ri(0, ANEC.length - 1)),
+    R = S.resume && S.resume.n && !(S.resume.k === 'm' && N.m && S.resume.id === N.m.id) ? S.resume : null,
+    bk = backupAge(),
+    late = S.xp >= 100 && !compteLinked() && (bk == null || bk > 14);
+  HOME_N = N;
+  return `<section class="hello-c">
+  <button class="hc-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 60)}</button>
+  <button class="hc-t" id="titc" aria-label="Voir mes titres"><b>${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue !'}</b><span>${T.T[1]} ${esc(T.T[2])}</span><span class="ti-bar"><i style="width:${Math.max(3, Math.round(T.p * 100))}%"></i></span><small>${T.N ? `encore ${dNum(T.need)} XP pour devenir ${esc(T.N[2])}` : 'tu es au sommet du métier'} · ${Math.round(p * 100)} % du programme</small></button>
+ </section>
+ <section class="now-c"><small>${S.xp ? 'À faire maintenant' : 'Commence ici'}</small><h2>${esc(N.t)}</h2><p>${esc(N.s)}</p><button class="btn main" id="nowgo">${ic('play')} ${N.b}</button>${R ? `<button class="now-r" id="resume">ou reprendre : <b>${esc(R.n)}</b></button>` : ''}</section>
+ <section class="day-c"><h2>Ma journée <small>${nd === 3 ? 'terminée, bravo !' : `${nd} / 3`}</small></h2>${todo
+   .map(
+     ([k, ok, t, d]) =>
+       `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><span><b>${t}</b><small>${ok ? 'fait aujourd’hui' : d}</small></span></button>`
+   )
+   .join('')}</section>
+ <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
+ <h2 class="sec">Où trouver quoi ?</h2>
+ <div class="doors">${TABS.slice(1)
+   .map(
+     ([k, i, n]) =>
+       `<button data-htab="${k}" class="door d-${k}"><span>${ic(i)}</span><span><b>${n}</b><small>${TAB_TXT[k]}</small></span></button>`
+   )
+   .join('')}</div>
+ <div class="fun2"><button class="fun" id="surp">${ic('dice')}<span><b>Surprends-moi</b><small>une activité au hasard</small></span></button><details class="fun"><summary>${ic('bulb')}<span><b>Le savais-tu ?</b><small>${esc(ANEC[a][1])}</small></span></summary><p>${esc(ANEC[a][2])}</p></details></div>
+ ${late ? `<button class="bk-late" id="bkgo">${ic('save')} ${bk == null ? 'Ta progression n’est pas encore sauvegardée' : `Dernière sauvegarde il y a ${bk} jours`} : la mettre à l’abri</button>` : ''}
+ <details class="fold" id="bkbox"><summary>${ic('save')} Mon compte et ma sauvegarde</summary>${compteHome()}
  <h2 class="sec">${compteLinked() ? 'Sauvegarde de secours' : 'Ma sauvegarde'}</h2>
  <div class="note"><p style="margin:0 0 10px">${compteLinked() ? 'Ta progression est déjà enregistrée sur ton compte. Tu peux en plus garder un fichier ou un code, par sécurité.' : "Ta progression est gardée dans ce navigateur seulement. Pour la mettre à l'abri ou la transférer sur un autre appareil, enregistre un fichier de sauvegarde (dans Fichiers ou iCloud) ou copie ton code."}</p>
   ${(() => {
@@ -198,103 +142,97 @@ function home() {
   <div style="display:flex;flex-wrap:wrap;gap:8px">${canSaveFiles() ? `<button class="btn ghost" id="bkf">${ic('file')} Enregistrer un fichier</button><button class="btn ghost" id="rsf">Ouvrir un fichier</button>` : ''}<button class="btn ghost" id="exp">${ic('save')} Copier mon code</button><button class="btn ghost" id="imp">Coller un code</button></div>
   <div id="impbox"></div>
  </div>
- <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi. ${esc(t)} · niveau ${l}.<br>© 2026 Kévin Boucault · Tous droits réservés.</p>
+ </details>
+ <p class="foot">Contenu basé sur le référentiel du CAP Électricien et la norme NF C 15-100 (version 2024, applicable depuis septembre 2025). En cas de doute sur un point réglementaire, la norme et ton formateur font foi.<br>© 2026 Kévin Boucault · Tous droits réservés.</p>`;
+}
+let HOME_N = null;
+
+function home() {
+  stateFix();
+  S.htab = HT_OLD[S.htab] || S.htab || 'acc';
+  const tab = S.htab,
+    on = (q, f) => {
+      const e = $(q);
+      if (e) e.onclick = f;
+    };
+  app.innerHTML = `<div class="wrap hm hm-${tab}"><nav class="htabs" aria-label="Rubriques">${TABS.map(
+    ([k, i, n]) =>
+      `<button class="${tab === k ? 'on' : ''}" data-htab="${k}"${tab === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${n}</span></button>`
+  ).join('')}</nav>
+ ${
+   tab === 'acc'
+     ? homeAcc()
+     : tab === 'cours'
+       ? homeCours()
+       : tab === 'prat'
+         ? homeHead('Pratique', 'Les ateliers, comme sur le chantier. Rien à apprendre par cœur : on fait.') +
+           homeGroups('prat')
+         : tab === 'exo'
+           ? homeHead(
+               'Exercices',
+               'Tout ce qui fait travailler la mémoire. Chaque réponse est corrigée et expliquée.'
+             ) + homeGroups('exo')
+           : tab === 'relax'
+             ? homeHead('Détente', 'Des jeux sans fin et des histoires. Ici, on ne perd jamais son temps.') +
+               homeGroups('relax')
+             : homeHead('Examen', 'Tout pour le jour J, au même endroit.') + examTabHtml()
+ }
  </div>`;
-  $$('[data-m]').forEach(b => (b.onclick = () => go(() => modView(b.dataset.m))));
-  // « Reprendre où tu en étais » : on retient le dernier module ou atelier ouvert
-  $$('[data-m]').forEach(b =>
-    b.addEventListener(
-      'click',
-      () => {
+  $$('[data-m]').forEach(
+    b =>
+      (b.onclick = () => {
         const m = MODS.find(x => x.id === b.dataset.m);
-        S.resume = { k: 'm', id: b.dataset.m, n: m ? m.t : '' };
+        S.resume = { k: 'm', id: m.id, n: m.t };
         save();
-      },
-      true
-    )
+        go(() => modView(m.id));
+      })
   );
-  $$('.tool[id]').forEach(b =>
-    b.addEventListener(
-      'click',
-      () => {
-        const sp = b.querySelector('span');
-        S.resume = { k: 't', id: b.id, tab, n: sp ? sp.firstChild.textContent.trim() : '' };
-        save();
-      },
-      true
-    )
-  );
-  on('#resume', () => {
-    const L = S.resume;
-    if (L.k === 'm') return go(() => modView(L.id));
-    S.htab = L.tab;
-    home();
-    const b = $('#' + L.id);
-    if (b) b.click();
-  });
-  $('#avc').onclick = () => go(() => avatarEditor(home));
-  compteBind();
-  on('#tb-day', () =>
-    go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Prise de tension du jour' }, home))
-  );
-  on('#tb-age', () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, home)));
+  toolBind(app);
   $$('[data-htab]').forEach(
     b =>
       (b.onclick = () => {
         S.htab = b.dataset.htab;
         save();
-        const y = scrollY;
-        home();
-        scrollTo(0, Math.min(y, document.querySelector('.htabs').offsetTop - 70));
+        go(home);
       })
   );
-  $('#daily').onclick = () => go(daily);
-  $('#xpress').onclick = () => express(home);
-  $('#titc').onclick = titresOpen;
-  $('#exam').onclick = () => {
-    examTab();
-    scrollTo(0, $('.htabs').offsetTop - 66);
-  };
   if (tab === 'exam') examTabBind(on);
-  $('#flash').onclick = () => go(() => flashView());
-  on('#t-wire', () => go(wireList));
-  on('#t-bac', () => go(() => bacHome(home)));
-  on('#t-sim', () => go(simHome));
-  on('#t-asc', () => go(ascHome));
-  on('#t-cwx', () => go(cwxHome));
-  on('#t-bul', () => go(() => bulHome(home)));
-  on('#t-diag', () => go(diagHome));
-  on('#t-norme', () => go(normeHome));
-  on('#t-brain', () => go(brainHome));
-  on('#t-zen', () => go(zen));
-  on('#t-yt', () => go(lecteur));
-  on('#t-xp', () => go(() => expertHome(home)));
-  on('#t-gest', () => go(() => gestesHome(home)));
-  on('#t-lab', () => go(() => labHome(home)));
-  on('#t-cons', () => go(consHome));
-  on('#t-devis', () => go(devis));
-  on('#t-tab', () => go(tabHome));
-  on('#t-sym', () => go(symView));
-  on('#t-calc', () =>
-    go(() =>
-      play(
-        genItems(
-          MODS.flatMap(m => allGens(m)),
-          10
-        ),
-        { title: "Calculs à l'infini", c: '#00838f', back: home }
-      )
-    )
-  );
-  on('#t-errs', () => {
-    if (!workList(ALL).length) return toast("Aucune erreur à retravailler pour l'instant !");
-    playWork(ALL, { title: 'Mes erreurs', c: '#d32f2f', back: home });
-  });
-  on('#bkf', backupFile);
+  if (tab === 'acc') homeAccBind(on);
   proDecorateHome();
+}
+
+function homeAccBind(on) {
+  on('#nowgo', HOME_N.go);
+  on('#resume', () => {
+    const L = S.resume;
+    if (L.k === 'm') return go(() => modView(L.id));
+    if (TOOLS[L.id]) return toolOpen(L.id);
+    S.htab = 'exam';
+    home();
+    const b = document.getElementById(L.id);
+    if (b) b.click();
+  });
+  on('#avc', () => go(() => avatarEditor(home)));
+  on('#titc', titresOpen);
+  on('#hfind', () => go(() => searchView(home)));
+  on('#surp', surprise);
+  on('#bkgo', () => {
+    $('#bkbox').open = true;
+    $('#bkbox').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  $$('[data-day]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (b.dataset.day === 'page') return go(daily);
+        if (b.dataset.day === 'ten') return TOOLS['tb-day'].run();
+        // la prochaine partie à lire, même si le parcours conseille des exercices
+        const m = (nextStep().m || MODS[0]).id;
+        go(() => modView(m, 'cours', 'next'));
+      })
+  );
+  compteBind();
+  on('#bkf', backupFile);
   on('#rsf', restoreFile);
-  on('#t-search', () => go(() => searchView(home)));
-  on('#t-bilan', () => go(() => bilan(home)));
   $('#exp').onclick = () => {
     S.lastBackup = today();
     save();

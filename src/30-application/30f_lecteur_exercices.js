@@ -172,6 +172,7 @@ function play(items, o) {
     const ok = res.filter(Boolean).length,
       n = res.length || 1,
       pc = ok / n;
+    if (o.onDone) o.onDone(res);
     if (o.onEnd) return o.onEnd(res, items);
     const st = nStars(pc);
     // meilleur score de ce jeu (o.key = 'module:jeu')
@@ -194,7 +195,7 @@ function play(items, o) {
       .map((it, k) => {
         if (res[k] == null) return '';
         const corr = typeof correctionHTML === 'function' ? correctionHTML(it) : '';
-        return `<details class="rv ${res[k] ? 'ok' : 'ko'}"><summary><i>${res[k] ? '✓' : '✗'}</i><span>${esc(exTitle(it))}</span></summary>${corr ? `<div class="rvc"><b>Correction :</b> ${corr}</div>` : ''}${it.x ? `<div class="rvc">${esc(it.x)}</div>` : ''}</details>`;
+        return `<details class="rv ${res[k] ? 'ok' : 'ko'}"><summary><i>${res[k] ? '✓' : '✗'}</i><span>${esc(exTitle(it))}</span></summary>${corr ? `<div class="rvc">${explainHTML(it, res[k], '')}</div>` : ''}</details>`;
       })
       .join('');
     app.innerHTML = `<div class="wrap player" style="--c:${c}"><div class="card res res2">

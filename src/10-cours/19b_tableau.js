@@ -432,7 +432,7 @@ M({
 
 # 2. Minimum de prises par pièce (logement neuf)
 |Pièce|Prises 16 A minimum|
-|Séjour < 28 m²|**5** (1 par tranche de 4 m²)|
+|Séjour < 28 m²|**1 par tranche de 4 m²**, avec un minimum de **5**|
 |Séjour ≥ 28 m²|**7**|
 |Chambre|**3** (quelle que soit la surface)|
 |Cuisine > 4 m²|**6**, dont **4 au-dessus du plan de travail**|
@@ -441,7 +441,7 @@ M({
 |ETEL (gaine technique)|**2** prises sur un circuit dédié|
 - En plus : **2 prises** à proximité des prises de communication **RJ45** (en priorité dans le séjour).
 - Les circuits spécialisés (four, lave-vaisselle…) **ne comptent pas** dans ces minimums.
-! Les guides varient légèrement sur le séjour de grande surface : retiens 5 en dessous de 28 m² et 7 au-delà, et vérifie la version de la norme utilisée par ton centre d'examen.
+! Exemple : un séjour de 18 m² demande 5 prises, un séjour de 24 m² en demande 6 (24 / 4). À partir de 28 m², au moins 7. Vérifie la version de la norme utilisée par ton centre d'examen.
 
 # 3. La cuisine
 - Prises du **plan de travail** sur un **circuit dédié** 2,5 mm² / 20 A, **6 prises max**. Jamais au-dessus de l'évier ni des plaques de cuisson.
@@ -514,7 +514,7 @@ M({
     ['IRVE', 'Qualification pour installer des bornes de recharge > 3,7 kW.']
   ],
   ex: [
-    q('Combien de prises minimum dans un séjour de 24 m² ?', ['5', '3', '7', '8'], ''),
+    q('Combien de prises minimum dans un séjour de 18 m² ?', ['5', '3', '7', '8'], ''),
     q('Combien de prises minimum dans un séjour de 32 m² ?', ['7', '5', '8', '12'], ''),
     q(
       'Combien de prises minimum dans une chambre de 18 m² ?',

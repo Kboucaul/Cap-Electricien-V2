@@ -42,23 +42,23 @@ function gameList(m) {
 function cwWords(m) {
   return m.ex.filter(e => e.k === 'cw').flatMap(e => e.w);
 }
-function modView(id, tab = 'cours') {
+function modView(id, tab = 'cours', sec = null) {
   const m = MODS.find(x => x.id === id),
     pc = modPct(m);
-  app.innerHTML = `<div class="wrap" style="--c:${m.col};--on:${onC(m.col)}"><button class="back" id="bk">${ic('back')} Accueil</button>
+  app.innerHTML = `<div class="wrap" style="--c:${m.col};--on:${onC(m.col)}"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="mhead"><span class="tag" style="background:#fff3;color:inherit">${esc(m.ep)}</span><h2 style="margin-top:6px">${esc(m.t)}</h2><div class="prog" style="margin-top:8px"><span>${starsH(nStars(pc))}</span><span class="bar"><i style="width:${Math.max(2, Math.round(pc * 100))}%"></i></span><span>${Math.round(pc * 100)} %</span></div></header>
- <div class="tabs" role="tablist"><button role="tab" data-t="cours">Le cours</button><button role="tab" data-t="jeux">Les jeux</button>${m.gloss ? '<button role="tab" data-t="mots">Le vocabulaire</button>' : ''}</div>
+ <div class="tabs" role="tablist"><button role="tab" data-t="cours">Le cours</button><button role="tab" data-t="jeux">Les exercices</button>${m.gloss ? '<button role="tab" data-t="mots">Le vocabulaire</button>' : ''}</div>
  <div id="tb"></div></div>`;
   $('#bk').onclick = () => go(home);
   const show = t => {
     $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     const tb = $('#tb');
     if (t === 'cours') {
-      tb.innerHTML = `<article class="cours">${md(m.cours)}</article><div class="acts"><button class="btn y" id="tojeux">${ic('bolt')} Je m'entraîne</button></div>`;
-      $('#tojeux').onclick = () => {
+      coursTab(m, tb, sec, () => {
         show('jeux');
         window.scrollTo(0, 0);
-      };
+      });
+      sec = null;
     }
     if (t === 'jeux') {
       const GL = gameList(m),
