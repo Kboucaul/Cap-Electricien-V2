@@ -22,6 +22,7 @@ const FREE = {
 };
 // Ateliers fermés en découverte : id du bouton d'accueil → nom affiché
 const PRO_TOOLS = {
+  't-lab': 'le labo 3D',
   't-bac': 'le bac à sable',
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
@@ -87,7 +88,8 @@ function proScreen(back = home, what = '') {
   <li>Tous les montages de l'atelier de câblage et le dépannage sur platine</li>
   <li>Les ${nDiag} pannes du Diagnostic express, du niveau Facile à Expert</li>
   <li>Les 400 niveaux de Bulles de mots</li>
-  <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li></ul></div>
+  <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
+  <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <button class="btn y" id="pgo">Débloquer</button><div id="pmsg"></div></div>
@@ -158,6 +160,7 @@ if (VENTE) {
   gate('bacHome', 'le bac à sable');
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
+  gate('labHome', 'le labo 3D');
   gate('consHome', "l'atelier consignation");
   gate('devis', "l'atelier devis");
   gate('platine', 'le dépannage sur platine');

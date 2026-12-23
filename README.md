@@ -1,7 +1,7 @@
 # Cahier de l'apprentissage · Électricien
 
 Application de révision du **CAP Électricien** : cours complets, mini-jeux, ateliers simulés, examen blanc.
-Tout tient dans **un seul fichier HTML** (`index.html`), sans serveur ni dépendance, installable sur l'écran d'accueil d'un téléphone et utilisable hors ligne.
+Tout tient dans **un seul fichier HTML** (`index.html`), sans serveur, installable sur l'écran d'accueil d'un téléphone et utilisable hors ligne.
 
 Site : https://kboucaul.github.io/Cap-Electricien-V2/
 
@@ -13,6 +13,7 @@ index.html               l'application prête à l'emploi (publiée par GitHub P
 sw.js                    service worker : fonctionnement hors ligne
 manifest.webmanifest     nom, couleurs et icônes pour l'écran d'accueil
 apple-touch-icon.png, icon-192.png, icon-512.png
+lib/                     three.js (licence MIT), chargé seulement à l'ouverture du labo 3D
 .prettierrc.json         règles de mise en forme du code
 
 src/
@@ -86,6 +87,28 @@ sur le moteur de `22_cablage.js` :
 
 Pour ajouter un appareil : son type dans `DEV` et `build()` (`22_cablage.js`), une entrée dans `BAC_CAT`,
 son dessin dans `bacDevVis()`. Pour une expérience : une entrée dans `BAC_EXP`.
+
+### Labo 3D
+
+Fichiers `50_l3d_moteur.js` à `57_l3d_accueil.js` (`src/40-ateliers/`) et `src/styles/zz_labo3d.css`.
+
+- `50_l3d_moteur.js` : scène WebGL, caméra, étiquettes, matériaux, courant animé, questions, fin d'épreuve ;
+- `51_l3d_autopsie.js` : cinq appareils ouverts (disjoncteur, différentiel, contacteur, moteur, transformateur) ;
+- `52_l3d_choc.js` : courant de défaut en schéma TT ; `53_l3d_triphase.js` : triphasé et neutre coupé ;
+- `54_l3d_mise_en_service.js` : contrôles EP2 ; `55_l3d_blackout.js` : jeu d'évasion ; `56_l3d_chaine.js` : jeu de réflexes ;
+- `57_l3d_accueil.js` : accueil du labo. Étoiles et records dans `S.l3`.
+
+Les références (normes, seuils, hypothèses) sont en tête de chaque fichier. Pour ajouter un appareil à l'autopsie :
+une entrée dans `L3_DEV`.
+
+Le moteur `lib/three-0.188.0.min.js` est fabriqué une fois à partir de `outils/three/entree.js` :
+
+```
+npm i three esbuild
+npx esbuild entree.js --bundle --minify --format=iife --global-name=THREE --target=es2020 --outfile=three.min.js
+```
+
+Après un changement de version : nouveau nom de fichier dans `lib/`, dans `L3_LIB` (50_l3d_moteur.js) et dans `sw.js`.
 
 ### Mini calculatrice
 

@@ -111,6 +111,7 @@ function home() {
    tab === 'work'
      ? `<h2 class="sec">Ateliers pratiques <small>câbler, composer, contrôler, chiffrer</small></h2>
  <div class="tools">
+  <button class="tool lab-t" id="t-lab">${ic('lab3')}<span>Labo 3D<small>appareils ouverts, mise en service, jeu d'évasion, triphasé · ${l3Stars()} / ${l3Max()} étoiles</small></span></button>
   <button class="tool" id="t-wire">${ic('plug')}<span>Atelier de câblage<small>${Object.keys(S.wiring).filter(k => CIRCUITS[k]).length} / ${Object.keys(CIRCUITS).length} montages · dépannage sur platine</small></span></button>
   <button class="tool" id="t-tab">${ic('tab')}<span>Atelier tableau<small>composer et corriger des tableaux</small></span></button>
   <button class="tool" id="t-norme">${ic('cube')}<span>Atelier NF C 15-100<small>pièces en 3D, volumes de la salle de bains, chasse aux erreurs</small></span></button>
@@ -268,6 +269,7 @@ function home() {
   on('#t-brain', () => go(brainHome));
   on('#t-zen', () => go(zen));
   on('#t-yt', () => go(lecteur));
+  on('#t-lab', () => go(() => labHome(home)));
   on('#t-cons', () => go(consHome));
   on('#t-devis', () => go(devis));
   on('#t-tab', () => go(tabHome));

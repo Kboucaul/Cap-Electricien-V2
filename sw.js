@@ -1,8 +1,11 @@
 // Service worker : l'app marche sans réseau (métro, chantier sans 4G).
 // HTML : réseau d'abord (toujours la dernière version), cache si hors ligne.
 // Polices et icônes : cache d'abord.
-const C = 'cahier-v2';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png']).catch(() => { }))); self.skipWaiting(); });
+const C = 'cahier-v3';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all([
+  c.addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png']).catch(() => { }),
+  c.add('./lib/three-0.188.0.min.js').catch(() => { }) // moteur du labo 3D
+]))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
