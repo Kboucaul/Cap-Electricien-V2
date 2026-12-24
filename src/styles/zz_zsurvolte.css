@@ -940,6 +940,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  margin-bottom: 18px;
 }
 .sv-st span {
   padding: 9px 3px;

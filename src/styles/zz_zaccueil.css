@@ -712,3 +712,59 @@ button.fun,
     transform: scaleY(0.25);
   }
 }
+
+/* anecdotes : les mots à toucher */
+.an-mot {
+  padding-bottom: 1px;
+  border-bottom: 2.5px dotted #0f6ea8;
+  color: light-dark(#0b5a8c, #8fd0ff);
+  font-weight: 800;
+  cursor: pointer;
+}
+.an-mot.on {
+  border-bottom-style: solid;
+  background: light-dark(#dcefff, #17384f);
+}
+.an-expl {
+  margin: 10px 0 4px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: light-dark(#e6f3fd, #143246);
+  text-align: left;
+  animation: svin 0.22s;
+}
+.an-expl p {
+  margin: 0;
+  font-size: 16px;
+}
+.an-voir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin-top: 9px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 21px;
+  background: #0f6ea8;
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.an-voir svg {
+  width: 19px;
+  height: 19px;
+}
+.fun .fun-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin: 12px 0 2px;
+}
+.fun .fun-n svg {
+  width: 23px;
+  height: 23px;
+}

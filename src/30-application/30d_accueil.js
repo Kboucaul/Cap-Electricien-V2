@@ -129,7 +129,7 @@ function homeAcc() {
        `<button data-htab="${k}" class="door d-${k}"><span>${ic(i)}</span><span><b>${n}</b><small>${TAB_TXT[k]}</small></span></button>`
    )
    .join('')}</div>
- <div class="fun2"><button class="fun" id="surp">${ic('dice')}<span><b>Surprends-moi</b><small>une activité au hasard</small></span></button><details class="fun"><summary>${ic('bulb')}<span><b>Le savais-tu ?</b><small>${esc(ANEC[a][1])}</small></span></summary><p>${esc(ANEC[a][2])}</p></details></div>
+ <div class="fun2"><button class="fun" id="surp">${ic('dice')}<span><b>Surprends-moi</b><small>une activité au hasard</small></span></button><details class="fun" id="sav" data-i="${a}"><summary>${ic('bulb')}<span><b>Le savais-tu ?</b><small>${esc(ANEC[a][1])}</small></span></summary><div class="fun-t"></div></details></div>
  ${late ? `<button class="bk-late" id="bkgo">${ic('save')} ${bk == null ? 'Ta progression n’est pas encore sauvegardée' : `Dernière sauvegarde il y a ${bk} jours`} : la mettre à l’abri</button>` : ''}
  <details class="fold" id="bkbox"><summary>${ic('save')} Mon compte et ma sauvegarde</summary>${compteHome()}
  <h2 class="sec">${compteLinked() ? 'Sauvegarde de secours' : 'Ma sauvegarde'}</h2>
@@ -217,6 +217,7 @@ function homeAccBind(on) {
   on('#titc', titresOpen);
   on('#hfind', () => go(() => searchView(home)));
   on('#surp', surprise);
+  savaisTu($('#sav'));
   on('#bkgo', () => {
     $('#bkbox').open = true;
     $('#bkbox').scrollIntoView({ block: 'start', behavior: 'smooth' });
