@@ -129847,12 +129847,18 @@ function boObj() {
       ['Garder 4,2 sur 5', nt >= 4.2 ? 1 : nt / 4.2 - 0.01, fr(rd(nt, 1))],
       ['25 000 € sur le compte', k(s.eur, 25000), boE(s.eur)]
     ];
-  const ap = s.eq.find(e => e.id === s.lou);
+  let ap = s.eq.find(e => e.id === s.lou);
+  if (!ap && s.eq.length) {
+    // celui que tu formais est parti : un autre prend sa place
+    ap = s.eq.find(e => e.k === 'app') || [...s.eq].sort((x, y) => x.niv - y.niv)[0];
+    s.lou = ap.id;
+  }
+  const cap = ap && ap.k !== 'app';
   return [
     [
       'Ton apprenti réussit son CAP',
-      ap ? k(ap.x, 100) : 0,
-      ap ? `${Math.min(100, Math.round(ap.x))} %` : 'personne'
+      cap ? 1 : ap ? k(ap.x, 100) : 0,
+      cap ? 'fait' : ap ? `${Math.min(100, Math.round(ap.x))} %` : 'recrute quelqu’un'
     ],
     [
       'Puis devient compagnon',
