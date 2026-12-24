@@ -1,0 +1,358 @@
+/* ---------- Cours animés ---------- */
+.an-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.an-son {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line2);
+  border-radius: 14px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 15px Nunito,
+    sans-serif;
+}
+.an-son svg {
+  width: 21px;
+  height: 21px;
+}
+.an-son[aria-pressed='false'] {
+  color: var(--ink2);
+}
+.an-t {
+  margin: 12px 0 10px;
+  font-size: 29px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.an-s {
+  position: relative;
+  aspect-ratio: 360 / 280;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #101a3a;
+}
+.an-s canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.an-big {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.an-big[hidden] {
+  display: none;
+}
+.an-big svg {
+  width: 42px;
+  height: 42px;
+  fill: currentColor;
+}
+.an-p {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+/* le doigt vise large, le trait reste fin */
+.an-p button {
+  flex: 1;
+  height: 30px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+}
+.an-p button::before {
+  content: none;
+}
+.an-p button {
+  position: relative;
+}
+.an-p button::after {
+  content: '';
+  position: absolute;
+  inset: 11px 0;
+  border-radius: 4px;
+  background: var(--line2);
+}
+.an-p i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--c);
+}
+:root[data-theme='dark'] .an-p i {
+  background: #ffcf1a;
+}
+.an-x {
+  min-height: 6.6em;
+  margin: 8px 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.an-x b {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #ffcf1a;
+  color: #14204a;
+  font-weight: 800;
+}
+.an-r {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--line2);
+  background: var(--paper2);
+}
+.an-r label {
+  display: block;
+  font-weight: 800;
+}
+.an-r b {
+  float: right;
+  font-size: 20px;
+}
+.an-r input {
+  width: 100%;
+  height: 36px;
+  margin: 4px 0 0;
+  accent-color: #f0a800;
+}
+.an-c {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 0 20px;
+}
+.an-c button {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--line2);
+  border-radius: 50%;
+  background: var(--paper2);
+  color: var(--ink);
+}
+.an-c .pl {
+  width: 70px;
+  height: 70px;
+  border: 0;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.an-c svg {
+  width: 26px;
+  height: 26px;
+}
+.an-c .pl svg {
+  width: 33px;
+  height: 33px;
+}
+#a3 svg {
+  transform: scaleX(-1);
+}
+.an-f {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.an-f .btn {
+  margin: 0;
+}
+.an-f .y {
+  grid-column: 1 / -1;
+}
+
+/* bibliothèque */
+.an-nav {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px 4px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.an-nav button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--line2);
+  border-radius: 22px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 15px Nunito,
+    sans-serif;
+  white-space: nowrap;
+}
+.an section {
+  scroll-margin-top: 70px;
+}
+.an-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+.an-k {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.an-k canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 280;
+  margin-bottom: 7px;
+  border-radius: 16px;
+  background: #101a3a;
+}
+.an-k b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.18;
+}
+.an-k small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.an-k.vu::after {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2fae63;
+  color: #fff;
+  font:
+    800 15px/26px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.an-k:active canvas,
+.an-l:active {
+  transform: scale(0.98);
+}
+
+/* cartes dans un cours */
+.an-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.an-l {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: #15214a;
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.an-l > svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 10px 9px 10px 12px;
+  border-radius: 50%;
+  background: #ffcf1a;
+  color: #14204a;
+  fill: currentColor;
+}
+.an-l.vu > svg {
+  background: #6fe39a;
+}
+.an-l b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.an-l small {
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: #c5d0f0;
+}
+.tool.anim-t {
+  background: #15214a;
+  border-color: #15214a !important;
+  color: #fff;
+}
+.tool.anim-t small {
+  color: #c5d0f0;
+}
+.tool.anim-t svg {
+  color: #ffcf1a;
+  fill: currentColor;
+}
+
+/* par-dessus un cours ou un exercice */
+.an-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  padding-top: env(safe-area-inset-top);
+}
+.an-lock,
+.an-lock body {
+  overflow: hidden;
+}
+@media (min-width: 760px) {
+  .an-s {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .an-x {
+    min-height: 4.4em;
+  }
+}
+@media (max-height: 700px) {
+  .an-t {
+    font-size: 24px;
+    margin: 6px 0 8px;
+  }
+  .an-x {
+    font-size: 17.5px;
+  }
+}

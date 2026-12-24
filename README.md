@@ -13,6 +13,8 @@ index.html               l'application prête à l'emploi (publiée par GitHub P
 sw.js                    service worker : fonctionnement hors ligne
 manifest.webmanifest     nom, couleurs et icônes pour l'écran d'accueil
 apple-touch-icon.png, icon-192.png, icon-512.png
+audio/                   voix enregistrées des cours animés et du jury (faites par outils/voix.py)
+sons/                    musiques originales des jeux (faites par outils/musique.py)
 lib/                     three.js (licence MIT), chargé seulement par le labo 3D et la course Survolté
 .prettierrc.json         règles de mise en forme du code
 
@@ -90,8 +92,11 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 
 ### Jeux de l'espace Détente
 
+- `src/45-animations/` : les cours animés. `58_anim_moteur.js` dessine et joue, `59a` à `59d` contiennent les animations : `anim({ id, m: module, t: titre, s: sous-titre, h: partie du cours, p: réglages de départ, et: [{ x: légende, p: réglages visés, r: curseur }], d(K, p) })`.
+- Après avoir changé une légende ou une question du jury, refaire les voix : `python3 build.py && node outils/voix_textes.js > textes.json && python3 outils/voix.py textes.json && python3 build.py`.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
-- `46a_survolte_monde.js` : décor, personnages, obstacles de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans. Réglages : `RUN_MODES`. État : `S.run`.
+- `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.
+- `46a_survolte_monde.js` : décor, personnages, obstacles de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` : les sept boss, un par étape de `STAGES`. Réglages : `RUN_MODES`. État : `S.run`.
 - `47_jeux_sans_fin.js` : Coupe-Jus (`S.cj`), Tout s'allume (`S.net`), Grosse section (`S.g2k`).
 
 ### Bac à sable

@@ -200,5 +200,11 @@ function explainHTML(it, ok, extra) {
     parts.push(
       `<button class="tocours" data-cm="${esc(mid)}" data-ch="" data-ct="">${ic('book')} Revoir le cours du chapitre</button>`
     );
+  // une animation explique cette partie du cours : on peut la lancer sans quitter l'exercice
+  const an = link ? anPour(link.m, link.h)[0] : null;
+  if (an)
+    parts.push(
+      `<button class="tocours" data-anv="${an.id}">${ic('lire')} Voir l'animation <small>${esc(an.t)}</small></button>`
+    );
   return parts.join('');
 }

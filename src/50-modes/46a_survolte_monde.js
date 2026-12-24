@@ -986,7 +986,41 @@ function runWorld(host) {
     [-0.3, 0.3].forEach(x => K.bar([x, -0.05, 0], [x * 1.05, -0.55, 0], 0.025, '#20294d'));
   });
   drone.visible = false;
-  scene.add(ombre, bulle, aura, drone);
+  // le drone livreur et son colis : il apporte les questions
+  const colis = new T.Group(),
+    cbox = new T.Mesh(cadG, cadM),
+    chalo = halo('#c58bff', 3.4),
+    cdr = drone.clone();
+  cdr.visible = true;
+  cdr.scale.setScalar(1.25);
+  cbox.position.y = -1.1;
+  chalo.position.y = -1.1;
+  colis.add(cdr, cbox, chalo);
+  colis.visible = false;
+  colis.traverse(n => (n.frustumCulled = false));
+  // boules d'énergie échangées avec un boss
+  const orbes = Array.from({ length: 5 }, () => {
+    const g = new T.Group(),
+      a = halo('#ffffff', 2.6),
+      b = new T.Mesh(
+        new T.IcosahedronGeometry(0.3, 1),
+        new T.MeshBasicMaterial({ color: '#ffffff', fog: false })
+      );
+    g.add(a, b);
+    g.h = a;
+    g.b = b;
+    g.visible = false;
+    scene.add(g);
+    return g;
+  });
+  let boss = null;
+  const bombre = new T.Mesh(
+    new T.CircleGeometry(1.7, 26),
+    new T.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.3, depthWrite: false })
+  );
+  bombre.rotation.x = -Math.PI / 2;
+  bombre.visible = false;
+  scene.add(ombre, bulle, aura, drone, colis, bombre);
 
   // traînée lumineuse derrière le coureur
   const NL = 22,
@@ -1238,7 +1272,8 @@ function runWorld(host) {
   const ro = new ResizeObserver(size);
   ro.observe(host);
   size();
-  let cm = 0, // 0 : menu, face au coureur ; 1 : course, dans son dos
+  let camB = 0,
+    cm = 0, // 0 : menu, face au coureur ; 1 : course, dans son dos
     fovK = 0,
     shake = 0,
     ft = 16,
@@ -1298,6 +1333,28 @@ function runWorld(host) {
       v3.y += dy;
       v3.project(cam);
       return [(v3.x * 0.5 + 0.5) * W0, (-v3.y * 0.5 + 0.5) * H0, v3.z < 1];
+    },
+    colis,
+    orbes,
+    get boss() {
+      return boss;
+    },
+    /** Fait entrer le boss i (null : il s'en va). */
+    bossMet(i) {
+      if (boss) {
+        scene.remove(boss.G);
+        boss.G.traverse(n => n.geometry && n.geometry.dispose());
+        boss.lit.dispose();
+        boss.lum.dispose();
+        boss = null;
+        bombre.visible = false;
+      }
+      if (i == null) return;
+      boss = runBossMk(i);
+      boss.G.position.set(0, 9, -26);
+      boss.hit = 0;
+      scene.add(boss.G);
+      bombre.visible = true;
     },
     /** Éclairs : liste d'objets { s, x, y } visibles. */
     bolts(L) {
@@ -1382,6 +1439,8 @@ function runWorld(host) {
                       -0.12,
                       0.12
                     ];
+      // il lance un éclair
+      if (o.lance && ps !== 'mort') ((G[6] = 1.5), (G[7] = 0.1), (G[10] = -0.35));
       const k0 = Math.min(1, dt * (run ? 32 : 17)),
         Q = P.cur;
       for (let i = 0; i < 13; i++) Q[i] += (G[i] - Q[i]) * k0;
@@ -1466,6 +1525,41 @@ function runWorld(host) {
       zb.scale.y = o.rire ? 0.5 + Math.abs(Math.sin(P.t * 13)) * 0.9 : 0.3;
       zg.material.rotation += dt * 2;
 
+      // ---- le boss : il flotte, gesticule, s'écrase quand il est touché
+      if (boss) {
+        const g = boss.G,
+          kb = Math.min(1, dt * (o.bk || 3)),
+          t = P.t;
+        boss.hit = Math.max(0, boss.hit - dt * 2.6);
+        g.position.x += (o.bx + Math.sin(t * 0.9) * (o.bcalme ? 0.25 : 0.9) - g.position.x) * kb;
+        g.position.y += (o.by + Math.sin(t * 2.3) * 0.22 - g.position.y) * kb;
+        g.position.z += (o.bz - g.position.z) * kb;
+        const h2 = boss.hit,
+          sc = o.bs || 1;
+        g.scale.set(sc * (1 + h2 * 0.22), sc * (1 - h2 * 0.2), sc);
+        g.rotation.set(
+          0.06 + h2 * -0.3,
+          Math.sin(t * 1.3) * 0.16 + (o.bvr || 0),
+          Math.sin(t * 1.7) * 0.05 + h2 * Math.sin(t * 40) * 0.16
+        );
+        boss.A.forEach((a, i) => {
+          const q = i ? 1 : -1;
+          a.rotation.z =
+            q * (Math.sin(t * (o.batk ? 9 : 2.6) + i) * (o.batk ? 0.42 : 0.17) + (o.batk ? 0.5 : 0));
+          a.rotation.x = o.batk ? -0.5 : 0;
+        });
+        if (boss.R) boss.R.rotation.z += dt * (o.batk ? 16 : 7);
+        const f = 1 + h2 * 2.6 * (Math.floor(t * 26) % 2);
+        boss.lit.color.setRGB(f, f, f);
+        boss.lum.color.setRGB(1, 1 - h2 * 0.4, 1 - h2 * 0.4);
+        bombre.position.set(g.position.x, 0.1, g.position.z);
+        bombre.scale.setScalar(sc * Math.max(0.3, 1 - g.position.y * 0.07));
+      }
+      if (colis.visible) {
+        cbox.rotation.y += dt * 1.6;
+        colis.rotation.z = Math.sin(P.t * 3) * 0.08;
+      }
+
       // ---- particules
       const vz = o.v * 0.6;
       for (let i = 0; i < PN; i++) {
@@ -1508,6 +1602,7 @@ function runWorld(host) {
       // ---- caméra
       shake = Math.max(0, shake - dt * 2.4);
       fovK += ((o.boost ? 13 : o.vite ? 8 : 0) - fovK) * Math.min(1, dt * 5);
+      camB += ((o.boss ? 1 : 0) - camB) * Math.min(1, dt * 2);
       const po = cam.aspect < 1,
         e = cm * cm * (3 - 2 * cm),
         sx = shake ? (Math.random() - 0.5) * shake * 0.5 : 0,
@@ -1521,7 +1616,7 @@ function runWorld(host) {
       );
       cible.set(
         (1 - e) * (o.cx || 0) * 0.4 + e * o.x * 0.42,
-        (1 - e) * (po ? 0.92 : 1.15) + e * ((po ? 0.55 : 1.2) + hy * 0.9),
+        (1 - e) * (po ? 0.92 : 1.15) + e * ((po ? 0.55 : 1.2) + hy * 0.9 + camB * 0.55),
         (1 - e) * 0 + e * (po ? -5 : -6)
       );
       cam.lookAt(cible);
@@ -1550,7 +1645,7 @@ function runWorld(host) {
       const L = Object.keys(proto).map(k => [k, get(k)]);
       ARC[2].visible = ARC[3].visible = true;
       [warn, foud].forEach(a => a.forEach(m => (m.visible = true)));
-      bulle.visible = aura.visible = drone.visible = traits.visible = true;
+      bulle.visible = aura.visible = drone.visible = traits.visible = colis.visible = true;
       hero.os.forEach(b => (b.visible = true));
       ecl.count = 1;
       ren.compile(scene, cam);
@@ -1561,7 +1656,7 @@ function runWorld(host) {
         for (let i = 0; i < 2; i++) free[k].push(proto[k].clone());
       ARC[2].visible = ARC[3].visible = false;
       [warn, foud].forEach(a => a.forEach(m => (m.visible = false)));
-      traits.visible = false;
+      traits.visible = colis.visible = false;
       ecl.count = 0;
     },
     dispose() {

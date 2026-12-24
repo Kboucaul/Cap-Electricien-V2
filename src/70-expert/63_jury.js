@@ -805,7 +805,8 @@ function juryOral(L, back, done) {
       clearInterval(iv);
       const ck = new Set();
       $('#jz').innerHTML =
-        `<div class="l3-read"><b>Réponse modèle</b><p style="margin:6px 0 0">${esc(x.r)}</p></div><p class="l3-lbl" style="margin:12px 0 8px">Coche ce que tu as vraiment dit</p><div class="xp-mat">${x.pt.map((p, j) => `<button data-i="${j}" aria-pressed="false"><i></i>${esc(p)}</button>`).join('')}</div><button class="btn y" id="jn" style="margin-top:12px">Continuer</button>`;
+        `<div class="l3-read"><b>Réponse modèle</b><p style="margin:6px 0 0">${esc(x.r)}</p>${audioHas(x.r) ? '<button class="btn ghost" id="jsr" style="margin:10px 0 0">🔈 Écouter la réponse</button>' : ''}</div><p class="l3-lbl" style="margin:12px 0 8px">Coche ce que tu as vraiment dit</p><div class="xp-mat">${x.pt.map((p, j) => `<button data-i="${j}" aria-pressed="false"><i></i>${esc(p)}</button>`).join('')}</div><button class="btn y" id="jn" style="margin-top:12px">Continuer</button>`;
+      if ($('#jsr')) $('#jsr').onclick = () => jSay(x.r, $('#jsr'));
       $$('#jz [data-i]').forEach(
         b =>
           (b.onclick = () => {
@@ -822,6 +823,7 @@ function juryOral(L, back, done) {
         sum += n;
         bump(n >= 0.5, Math.round(4 + n * 8));
         i++;
+        voixStop();
         step();
         scrollTo(0, 0);
       };

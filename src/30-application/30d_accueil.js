@@ -70,6 +70,7 @@ function homeCours() {
   const mi = monthIdx(),
     cur = (nextStep().m || {}).id;
   return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
+ <div class="tools">${toolBtn('t-anim')}</div>
  <div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
  <div class="stages">${STAGES.map(([t, ids], i) => {
    const L = ids.map(id => MODS.find(m => m.id === id)),

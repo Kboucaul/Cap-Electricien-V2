@@ -59,7 +59,7 @@ function openCourse(mid, h, txt) {
 // un seul écouteur pour tous les boutons de rappel (les corrections sont recréées à chaque exercice)
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.tocours');
-  if (!b) return;
+  if (!b || b.dataset.anv) return;
   e.preventDefault();
   openCourse(b.dataset.cm, b.dataset.ch, b.dataset.ct);
 });

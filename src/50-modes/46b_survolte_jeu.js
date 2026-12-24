@@ -2,12 +2,14 @@
  * Survolté, la course infinie : règles, commandes, écrans (le décor est dans 46a_survolte_monde.js)
  *
  * Trois couloirs : on change de couloir, on saute, on glisse. Éclairs → jauge → mode Survolté (invincible).
- * Une question de temps en temps (portique) offre une surprise ; à zéro vie, une série de questions sans faute réarme.
- * État enregistré : S.run = { best, by, n, mode, cfg, bourse, ten, own, mis, mlv, tuto }.
+ * De temps en temps un drone livre un colis : le temps ralentit, la bonne réponse fait tomber la surprise.
+ * Tous les kilomètres, un boss (46c_survolte_boss.js) : esquiver ses attaques, puis répondre pour le toucher.
+ * À zéro vie, une série de questions sans faute réarme.
+ * État enregistré : S.run = { best, by, n, mode, cfg, bourse, ten, own, mis, mlv, tuto, boss: { n°: { n, e, t } } }.
  */
 
 // t : secondes pour répondre · v0 : vitesse de départ · acc : accélération · qe : secondes entre deux surprises
-// base : questions sans faute pour repartir la première fois · dur : une mauvaise porte coûte une vie
+// base : questions sans faute pour repartir la première fois · dur : une mauvaise réponse coûte une vie · bp : points de vie d'un boss
 const RUN_MODES = {
   calme: {
     n: 'Tranquille',
@@ -18,6 +20,7 @@ const RUN_MODES = {
     acc: 0.65,
     qe: 17,
     base: 2,
+    bp: 8,
     c: '#2e9e5b'
   },
   normal: {
@@ -29,6 +32,7 @@ const RUN_MODES = {
     acc: 1,
     qe: 15,
     base: 3,
+    bp: 11,
     c: '#f0a800'
   },
   dur: {
@@ -40,6 +44,7 @@ const RUN_MODES = {
     acc: 1.35,
     qe: 13,
     base: 4,
+    bp: 14,
     dur: true,
     c: '#e0382f'
   },
@@ -52,6 +57,7 @@ const RUN_MODES = {
     acc: 1,
     qe: 15,
     base: 3,
+    bp: 11,
     c: '#2f7dff'
   }
 };
@@ -87,6 +93,7 @@ const runCfg = mode => {
     acc: c.vit ? [0.6, 1, 1.4][c.vit - 1] : m.acc,
     qe: c.q ? [28, 15, 9][c.q - 1] : m.qe,
     base: m.base,
+    bp: m.bp,
     dur: c.dur == null ? !!m.dur : c.dur,
     src: c.src || 'tout'
   };
@@ -139,7 +146,9 @@ const RUN_DIT = {
   bossfin: ['Qui a posé un parafoudre ?!', 'Pfff… j’ai sauté.', 'Je reviendrai. Je suis sinusoïdale.'],
   boost: ['Hé ! C’est MOI, la survoltée !', 'Oh non. Oh non non non.'],
   juste: ['Grrr. Il a lu le cours.', 'Bon, celle-là était facile.', 'Qui t’a soufflé ?'],
-  faux: ['Merci pour la mauvaise porte !', 'Relis le chapitre, je t’attends.'],
+  faux: ['Merci pour le colis !', 'Relis le chapitre, je t’attends.', 'Retour à l’expéditeur !'],
+  tard: ['Trop lent ! Je le garde.', 'Le livreur n’attend pas.'],
+  colis: ['Tiens, le livreur.', 'Touche pas à ce colis !', 'Il est pour moi, celui-là !'],
   mort: ['Et un apprenti bien cuit !', 'Disjoncté ! Ha ha !', 'Tu fais moins le malin.'],
   rearm: ['Quoi ?! Il repart ?', 'Tu as triché. Tu as révisé.']
 };
@@ -148,7 +157,8 @@ const RUN_MIS = {
   gliss: [n => `Glisse sous ${n} obstacles`, [5, 20, 45, 100]],
   ecl: [n => `Ramasse ${n} éclairs`, [120, 400, 900, 2000]],
   dist: [n => `Cours ${dNum(n)} m d’une traite`, [500, 1000, 2000, 4000]],
-  porte: [n => `Passe ${n} bonnes portes`, [3, 8, 20, 50]],
+  porte: [n => `Gagne ${n} colis du drone`, [2, 6, 15, 40]],
+  boss: [n => `Bats ${n} boss`, [1, 3, 7, 15]],
   boost: [n => `Déclenche ${n} fois le mode Survolté`, [2, 6, 15, 30]],
   cad: [n => `Ouvre ${n} boîtes surprises`, [3, 10, 25, 60]],
   frole: [n => `Frôle ${n} obstacles`, [3, 10, 25, 60]],
@@ -156,6 +166,26 @@ const RUN_MIS = {
   casse: [n => `Pulvérise ${n} obstacles en mode Survolté`, [5, 20, 60, 120]],
   rearm: [n => `Réarme ${n} fois sans faute`, [1, 3, 6, 12]]
 };
+/** Récompenses au choix après un boss, valables jusqu'à la fin de la course. */
+const RUN_UP = {
+  max: ['Un fusible de plus', 'une vie en plus, tout de suite', 'heart'],
+  aim: ['Aimant de poche', 'les éclairs proches viennent à toi', 'bolt'],
+  jus: ['Gros condensateur', 'ta jauge se remplit bien plus vite', 'flash'],
+  dur: ['Batterie longue durée', 'le mode Survolté dure 3 s de plus', 'run'],
+  sh: ['Différentiel de poche', 'un bouclier à chaque colis gagné', 'shield'],
+  or: ['Prime de risque', 'moitié plus d’éclairs', 'trophy'],
+  temps: ['Sang-froid', 'un tiers de temps en plus pour répondre', 'clock'],
+  crit: ['Main sûre', 'coups critiques bien plus faciles', 'target']
+};
+IC.heart =
+  IC.heart ||
+  '<path d="M12 20s-7-4.6-9-9c-1.500-3.600 1-7 4.200-7 2 0 3.700 1.200 4.800 3 1.100-1.800 2.800-3 4.800-3 3.200 0 5.700 3.400 4.200 7-2 4.400-9 9-9 9z"/>';
+IC.flash = IC.flash || '<path d="M5 8h14v11H5zM9 8V4h6v4M12 11v5M9.500 13.500h5"/>';
+IC.target =
+  IC.target ||
+  '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/>';
+IC.boss =
+  '<path d="M4 9l2-5 3 3h6l3-3 2 5v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M8 11l2.500 1.500M16 11l-2.500 1.500M9 16h6"/>';
 const misN = m => RUN_MIS[m.k][1][Math.min(3, m.lv)] * (m.lv > 3 ? m.lv - 2 : 1);
 const misPrix = m => 40 + 40 * Math.min(5, m.lv);
 /** Remplace les missions finies ; il y en a toujours trois. */
@@ -193,7 +223,8 @@ function runHome(back = home) {
  <div class="sv-hint" id="shi" hidden><i></i><b></b></div>
  <div class="sv-pop" id="spo"></div>
  <button class="sv-boost" id="sb" hidden aria-label="Mode Survolté"><i id="sbr"></i>${ic('bolt')}</button>
- <div class="sv-doors" id="sd" hidden></div>
+ <div class="sv-rep" id="sd" hidden></div>
+ <div class="sv-bbar" id="sbb" hidden><b id="sbn"></b><span id="sbv"></span></div><div class="sv-alerte" id="sal" hidden></div>
  <div class="sv-menu" id="sme" hidden></div><div class="rn-ov sv-ov" id="so" hidden></div></div>`;
   const E = id => document.getElementById(id);
   l3Load().then(
@@ -243,7 +274,11 @@ function runGame(back) {
     'sbr',
     'sd',
     'sme',
-    'so'
+    'so',
+    'sbb',
+    'sbn',
+    'sbv',
+    'sal'
   ].forEach(k => (D[k] = document.getElementById(k)));
   D.s3.innerHTML = '';
   const W = runWorld(D.s3),
@@ -351,6 +386,14 @@ function runGame(back) {
     cad: [],
     q: null,
     orage: null,
+    boss: null,
+    bossAt: 620,
+    bn: 0,
+    defi: null,
+    up: {},
+    tirs: [],
+    lance: 0,
+    piste0: false,
     cur: 34,
     evAt: 0,
     evi: 0,
@@ -384,10 +427,14 @@ function runGame(back) {
     G.plat = [];
     G.cad = [];
     G.bol = [];
+    W.bossMet(null);
+    W.colis.visible = false;
+    W.orbes.forEach(o => (o.visible = false));
+    D.sbb.hidden = D.sal.hidden = true;
   };
   const vit = () => cfg.v0 + Math.min(14, (G.m / 190) * cfg.acc) + G.rearm * 1.1;
   const dif = () => Math.min(1, (G.m / 2600) * cfg.acc + G.rearm * 0.06 + (cfg.mode === 'dur' ? 0.12 : 0));
-  const partir = () => {
+  const partir = defi => {
     cfg = runCfg(sv.mode);
     pool = runPool(cfg.src);
     bag = [];
@@ -400,7 +447,13 @@ function runGame(back) {
     G.cv = 4;
     G.evAt = cfg.v0 * cfg.qe * 0.8;
     G.vueT = 0;
-    if (!sv.tuto) {
+    if (typeof defi === 'number') {
+      // duel direct contre un boss, depuis le menu
+      G.defi = defi;
+      G.cur = 26;
+      G.evAt = 0;
+      G.bossAt = 0;
+    } else if (!sv.tuto) {
       ajoute('armoire', 1, 30);
       ajoute('longue', 1, 56);
       ajoute('chemin', 1, 82);
@@ -418,7 +471,8 @@ function runGame(back) {
     D.sif.hidden = true;
     hud(true);
     jxWake();
-    jxMus('course');
+    jxMus('survolte');
+    jxWake() && jxCharge('boss').catch(() => {});
     dit('z', pick(RUN_DIT.coucou), 2.2);
     sv.n++;
     save();
@@ -498,66 +552,92 @@ function runGame(back) {
   const ecart = () => vit() * (1.32 - 0.5 * dif() + Math.random() * 0.28 + (cfg.mode === 'calme' ? 0.22 : 0));
   const evenement = () => {
     const v = vit(),
-      k = ['q', 'p', 'q', 'o'][G.evi++ % 4],
-      s0 = G.cur + 5;
+      s0 = G.cur + 6;
+    if (G.cur >= G.bossAt) {
+      // la piste se vide : le boss a besoin de place
+      G.boss = { i: G.defi != null ? G.defi : prochain(), st: 'attend', s0 };
+      G.piste0 = true;
+      return;
+    }
+    const k = ['q', 'p', 'q', 'o'][G.evi++ % 4];
     if (k === 'o') {
       G.orage = { s0, n: 5 + Math.min(4, Math.floor(G.m / 900)), k: 0, st: 0, t: 0 };
       G.cur = s0 + v * (2 + G.orage.n * 1.15);
-    } else {
-      let q;
-      if (k === 'p') {
-        const a = 10 * ri(2, 6),
-          b = pick([2, 2, 3]);
+    } else if (k === 'p') {
+      const a = 10 * ri(2, 6),
+        b = pick([2, 2, 3]),
         q = {
           bonus: true,
-          t: 'Porte bonus : laquelle rapporte le plus ?',
-          T: 4.6,
+          st: 0,
+          s0,
+          s1: s0 + v * 2.6,
           D: shuf([
             { t: '+' + a, f: e => e + a },
             { t: '×' + b, f: e => Math.min(e * b, e + 150) }
-          ])
+          ]),
+          a: W.ARC[2]
         };
-      } else {
-        const it = draw(),
-          lu = Math.max(0, (it.t.length + (it.a ? it.a.slice(0, 3).join('').length : 0) - 60) / 40);
-        q = {
-          it,
-          t: (it.k === 'vf' ? 'Vrai ou faux ? ' : '') + it.t,
-          T: cfg.t * (cfg.acc > 1.2 ? Math.pow(0.985, G.ok) : Math.pow(0.993, G.ok)) + lu,
-          D:
-            it.k === 'vf'
-              ? [
-                  { t: 'VRAI', ok: it.v === true },
-                  { t: 'FAUX', ok: it.v === false }
-                ]
-              : shuf([
-                  { t: it.a[0], ok: true },
-                  ...shuf(it.a.slice(1))
-                    .slice(0, 2)
-                    .map(t => ({ t, ok: false }))
-                ])
-        };
-      }
-      const n = q.D.length;
-      Object.assign(q, { n, st: 0, s0, s1: s0 + v * q.T, a: W.ARC[n] });
       q.D.forEach((d, i) => {
-        d.c = RUN_COL[n === 2 ? i * 2 : i];
-        W.porte(i, d.t, d.c, q.bonus || it2(q));
+        W.porte(i, d.t, RUN_COL[i * 2], true);
         q.a.vit[i].visible = true;
       });
       q.a.position.z = -q.s1;
       q.a.visible = true;
       G.q = q;
       G.cur = q.s1 + 14;
+    } else {
+      G.q = { st: 0, s0 };
+      G.piste0 = true;
+      return;
     }
     G.evAt = G.cur + v * cfg.qe * (0.85 + Math.random() * 0.3);
   };
-  const it2 = q => q.it && q.it.k === 'vf';
+  /** Le prochain boss : dans l'ordre du programme, en commençant par ceux qu'on n'a pas encore battus. */
+  const prochain = () => {
+    const L = RUN_BOSS.map((_, i) => i).sort(
+      (a, b) => ((sv.boss || {})[a] || { n: 0 }).n - ((sv.boss || {})[b] || { n: 0 }).n || a - b
+    );
+    return L[G.bn % L.length];
+  };
+  /** Une question prête à afficher : { it, t, T, D: [{ t, ok }] }. */
+  const poser = (it, k = 1) => {
+    const lu = Math.max(0, (it.t.length + (it.a ? it.a.slice(0, 3).join('').length : 0) - 60) / 40);
+    return {
+      it,
+      t: (it.k === 'vf' ? 'Vrai ou faux ? ' : '') + it.t,
+      T:
+        (cfg.t * k * (cfg.acc > 1.2 ? Math.pow(0.985, G.ok) : Math.pow(0.993, G.ok)) + lu) *
+        (G.up.temps ? 1.34 : 1),
+      D:
+        it.k === 'vf'
+          ? [
+              { t: 'Vrai', ok: it.v === true },
+              { t: 'Faux', ok: it.v === false }
+            ]
+          : shuf([
+              { t: it.a[0], ok: true },
+              ...shuf(it.a.slice(1))
+                .slice(0, 2)
+                .map(t => ({ t, ok: false }))
+            ])
+    };
+  };
+  /** La piste reprend, avec une pluie d'éclairs le temps que les obstacles reviennent. */
+  const reprise = pluie => {
+    G.piste0 = false;
+    if (pluie)
+      for (let i = 0; i < 3; i++)
+        for (let k = 0; k < 9; k++)
+          eclair(LX[i], 0.95 + (i === 1 ? 0 : Math.sin(k * 0.8) * 0.5), G.m + 13 + k * 3.1);
+    else ligne(1, G.m + 14, 7);
+    G.cur = G.m + 66;
+    G.evAt = G.cur + vit() * cfg.qe * (0.85 + Math.random() * 0.3);
+  };
   const prevoir = () => {
-    while (G.cur < G.m + VUE) {
+    while (!G.piste0 && G.cur < G.m + VUE) {
       if (G.cur >= G.evAt) {
         // un seul portique ou orage à la fois, jamais pendant un vol
-        if (!G.q && !G.orage && !G.fly) {
+        if (!G.q && !G.orage && !G.fly && !G.boss) {
           evenement();
           continue;
         }
@@ -621,7 +701,6 @@ function runGame(back) {
     G.lane = l;
     G.laneT = 0;
     jxFx('couloir');
-    if (G.q && G.q.st === 1) portesOn();
   };
   const saute = () => {
     if (G.st !== 'run' || G.fly) return;
@@ -645,15 +724,16 @@ function runGame(back) {
     jxFx('glisse');
   };
   const boost = () => {
-    if (G.st !== 'run' || G.jus < 100 || G.bo > 0 || G.fly || (G.q && G.q.st === 1)) return;
+    if (G.st !== 'run' || G.jus < 100 || G.bo > 0 || G.fly || !D.sd.hidden) return;
     G.jus = 0;
-    G.bo = 6;
+    G.bo = G.up.dur ? 9 : 6;
+    G.boM = G.bo;
     pop('SURVOLTÉ !', 'big');
     dit('z', pick(RUN_DIT.boost));
     W.flash(0.8);
     W.secoue(0.7);
     W.burst(G.x, G.y + 1, 0, '#ffd23d', 60, 9, 4);
-    JXS.speed = 1.16;
+    jxVite(1.06);
     jxFx('survolte');
     fxBuzz(40);
     stat('boost');
@@ -705,7 +785,7 @@ function runGame(back) {
     D.srg.classList.add('on');
   };
   const cadeau = () => {
-    const libre = !G.orage && !(G.q && G.q.st < 2),
+    const libre = !G.orage && !G.boss && !(G.q && G.q.bonus),
       L = ['aimant', 'aimant', 'x2', 'eclairs', 'jus'];
     if (G.vies < G.max) L.push('vie', 'vie', 'vie');
     if (G.sh < 2) L.push('bouclier', 'bouclier');
@@ -742,98 +822,473 @@ function runGame(back) {
     }[k];
   };
   const gagne = n => {
+    if (G.up.or) {
+      G.rab = (G.rab || 0) + n / 2;
+      n += Math.floor(G.rab);
+      G.rab %= 1;
+    }
     G.ecl += n;
-    G.gain = (G.gain || 0) + n;
-    if (!G.bo) G.jus = Math.min(100, G.jus + n * 1.6);
+    if (!G.bo) G.jus = Math.min(100, G.jus + n * (G.up.jus ? 2.7 : 1.6));
     stat('ecl', n);
   };
 
-  // ============================================================ portiques
-  const portesOn = () =>
-    D.sd.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === G.lane));
-  const qOuvre = q => {
-    q.st = 1;
-    G.bo = 0;
-    JXS.speed = 1;
-    if (q.n === 2) {
-      G.n = 2;
-      G.lane = G.lane === 1 ? (G.pl === 0 ? 0 : 1) : G.lane ? 1 : 0;
-    }
+  // ============================================================ questions
+  /** Affiche une question et ses réponses ; rep(i) reçoit le choix (-1 : trop tard). Le temps ralentit. */
+  const ouvre = (q, rep) => {
+    G.pan = { q, rep, left: q.T, fait: false };
+    G.tsT = 0.3;
     D.sqt.textContent = q.t;
-    D.sq.className = 'sv-q' + (q.bonus ? ' bonus' : '') + (q.t.length > 74 ? ' long' : '');
+    D.sq.className = 'sv-q' + (q.t.length > 74 ? ' long' : '') + (G.boss ? ' duel' : '');
     D.sq.hidden = false;
-    D.sif.hidden = true;
-    D.sd.className = 'sv-doors n' + q.n;
+    D.sif.hidden = D.sb.hidden = true;
+    D.sd.className = 'sv-rep' + (q.D.length === 2 ? ' n2' : '');
     D.sd.innerHTML = q.D.map(
-      (d, i) => `<button data-d="${i}" style="--dc:${d.c}"><span>${esc(d.t)}</span></button>`
+      (d, i) => `<button data-d="${i}"><i>${'ABC'[i]}</i><span>${esc(d.t)}</span></button>`
     ).join('');
     D.sd.hidden = false;
-    D.sb.hidden = true;
-    D.sd.querySelectorAll('button').forEach(b => {
-      b.onclick = () => {
-        if (G.st !== 'run' || !G.q) return;
-        bouge(+b.dataset.d - G.lane);
-        // réponse touchée : on accélère jusqu'à la porte
-        G.q.go = true;
-        portesOn();
-      };
-    });
-    portesOn();
+    D.sd.querySelectorAll('button').forEach(b => (b.onclick = () => choisir(+b.dataset.d)));
     jxFx('question');
     fxBuzz(15);
   };
-  const qFin = q => {
-    const d = q.D[G.lane],
-      x = q.n === 2 ? (G.lane ? 1.9 : -1.9) : LX[G.lane];
-    q.st = 2;
-    D.sq.hidden = D.sd.hidden = true;
-    D.sb.hidden = false;
-    q.a.vit[G.lane].visible = false;
-    if (G.n === 2) {
-      G.n = 3;
-      G.lane = G.lane ? 2 : 0;
-    }
-    W.burst(x, 1.6, 0, d.ok || q.bonus ? '#9dffb4' : '#ff5a4a', 46, 8);
-    if (q.bonus) {
-      const g = Math.round(d.f(G.ecl) - G.ecl);
-      gagne(Math.max(0, g));
-      jxFx('cadeau');
-      return pop(`${d.t}  →  +${g}`, 'gold');
-    }
-    score(q.it, d.ok);
-    if (d.ok) {
+  const choisir = i => {
+    const p = G.pan;
+    if (!p || p.fait || G.st !== 'run') return;
+    p.fait = true;
+    const ok = i >= 0 && p.q.D[i].ok;
+    D.sd.querySelectorAll('button').forEach((b, k) => {
+      b.disabled = true;
+      b.classList.add(p.q.D[k].ok ? 'ok' : k === i ? 'ko' : 'off');
+    });
+    D.sq.classList.add('fait');
+    score(p.q.it, ok);
+    if (ok) {
       G.ok++;
       G.serie++;
-      stat('porte');
       jxFx('juste');
-      gagne(8 + Math.min(12, G.serie * 2));
-      const c = cadeau();
-      pop(c, 'gold');
-      info(`<b>✓ Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
-      if (Math.random() < 0.4) dit('z', pick(RUN_DIT.juste));
+    } else {
+      G.serie = 0;
+      note(p.q.it, i < 0 ? 'trop tard' : p.q.D[i].t);
+      jxFx('faux');
+      W.secoue(0.5);
+      rouge();
+    }
+    // on laisse voir la bonne réponse, un peu plus longtemps après une erreur
+    p.fin = ok ? 0.5 : 1.5;
+    p.rep(i, ok, p.left / p.q.T);
+  };
+  const ferme = () => {
+    G.pan = null;
+    D.sq.hidden = D.sd.hidden = true;
+    D.sb.hidden = false;
+  };
+  const panneau = d0 => {
+    const p = G.pan;
+    if (!p) return;
+    if (!p.fait) {
+      p.left -= d0;
+      const k = Math.max(0, p.left / p.q.T);
+      D.sqb.style.transform = `scaleX(${k})`;
+      if (!p.bas && k < 0.32) ((p.bas = true), D.sq.classList.add('low'));
+      if (p.left <= 0) choisir(-1);
+    } else if ((p.fin -= d0) <= 0) {
+      const f = p.suite;
+      ferme();
+      if (f) f();
+    }
+  };
+
+  // ---- le drone et son colis
+  const colisOuvre = q => {
+    q.st = 1;
+    q.t = 0;
+    G.bo = 0;
+    jxVite(1);
+    jxMuffle(true, 1300);
+    W.colis.visible = true;
+    W.colis.position.set(7, 8, -16);
+    W.colis.children[1].visible = W.colis.children[2].visible = true;
+    if (Math.random() < 0.6) dit('z', pick(RUN_DIT.colis), 2.2);
+    if (!sv.vuC) {
+      sv.vuC = 1;
+      dit('h', 'Une livraison ! Il veut le bon code.', 3.4);
+    }
+    Object.assign(q, poser(draw()));
+    ouvre(q, (i, ok) => {
+      q.st = ok ? 2 : 3;
+      q.t = 0;
+      G.pan.suite = () => {
+        G.tsT = 1;
+        jxMuffle(false);
+        if (ok) return;
+        const b = q.D.find(y => y.ok).t;
+        info(`<b>La bonne réponse : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.6);
+        dit('z', pick(i < 0 ? RUN_DIT.tard : RUN_DIT.faux));
+        G.q = null;
+        if (cfg.dur) {
+          G.vies--;
+          G.cause = 'une mauvaise réponse';
+          hud();
+          if (G.vies <= 0) return mort();
+          pop('Une vie de moins', 'ko');
+        } else {
+          G.jus = Math.max(0, G.jus - 30);
+          pop('Colis perdu', 'ko');
+        }
+        reprise(false);
+      };
+    });
+  };
+  const colisVit = d0 => {
+    const q = G.q,
+      c = W.colis;
+    if (!c.visible) return;
+    if (q && q.it) q.t += d0;
+    const k = Math.min(1, d0 * 4.5),
+      vers = (x, y, z, f = k) => {
+        c.position.x += (x - c.position.x) * f;
+        c.position.y += (y - c.position.y) * f;
+        c.position.z += (z - c.position.z) * f;
+      };
+    if (q && q.st === 1) vers(Math.sin(G.t * 2) * 0.7, W.cam.aspect < 1 ? 3.3 : 3.6, -4.6);
+    else if (q && q.st === 2) {
+      // gagné : il se pose devant toi et le colis s'ouvre
+      vers(G.x, G.y + 2.5, -1.1, Math.min(1, d0 * 9));
+      if (q.t > 0.42 && !q.pris) {
+        q.pris = true;
+        G.q = null;
+        stat('porte');
+        W.burst(G.x, G.y + 1.5, -0.6, '#c58bff', 60, 9);
+        W.flash(0.35);
+        gagne(8 + Math.min(12, G.serie * 2));
+        if (G.up.sh && G.sh < 3) G.sh++;
+        pop(cadeau(), 'gold');
+        info(`<b>Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
+        if (Math.random() < 0.4) dit('z', pick(RUN_DIT.juste));
+        c.children[1].visible = c.children[2].visible = false;
+        reprise(true);
+      }
+    } else {
+      c.position.y += d0 * 9;
+      c.position.z -= d0 * 16;
+      if (c.position.y > 13) c.visible = false;
+    }
+  };
+
+  // ---- portes bonus (+ ou ×), à prendre en changeant de couloir
+  const bonusFin = q => {
+    const d = q.D[G.lane],
+      g = Math.round(d.f(G.ecl) - G.ecl);
+    q.st = 2;
+    q.a.vit[G.lane].visible = false;
+    W.burst(G.lane ? 1.9 : -1.9, 1.6, 0, '#ffe14a', 46, 8);
+    G.n = 3;
+    G.lane = G.lane ? 2 : 0;
+    gagne(Math.max(0, g));
+    jxFx('cadeau');
+    pop(`${d.t}  →  +${g}`, 'gold');
+  };
+
+  // ============================================================ boules d'énergie et boss
+  const tir = (c, a, b, dur, fin) => {
+    const o = W.orbes.find(x => !x.visible);
+    if (!o) return fin();
+    o.h.material.color.set(c);
+    o.b.material.color.set('#ffffff');
+    o.visible = true;
+    G.tirs.push({ o, a, b, dur, t: 0, c, fin });
+  };
+  const tirs = d0 => {
+    for (let i = G.tirs.length - 1; i >= 0; i--) {
+      const q = G.tirs[i],
+        b = q.b();
+      q.t += d0;
+      const u = Math.min(1, q.t / q.dur),
+        o = q.o.position;
+      o.set(
+        q.a[0] + (b[0] - q.a[0]) * u,
+        q.a[1] + (b[1] - q.a[1]) * u + Math.sin(u * Math.PI) * 1.1,
+        q.a[2] + (b[2] - q.a[2]) * u
+      );
+      q.o.scale.setScalar(0.8 + Math.random() * 0.5);
+      W.burst(o.x, o.y, o.z, q.c, 2, 1.6, 0, 0.3);
+      if (u >= 1) {
+        q.o.visible = false;
+        G.tirs.splice(i, 1);
+        q.fin();
+      }
+    }
+  };
+  const bpos = () => {
+      const p = W.boss ? W.boss.G.position : { x: 0, y: 3, z: -10 };
+      return [p.x, p.y, p.z + 1];
+    },
+    bpv = () => {
+      const b = G.boss;
+      D.sbv.innerHTML = Array.from(
+        { length: b.max },
+        (_, i) => `<i class="${i < b.hp ? 'on' : ''}"></i>`
+      ).join('');
+    };
+  const bdit = (k, d = 2.4) => dit('z', typeof k === 'string' ? k : pick(k), d);
+  const bossEntre = b => {
+    const B = RUN_BOSS[b.i];
+    Object.assign(b, {
+      st: 'intro',
+      t: 0,
+      max: cfg.bp + Math.min(4, G.bn),
+      tour: 0,
+      err: 0,
+      t0: G.t,
+      bag: []
+    });
+    b.hp = b.max;
+    W.bossMet(b.i);
+    jxMus('boss');
+    G.bo = 0;
+    jxVite(1);
+    D.sbb.style.setProperty('--bc', B.c);
+    D.sbn.textContent = B.n;
+    bpv();
+    D.sal.innerHTML = `<small>Boss · ${esc(STAGES[b.i][0])}</small><b>${esc(B.n)}</b><span>${esc(B.s)}</span>`;
+    D.sal.style.setProperty('--bc', B.c);
+    D.sal.hidden = false;
+    D.sif.hidden = true;
+    jxFx('alerte');
+    fxBuzz([40, 60, 40]);
+    W.secoue(0.6);
+    // l'arrivée laisse le temps de voir : plus aucun obstacle devant
+  };
+  const bossQ = () => {
+    const b = G.boss;
+    if (!b.bag.length) {
+      const L = runPool(String(b.i));
+      b.bag = shuf(L.length >= 10 ? L : pool);
+    }
+    const it = b.bag.pop();
+    b.st = 'ques';
+    ouvre(poser(it, 0.85), (i, ok, reste) => {
+      const B = RUN_BOSS[b.i],
+        crit = ok && reste > (G.up.crit ? 0.36 : 0.6);
+      if (ok) {
+        G.lance = 0.35;
+        tir('#ffd23d', [G.x + 0.4, G.y + 1.6, -0.3], bpos, 0.3, () => {
+          if (!W.boss || !G.boss) return;
+          b.hp = Math.max(0, b.hp - (crit ? 2 : 1));
+          W.boss.hit = crit ? 1.5 : 1;
+          const p = bpos();
+          W.burst(p[0], p[1], p[2], crit ? '#ffffff' : '#ffe14a', crit ? 60 : 34, crit ? 12 : 8);
+          W.secoue(crit ? 0.8 : 0.4);
+          if (crit) W.flash(0.6);
+          jxFx(crit ? 'eclair' : 'casse');
+          fxBuzz(crit ? 50 : 25);
+          pop(
+            crit ? 'COUP CRITIQUE !' : pick(['Touché !', 'Bien vu !', 'Dans les dents !']),
+            crit ? 'gold' : ''
+          );
+          bpv();
+          gagne(5);
+          if (b.hp > 0 && Math.random() < 0.55) bdit(B.aie, 1.6);
+        });
+      } else {
+        b.err++;
+        const x = bpos();
+        tir(
+          B.c,
+          x,
+          () => [G.x, G.y + 1.1, 0],
+          0.45,
+          () => {
+            if (G.st !== 'run') return;
+            W.burst(G.x, G.y + 1, 0, B.c, 40, 9);
+            W.secoue(0.9);
+            jxFx('choc');
+            G.xr = 0.45;
+            if (G.sh) {
+              G.sh--;
+              pop('Le 30 mA a coupé !', 'blue');
+              return hud();
+            }
+            G.vies--;
+            G.cause = B.n;
+            fxBuzz([70, 40, 90]);
+            hud();
+            if (G.vies <= 0) {
+              ferme();
+              return mort();
+            }
+            bdit(B.dit, 2);
+          }
+        );
+      }
+      G.pan.fin = ok ? 0.85 : 2.1;
+      G.pan.suite = () => {
+        if (G.st !== 'run') return;
+        b.k++;
+        if (b.hp <= 0) {
+          b.st = 'ko';
+          b.t = 0;
+          G.tsT = 0.35;
+          bdit(B.fin, 3);
+          jxMus(null);
+        } else if (b.k >= 4) {
+          b.st = 'souffle';
+          b.t = 0;
+          G.tsT = 1;
+        } else bossQ();
+      };
+    });
+  };
+  // ce que le boss lance : [genre, couloirs] ; tout se saute, se passe dessous ou s'évite
+  const JETS = [
+    ['longue', [1]],
+    ['chemin', [1]],
+    ['roule', [0, 1]],
+    ['roule', [1, 2]],
+    ['roule', [0, 2]],
+    ['touret', [0, 1, 2]],
+    ['caisse', [0, 2]],
+    ['armoire', [0, 1]],
+    ['armoire', [1, 2]]
+  ];
+  const bossVit = (d, d0) => {
+    const b = G.boss,
+      B = RUN_BOSS[b.i];
+    if (b.st === 'attend') {
+      if (G.m >= b.s0) bossEntre(b);
       return;
     }
-    // la bonne porte s'illumine, la course ne s'arrête pas
-    G.serie = 0;
-    note(q.it, d.t);
-    jxFx('faux');
-    W.secoue(0.6);
-    G.xr = 0.35;
-    G.surge = 1.4;
-    rouge();
-    const b = q.D.find(y => y.ok).t;
-    info(`<b>✗ La bonne porte : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.4);
-    dit('z', pick(RUN_DIT.faux));
-    if (cfg.dur) {
-      G.vies--;
-      G.cause = 'une mauvaise porte';
-      hud();
-      if (G.vies <= 0) return mort();
-      pop('Une vie de moins', 'ko');
-    } else {
-      G.jus = Math.max(0, G.jus - 40);
-      pop('Mauvaise porte', 'ko');
+    b.t += d;
+    if (b.st === 'intro') {
+      if (b.t > 1 && !b.x) ((b.x = 1), bdit(B.dit, 2.6), (D.sbb.hidden = false));
+      if (b.t > 2.7) {
+        D.sal.hidden = true;
+        b.st = 'att';
+        b.t = 0;
+        if (!sv.vuBoss) {
+          sv.vuBoss = 1;
+          info(
+            '<b>Esquive, puis réponds</b>Chaque bonne réponse le touche. Vite et juste : coup critique !',
+            'gold',
+            5
+          );
+        }
+      }
+    } else if (b.st === 'att') {
+      if (!b.go) {
+        b.go = true;
+        b.n = 3 + Math.min(3, b.tour + Math.floor(dif() * 3));
+        b.j = 0;
+        if (b.tour % 2 === 0) G.orage = { n: b.n, k: 0, st: 1, t: 0.4, boss: true };
+      }
+      if (b.tour % 2 === 0) {
+        if (!G.orage) b.fini = 1;
+      } else {
+        // il lance des objets, un par un
+        const gap = 1.12 - dif() * 0.25;
+        if (b.j < b.n && b.t > 0.4 + b.j * gap) {
+          const [k, L] = pick(JETS),
+            s = G.m + vit() * 1.75,
+            P = bpos();
+          L.forEach(l => {
+            const o = ajoute(k, l, s);
+            o.jet = { t: 0, x: P[0], y: P[1], z: G.m - P[2] };
+            if (k === 'roule') o.rl = 3;
+          });
+          const lb = [0, 1, 2].filter(l => !L.includes(l));
+          if (lb.length && k !== 'longue' && k !== 'chemin') ligne(pick(lb), s - 3, 4);
+          b.j++;
+          jxFx('couloir');
+        }
+        if (b.j >= b.n && !G.obs.some(o => !o.hit && o.s > G.m)) b.fini = 1;
+      }
+      if (b.fini) {
+        b.fini = b.go = 0;
+        b.tour++;
+        b.k = 0;
+        bossQ();
+      }
+    } else if (b.st === 'souffle') {
+      if (b.t > 0.8) {
+        b.st = 'att';
+        b.t = 0;
+        bdit(B.dit, 2);
+      }
+    } else if (b.st === 'ko') {
+      b.r = (b.r || 0) + d0;
+      if (Math.random() < d0 * 16) {
+        const p = bpos();
+        W.burst(
+          p[0] + (Math.random() - 0.5) * 3,
+          p[1] + (Math.random() - 0.5) * 3,
+          p[2],
+          pick([B.c, '#ffe14a', '#ffffff']),
+          16,
+          9
+        );
+        W.boss.hit = 1;
+        W.secoue(0.35);
+        jxFx('casse');
+      }
+      if (b.r > 1.9) bossMort(b);
     }
+  };
+  const bossMort = b => {
+    const p = bpos(),
+      B = RUN_BOSS[b.i],
+      R1 = sv.boss || (sv.boss = {}),
+      v = R1[b.i] || (R1[b.i] = { n: 0, e: 99 });
+    for (const c of [B.c, '#ffe14a', '#ffffff']) W.burst(p[0], p[1], p[2], c, 60, 16, 5, 2);
+    W.flash(1.2);
+    W.secoue(1.4);
+    jxFx('eclair');
+    jxFx('record');
+    fxBuzz([60, 40, 60, 40, 120]);
+    W.bossMet(null);
+    v.n++;
+    v.e = Math.min(v.e, b.err);
+    G.boss = null;
+    G.bn++;
+    G.bt = G.t - b.t0;
+    G.berr = b.err;
+    D.sbb.hidden = true;
+    D.sz.hidden = true;
+    stat('boss');
+    gagne(60 + 20 * G.bn);
+    if (G.vies < G.max) G.vies++;
+    hud(true);
+    save();
+    G.tsT = 1;
+    G.tsc = 0.5;
+    pop('BOSS VAINCU !', 'big');
+    G.inv = 3;
+    G.bossAt = G.m + 1000 + 150 * G.bn;
+    if (G.defi != null) return void (G.victoire = 1.7);
+    jxMus('survolte');
+    G.prime = 1.5;
+  };
+  /** Trois récompenses, on en garde une. */
+  const prime = () => {
+    const L = shuf(Object.keys(RUN_UP).filter(k => !G.up[k] || k === 'max')).slice(0, 3);
+    G.st = 'choix';
+    ov(
+      `<div class="rn-card sv-card sv-prime"><small>Boss vaincu</small><h3>Choisis ta récompense</h3><p>Elle dure jusqu’à la fin de la course.</p>${L.map(k => `<button data-up="${k}">${ic(RUN_UP[k][2])}<span><b>${RUN_UP[k][0]}</b><small>${RUN_UP[k][1]}</small></span></button>`).join('')}</div>`
+    );
+    D.so.querySelectorAll('[data-up]').forEach(
+      b =>
+        (b.onclick = () => {
+          const k = b.dataset.up;
+          G.up[k] = 1;
+          if (k === 'max') ((G.max = Math.min(8, G.max + 1)), (G.vies = Math.min(G.max, G.vies + 1)));
+          ov('');
+          G.st = 'run';
+          G.tsc = 0.2;
+          G.inv = 1.5;
+          jxFx('cadeau');
+          pop(RUN_UP[k][0], 'gold');
+          hud(true);
+          reprise(true);
+        })
+    );
   };
 
   // ============================================================ l'orage de la Surtension
@@ -853,6 +1308,7 @@ function runGame(back) {
       if (o.k >= o.n) {
         // fini : elle a sauté, une pluie d'éclairs en récompense
         G.orage = null;
+        if (o.boss) return;
         dit('z', pick(RUN_DIT.bossfin), 2.6);
         pop('Orage passé !', 'gold');
         stat('orage');
@@ -887,7 +1343,7 @@ function runGame(back) {
         W.secoue(0.55);
         jxFx('eclair');
         if (!G.inv && !G.bo && o.L.some(l => Math.abs(G.x - LX[l]) < 1.05)) {
-          const f = { d: { n: 'la foudre en personne' }, s: -99, g: null };
+          const f = { d: { n: o.boss ? RUN_BOSS[G.boss.i].n : 'la foudre en personne' }, s: -99, g: null };
           choc(f);
         } else gagne(3);
       }
@@ -911,8 +1367,13 @@ function runGame(back) {
     D.sq.hidden = D.sd.hidden = D.shi.hidden = D.sb.hidden = true;
     W.warn.forEach(w => (w.visible = false));
     W.foud.forEach(w => (w.visible = false));
+    W.orbes.forEach(o => (o.visible = false));
+    G.tirs = [];
+    G.pan = null;
+    G.tsT = 1;
+    D.sal.hidden = true;
     pop('DISJONCTÉ !', 'ko big');
-    dit('z', pick(RUN_DIT.mort), 4);
+    dit('z', G.boss && G.boss.max ? pick(RUN_BOSS[G.boss.i].dit) : pick(RUN_DIT.mort), 4);
     jxMus(null);
     jxFx('mort');
     stat('dist', Math.floor(G.m));
@@ -1005,9 +1466,12 @@ function runGame(back) {
     G.n = 3;
     G.orage = null;
     if (G.q) {
-      G.q.a.visible = false;
+      if (G.q.a) G.q.a.visible = false;
       G.q = null;
     }
+    if (G.piste0 && !G.boss) reprise(false);
+    // un boss t'attend là où il en était
+    if (G.boss && G.boss.max) Object.assign(G.boss, { st: 'souffle', t: -2.5, go: 0, fini: 0 });
     G.obs.filter(o => o.s < G.m + 60).forEach(o => casse(o));
     G.cv = 6;
     G.bo = 3.5;
@@ -1017,15 +1481,15 @@ function runGame(back) {
     hud(true);
     pop('RÉARMÉ !', 'big');
     dit('z', pick(RUN_DIT.rearm));
-    jxMus('course');
+    jxMus(G.boss && G.boss.max ? 'boss' : 'survolte');
     jxFx('survolte');
     W.flash(1);
     stat('rearm');
   };
   const fin = () => {
     const m = Math.floor(G.m),
-      r0 = m > (sv.best || 0),
-      r1 = m > (sv.by[sv.mode] || 0);
+      r0 = G.defi == null && m > (sv.best || 0),
+      r1 = G.defi == null && m > (sv.by[sv.mode] || 0);
     G.st = 'fin';
     G.play = false;
     jxMus(null);
@@ -1043,16 +1507,17 @@ function runGame(back) {
       D.sif.hidden =
       D.sq.hidden =
       D.sd.hidden =
+      D.sbb.hidden =
         true;
-    ov(`<div class="rn-card sv-card sv-fin"><small>${RUN_MODES[sv.mode].n}</small><b class="sv-dist">${dNum(m)} m</b><p class="${r0 && m ? 'rec' : ''}">${r0 && m ? 'Nouveau record !' : r1 && m ? 'Record dans cette difficulté !' : `Record : ${dNum(sv.best)} m`}</p>
- ${G.cause ? `<p class="sv-cause">Arrêté par <b>${esc(G.cause)}</b>.</p>` : ''}
- <div class="sv-st"><span><b>${G.ecl}</b>éclairs</span><span><b>${G.ok}</b>bonne${G.ok > 1 ? 's' : ''} porte${G.ok > 1 ? 's' : ''}</span><span><b>${G.rearm}</b>réarmement${G.rearm > 1 ? 's' : ''}</span></div>
+    ov(`<div class="rn-card sv-card sv-fin">${G.gagne != null ? `<small>Duel gagné</small><img src="${runBossImg(G.gagne)}" alt=""><h3>${esc(RUN_BOSS[G.gagne].n)} est vaincu !</h3><p>${G.berr ? `${G.berr} erreur${G.berr > 1 ? 's' : ''}` : 'Sans aucune erreur'} · ${Math.round(G.bt)} s</p>` : `<small>${RUN_MODES[sv.mode].n}</small><b class="sv-dist">${dNum(m)} m</b><p class="${r0 && m ? 'rec' : ''}">${r0 && m ? 'Nouveau record !' : r1 && m ? 'Record dans cette difficulté !' : `Record : ${dNum(sv.best)} m`}</p>`}
+ ${G.cause && G.gagne == null ? `<p class="sv-cause">Arrêté par <b>${esc(G.cause)}</b>.</p>` : ''}
+ <div class="sv-st"><span><b>${G.ecl}</b>éclairs</span><span><b>${G.ok}</b>bonne${G.ok > 1 ? 's' : ''} réponse${G.ok > 1 ? 's' : ''}</span><span><b>${G.bn}</b>boss battu${G.bn > 1 ? 's' : ''}</span></div>
  ${misHTML()}
- <button class="btn y rn-go" id="rag">${ic('run')} Recourir</button><button class="btn" id="rme">Menu</button>
+ <button class="btn y rn-go" id="rag">${G.defi != null ? `${ic('boss')} ${G.gagne != null ? 'Le reprendre' : 'Réessayer'}` : `${ic('run')} Recourir`}</button><button class="btn" id="rme">Menu</button>
  ${G.miss.length ? `<details class="sv-err"><summary>${G.miss.length} erreur${G.miss.length > 1 ? 's' : ''} à revoir</summary>${G.miss.map(({ it, d }) => `<article><p class="rn-qq">${esc(it.t)}</p><p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p><div class="fb ko">${explainHTML(it, false, '')}</div></article>`).join('')}</details>` : ''}</div>`);
     E('rag').onclick = () => {
       runMis();
-      partir();
+      partir(G.defi);
     };
     E('rme').onclick = menu;
     if (r0 && m > 100) {
@@ -1071,7 +1536,7 @@ function runGame(back) {
     G.play = false;
     jxMuffle(true);
     ov(`<div class="rn-card sv-card"><h3>Pause</h3><p>${dNum(Math.floor(G.m))} m · ${G.ecl} éclairs</p><button class="btn y rn-go" id="rgo">Reprendre</button><div class="sv-2"><button class="btn" id="rend">Arrêter la course</button>${jxBtn('rso')}</div>
- <ul class="rn-help"><li><b>Glisse</b> à gauche, à droite : couloir. Vers le haut, ou <b>touche</b> l’écran : saut. Vers le bas : glissade.</li><li>Clavier : flèches, espace pour sauter, Entrée pour le mode Survolté.</li></ul></div>`);
+ <ul class="rn-help"><li><b>Glisse</b> à gauche, à droite : couloir. Vers le haut, ou <b>touche</b> l’écran : saut. Vers le bas : glissade.</li><li>Le drone et les boss posent des questions : le temps ralentit, touche la bonne réponse.</li><li>Clavier : flèches, espace pour sauter, Entrée pour le mode Survolté.</li></ul></div>`);
     E('rgo').onclick = () => {
       ov('');
       G.st = 'run';
@@ -1081,7 +1546,7 @@ function runGame(back) {
       jxMuffle(false);
     };
     E('rend').onclick = fin;
-    jxBtnBind(E('rso'), () => 'course');
+    jxBtnBind(E('rso'), () => (G.boss && G.boss.max ? 'boss' : 'survolte'));
   };
 
   // ============================================================ menu, vestiaire, réglages
@@ -1096,6 +1561,15 @@ function runGame(back) {
       m = d.getMonth(),
       j = d.getDate();
     return m === 11 || (m === 0 && j < 7);
+  };
+  /** Les sept boss : un par étape du programme, à défier directement. */
+  const bosses = () => {
+    const V = sv.boss || {};
+    ov(
+      `<div class="rn-card sv-card sv-bosses"><h3>Les boss</h3><p>Un par grand thème du CAP. Ils surgissent pendant la course, ou tu vas les chercher.</p>${RUN_BOSS.map((b, i) => `<button data-bo="${i}" style="--bc:${b.c}"><img src="${runBossImg(i)}" alt=""><span><b>${esc(b.n)}</b><small>${esc(STAGES[i][0])}</small>${V[i] ? `<em>${ic('trophy')} battu ${V[i].n} fois${V[i].e ? '' : ', sans faute'}</em>` : '<em class="no">pas encore battu</em>'}</span></button>`).join('')}<button class="btn y" id="sfe">Fermer</button></div>`
+    );
+    E('sfe').onclick = menu;
+    D.so.querySelectorAll('[data-bo]').forEach(b => (b.onclick = () => partir(+b.dataset.bo)));
   };
   const vestiaire = () => {
     G.vue = 1;
@@ -1141,7 +1615,7 @@ function runGame(back) {
  <label>Vies au départ <b id="vv">${R1.vies}</b><input type="range" id="cv" min="1" max="6" value="${R1.vies}"></label>
  ${seg('vit', 'Vitesse', ['lente', 'normale', 'rapide'], c.vit || 2)}${seg('q', 'Questions', ['rares', 'normales', 'souvent'], c.q || 2)}
  <label>Sujets<select id="cs"><option value="tout">Tout le programme</option><option value="err">Mes erreurs d’abord</option>${STAGES.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></label>
- <label class="rn-chk"><input type="checkbox" id="cd"${c.dur ? ' checked' : ''}> Une mauvaise porte coûte une vie</label></div>`
+ <label class="rn-chk"><input type="checkbox" id="cd"${c.dur ? ' checked' : ''}> Une mauvaise réponse au drone coûte une vie</label></div>`
     );
     const set = (k, v) => ((c[k] = v), save());
     E('ct').oninput = e => ((E('vt').textContent = e.target.value + ' s'), set('t', +e.target.value));
@@ -1180,7 +1654,7 @@ function runGame(back) {
     D.sme.hidden = false;
     D.sme.innerHTML = `<header class="sv-t"><button class="sv-ib" id="mb" aria-label="Quitter">${ic('back')}</button><span class="sv-bourse">${dNum(sv.bourse)}${ic('bolt')}</span>${jxBtn('ms')}</header>
  <div class="sv-logo"><h1>SURVOLTÉ</h1><p>${sv.best ? `Record : ${dNum(sv.best)} m` : 'Cours, saute, sème la Surtension'}</p></div>
- <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mm">${ic('trophy')}Missions<em>${sv.mis.length}</em></button><button id="mr">${ic('regl')}Réglages</button></div>
+ <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mbo">${ic('boss')}Boss${Object.keys(sv.boss || {}).length ? `<em class="v">${Object.keys(sv.boss).length}/7</em>` : ''}</button><button id="mm">${ic('trophy')}Missions</button><button id="mr">${ic('regl')}Réglages</button></div>
  <div class="sv-md" role="radiogroup" aria-label="Difficulté">${Object.entries(RUN_MODES)
    .map(
      ([k, m]) =>
@@ -1208,8 +1682,9 @@ function runGame(back) {
         })
     );
     E('mb').onclick = () => go(back);
-    E('mg').onclick = partir;
+    E('mg').onclick = () => partir();
     E('mv').onclick = vestiaire;
+    E('mbo').onclick = bosses;
     E('mm').onclick = () =>
       feuille(
         'Missions',
@@ -1237,7 +1712,7 @@ function runGame(back) {
         Array.from({ length: G.max }, (_, i) => `<i class="${i < G.vies ? 'on' : ''}"></i>`).join('') +
         (G.sh ? `<em>30 mA${G.sh > 1 ? ' ×' + G.sh : ''}</em>` : '');
     }
-    const j = Math.round(G.bo > 0 ? (G.bo / 6) * 100 : G.jus);
+    const j = Math.round(G.bo > 0 ? (G.bo / (G.boM || 6)) * 100 : G.jus);
     if (h.j !== j) {
       h.j = j;
       D.sbr.style.setProperty('--j', j + '%');
@@ -1273,7 +1748,7 @@ function runGame(back) {
   };
   const bulles = d => {
     for (const [k, e, o, dy] of [
-      ['z', D.sz, W.Z, 1],
+      ['z', D.sz, W.boss && G.boss ? W.boss.G : W.Z, W.boss && G.boss ? 2.6 : 1],
       ['h', D.sh, W.hero.H, 2.35]
     ]) {
       if (e.hidden) continue;
@@ -1286,7 +1761,7 @@ function runGame(back) {
         w = e.offsetWidth / 2 + 8,
         W0 = D.sv.clientWidth,
         H0 = D.sv.clientHeight;
-      e.style.transform = `translate(${Math.max(w, Math.min(W0 - w, x))}px,${Math.max(150, Math.min(H0 - (D.sd.hidden ? 130 : 170), y))}px) translate(-50%,-100%)`;
+      e.style.transform = `translate(${Math.max(w, Math.min(W0 - w, x))}px,${Math.max(D.sq.hidden ? 150 : 270, Math.min(H0 - (D.sd.hidden ? 130 : 260), y))}px) translate(-50%,-100%)`;
     }
     if (G.infoT > 0 && (G.infoT -= d) <= 0) D.sif.hidden = true;
   };
@@ -1320,8 +1795,19 @@ function runGame(back) {
       return;
     }
     if (G.st !== 'run') return;
-    const q = G.q,
-      vv = vit() * (G.bo > 0 ? 1.5 : 1) * (q && q.st === 1 && q.go ? 2.5 : 1) * (G.stun > 0 ? 0.72 : 1);
+    panneau(d0);
+    if (G.st !== 'run') return;
+    tirs(d0);
+    if (G.st !== 'run') return;
+    colisVit(d0);
+    if (G.st !== 'run') return;
+    if (G.lance > 0) G.lance -= d0;
+    if (G.prime > 0 && (G.prime -= d0) <= 0) return prime();
+    if (G.victoire > 0 && (G.victoire -= d0) <= 0) {
+      G.gagne = G.defi;
+      return fin();
+    }
+    const vv = vit() * (G.bo > 0 ? 1.5 : 1) * (G.stun > 0 ? 0.72 : 1);
     G.cv += (vv - G.cv) * Math.min(1, d * 4);
     const pas = G.cv * d,
       m0 = G.m;
@@ -1329,7 +1815,8 @@ function runGame(back) {
     G.laneT += d;
     for (const k of ['inv', 'stun', 'bo', 'aim', 'dbl', 'surge', 'xr', 'chT'])
       if (G[k] > 0) G[k] = Math.max(0, G[k] - d);
-    if (JXS.speed > 1 && !G.bo) JXS.speed = 1;
+    if (G.boP && !G.bo) jxVite(1);
+    G.boP = G.bo > 0;
 
     // ---- déplacements
     const tx = G.n === 2 ? (G.lane ? 1.9 : -1.9) : LX[G.lane],
@@ -1400,7 +1887,23 @@ function runGame(back) {
         o.g.rotation.x += f[3] * d;
         o.g.rotation.z += f[4] * d;
       } else {
-        if (o.rl && o.s < G.m + 70) {
+        if (o.jet) {
+          // lancé par un boss : il part de ses mains et retombe à sa place
+          const j = o.jet,
+            u = Math.min(1, (j.t += d / 0.62)),
+            sx = o.d.w ? 0 : LX[o.lane],
+            y0 = o.t === 'roule' ? 0.82 : 0;
+          o.g.position.set(
+            j.x + (sx - j.x) * u,
+            (j.y - y0) * (1 - u) + y0 + Math.sin(u * Math.PI) * 2.6,
+            -(j.z + (o.s - j.z) * u)
+          );
+          o.g.scale.setScalar(0.3 + 0.7 * u);
+          if (u >= 1) {
+            o.jet = null;
+            W.burst(sx, 0.3, G.m - o.s, '#d9c9a0', 10, 4);
+          }
+        } else if (o.rl && o.s < G.m + 70) {
           o.s -= o.rl * d;
           o.g.position.z = -o.s;
           o.g.rotation.x += (o.rl / 0.8) * d;
@@ -1476,7 +1979,8 @@ function runGame(back) {
         G.bol.splice(i, 1);
         continue;
       }
-      if (aim && u < 15 && Math.abs(b.y - cy) < 4) b.a = Math.min(1, (b.a || 0) + d * 3.6);
+      if ((aim ? u < 15 : G.up.aim && u < 7) && Math.abs(b.y - cy) < 4)
+        b.a = Math.min(1, (b.a || 0) + d * 3.6);
       if (b.a) {
         const k = Math.min(1, d * 15 * b.a);
         b.x += (G.x - b.x) * k;
@@ -1518,21 +2022,25 @@ function runGame(back) {
     // ---- portique, orage, consignes du premier départ
     if (G.q) {
       const k = G.q;
-      if (k.st === 0 && G.m >= k.s0) qOuvre(k);
-      if (k.st === 1) {
-        const r = (k.s1 - G.m) / (k.s1 - k.s0);
-        D.sqb.style.transform = `scaleX(${Math.max(0, r)})`;
-        if (!k.bas && r < 0.32) ((k.bas = true), D.sq.classList.add('low'));
-        if (G.m >= k.s1) {
-          qFin(k);
-          if (G.st !== 'run') return;
+      if (k.st === 0 && G.m >= k.s0) {
+        if (!k.bonus) colisOuvre(k);
+        else {
+          k.st = 1;
+          G.n = 2;
+          G.lane = G.lane === 1 ? (G.pl === 0 ? 0 : 1) : G.lane ? 1 : 0;
+          pop('Choisis ta porte', 'small');
         }
       }
-      // le portique passe tout près de la caméra : on l'efface dès qu'il est franchi
-      if (k.st === 2 && G.m > k.s1 + 2.6) k.a.visible = false;
-      if (k.st === 2 && G.m > k.s1 + 10) {
-        G.q = null;
+      if (k.bonus) {
+        if (k.st === 1 && G.m >= k.s1) bonusFin(k);
+        // le portique passe tout près de la caméra : on l'efface dès qu'il est franchi
+        if (k.st === 2 && G.m > k.s1 + 2.6) k.a.visible = false;
+        if (k.st === 2 && G.m > k.s1 + 10) G.q = null;
       }
+    }
+    if (G.boss) {
+      bossVit(d, d0);
+      if (G.st !== 'run') return;
     }
     if (G.orage) {
       orage(d);
@@ -1569,7 +2077,7 @@ function runGame(back) {
       G.zone = z;
       const i = z % RUN_BIO.length;
       W.zone(i);
-      if (!G.q) info(`<b>${RUN_BIO[i].n}</b>`, 'zone', 2.4);
+      if (!G.q && !G.boss) info(`<b>${RUN_BIO[i].n}</b>`, 'zone', 2.4);
       jxMuffle(!!RUN_BIO[i].tunnel, 1500);
     }
     if (Math.floor(G.m / 500) > Math.floor(m0 / 500)) stat('dist', Math.floor(G.m));
@@ -1579,7 +2087,7 @@ function runGame(back) {
     }
 
     // ---- la Surtension vient narguer
-    if (!G.orage && !(G.q && G.q.st === 1)) {
+    if (!G.orage && !G.boss && !G.q) {
       G.peek -= d;
       if (G.peek <= 0) {
         G.peek = 13 + Math.random() * 9;
@@ -1617,15 +2125,30 @@ function runGame(back) {
               : 'cours';
     O.chute = G.chute;
     O.boost = G.bo > 0;
-    O.vite = !!(G.q && G.q.st === 1 && G.q.go);
+    O.vite = false;
+    O.lance = G.lance > 0;
     O.sh = G.sh;
     O.invul = G.inv > 0 && G.st === 'run';
     O.xray =
       G.st === 'mort'
         ? G.dead < 0.85 && Math.floor(G.dead * 17) % 2 === 0
         : G.xr > 0 && Math.floor(G.xr * 20) % 2 === 0;
-    O.rire = !D.sz.hidden || G.st === 'mort';
+    O.rire = (!D.sz.hidden && !G.boss) || G.st === 'mort';
+    const b = G.boss && W.boss ? G.boss : null;
+    O.boss = !!b;
+    if (b) {
+      const q = b.st === 'ques',
+        po = W.cam.aspect < 1;
+      O.bx = q ? 0 : Math.sin(G.t * 0.7) * 1.6;
+      O.by = b.st === 'ko' ? 1.6 : q ? 2.9 : 3.1;
+      O.bz = q ? -7.5 : -11;
+      O.bs = po ? 0.92 : 1.05;
+      O.bk = b.st === 'intro' ? 1.7 : 3;
+      O.bcalme = q;
+      O.batk = b.st === 'att';
+    }
     if (menu0) [O.zx, O.zy, O.zz] = [1.55, 2.35, -2.6];
+    else if (b && O.pose !== 'mort') [O.zx, O.zy, O.zz] = [3.6, 4.6, -13];
     else if (O.pose === 'mort') [O.zx, O.zy, O.zz] = [G.x + 1.5, 2.1, -0.4];
     else if (or) [O.zx, O.zy, O.zz] = [G.orage.L ? LX[G.orage.L[0]] * 0.8 : 0, 3.7, -15];
     else if (G.surge > 0) [O.zx, O.zy, O.zz] = [G.x * 0.9, 0.95, 1.25];
@@ -1674,7 +2197,7 @@ function runGame(back) {
     }
   });
   root.addEventListener('pointerup', () => {
-    if (p0 && !p0.g && performance.now() - p0.t < 260 && !(G.q && G.q.st === 1)) saute();
+    if (p0 && !p0.g && performance.now() - p0.t < 260 && !!D.sd.hidden) saute();
     p0 = null;
   });
   root.addEventListener('pointercancel', () => (p0 = null));
@@ -1693,9 +2216,9 @@ function runGame(back) {
     else if (k === 'ArrowRight' || k === 'd') bouge(1);
     else if (k === 'ArrowUp' || k === ' ' || k === 'z') saute();
     else if (k === 'ArrowDown' || k === 's') glisse();
-    else if (k === 'Enter' || k === 'Shift') G.q && G.q.st === 1 ? (G.q.go = true) : boost();
+    else if (k === 'Enter' || k === 'Shift') boost();
     else if (k === 'Escape' || k === 'p') pause();
-    else if ('123'.includes(k) && G.q && G.q.st === 1 && +k <= G.n) bouge(+k - 1 - G.lane);
+    else if ('123'.includes(k) && G.pan && +k <= G.pan.q.D.length) choisir(+k - 1);
     else return;
     e.preventDefault();
   };

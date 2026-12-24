@@ -36,8 +36,12 @@ def js_files():
     return sorted(files, key=os.path.basename)
 
 
+def audio_dispo():
+    return ' '.join(sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(ROOT, 'audio', '*.mp3'))))
+
+
 def bundle_js(vente):
-    parts = [f"// Version de l'app : false = complète, true = découverte + code de déblocage\nconst VENTE = {'true' if vente else 'false'};"]
+    parts = [f"// Version de l'app : false = complète, true = découverte + code de déblocage\nconst VENTE = {'true' if vente else 'false'};\n// Voix enregistrées présentes dans audio/ (empreintes, voir outils/voix.py)\nconst AUDIO_DISPO = new Set('{audio_dispo()}'.split(' '));"]
     for f in js_files():
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         parts.append(f"// ─── {rel} ───\n{read(f)}")

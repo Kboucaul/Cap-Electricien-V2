@@ -1,11 +1,11 @@
 /**
  * Son des jeux de l'espace Détente
  *
- * Tout est synthétisé (Web Audio), aucun fichier. jxMus('course' | 'cables' | null) : musique en boucle ;
- * jxFx(nom, n) : bruitages. Réglage commun aux jeux : S.jxSon (activé par défaut, bouton dans chaque jeu).
+ * jxMus('survolte' | 'boss' | 'cables' | 'vol' | null) : musique enregistrée, en boucle, chargée à la demande ;
+ * jxFx(nom, n) : bruitages synthétisés (Web Audio). Réglage commun aux jeux : S.jxSon (activé par défaut, bouton dans chaque jeu).
  */
 
-const JXS = { ac: null, out: null, mus: null, lp: null, th: null, i: 0, t: 0, iv: 0, speed: 1, noise: null };
+const JXS = { ac: null, out: null, mus: null, lp: null, th: null, noise: null };
 const jxOn = () => S.jxSon !== false;
 /** À appeler dans un geste de l'utilisateur : le navigateur refuse le son sinon. */
 function jxWake() {
@@ -17,10 +17,10 @@ function jxWake() {
       JXS.out = ac.createGain();
       JXS.out.gain.value = 0.8;
       JXS.mus = ac.createGain();
-      JXS.mus.gain.value = 0.42;
+      JXS.mus.gain.value = 1;
       JXS.lp = ac.createBiquadFilter();
       JXS.lp.type = 'lowpass';
-      JXS.lp.frequency.value = 9000;
+      JXS.lp.frequency.value = 19000;
       JXS.mus.connect(JXS.lp).connect(JXS.out).connect(cp).connect(ac.destination);
       const b = (JXS.noise = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate)),
         d = b.getChannelData(0);
@@ -65,98 +65,81 @@ function jxNoise(t, d, o = {}) {
   s.start(t, Math.random() * 0.2, d + 0.05);
 }
 
-// ---------- musiques : un pas = une double croche ----------
-const JX_TH = {
-  // la mineur, fa, do, sol : basse sautillante, arpège, batterie droite
-  course: {
-    bpm: 136,
-    pas(i, t, b) {
-      const mes = Math.floor(i / 16) % 8,
-        k = i % 16,
-        ch = [0, 0, -4, -4, 3, 3, -2, -2][mes],
-        min = ch === 0,
-        tri = min ? [0, 3, 7, 12] : [0, 4, 7, 12],
-        full = i >= 64;
-      if (k % 4 === 0) jxTone(150, t, 0.16, { w: 'sine', to: 42, v: 0.5, bus: b });
-      if (k % 8 === 4) jxNoise(t, 0.12, { ty: 'bandpass', f: 1800, v: 0.24, bus: b });
-      if (k % 2 === 0)
-        jxNoise(t, k % 4 === 2 ? 0.07 : 0.03, { f: 8000, v: k % 4 === 2 ? 0.1 : 0.05, bus: b });
-      if ([0, 3, 6, 8, 11, 14].includes(k))
-        jxTone(jxHz(ch + (k === 6 || k === 14 ? 12 : 0)), t, 0.17, { w: 'sawtooth', v: 0.2, bus: b });
-      const a = tri[[0, 2, 1, 3, 2, 1, 3, 2][k % 8]] + ch + 36;
-      if (full || k % 2 === 0) jxTone(jxHz(a), t, 0.1, { w: 'square', v: 0.045, bus: b });
-      if (full && i % 256 >= 128) {
-        const mel = [
-          [0, 15],
-          [6, 14],
-          [8, 12],
-          [12, 7]
-        ].find(x => x[0] === k);
-        if (mel)
-          jxTone(jxHz(mel[1] + (mes % 4 === 3 ? 2 : 0) + 24 + 12), t, 0.34, {
-            w: 'triangle',
-            v: 0.13,
-            bus: b
-          });
-      }
-    }
-  },
-  // do majeur, plus rond et plus posé
-  cables: {
-    bpm: 104,
-    pas(i, t, b) {
-      const mes = Math.floor(i / 16) % 8,
-        k = i % 16,
-        r = [3, 3, 0, 0, 8, 8, 10, 10][mes],
-        tri = r === 0 ? [0, 3, 7] : [0, 4, 7];
-      if (k === 0 || k === 10) jxTone(120, t, 0.18, { w: 'sine', to: 45, v: 0.42, bus: b });
-      if (k === 8) jxNoise(t, 0.1, { ty: 'bandpass', f: 1500, v: 0.15, bus: b });
-      if (k % 4 === 2) jxNoise(t, 0.04, { f: 9000, v: 0.06, bus: b });
-      if ([0, 6, 8, 14].includes(k))
-        jxTone(jxHz(r + (k === 14 ? 7 : 0)), t, 0.28, { w: 'triangle', v: 0.3, bus: b });
-      if ([2, 5, 10, 13].includes(k))
-        tri.forEach(n => jxTone(jxHz(r + n + 24), t, 0.12, { w: 'triangle', v: 0.055, bus: b }));
-      const M = [
-        [0, 7, 3, 7, 6, 12, 10, 11],
-        [0, 7, 4, 4, 8, 2],
-        [0, 7, 3, 10, 6, 12, 10, 10],
-        [0, 7, 6, 3, 12, 2]
-      ][mes % 4];
-      if (i % 256 >= 64)
-        for (let q = 0; q < M.length; q += 2)
-          if (M[q] === k) jxTone(jxHz(3 + M[q + 1] + 24), t, 0.26, { w: 'square', v: 0.04, bus: b });
-    }
-  }
+// ---------- musiques ----------
+// Morceaux originaux enregistrés dans sons/ (fabriqués par outils/musique.py). La boucle utile commence après
+// une petite marge et dure un nombre entier de mesures : [mesures, tempo, volume].
+const JX_MUS = {
+  survolte: [48, 124, 0.62],
+  boss: [32, 152, 0.62],
+  cables: [32, 98, 0.62],
+  vol: [40, 112, 0.6]
 };
-function jxMus(name) {
-  clearInterval(JXS.iv);
-  JXS.iv = 0;
-  JXS.th = null;
-  if (!name || !jxWake()) return;
-  const th = (JXS.th = JX_TH[name]);
-  JXS.i = 0;
-  JXS.t = JXS.ac.currentTime + 0.06;
-  JXS.speed = 1;
-  JXS.mus.gain.cancelScheduledValues(JXS.ac.currentTime);
-  JXS.mus.gain.setValueAtTime(0.42, JXS.ac.currentTime);
-  jxMuffle(false);
-  JXS.iv = setInterval(() => {
-    const ac = JXS.ac;
-    if (!ac || document.hidden || ac.state !== 'running')
-      return void (JXS.t = Math.max(JXS.t, ac ? ac.currentTime + 0.05 : 0));
-    if (JXS.t < ac.currentTime) JXS.t = ac.currentTime + 0.04;
-    while (JXS.t < ac.currentTime + 0.16) {
-      th.pas(JXS.i++, JXS.t, JXS.mus);
-      JXS.t += 15 / (th.bpm * JXS.speed);
-    }
-  }, 45);
+const JX_BUF = {}; // morceaux décodés
+let JX_SRC = null; // { s: source, g: volume, k: nom }
+function jxCharge(k) {
+  if (JX_BUF[k]) return JX_BUF[k];
+  return (JX_BUF[k] = fetch((VENTE ? '../' : '') + 'sons/' + k + '.mp3')
+    .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    // forme à rappels : la seule comprise par les anciens Safari
+    .then(b => new Promise((ok, ko) => JXS.ac.decodeAudioData(b, ok, ko)))
+    .catch(e => {
+      delete JX_BUF[k];
+      throw e;
+    }));
 }
-/** Étouffe la musique (pause, tunnel) ou la rouvre. */
+/** Lance une musique en boucle (fondu enchaîné avec la précédente), ou l'arrête avec null. */
+function jxMus(k) {
+  JXS.th = k;
+  const fin = d => {
+    if (!JX_SRC) return;
+    const { s, g } = JX_SRC,
+      t = JXS.ac.currentTime;
+    JX_SRC = null;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setTargetAtTime(0, t, d / 3);
+    try {
+      s.stop(t + d * 1.6);
+    } catch (e) {}
+  };
+  if (!k || !jxWake()) return JXS.ac && fin(0.5);
+  if (JX_SRC && JX_SRC.k === k) return jxVol(1);
+  jxMuffle(false);
+  const p = jxCharge(k);
+  // une seule musique d'avance en mémoire : elles pèsent lourd une fois décodées
+  p.then(
+    buf => {
+      if (JXS.th !== k || !JXS.ac) return;
+      fin(0.35);
+      const [mes, bpm, v] = JX_MUS[k],
+        s = JXS.ac.createBufferSource(),
+        g = JXS.ac.createGain(),
+        t = JXS.ac.currentTime;
+      s.buffer = buf;
+      s.loop = true;
+      s.loopStart = 0.12;
+      s.loopEnd = 0.12 + (mes * 240) / bpm;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v, t + 0.25);
+      s.connect(g).connect(JXS.mus);
+      JXS.mus.gain.cancelScheduledValues(t);
+      JXS.mus.gain.setValueAtTime(1, t);
+      s.start(t, 0.12);
+      JX_SRC = { s, g, k };
+      for (const q in JX_BUF) if (q !== k && !(k === 'survolte' && q === 'boss') && !(k === 'boss' && q === 'survolte')) delete JX_BUF[q];
+    },
+    () => {} // hors ligne avant la première écoute : on joue sans musique
+  );
+}
+/** Accélère la musique (elle monte aussi d'un ton, façon manège). */
+function jxVite(r = 1) {
+  if (JX_SRC) JX_SRC.s.playbackRate.setTargetAtTime(r, JXS.ac.currentTime, 0.08);
+}
+/** Étouffe la musique (pause, tunnel, question) ou la rouvre. */
 function jxMuffle(on, f = 480) {
-  if (JXS.ac) JXS.lp.frequency.setTargetAtTime(on ? f : 9000, JXS.ac.currentTime, 0.12);
+  if (JXS.ac) JXS.lp.frequency.setTargetAtTime(on ? f : 19000, JXS.ac.currentTime, 0.12);
 }
 function jxVol(v) {
-  if (JXS.ac) JXS.mus.gain.setTargetAtTime(v * 0.42, JXS.ac.currentTime, 0.15);
+  if (JXS.ac) JXS.mus.gain.setTargetAtTime(v, JXS.ac.currentTime, 0.15);
 }
 
 // ---------- bruitages ----------

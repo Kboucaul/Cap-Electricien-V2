@@ -9,7 +9,9 @@ const VOX = { u: null, n: 0, btn: null };
 const voixOk = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 function voixFr() {
   const V = (speechSynthesis.getVoices() || []).filter(v => /^fr/i.test(v.lang));
-  const best = v => (/amélie|audrey|thomas|aurélie|premium|enhanced|améliorée|google/i.test(v.name) ? 2 : 0) + (/fr[-_]FR/i.test(v.lang) ? 1 : 0);
+  const best = v =>
+    (/amélie|audrey|thomas|aurélie|premium|enhanced|améliorée|google/i.test(v.name) ? 2 : 0) +
+    (/fr[-_]FR/i.test(v.lang) ? 1 : 0);
   return V.sort((a, b) => best(b) - best(a))[0] || null;
 }
 if (voixOk())
@@ -17,7 +19,14 @@ if (voixOk())
     speechSynthesis.getVoices(); // iOS et Chrome chargent les voix à la première demande
     speechSynthesis.onvoiceschanged = () => {};
   } catch (e) {}
+function voixBtn(b) {
+  VOX.btn = b;
+  b.dataset.txt = b.innerHTML;
+  b.innerHTML = '<span class="vx"><i></i><i></i><i></i></span> Arrêter';
+  b.classList.add('parle');
+}
 function voixStop() {
+  audioStop();
   VOX.n++;
   VOX.u = null;
   if (VOX.btn) {
@@ -54,7 +63,21 @@ const voixTxt = t =>
     .replace(/\s+/g, ' ')
     .trim();
 function voix(t, o = {}) {
-  if (!voixOk()) return toast('Lecture vocale indisponible sur cet appareil.'), false;
+  // une voix enregistrée existe pour ce texte : bien plus naturelle que celle du téléphone
+  if (audioHas(t)) {
+    const meme = VOX.btn && VOX.btn === o.bouton;
+    voixStop();
+    if (meme) return false;
+    const id = VOX.n;
+    if (o.bouton) voixBtn(o.bouton);
+    return audioDit(t, ok => {
+      if (id !== VOX.n) return;
+      voixStop();
+      if (!ok) toast('La voix n’a pas pu se charger. Vérifie ta connexion.');
+      if (o.fin) o.fin(ok);
+    });
+  }
+  if (!voixOk()) return (toast('Lecture vocale indisponible sur cet appareil.'), false);
   const meme = VOX.btn && VOX.btn === o.bouton,
     parlait = speechSynthesis.speaking || speechSynthesis.pending;
   voixStop();
@@ -63,16 +86,14 @@ function voix(t, o = {}) {
     // morceaux d'une phrase ou deux : les longues lectures se coupent toutes seules sur mobile
     L = voixTxt(t)
       .match(/[^.!?;:]+[.!?;:]*\s*/g)
-      .reduce((a, s) => ((a.length && (a[a.length - 1] + s).length < 170 ? (a[a.length - 1] += s) : a.push(s)), a), []),
+      .reduce(
+        (a, s) => (a.length && (a[a.length - 1] + s).length < 170 ? (a[a.length - 1] += s) : a.push(s), a),
+        []
+      ),
     v = voixFr();
   let i = 0,
     parti = false;
-  if (o.bouton) {
-    VOX.btn = o.bouton;
-    o.bouton.dataset.txt = o.bouton.innerHTML;
-    o.bouton.innerHTML = '<span class="vx"><i></i><i></i><i></i></span> Arrêter';
-    o.bouton.classList.add('parle');
-  }
+  if (o.bouton) voixBtn(o.bouton);
   const fini = ok => {
     if (id !== VOX.n) return;
     voixStop();

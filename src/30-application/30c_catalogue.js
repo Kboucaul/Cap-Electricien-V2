@@ -24,7 +24,7 @@ const TABS = [
 ];
 const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
 const TAB_TXT = {
-  cours: 'Apprendre : les 25 chapitres, les fiches mémo, la recherche',
+  cours: 'Apprendre : les 25 chapitres, les notions en animation, les fiches mémo',
   prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
@@ -35,6 +35,19 @@ const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 /** id → { t onglet, g groupe, i icône, n nom, d description (texte ou fonction), k mots-clés, c classe, run } */
 const TOOLS = {
   // ---------- Cours ----------
+  't-anim': {
+    t: 'cours',
+    g: 'Comprendre en images',
+    i: 'lire',
+    n: 'Tout comprendre',
+    d: () => {
+      const n = ANIMS.filter(a => anS().vu[a.id]).length;
+      return `${ANIMS.length} notions expliquées en animation, avec la voix${n ? ` · ${n} vues` : ''}`;
+    },
+    c: 'anim-t',
+    k: 'animation vidéo explication cours animé dessin schéma voix écouter',
+    run: () => go(() => animHome(home))
+  },
   't-search': {
     t: 'cours',
     g: 'Retrouver vite',
@@ -319,9 +332,9 @@ const TOOLS = {
     i: 'run',
     n: 'Survolté',
     d: () =>
-      `cours, saute, glisse, choisis la bonne porte${(S.run || {}).best ? ` · record ${dNum(S.run.best)} m` : ''}`,
+      `cours, esquive, réponds, bats les boss${(S.run || {}).best ? ` · record ${dNum(S.run.best)} m` : ''}`,
     c: 'run-t',
-    k: 'course infinie coureur jeu runner',
+    k: 'course infinie coureur jeu runner boss',
     run: () => go(() => runHome(home))
   },
   't-cj': {
