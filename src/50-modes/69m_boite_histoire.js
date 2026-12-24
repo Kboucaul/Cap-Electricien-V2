@@ -7,7 +7,8 @@
  * { dec } change le décor, { fn } agit sur la partie, { si, L, non } : une suite selon ce qu'on a fait avant.
  * Effets : par (ta parole, de 0 à 100), eur, avis, f (un fait retenu dans S.bo.hf), ok (bon ou mauvais réflexe), x (l'explication).
  * Les règles citées ont été vérifiées en décembre 2026 : DGCCRF (dépannage à domicile), INRS (accident électrique, échelles),
- * ministère de la Santé et OPPBTP (amiante), service-public.fr (travail dissimulé, accident du travail), Capeb (impayés).
+ * ministère de la Santé et OPPBTP (amiante), service-public.fr (travail dissimulé, accident du travail), Capeb (impayés, mention de l'assurance),
+ * Éducation nationale (stage de troisième), Legrand et arrêté du 14 décembre 2011 (éclairage de sécurité).
  */
 const hiS = () => {
   const s = boS();

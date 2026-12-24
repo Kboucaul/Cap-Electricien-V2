@@ -159,10 +159,10 @@ const EP = [
               ],
               [
                 'Dans un fournil, la farine vole partout. Quel appareillage choisis-tu ?',
-                'Protégé contre la poussière : IP5X au moins',
+                'Protégé contre la poussière : IP5X',
                 'Le même que dans un salon : IP20',
                 'N’importe lequel, avec du ruban adhésif autour',
-                'La farine s’infiltre, chauffe et peut s’enflammer. Le premier chiffre de l’IP dit la protection contre les *poussières* : 5 au moins ici.'
+                'La farine s’infiltre, chauffe et peut s’enflammer. Le premier chiffre de l’IP dit ce qui peut entrer : à 5, l’appareil est *protégé contre la poussière*.'
               ],
               [
                 'Après une coupure de courant, le pétrin ne doit pas repartir tout seul. Comment fais-tu ?',
