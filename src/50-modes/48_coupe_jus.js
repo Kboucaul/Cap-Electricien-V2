@@ -34,7 +34,17 @@ const cjS = () => S.cj || (S.cj = { best: 0, by: {}, lv: 0, mode: 'normal' });
  * rep : attente puis cadence quand on garde une flèche appuyée. neuf : un câble tout juste arrivé ne peut pas être lâché.
  */
 const CJ_GE = {
-  doux: { n: 'Doux', dep: 0.82, tap: 13, bas: [280, 1.25], v: 0.75, d: 1.8, r: 2.2, rep: [300, 95], neuf: 320 },
+  doux: {
+    n: 'Doux',
+    dep: 0.82,
+    tap: 13,
+    bas: [280, 1.25],
+    v: 0.75,
+    d: 1.8,
+    r: 2.2,
+    rep: [300, 95],
+    neuf: 320
+  },
   moyen: {
     n: 'Moyen',
     dep: 0.66,
