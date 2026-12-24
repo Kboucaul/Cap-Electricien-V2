@@ -186,6 +186,7 @@
   padding: 20px 14px;
   background: #0b1433b0;
   touch-action: pan-y;
+  z-index: 40;
 }
 .rn-ov[hidden] {
   display: none;
@@ -243,6 +244,12 @@
 }
 .csheet {
   z-index: 95;
+}
+
+/* un jeu en plein écran : la barre d'état du téléphone prend la couleur du jeu */
+html:has(.cj-g, .sv, .hv),
+html:has(.cj-g, .sv, .hv) body {
+  background: #0c1433;
 }
 
 /* ---------- Coupe-Jus, Tout s'allume, Grosse section ---------- */
@@ -372,6 +379,7 @@
   opacity: 0.35;
 }
 .cj-b {
+  isolation: isolate;
   position: relative;
   width: 100%;
   min-height: 0;

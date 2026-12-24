@@ -151,7 +151,7 @@ function cjSprites(s) {
       }
       embleme(x, c, s / 2, s / 2);
     });
-  /** Un défaut : petit monstre, 8 images. Un caractère par couleur. */
+  /** Un défaut : petite bouille, 8 images. Une forme par couleur. */
   const defaut = (c, f) =>
     neuf(s, s, x => {
       const C = CJ_C[c],
@@ -191,11 +191,18 @@ function cjSprites(s) {
           x.quadraticCurveTo((a + b) / 2, s * (0.36 + 0.07 * Math.sin(t + i * 1.7)), b, s * 0.25);
         }
       } else {
-        // la terre : une boule de piquants
-        for (let i = 0; i <= 18; i++) {
-          const a = (i / 18) * Math.PI * 2 + Math.sin(t) * 0.06,
-            r = s * (i % 2 ? 0.29 : 0.41);
-          x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
+        // la terre : une petite boule toute douce, à neuf bosses rondes
+        for (let i = 0; i < 9; i++) {
+          const a = (i / 9) * Math.PI * 2 + Math.sin(t) * 0.08,
+            b = a + (Math.PI * 2) / 9,
+            m = (a + b) / 2;
+          if (!i) x.moveTo(Math.cos(a) * s * 0.31, Math.sin(a) * s * 0.31);
+          x.quadraticCurveTo(
+            Math.cos(m) * s * 0.5,
+            Math.sin(m) * s * 0.5,
+            Math.cos(b) * s * 0.31,
+            Math.sin(b) * s * 0.31
+          );
         }
       }
       x.closePath();
@@ -204,34 +211,47 @@ function cjSprites(s) {
       x.strokeStyle = '#060a1ccc';
       x.lineWidth = s * 0.035;
       x.stroke();
-      // regard, cligne une fois par tour
-      const cl = f === 6 ? 0.15 : 1,
-        dx = Math.sin(t) * s * 0.02;
+      // bouille : grands yeux brillants, joues roses, sourire ; cligne une fois par tour
+      const dx = Math.sin(t) * s * 0.018;
       [-1, 1].forEach(d => {
-        x.fillStyle = '#ffffff';
-        x.beginPath();
-        x.ellipse(d * s * 0.125, -s * 0.02, s * 0.095, s * 0.115 * cl, 0, 0, 7);
-        x.fill();
-        if (cl > 0.5) {
+        const ex = d * s * 0.135,
+          ey = -s * 0.015;
+        x.strokeStyle = '#0a0f26';
+        x.lineCap = 'round';
+        if (f === 6) {
+          x.lineWidth = s * 0.045;
+          x.beginPath();
+          x.arc(ex, ey + s * 0.03, s * 0.075, Math.PI * 1.1, Math.PI * 1.9);
+          x.stroke();
+        } else {
+          x.fillStyle = '#ffffff';
+          x.beginPath();
+          x.ellipse(ex, ey, s * 0.1, s * 0.12, 0, 0, 7);
+          x.fill();
           x.fillStyle = '#0a0f26';
           x.beginPath();
-          x.arc(d * s * 0.11 + dx, 0, s * 0.052, 0, 7);
+          x.ellipse(ex - d * s * 0.012 + dx, ey + s * 0.012, s * 0.07, s * 0.088, 0, 0, 7);
+          x.fill();
+          x.fillStyle = '#ffffff';
+          x.beginPath();
+          x.arc(ex - s * 0.024 + dx, ey - s * 0.028, s * 0.03, 0, 7);
+          x.arc(ex + s * 0.026 + dx, ey + s * 0.044, s * 0.014, 0, 7);
           x.fill();
         }
-        x.strokeStyle = '#0a0f26';
-        x.lineWidth = s * 0.055;
+        x.fillStyle = '#ff9db5b8';
         x.beginPath();
-        x.moveTo(d * s * 0.23, -s * 0.18);
-        x.lineTo(d * s * 0.06, -s * 0.11);
-        x.stroke();
+        x.ellipse(d * s * 0.225, s * 0.125, s * 0.052, s * 0.034, 0, 0, 7);
+        x.fill();
       });
-      x.fillStyle = '#0a0f26';
+      x.fillStyle = '#5a1230';
       x.beginPath();
-      x.arc(0, s * 0.13, s * 0.105, 0, Math.PI);
+      x.arc(0, s * 0.125, s * 0.062, 0, Math.PI);
+      x.closePath();
       x.fill();
-      x.fillStyle = '#ffffff';
-      x.fillRect(-s * 0.06, s * 0.13, s * 0.045, s * 0.04);
-      x.fillRect(s * 0.02, s * 0.13, s * 0.045, s * 0.04);
+      x.fillStyle = '#ff8aa0';
+      x.beginPath();
+      x.ellipse(0, s * 0.172, s * 0.034, s * 0.018, 0, 0, 7);
+      x.fill();
       x.restore();
     });
   /** Pièce foudre : elle coupe toute sa rangée et toute sa colonne. */
