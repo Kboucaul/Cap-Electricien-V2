@@ -1,7 +1,7 @@
 /* ---------- Labo 3D ---------- */
 .lab-t {
   grid-column: 1 / -1;
-  border: 2px solid #1d2b4f;
+  border: 1.5px solid transparent;
   background: #17213a;
   color: #f4f7ff;
 }
@@ -27,7 +27,7 @@
   height: clamp(270px, 46svh, 560px);
   margin: 10px 0 0;
   border-radius: 16px;
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--bord);
   overflow: hidden;
   background: #141c2e;
   touch-action: none;
@@ -132,7 +132,7 @@
   padding: 4px;
   border-radius: 12px;
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .l3-tabs button,
 .l3-seg button {
@@ -165,14 +165,14 @@
   min-height: 44px;
   padding: 6px 13px;
   border-radius: 99px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   font-weight: 700;
   font-size: 14px;
 }
 .l3-chips button.on {
   background: var(--volt);
-  border-color: #1d2b4f;
+  border-color: transparent;
   color: #1d2b4f;
 }
 .l3-chips button.done {
@@ -197,7 +197,7 @@
   padding: 11px 14px;
   border-radius: 12px;
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   font-weight: 600;
   min-height: 48px;
 }
@@ -237,7 +237,7 @@
 }
 .l3-ret {
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 12px;
   padding: 0 14px;
 }
@@ -286,7 +286,7 @@
   padding: 10px 14px;
   text-align: left;
   border-radius: 12px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   font-weight: 700;
 }
@@ -319,7 +319,7 @@
   padding: 20px 16px;
   border-radius: 16px;
   background: var(--paper2);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--bord);
 }
 .l3-end h3 {
   font-size: 32px;
@@ -367,7 +367,7 @@
 .l3-fn button {
   min-height: 54px;
   border-radius: 12px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   font-size: 13.5px;
   padding: 4px 2px;
@@ -380,7 +380,7 @@
 .l3-fn button.on {
   background: var(--volt);
   color: #1d2b4f;
-  border-color: #1d2b4f;
+  border-color: transparent;
 }
 .l3-fn button.on small {
   color: #1d2b4f;
@@ -410,13 +410,13 @@
 .l3-eq span {
   padding: 3px 9px;
   border-radius: 8px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   color: var(--ink2);
 }
 .l3-eq span.p {
   background: #ffcf1a;
   color: #1d2b4f;
-  border-color: #1d2b4f;
+  border-color: transparent;
 }
 .l3-eq i {
   font-style: normal;
@@ -484,7 +484,7 @@
   text-align: center;
   font-size: 26px;
   font-weight: 800;
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--bord);
   border-radius: 12px;
   background: var(--paper2);
 }
@@ -578,7 +578,7 @@
   border-radius: 18px;
   background: #17213a;
   color: #f4f7ff;
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--bord);
 }
 .l3-hero h2 {
   font-size: clamp(34px, 8vw, 52px);
@@ -615,7 +615,7 @@
   text-align: left;
   border-radius: var(--r);
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .l3-card b {
   display: block;

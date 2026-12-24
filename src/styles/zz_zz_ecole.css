@@ -43,7 +43,7 @@
   width: 100%;
   min-height: 72px;
   padding: 11px 14px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 19px;
   background: var(--paper2);
   color: var(--ink);
@@ -212,7 +212,7 @@
 .ec-ch button {
   min-height: 56px;
   padding: 10px 16px;
-  border: 2.5px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 17px;
   background: var(--paper2);
   color: var(--ink);
@@ -257,7 +257,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 50%;
   font-style: normal;
   font-weight: 800;
@@ -292,7 +292,7 @@
 }
 .ec-fi {
   padding: 15px 17px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 19px;
   background: var(--paper2);
 }
@@ -400,7 +400,7 @@
   gap: 2px;
   min-height: 62px;
   padding: 5px 0;
-  border: 2.5px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 15px;
   background: var(--paper2);
   color: var(--ink);
@@ -448,7 +448,7 @@
   width: 100%;
   border-radius: 20px;
   background: #fffdf5;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .ec-sc text {
   font:

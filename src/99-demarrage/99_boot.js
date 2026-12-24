@@ -12,6 +12,10 @@ compteInit();
 (() => {
   const el = document.getElementById('intro');
   if (!el) return;
+  // le livre s'ouvre une fois par jour : ensuite, on entre tout de suite
+  if (S.livre === today()) return el.remove();
+  S.livre = today();
+  save();
   const out = () => {
     el.classList.add('out');
     setTimeout(() => el.remove(), 700);

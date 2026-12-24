@@ -60,9 +60,14 @@ function homeModCard(m) {
     lu = luN(m);
   return `<button class="mod" style="--c:${m.col};--on:${onC(m.col)}" data-m="${m.id}"><span class="badge">${ic(m.ic)}</span><span style="flex:1"><h3>${esc(m.t)}</h3><span class="meta">${esc(m.ep)} · ${lu ? `${lu} / ${n} parties lues` : `${n} parties`} · ${m.ex.length} exercices</span><span class="bar"><i style="width:${Math.round(pc * 100)}%"></i></span><span class="meta">${starsH(nStars(pc))} ${Math.round(pc * 100)} % maîtrisé</span></span></button>`;
 }
+/** Couleur de chaque famille d'outils : on la retrouve sur ses icônes. */
+const HG_C = ['#c2561b', '#6a3fb8', '#c2352b', '#23784a'];
 const homeGroups = tab =>
   toolGroups(tab)
-    .map(([g, ids]) => `<h2 class="sec">${g}</h2><div class="tools">${ids.map(toolBtn).join('')}</div>`)
+    .map(
+      ([g, ids], i) =>
+        `<h2 class="sec">${g}</h2><div class="tools" style="--gc:${HG_C[i % HG_C.length]}">${ids.map(toolBtn).join('')}</div>`
+    )
     .join('');
 const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
 
@@ -100,9 +105,9 @@ function homeAcc() {
     J = dayS(),
     ten = ((S.brainS || {}).days || {})[today()] != null,
     todo = [
-      ['page', J.page, 'Ma page du jour', '11 exercices, 5 à 10 min'],
-      ['lire', J.lu, 'Lire une partie du cours', 'et répondre à sa question'],
-      ['ten', ten, 'Ma prise de tension', '5 mini-jeux, 5 min']
+      ['page', J.page, 'Page du jour', '5 à 10 min'],
+      ['lire', J.lu, 'Un peu de cours', '2 min'],
+      ['ten', ten, 'Prise de tension', '5 min']
     ],
     nd = todo.filter(x => x[1]).length,
     a = withSeed(+today().replace(/-/g, '') + 7, () => ri(0, ANEC.length - 1)),
@@ -115,12 +120,12 @@ function homeAcc() {
   <button class="hc-t" id="titc" aria-label="Voir mes titres"><b>${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue !'}</b><span>${T.T[1]} ${esc(T.T[2])}</span><span class="ti-bar"><i style="width:${Math.max(3, Math.round(T.p * 100))}%"></i></span><small>${T.N ? `encore ${dNum(T.need)} XP pour devenir ${esc(T.N[2])}` : 'tu es au sommet du métier'} · ${Math.round(p * 100)} % du programme</small></button>
  </section>
  <section class="now-c"><small>${S.xp ? 'À faire maintenant' : 'Commence ici'}</small><h2>${esc(N.t)}</h2><p>${esc(N.s)}</p><button class="btn main" id="nowgo">${ic('play')} ${N.b}</button>${R ? `<button class="now-r" id="resume">ou reprendre : <b>${esc(R.n)}</b></button>` : ''}</section>
- <section class="day-c"><h2>Ma journée <small>${nd === 3 ? 'terminée, bravo !' : `${nd} / 3`}</small></h2>${todo
+ <section class="jour"><header><h2>Ma journée</h2><small>${nd === 3 ? 'tout est enclenché, bravo !' : `${nd} sur 3`}</small></header><div class="jr-r">${todo
    .map(
      ([k, ok, t, d]) =>
-       `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><span><b>${t}</b><small>${ok ? 'fait aujourd’hui' : d}</small></span></button>`
+       `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
    )
-   .join('')}</section>
+   .join('')}</div></section>
  <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
  <h2 class="sec">Où trouver quoi ?</h2>
  <div class="doors">${TABS.slice(1)

@@ -90,7 +90,7 @@
   padding: 10px 16px;
   border-radius: 19px;
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   list-style: none;
 }
 .sos-5 li {
@@ -435,7 +435,7 @@
   width: 100%;
   min-height: 48px;
   margin-top: 11px;
-  border: 2px dashed var(--line2);
+  border: 1.5px dashed var(--line2);
   border-radius: 16px;
   background: none;
   color: var(--ink);
@@ -457,7 +457,7 @@
   min-width: 0;
   height: 50px;
   padding: 0 17px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 25px;
   background: var(--paper);
   color: var(--ink);
@@ -606,7 +606,7 @@
 }
 .sos-cau button {
   padding: 12px 15px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 17px;
   background: var(--paper2);
   color: var(--ink);

@@ -35,7 +35,7 @@
 .sos-fa button {
   min-height: 66px;
   padding: 11px 14px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 17px;
   background: var(--paper2);
   color: var(--ink);
@@ -165,7 +165,7 @@
   flex: none;
   min-height: 42px;
   padding: 0 15px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 21px;
   background: var(--paper2);
   color: var(--ink);
@@ -254,7 +254,7 @@
   min-width: 0;
   height: 48px;
   padding: 0 16px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 24px;
   background: var(--paper);
   color: var(--ink);
@@ -434,7 +434,7 @@
   gap: 11px;
   min-height: 54px;
   padding: 0 17px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 17px;
   background: var(--paper2);
   color: var(--ink);
@@ -462,7 +462,7 @@
   gap: 3px;
   min-height: 118px;
   padding: 13px 7px 10px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 19px;
   background: var(--paper2);
   color: var(--ink);
@@ -626,7 +626,7 @@
 .sos-ac button {
   min-height: 46px;
   padding: 8px 15px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 15px;
   background: var(--paper2);
   color: var(--ink);
@@ -692,7 +692,7 @@
   background: #fffdf5;
   color: #14204a;
   text-align: center;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .sos-fa2 h2 {
   margin: 4px 0;
@@ -756,7 +756,7 @@
   min-width: 0;
   height: 48px;
   padding: 0 15px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 16px;
   background: var(--paper2);
   color: var(--ink);

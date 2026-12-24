@@ -66,10 +66,11 @@ HTML = """<!DOCTYPE html>
 <meta name="apple-mobile-web-app-title" content="Cahier élec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffcf1a">
+<meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1326" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Cahier de l'apprentissage pour réviser le CAP Électricien : cours courts, mini-jeux, ateliers de câblage et de tableau simulés, diagnostic express, NF C 15-100 en 3D, Ascension de 10 000 questions et examen blanc.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="preload" href="__P__fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__P__fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 __CSS__
 </style>
@@ -104,7 +105,7 @@ def main():
     css = bundle_css()
     for vente in (False, True):
         prefix = "../" if vente else ""
-        html = HTML.replace("__P__", prefix).replace("__CSS__", css).replace("__JS__", bundle_js(vente))
+        html = HTML.replace("__CSS__", css).replace("__P__", prefix).replace("__JS__", bundle_js(vente))
         out = os.path.join(ROOT, "vente", "index.html") if vente else os.path.join(ROOT, "index.html")
         write(out, html)
         print(f"{os.path.relpath(out, ROOT)} : {len(html) // 1024} Ko")

@@ -32,7 +32,7 @@
   display: block;
   width: 100%;
   max-height: 270px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 20px;
   background: light-dark(#fffdf5, #d9e0ee);
 }

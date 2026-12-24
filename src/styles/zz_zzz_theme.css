@@ -1,0 +1,782 @@
+/* ==========================================================================
+   L'habillage : des façades claires sur une plaque, comme l'appareillage.
+   Une seule couleur vive pour agir (le jaune), des filets fins, aucune ombre dure.
+   Ce fichier est chargé en dernier.
+   ========================================================================== */
+.wrap,
+.top .wrap {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (max-width: 600px) {
+  .wrap,
+  .top .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+b,
+strong {
+  font-weight: 800;
+}
+::selection {
+  background: #ffcf1a;
+  color: #14204a;
+}
+
+/* ---------- boutons ---------- */
+.btn {
+  min-height: 50px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 800;
+  box-shadow: none;
+  transition:
+    transform 0.1s,
+    filter 0.1s;
+}
+.btn:active,
+.cover .btn:active {
+  transform: scale(0.975);
+  filter: brightness(0.96);
+  box-shadow: none;
+}
+.btn.y,
+.cover .btn.main {
+  background: var(--volt);
+  color: #14204a;
+  box-shadow: inset 0 -3px 0 #14204a26;
+}
+.btn.y:active {
+  box-shadow: inset 0 -1px 0 #14204a26;
+}
+.btn.ghost {
+  background: none;
+  border: 1.5px solid var(--line2);
+  font-weight: 700;
+}
+.btn svg.ic {
+  width: 23px;
+  height: 23px;
+}
+.rn-go {
+  min-height: 60px;
+  border-radius: 19px;
+}
+
+/* ---------- barre du haut ---------- */
+.top {
+  border: 0;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+.logo b {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 13px;
+}
+.stat {
+  min-height: 38px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--paper2);
+}
+.stat.avmini {
+  padding: 2px;
+  border-radius: 50%;
+}
+.stat svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- barre du bas ---------- */
+@media (max-width: 760px) {
+  .htabs {
+    padding: 7px 6px calc(5px + env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--paper2);
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  .htabs button,
+  .htabs button.on {
+    gap: 3px;
+    padding: 0;
+    background: none;
+    color: var(--ink2);
+    box-shadow: none;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .htabs button svg {
+    width: 54px;
+    height: 32px;
+    padding: 4px 0;
+    border-radius: 16px;
+  }
+  .htabs button.on {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .htabs button.on svg {
+    background: var(--volt);
+    color: #14204a;
+    stroke-width: 2.3;
+  }
+}
+@media (min-width: 761px) {
+  .htabs {
+    border: 0;
+    border-radius: 20px;
+  }
+  .htabs button {
+    border-radius: 15px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- titres de page ---------- */
+.ht {
+  margin: 18px 0 6px;
+}
+.ht h1 {
+  font-size: 46px;
+  letter-spacing: -0.035em;
+}
+.ht p {
+  margin-top: 7px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.sec {
+  margin: 30px 2px 11px;
+  font-size: 26px;
+  letter-spacing: -0.022em;
+}
+.sec small {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.back {
+  min-height: 46px;
+  margin: 6px 0 0 -4px;
+  color: var(--ink2);
+}
+
+/* ---------- panneaux ---------- */
+.note,
+.cours,
+.card,
+.fold,
+.fig {
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper2);
+}
+.note {
+  padding: 16px 18px;
+}
+.card {
+  padding: 20px 18px;
+}
+.fig {
+  background: color-mix(in srgb, var(--line) 42%, var(--paper2));
+}
+.fold {
+  margin-top: 14px;
+  padding: 4px 18px;
+}
+.fold > summary {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 800;
+}
+table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+th,
+td {
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+  padding: 9px 11px;
+}
+th {
+  background: var(--line);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- listes d'outils : un panneau par famille ---------- */
+.hm .tools:not(.two),
+.doors,
+.fun2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--paper2);
+}
+.hm .tools.two {
+  gap: 10px;
+  margin-top: 10px;
+}
+.hm .tool,
+.door,
+.fun2 .fun {
+  position: relative;
+  gap: 14px;
+  min-height: 76px;
+  padding: 13px 40px 13px 14px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 17.5px;
+  line-height: 1.2;
+}
+.hm .tool + .tool::before,
+.door + .door::before,
+.fun2 .fun + .fun::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 76px;
+  right: 0;
+  height: 1.5px;
+  background: var(--line);
+}
+.hm .tool::after,
+.door::after,
+button.fun::after {
+  content: '';
+  position: absolute;
+  right: 19px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink2);
+  border-width: 2.4px 2.4px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0.55;
+}
+.hm .tool:active,
+.door:active,
+button.fun:active {
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  transform: none;
+}
+.hm .tool > svg.ic,
+.door > span:first-child,
+.fun > svg,
+.fun summary > svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--gc, #1f5fd6) 13%, var(--paper2));
+  color: light-dark(var(--gc, #1f5fd6), color-mix(in srgb, var(--gc, #6d9bff) 55%, #fff));
+}
+.hm .tool span small,
+.door small,
+.fun small {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink2);
+}
+.hm .tools.two .tool {
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 15px;
+  border-radius: 22px;
+  background: var(--paper2);
+}
+.hm .tools.two .tool::before,
+.hm .tools.two .tool::after {
+  display: none;
+}
+/* outils mis en avant : même rangée que les autres, sauf les jeux */
+.hm .tool.lab-t,
+.hm .tool.sos-t2,
+.hm .tool.brain-t,
+.hm .tool.asc-t {
+  background: none;
+  border-color: transparent !important;
+  color: var(--ink);
+}
+.hm .tool.sos-t2 small,
+.hm .tool.lab-t small {
+  color: var(--ink2);
+}
+.hm .tool.run-t,
+.hm .tool.vol-t,
+.hm .tool.cj-t,
+.hm .tool.anim-t,
+.hm .tool.ep-t {
+  margin: 8px 8px 0;
+  min-height: 88px;
+  border: 0 !important;
+  border-radius: 18px;
+}
+.hm .tool.anim-t,
+.hm .tool.ep-t {
+  margin: 8px;
+}
+.hm .tool.run-t::before,
+.hm .tool.vol-t::before,
+.hm .tool.cj-t::before {
+  display: none;
+}
+.hm .tool.run-t::after,
+.hm .tool.vol-t::after,
+.hm .tool.cj-t::after,
+.hm .tool.anim-t::after {
+  border-color: #fff;
+}
+.hm .tool.run-t > svg.ic,
+.hm .tool.vol-t > svg.ic,
+.hm .tool.cj-t > svg.ic,
+.hm .tool.anim-t > svg.ic {
+  background: #ffffff26;
+  color: #ffe14a;
+}
+.hm .tool.cj-t + .tool {
+  margin-top: 8px;
+}
+.hm .tool.cj-t + .tool::before {
+  display: none;
+}
+.hm .tool.ep-t {
+  background: var(--volt);
+  color: #14204a;
+}
+.hm .tool.ep-t small {
+  color: #14204acc;
+}
+.hm .tool.ep-t > svg.ic {
+  background: #14204a;
+  color: var(--volt);
+}
+.hm .tool.ep-t + .tool::before,
+.hm .tool.anim-t + .tool::before {
+  display: none;
+}
+@media (min-width: 761px) {
+  .hm .tools:not(.two),
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hm .tool::before,
+  .door::before {
+    display: none;
+  }
+}
+
+/* ---------- accueil ---------- */
+.hello-c {
+  margin: 14px 0 16px;
+}
+.hc-av {
+  width: 62px;
+  height: 62px;
+  border: 0 !important;
+}
+.hc-t b {
+  font-size: 34px;
+  letter-spacing: -0.03em;
+}
+.hc-t span {
+  font-size: 15.5px;
+}
+.hc-t small {
+  font-size: 14px;
+  font-weight: 600;
+}
+.now-c {
+  position: relative;
+  overflow: hidden;
+  padding: 21px 20px 20px;
+  border: 0;
+  border-radius: 28px;
+}
+.now-c::after {
+  content: '';
+  position: absolute;
+  right: -34px;
+  top: -30px;
+  width: 170px;
+  height: 210px;
+  background: #ffdf5e;
+  clip-path: polygon(56% 0, 8% 56%, 44% 56%, 36% 100%, 92% 38%, 54% 38%);
+  pointer-events: none;
+}
+.now-c > * {
+  position: relative;
+  z-index: 1;
+}
+.now-c h2 {
+  margin: 3px 0 4px;
+  font-size: 37px;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.now-c .btn.main {
+  min-height: 58px;
+  border-radius: 18px;
+  background: #14204a;
+}
+/* la journée : trois modules sur un rail, à enclencher */
+.jour {
+  margin-top: 12px;
+  padding: 17px 14px 14px;
+  border-radius: 28px;
+  background: var(--paper2);
+}
+.jour header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 5px 12px;
+}
+.jour h2 {
+  font-size: 27px;
+}
+.jour header small {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.jr-r {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 17px;
+  background: linear-gradient(transparent 34px, light-dark(#b4bfd4, #4a5679) 34px 40px, light-dark(#cdd6e6, #3c4869) 40px 66px, light-dark(#b4bfd4, #4a5679) 66px 72px, transparent 72px), light-dark(#e3e8f2, #232d4c);
+}
+.jr-r button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding: 13px 4px 12px;
+  border-radius: 11px;
+  background: light-dark(linear-gradient(#ffffff, #f4f6fb), linear-gradient(#46527a, #36416a));
+  background: light-dark(#fbfcff, #3b4770);
+  box-shadow:
+    inset 0 -3px 0 light-dark(#d7deeb, #2a355a),
+    0 1px 3px #14204a2b;
+  text-align: center;
+}
+.jr-r i {
+  position: relative;
+  width: 38px;
+  height: 54px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: light-dark(#c4cde0, #232d4c);
+}
+.jr-r i::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 26px;
+  height: 24px;
+  border-radius: 7px;
+  background: light-dark(#7d89a6, #8d9abf);
+  transition: top 0.18s;
+}
+.jr-r .ok i::after {
+  top: 4px;
+  background: #1f9d57;
+}
+.jr-r b {
+  font-size: 15.5px;
+  line-height: 1.14;
+}
+.jr-r small {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: light-dark(var(--ink2), #c8d1ec);
+}
+.jr-r .ok small {
+  font-weight: 800;
+  color: light-dark(#1d8449, #6fe3a5);
+}
+.find {
+  min-height: 56px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 19px;
+}
+.door > span:first-child {
+  background: var(--dc);
+  color: #fff;
+}
+.door b,
+.fun b {
+  font-size: 17.5px;
+}
+.fun2 {
+  margin-top: 14px;
+}
+details.fun {
+  padding-right: 14px !important;
+}
+details.fun summary {
+  gap: 14px;
+}
+.bk-late {
+  border: 0;
+  border-radius: 19px;
+}
+
+/* ---------- cours ---------- */
+.stages {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.stage,
+.stage[open] {
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: var(--paper2);
+}
+.stage > summary {
+  min-height: 74px;
+}
+.sg-n {
+  border: 0;
+  background: var(--volt);
+  color: #14204a;
+}
+.sg-t b {
+  font-size: 18.5px;
+}
+.bar {
+  height: 10px;
+  border: 0;
+  background: var(--line);
+}
+.stage .grid {
+  gap: 0;
+  padding: 0;
+}
+.mod {
+  min-height: 0;
+  padding: 15px 16px;
+  border: 0;
+  border-top: 1.5px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.mod::before {
+  display: none;
+}
+.mod .badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+}
+.mod h3 {
+  font-size: 22px;
+}
+.mod .meta {
+  font-size: 14px;
+  font-weight: 600;
+}
+.mod .bar {
+  height: 8px;
+  color: var(--c);
+}
+.mhead {
+  padding: 20px;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: none;
+}
+.mhead .bar {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.tabs {
+  gap: 4px;
+  margin: 12px 0;
+  padding: 5px;
+  border-radius: 19px;
+  background: var(--line);
+  scrollbar-width: none;
+}
+.tabs button,
+.tabs button[aria-selected='true'] {
+  flex: 1 0 auto;
+  min-height: 46px;
+  padding: 6px 15px;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.tabs button[aria-selected='true'] {
+  background: var(--paper2);
+  color: var(--ink);
+}
+.cours .key,
+.cours .warn {
+  padding: 13px 16px;
+  border-left-width: 0;
+  border-radius: 16px;
+}
+.cours .fx {
+  border: 0;
+  border-radius: 16px;
+  background: var(--line);
+  font-size: 26px;
+}
+.cours .chant {
+  border: 0;
+  border-radius: 16px;
+}
+
+/* ---------- exercices ---------- */
+.opt {
+  min-height: 60px;
+  border: 1.5px solid var(--line2);
+  border-radius: 17px;
+  background: var(--paper2);
+  font-size: 17px;
+}
+.opt .l {
+  border: 0;
+  border-radius: 10px;
+  background: var(--line);
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+}
+.opt.ok,
+.opt.ko {
+  border-width: 2px;
+}
+.fb {
+  border-radius: 19px;
+}
+.game {
+  border: 0;
+  border-radius: 20px;
+}
+.dx-x {
+  border: 0;
+  background: var(--paper2);
+}
+.toast {
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  border-radius: 17px;
+}
+input:not([type='range'], [type='checkbox'], [type='radio']),
+select,
+textarea {
+  border-radius: 15px;
+}
+
+/* ---------- retouches ---------- */
+.sec small,
+.cr-h small,
+h2 small,
+h3 small {
+  letter-spacing: 0;
+}
+.hm .tool.anim-t {
+  background: #14204a;
+  color: #fff;
+}
+.hm .tool.anim-t small {
+  color: #c9d5f5;
+}
+button.fun {
+  width: 100%;
+}
+/* animations : des rangées claires, un bouton de lecture jaune */
+.an-row {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--paper2);
+}
+.an-l {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+}
+.an-l + .an-l::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 72px;
+  right: 0;
+  height: 1.5px;
+  background: var(--line);
+}
+.an-l small {
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+.hm .tool.run-t,
+.hm .tool.vol-t,
+.hm .tool.cj-t {
+  color: #fff;
+}
+.hm .tool.run-t small,
+.hm .tool.vol-t small,
+.hm .tool.cj-t small {
+  color: #ffffffe0;
+}
+.hm .tools > .run-t:first-child {
+  margin-top: 8px;
+}
+.cab-h {
+  margin: 24px 2px 11px;
+  font-size: 24px;
+}
+.dxh-stats > div,
+.dxh-fams button,
+.cn-m,
+.ec-l button,
+.sos-5 {
+  border-color: transparent;
+}
+
+.hm .tool.cj-t {
+  background: linear-gradient(105deg, #0f3b5c, #0f7f7c 80%);
+}
+@media (min-width: 761px) {
+  .htabs button.on {
+    box-shadow: none;
+  }
+}

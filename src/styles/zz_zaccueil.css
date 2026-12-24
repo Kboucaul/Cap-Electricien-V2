@@ -3,7 +3,7 @@
   margin: 12px 0 16px;
   padding: 12px 10px 10px;
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   border-radius: 14px;
 }
 .fig svg {
@@ -84,7 +84,7 @@
 }
 .hm .tool,
 .cr-l + .cr-h + .tools .tool {
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .hm .tool:active {
   transform: translateY(1px);
@@ -111,7 +111,7 @@
   height: 66px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid var(--ink) !important;
+  border: 1.5px solid var(--bord) !important;
 }
 .hc-av svg,
 .hc-av img {
@@ -127,8 +127,9 @@
 }
 .hc-t b {
   font:
-    400 30px/1.05 'Patrick Hand',
-    cursive;
+    700 30px/1.05 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
 }
 .hc-t small {
   font-size: 13px;
@@ -143,7 +144,7 @@
   border-radius: 18px;
   background: var(--volt);
   color: #1d2b4f;
-  border: 2.5px solid #1d2b4f;
+  border: 1.5px solid transparent;
 }
 .now-c small {
   font-weight: 800;
@@ -164,7 +165,7 @@
   font-size: 18px;
   background: #1d2b4f;
   color: #ffcf1a;
-  border-color: #1d2b4f;
+  border-color: transparent;
   box-shadow: none;
 }
 .now-r {
@@ -187,7 +188,7 @@
   padding: 14px 16px 8px;
   border-radius: 18px;
   background: var(--paper2);
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
 }
 .day-c h2 {
   display: flex;
@@ -253,7 +254,7 @@
   min-height: 52px;
   padding: 0 16px;
   border-radius: 26px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   color: var(--ink2);
   font-weight: 700;
@@ -275,7 +276,7 @@
   gap: 14px;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   color: inherit;
   text-align: left;
@@ -331,7 +332,7 @@
 .fun {
   padding: 12px 14px;
   border-radius: 16px;
-  border: 2px dashed var(--line2);
+  border: 1.5px dashed var(--line2);
   background: var(--paper2);
   color: inherit;
   text-align: left;
@@ -387,7 +388,7 @@ button.fun,
   margin-top: 16px;
   padding: 0 14px;
   border-radius: 16px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
 }
 .fold > summary {
@@ -437,7 +438,7 @@ button.fun,
 }
 .stage {
   border-radius: 18px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
 }
 .stage[open] {
@@ -463,10 +464,11 @@ button.fun,
   border-radius: 50%;
   background: var(--volt);
   color: #1d2b4f;
-  border: 2.5px solid #1d2b4f;
+  border: 1.5px solid transparent;
   font:
-    400 24px/1 'Patrick Hand',
-    cursive;
+    700 24px/1 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
 }
 .sg-t {
   flex: 1;
@@ -507,7 +509,7 @@ button.fun,
 .cr-top {
   padding: 14px 16px;
   border-radius: 16px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
 }
 .cr-top p {
@@ -537,7 +539,7 @@ button.fun,
 .cr-l {
   display: grid;
   border-radius: 16px;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   background: var(--paper2);
   overflow: hidden;
 }
@@ -564,7 +566,7 @@ button.fun,
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 2px solid var(--line2);
+  border: 1.5px solid var(--line2);
   font: 800 14px/1 Nunito;
 }
 .cr-s span {
@@ -586,7 +588,7 @@ button.fun,
 }
 .cr-s.nx i {
   background: var(--volt);
-  border-color: #1d2b4f;
+  border-color: transparent;
   color: #1d2b4f;
 }
 .cr-all,

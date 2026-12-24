@@ -230,3 +230,7 @@ Contenu basé sur le référentiel du CAP Électricien et la NF C 15-100. En cas
 ## Crédits
 
 Musiques composées pour l'app, instruments FluidR3 GM (Frank Wen, licence MIT). Voix de synthèse : Supertonic 3 de Supertone (licence OpenRAIL-M, usage commercial permis), contrôlées par le modèle d'écoute Parakeet TDT 0.6B v3 de NVIDIA (licence CC BY 4.0, non distribué avec l'app). three.js (licence MIT).
+
+## Habillage
+
+`src/styles/zz_zzz_theme.css`, chargé en dernier : couleurs dans `:root` (`style.css`), panneaux clairs sur une plaque, une seule couleur d'action (le jaune). Polices servies par l'app, dossier `fonts/` : Bricolage Grotesque (titres) et Nunito (texte), licence OFL 1.1.
