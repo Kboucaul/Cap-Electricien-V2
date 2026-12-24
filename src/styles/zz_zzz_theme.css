@@ -473,7 +473,15 @@ button.fun:active {
   gap: 6px;
   padding: 10px 8px;
   border-radius: 17px;
-  background: linear-gradient(transparent 34px, light-dark(#b4bfd4, #4a5679) 34px 40px, light-dark(#cdd6e6, #3c4869) 40px 66px, light-dark(#b4bfd4, #4a5679) 66px 72px, transparent 72px), light-dark(#e3e8f2, #232d4c);
+  background:
+    linear-gradient(
+      transparent 34px,
+      light-dark(#b4bfd4, #4a5679) 34px 40px,
+      light-dark(#cdd6e6, #3c4869) 40px 66px,
+      light-dark(#b4bfd4, #4a5679) 66px 72px,
+      transparent 72px
+    ),
+    light-dark(#e3e8f2, #232d4c);
 }
 .jr-r button {
   display: grid;
@@ -779,4 +787,38 @@ button.fun {
   .htabs button.on {
     box-shadow: none;
   }
+}
+/* Ma journée : le cours sur lequel elle fait avancer */
+.jr-c {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  margin: -2px 0 12px;
+  padding: 2px 5px;
+  background: none;
+  text-align: left;
+}
+.jr-c b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.jr-c em {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: #ffcf1a;
+  color: #14204a;
+  font-style: normal;
+  line-height: 28px;
+  text-align: center;
+}
+.jr-c small {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink2);
 }

@@ -132,6 +132,19 @@ const TOOLS = {
     k: 'norme logement cuisine',
     run: () => go(normeHome)
   },
+  't-film': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'play',
+    n: 'Interventions filmées',
+    d: () => {
+      const L = FILMS.filter(f => f.c === 'd'),
+        n = L.filter(f => flS().vu[f.id]).length;
+      return `${L.length} pannes en vidéo, de l’appel du client à la mesure et à la réparation${n ? ` · ${n} vue${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'film vidéo animation dépannage méthode mesure client disjoncte différentiel multimètre',
+    run: () => go(() => filmHome(home, null, 'd'))
+  },
   't-ecole': {
     t: 'prat',
     g: 'Dépanner',
@@ -226,7 +239,7 @@ const TOOLS = {
     g: 'Chaque jour',
     i: 'sun',
     n: 'Ma page du jour',
-    d: '11 exercices choisis selon ce que tu oublies',
+    d: '11 exercices : ton cours du moment, et ce que tu oublies',
     k: 'réviser quotidien',
     run: () => go(daily)
   },
@@ -246,7 +259,15 @@ const TOOLS = {
     },
     c: 'brain-t',
     k: 'cerveau mini-jeux',
-    run: () => go(() => runSeries({ acts: dayPlan(), mode: 'day', title: 'Prise de tension du jour' }, home))
+    run: () => {
+      const [m] = coursActuel();
+      go(() =>
+        runSeries(
+          { acts: dayPlan(), mode: 'day', title: 'Prise de tension du jour', ids: m ? [m.id] : null },
+          home
+        )
+      );
+    }
   },
   xpress: {
     t: 'exo',
@@ -534,42 +555,56 @@ function dayS() {
   if (!S.jour || S.jour.d !== today()) S.jour = { d: today(), page: 0, lu: 0 };
   return S.jour;
 }
+/** Un cours est commencé dès qu'une partie est lue, ou quand on y a déjà fait plusieurs exercices. */
+const coursVu = m => luS(m.id).length > 0 || m.ex.filter(e => S.items[e.id]).length >= 8;
+const coursOuverts = () =>
+  STAGES.flatMap(s => s[1])
+    .filter(id => isPro() || ORDER.slice(0, FREE.modules).includes(id))
+    .map(id => MODS.find(m => m.id === id));
+const coursNum = m => STAGES.flatMap(s => s[1]).indexOf(m.id) + 1;
+/**
+ * Le cours du moment : le plus petit cours commencé et pas encore fini (90 % de maîtrise).
+ * Rien en cours : le premier qui reste à faire. Renvoie [cours, celui d'après].
+ */
+function coursActuel() {
+  const L = coursOuverts().filter(m => modPct(m) < 0.9),
+    c = L.find(coursVu) || L[0],
+    r = L.filter(m => m !== c);
+  return [c, r.find(coursVu) || r[0]];
+}
 /** L'étape suivante du parcours : lire une partie, ou s'entraîner quand la lecture a pris de l'avance. */
 function nextStep() {
-  const open = id => isPro() || ORDER.slice(0, FREE.modules).includes(id);
-  for (const id of STAGES.flatMap(s => s[1])) {
-    if (!open(id)) continue;
-    const m = MODS.find(x => x.id === id),
-      pc = modPct(m);
-    if (pc >= 0.9) continue;
-    const secs = carnetSecs(m),
-      i = secs.findIndex(s => !luS(id).includes(s.h)),
-      lu = luN(m) / secs.length;
-    if (i >= 0 && pc < 0.5 && !(lu > 0.25 && pc < lu * 0.5 - 0.05))
-      return {
-        m,
-        lire: true,
-        t: secs[i].h,
-        s: `${m.t} · partie ${i + 1} sur ${secs.length}`,
-        b: i ? 'Continuer le cours' : 'Commencer le chapitre',
-        go: () => go(() => modView(id, 'cours', secs[i].h))
-      };
+  const [m] = coursActuel();
+  if (!m)
+    return {
+      t: 'Tout le programme est maîtrisé',
+      s: 'Passe un CAP blanc pour vérifier',
+      b: 'Voir l’examen',
+      go: () => {
+        examTab();
+        scrollTo(0, 0);
+      }
+    };
+  const id = m.id,
+    pc = modPct(m),
+    secs = carnetSecs(m),
+    i = secs.findIndex(s => !luS(id).includes(s.h)),
+    lu = luN(m) / secs.length;
+  if (i >= 0 && pc < 0.5 && !(lu > 0.25 && pc < lu * 0.5 - 0.05))
     return {
       m,
-      t: `Entraîne-toi : ${m.t}`,
-      s: `${Math.round(pc * 100)} % maîtrisé, objectif 90 %`,
-      b: 'Lancer 10 exercices',
-      go: () => go(() => startGame(m, 'mix'))
+      lire: true,
+      t: secs[i].h,
+      s: `${m.t} · partie ${i + 1} sur ${secs.length}`,
+      b: i ? 'Continuer le cours' : 'Commencer le chapitre',
+      go: () => go(() => modView(id, 'cours', secs[i].h))
     };
-  }
   return {
-    t: 'Tout le programme est maîtrisé',
-    s: 'Passe un CAP blanc pour vérifier',
-    b: 'Voir l’examen',
-    go: () => {
-      examTab();
-      scrollTo(0, 0);
-    }
+    m,
+    t: `Entraîne-toi : ${m.t}`,
+    s: `${Math.round(pc * 100)} % maîtrisé, objectif 90 %`,
+    b: 'Lancer 10 exercices',
+    go: () => go(() => startGame(m, 'mix'))
   };
 }
 function surprise() {

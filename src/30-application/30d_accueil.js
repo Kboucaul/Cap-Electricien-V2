@@ -104,9 +104,11 @@ function homeAcc() {
     p = totPct(),
     J = dayS(),
     ten = ((S.brainS || {}).days || {})[today()] != null,
+    [CM, CS] = coursActuel(),
+    aLire = CM && luN(CM) < carnetSecs(CM).length,
     todo = [
-      ['page', J.page, 'Page du jour', '5 à 10 min'],
-      ['lire', J.lu, 'Un peu de cours', '2 min'],
+      ['lire', J.lu, aLire ? 'Lire la suite' : 'Fiches du cours', '2 min'],
+      ['page', J.page, 'Exercices', '5 à 10 min'],
       ['ten', ten, 'Prise de tension', '5 min']
     ],
     nd = todo.filter(x => x[1]).length,
@@ -120,7 +122,11 @@ function homeAcc() {
   <button class="hc-t" id="titc" aria-label="Voir mes titres"><b>${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue !'}</b><span>${T.T[1]} ${esc(T.T[2])}</span><span class="ti-bar"><i style="width:${Math.max(3, Math.round(T.p * 100))}%"></i></span><small>${T.N ? `encore ${dNum(T.need)} XP pour devenir ${esc(T.N[2])}` : 'tu es au sommet du métier'} · ${Math.round(p * 100)} % du programme</small></button>
  </section>
  <section class="now-c"><small>${S.xp ? 'À faire maintenant' : 'Commence ici'}</small><h2>${esc(N.t)}</h2><p>${esc(N.s)}</p><button class="btn main" id="nowgo">${ic('play')} ${N.b}</button>${R ? `<button class="now-r" id="resume">ou reprendre : <b>${esc(R.n)}</b></button>` : ''}</section>
- <section class="jour"><header><h2>Ma journée</h2><small>${nd === 3 ? 'tout est enclenché, bravo !' : `${nd} sur 3`}</small></header><div class="jr-r">${todo
+ <section class="jour"><header><h2>Ma journée</h2><small>${nd === 3 ? 'tout est enclenché, bravo !' : `${nd} sur 3`}</small></header>${
+   CM
+     ? `<button class="jr-c" data-m="${CM.id}" style="--c:${CM.col}"><b><em>${coursNum(CM)}</em>${esc(CM.t)}</b><span class="bar"><i style="width:${Math.max(2, Math.round((modPct(CM) / 0.9) * 100))}%"></i></span><small>${Math.round(modPct(CM) * 100)} % maîtrisé, fini à 90 %${CS ? `. Ensuite : ${coursNum(CS)}. ${esc(CS.t)}` : ''}</small></button>`
+     : ''
+ }<div class="jr-r">${todo
    .map(
      ([k, ok, t, d]) =>
        `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
@@ -233,8 +239,16 @@ function homeAccBind(on) {
         if (b.dataset.day === 'page') return go(daily);
         if (b.dataset.day === 'ten') return TOOLS['tb-day'].run();
         // la prochaine partie à lire, même si le parcours conseille des exercices
-        const m = (nextStep().m || MODS[0]).id;
-        go(() => modView(m, 'cours', 'next'));
+        const m = coursActuel()[0] || MODS[0];
+        if (luN(m) < carnetSecs(m).length) return go(() => modView(m.id, 'cours', 'next'));
+        // tout est lu : les fiches mémo du même cours
+        go(() =>
+          flashView(m, () => {
+            dayS().lu++;
+            save();
+            home();
+          })
+        );
       })
   );
   compteBind();

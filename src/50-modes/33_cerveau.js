@@ -425,14 +425,7 @@ function actPairs(ctx, end) {
   });
 }
 function actQuiz(ctx, end) {
-  let pool = ascData()
-    .slice(1500, 8000)
-    .filter(x => x.k === 'qcm' && (!ctx.ids || ctx.ids.includes(x.m.id)));
-  if (pool.length < 10)
-    pool = ascData()
-      .slice(1500, 8000)
-      .filter(x => x.k === 'qcm');
-  runItems(ctx, 'Quiz express', shuf(pool).slice(0, 6), end);
+  runItems(ctx, 'Quiz express', shuf(exPool(['qcm'], ctx.ids)).slice(0, 6), end);
 }
 const actKind = (k, n, title) => (ctx, end) =>
   runItems(ctx, title, shuf(exPool([k], ctx.ids)).slice(0, n), end);

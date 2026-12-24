@@ -1,0 +1,498 @@
+/* Interventions filmées : le lecteur, les scènes et la filmothèque */
+.flm-s {
+  position: relative;
+  aspect-ratio: 360 / 400;
+  max-height: 58vh;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #cbd8e4;
+}
+.flm-s > svg,
+.flm-v {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: Nunito, sans-serif;
+  /* le film garde ses couleurs de jour, même en mode sombre */
+  --bnom: #14204a;
+  --bst: #56607a;
+  --bdot: #9fb0c2;
+  --ko: #c62828;
+}
+.flm .bgear,
+.flm-v .bgear {
+  display: none;
+}
+:root .flm-s .bbox,
+:root .flm-v .bbox {
+  fill: #f4f6fa !important;
+  stroke: #aab2c2 !important;
+}
+.flm-in {
+  animation: flmIn 0.4s ease-out;
+}
+@keyframes flmIn {
+  from {
+    opacity: 0;
+  }
+}
+.flm-s svg.stop * {
+  animation-play-state: paused !important;
+}
+/* les vignettes sont des images fixes */
+.flm-v * {
+  animation: none !important;
+}
+/* barre d'avancement par chapitres */
+.flm-p {
+  display: flex;
+  gap: 3px;
+  margin: 4px 0 0;
+}
+.flm-p button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+}
+.flm-p button.n {
+  margin-left: 7px;
+}
+.flm-p button::after {
+  content: '';
+  position: absolute;
+  inset: 11px 0;
+  border-radius: 4px;
+  background: var(--line2);
+}
+.flm-p i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--c);
+}
+:root[data-theme='dark'] .flm-p i {
+  background: #ffcf1a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .flm-p i {
+    background: #ffcf1a;
+  }
+}
+.flm-ch {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--ink2);
+  font-size: 14px;
+}
+.flm-ch b {
+  color: var(--ink);
+  font-size: 16px;
+}
+.flm .an-x {
+  min-height: 7.2em;
+  font-size: 18.5px;
+  text-wrap: pretty;
+}
+.flm .an-x small {
+  display: block;
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.flm .an-x.cli {
+  font-style: normal;
+}
+.flm .an-x.cli::before {
+  content: '« ';
+}
+.flm .an-x.cli small {
+  margin-bottom: 1px;
+}
+.flm .an-x.cli::before {
+  content: none;
+}
+.flm-d {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: -4px 0 18px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--paper2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.flm-d input {
+  width: 22px;
+  height: 22px;
+  accent-color: #f0a800;
+}
+.flm-q {
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.flm-r {
+  display: grid;
+  gap: 7px;
+}
+.flm-r button {
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    700 16px/1.25 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.flm-r button.ok {
+  background: #1f9d55;
+  color: #fff;
+}
+.flm-r button.ko {
+  background: #d8452e;
+  color: #fff;
+}
+.flm-z {
+  min-height: 44px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font:
+    800 15px Nunito,
+    sans-serif;
+}
+.flm-e {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--volt2, #fff3bf);
+}
+.flm-e p {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+.flm-e b {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.flm-b {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+/* filmothèque */
+.flm-t {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.flm-t button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 16px Nunito,
+    sans-serif;
+}
+.flm-t em {
+  margin-left: 4px;
+  font-style: normal;
+  opacity: 0.6;
+}
+.flm-t button[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--paper2);
+}
+.flm-i {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 360 / 300;
+  border-radius: 15px;
+  background: #cbd8e4;
+}
+.flm-n {
+  position: relative;
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 9px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--volt, #ffcf1a);
+  color: #14204a;
+  text-align: left;
+}
+.flm-n small {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+.flm-n b {
+  font-size: 18px;
+  line-height: 1.18;
+}
+.flm-n > svg {
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  fill: currentColor;
+}
+.flm-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 10px;
+}
+.flm-k {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 7px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.flm-k[hidden] {
+  display: none;
+}
+.flm-k b {
+  margin: 9px 5px 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.flm-k small {
+  margin: 4px 5px 0;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.flm-k.vu .flm-i::after {
+  content: '✓';
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1f9d55;
+  color: #fff;
+  font:
+    900 15px/26px Nunito,
+    sans-serif;
+  text-align: center;
+}
+/* mouvements dans les scènes */
+.flm-lv {
+  transition: transform 0.16s;
+}
+.flm-hl {
+  fill: none;
+  stroke: #ffcf1a;
+  stroke-width: 4;
+  animation: flmHl 0.8s infinite alternate;
+}
+@keyframes flmHl {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.35;
+  }
+}
+.flm-ko {
+  stroke: #e53935;
+  stroke-width: 4;
+  animation: flmHl 0.7s infinite alternate;
+}
+.flm-cl {
+  animation: flmHl 0.8s infinite alternate;
+}
+.flm-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flmPop 0.32s cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+@keyframes flmPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.flm-tombe {
+  animation: flmTombe 0.45s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes flmTombe {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+.flm-dg {
+  animation: flmDg 0.95s ease-in-out infinite;
+}
+@keyframes flmDg {
+  0%,
+  100% {
+    transform: translate(9px, 13px);
+  }
+  45%,
+  60% {
+    transform: translate(0, 0);
+  }
+}
+.flm-van {
+  animation: flmVan 1.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes flmVan {
+  from {
+    transform: translateX(-190px);
+  }
+}
+.flm-pas {
+  animation:
+    flmPas 1.4s linear,
+    flmSaut 0.28s 5 alternate;
+}
+@keyframes flmPas {
+  from {
+    transform: translateX(-46px);
+  }
+}
+@keyframes flmSaut {
+  to {
+    translate: 0 -4px;
+  }
+}
+.flm-pluie path {
+  animation: flmPl 0.5s linear infinite;
+}
+@keyframes flmPl {
+  to {
+    transform: translate(-5px, 22px);
+  }
+}
+.flm-neige path {
+  animation: flmNe 2.6s linear infinite;
+}
+@keyframes flmNe {
+  to {
+    transform: translate(6px, 26px);
+  }
+}
+.flm-pts circle {
+  animation: flmHl2 0.6s infinite alternate;
+}
+.flm-pts circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.flm-pts circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes flmHl2 {
+  to {
+    transform: translateY(-3px);
+  }
+}
+.flm-pj {
+  opacity: 0.82;
+  transition: opacity 0.3s;
+}
+.flm-pj.on {
+  opacity: 1;
+}
+.flm-s svg.parle .pnj.dit .pnj-b {
+  opacity: 0;
+}
+.flm-s svg.parle .pnj.dit .pnj-o {
+  opacity: 1;
+  transform-origin: 80px 98px;
+  animation: pnjo 0.24s infinite alternate;
+}
+.flm-bul {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flmPop 0.3s cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+.flm-bar {
+  stroke-dasharray: 1;
+  animation: flmBar 0.55s 0.5s ease-out backwards;
+}
+@keyframes flmBar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.flm-ecr {
+  animation: flmIn 0.5s backwards;
+}
+.flm-ecl {
+  animation: flmEc 0.3s steps(2) infinite;
+}
+@keyframes flmEc {
+  50% {
+    opacity: 0.35;
+  }
+}
+.flm-fum path {
+  animation: flmFu 1.8s ease-out infinite;
+}
+.flm-fum path + path {
+  animation-delay: 0.7s;
+}
+@keyframes flmFu {
+  from {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+.flm-gou {
+  animation: flmHl2 0.9s infinite alternate;
+}
+.flm-cl2 {
+  animation: flmEc 0.45s steps(2) infinite;
+}
+.flm-dig {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) {
+  .flm-s {
+    width: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flm-s svg *,
+  .flm-in {
+    animation: none !important;
+  }
+}
+
+.an-c .su svg {
+  transform: scaleX(-1);
+}

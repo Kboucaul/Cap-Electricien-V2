@@ -4,32 +4,39 @@
  * Répétition espacée, examen blanc chronométré noté sur 20, cartes recto-verso.
  */
 
+/** 11 exercices : surtout le cours du moment (nouveautés et points faibles), plus deux rappels des cours passés. */
 function daily() {
-  const seen = ALL.filter(e => S.items[e.id]);
-  const weak = shuf(seen.filter(e => S.items[e.id].b < 2 && e.k !== 'cw'))
-    .sort((a, b) => S.items[a.id].b - S.items[b.id].b)
-    .slice(0, 5);
-  const due = shuf(
-    seen.filter(
-      e =>
-        S.items[e.id].b >= 2 &&
-        S.items[e.id].b < 5 &&
-        Date.now() - S.items[e.id].t > [0, 0, 2, 5, 12, 30][S.items[e.id].b] * 864e5 &&
-        e.k !== 'cw'
-    )
-  ).slice(0, 2);
-  const order = PLAN.flatMap(p => p[3]);
-  const curMods = order
-    .map(id => MODS.find(m => m.id === id))
-    .filter(m => modPct(m) < 0.9)
-    .slice(0, 2);
-  const fresh2 = shuf(
-    (curMods.length ? curMods : MODS).flatMap(m => m.ex.filter(e => !S.items[e.id] && e.k !== 'cw'))
-  ).slice(0, 10 - weak.length - due.length - 1);
-  const items = shuf([...weak, ...due, ...fresh2]);
-  items.push(
-    ...genItems(allGens(curMods[0] || MODS[0]).length ? allGens(curMods[0] || MODS[0]) : ['ohm', 'pui'], 1)
-  );
+  const [c, apres] = coursActuel(),
+    m = c || MODS[0],
+    bon = e => e.k !== 'cw',
+    faible = L =>
+      shuf(L.filter(e => S.items[e.id] && S.items[e.id].b < 2 && bon(e))).sort(
+        (a, b) => S.items[a.id].b - S.items[b.id].b
+      ),
+    ici = faible(m.ex).slice(0, 4),
+    autres = ALL.filter(e => e.m !== m),
+    due = shuf(
+      autres.filter(
+        e =>
+          S.items[e.id] &&
+          S.items[e.id].b >= 2 &&
+          S.items[e.id].b < 5 &&
+          Date.now() - S.items[e.id].t > [0, 0, 2, 5, 12, 30][S.items[e.id].b] * 864e5 &&
+          bon(e)
+      )
+    ),
+    // un point faible ailleurs, un rappel : pour ne pas oublier les cours d'avant
+    rappel = [...faible(autres.filter(e => coursNum(e.m) < coursNum(m))).slice(0, 1), ...due].slice(0, 2),
+    N = 10 - ici.length - rappel.length,
+    neuf = shuf(m.ex.filter(e => !S.items[e.id] && bon(e))).slice(0, N),
+    // cours presque épuisé : le reste de ses points faibles, puis le début du cours suivant
+    plus = [
+      ...faible(m.ex).slice(4),
+      ...shuf(apres ? apres.ex.filter(e => !S.items[e.id] && bon(e)) : []),
+      ...shuf(m.ex.filter(bon))
+    ].filter(e => !neuf.includes(e) && !ici.includes(e)),
+    items = shuf([...ici, ...rappel, ...neuf, ...[...new Set(plus)].slice(0, N - neuf.length)]);
+  items.push(...genItems(allGens(m).length ? allGens(m) : ['ohm', 'pui'], 1));
   play(items, {
     onDone: () => {
       dayS().page = 1;
