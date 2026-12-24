@@ -499,7 +499,7 @@ function filmHome(back = home, but = null, onglet = null) {
     `<button class="flm-k${s.vu[f.id] ? ' vu' : ''}" data-f="${f.id}"><span class="flm-i" data-i="${f.id}"></span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`;
   app.innerHTML = `<div class="wrap an flm-h" style="--c:#2457c5;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="ht"><h1>Interventions filmées</h1><p>${q ? 'Tu suis un électricien chez le client : il écoute, il élimine, il mesure, il répare, il contrôle.' : 'Un chantier du début à la fin : préparer, poser, câbler, contrôler, mettre en service.'}</p></header>
- <div class="flm-t" role="tablist"><button role="tab" data-c="d" aria-selected="${q}">Dépannages <em>${FILMS.filter(f => f.c === 'd').length}</em></button><button role="tab" data-c="c" aria-selected="${!q}">Chantiers <em>${FILMS.filter(f => f.c === 'c').length}</em></button></div>
+ ${FILMS.some(f => f.c === 'c') ? `<div class="flm-t" role="tablist"><button role="tab" data-c="d" aria-selected="${q}">Dépannages <em>${FILMS.filter(f => f.c === 'd').length}</em></button><button role="tab" data-c="c" aria-selected="${!q}">Chantiers <em>${FILMS.filter(f => f.c === 'c').length}</em></button></div>` : ''}
  <button class="flm-n" data-f="${nx.id}"><span class="flm-i" data-i="${nx.id}"></span><span class="flm-nt"><small>${n ? (n === A.length ? 'Tout est vu, à revoir' : `${n} sur ${A.length} vus. Le suivant`) : 'Commence par celui-ci'}</small><b>${esc(nx.t)}</b></span>${ic('lire')}</button>
  ${q ? `<div class="cn-search">${ic('search')}<input type="search" id="fq" placeholder="Chercher : chauffe-eau, neutre, moteur…" aria-label="Chercher un film" autocomplete="off"></div>` : ''}
  ${FILM_G.filter(g => g[2] === c)
