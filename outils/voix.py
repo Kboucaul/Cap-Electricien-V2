@@ -73,6 +73,7 @@ def dire(t, epelle=False):
     t = re.sub(r'\d+', lambda m: nombre(m[0]), t)
     t = re.sub(r'\bun (heure|seconde|milliseconde)s?\b', r'une \1', t)
     t = re.sub(r'\bde un\b', "d'un", t)
+    t = re.sub(r'\bsens\b', 'sense', t)  # sinon le s final est avalé
     t = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', t)).strip()
     return re.sub(r'(^|[.!?] )([a-zà-ÿ])', lambda m: m[1] + m[2].upper(), t)
 

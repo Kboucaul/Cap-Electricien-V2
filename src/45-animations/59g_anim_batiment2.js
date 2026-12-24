@@ -1294,7 +1294,11 @@ anim({
         K.courbe(208, 78, 56, 26, u => Math.sin(u * 12.57 * Math.max(0.25, f) - K.ph1), '#8fe0ff', 4);
     } else K.courbe(108, 78, 156, 26, u => Math.sin(u * 34 - K.t * 9), aC.or, 4);
     K.mot(308, 82, K.a, 40);
-    K.txt(Math.round((1500 * f) / 10) * 10 + ' tr/min', 308, 142, { s: 16, c: aC.or });
+    K.txt((f > 0.02 ? '≈ ' : '') + dNum(Math.round((1450 * f) / 10) * 10) + ' tr/min', 302, 142, {
+      s: 15,
+      c: aC.or,
+      max: 112
+    });
     if (e === 4) {
       K.txt('vitesse', 60, 200, { s: 15 });
       K.jauge(100, 200, 200, 0.8, '#8fe0ff', '80 %');

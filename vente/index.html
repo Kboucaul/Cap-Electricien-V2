@@ -84011,7 +84011,7 @@ anim({
   d(K, p) {
     const h = 12 + p.s * 7,
       L = 40 + p.l * 5.2,
-      R = (0.017 * p.l * 2) / p.s,
+      R = (0.017 * p.l * (p.e > 3.5 ? 2 : 1)) / p.s,
       x0 = 180 - L / 2;
     K.box(x0, 92 - h / 2, L, h, { f: '#8a4b2a', r: h / 2 });
     K.box(x0, 92 - h * 0.34, L, h * 0.68, { f: '#d9814a', r: h * 0.34 });
@@ -84027,7 +84027,7 @@ anim({
     K.fl(180, 144, x0 + L, 144, '#8a9ac2', 3);
     K.bul(fr(rd(p.l, 0)) + ' m', 180, 144, { s: 15 });
     K.bul(fr(rd(p.s, 1)) + ' mm²', 180, 40, { s: 15, f: '#e8a878' });
-    K.jauge(50, 186, 260, R / 1.2, aC.ko, 'résistance : ' + fr(rd(R, 2)) + ' Ω');
+    K.jauge(50, 186, 260, R / 1.15, aC.ko, 'résistance : ' + fr(rd(R, 2)) + ' Ω');
     K.al(aG(p.e, 3), () => K.txt('R = ρ × L ÷ S', 180, 232, { s: 26, c: aC.or }));
     K.al(aG(p.e, 4), () =>
       K.txt('aller + retour : ' + fr(rd(p.l * 2, 0)) + ' m de fil', 180, 260, { s: 14 })
@@ -86655,23 +86655,23 @@ anim({
       x: 'Une gaine de 20 millimètres. On y tire trois fils de 2,5 mm² : ils glissent bien.',
       p: { n: 3, e: 1 }
     },
-    { x: 'La règle : les fils n’occupent pas plus d’*un tiers* de la place.', p: { n: 5, e: 2 } },
+    { x: 'La règle : les fils n’occupent pas plus d’*un tiers* de la place.', p: { n: 4, e: 2 } },
     {
       x: 'Trop de fils ? Ça coince au tirage, l’isolant se blesse, et la chaleur ne sort plus.',
-      p: { n: 12, e: 3 }
+      p: { n: 7, e: 3 }
     },
     {
       x: 'Essaie : à partir de combien de fils dépasse-t-on le tiers ?',
       p: { e: 4 },
-      r: { k: 'n', n: 'Fils de 2,5 mm²', a: 1, b: 12 }
+      r: { k: 'n', n: 'Fils de 2,5 mm²', a: 1, b: 7 }
     }
   ],
   d(K, p) {
-    // gaine Ø 20 : intérieur ≈ 15,2 mm ; fil 2,5 mm² isolé ≈ 3,5 mm de diamètre
+    // gaine Ø 20 : intérieur ≈ 14,1 mm ; fil 2,5 mm² isolé ≈ 3,9 mm de diamètre
     const n = Math.round(p.n),
       R = 100,
-      r = (3.5 / 15.2) * R,
-      k = (n * 3.5 * 3.5) / (15.2 * 15.2),
+      r = (3.9 / 14.1) * R,
+      k = (n * 3.9 * 3.9) / (14.1 * 14.1),
       C = ['#8a4b2a', aC.N, aC.T, '#d8332a', '#20222c', '#ff8a1f', '#a86ae0'];
     K.rond(124, 140, R + 16, { f: '#3a5a9a', c: '#6f9ae0', lw: 5 });
     K.rond(124, 140, R, { f: '#0a1230' });
@@ -86680,9 +86680,10 @@ anim({
     for (let q = 0; q < 4; q++)
       for (let c = -3; c <= 3; c++) {
         const px = (c * 2 + (q % 2 ? 0 : 1)) * r,
-          py = 62 - q * r * 1.74;
+          py = 66 - q * r * 1.74;
         if (Math.hypot(px, py) <= R - r + 1) P.push([px, py]);
       }
+    P.sort((a, b) => b[1] - a[1] || Math.abs(a[0]) - Math.abs(b[0]));
     P.slice(0, n).forEach((q, i) => {
       K.rond(124 + q[0], 140 + q[1], r, { f: C[i % 7], c: '#00000060', lw: 1.5 });
       K.rond(124 + q[0], 140 + q[1], r * 0.5, { f: '#e8a060' });
@@ -89268,7 +89269,11 @@ anim({
         K.courbe(208, 78, 56, 26, u => Math.sin(u * 12.57 * Math.max(0.25, f) - K.ph1), '#8fe0ff', 4);
     } else K.courbe(108, 78, 156, 26, u => Math.sin(u * 34 - K.t * 9), aC.or, 4);
     K.mot(308, 82, K.a, 40);
-    K.txt(Math.round((1500 * f) / 10) * 10 + ' tr/min', 308, 142, { s: 16, c: aC.or });
+    K.txt((f > 0.02 ? '≈ ' : '') + dNum(Math.round((1450 * f) / 10) * 10) + ' tr/min', 302, 142, {
+      s: 15,
+      c: aC.or,
+      max: 112
+    });
     if (e === 4) {
       K.txt('vitesse', 60, 200, { s: 15 });
       K.jauge(100, 200, 200, 0.8, '#8fe0ff', '80 %');

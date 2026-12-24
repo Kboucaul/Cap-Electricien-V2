@@ -121,7 +121,7 @@ anim({
   d(K, p) {
     const h = 12 + p.s * 7,
       L = 40 + p.l * 5.2,
-      R = (0.017 * p.l * 2) / p.s,
+      R = (0.017 * p.l * (p.e > 3.5 ? 2 : 1)) / p.s,
       x0 = 180 - L / 2;
     K.box(x0, 92 - h / 2, L, h, { f: '#8a4b2a', r: h / 2 });
     K.box(x0, 92 - h * 0.34, L, h * 0.68, { f: '#d9814a', r: h * 0.34 });
@@ -137,7 +137,7 @@ anim({
     K.fl(180, 144, x0 + L, 144, '#8a9ac2', 3);
     K.bul(fr(rd(p.l, 0)) + ' m', 180, 144, { s: 15 });
     K.bul(fr(rd(p.s, 1)) + ' mm²', 180, 40, { s: 15, f: '#e8a878' });
-    K.jauge(50, 186, 260, R / 1.2, aC.ko, 'résistance : ' + fr(rd(R, 2)) + ' Ω');
+    K.jauge(50, 186, 260, R / 1.15, aC.ko, 'résistance : ' + fr(rd(R, 2)) + ' Ω');
     K.al(aG(p.e, 3), () => K.txt('R = ρ × L ÷ S', 180, 232, { s: 26, c: aC.or }));
     K.al(aG(p.e, 4), () =>
       K.txt('aller + retour : ' + fr(rd(p.l * 2, 0)) + ' m de fil', 180, 260, { s: 14 })

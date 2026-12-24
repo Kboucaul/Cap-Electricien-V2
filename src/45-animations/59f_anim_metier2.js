@@ -894,23 +894,23 @@ anim({
       x: 'Une gaine de 20 millimètres. On y tire trois fils de 2,5 mm² : ils glissent bien.',
       p: { n: 3, e: 1 }
     },
-    { x: 'La règle : les fils n’occupent pas plus d’*un tiers* de la place.', p: { n: 5, e: 2 } },
+    { x: 'La règle : les fils n’occupent pas plus d’*un tiers* de la place.', p: { n: 4, e: 2 } },
     {
       x: 'Trop de fils ? Ça coince au tirage, l’isolant se blesse, et la chaleur ne sort plus.',
-      p: { n: 12, e: 3 }
+      p: { n: 7, e: 3 }
     },
     {
       x: 'Essaie : à partir de combien de fils dépasse-t-on le tiers ?',
       p: { e: 4 },
-      r: { k: 'n', n: 'Fils de 2,5 mm²', a: 1, b: 12 }
+      r: { k: 'n', n: 'Fils de 2,5 mm²', a: 1, b: 7 }
     }
   ],
   d(K, p) {
-    // gaine Ø 20 : intérieur ≈ 15,2 mm ; fil 2,5 mm² isolé ≈ 3,5 mm de diamètre
+    // gaine Ø 20 : intérieur ≈ 14,1 mm ; fil 2,5 mm² isolé ≈ 3,9 mm de diamètre
     const n = Math.round(p.n),
       R = 100,
-      r = (3.5 / 15.2) * R,
-      k = (n * 3.5 * 3.5) / (15.2 * 15.2),
+      r = (3.9 / 14.1) * R,
+      k = (n * 3.9 * 3.9) / (14.1 * 14.1),
       C = ['#8a4b2a', aC.N, aC.T, '#d8332a', '#20222c', '#ff8a1f', '#a86ae0'];
     K.rond(124, 140, R + 16, { f: '#3a5a9a', c: '#6f9ae0', lw: 5 });
     K.rond(124, 140, R, { f: '#0a1230' });
@@ -919,9 +919,10 @@ anim({
     for (let q = 0; q < 4; q++)
       for (let c = -3; c <= 3; c++) {
         const px = (c * 2 + (q % 2 ? 0 : 1)) * r,
-          py = 62 - q * r * 1.74;
+          py = 66 - q * r * 1.74;
         if (Math.hypot(px, py) <= R - r + 1) P.push([px, py]);
       }
+    P.sort((a, b) => b[1] - a[1] || Math.abs(a[0]) - Math.abs(b[0]));
     P.slice(0, n).forEach((q, i) => {
       K.rond(124 + q[0], 140 + q[1], r, { f: C[i % 7], c: '#00000060', lw: 1.5 });
       K.rond(124 + q[0], 140 + q[1], r * 0.5, { f: '#e8a060' });
