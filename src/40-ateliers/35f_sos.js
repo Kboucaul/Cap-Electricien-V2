@@ -643,6 +643,7 @@ function sosHome(back = home) {
    )
    .join('')}</div>
  <button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ ${sosRv().length ? `<button class="sos-ec" id="rv">${ic('redo')}<span><b>À retravailler</b><small>${sosRvTx()}</small></span></button>` : ''}
  <ol class="sos-5">${CHEF_ET.map((n, i) => `<li><i>${i + 1}</i><b>${n}</b><small>${['le client', 'le tableau, l’odeur', 'un circuit, un appareil', 'pour prouver', 'et réparer'][i]}</small></li>`).join('')}</ol>
  <div class="dxh-stats"><div><b>${dNum(s.eur)} €</b><small>gagnés</small></div><div><b>${s.ok}</b><small>pannes trouvées</small></div><div><b>${s.n ? fr(rd(s.som / s.n, 1)) : '–'}</b><small>avis sur 5</small></div><div><b>${vus}/${FAULTS.length}</b><small>pannes connues</small></div></div>
  ${nx ? `<p class="muted">Encore ${dNum(nx[0] - s.eur)} € pour devenir ${nx[1].toLowerCase()}.</p>` : ''}
@@ -650,12 +651,15 @@ function sosHome(back = home) {
    const L = FAULTS.filter(x => x.fam === f);
    return `<button data-f="${esc(f)}"><b>${esc(f)}</b><small>${L.filter(x => s.best[x.k]).length} / ${L.length} trouvées</small></button>`;
  }).join('')}</div>
+ <button class="sos-ec" id="ai">${ic('eye')}<span><b>Comment ça marche ?</b><small>Le tableau, la maison, les appareils de mesure, en cinq images</small></span></button>
  <button class="sos-ec" id="ec">${ic('book')}<span><b>École du dépannage</b><small>La méthode, étape par étape, avec des exercices</small></span></button>
  <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? `${esc(f.name)}<small>${esc(CHEF_SIG[f.k])}</small>` : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details></div>`;
   $('#bk').onclick = () => go(back);
   const part = f => go(() => sosRun(sosNew(f), () => sosHome(back)));
   $('#go').onclick = () => part(null);
+  if ($('#rv')) $('#rv').onclick = () => go(() => sosReprend(() => sosHome(back)));
   $('#ec').onclick = () => go(() => ecoleHome(() => sosHome(back)));
+  $('#ai').onclick = () => sosAide();
   $$('[data-ai]').forEach(
     b =>
       (b.onclick = () => {
@@ -670,6 +674,14 @@ function sosHome(back = home) {
 function sosNew(fam) {
   const s = sosS();
   let st;
+  // de temps en temps, une panne ratée revient
+  const R = sosRv().filter(k => !(s.der || []).slice(0, 2).includes(k));
+  if (!fam && R.length && Math.random() < 0.4) {
+    st = newSim({ k: pick(R) });
+    s.der = [st.F.k, ...(s.der || [])].slice(0, 9);
+    st.gr = ri(0, 97);
+    return st;
+  }
   for (let i = 0; i < 12; i++) {
     st = newSim({ fam });
     if (!(s.der || []).includes(st.F.k)) break;
@@ -700,17 +712,21 @@ function sosRun(st, back) {
     sens = '', // ce que la dernière action veut dire
     montre = null, // ce que le chef montre du doigt { o, a, q }
     aide = guide, // la carte du chef est ouverte
-    ouvert = null; // objet dont le panneau est ouvert
+    ouvert = null, // objet dont le panneau est ouvert
+    outil = 'main', // ce qu'on a en main dans la caisse à outils
+    MV = null, // la vue de mesure ouverte { o, L, i, res }
+    MES = null; // que faire du résultat de la mesure en cours
   const loc = F.where(H, t);
   chat.push(['c', F.call(H, t)]);
   logS(st, `Le client : « ${F.call(H, t)} »`, 'ask');
   st.n = 0;
   lus = st.log.length;
 
-  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
+  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="cj-ib" id="sai" aria-label="Comment ça marche">?</button><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
  <section class="sos-gd" id="sgd"></section>
  <main id="sm"></main>
  <div class="sos-ev" id="sev" hidden></div>
+ <div class="sos-ou" id="sou" role="toolbar" aria-label="Caisse à outils"></div>
  <nav class="sos-n">${[
    ['cli', 'user', 'Client'],
    ['tab', 'tab', 'Tableau'],
@@ -718,7 +734,9 @@ function sosRun(st, back) {
    ['car', 'book', 'Carnet']
  ]
    .map(([k, i, n]) => `<button data-t="${k}">${ic(i)}<span>${n}</span></button>`)
-   .join('')}</nav><div class="sos-sh" id="ssh" hidden><div id="ssi"></div></div></div>`;
+   .join(
+     ''
+   )}</nav><div class="sos-sh" id="ssh" hidden><div id="ssi"></div></div><div class="sos-ms" id="sms" hidden></div></div>`;
   const E = id => document.getElementById(id);
 
   // ---------- actions : le résultat s'affiche là où l'on est ----------
@@ -736,6 +754,11 @@ function sosRun(st, back) {
         evenement(msgs);
       } else fxSound('tick');
       dessine();
+      if (MES) {
+        const f = MES;
+        MES = null;
+        return f(L);
+      }
       if (ouvert) panneau(ouvert, L);
       else if (L.length)
         evenement(
@@ -851,6 +874,7 @@ function sosRun(st, back) {
       `${H.lab} · ${st.night ? '22 h 45' : '10 h'}${st.rain ? ' · il pleut' : ''}${st.consAll ? ' · tout est consigné' : ''}`;
     document.querySelectorAll('.sos-n button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     chef();
+    caisse();
     ({ cli: client, tab: tableau, mai: maison, car: carnet })[tab]();
   };
   const recu = (cle, txt, r) => {
@@ -1040,9 +1064,144 @@ function sosRun(st, back) {
   };
   const lie = m =>
     m.querySelectorAll('[data-o]').forEach(b => {
-      b.onclick = () => objet(b.dataset.o);
+      const o = b.dataset.o,
+        libre = ['nuit', 'sens', 'ouvre'].includes(o),
+        // un appareil de mesure en main : les endroits possibles s'entourent
+        cib = outil !== 'main' && !libre && sosMes(st, outil, o).length;
+      if (cib) b.classList.add('cib');
+      else if (outil !== 'main' && !libre) b.classList.add('hcib');
+      b.onclick = () => {
+        if (outil === 'main' || libre) return objet(o);
+        if (cib) return mesure(o, sosMes(st, outil, o));
+        fxSound('ko');
+        const z = SOS_OUT.find(q => q[0] === outil);
+        evenement([`${z[1]} : pas ici. ${z[3]}`], true);
+      };
       if (montre && montre.o === b.dataset.o) b.classList.add('montre');
     });
+
+  // ---------- la caisse à outils ----------
+  const caisse = () => {
+    const h = E('sou'),
+      vis = tab === 'tab' || tab === 'mai';
+    h.hidden = !vis;
+    if (!vis) return;
+    h.innerHTML = `${outil === 'main' ? '' : `<p>${esc(SOS_OUT.find(q => q[0] === outil)[3])}</p>`}<div>${SOS_OUT.map(([k, n, c]) => `<button data-u="${k}" class="${k === outil ? 'on' : ''}" aria-pressed="${k === outil}" style="--q:${c}"><i>${k === 'main' ? ic('hand') : '<u></u>'}</i>${n}</button>`).join('')}</div>`;
+    h.querySelectorAll('[data-u]').forEach(
+      b =>
+        (b.onclick = () => {
+          outil = b.dataset.u;
+          montre = null;
+          fxSound('tick');
+          caisse();
+          (tab === 'tab' ? tableau : maison)();
+        })
+    );
+    const on = h.querySelector('.on');
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  /** La vue de mesure : le gros plan, où poser les pointes, la valeur et ce qu'elle veut dire. */
+  const mesure = (o, L, i) => {
+    ouvert = null;
+    E('ssh').hidden = true;
+    E('sev').hidden = true;
+    MV = { o, L, i: null, res: {} };
+    voir();
+    if (i != null) poser(i);
+  };
+  const nomO = o => {
+    const [ty, a, b] = o.split(':');
+    return ty === 'p'
+      ? circ(H, a).pts[+b].n
+      : ty === 'a'
+        ? H.apps[a].n
+        : ty === 'l'
+          ? H.lamps.find(q => q.key === a).n
+          : ty === 'c'
+            ? `${a}, ${circ(H, a).n}`
+            : ty === 'cj'
+              ? 'Contacteur jour-nuit'
+              : `Différentiel ${a}`;
+  };
+  const voir = (av, blo) => {
+    const h = E('sms'),
+      { o, L, i, val } = MV,
+      m = L[i == null ? 0 : i],
+      cid = m.h || (/^(p|c):/.test(o) ? o.split(':')[1] : null),
+      p = aide ? chefPas(st, K) : null;
+    h.hidden = false;
+    h.innerHTML = `<header><button class="cj-ib" id="msx" aria-label="Fermer">${ic('x')}</button><div><b>${esc(nomO(o))}</b><small>${esc(FL_AP[m.t][1])}${cid ? (st.consAll || st.cons[cid] ? ', circuit consigné' : powered(st, circ(H, cid)) ? ', sous tension' : ', disjoncteur baissé') : ''}</small></div></header>
+ <main><div class="sos-am">${sosVueM(m, i == null ? null : val)}</div>
+ ${
+   blo
+     ? `<div class="ms-r"><b>Hors tension d’abord</b><p>${esc(blo)}</p><button class="btn y" id="msb">Le faire, puis mesurer</button></div>`
+     : i != null && val
+       ? `<div class="ms-r ok"><b>${esc(val[0])} ${esc(val[1])}</b><p>${boTx(val[2])}</p>${aide && sens && sens !== val[2] ? `<p class="ms-c">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}</div>`
+       : `<div class="ms-r"><b>Où poser ${m.p.length > 1 ? 'les pointes' : 'l’appareil'} ?</b><p>Choisis ci-dessous.</p></div>`
+ }
+ <div class="ms-b">${L.map((z, k) => `<button data-i="${k}" class="${k === i ? 'on' : ''}"><b>${esc(z.n)}</b>${MV.res[k] ? `<em>${esc(MV.res[k][0])} ${esc(MV.res[k][1])}</em>` : ''}</button>`).join('')}</div>
+ <div class="ms-f">${p && i != null && val ? `<button class="btn y" id="mss">${p.fin ? 'Conclure' : 'Étape suivante'}</button>` : ''}<button class="btn" id="msf">Ranger l’appareil</button></div></main>`;
+    const sort = () => {
+      h.hidden = true;
+      MV = null;
+      outil = 'main';
+      dessine();
+    };
+    E('msx').onclick = () => {
+      h.hidden = true;
+      MV = null;
+      dessine();
+    };
+    E('msf').onclick = sort;
+    if (E('mss'))
+      E('mss').onclick = () => {
+        sort();
+        vaVoir(p);
+      };
+    if (E('msb')) E('msb').onclick = av;
+    h.querySelectorAll('[data-i]').forEach(b => (b.onclick = () => poser(+b.dataset.i)));
+  };
+  const poser = i => {
+    const m = MV.L[i];
+    MV.i = i;
+    MV.val = MV.res[i] || null;
+    // deux valeurs de la même mesure : déjà lue
+    if (MV.val) return voir();
+    const faire = () => {
+      MES = L => {
+        const t = L.map(l => l.m).join(' ') || (st.log[0] || {}).m || '',
+          v = sosLit(m, t, st);
+        MV.L.forEach((z, k) => z.x === m.x && z.v === m.v && (MV.res[k] = sosLit(z, t, st)));
+        MV.val = v;
+        voir();
+      };
+      agir(m.k, m.x, m.v);
+    };
+    if (m.h && !(st.consAll || st.cons[m.h])) {
+      const br = m.x === 'iso' ? surC(m.h) : [];
+      return voir(
+        () => {
+          if (br.length) ((MES = () => {}), agir('libre', 'deb', null, toutDeb(m.h).f));
+          MES = () => {};
+          agir('doA', 'con:' + m.h);
+          faire();
+        },
+        `Je coupe ${m.h}, je pose un cadenas et je vérifie au VAT.${br.length ? ' Je débranche aussi les appareils : les 500 V de l’essai les abîmeraient.' : ''}`
+      );
+    }
+    if (m.x === 'iso' && surC(m.h).length)
+      return voir(() => {
+        MES = () => {};
+        agir('libre', 'deb', null, toutDeb(m.h).f);
+        faire();
+      }, 'Des appareils sont encore branchés : les 500 V de l’essai les abîmeraient. Je les débranche.');
+    if (m.deb) {
+      MES = () => {};
+      agir('doX', 'plug:' + m.deb);
+      m.deb = null;
+    }
+    faire();
+  };
 
   // ---------- le panneau d'un objet : tout ce qu'on peut faire avec ----------
   const objet = o => {
@@ -1334,7 +1493,13 @@ function sosRun(st, back) {
     box.querySelectorAll('[data-k]').forEach(
       b =>
         (b.onclick = () => {
-          const x = act[+b.dataset.k];
+          const x = act[+b.dataset.k],
+            z = (x.k === 'doM' || /^iso:/.test(x.x)) && sosOutil(st, o, x.x, x.v);
+          // une mesure : on passe à la vue avec l'appareil et ses pointes
+          if (z) {
+            outil = z[0];
+            return mesure(o, sosMes(st, z[0], o), z[1]);
+          }
           if (x.h && !(st.consAll || st.cons[x.h])) return consigne(x, o);
           if (x.x === 'iso' && surC(x.h).length) return consigne(x, o, true);
           agir(x.k, x.x, x.v, x.f);
@@ -1388,9 +1553,14 @@ function sosRun(st, back) {
  <details class="fold"><summary>Voir toutes les autres pannes</summary>${FAM_ORDER.map(f => {
    const Q = FAULTS.filter(x => x.fam === f && !S1.includes(x));
    return Q.length ? `<h4>${esc(f)}</h4><div class="sos-cau">${Q.map(bt).join('')}</div>` : '';
- }).join('')}</details>`;
+ }).join('')}</details><button class="btn sos-lg" id="slg">Je bloque : voir la solution</button>`;
     box.scrollTop = 0;
     E('sfx').onclick = ferme;
+    E('slg').onclick = () => {
+      box.innerHTML = `<header><div><h3>Voir la solution ?</h3><p>La visite s’arrête là. Cette panne reviendra dans tes missions, chez un autre client.</p></div></header><button class="btn y" id="sc1">Continuer à chercher</button><button class="btn" id="sc2">Voir la solution</button>`;
+      E('sc1').onclick = trouve;
+      E('sc2').onclick = () => ((st.aban = 1), repare());
+    };
     box
       .querySelectorAll('[data-c]')
       .forEach(b => (b.onclick = () => ou(FAULTS.find(x => x.k === b.dataset.c))));
@@ -1436,7 +1606,7 @@ function sosRun(st, back) {
   };
   const repare = () => {
     const box = E('ssi');
-    if (st.aban) return questions(false, null);
+    if (st.aban) return bilan(false, 0, 0);
     fxSound('ok');
     const L = shuf([
       F.fix,
@@ -1462,49 +1632,11 @@ function sosRun(st, back) {
         })
     );
   };
-  /** « Pourquoi ? » : le client et le chef posent trois questions sur ce type de panne. */
-  const questions = ok => {
-    const MO = {
-        'Panne générale': ['reseau', 'tableau', 'puissance'],
-        Différentiel: ['protections', 'securite', 'depannage'],
-        Disjoncteur: ['protections', 'cables', 'depannage'],
-        Prises: ['depannage', 'mesures', 'protections', 'logement'],
-        Éclairage: ['eclairage', 'schemas', 'depannage'],
-        'Chauffe-eau et cuisson': ['tableau', 'depannage', 'puissance']
-      }[F.fam],
-      cle = tokz(F.name + ' ' + F.clue + ' ' + F.fix),
-      pool = MODS.filter(m => MO.includes(m.id) && (isPro() || ORDER.slice(0, FREE.modules).includes(m.id)))
-        .flatMap(m => m.ex)
-        .filter(e => ['qcm', 'vf'].includes(e.k)),
-      L = shuf(pool)
-        .map(e => [
-          tokz(e.t + ' ' + (e.x || '')).filter(w => cle.includes(w)).length + Math.random() * 1.5,
-          e
-        ])
-        .sort((a, b) => b[0] - a[0])
-        .slice(0, 3)
-        .map(x => x[1]);
-    let i = 0,
-      bon = 0;
-    const box = E('ssi'),
-      QU = [`${H.client} te demande`, 'Le chef, au téléphone', 'Dernière question'];
-    const pas = () => {
-      if (i >= L.length) return bilan(ok, bon, L.length);
-      const it = L[i];
-      box.innerHTML = `<header><div><h3>${QU[i]}</h3><p>Question ${i + 1} sur ${L.length}, sur le même sujet.</p></div></header><div id="sqx"></div><div id="sqf"></div>`;
-      box.scrollTop = 0;
-      R[it.k](it, E('sqx'), r => {
-        rec(it, r);
-        if (r) bon++;
-        fxSound(r ? 'ok' : 'ko');
-        E('sqf').innerHTML =
-          `<div class="fb ${r ? 'ok' : 'ko'}">${explainHTML(it, r, '')}</div><button class="btn y" id="sc1">${i + 1 < L.length ? 'Suite' : 'Voir la facture'}</button>`;
-        E('sc1').onclick = () => (i++, pas());
-        E('sc1').scrollIntoView({ block: 'nearest' });
-      });
-    };
-    pas();
-  };
+  /** Avant de partir : le client et le chef parlent de cette panne-là (35i). */
+  const questions = ok =>
+    sosDiscute({ client: H.client, L: sosQs(F.k), fini: 'Voir la facture' }, (bon, tot) =>
+      bilan(ok, bon, tot)
+    );
   const bilan = (ok, bon, tot) => {
     const saf = [...new Set(st.safety)],
       et = !ok
@@ -1538,6 +1670,11 @@ function sosRun(st, back) {
     prNote('secu', saf.length ? Math.max(0, 0.5 - saf.length * 0.2) : 1, 0.6);
     saf.forEach(x => prFaute('secu', { p: 'Dépannage', q: `Chez ${H.client} : ${F.name || F.k}`, x }));
     s.best[F.k] = Math.max(s.best[F.k] || 0, et);
+    // une solution demandée : la panne reviendra. Trouvée : elle sort de la liste
+    const rv = s.rv || (s.rv = {}),
+      revue = ok && rv[F.k];
+    if (ok) delete rv[F.k];
+    else rv[F.k] = (rv[F.k] || 0) + 1;
     bump(ok, 15 + et * 10 + bon * 4);
     save();
     const avis = !ok
@@ -1547,7 +1684,8 @@ function sosRun(st, back) {
         : note >= 3.6
           ? 'Panne réparée, bon contact. Merci !'
           : 'Il a fini par trouver, après quelques fausses pistes.';
-    app.innerHTML = `<div class="wrap sos-fin"><div class="sos-fa2"><small>Facture n° ${new Date().getFullYear()}-${String(s.n).padStart(4, '0')}</small><h2>${ok ? 'Panne réparée' : 'Panne non trouvée'}</h2>${ok ? `<div class="dx-st">${starsH(et)}</div>` : ''}<p>${esc(F.name)}<br><b>${esc(loc)}</b></p><dl><dt>Intervention</dt><dd>${base} €</dd><dt>Bonnes explications (${bon} sur ${tot})</dt><dd>${prime} €</dd><dt>Total</dt><dd><b id="seu">${tot2} €</b></dd></dl><blockquote>${'★'.repeat(Math.round(note))}${'☆'.repeat(5 - Math.round(note))} ${esc(avis)}<cite>${esc(H.client)}</cite></blockquote></div>
+    if (!ok) return solution(saf);
+    app.innerHTML = `<div class="wrap sos-fin"><div class="sos-fa2"><small>Facture n° ${new Date().getFullYear()}-${String(s.n).padStart(4, '0')}</small><h2>Panne réparée</h2><div class="dx-st">${starsH(et)}</div><p>${esc(F.name)}<br><b>${esc(loc)}</b></p><dl><dt>Intervention</dt><dd>${base} €</dd><dt>Bonnes explications (${bon} sur ${tot})</dt><dd>${prime} €</dd><dt>Total</dt><dd><b id="seu">${tot2} €</b></dd></dl><blockquote>${'★'.repeat(Math.round(note))}${'☆'.repeat(5 - Math.round(note))} ${esc(avis)}<cite>${esc(H.client)}</cite></blockquote></div>
  ${saf.length ? `<div class="fb ko"><b>Côté sécurité</b><ul class="chk ex">${saf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
  <h3 class="sec">Ce qui se passait</h3><div class="note"><p style="margin:0 0 8px">${esc(F.clue)}</p><p style="margin:0"><b>La réparation :</b> ${esc(F.fix)}.</p></div>
  <h3 class="sec">Le chemin le plus court</h3><ol class="note sos-ch">${F.expert(H, t)
@@ -1555,20 +1693,49 @@ function sosRun(st, back) {
    .join(
      ''
    )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}${FILM_DE[F.k] ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
- ${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.<button class="btn" id="b3">Une panne du même genre, seul</button></p>` : ''}
- <div class="acts"><button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button></div></div>`;
+ ${revue ? '<p class="note"><b>Celle-là, tu l’avais ratée.</b> Tu viens de la trouver : elle sort de ta liste.</p>' : ''}${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.${st.jeu ? '' : '<button class="btn" id="b3">Une panne du même genre, seul</button>'}</p>` : ''}
+ <div class="acts">${st.jeu ? '<button class="btn y" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button>'}</div></div>`;
     scrollTo(0, 0);
     const r1 = sosRang(s.eur)[1];
     if (ok) setTimeout(() => (fxConfetti(E('seu'), et === 3 ? 70 : 40), fxSound('win')), 250);
     if (r1 !== r0) toast(`Promotion : ${r1} !`);
     E('b2').onclick = () => go(back);
-    E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b1')) E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
     if (E('b3'))
       E('b3').onclick = () => {
         s.aide = 0;
         save();
         go(() => sosRun(sosNew(F.fam), back));
       };
+  };
+
+  /** On a demandé la solution : elle s'affiche, entière. Les questions viennent après, si on veut. */
+  const solution = saf => {
+    app.innerHTML = `<div class="wrap sos-fin"><header class="sos-sol"><small>Chez ${esc(H.client)}</small><h2>La solution</h2><p><b>${esc(F.name)}</b>${esc(loc)}</p></header>
+ <h3 class="sec">Ce qui se passait</h3><p class="note">${esc(F.clue)}</p>
+ <h3 class="sec">Comment la trouver</h3><ol class="note sos-ch">${F.expert(H, t)
+   .map(x => `<li>${esc(x)}</li>`)
+   .join('')}</ol>
+ <h3 class="sec">Ce qui la trahit</h3><p class="note">${esc(CHEF_SIG[F.k].charAt(0).toUpperCase() + CHEF_SIG[F.k].slice(1))}.</p>
+ <h3 class="sec">La réparation</h3><p class="note">${esc(F.fix)}.</p>
+ ${saf.length ? `<div class="fb ko"><b>Côté sécurité</b><ul class="chk ex">${saf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+ ${FILM_DE[F.k] && isPro() ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
+ <section class="prf-n"><small>Elle reviendra dans tes missions</small><b>À toi de la trouver</b><p>Un autre client aura cette panne, un de ces jours. Trouve-la, et elle sort de ta liste.</p><button class="btn y" id="b5">Vérifier que j’ai compris</button>${st.jeu ? '' : '<button class="btn" id="b6">La retenter tout de suite</button>'}</section>
+ <div class="acts">${st.jeu ? '<button class="btn" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn" id="b1">Client suivant</button>'}</div></div>`;
+    scrollTo(0, 0);
+    E('b2').onclick = () => go(back);
+    if (E('b1')) E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b6')) E('b6').onclick = () => go(() => sosReprend(back, F.k));
+    E('b5').onclick = () =>
+      go(() =>
+        sosDiscute(
+          { client: H.client, L: sosQs(F.k), t: 'Tu as compris ?', fini: 'Revoir la solution' },
+          () => {
+            save();
+            go(() => solution(saf));
+          }
+        )
+      );
   };
 
   E('quit').onclick = () => {
@@ -1581,6 +1748,8 @@ function sosRun(st, back) {
     E('sc2').onclick = () => go(back);
   };
   E('sdg').onclick = trouve;
+  E('sai').onclick = () => sosAide();
+  if (!s.vuA) sosAide();
   document
     .querySelectorAll('.sos-n button')
     .forEach(b => (b.onclick = () => ((tab = b.dataset.t), (sens = ''), ferme(), dessine())));

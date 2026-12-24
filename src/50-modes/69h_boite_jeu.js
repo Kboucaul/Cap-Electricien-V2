@@ -164,6 +164,19 @@ function boDispo() {
 function boOffres() {
   const s = boS(),
     vise = s.ch === 0 ? 3 : Math.min(7, 4 + Math.floor(Math.max(0, boNote() - 3.5) * 2) + (s.ch > 1 ? 1 : 0));
+  // une panne dont on a demandé la solution revient, chez un autre client
+  const R = sosRv().filter(p => !s.ap.some(a => a.p === p));
+  if (R.length && s.t >= (s.rvT || 0) && !s.ap.some(a => a.rv)) {
+    s.rvT = s.t + ri(12, 24);
+    s.ap.unshift({
+      id: s.id++,
+      k: 'dep',
+      rv: 1,
+      cl: pick(boClis.filter(c => !s.ap.some(a => a.cl === c))),
+      p: pick(R),
+      lim: s.t + ri(8, 14)
+    });
+  }
   let g = 0;
   while (s.ap.length < vise && g++ < 30) {
     const nd = s.ap.filter(a => a.k === 'dep').length,
@@ -293,7 +306,7 @@ function boOJour(h, O, fait) {
     carte = a => {
       const J = a.k === 'ch' ? BO_CH[a.ty] : null,
         presse = a.lim - s.t <= 1;
-      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
+      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}${a.rv ? ', à retravailler' : ''}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
     };
   h.innerHTML = `${
     pret
@@ -377,6 +390,7 @@ function boPrend(a) {
     s.der = [a.p, ...(s.der || [])].slice(0, 14);
     const et = r.ok ? Math.max(1, Math.min(5, r.note)) : 1.8;
     s.st.dep += r.ok ? 1 : 0;
+    if (r.aban) s.rvT = s.t + ri(6, 12);
     s.st.ok += r.ok ? 1 : 0;
     boXp({ dep: r.ok ? 14 + et * 3 : 5, ctl: 4, cli: 4 });
     if (!s.ch) {
@@ -393,9 +407,14 @@ function boPrend(a) {
                 'Trouvé, prouvé, réparé. C’est comme ça qu’on fait.',
                 'Joli. J’en connais qui auraient changé la moitié du tableau.'
               ])
-            : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
+            : r.aban
+              ? 'Tu as demandé la solution. C’est fait pour ça.'
+              : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
           x: [
             `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`,
+            ...(r.aban
+              ? ['Je te remettrai *une panne du même genre* cette semaine. Cette fois, tu la trouveras.']
+              : []),
             ...(r.saf && r.saf.length
               ? [`*Par contre, on parle sécurité.* ${r.saf[0]} C’est noté dans ton profil.`]
               : [])
@@ -434,9 +453,11 @@ function boPrend(a) {
         nt: et,
         x: sup
           ? `${a.cl} a une autre idée en tête : *${BO_CH[sup].n.toLowerCase()}*. La demande est sur ton bureau.`
-          : a.k === 'ind'
-            ? 'Client professionnel : il paiera à 30 jours.'
-            : ''
+          : r.aban
+            ? 'Tu as demandé la solution : *la même panne reviendra* sur ton bureau, chez quelqu’un d’autre.'
+            : a.k === 'ind'
+              ? 'Client professionnel : il paiera à 30 jours.'
+              : ''
       },
       () => boApres(1)
     );

@@ -1,0 +1,205 @@
+/* La discussion d'après-panne : un fil de messages */
+.sos-cv {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#e7edf7, #0d1429);
+  color: var(--ink);
+  font-family: Nunito, sans-serif;
+}
+.sos-cv > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(9px + env(safe-area-inset-top)) 14px 10px;
+  background: #14204a;
+  color: #fff;
+}
+.sos-cv > header .bo-x {
+  background: #2a3769;
+}
+.sos-cv > header b {
+  display: block;
+  font:
+    800 19px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-cv > header small {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #bccbea;
+}
+.sos-cv > main {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 13px 10px;
+}
+.sos-cv > main::before {
+  content: '';
+  display: block;
+  height: 1px;
+}
+.cv-m {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  max-width: 620px;
+  margin: 0 auto 11px;
+  animation: cvIn 0.24s ease-out both;
+}
+@keyframes cvIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+.cv-m > i {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: light-dark(#cfdcee, #2a3660);
+}
+.cv-m > i.pn svg {
+  display: block;
+  width: 54px;
+  margin: 0 -4px;
+}
+.cv-m > i.cf svg {
+  display: block;
+  width: 46px;
+}
+.cv-m > div {
+  max-width: 84%;
+  padding: 11px 15px 12px;
+  border-radius: 20px 20px 20px 6px;
+  background: light-dark(#fff, #1e2949);
+}
+.cv-m small {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.cv-m p {
+  margin: 1px 0 0;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+.cv-m.k > div,
+.cv-m.s > div {
+  background: light-dark(#fff3c4, #3b3413);
+}
+.cv-m.k small,
+.cv-m.s small {
+  color: light-dark(#7a5a00, #ffd84d);
+}
+.cv-m.moi {
+  justify-content: flex-end;
+}
+.cv-m.moi > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 20px 20px 6px 20px;
+  background: #1f7a43;
+  color: #fff;
+}
+.cv-m.moi.ko > div {
+  background: #b3261e;
+}
+.cv-m.moi svg {
+  flex: none;
+  width: 21px;
+}
+.cv-m.ex p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.cv-m.ex > div {
+  background: light-dark(#f7f9fd, #17203c);
+}
+.sos-cv > footer {
+  display: grid;
+  gap: 8px;
+  padding: 12px 13px calc(13px + env(safe-area-inset-bottom));
+  background: light-dark(#fff, #141d38);
+  border-radius: 24px 24px 0 0;
+}
+.sos-cv > footer > * {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.sos-cv > footer > small {
+  padding-left: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+.sos-cv > footer > button:not(.btn) {
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid light-dark(#dfe4ee, #2c3860);
+  border-radius: 17px;
+  background: light-dark(#f4f6fb, #1e2949);
+  color: var(--ink);
+  font:
+    700 16.5px/1.28 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.sos-cv > footer .btn {
+  min-height: 54px;
+  font-size: 16.5px;
+}
+/* la solution */
+.sos-sol {
+  margin: 2px 0 18px;
+  padding: 20px 20px 21px;
+  border-radius: 24px;
+  background: #14204a;
+  color: #fff;
+}
+.sos-sol small {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #bccbea;
+}
+.sos-sol h2 {
+  margin: 0 0 9px;
+  color: #ffcf1a;
+  font:
+    800 31px/1.05 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-sol p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.sos-sol b {
+  display: block;
+  font-size: 20px;
+}
+.sos-lg {
+  width: 100%;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-m {
+    animation: none;
+  }
+}
+ol.note.sos-ch {
+  padding-left: 36px;
+}

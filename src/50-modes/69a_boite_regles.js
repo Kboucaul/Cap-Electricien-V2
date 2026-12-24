@@ -211,7 +211,8 @@ function boPasse(n = 1) {
     if (s.t % 40 === 0) ev.push({ k: 'mois' });
     if (s.t % 480 === 0) ((s.ca = 0), (s.an = (s.an || 1) + 1));
   }
-  if (s.ap.length < (s.ch ? 4 : 3)) boOffres();
+  if (s.ap.length < (s.ch ? 4 : 3) || (sosRv().length && s.t >= (s.rvT || 0) && !s.ap.some(a => a.rv)))
+    boOffres();
   save();
   return ev.filter(Boolean);
 }

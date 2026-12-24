@@ -393,7 +393,19 @@ function prQs(d, n) {
       ...Object.entries(BO_SIT).flatMap(([g, L]) => L.map(q => [boQ(q), PR_SI[g]])),
       ...BO_SAQ.map(q => [boQ(q), 'norme']),
       ...BO_BUR.map(q => [boQ(q), 'devis']),
-      ...BO_REC.map(q => [{ ...boQ(q), d: 'cli' }, 'cli'])
+      ...BO_REC.map(q => [{ ...boQ(q), d: 'cli' }, 'cli']),
+      ...EC_CLI.map(q => [{ ...boQ(q), d: 'cli' }, 'cli']),
+      ...EC_APP.map(([q, ...z]) => [{ ...boQ([q + ' Que sors-tu ?', ...z]), d: 'mes' }, 'mes']),
+      ...[...EC_NEU, ...EC_MOT, ...EC_CHA].map(q => [{ ...boQ(q), d: 'dep' }, 'dep']),
+      ...Object.entries(SOS_PQ).flatMap(([k, L]) =>
+        L.filter(q => q[0] === 'k').map(q => [
+          {
+            ...boQ([`Panne : ${FAULTS.find(f => f.k === k).name.toLowerCase()}. ${q[1]}`, ...q.slice(2)]),
+            d: 'dep'
+          },
+          'dep'
+        ])
+      )
     ]
       .map(([q, g]) => ({ ...q, d: q.d || prDom(q, g) }))
       .filter(q => q.d === d && !E.some(e => e.q === q.q));
@@ -401,7 +413,6 @@ function prQs(d, n) {
 }
 function prEntraine(d, back) {
   if (!S.bo) return boiteHome(back);
-  if (d === 'dep') return sosHome(back);
   const p0 = prPhoto(),
     ft = [],
     P = {
@@ -426,7 +437,8 @@ function prEntraine(d, back) {
       ],
       cab: [['brn', J => J.brn], ['q'], ['brn', J => J.brn]],
       mes: [['ctl', J => J.ctl], ['q'], ['ctl', J => J.ctl]],
-      cli: [['q'], ['q'], ['q']]
+      cli: [['q'], ['q'], ['q']],
+      dep: [['q'], ['q'], ['q']]
     }[d],
     Q = prQs(d, 3),
     F = {
@@ -550,7 +562,7 @@ function prPage(h, rev, court) {
   }
   h.innerHTML = `<div class="prf-c">${prRadar()}</div>
  ${f && prPc(f) < 90 ? `<section class="prf-n"><small>À travailler d’abord</small><b>${PR_D[f].n}</b><p>${PR_D[f].t}${P.er.some(e => e.d === f) ? ` Ta dernière erreur : ${boTx(P.er.find(e => e.d === f).q || '')}` : ''}</p><button class="btn y" data-pt="${f}">Trois exercices</button></section>` : f ? '<p class="bo-par"><b>Aucun point faible en ce moment.</b> Continue, et reviens voir après un chantier plus dur.</p>' : ''}
- ${rat ? `<button class="bo-pe" id="prr"><i>${ic('redo')}</i><span><b>Refaire mes questions ratées</b><small>${rat} question${rat > 1 ? 's' : ''} de chantier. Réussie deux fois, une question s’efface${P.ac ? `. Déjà ${P.ac} corrigée${P.ac > 1 ? 's' : ''}` : ''}</small></span></button>` : ''}${court ? `<button class="bo-pe" id="prt"><i>${ic('chart')}</i><span><b>Voir tout mon profil</b><small>Domaine par domaine, mes erreurs, mes derniers débriefings</small></span></button>` : ''}
+ ${rat ? `<button class="bo-pe" id="prr"><i>${ic('redo')}</i><span><b>Refaire mes questions ratées</b><small>${rat} question${rat > 1 ? 's' : ''} de chantier. Réussie deux fois, une question s’efface${P.ac ? `. Déjà ${P.ac} corrigée${P.ac > 1 ? 's' : ''}` : ''}</small></span></button>` : ''}${sosRv().length ? `<button class="bo-pe" id="prv"><i>${ic('wrench')}</i><span><b>Reprendre une panne ratée</b><small>${sosRvTx()}</small></span></button>` : ''}${court ? `<button class="bo-pe" id="prt"><i>${ic('chart')}</i><span><b>Voir tout mon profil</b><small>Domaine par domaine, mes erreurs, mes derniers débriefings</small></span></button>` : ''}
 ${
   court
     ? ''
@@ -574,6 +586,7 @@ ${
   $$('[data-pd]').forEach(
     b => (b.onclick = () => go(() => prDebrief(P.deb[+b.dataset.pd], () => go(rev), 1)))
   );
+  if ($('#prv')) $('#prv').onclick = () => go(() => sosReprend(rev));
   if ($('#prr')) $('#prr').onclick = () => go(() => prRefaire(rev));
 }
 /** La page « Mon profil de terrain », hors du jeu. */

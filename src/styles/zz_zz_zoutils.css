@@ -1,0 +1,318 @@
+/* SOS Dépannage : la caisse à outils et la vue de mesure */
+.sos-ou {
+  border-top: 2px solid var(--line2);
+  background: light-dark(#f3f6fc, #111a34);
+}
+.sos-ou > p {
+  margin: 0;
+  padding: 9px 14px 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sos-ou > div {
+  display: flex;
+  gap: 1px;
+  padding: 6px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sos-ou button,
+.sos-ou.demo span {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 5px 0 4px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font:
+    800 11.5px Nunito,
+    sans-serif;
+}
+.sos-ou i {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 33px;
+  border-radius: 7px;
+  background: var(--q);
+  color: #fff;
+}
+.sos-ou i svg {
+  width: 21px;
+}
+.sos-ou i u {
+  align-self: start;
+  width: 17px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: #d5e2c0;
+}
+.sos-ou .on {
+  border-color: var(--q);
+  background: light-dark(#fff, #26335e);
+}
+.sos-ou.demo {
+  display: flex;
+  gap: 8px;
+  padding: 26px 8px;
+  border: 0;
+  border-radius: 20px;
+}
+.sos .cib {
+  outline: 3px solid #ffb400;
+  outline-offset: 1px;
+  animation: ouCib 1.5s ease-in-out infinite;
+}
+@keyframes ouCib {
+  50% {
+    outline-color: #ffb40066;
+  }
+}
+.sos .hcib {
+  opacity: 0.45;
+}
+#sai {
+  font:
+    800 21px Nunito,
+    sans-serif;
+}
+/* la mesure, en grand */
+.sos-ms {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#eef1f8, #0d1429);
+}
+.sos-ms[hidden] {
+  display: none;
+}
+.sos-ms > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(9px + env(safe-area-inset-top)) 14px 10px;
+  background: #0b2a55;
+  color: #fff;
+}
+.sos-ms > header b {
+  display: block;
+  font:
+    800 18.5px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-ms > header small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #bccbea;
+}
+.sos .sos-ms > main {
+  flex: 1;
+  padding: 0 0 calc(18px + env(safe-area-inset-bottom));
+}
+.sos-am {
+  overflow: hidden;
+  background: #cbd8e4;
+}
+.sos-am > svg {
+  --bnom: #14204a;
+  --bst: #56607a;
+  --ko: #c62828;
+  display: block;
+  width: 100%;
+}
+.sos-am > svg text {
+  font-family: Nunito, sans-serif;
+}
+.sos-ms .sos-am {
+  max-height: 47vh;
+}
+.sos-ms .sos-am > svg {
+  height: 47vh;
+}
+.ms-r {
+  margin: 12px 14px 0;
+  padding: 12px 16px 13px;
+  border-radius: 18px;
+  background: light-dark(#fff, #1a2340);
+}
+.ms-r > b {
+  font:
+    800 19px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.ms-r.ok > b {
+  font-size: 27px;
+}
+.ms-r p {
+  margin: 3px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.38;
+}
+.ms-r .btn {
+  width: 100%;
+  min-height: 50px;
+  margin: 11px 0 0;
+}
+.ms-c {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 9px !important;
+  padding-top: 9px;
+  border-top: 1px solid var(--line2);
+}
+.ms-c svg {
+  flex: none;
+  width: 38px;
+}
+.ms-b {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 11px 14px 0;
+}
+.ms-b button {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  min-height: 56px;
+  padding: 7px 13px;
+  border: 2px solid light-dark(#dfe4ee, #2c3860);
+  border-radius: 16px;
+  background: light-dark(#fff, #1a2340);
+  color: var(--ink);
+  font:
+    700 15px/1.2 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.ms-b em {
+  font-style: normal;
+  font-weight: 800;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.ms-b .on {
+  border-color: #ffb400;
+}
+.ms-f {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 0;
+}
+.ms-f .btn {
+  flex: 1;
+  min-height: 52px;
+  margin: 0;
+}
+/* le mode d'emploi */
+.sos-aid {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  align-items: end;
+  background: rgb(8 14 32 / 66%);
+}
+.sos-aid > div {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: light-dark(#eef1f8, #0d1429);
+  color: var(--ink);
+}
+.sos-aid header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.sos-aid header small {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.sos-aid header button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: light-dark(#2457c5, #8fb0ff);
+  font:
+    800 16px Nunito,
+    sans-serif;
+}
+.sos-aid .sos-am {
+  height: 272px;
+  border-radius: 22px;
+}
+.sos-aid .sos-am > svg {
+  height: 100%;
+}
+.sos-aid h2 {
+  margin: 16px 0 4px;
+  font:
+    800 27px/1.1 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-aid p {
+  min-height: 74px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.42;
+}
+.sos-aid footer {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+.sos-aid footer .btn {
+  flex: 1;
+  min-height: 54px;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sos .cib {
+    animation: none;
+  }
+}
+.sos {
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+}
+.sos-t {
+  grid-template-columns: auto 1fr auto auto;
+}
+.sos-t > div {
+  min-width: 0;
+}
+.sos-t small,
+.sos-t b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sos-t small {
+  display: block;
+}
+.sos-ev {
+  z-index: 20;
+}
+@media (max-width: 379px) {
+  .sos-ou button {
+    font-size: 10.5px;
+  }
+}

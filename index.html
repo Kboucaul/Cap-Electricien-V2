@@ -14724,8 +14724,8 @@ html:has(.cj-g, .sv, .hv) body {
   filter: none;
 }
 .sos-ob .on {
-  border-color: #f0a800;
-  background: light-dark(#fff6d2, #3a3218);
+  border-color: var(--ok);
+  background: var(--okbg);
 }
 .sos-ob b {
   font-size: 14.5px;
@@ -21469,6 +21469,531 @@ svg .bo-poi {
 }
 .bo-fb + p {
   margin-top: 12px;
+}
+
+/* La discussion d'après-panne : un fil de messages */
+.sos-cv {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#e7edf7, #0d1429);
+  color: var(--ink);
+  font-family: Nunito, sans-serif;
+}
+.sos-cv > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(9px + env(safe-area-inset-top)) 14px 10px;
+  background: #14204a;
+  color: #fff;
+}
+.sos-cv > header .bo-x {
+  background: #2a3769;
+}
+.sos-cv > header b {
+  display: block;
+  font:
+    800 19px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-cv > header small {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #bccbea;
+}
+.sos-cv > main {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 13px 10px;
+}
+.sos-cv > main::before {
+  content: '';
+  display: block;
+  height: 1px;
+}
+.cv-m {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  max-width: 620px;
+  margin: 0 auto 11px;
+  animation: cvIn 0.24s ease-out both;
+}
+@keyframes cvIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+.cv-m > i {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: light-dark(#cfdcee, #2a3660);
+}
+.cv-m > i.pn svg {
+  display: block;
+  width: 54px;
+  margin: 0 -4px;
+}
+.cv-m > i.cf svg {
+  display: block;
+  width: 46px;
+}
+.cv-m > div {
+  max-width: 84%;
+  padding: 11px 15px 12px;
+  border-radius: 20px 20px 20px 6px;
+  background: light-dark(#fff, #1e2949);
+}
+.cv-m small {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.cv-m p {
+  margin: 1px 0 0;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+.cv-m.k > div,
+.cv-m.s > div {
+  background: light-dark(#fff3c4, #3b3413);
+}
+.cv-m.k small,
+.cv-m.s small {
+  color: light-dark(#7a5a00, #ffd84d);
+}
+.cv-m.moi {
+  justify-content: flex-end;
+}
+.cv-m.moi > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 20px 20px 6px 20px;
+  background: #1f7a43;
+  color: #fff;
+}
+.cv-m.moi.ko > div {
+  background: #b3261e;
+}
+.cv-m.moi svg {
+  flex: none;
+  width: 21px;
+}
+.cv-m.ex p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.cv-m.ex > div {
+  background: light-dark(#f7f9fd, #17203c);
+}
+.sos-cv > footer {
+  display: grid;
+  gap: 8px;
+  padding: 12px 13px calc(13px + env(safe-area-inset-bottom));
+  background: light-dark(#fff, #141d38);
+  border-radius: 24px 24px 0 0;
+}
+.sos-cv > footer > * {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.sos-cv > footer > small {
+  padding-left: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+.sos-cv > footer > button:not(.btn) {
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid light-dark(#dfe4ee, #2c3860);
+  border-radius: 17px;
+  background: light-dark(#f4f6fb, #1e2949);
+  color: var(--ink);
+  font:
+    700 16.5px/1.28 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.sos-cv > footer .btn {
+  min-height: 54px;
+  font-size: 16.5px;
+}
+/* la solution */
+.sos-sol {
+  margin: 2px 0 18px;
+  padding: 20px 20px 21px;
+  border-radius: 24px;
+  background: #14204a;
+  color: #fff;
+}
+.sos-sol small {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #bccbea;
+}
+.sos-sol h2 {
+  margin: 0 0 9px;
+  color: #ffcf1a;
+  font:
+    800 31px/1.05 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-sol p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.sos-sol b {
+  display: block;
+  font-size: 20px;
+}
+.sos-lg {
+  width: 100%;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-m {
+    animation: none;
+  }
+}
+ol.note.sos-ch {
+  padding-left: 36px;
+}
+
+/* SOS Dépannage : la caisse à outils et la vue de mesure */
+.sos-ou {
+  border-top: 2px solid var(--line2);
+  background: light-dark(#f3f6fc, #111a34);
+}
+.sos-ou > p {
+  margin: 0;
+  padding: 9px 14px 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sos-ou > div {
+  display: flex;
+  gap: 1px;
+  padding: 6px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sos-ou button,
+.sos-ou.demo span {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 5px 0 4px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font:
+    800 11.5px Nunito,
+    sans-serif;
+}
+.sos-ou i {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 33px;
+  border-radius: 7px;
+  background: var(--q);
+  color: #fff;
+}
+.sos-ou i svg {
+  width: 21px;
+}
+.sos-ou i u {
+  align-self: start;
+  width: 17px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: #d5e2c0;
+}
+.sos-ou .on {
+  border-color: var(--q);
+  background: light-dark(#fff, #26335e);
+}
+.sos-ou.demo {
+  display: flex;
+  gap: 8px;
+  padding: 26px 8px;
+  border: 0;
+  border-radius: 20px;
+}
+.sos .cib {
+  outline: 3px solid #ffb400;
+  outline-offset: 1px;
+  animation: ouCib 1.5s ease-in-out infinite;
+}
+@keyframes ouCib {
+  50% {
+    outline-color: #ffb40066;
+  }
+}
+.sos .hcib {
+  opacity: 0.45;
+}
+#sai {
+  font:
+    800 21px Nunito,
+    sans-serif;
+}
+/* la mesure, en grand */
+.sos-ms {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#eef1f8, #0d1429);
+}
+.sos-ms[hidden] {
+  display: none;
+}
+.sos-ms > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(9px + env(safe-area-inset-top)) 14px 10px;
+  background: #0b2a55;
+  color: #fff;
+}
+.sos-ms > header b {
+  display: block;
+  font:
+    800 18.5px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-ms > header small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #bccbea;
+}
+.sos .sos-ms > main {
+  flex: 1;
+  padding: 0 0 calc(18px + env(safe-area-inset-bottom));
+}
+.sos-am {
+  overflow: hidden;
+  background: #cbd8e4;
+}
+.sos-am > svg {
+  --bnom: #14204a;
+  --bst: #56607a;
+  --ko: #c62828;
+  display: block;
+  width: 100%;
+}
+.sos-am > svg text {
+  font-family: Nunito, sans-serif;
+}
+.sos-ms .sos-am {
+  max-height: 47vh;
+}
+.sos-ms .sos-am > svg {
+  height: 47vh;
+}
+.ms-r {
+  margin: 12px 14px 0;
+  padding: 12px 16px 13px;
+  border-radius: 18px;
+  background: light-dark(#fff, #1a2340);
+}
+.ms-r > b {
+  font:
+    800 19px/1.15 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.ms-r.ok > b {
+  font-size: 27px;
+}
+.ms-r p {
+  margin: 3px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.38;
+}
+.ms-r .btn {
+  width: 100%;
+  min-height: 50px;
+  margin: 11px 0 0;
+}
+.ms-c {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 9px !important;
+  padding-top: 9px;
+  border-top: 1px solid var(--line2);
+}
+.ms-c svg {
+  flex: none;
+  width: 38px;
+}
+.ms-b {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 11px 14px 0;
+}
+.ms-b button {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  min-height: 56px;
+  padding: 7px 13px;
+  border: 2px solid light-dark(#dfe4ee, #2c3860);
+  border-radius: 16px;
+  background: light-dark(#fff, #1a2340);
+  color: var(--ink);
+  font:
+    700 15px/1.2 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.ms-b em {
+  font-style: normal;
+  font-weight: 800;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.ms-b .on {
+  border-color: #ffb400;
+}
+.ms-f {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 0;
+}
+.ms-f .btn {
+  flex: 1;
+  min-height: 52px;
+  margin: 0;
+}
+/* le mode d'emploi */
+.sos-aid {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  align-items: end;
+  background: rgb(8 14 32 / 66%);
+}
+.sos-aid > div {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: light-dark(#eef1f8, #0d1429);
+  color: var(--ink);
+}
+.sos-aid header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.sos-aid header small {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.sos-aid header button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: light-dark(#2457c5, #8fb0ff);
+  font:
+    800 16px Nunito,
+    sans-serif;
+}
+.sos-aid .sos-am {
+  height: 272px;
+  border-radius: 22px;
+}
+.sos-aid .sos-am > svg {
+  height: 100%;
+}
+.sos-aid h2 {
+  margin: 16px 0 4px;
+  font:
+    800 27px/1.1 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.sos-aid p {
+  min-height: 74px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.42;
+}
+.sos-aid footer {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+.sos-aid footer .btn {
+  flex: 1;
+  min-height: 54px;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sos .cib {
+    animation: none;
+  }
+}
+.sos {
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+}
+.sos-t {
+  grid-template-columns: auto 1fr auto auto;
+}
+.sos-t > div {
+  min-width: 0;
+}
+.sos-t small,
+.sos-t b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sos-t small {
+  display: block;
+}
+.sos-ev {
+  z-index: 20;
+}
+@media (max-width: 379px) {
+  .sos-ou button {
+    font-size: 10.5px;
+  }
 }
 
 /* Profil de terrain et débriefing */
@@ -63482,6 +64007,7 @@ function sosHome(back = home) {
    )
    .join('')}</div>
  <button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ ${sosRv().length ? `<button class="sos-ec" id="rv">${ic('redo')}<span><b>À retravailler</b><small>${sosRvTx()}</small></span></button>` : ''}
  <ol class="sos-5">${CHEF_ET.map((n, i) => `<li><i>${i + 1}</i><b>${n}</b><small>${['le client', 'le tableau, l’odeur', 'un circuit, un appareil', 'pour prouver', 'et réparer'][i]}</small></li>`).join('')}</ol>
  <div class="dxh-stats"><div><b>${dNum(s.eur)} €</b><small>gagnés</small></div><div><b>${s.ok}</b><small>pannes trouvées</small></div><div><b>${s.n ? fr(rd(s.som / s.n, 1)) : '–'}</b><small>avis sur 5</small></div><div><b>${vus}/${FAULTS.length}</b><small>pannes connues</small></div></div>
  ${nx ? `<p class="muted">Encore ${dNum(nx[0] - s.eur)} € pour devenir ${nx[1].toLowerCase()}.</p>` : ''}
@@ -63489,12 +64015,15 @@ function sosHome(back = home) {
    const L = FAULTS.filter(x => x.fam === f);
    return `<button data-f="${esc(f)}"><b>${esc(f)}</b><small>${L.filter(x => s.best[x.k]).length} / ${L.length} trouvées</small></button>`;
  }).join('')}</div>
+ <button class="sos-ec" id="ai">${ic('eye')}<span><b>Comment ça marche ?</b><small>Le tableau, la maison, les appareils de mesure, en cinq images</small></span></button>
  <button class="sos-ec" id="ec">${ic('book')}<span><b>École du dépannage</b><small>La méthode, étape par étape, avec des exercices</small></span></button>
  <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? `${esc(f.name)}<small>${esc(CHEF_SIG[f.k])}</small>` : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details></div>`;
   $('#bk').onclick = () => go(back);
   const part = f => go(() => sosRun(sosNew(f), () => sosHome(back)));
   $('#go').onclick = () => part(null);
+  if ($('#rv')) $('#rv').onclick = () => go(() => sosReprend(() => sosHome(back)));
   $('#ec').onclick = () => go(() => ecoleHome(() => sosHome(back)));
+  $('#ai').onclick = () => sosAide();
   $$('[data-ai]').forEach(
     b =>
       (b.onclick = () => {
@@ -63509,6 +64038,14 @@ function sosHome(back = home) {
 function sosNew(fam) {
   const s = sosS();
   let st;
+  // de temps en temps, une panne ratée revient
+  const R = sosRv().filter(k => !(s.der || []).slice(0, 2).includes(k));
+  if (!fam && R.length && Math.random() < 0.4) {
+    st = newSim({ k: pick(R) });
+    s.der = [st.F.k, ...(s.der || [])].slice(0, 9);
+    st.gr = ri(0, 97);
+    return st;
+  }
   for (let i = 0; i < 12; i++) {
     st = newSim({ fam });
     if (!(s.der || []).includes(st.F.k)) break;
@@ -63539,17 +64076,21 @@ function sosRun(st, back) {
     sens = '', // ce que la dernière action veut dire
     montre = null, // ce que le chef montre du doigt { o, a, q }
     aide = guide, // la carte du chef est ouverte
-    ouvert = null; // objet dont le panneau est ouvert
+    ouvert = null, // objet dont le panneau est ouvert
+    outil = 'main', // ce qu'on a en main dans la caisse à outils
+    MV = null, // la vue de mesure ouverte { o, L, i, res }
+    MES = null; // que faire du résultat de la mesure en cours
   const loc = F.where(H, t);
   chat.push(['c', F.call(H, t)]);
   logS(st, `Le client : « ${F.call(H, t)} »`, 'ask');
   st.n = 0;
   lus = st.log.length;
 
-  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
+  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="cj-ib" id="sai" aria-label="Comment ça marche">?</button><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
  <section class="sos-gd" id="sgd"></section>
  <main id="sm"></main>
  <div class="sos-ev" id="sev" hidden></div>
+ <div class="sos-ou" id="sou" role="toolbar" aria-label="Caisse à outils"></div>
  <nav class="sos-n">${[
    ['cli', 'user', 'Client'],
    ['tab', 'tab', 'Tableau'],
@@ -63557,7 +64098,9 @@ function sosRun(st, back) {
    ['car', 'book', 'Carnet']
  ]
    .map(([k, i, n]) => `<button data-t="${k}">${ic(i)}<span>${n}</span></button>`)
-   .join('')}</nav><div class="sos-sh" id="ssh" hidden><div id="ssi"></div></div></div>`;
+   .join(
+     ''
+   )}</nav><div class="sos-sh" id="ssh" hidden><div id="ssi"></div></div><div class="sos-ms" id="sms" hidden></div></div>`;
   const E = id => document.getElementById(id);
 
   // ---------- actions : le résultat s'affiche là où l'on est ----------
@@ -63575,6 +64118,11 @@ function sosRun(st, back) {
         evenement(msgs);
       } else fxSound('tick');
       dessine();
+      if (MES) {
+        const f = MES;
+        MES = null;
+        return f(L);
+      }
       if (ouvert) panneau(ouvert, L);
       else if (L.length)
         evenement(
@@ -63690,6 +64238,7 @@ function sosRun(st, back) {
       `${H.lab} · ${st.night ? '22 h 45' : '10 h'}${st.rain ? ' · il pleut' : ''}${st.consAll ? ' · tout est consigné' : ''}`;
     document.querySelectorAll('.sos-n button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     chef();
+    caisse();
     ({ cli: client, tab: tableau, mai: maison, car: carnet })[tab]();
   };
   const recu = (cle, txt, r) => {
@@ -63879,9 +64428,144 @@ function sosRun(st, back) {
   };
   const lie = m =>
     m.querySelectorAll('[data-o]').forEach(b => {
-      b.onclick = () => objet(b.dataset.o);
+      const o = b.dataset.o,
+        libre = ['nuit', 'sens', 'ouvre'].includes(o),
+        // un appareil de mesure en main : les endroits possibles s'entourent
+        cib = outil !== 'main' && !libre && sosMes(st, outil, o).length;
+      if (cib) b.classList.add('cib');
+      else if (outil !== 'main' && !libre) b.classList.add('hcib');
+      b.onclick = () => {
+        if (outil === 'main' || libre) return objet(o);
+        if (cib) return mesure(o, sosMes(st, outil, o));
+        fxSound('ko');
+        const z = SOS_OUT.find(q => q[0] === outil);
+        evenement([`${z[1]} : pas ici. ${z[3]}`], true);
+      };
       if (montre && montre.o === b.dataset.o) b.classList.add('montre');
     });
+
+  // ---------- la caisse à outils ----------
+  const caisse = () => {
+    const h = E('sou'),
+      vis = tab === 'tab' || tab === 'mai';
+    h.hidden = !vis;
+    if (!vis) return;
+    h.innerHTML = `${outil === 'main' ? '' : `<p>${esc(SOS_OUT.find(q => q[0] === outil)[3])}</p>`}<div>${SOS_OUT.map(([k, n, c]) => `<button data-u="${k}" class="${k === outil ? 'on' : ''}" aria-pressed="${k === outil}" style="--q:${c}"><i>${k === 'main' ? ic('hand') : '<u></u>'}</i>${n}</button>`).join('')}</div>`;
+    h.querySelectorAll('[data-u]').forEach(
+      b =>
+        (b.onclick = () => {
+          outil = b.dataset.u;
+          montre = null;
+          fxSound('tick');
+          caisse();
+          (tab === 'tab' ? tableau : maison)();
+        })
+    );
+    const on = h.querySelector('.on');
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  /** La vue de mesure : le gros plan, où poser les pointes, la valeur et ce qu'elle veut dire. */
+  const mesure = (o, L, i) => {
+    ouvert = null;
+    E('ssh').hidden = true;
+    E('sev').hidden = true;
+    MV = { o, L, i: null, res: {} };
+    voir();
+    if (i != null) poser(i);
+  };
+  const nomO = o => {
+    const [ty, a, b] = o.split(':');
+    return ty === 'p'
+      ? circ(H, a).pts[+b].n
+      : ty === 'a'
+        ? H.apps[a].n
+        : ty === 'l'
+          ? H.lamps.find(q => q.key === a).n
+          : ty === 'c'
+            ? `${a}, ${circ(H, a).n}`
+            : ty === 'cj'
+              ? 'Contacteur jour-nuit'
+              : `Différentiel ${a}`;
+  };
+  const voir = (av, blo) => {
+    const h = E('sms'),
+      { o, L, i, val } = MV,
+      m = L[i == null ? 0 : i],
+      cid = m.h || (/^(p|c):/.test(o) ? o.split(':')[1] : null),
+      p = aide ? chefPas(st, K) : null;
+    h.hidden = false;
+    h.innerHTML = `<header><button class="cj-ib" id="msx" aria-label="Fermer">${ic('x')}</button><div><b>${esc(nomO(o))}</b><small>${esc(FL_AP[m.t][1])}${cid ? (st.consAll || st.cons[cid] ? ', circuit consigné' : powered(st, circ(H, cid)) ? ', sous tension' : ', disjoncteur baissé') : ''}</small></div></header>
+ <main><div class="sos-am">${sosVueM(m, i == null ? null : val)}</div>
+ ${
+   blo
+     ? `<div class="ms-r"><b>Hors tension d’abord</b><p>${esc(blo)}</p><button class="btn y" id="msb">Le faire, puis mesurer</button></div>`
+     : i != null && val
+       ? `<div class="ms-r ok"><b>${esc(val[0])} ${esc(val[1])}</b><p>${boTx(val[2])}</p>${aide && sens && sens !== val[2] ? `<p class="ms-c">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}</div>`
+       : `<div class="ms-r"><b>Où poser ${m.p.length > 1 ? 'les pointes' : 'l’appareil'} ?</b><p>Choisis ci-dessous.</p></div>`
+ }
+ <div class="ms-b">${L.map((z, k) => `<button data-i="${k}" class="${k === i ? 'on' : ''}"><b>${esc(z.n)}</b>${MV.res[k] ? `<em>${esc(MV.res[k][0])} ${esc(MV.res[k][1])}</em>` : ''}</button>`).join('')}</div>
+ <div class="ms-f">${p && i != null && val ? `<button class="btn y" id="mss">${p.fin ? 'Conclure' : 'Étape suivante'}</button>` : ''}<button class="btn" id="msf">Ranger l’appareil</button></div></main>`;
+    const sort = () => {
+      h.hidden = true;
+      MV = null;
+      outil = 'main';
+      dessine();
+    };
+    E('msx').onclick = () => {
+      h.hidden = true;
+      MV = null;
+      dessine();
+    };
+    E('msf').onclick = sort;
+    if (E('mss'))
+      E('mss').onclick = () => {
+        sort();
+        vaVoir(p);
+      };
+    if (E('msb')) E('msb').onclick = av;
+    h.querySelectorAll('[data-i]').forEach(b => (b.onclick = () => poser(+b.dataset.i)));
+  };
+  const poser = i => {
+    const m = MV.L[i];
+    MV.i = i;
+    MV.val = MV.res[i] || null;
+    // deux valeurs de la même mesure : déjà lue
+    if (MV.val) return voir();
+    const faire = () => {
+      MES = L => {
+        const t = L.map(l => l.m).join(' ') || (st.log[0] || {}).m || '',
+          v = sosLit(m, t, st);
+        MV.L.forEach((z, k) => z.x === m.x && z.v === m.v && (MV.res[k] = sosLit(z, t, st)));
+        MV.val = v;
+        voir();
+      };
+      agir(m.k, m.x, m.v);
+    };
+    if (m.h && !(st.consAll || st.cons[m.h])) {
+      const br = m.x === 'iso' ? surC(m.h) : [];
+      return voir(
+        () => {
+          if (br.length) ((MES = () => {}), agir('libre', 'deb', null, toutDeb(m.h).f));
+          MES = () => {};
+          agir('doA', 'con:' + m.h);
+          faire();
+        },
+        `Je coupe ${m.h}, je pose un cadenas et je vérifie au VAT.${br.length ? ' Je débranche aussi les appareils : les 500 V de l’essai les abîmeraient.' : ''}`
+      );
+    }
+    if (m.x === 'iso' && surC(m.h).length)
+      return voir(() => {
+        MES = () => {};
+        agir('libre', 'deb', null, toutDeb(m.h).f);
+        faire();
+      }, 'Des appareils sont encore branchés : les 500 V de l’essai les abîmeraient. Je les débranche.');
+    if (m.deb) {
+      MES = () => {};
+      agir('doX', 'plug:' + m.deb);
+      m.deb = null;
+    }
+    faire();
+  };
 
   // ---------- le panneau d'un objet : tout ce qu'on peut faire avec ----------
   const objet = o => {
@@ -64173,7 +64857,13 @@ function sosRun(st, back) {
     box.querySelectorAll('[data-k]').forEach(
       b =>
         (b.onclick = () => {
-          const x = act[+b.dataset.k];
+          const x = act[+b.dataset.k],
+            z = (x.k === 'doM' || /^iso:/.test(x.x)) && sosOutil(st, o, x.x, x.v);
+          // une mesure : on passe à la vue avec l'appareil et ses pointes
+          if (z) {
+            outil = z[0];
+            return mesure(o, sosMes(st, z[0], o), z[1]);
+          }
           if (x.h && !(st.consAll || st.cons[x.h])) return consigne(x, o);
           if (x.x === 'iso' && surC(x.h).length) return consigne(x, o, true);
           agir(x.k, x.x, x.v, x.f);
@@ -64227,9 +64917,14 @@ function sosRun(st, back) {
  <details class="fold"><summary>Voir toutes les autres pannes</summary>${FAM_ORDER.map(f => {
    const Q = FAULTS.filter(x => x.fam === f && !S1.includes(x));
    return Q.length ? `<h4>${esc(f)}</h4><div class="sos-cau">${Q.map(bt).join('')}</div>` : '';
- }).join('')}</details>`;
+ }).join('')}</details><button class="btn sos-lg" id="slg">Je bloque : voir la solution</button>`;
     box.scrollTop = 0;
     E('sfx').onclick = ferme;
+    E('slg').onclick = () => {
+      box.innerHTML = `<header><div><h3>Voir la solution ?</h3><p>La visite s’arrête là. Cette panne reviendra dans tes missions, chez un autre client.</p></div></header><button class="btn y" id="sc1">Continuer à chercher</button><button class="btn" id="sc2">Voir la solution</button>`;
+      E('sc1').onclick = trouve;
+      E('sc2').onclick = () => ((st.aban = 1), repare());
+    };
     box
       .querySelectorAll('[data-c]')
       .forEach(b => (b.onclick = () => ou(FAULTS.find(x => x.k === b.dataset.c))));
@@ -64275,7 +64970,7 @@ function sosRun(st, back) {
   };
   const repare = () => {
     const box = E('ssi');
-    if (st.aban) return questions(false, null);
+    if (st.aban) return bilan(false, 0, 0);
     fxSound('ok');
     const L = shuf([
       F.fix,
@@ -64301,49 +64996,11 @@ function sosRun(st, back) {
         })
     );
   };
-  /** « Pourquoi ? » : le client et le chef posent trois questions sur ce type de panne. */
-  const questions = ok => {
-    const MO = {
-        'Panne générale': ['reseau', 'tableau', 'puissance'],
-        Différentiel: ['protections', 'securite', 'depannage'],
-        Disjoncteur: ['protections', 'cables', 'depannage'],
-        Prises: ['depannage', 'mesures', 'protections', 'logement'],
-        Éclairage: ['eclairage', 'schemas', 'depannage'],
-        'Chauffe-eau et cuisson': ['tableau', 'depannage', 'puissance']
-      }[F.fam],
-      cle = tokz(F.name + ' ' + F.clue + ' ' + F.fix),
-      pool = MODS.filter(m => MO.includes(m.id) && (isPro() || ORDER.slice(0, FREE.modules).includes(m.id)))
-        .flatMap(m => m.ex)
-        .filter(e => ['qcm', 'vf'].includes(e.k)),
-      L = shuf(pool)
-        .map(e => [
-          tokz(e.t + ' ' + (e.x || '')).filter(w => cle.includes(w)).length + Math.random() * 1.5,
-          e
-        ])
-        .sort((a, b) => b[0] - a[0])
-        .slice(0, 3)
-        .map(x => x[1]);
-    let i = 0,
-      bon = 0;
-    const box = E('ssi'),
-      QU = [`${H.client} te demande`, 'Le chef, au téléphone', 'Dernière question'];
-    const pas = () => {
-      if (i >= L.length) return bilan(ok, bon, L.length);
-      const it = L[i];
-      box.innerHTML = `<header><div><h3>${QU[i]}</h3><p>Question ${i + 1} sur ${L.length}, sur le même sujet.</p></div></header><div id="sqx"></div><div id="sqf"></div>`;
-      box.scrollTop = 0;
-      R[it.k](it, E('sqx'), r => {
-        rec(it, r);
-        if (r) bon++;
-        fxSound(r ? 'ok' : 'ko');
-        E('sqf').innerHTML =
-          `<div class="fb ${r ? 'ok' : 'ko'}">${explainHTML(it, r, '')}</div><button class="btn y" id="sc1">${i + 1 < L.length ? 'Suite' : 'Voir la facture'}</button>`;
-        E('sc1').onclick = () => (i++, pas());
-        E('sc1').scrollIntoView({ block: 'nearest' });
-      });
-    };
-    pas();
-  };
+  /** Avant de partir : le client et le chef parlent de cette panne-là (35i). */
+  const questions = ok =>
+    sosDiscute({ client: H.client, L: sosQs(F.k), fini: 'Voir la facture' }, (bon, tot) =>
+      bilan(ok, bon, tot)
+    );
   const bilan = (ok, bon, tot) => {
     const saf = [...new Set(st.safety)],
       et = !ok
@@ -64377,6 +65034,11 @@ function sosRun(st, back) {
     prNote('secu', saf.length ? Math.max(0, 0.5 - saf.length * 0.2) : 1, 0.6);
     saf.forEach(x => prFaute('secu', { p: 'Dépannage', q: `Chez ${H.client} : ${F.name || F.k}`, x }));
     s.best[F.k] = Math.max(s.best[F.k] || 0, et);
+    // une solution demandée : la panne reviendra. Trouvée : elle sort de la liste
+    const rv = s.rv || (s.rv = {}),
+      revue = ok && rv[F.k];
+    if (ok) delete rv[F.k];
+    else rv[F.k] = (rv[F.k] || 0) + 1;
     bump(ok, 15 + et * 10 + bon * 4);
     save();
     const avis = !ok
@@ -64386,7 +65048,8 @@ function sosRun(st, back) {
         : note >= 3.6
           ? 'Panne réparée, bon contact. Merci !'
           : 'Il a fini par trouver, après quelques fausses pistes.';
-    app.innerHTML = `<div class="wrap sos-fin"><div class="sos-fa2"><small>Facture n° ${new Date().getFullYear()}-${String(s.n).padStart(4, '0')}</small><h2>${ok ? 'Panne réparée' : 'Panne non trouvée'}</h2>${ok ? `<div class="dx-st">${starsH(et)}</div>` : ''}<p>${esc(F.name)}<br><b>${esc(loc)}</b></p><dl><dt>Intervention</dt><dd>${base} €</dd><dt>Bonnes explications (${bon} sur ${tot})</dt><dd>${prime} €</dd><dt>Total</dt><dd><b id="seu">${tot2} €</b></dd></dl><blockquote>${'★'.repeat(Math.round(note))}${'☆'.repeat(5 - Math.round(note))} ${esc(avis)}<cite>${esc(H.client)}</cite></blockquote></div>
+    if (!ok) return solution(saf);
+    app.innerHTML = `<div class="wrap sos-fin"><div class="sos-fa2"><small>Facture n° ${new Date().getFullYear()}-${String(s.n).padStart(4, '0')}</small><h2>Panne réparée</h2><div class="dx-st">${starsH(et)}</div><p>${esc(F.name)}<br><b>${esc(loc)}</b></p><dl><dt>Intervention</dt><dd>${base} €</dd><dt>Bonnes explications (${bon} sur ${tot})</dt><dd>${prime} €</dd><dt>Total</dt><dd><b id="seu">${tot2} €</b></dd></dl><blockquote>${'★'.repeat(Math.round(note))}${'☆'.repeat(5 - Math.round(note))} ${esc(avis)}<cite>${esc(H.client)}</cite></blockquote></div>
  ${saf.length ? `<div class="fb ko"><b>Côté sécurité</b><ul class="chk ex">${saf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
  <h3 class="sec">Ce qui se passait</h3><div class="note"><p style="margin:0 0 8px">${esc(F.clue)}</p><p style="margin:0"><b>La réparation :</b> ${esc(F.fix)}.</p></div>
  <h3 class="sec">Le chemin le plus court</h3><ol class="note sos-ch">${F.expert(H, t)
@@ -64394,20 +65057,49 @@ function sosRun(st, back) {
    .join(
      ''
    )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}${FILM_DE[F.k] ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
- ${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.<button class="btn" id="b3">Une panne du même genre, seul</button></p>` : ''}
- <div class="acts"><button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button></div></div>`;
+ ${revue ? '<p class="note"><b>Celle-là, tu l’avais ratée.</b> Tu viens de la trouver : elle sort de ta liste.</p>' : ''}${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.${st.jeu ? '' : '<button class="btn" id="b3">Une panne du même genre, seul</button>'}</p>` : ''}
+ <div class="acts">${st.jeu ? '<button class="btn y" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button>'}</div></div>`;
     scrollTo(0, 0);
     const r1 = sosRang(s.eur)[1];
     if (ok) setTimeout(() => (fxConfetti(E('seu'), et === 3 ? 70 : 40), fxSound('win')), 250);
     if (r1 !== r0) toast(`Promotion : ${r1} !`);
     E('b2').onclick = () => go(back);
-    E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b1')) E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
     if (E('b3'))
       E('b3').onclick = () => {
         s.aide = 0;
         save();
         go(() => sosRun(sosNew(F.fam), back));
       };
+  };
+
+  /** On a demandé la solution : elle s'affiche, entière. Les questions viennent après, si on veut. */
+  const solution = saf => {
+    app.innerHTML = `<div class="wrap sos-fin"><header class="sos-sol"><small>Chez ${esc(H.client)}</small><h2>La solution</h2><p><b>${esc(F.name)}</b>${esc(loc)}</p></header>
+ <h3 class="sec">Ce qui se passait</h3><p class="note">${esc(F.clue)}</p>
+ <h3 class="sec">Comment la trouver</h3><ol class="note sos-ch">${F.expert(H, t)
+   .map(x => `<li>${esc(x)}</li>`)
+   .join('')}</ol>
+ <h3 class="sec">Ce qui la trahit</h3><p class="note">${esc(CHEF_SIG[F.k].charAt(0).toUpperCase() + CHEF_SIG[F.k].slice(1))}.</p>
+ <h3 class="sec">La réparation</h3><p class="note">${esc(F.fix)}.</p>
+ ${saf.length ? `<div class="fb ko"><b>Côté sécurité</b><ul class="chk ex">${saf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+ ${FILM_DE[F.k] && isPro() ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
+ <section class="prf-n"><small>Elle reviendra dans tes missions</small><b>À toi de la trouver</b><p>Un autre client aura cette panne, un de ces jours. Trouve-la, et elle sort de ta liste.</p><button class="btn y" id="b5">Vérifier que j’ai compris</button>${st.jeu ? '' : '<button class="btn" id="b6">La retenter tout de suite</button>'}</section>
+ <div class="acts">${st.jeu ? '<button class="btn" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn" id="b1">Client suivant</button>'}</div></div>`;
+    scrollTo(0, 0);
+    E('b2').onclick = () => go(back);
+    if (E('b1')) E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b6')) E('b6').onclick = () => go(() => sosReprend(back, F.k));
+    E('b5').onclick = () =>
+      go(() =>
+        sosDiscute(
+          { client: H.client, L: sosQs(F.k), t: 'Tu as compris ?', fini: 'Revoir la solution' },
+          () => {
+            save();
+            go(() => solution(saf));
+          }
+        )
+      );
   };
 
   E('quit').onclick = () => {
@@ -64420,6 +65112,8 @@ function sosRun(st, back) {
     E('sc2').onclick = () => go(back);
   };
   E('sdg').onclick = trouve;
+  E('sai').onclick = () => sosAide();
+  if (!s.vuA) sosAide();
   document
     .querySelectorAll('.sos-n button')
     .forEach(b => (b.onclick = () => ((tab = b.dataset.t), (sens = ''), ferme(), dessine())));
@@ -66104,6 +66798,2108 @@ function quGrille(h, o) {
   ).join('')}</div>`;
   h.querySelector('[data-r]').onclick = () => o.va(null);
   h.querySelectorAll('[data-q]').forEach(b => (b.onclick = () => o.pose(b.dataset.q)));
+}
+
+// ─── src/40-ateliers/35i_sos_questions.js ───
+/**
+ * SOS Dépannage : les questions d'après-panne
+ *
+ * SOS_PQ = { panne : [[qui, question, bonne réponse, fausse, fausse, pourquoi]] }
+ * qui : 'c' le client te parle, 'k' le chef au téléphone, 's' et si la situation était un peu différente ?
+ * Chaque question porte sur la panne qu'on vient de réparer, jamais sur un autre sujet.
+ */
+const SOS_PQ = {
+  cc_cable: [
+    [
+      'c',
+      'Mais tout était débranché ! Pourquoi ça sautait quand même ?',
+      'La vis fait se toucher les deux fils dans le mur',
+      'Un appareil débranché garde encore une petite charge',
+      'Le disjoncteur était trop chaud pour se réarmer',
+      'Phase et neutre se touchent dans le câble : la boucle est fermée sans passer par rien. Débrancher ne change rien.'
+    ],
+    [
+      'k',
+      'Circuit coupé, tu as mesuré entre phase et neutre. Tu devais lire quoi pour être sûr ?',
+      'Presque 0 Ω',
+      'Environ 230 Ω',
+      'OL, aucun passage',
+      'Presque 0 Ω veut dire que les deux fils se touchent. Sur un câble sain, tout débranché, on lit OL.'
+    ],
+    [
+      's',
+      'Et s’il avait tenu une fois les appareils débranchés ?',
+      'La panne était dans un appareil, pas dans le câble',
+      'La panne était dans le câble, mais loin du tableau',
+      'Le disjoncteur était trop sensible au démarrage',
+      'C’est le premier tri à faire : tout débrancher sépare l’appareil du câble.'
+    ],
+    [
+      'c',
+      'Je peux mettre un disjoncteur plus gros, pour qu’il tienne ?',
+      'Non : le câble abîmé recevrait plus de courant, et pourrait brûler',
+      'Oui : un 32 A supporte mieux les petits courts-circuits',
+      'Oui, si on ne branche plus rien de puissant sur ce circuit',
+      'Le disjoncteur a fait son travail. Le court-circuit, lui, ne disparaît pas avec un plus gros.'
+    ],
+    [
+      'k',
+      'Comment tu trouves l’endroit sans casser tous les murs ?',
+      'J’ouvre une boîte au milieu, et je mesure de chaque côté',
+      'Je remets le courant et je cherche ce qui chauffe',
+      'Je change les prises une par une, en partant du tableau',
+      'À chaque boîte ouverte, on élimine la moitié du câble. Et on commence là où il y a eu des travaux.'
+    ],
+    [
+      'k',
+      'Réparation finie. Quel contrôle avant de remettre le courant ?',
+      'L’isolement entre les fils, au mégohmmètre',
+      'La tension entre phase et neutre, à la prise',
+      'Le courant à la pince, avec un appareil branché',
+      'On prouve que les fils ne se touchent plus, hors tension. Remettre le courant pour voir, ce n’est pas un contrôle.'
+    ],
+    [
+      'c',
+      'Comment éviter que ça recommence ?',
+      'Passer un détecteur, et éviter la verticale des prises',
+      'Percer à moins d’un mètre du sol, où il n’y a pas de fil',
+      'Couper le compteur suffit : on peut alors percer partout',
+      'Les câbles montent et descendent droit au-dessus et au-dessous des prises et des interrupteurs.'
+    ]
+  ],
+  cc_app: [
+    [
+      'c',
+      'C’est ma prise qui est morte, alors ?',
+      'Non, votre prise est bonne : c’est l’appareil',
+      'Oui, elle a pris le court-circuit, il faut la changer',
+      'Oui, une prise qui fait sauter ne se garde pas',
+      'Sans l’appareil, le disjoncteur tient. Le circuit est donc sain.'
+    ],
+    [
+      'k',
+      'Quel essai t’a prouvé que c’était l’appareil ?',
+      'Débranché, ça tient. Rebranché, ça saute aussitôt',
+      'Il consomme plus que ce qui est écrit dessus',
+      'Il y avait 230 V à la prise quand il était branché',
+      'Un essai avec, un essai sans : c’est une preuve. L’âge ou la chaleur, non.'
+    ],
+    [
+      'c',
+      'Je peux couper le bout noirci et remettre une fiche ?',
+      'Non : on ne s’en sert plus avant réparation et contrôle',
+      'Oui, si je coupe largement au-dessus de la partie noire',
+      'Oui, sur une multiprise avec interrupteur',
+      'Le cordon est écrasé et brûlé. On ne remet pas en service un appareil qu’on n’a pas contrôlé.'
+    ],
+    [
+      's',
+      'Et si l’appareil avait fait sauter le différentiel, et pas le disjoncteur ?',
+      'Il aurait eu une fuite vers la terre, pas un court-circuit',
+      'Il aurait simplement consommé trop de courant',
+      'Il aurait eu le même défaut, mais plus loin du tableau',
+      'Le disjoncteur voit trop de courant. Le différentiel voit du courant qui se perd vers la terre.'
+    ],
+    [
+      'k',
+      'Pourquoi il saute à la seconde, et pas après dix minutes ?',
+      'Le courant devient énorme d’un seul coup',
+      'Le disjoncteur est encore froid, donc plus sensible',
+      'L’appareil consomme davantage à l’allumage',
+      'Un court-circuit déclenche la partie magnétique, instantanée. Une surcharge, elle, met du temps à chauffer.'
+    ],
+    [
+      's',
+      'Et s’il sautait avec n’importe quel appareil sur cette prise ?',
+      'Je chercherais dans la prise ou dans le câble',
+      'Je chercherais un appareil qui fuit à la terre',
+      'Je remplacerais le disjoncteur par un neuf',
+      'Le point commun, c’est la prise. On cherche toujours ce qui est commun aux essais qui échouent.'
+    ],
+    [
+      'c',
+      'C’était dangereux ?',
+      'Oui, il pouvait brûler. Le disjoncteur a coupé à temps',
+      'Non : tant que ça coupe, il n’y a aucun risque',
+      'Non : un cordon abîmé chauffe, mais ne brûle pas',
+      'On dit la vérité, sans faire peur : la protection a marché, et l’appareil ne sert plus.'
+    ]
+  ],
+  surch: [
+    [
+      'c',
+      'Pourquoi ça tient un quart d’heure, et après ça coupe ?',
+      'Un peu trop de courant : il chauffe lentement, puis il coupe',
+      'Une petite fuite s’ajoute à chaque minute, puis il coupe',
+      'La tension baisse peu à peu, jusqu’à ce qu’il coupe',
+      'Un peu trop de courant, et la partie thermique met plusieurs minutes. Beaucoup trop, et elle va plus vite.'
+    ],
+    [
+      'k',
+      'Quel chiffre prouve la surcharge ?',
+      'Le courant à la pince, plus grand que le calibre',
+      'La tension à la prise, plus basse que 230 V',
+      'L’isolement du circuit, plus bas que 0,5 MΩ',
+      'Exemple : 22 A sur un disjoncteur de 20 A. La mesure et le calibre, côte à côte.'
+    ],
+    [
+      's',
+      'Et si la pince avait montré 11 A sur un 20 A, et qu’il coupe quand même ?',
+      'C’est le disjoncteur qui est fatigué',
+      'C’est quand même une surcharge, mais courte',
+      'C’est une fuite à la terre que la pince ne voit pas',
+      'Il coupe sous son calibre : il n’est plus fiable. On le remplace par le même.'
+    ],
+    [
+      'c',
+      'Mettez-moi un 32 A et on n’en parle plus !',
+      'Non : le fil dans le mur chaufferait avant que ça coupe',
+      'Oui, si on n’utilise jamais plus de 20 A à la fois',
+      'Oui, à condition de changer aussi les prises',
+      'Le disjoncteur protège le fil. 2,5 mm² : 20 A au plus.'
+    ],
+    [
+      'c',
+      'Alors je fais quoi, ce soir ?',
+      'Ne pas allumer les deux plus gros en même temps',
+      'Les brancher sur la même multiprise, avec un interrupteur',
+      'Attendre dix minutes entre deux réarmements',
+      'Une solution pour ce soir, une vraie solution ensuite : un circuit de plus.'
+    ],
+    [
+      'k',
+      'Four 2 500 W et bouilloire 2 200 W sur le même circuit : ça fait combien ?',
+      'Environ 20 A',
+      'Environ 11 A',
+      'Environ 32 A',
+      '4 700 W divisés par 230 V : 20,4 A. Le circuit est déjà plein, sans rien d’autre.'
+    ],
+    [
+      'k',
+      'La vraie réparation, c’est quoi ?',
+      'Un circuit de plus pour le gros appareil',
+      'Un disjoncteur de courbe D, plus tolérant',
+      'Un disjoncteur de 25 A sur le même fil',
+      'On ne change pas la protection : on partage la charge.'
+    ]
+  ],
+  disj_faible: [
+    [
+      'c',
+      'Vous êtes sûr que ce n’est pas moi qui branche trop de choses ?',
+      'Sûr : j’ai mesuré, vous êtes sous la limite',
+      'Il est possible que ce soit vous : débranchez tout par sécurité',
+      'C’est vous : un disjoncteur ne se trompe jamais',
+      'La pince est sous le calibre et ça coupe quand même : le client n’y est pour rien.'
+    ],
+    [
+      'k',
+      'Comment tu l’as distingué d’une surcharge ?',
+      'Le courant mesuré est plus petit que le calibre',
+      'Il coupe tout de suite, et pas après quelques minutes',
+      'Le différentiel tombe en même temps que lui',
+      'Même symptôme, même délai. Seule la mesure du courant fait la différence.'
+    ],
+    [
+      'k',
+      'Tu le remplaces par quoi ?',
+      'Le même calibre et la même courbe',
+      'Un calibre au-dessus, pour qu’il ne coupe plus',
+      'Un calibre en dessous, pour plus de sécurité',
+      'Le calibre dépend du fil, et le fil n’a pas changé.'
+    ],
+    [
+      's',
+      'Et si la borne du disjoncteur était brune et desserrée ?',
+      'Refaire la connexion, et remplacer l’appareil',
+      'Resserrer la borne suffit, l’appareil est bon',
+      'Nettoyer la borne et passer à un calibre au-dessus',
+      'Une borne desserrée chauffe, et cette chaleur suffit à faire déclencher. Regarde toujours les bornes avant d’accuser l’appareil.'
+    ],
+    [
+      'k',
+      'Tableau ouvert, tu vas y mettre les mains. D’abord ?',
+      'Couper en amont, condamner, vérifier au VAT',
+      'Baisser ce disjoncteur, puis vérifier au VAT en dessous',
+      'Couper le différentiel de la rangée, puis travailler',
+      'Le haut du disjoncteur reste sous tension même baissé. On coupe plus haut.'
+    ],
+    [
+      'c',
+      'Ça s’use, un disjoncteur ?',
+      'Oui, surtout s’il a souvent coupé ou eu chaud',
+      'Non, seuls les différentiels vieillissent',
+      'Oui, il faut les changer tous les cinq ans',
+      'Un levier mou, un déclenchement trop tôt : ce sont les signes de fatigue.'
+    ]
+  ],
+  fuite_app: [
+    [
+      'c',
+      'C’est quoi, une fuite ? Il n’y a pas d’eau par terre !',
+      'Du courant s’échappe par la carcasse vers la terre',
+      'Du courant se perd dans un mauvais contact de la prise',
+      'Le compteur mesure plus que ce que vous consommez',
+      'On parle de fuite de courant. Le différentiel compare ce qui part et ce qui revient : s’il en manque, il coupe.'
+    ],
+    [
+      'k',
+      'Quelle mesure accuse l’appareil ?',
+      'Son isolement, bien plus faible que 0,5 MΩ',
+      'Son courant, bien plus fort que d’habitude',
+      'Sa résistance, bien plus faible que celle de la plaque',
+      'Au mégohmmètre, entre ses fils et sa carcasse. Trop bas, il laisse passer le courant.'
+    ],
+    [
+      'c',
+      'Je le branche sur l’autre rangée, et ça ira ?',
+      'Non : l’autre différentiel tombera, et l’appareil reste dangereux',
+      'Oui, si l’autre rangée est moins chargée',
+      'Oui, mais il faudra passer l’autre en type A',
+      'Changer de prise ne répare pas l’appareil. Il attend une réparation.'
+    ],
+    [
+      's',
+      'Et s’il n’y avait pas eu de fil de terre à la prise ?',
+      'Il n’aurait coupé qu’au moment où quelqu’un touche l’appareil',
+      'Il aurait coupé pareil, il n’a pas besoin de la terre',
+      'C’est le disjoncteur qui aurait coupé à sa place',
+      'La terre évacue la fuite avant toi. Sans elle, c’est toi le chemin.'
+    ],
+    [
+      'k',
+      'Dans quel ordre tu as cherché ?',
+      'Tout baisser, réarmer, relever un par un, puis débrancher',
+      'Débrancher tous les appareils, puis changer le différentiel',
+      'Mesurer chaque prise de la maison, puis réarmer',
+      'Du plus grand au plus petit : la rangée, le circuit, l’appareil.'
+    ],
+    [
+      'c',
+      'Et mon différentiel, il est encore bon ?',
+      'Oui, il vient de prouver qu’il marche. On essaie aussi le T',
+      'Oui, mais il ne supportera pas une deuxième fuite',
+      'Non : après un défaut, on le remplace par précaution',
+      'Il a coupé quand il fallait. On ne remplace pas celui qui vous a protégé.'
+    ],
+    [
+      's',
+      'Et s’il tombait seulement quand l’appareil chauffe ?',
+      'La résistance chauffante serait le premier suspect',
+      'Le disjoncteur du circuit serait trop faible',
+      'Le cordon serait trop fin pour sa puissance',
+      'Un isolant abîmé tient parfois à froid et lâche à chaud. On mesure juste après l’arrêt.'
+    ]
+  ],
+  fuite_ext: [
+    [
+      'c',
+      'Pourquoi seulement quand il pleut ?',
+      'L’eau dans la boîte fait passer le courant vers la terre',
+      'L’humidité augmente la consommation du luminaire',
+      'Le froid et la pluie rendent le différentiel plus sensible',
+      'L’humidité fait un pont entre les fils et la terre. Par temps sec, il disparaît.'
+    ],
+    [
+      'c',
+      'Et si je mets du silicone partout ?',
+      'Non : il faut une boîte d’extérieur et ses presse-étoupes',
+      'Oui, si on le refait tous les deux ou trois ans',
+      'Oui, mais seulement autour du couvercle',
+      'Le silicone vieillit et cache le problème. Un presse-étoupe serre le câble, et l’eau reste dehors.'
+    ],
+    [
+      'k',
+      'Il fait sec le jour de ta visite. Comment tu prouves la fuite ?',
+      'Au mégohmmètre : la boîte est encore humide dedans',
+      'Au voltmètre : la tension serait plus basse que 230 V',
+      'À la pince : le luminaire tirerait trop de courant',
+      'L’eau stagne dans la boîte longtemps après l’averse. La mesure la voit.'
+    ],
+    [
+      'k',
+      'Le câble doit entrer dans la boîte par où ?',
+      'Par le bas',
+      'Par le haut',
+      'Par l’arrière, à travers le mur',
+      'Par le bas, l’eau goutte avant d’entrer. Par le haut, elle suit le câble jusqu’aux bornes.'
+    ],
+    [
+      's',
+      'Et si tu avais juste remis le différentiel, sans chercher ?',
+      'Il serait retombé, et l’eau aurait rongé les bornes',
+      'Il aurait tenu, une fois la boîte sèche',
+      'Il aurait fini par passer en court-circuit au compteur',
+      'Remettre n’est pas réparer.'
+    ],
+    [
+      'c',
+      'Je peux laisser le reste de la maison allumé en attendant ?',
+      'Oui : je laisse seulement le circuit extérieur coupé',
+      'Non : tant qu’il y a une fuite, on coupe le général',
+      'Oui, tout, tant qu’il ne pleut pas',
+      'On isole le circuit en défaut, on le condamne, et la maison revit.'
+    ],
+    [
+      'k',
+      'Quel indice de protection tu choisis pour dehors ?',
+      'IP44 au moins, IP55 s’il reçoit des jets d’eau',
+      'IP24, qui résiste déjà bien à la pluie',
+      'IP40 au moins, avec un joint de silicone',
+      'Le deuxième chiffre parle de l’eau. 4 : projections. 5 : jets.'
+    ]
+  ],
+  ncross: [
+    [
+      'c',
+      'Mon voisin s’est trompé de quoi, au juste ?',
+      'Il a remis le fil bleu sous le différentiel d’à côté',
+      'Il a mis un disjoncteur trop faible pour la lampe',
+      'Il a inversé la phase et le neutre sur le disjoncteur',
+      'La phase part d’une rangée et le neutre revient par l’autre. Chaque différentiel croit voir une fuite.'
+    ],
+    [
+      'k',
+      'Quel indice t’a mis sur la voie ?',
+      'Deux différentiels qui tombent ensemble',
+      'Un disjoncteur qui tombe avec son différentiel',
+      'Un différentiel qui tombe après quelques minutes',
+      'Une vraie fuite fait tomber un seul différentiel : le sien. Deux ensemble, c’est un neutre mal rangé.'
+    ],
+    [
+      'k',
+      'Tu as mesuré un bon isolement. Pourquoi c’était utile ?',
+      'Ça écarte la fuite : il reste une erreur de câblage',
+      'Ça prouve que les deux différentiels sont à changer',
+      'Ça prouve que la panne est dans la lampe',
+      'Une mesure qui dit « bon » élimine une piste. Elle vaut autant qu’une mesure mauvaise.'
+    ],
+    [
+      'c',
+      'Pourquoi ça ne sautait pas quand la lumière était éteinte ?',
+      'Sans courant, rien ne revient par le mauvais côté',
+      'Lampe éteinte, le neutre est coupé par l’interrupteur',
+      'Lampe éteinte, la fuite est trop petite pour être vue',
+      'Le déséquilibre n’existe que lorsque le courant circule.'
+    ],
+    [
+      's',
+      'Et si on supprimait un des deux différentiels ?',
+      'Surtout pas : on remet le neutre à sa place',
+      'C’est possible si l’autre passe à 63 A',
+      'C’est la solution quand on ne trouve pas la fuite',
+      'On répare le câblage, on ne retire jamais une protection.'
+    ],
+    [
+      'k',
+      'La règle à retenir pour chaque circuit ?',
+      'Phase et neutre passent sous le même différentiel',
+      'Chaque circuit a son propre différentiel',
+      'Tous les neutres reviennent sur le même peigne',
+      'Deux fils, une seule rangée. On repère le bleu en même temps que le rouge.'
+    ]
+  ],
+  npe: [
+    [
+      'c',
+      'Ça sautait avec tous mes appareils, même les neufs !',
+      'Le défaut est dans la boîte : tous les appareils passent par là',
+      'Vos appareils ont tous un petit défaut d’isolement',
+      'Le différentiel est devenu trop sensible avec l’âge',
+      'Quand tout fait tomber le différentiel, on cherche ce qui est commun à tout.'
+    ],
+    [
+      'k',
+      'Quelle mesure le montre ?',
+      'Presque 0 Ω entre neutre et terre, hors tension',
+      'Presque 0 Ω entre phase et neutre, hors tension',
+      'OL entre neutre et terre, hors tension',
+      'Ces deux fils ne doivent jamais se toucher après le différentiel.'
+    ],
+    [
+      'c',
+      'Pourquoi rien ne saute quand tout est éteint ?',
+      'Il faut du courant dans le neutre pour qu’il se trompe de chemin',
+      'Il faut que la phase chauffe pour toucher la terre',
+      'Il faut plusieurs appareils pour dépasser 30 mA',
+      'Le courant du retour se partage entre neutre et terre. Pas de courant, pas de partage.'
+    ],
+    [
+      'k',
+      'Neutre et terre sont pourtant reliés chez le distributeur. Alors, pourquoi pas ici ?',
+      'Ce qui passe par la terre manque au différentiel',
+      'Le neutre de la maison n’est pas le même que celui de la rue',
+      'Le fil de terre est trop fin pour servir de neutre',
+      'Avant le différentiel, il ne voit rien. Après, chaque milliampère qui prend la terre est une fuite.'
+    ],
+    [
+      's',
+      'Et si le fil nu avait été la phase, et pas le neutre ?',
+      'La protection aurait sauté tout de suite, sans appareil',
+      'Rien, tant qu’aucun appareil n’est branché',
+      'La prise serait morte, mais rien n’aurait sauté',
+      'Phase contre terre : le défaut est franc, immédiat.'
+    ],
+    [
+      'k',
+      'Comment tu refais cette boîte ?',
+      'Fils dénudés juste ce qu’il faut, un connecteur par couleur',
+      'Neutre et terre ensemble sur un connecteur, phase à part',
+      'Ruban isolant sur le fil nu, puis boîte refermée',
+      'Trop dénudé, c’est exactement ce qui a causé la panne.'
+    ]
+  ],
+  cumul: [
+    [
+      'c',
+      'Lequel de mes appareils est en panne ?',
+      'Aucun : chacun fuit un peu, et ensemble c’est trop',
+      'Le plus ancien : ce sont les vieux appareils qui fuient',
+      'Celui qui était allumé quand ça a coupé',
+      'Les appareils électroniques ont une petite fuite normale. Dix petites fuites font une grande.'
+    ],
+    [
+      'k',
+      'Pourquoi ça ne tombe pas toujours au même moment ?',
+      'Ça dépend du nombre d’appareils branchés ensemble',
+      'Ça dépend de la puissance totale consommée',
+      'Ça dépend de la température du tableau',
+      'On est juste sous la limite. Un appareil de plus, et ça bascule.'
+    ],
+    [
+      'c',
+      'Remplacez mon 30 mA par un 300, ça tiendra !',
+      'Non : le 30 mA protège votre vie. On répartit les circuits',
+      'Oui : un 300 mA protège autant, et coupe moins souvent',
+      'Oui, mais seulement pour le salon et le bureau',
+      '300 mA protège du feu, pas une personne. On ajoute plutôt un différentiel 30 mA.'
+    ],
+    [
+      'k',
+      'Comment tu mesures ces fuites sans rien débrancher ?',
+      'Une pince de fuite, autour de phase et neutre ensemble',
+      'Une pince ordinaire, autour de la phase seule',
+      'Un ohmmètre, entre phase et terre, sous tension',
+      'Aller et retour s’annulent. Ce qui reste à l’écran, c’est ce qui part à la terre.'
+    ],
+    [
+      's',
+      'Et si la pince montrait une grosse fuite sur un seul circuit ?',
+      'Je chercherais un défaut sur ce circuit',
+      'Je le déplacerais sur l’autre différentiel',
+      'Je passerais ce circuit sur un 300 mA',
+      'Une fuite répartie, on partage. Une fuite concentrée, on la répare.'
+    ],
+    [
+      'k',
+      'La solution propre ?',
+      'Partager les circuits sur un différentiel de plus',
+      'Remplacer le différentiel par un neuf identique',
+      'Débrancher la terre des appareils électroniques',
+      'Chaque différentiel voit alors deux fois moins de fuites.'
+    ]
+  ],
+  id_hs: [
+    [
+      'c',
+      'Il ne sautait jamais. C’est plutôt bon signe, non ?',
+      'Non : il ne sautait plus, même quand il l’aurait fallu',
+      'Oui : c’est que l’installation n’a aucune fuite',
+      'Oui : les bons modèles ne sautent presque jamais',
+      'Une protection morte est silencieuse. C’est pour cela qu’on appuie sur T.'
+    ],
+    [
+      'c',
+      'J’appuie quand, sur ce bouton T ?',
+      'Régulièrement, par exemple une fois par mois',
+      'Seulement après une coupure ou un orage',
+      'Jamais : appuyer dessus l’use pour rien',
+      'Il doit tomber à chaque appui. S’il ne tombe pas, on appelle.'
+    ],
+    [
+      'k',
+      'Le bouton T marche. Ça suffit pour dire qu’il est bon ?',
+      'Non : le contrôleur mesure aussi le courant et le temps de coupure',
+      'Oui : le bouton T crée une vraie fuite à la terre',
+      'Oui, s’il coupe bien toute la rangée',
+      'Le T prouve que le mécanisme bouge. L’appareil de mesure prouve qu’il protège.'
+    ],
+    [
+      'k',
+      'Tu lis quoi, sur un 30 mA en bon état ?',
+      'Une coupure entre 15 et 30 mA',
+      'Une coupure entre 30 et 60 mA',
+      'Une coupure dès les premiers milliampères',
+      'Il doit couper avant 30 mA, et ne pas couper pour presque rien, en dessous de 15.'
+    ],
+    [
+      's',
+      'Et si le client refuse de le remplacer aujourd’hui ?',
+      'Je l’écris sur le compte rendu, avec le danger expliqué',
+      'Je lui fais signer une décharge, et c’est réglé',
+      'Je coupe la rangée et je repars sans rien dire',
+      'On informe, par écrit. On ne remet pas une installation sans protection en disant que tout va bien.'
+    ],
+    [
+      'k',
+      'Tu commandes lequel ?',
+      'Même calibre, 30 mA, et le type qu’il faut pour les circuits',
+      'Même marque, 300 mA, pour éviter les coupures',
+      'Un disjoncteur différentiel de 500 mA',
+      'On regarde ce qu’il protège avant de choisir le type.'
+    ]
+  ],
+  id_amont: [
+    [
+      'c',
+      'Même en baissant tous les petits, il retombe. C’est quoi ?',
+      'Le défaut est dans lui ou juste derrière, pas dans vos circuits',
+      'Un de vos appareils fuit, même éteint',
+      'Le compteur envoie trop de tension',
+      'Plus aucun circuit derrière, et il tombe encore : la recherche se réduit à lui et à son peigne.'
+    ],
+    [
+      'k',
+      'Pourquoi c’est une bonne question, « tout est baissé ? »',
+      'Elle élimine tous les circuits d’un coup',
+      'Elle repose le différentiel avant l’essai',
+      'Elle évite un pic de courant au réarmement',
+      'Une seule manœuvre, et tu sais de quel côté chercher.'
+    ],
+    [
+      'c',
+      'Je peux le tenir levé avec du ruban ?',
+      'Surtout pas : il coupe parce qu’il y a un danger',
+      'Oui, si vous baissez les prises de la cuisine',
+      'Oui, une nuit : il finit par refroidir',
+      'De toute façon, il coupe même si on tient la manette. Et on ne bloque jamais une protection.'
+    ],
+    [
+      'k',
+      'La borne d’arrivée est un peu brune. Qu’est-ce que ça te dit ?',
+      'Elle a chauffé : tout le serrage de l’amont est à contrôler',
+      'Il a reçu la foudre : le parafoudre est à changer',
+      'Il est sous-dimensionné : il faut un 63 A',
+      'Une borne qui chauffe abîme l’appareil. On ne remplace pas sans refaire la connexion.'
+    ],
+    [
+      's',
+      'Et s’il tenait avec tout baissé, mais tombait en relevant le troisième ?',
+      'Le défaut serait sur ce troisième circuit',
+      'Le différentiel serait trop chargé, il faudrait répartir',
+      'Le défaut serait sur les deux premiers',
+      'Celui qui fait tomber est le coupable.'
+    ],
+    [
+      'k',
+      'Pour travailler sur ses bornes d’arrivée, tu coupes où ?',
+      'Au disjoncteur de branchement, puis VAT',
+      'Sur ce différentiel, puis VAT en dessous',
+      'Sur les disjoncteurs de la rangée, puis VAT',
+      'Ses bornes d’arrivée restent sous tension tant que le général est fermé.'
+    ]
+  ],
+  open_N: [
+    [
+      'c',
+      'Mon testeur s’allume, et pourtant rien ne marche !',
+      'Votre testeur voit la phase. Il manque le fil du retour',
+      'Votre testeur s’allume avec la terre, pas avec la phase',
+      'La tension est là, mais trop faible pour vos appareils',
+      'Sans neutre, le courant ne peut pas revenir. Le tournevis testeur, lui, s’allume avec la phase seule.'
+    ],
+    [
+      'k',
+      'Quelles mesures t’ont donné la réponse ?',
+      '0 V entre phase et neutre, 230 V entre phase et terre',
+      '0 V entre phase et neutre, 0 V entre phase et terre',
+      '230 V entre phase et neutre, 0 V entre phase et terre',
+      'La terre sert de témoin : elle montre que la phase est là.'
+    ],
+    [
+      'k',
+      'Les premières prises marchent, les suivantes non. Où tu ouvres ?',
+      'La dernière qui marche et la première qui ne marche pas',
+      'La première de la ligne, près du tableau',
+      'La dernière de la ligne, puis je remonte',
+      'La coupure est entre les deux : un fil sorti de l’une ou de l’autre.'
+    ],
+    [
+      's',
+      'Et s’il y avait 0 V entre phase et terre aussi ?',
+      'La phase serait coupée',
+      'Le neutre et la terre seraient inversés',
+      'Le neutre serait coupé un peu plus loin',
+      'Plus de phase, plus rien à voir pour la terre.'
+    ],
+    [
+      'c',
+      'C’était dangereux, ce fil sorti ?',
+      'Oui : par un appareil branché, la phase revient sur le bleu',
+      'Non : sans neutre, il n’y a plus de tension',
+      'Non : le fil bleu est toujours à zéro volt',
+      'Une prise morte n’est pas une prise sans danger. On coupe et on vérifie, toujours.'
+    ],
+    [
+      'k',
+      'Avant de refermer, le geste qui évite la même panne ?',
+      'Tirer sur chaque fil, un par un',
+      'Remettre le courant et essayer deux fois',
+      'Ajouter du ruban autour de chaque borne',
+      'Un fil mal pris vient dans la main. Mieux vaut maintenant que dans six mois.'
+    ]
+  ],
+  open_L: [
+    [
+      'c',
+      'J’avais pourtant suivi un tuto…',
+      'Le fil n’était pas enfoncé jusqu’au bout dans la borne',
+      'Le fil était trop gros pour ce modèle de prise',
+      'Il fallait inverser la phase et le neutre',
+      'Dans une borne automatique, le fil dénudé à la bonne longueur s’enfonce à fond. Puis on tire dessus.'
+    ],
+    [
+      'k',
+      '0 V entre phase et neutre, 0 V entre phase et terre. Conclusion ?',
+      'La phase n’arrive pas à cette prise',
+      'Le neutre n’arrive pas à cette prise',
+      'La terre n’arrive pas à cette prise',
+      'Si le neutre manquait, la terre verrait encore la phase.'
+    ],
+    [
+      'k',
+      'Six prises à la suite, les trois dernières mortes. Ta première mesure ?',
+      'Entre la troisième et la quatrième, là où ça change',
+      'À la sixième, puis je remonte prise par prise',
+      'Au tableau, à la sortie du disjoncteur',
+      'On va là où le bon devient mauvais.'
+    ],
+    [
+      's',
+      'Et si toutes les prises du circuit étaient mortes ?',
+      'Je commencerais au tableau, au départ du circuit',
+      'Je commencerais par la dernière prise',
+      'Je commencerais par la prise la plus utilisée',
+      'Tout le circuit est mort : le point commun, c’est son départ.'
+    ],
+    [
+      'c',
+      'Je peux le refaire moi-même la prochaine fois ?',
+      'Oui, mais couper ne suffit pas : on vérifie l’absence de tension',
+      'Oui, si vous coupez bien l’interrupteur de la pièce',
+      'Oui, tant que vous ne touchez pas au fil rouge',
+      'On ne fait pas peur, on dit ce qui compte. Et un doute, on appelle.'
+    ],
+    [
+      'k',
+      'Quelle longueur tu dénudes ?',
+      'Celle gravée au dos de la prise',
+      'Environ deux centimètres, par sécurité',
+      'Le moins possible, pour ne pas laisser de cuivre',
+      'Trop court, la borne serre l’isolant. Trop long, du cuivre dépasse.'
+    ]
+  ],
+  borne: [
+    [
+      'c',
+      'Pourquoi elle a fondu, si le disjoncteur n’a pas sauté ?',
+      'Le courant était normal : c’est le mauvais contact qui a chauffé',
+      'Le disjoncteur était trop gros pour cette prise',
+      'Il y avait une fuite, mais trop petite pour lui',
+      'Une borne desserrée chauffe sans dépasser le calibre. Aucun disjoncteur ordinaire ne le voit.'
+    ],
+    [
+      'c',
+      'Je resserre la vis et c’est bon ?',
+      'Non : la prise a cuit, je la remplace et je coupe le fil noirci',
+      'Oui, si le plastique n’est pas complètement fondu',
+      'Oui, et on limite cette prise aux petits appareils',
+      'Un métal qui a chauffé tient mal, un plastique cuit isole mal.'
+    ],
+    [
+      'k',
+      'Quels signes t’ont mis sur la piste ?',
+      'Prise tiède, odeur de plastique, courant qui va et vient',
+      'Différentiel qui tombe dès qu’on branche un appareil',
+      'Disjoncteur qui tombe au bout de quelques minutes',
+      'Tiède au toucher, brun autour des trous : on débranche et on ouvre.'
+    ],
+    [
+      's',
+      'Et si le fil était noirci sur dix centimètres ?',
+      'Je coupe jusqu’au cuivre propre, et je tire un fil neuf s’il le faut',
+      'Je gaine la partie noircie et je raccourcis le moins possible',
+      'Je rallonge avec un domino, glissé dans la gaine',
+      'Un isolant cuit ne protège plus. Pas de raccord caché dans la gaine.'
+    ],
+    [
+      'k',
+      'Tu contrôles quoi d’autre, sur ce circuit ?',
+      'La prise d’avant et celle d’après, au moins',
+      'Le différentiel, qui aurait dû couper',
+      'Seulement la prise réparée, sous tension',
+      'Même poseur, même jour : le même serrage. Souvent, il y en a une deuxième.'
+    ],
+    [
+      'c',
+      'Comment je peux m’en rendre compte à temps ?',
+      'Prise tiède, brune ou qui sent : débranchez et appelez',
+      'Regardez si le disjoncteur chauffe plus que les autres',
+      'Il n’y a aucun signe avant qu’elle brûle',
+      'Trois signes simples à donner à tout le monde.'
+    ],
+    [
+      'k',
+      'Quel appareil use le plus une prise mal serrée ?',
+      'Un gros appareil qui chauffe longtemps',
+      'Un chargeur branché toute la nuit',
+      'Un téléviseur en veille permanente',
+      'Plus le courant est fort et long, plus le mauvais contact chauffe.'
+    ]
+  ],
+  pique: [
+    [
+      'c',
+      'Ça picotait un peu, je mettais des chaussures…',
+      'Ne le touchez plus : même un picotement est un vrai danger',
+      'Tant que ça ne fait que picoter, il n’y a pas de risque',
+      'C’est l’électricité statique, l’air est trop sec',
+      'Le courant passait par le corps. Avec les mains mouillées, ce serait tout autre chose.'
+    ],
+    [
+      'k',
+      'Il y avait deux défauts. Lesquels ?',
+      'L’appareil fuit, et la terre n’arrive pas à la prise',
+      'L’appareil consomme trop, et le disjoncteur est trop gros',
+      'Le neutre est coupé, et la phase est sur la carcasse',
+      'Un seul défaut, et la terre ou le différentiel t’aurait protégé. C’est le cumul qui est dangereux.'
+    ],
+    [
+      'k',
+      'Si tu répares seulement l’appareil, que reste-t-il ?',
+      'Une prise sans terre, qui ne protégera pas le prochain',
+      'Un différentiel usé, qu’il faut aussi remplacer',
+      'Plus rien : c’est l’appareil qui causait tout',
+      'On répare les deux, et on contrôle les autres prises.'
+    ],
+    [
+      'k',
+      'Comment tu prouves que la terre est revenue ?',
+      'Moins de 2 Ω entre la broche et la barrette du tableau',
+      '230 V entre la phase et la broche de terre',
+      'Le fil vert-jaune est bien vissé sur la broche',
+      'Hors tension, à l’ohmmètre. Voir le fil vert-jaune ne suffit pas.'
+    ],
+    [
+      's',
+      'Et si la terre avait été bonne ?',
+      'Le différentiel serait tombé dès la mise en marche',
+      'Le disjoncteur serait tombé au bout de quelques minutes',
+      'On aurait senti les mêmes picotements, en plus faible',
+      'La fuite serait partie par la terre, et le différentiel l’aurait vue.'
+    ],
+    [
+      'c',
+      'Et mon différentiel, il ne sert à rien ?',
+      'Il ne voit la fuite que si le courant s’échappe. Je l’essaie',
+      'Il est mort, sinon il aurait coupé au premier picotement',
+      'Il ne protège que contre les surcharges',
+      'Un danger est passé près : on teste toute la chaîne de protection.'
+    ]
+  ],
+  lampe: [
+    [
+      'c',
+      'Vous vous déplacez pour une ampoule ?',
+      'Et j’ai vérifié que l’interrupteur et la douille sont bons',
+      'La prochaine fois, ce sera peut-être le câblage',
+      'Une ampoule grillée peut faire sauter le tableau',
+      'Une panne simple se prouve comme une autre. Et le client sait que le reste va bien.'
+    ],
+    [
+      'k',
+      'Qu’est-ce qui t’a prouvé que ce n’était que la lampe ?',
+      '230 V à la douille, et une lampe neuve s’allume',
+      '230 V à l’interrupteur, et le disjoncteur est levé',
+      'La lampe ne conduit plus à l’ohmmètre',
+      'La tension arrive : tout ce qui est avant est bon.'
+    ],
+    [
+      'c',
+      'Je peux mettre une ampoule plus forte ?',
+      'Pas plus que la puissance écrite sur le luminaire',
+      'Oui, tant que le disjoncteur ne saute pas',
+      'Oui, si le culot est le même',
+      'Trop de watts, et l’abat-jour ou la douille chauffe. En LED, on a la lumière sans la chaleur.'
+    ],
+    [
+      's',
+      'Et s’il y avait eu 0 V à la douille ?',
+      'Je remonterais : interrupteur, boîte, puis tableau',
+      'Je remplacerais la douille, puis la lampe',
+      'Je chercherais une fuite à la terre',
+      'On suit le courant à l’envers jusqu’à retrouver 230 V.'
+    ],
+    [
+      'c',
+      'Pour changer l’ampoule, il suffit d’éteindre ?',
+      'Coupez aussi au disjoncteur, et laissez-la refroidir',
+      'Oui : interrupteur ouvert, la douille est sans tension',
+      'Oui, si c’est une LED : elle fonctionne en basse tension',
+      'Si l’interrupteur coupe le neutre par erreur, la douille reste à 230 V, lampe éteinte.'
+    ],
+    [
+      's',
+      'Et si les ampoules grillaient toutes les semaines ?',
+      'Un mauvais contact, trop de tension ou trop de chaleur',
+      'Un disjoncteur trop fort pour ce circuit',
+      'Un différentiel qui laisse passer du courant',
+      'Une ampoule qui meurt, c’est normal. Dix, c’est un symptôme.'
+    ]
+  ],
+  inter: [
+    [
+      'c',
+      'Il faisait pourtant clic !',
+      'Le bouton bougeait, mais son contact ne se fermait plus',
+      'Le clic prouve qu’il marche : c’était le fil derrière',
+      'Le bruit vient du courant qui passe dedans',
+      'Le bruit vient du ressort. Le courant, lui, a besoin du contact.'
+    ],
+    [
+      'k',
+      'Quelles deux mesures suffisent ?',
+      '230 V à l’entrée, 0 V à la sortie, bouton fermé',
+      '230 V à l’entrée, 230 V à la sortie, bouton fermé',
+      '230 V à l’entrée, 0 V à la sortie, bouton ouvert',
+      'La phase entre et ne ressort pas : l’interrupteur est en cause.'
+    ],
+    [
+      's',
+      'Et si tu avais lu 230 V des deux côtés, lampe éteinte ?',
+      'Il serait bon : je chercherais plus loin, vers la lampe',
+      'Il serait mort : la phase doit s’arrêter à l’entrée',
+      'Il serait monté à l’envers, je l’inverserais',
+      'La phase ressort : on avance jusqu’à la lampe et au neutre.'
+    ],
+    [
+      'k',
+      'Hors tension, comment tu confirmes ?',
+      'À l’ohmmètre : OL, même bouton fermé',
+      'À l’ohmmètre : 0 Ω, bouton ouvert',
+      'Au voltmètre : 0 V entre ses deux bornes',
+      'Fermé, un bon contact affiche presque 0 Ω. Celui-ci reste sur OL.'
+    ],
+    [
+      'c',
+      'Pourquoi vous coupez au tableau ? Il suffit de laisser éteint !',
+      'Même éteint, la phase attend derrière l’interrupteur',
+      'Éteint, le neutre reste branché à la lampe',
+      'Pour ne pas griller l’ampoule en rallumant',
+      'Une borne de l’interrupteur est toujours à 230 V.'
+    ],
+    [
+      'k',
+      'Au remontage, quel fil sur l’interrupteur ?',
+      'La phase, et le retour vers la lampe',
+      'Le neutre, et le retour vers la lampe',
+      'La phase, et le neutre de la lampe',
+      'Couper le neutre éteint la lampe, mais laisse la douille dangereuse.'
+    ]
+  ],
+  vvnav: [
+    [
+      'c',
+      'Ça marchait une fois sur deux !',
+      'Un des deux fils entre les boutons était sorti',
+      'Un des deux boutons était usé',
+      'Le neutre de la lampe faisait mauvais contact',
+      'Deux navettes, deux chemins possibles. S’il en manque un, la lampe s’allume dans une seule combinaison.'
+    ],
+    [
+      'k',
+      'Combien d’essais pour voir toutes les positions ?',
+      'Quatre',
+      'Deux',
+      'Trois',
+      'Deux boutons à deux positions : quatre combinaisons. Deux doivent allumer la lampe.'
+    ],
+    [
+      'k',
+      'Où est la phase quand la lampe est éteinte ?',
+      'Sur une des deux navettes, toujours',
+      'Au tableau seulement, les fils sont morts',
+      'Sur le retour lampe, jusqu’à la douille',
+      'Un va-et-vient garde un fil sous tension même éteint. On coupe avant d’ouvrir.'
+    ],
+    [
+      's',
+      'Et si la lampe ne s’allumait dans aucune position ?',
+      'Je chercherais la phase, le retour ou la lampe',
+      'Je chercherais les deux navettes d’abord',
+      'Je remplacerais les deux boutons',
+      'Une navette coupée laisse toujours une position qui marche.'
+    ],
+    [
+      'k',
+      'Au remontage, l’erreur classique ?',
+      'Mettre une navette sur la borne commune',
+      'Inverser les deux navettes entre elles',
+      'Mettre la phase à gauche plutôt qu’à droite',
+      'Le commun porte la phase d’un côté, le retour de l’autre. Il est souvent repéré L ou d’une autre couleur.'
+    ],
+    [
+      'c',
+      'C’est la peinture qui a causé ça ?',
+      'En démontant les plaques, un fil a été tiré',
+      'La peinture a coulé et isolé un contact',
+      'Le mur humide a fait une petite fuite',
+      'Le client avait donné la clé : « on a démonté les plaques ». Toujours demander ce qui a changé.'
+    ]
+  ],
+  tlbob: [
+    [
+      'c',
+      'C’est quoi, ce petit boîtier ?',
+      'Un interrupteur que chaque bouton commande à distance',
+      'Une minuterie qui éteint après quelques minutes',
+      'Un petit disjoncteur réservé à cette lampe',
+      'Une impulsion et il change de position. Voilà pourquoi on peut mettre autant de boutons qu’on veut.'
+    ],
+    [
+      'k',
+      '230 V sur la bobine pendant l’appui, et aucun clac. Conclusion ?',
+      'Il reçoit l’ordre et ne bouge pas : sa bobine est morte',
+      'Les boutons sont usés, l’ordre arrive trop faible',
+      'Son contact est charbonné, il faut le nettoyer',
+      'La commande arrive. Celui qui ne répond pas est le télérupteur.'
+    ],
+    [
+      'k',
+      'Comment tu confirmes, hors tension ?',
+      'À l’ohmmètre, sur la bobine : OL',
+      'À l’ohmmètre, sur le contact : OL',
+      'Au voltmètre, sur la bobine : 0 V',
+      'Une bobine saine conduit. OL, le fil est coupé dedans.'
+    ],
+    [
+      's',
+      'Et s’il y avait 0 V sur la bobine pendant l’appui ?',
+      'Je chercherais du côté des boutons et de leur fil',
+      'Je remplacerais quand même le télérupteur',
+      'Je chercherais du côté de la lampe',
+      'L’ordre n’arrive pas : la panne est avant.'
+    ],
+    [
+      's',
+      'Et si la bobine était brûlante ?',
+      'Un bouton resté coincé l’alimente en permanence',
+      'Il y a trop de lampes sur son contact',
+      'Le disjoncteur du circuit est trop gros',
+      'Une bobine de télérupteur est faite pour un appui bref. On trouve le bouton avant de remplacer, sinon le neuf grille aussi.'
+    ],
+    [
+      'c',
+      'On peut le remplacer par un interrupteur ?',
+      'Non : vos boutons n’envoient qu’une impulsion',
+      'Oui, si on garde un seul des boutons',
+      'Oui, un interrupteur fait le même travail',
+      'Tout le câblage est prévu pour une commande par impulsion.'
+    ]
+  ],
+  tlbp: [
+    [
+      'c',
+      'Pourquoi les autres boutons marchaient ?',
+      'Chaque bouton commande tout seul, à côté des autres',
+      'Les boutons sont en série, celui-ci était le dernier',
+      'Le télérupteur ignore les boutons en panne',
+      'Les poussoirs sont en parallèle : un mort n’empêche pas les autres.'
+    ],
+    [
+      'k',
+      'Cet indice élimine quoi, d’un coup ?',
+      'Le télérupteur, la lampe et le disjoncteur',
+      'Seulement la lampe : le reste est à vérifier',
+      'Le bouton : la panne est donc dans le câble',
+      'Avec un autre bouton, tout marche. Donc tout ce qui est commun est bon.'
+    ],
+    [
+      'k',
+      'Quelle mesure sur le bouton suspect ?',
+      '230 V à l’entrée, 0 V à la sortie pendant l’appui',
+      '0 V à l’entrée, 0 V à la sortie pendant l’appui',
+      '230 V à l’entrée, 230 V à la sortie pendant l’appui',
+      'La phase arrive, l’appui ne la fait pas passer.'
+    ],
+    [
+      's',
+      'Et si aucun bouton ne marchait ?',
+      'Ce qui est commun : bobine, disjoncteur, fil de commande',
+      'Chaque bouton, l’un après l’autre',
+      'La lampe, puis le neutre de la lampe',
+      'Trois boutons ne meurent pas le même jour. On cherche le point commun.'
+    ],
+    [
+      's',
+      'Et si le bouton restait coincé enfoncé ?',
+      'La bobine chaufferait, les autres boutons ne feraient plus rien',
+      'La lampe resterait allumée, rien de plus',
+      'Le disjoncteur tomberait aussitôt',
+      'La bobine reste alimentée : elle ne voit plus d’impulsion, et elle finit par griller.'
+    ],
+    [
+      'c',
+      'Je peux en ajouter un près de l’entrée ?',
+      'Oui : deux fils à relier aux autres boutons',
+      'Oui, mais il faut un deuxième télérupteur',
+      'Non : un télérupteur accepte trois boutons au plus',
+      'C’est l’avantage du télérupteur. S’il a des voyants, on vérifie que l’appareil les accepte.'
+    ]
+  ],
+  tlcont: [
+    [
+      'c',
+      'On entend le clac, donc il marche, non ?',
+      'La bobine marche, mais son contact ne laisse plus passer',
+      'Oui : la panne est forcément dans la lampe',
+      'Oui : ce sont les boutons qui sont usés',
+      'Deux parties dans le même boîtier : celle qui reçoit l’ordre, et celle qui alimente la lampe.'
+    ],
+    [
+      'k',
+      'Quelle mesure sépare la bobine du contact ?',
+      '230 V à l’entrée du contact, 0 V à la sortie après le clac',
+      '230 V sur la bobine, tant qu’on appuie',
+      '0 V sur la bobine, une fois relâché',
+      'Il claque, la bobine est bonne. On passe donc au contact.'
+    ],
+    [
+      'k',
+      'Il est très chaud. Pourquoi ?',
+      'Un contact charbonné laisse mal passer, et il chauffe',
+      'Sa bobine reste alimentée tant que la lampe brille',
+      'Le disjoncteur lui envoie trop de courant',
+      'Comme une borne desserrée. C’est aussi un risque de feu.'
+    ],
+    [
+      's',
+      'Et si le neuf chauffait aussi au bout d’une semaine ?',
+      'Je compterais les lampes : il y en a peut-être trop',
+      'Je remplacerais les boutons poussoirs',
+      'Je monterais un disjoncteur plus faible',
+      'Beaucoup de LED allumées ensemble tirent un fort courant d’appel. La notice donne le nombre permis.'
+    ],
+    [
+      's',
+      'Et s’il n’y avait pas eu de clac ?',
+      'J’aurais mesuré la bobine pendant l’appui',
+      'J’aurais mesuré le contact, bouton relâché',
+      'J’aurais remplacé la lampe d’abord',
+      'Pas de clac : on cherche du côté de l’ordre, bobine ou boutons.'
+    ],
+    [
+      'c',
+      'Vous pouvez nettoyer le contact ?',
+      'Non : ça ne s’ouvre pas, on le remplace',
+      'Oui, avec une bombe à contacts, hors tension',
+      'Oui, mais il faut le refaire chaque année',
+      'Un modulaire ne s’ouvre pas. On le remplace par un équivalent.'
+    ]
+  ],
+  cehc: [
+    [
+      'c',
+      'Mon ballon est mort ?',
+      'Non : il ne reçoit plus l’ordre de chauffer la nuit',
+      'Oui : sa résistance ne chauffe plus que le jour',
+      'Non, mais son thermostat est à remplacer',
+      'En marche forcée, il chauffe. Le ballon et sa ligne sont donc bons.'
+    ],
+    [
+      'c',
+      'Pourquoi c’est arrivé avec le nouveau compteur ?',
+      'Le petit fil de commande n’a pas été rebranché dessus',
+      'Il limite la puissance, le ballon n’en a plus assez',
+      'Il coupe le ballon pour faire des économies',
+      'Le compteur ferme un contact aux heures creuses. Sans ce fil, le contacteur n’est jamais prévenu.'
+    ],
+    [
+      'k',
+      'Quel essai coupe le problème en deux ?',
+      'Mettre le contacteur sur « I »',
+      'Baisser puis relever le disjoncteur du ballon',
+      'Mesurer l’isolement du ballon',
+      'Ça chauffe ? La puissance est bonne, on cherche la commande.'
+    ],
+    [
+      'k',
+      'Quelle mesure confirme ?',
+      '0 V sur la bobine du contacteur, en heures creuses',
+      '0 V aux bornes du ballon, en marche forcée',
+      'OL sur la résistance du ballon',
+      'L’ordre n’arrive pas. On remonte : disjoncteur de 2 A, puis contact du compteur.'
+    ],
+    [
+      's',
+      'Et s’il y avait 230 V sur la bobine, sans clac ?',
+      'La bobine serait coupée : contacteur à remplacer',
+      'Le contact du compteur serait resté fermé',
+      'La résistance du ballon serait coupée',
+      'L’ordre arrive, l’appareil n’obéit pas.'
+    ],
+    [
+      'c',
+      'Je peux le laisser sur « I » en attendant ?',
+      'Oui, quelques jours, mais il chauffera aussi au tarif fort',
+      'Non : sans arrêt automatique, l’eau finirait par bouillir',
+      'Oui, ça ne change rien à la facture',
+      'Le thermostat le protège. C’est la facture qui grimpe. On n’oublie pas de le remettre sur Auto.'
+    ],
+    [
+      's',
+      'Et si la commande arrive, mais qu’il est midi ?',
+      'C’est peut-être votre contrat : certains ont des heures creuses le jour',
+      'C’est le contacteur qui est resté collé',
+      'C’est l’horloge du ballon qui a pris du retard',
+      'Les plages dépendent du contrat. Elles sont écrites sur la facture.'
+    ]
+  ],
+  cethermo: [
+    [
+      'c',
+      'Vous avez juste appuyé sur un bouton ?',
+      'Oui, mais il faut trouver pourquoi il avait sauté',
+      'Oui, ce bouton saute tout seul de temps en temps',
+      'Oui, et je l’ai réglé plus haut pour qu’il tienne',
+      'La sécurité coupe quand l’eau est beaucoup trop chaude. Elle ne saute pas pour rien.'
+    ],
+    [
+      'c',
+      'L’eau était brûlante, juste avant. C’est lié ?',
+      'Oui : le réglage ne coupait plus, la sécurité a pris le relais',
+      'Non : l’eau brûlante vient du contrat heures creuses',
+      'Oui : la résistance était trop puissante',
+      'Le client avait donné la cause sans le savoir.'
+    ],
+    [
+      'k',
+      '230 V au ballon, 0 A à la pince. Que cherches-tu ?',
+      'Une ouverture dedans : sécurité, thermostat ou résistance',
+      'Un court-circuit entre la résistance et la cuve',
+      'Un disjoncteur trop faible au tableau',
+      'La tension arrive, le courant ne passe pas : quelque chose est ouvert dedans.'
+    ],
+    [
+      's',
+      'Et si le bouton ressautait le lendemain ?',
+      'Remplacer le thermostat, et regarder le calcaire',
+      'Réarmer encore, il finit par se stabiliser',
+      'Baisser la pression de l’eau à l’entrée',
+      'Deux fois, ce n’est plus un hasard.'
+    ],
+    [
+      'k',
+      'Peut-on supprimer cette sécurité ?',
+      'Jamais : c’est la dernière barrière contre la surchauffe',
+      'Oui, si le thermostat de réglage est neuf',
+      'Oui, si le ballon a son groupe de sécurité',
+      'C’est la dernière barrière avant l’accident.'
+    ],
+    [
+      'c',
+      'Je peux réarmer moi-même la prochaine fois ?',
+      'Non : dessous, il y a 230 V. Coupez le ballon et appelez',
+      'Oui, si l’eau est redevenue froide',
+      'Oui, il suffit de couper l’eau avant',
+      'Sous ce capot, on consigne d’abord.'
+    ]
+  ],
+  ceres: [
+    [
+      'c',
+      'Le tableau claque, l’eau reste froide. Pourquoi ?',
+      'Le courant arrive au ballon, mais la résistance est coupée',
+      'Le contacteur claque, mais ses contacts sont soudés',
+      'Le thermostat est réglé trop bas',
+      'La commande marche, la puissance arrive. C’est le bout de la chaîne qui est mort.'
+    ],
+    [
+      'k',
+      'Un ballon de 2 200 W. La bonne valeur de résistance ?',
+      'Environ 24 Ω',
+      'Environ 0,5 Ω',
+      'Environ 2 400 Ω',
+      '230 × 230 divisé par 2 200. OL : elle est coupée.'
+    ],
+    [
+      'k',
+      'Pourquoi couper le courant avant de mesurer des ohms ?',
+      'La valeur serait fausse, et l’appareil pourrait griller',
+      'La résistance chaude donnerait une valeur trop haute',
+      'Le différentiel tomberait pendant la mesure',
+      'L’ohmmètre envoie son propre petit courant. Il ne supporte pas celui du réseau.'
+    ],
+    [
+      'k',
+      'Résistance changée. Quand remets-tu le courant ?',
+      'Quand l’eau coule sans air à un robinet d’eau chaude',
+      'Dès que la bride est resserrée et le joint en place',
+      'Une heure après avoir ouvert l’arrivée d’eau',
+      'Une résistance sans eau grille en quelques secondes.'
+    ],
+    [
+      's',
+      'Et si elle mesurait 24 Ω, mais que l’eau reste froide ?',
+      'Elle serait bonne : je vérifierais les thermostats',
+      'Elle serait à changer : 24 Ω, c’est trop peu',
+      'Le ballon serait trop grand pour elle',
+      'Une valeur juste l’innocente. On passe au suivant.'
+    ],
+    [
+      'c',
+      'Pourquoi elle a lâché ?',
+      'Le calcaire l’entoure : elle surchauffe et finit par casser',
+      'Trop de coupures de courant l’ont usée',
+      'L’eau trop froide l’hiver la fait se fendre',
+      'Dans une région calcaire, un détartrage de temps en temps la fait durer.'
+    ]
+  ],
+  cefuite: [
+    [
+      'c',
+      'Pourquoi toujours à 22 h 31 ?',
+      'C’est l’heure où le ballon se met à chauffer',
+      'C’est l’heure où tout le quartier consomme',
+      'C’est l’heure où le compteur se remet à zéro',
+      'Une panne qui a une heure a un programme. On cherche ce qui démarre à ce moment-là.'
+    ],
+    [
+      'k',
+      'Comment le prouver en pleine journée ?',
+      'Le lancer sur « I », puis mesurer l’isolement',
+      'Attendre 22 h 30 avec le client',
+      'Remplacer le différentiel, et voir la nuit suivante',
+      'On provoque la panne, puis on la mesure. Pas besoin de camper.'
+    ],
+    [
+      'k',
+      'Quelle mesure condamne la résistance ?',
+      'Bien moins de 0,5 MΩ entre elle et la cuve',
+      '24 Ω entre ses deux bornes',
+      'OL entre ses deux bornes',
+      '24 Ω entre ses bornes, elle chauffe encore. C’est entre elle et la cuve que ça fuit.'
+    ],
+    [
+      's',
+      'Et si c’était le disjoncteur du ballon qui tombait, et pas le différentiel ?',
+      'Je chercherais un court-circuit ou une surcharge',
+      'Je chercherais la même fuite, en plus grosse',
+      'Je remplacerais le disjoncteur, il est usé',
+      'Qui tombe te dit quoi chercher.'
+    ],
+    [
+      'c',
+      'On peut encore se doucher ?',
+      'Oui, mais à l’eau froide ce soir : le ballon reste coupé',
+      'Oui, si vous lancez le ballon sur « I » avant',
+      'Oui : la fuite ne touche que le tableau',
+      'On isole l’appareil dangereux, le reste de la maison retrouve son différentiel.'
+    ],
+    [
+      'k',
+      'Rouille et calcaire autour de la résistance. Tu regardes quoi d’autre ?',
+      'L’anode et le joint, avant de remonter',
+      'Le compteur et son contact heures creuses',
+      'Les prises de la salle de bains',
+      'Tant que le ballon est vidé, on contrôle ce qui s’use. Le client ne paie qu’un déplacement.'
+    ]
+  ],
+  plaque: [
+    [
+      'c',
+      'Le disjoncteur est levé, et la plaque est éteinte ?',
+      'Le fil a brûlé dans la boîte, derrière le meuble',
+      'Le disjoncteur est levé, mais il ne laisse plus passer',
+      'La plaque s’est mise en sécurité enfants',
+      'Rien n’est tombé : on cherche une coupure entre le tableau et l’appareil.'
+    ],
+    [
+      'k',
+      '32 A et une borne mal serrée : ça donne quoi ?',
+      'Beaucoup de chaleur au même endroit, et la borne fond',
+      'Une chute de tension, et la plaque chauffe moins',
+      'Une fuite, et le différentiel tombe',
+      'Plus le courant est fort, moins un mauvais contact pardonne.'
+    ],
+    [
+      'k',
+      'Comment tu refais la connexion ?',
+      'Couper jusqu’au cuivre propre, bornier prévu pour 32 A',
+      'Nettoyer la borne et resserrer plus fort',
+      'Des connecteurs automatiques de 2,5 mm²',
+      'On ne garde rien de ce qui a chauffé.'
+    ],
+    [
+      'c',
+      'La cuisine est neuve, je peux réclamer au cuisiniste ?',
+      'Oui : gardez la pièce brûlée et mon compte rendu',
+      'Non : l’électricité n’est jamais garantie',
+      'Non : après trois mois, c’est trop tard',
+      'Un écrit et une preuve. C’est aussi à cela que sert ton compte rendu.'
+    ],
+    [
+      's',
+      'Et si seulement deux feux sur quatre étaient froids ?',
+      'Je regarderais les ponts et les fils au bornier',
+      'Je remplacerais le disjoncteur de 32 A',
+      'Je chercherais une fuite à la terre',
+      'Une moitié d’appareil morte : une moitié d’alimentation qui manque.'
+    ],
+    [
+      'c',
+      'En attendant, je peux la brancher sur une prise ?',
+      'Non : elle demande 32 A, une prise en donne 16',
+      'Oui, sur une prise seule sur son circuit',
+      'Oui, avec une rallonge de 2,5 mm² déroulée',
+      'La fiche et le fil fondraient. Un petit réchaud, en revanche, oui.'
+    ]
+  ],
+  four: [
+    [
+      'c',
+      'Il est cassé, mon four ?',
+      'Non : après la coupure, il attend qu’on règle l’heure',
+      'Oui : la coupure a grillé sa carte',
+      'Non, mais sa résistance est à changer',
+      '« 0:00 » qui clignote : il a perdu l’heure, et son programmateur bloque la cuisson.'
+    ],
+    [
+      'k',
+      'Ta première mesure, avant de démonter quoi que ce soit ?',
+      'La tension à sa prise',
+      'L’isolement de ses résistances',
+      'Le courant qu’il tire, à la pince',
+      'La tension arrive : le problème est dans l’appareil, ou dans son réglage.'
+    ],
+    [
+      'c',
+      'Je suis gêné de vous avoir dérangé pour ça…',
+      '« Au moins, on sait que votre installation est bonne. »',
+      '« Ça arrive souvent, tout est dans la notice. »',
+      '« La prochaine fois, appelez plutôt le fabricant. »',
+      'Un client bien reçu rappelle. Un client vexé, jamais.'
+    ],
+    [
+      's',
+      'Et si l’afficheur était complètement éteint ?',
+      'Je mesurerais à la prise, puis je remonterais au tableau',
+      'Je débrancherais l’horloge du four',
+      'Je remplacerais le câble du four',
+      'Pas d’affichage, peut-être pas de courant.'
+    ],
+    [
+      'k',
+      'Que factures-tu ?',
+      'Le déplacement et le diagnostic annoncés, rien de plus',
+      'Une heure pleine, même pour cinq minutes',
+      'Rien : aucune pièce n’a été changée',
+      'Un prix annoncé avant, une panne expliquée honnêtement.'
+    ],
+    [
+      'c',
+      'Pourquoi le courant avait été coupé ?',
+      'Une coupure de quartier suffit. Si ça revient, on cherchera',
+      'C’est le four : au démarrage, il tire trop',
+      'C’est le différentiel : il coupe une fois par mois',
+      'On demande s’il y a eu d’autres coupures : c’est peut-être le début d’une autre panne.'
+    ]
+  ],
+  linky: [
+    [
+      'c',
+      'Mon tableau est bon, alors ?',
+      'Oui : vous dépassez votre contrat, le compteur coupe',
+      'Non : si le compteur coupe, c’est qu’il y a une fuite',
+      'Oui, c’est le compteur qui est trop sensible',
+      'Rien n’est tombé dans le tableau. Le message est sur l’écran du compteur.'
+    ],
+    [
+      'k',
+      'Contrat de 6 kVA : ça fait combien d’ampères ?',
+      'Environ 26 A',
+      'Environ 15 A',
+      'Environ 60 A',
+      '6 000 divisés par 230. Four, ballon et radiateurs ensemble : c’est vite dépassé.'
+    ],
+    [
+      'c',
+      'Je remets le courant comment ?',
+      'Coupez un gros appareil, puis appuyez sur son bouton',
+      'Baissez puis relevez le différentiel du haut',
+      'Attendez : il se remet tout seul au bout d’une heure',
+      'Si on relance tout d’un coup, il recoupe aussitôt.'
+    ],
+    [
+      'c',
+      'Il faut que je paie un plus gros contrat ?',
+      'Pas forcément : un délesteur ou d’autres horaires suffisent souvent',
+      'Oui : au-delà de deux radiateurs, c’est obligatoire',
+      'Non : il suffit d’un disjoncteur plus gros',
+      'On propose le moins cher d’abord. Le ballon la nuit, c’est déjà beaucoup.'
+    ],
+    [
+      's',
+      'Et si un seul disjoncteur du tableau tombait, à chaque fois le même ?',
+      'Ce serait un circuit surchargé, pas le contrat',
+      'Ce serait encore le contrat, sur ce circuit',
+      'Ce serait une fuite sur ce circuit',
+      'Le contrat coupe toute la maison. Un disjoncteur coupe une ligne.'
+    ],
+    [
+      'k',
+      'Qu’est-ce qu’un délesteur ?',
+      'Il coupe un radiateur ou le ballon quand la maison tire trop',
+      'Il augmente la puissance pendant quelques minutes',
+      'Il répartit la puissance sur trois phases',
+      'Quelques minutes de radiateur en moins, et personne ne s’en aperçoit.'
+    ]
+  ],
+  reseau: [
+    [
+      'c',
+      'Vous ne pouvez rien faire ?',
+      'Non : le courant n’arrive plus. On appelle Enedis ensemble',
+      'Si : je peux réarmer le compteur avec un outil',
+      'Si : je peux passer sur l’autre phase',
+      'Ton travail s’arrête aux bornes du disjoncteur de branchement.'
+    ],
+    [
+      'k',
+      'Quels deux signes suffisent ?',
+      'Compteur éteint, et voisins dans le noir',
+      'Compteur éteint, et différentiels baissés',
+      'Compteur allumé, et disjoncteur général baissé',
+      'Deux observations, aucune mesure, et tu as la réponse.'
+    ],
+    [
+      's',
+      'Et si les voisins avaient du courant ?',
+      'Ce serait peut-être votre branchement : Enedis aussi',
+      'Ce serait donc votre tableau, je l’ouvrirais',
+      'Ce serait le compteur, je le remplacerais',
+      'Compteur éteint et général levé : le courant n’entre pas, même si la rue est éclairée.'
+    ],
+    [
+      'c',
+      'Et mon congélateur ?',
+      'Ne l’ouvrez pas : plein et fermé, il tient environ une journée',
+      'Sortez tout de suite ce qui est au-dessus',
+      'Mettez-le sur position maximum, pour le retour',
+      'Un conseil simple, et le client se souviendra de toi.'
+    ],
+    [
+      'c',
+      'Que faire avant le retour du courant ?',
+      'Éteindre plaque, fer et chauffages',
+      'Baisser puis relever le général toutes les heures',
+      'Laisser une lampe et le four allumés pour voir',
+      'Au retour, tout démarre ensemble. Et une plaque oubliée peut mettre le feu.'
+    ],
+    [
+      'c',
+      'J’ai un groupe électrogène, je le branche sur une prise ?',
+      'Jamais : vous enverriez du courant à ceux qui réparent',
+      'Oui, si le disjoncteur de la prise est baissé',
+      'Oui, si le groupe fait moins de 3 000 W',
+      'On branche les appareils directement sur le groupe, ou on fait poser un inverseur.'
+    ]
+  ]
+};
+const SOS_QUI = {
+  k: 'Le chef, au téléphone',
+  s: 'Et si…'
+};
+/** Les questions d'une panne : les jamais vues d'abord, une du client, une du chef, un « et si », puis le reste. */
+function sosQs(k) {
+  const s = sosS(),
+    vu = (s.pq || (s.pq = {}))[k] || (s.pq[k] = []),
+    L = (SOS_PQ[k] || []).map((q, i) => ({ i, k, w: q[0], q: q[1], r: q.slice(2, 5), x: q[5] })),
+    T = [...shuf(L.filter(q => !vu.includes(q.i))), ...shuf(L.filter(q => vu.includes(q.i)))],
+    tete = ['c', 'k', 's'].map(w => T.find(q => q.w === w)).filter(Boolean);
+  return [...tete, ...T.filter(q => !tete.includes(q))];
+}
+/**
+ * La discussion : un fil de messages. Le client et le chef écrivent, tu choisis ta réponse.
+ * o : { client, L questions, n : combien avant de proposer la sortie, t : titre, fini : texte du bouton de sortie }
+ * fin(bonnes, posées)
+ */
+function sosDiscute(o, fin) {
+  let i = 0,
+    bon = 0;
+  const NB = Math.min(o.n || 3, o.L.length),
+    tete = (w, h) =>
+      w === 'c' ? `<i class="pn">${pnjSvg(o.client, h || 0)}</i>` : `<i class="cf">${CHEF_SVG}</i>`,
+    nom = w => (w === 'c' ? o.client : SOS_QUI[w]);
+  app.innerHTML = `<div class="sos-cv"><header><button class="bo-x" id="cvx" aria-label="Terminer">${ic('x')}</button><div><b>${esc(o.t || 'Avant de partir')}</b><small id="cvs"></small></div></header><main id="cvm" aria-live="polite"></main><footer id="cvf"></footer></div>`;
+  scrollTo(0, 0);
+  const M = $('#cvm'),
+    F = $('#cvf'),
+    ajoute = h => {
+      M.insertAdjacentHTML('beforeend', h);
+      const d = M.lastElementChild;
+      requestAnimationFrame(() => M.scrollTo({ top: M.scrollHeight, behavior: 'smooth' }));
+      return d;
+    },
+    sortie = () => fin(bon, i);
+  $('#cvx').onclick = sortie;
+  const pose = () => {
+    const Q = o.L[i],
+      R = shuf(Q.r.map((t, z) => ({ t, z })));
+    $('#cvs').textContent = i < NB ? `${i + 1} sur ${NB}` : `question ${i + 1}, en plus`;
+    ajoute(
+      `<div class="cv-m ${Q.w}">${tete(Q.w)}<div><small>${esc(nom(Q.w))}</small><p>${boTx(Q.q)}</p></div></div>`
+    );
+    F.innerHTML = `<small>Tu réponds</small>${R.map((c, z) => `<button data-z="${z}">${boTx(c.t)}</button>`).join('')}`;
+    F.querySelectorAll('[data-z]').forEach(
+      b =>
+        (b.onclick = () => {
+          const c = R[+b.dataset.z],
+            ok = c.z === 0,
+            vu = Q.k && sosS().pq[Q.k];
+          i++;
+          bon += ok ? 1 : 0;
+          if (vu && !vu.includes(Q.i)) vu.push(Q.i);
+          prQuestion({ q: Q.q, r: Q.r, x: Q.x, d: Q.d || 'dep' }, ok, c.t, 'dep', 'Dépannage');
+          bump(ok, ok ? 6 : 1);
+          fxSound(ok ? 'ok' : 'ko');
+          if (!ok) fxBuzz(30);
+          ajoute(
+            `<div class="cv-m moi ${ok ? 'ok' : 'ko'}"><div><p>${boTx(c.t)}</p>${ic(ok ? 'okc' : 'x')}</div></div>`
+          );
+          ajoute(
+            `<div class="cv-m ex">${tete('k')}<div>${ok ? '' : `<p><b>Plutôt : ${boTx(Q.r[0])}</b></p>`}<p>${boTx(Q.x)}</p></div></div>`
+          );
+          if (i < NB) return pose();
+          const re = o.L.length - i;
+          F.innerHTML = `<button class="btn y" id="cv1">${esc(o.fini || 'Voir la facture')}</button>${re ? `<button class="btn" id="cv2">Continuer à discuter, encore ${re} question${re > 1 ? 's' : ''}</button>` : ''}`;
+          $('#cv1').onclick = sortie;
+          if ($('#cv2')) $('#cv2').onclick = pose;
+        })
+    );
+  };
+  pose();
+}
+
+// ---------- les pannes à retravailler ----------
+/** Une panne dont on a demandé la solution revient, jusqu'à ce qu'on la trouve. S.sos.rv = { panne: combien de fois }. */
+const sosRv = () => Object.keys(sosS().rv || {}).filter(k => FAULTS.some(f => f.k === k));
+/** La même panne, chez quelqu'un d'autre. */
+function sosReprend(back, k) {
+  const st = newSim({ k: k || pick(sosRv()) });
+  st.gr = ri(0, 97);
+  sosRun(st, back);
+}
+const sosRvTx = () => {
+  const F = [...new Set(sosRv().map(k => FAULTS.find(f => f.k === k).fam.toLowerCase()))],
+    n = sosRv().length;
+  return `${n} panne${n > 1 ? 's' : ''} dont tu as demandé la solution : ${F.join(', ')}`;
+};
+
+// ─── src/40-ateliers/35j_sos_mesure.js ───
+/**
+ * SOS Dépannage : la caisse à outils
+ *
+ * On prend un appareil, on touche l'endroit, on choisit où poser les pointes : la mesure s'affiche en image.
+ * SOS_OUT : [clé, nom, couleur, à quoi il sert]
+ * sosMes(st, outil, objet) : les mesures possibles à cet endroit { n, k/x/v : l'action du simulateur, h : circuit à consigner,
+ *   t : appareil (FL_AP), g/a : gros plan (FILM_GP), p : points touchés, at : valeur attendue, z : quelle valeur lire }.
+ * sosLit(m, texte, st) : [valeur, unité, ce qu'elle veut dire], lue dans la note du simulateur.
+ */
+const SOS_OUT = [
+  ['main', 'Main', '#4b5a78', 'Touche un appareil ou une manette : allumer, débrancher, baisser, relever.'],
+  ['V', 'Voltmètre', '#d79c00', 'La tension. Touche une prise, une lampe, un disjoncteur ou le contacteur.'],
+  ['A', 'Pince', '#d8452e', 'Le courant, sans rien démonter. Touche un disjoncteur ou un appareil.'],
+  [
+    'R',
+    'Ohmmètre',
+    '#c07a00',
+    'Est-ce que ça passe ? Hors tension. Touche un disjoncteur, une lampe ou le ballon.'
+  ],
+  [
+    'M',
+    'Isolement',
+    '#2f8a5b',
+    'Y a-t-il une fuite ? Hors tension, 500 V. Touche un disjoncteur ou un appareil.'
+  ],
+  ['D', 'Contrôleur', '#1f7a8a', 'Le différentiel coupe-t-il ? Touche ID1, ID2 ou ID3 au tableau.']
+];
+function sosMes(st, out, o) {
+  const H = st.H,
+    [ty, a, b] = o.split(':'),
+    ap = ty === 'a' ? H.apps[a] : null,
+    la = ty === 'l' ? H.lamps.find(l => l.key === a) : null,
+    cid = ty === 'c' || ty === 'p' ? a : ap ? ap.c : la ? la.c : null,
+    trois = (v, g, de = '') =>
+      [
+        ['Phase et neutre', 'L', 'N', 'ln', '230 V'],
+        ['Phase et terre', 'L', 'T', 'lpe', '230 V'],
+        ['Neutre et terre', 'N', 'T', 'npe', 'presque 0 V']
+      ].map(([n, p, q, z, at]) => ({ n: n + de, k: 'doM', x: 'v', v, z, t: 'V', g, p: [p, q], at })),
+    ballon = {
+      n: 'Aux bornes du ballon',
+      k: 'doM',
+      x: 'cjs',
+      t: 'V',
+      g: 'ceau',
+      p: ['L', 'N'],
+      at: '230 V quand il chauffe'
+    };
+  if (out === 'V') {
+    if (ty === 'p') return trois(a + ':' + b, 'prise');
+    if (ap)
+      return [...trois(ap.c + ':' + ap.p, ap.fixed ? 'borne' : 'prise'), ...(a === 'ce' ? [ballon] : [])];
+    if (la)
+      return [
+        {
+          n: 'Entrée de l’interrupteur',
+          k: 'doM',
+          x: 'ein',
+          v: a,
+          t: 'V',
+          g: 'inter',
+          p: ['L', 'N'],
+          at: '230 V'
+        },
+        {
+          n: 'Sortie de l’interrupteur',
+          k: 'doM',
+          x: 'eout',
+          v: a,
+          t: 'V',
+          g: 'inter',
+          p: ['1', 'N'],
+          at: '230 V, allumé'
+        },
+        ...(la.cmd === 'tl'
+          ? [
+              {
+                n: 'Bobine, pendant un appui',
+                k: 'doM',
+                x: 'eA1',
+                v: a,
+                t: 'V',
+                g: 'contact',
+                p: ['A1', 'A2'],
+                at: '230 V'
+              }
+            ]
+          : []),
+        ...trois(la.c + ':' + la.p, 'dcl', ', à la lampe')
+      ];
+    if (ty === 'c') return trois(a + ':0', 'borne');
+    if (ty === 'cj')
+      return [
+        {
+          n: 'Sa bobine, A1 et A2',
+          k: 'doM',
+          x: 'cjb',
+          t: 'V',
+          g: 'contact',
+          p: ['A1', 'A2'],
+          at: '230 V en heures creuses'
+        },
+        ballon
+      ];
+  }
+  if (out === 'A' && cid)
+    return [
+      {
+        n: 'Courant de la ligne',
+        k: 'doM',
+        x: 'ich',
+        v: cid,
+        t: 'A',
+        g: 'cable',
+        p: ['L'],
+        at: `${circ(H, cid).cal} A au plus`
+      },
+      {
+        n: 'Fuite, phase et neutre ensemble',
+        k: 'doM',
+        x: 'ifu',
+        v: cid,
+        t: 'F',
+        g: 'cable',
+        p: ['N'],
+        at: 'quelques mA'
+      }
+    ];
+  if (out === 'R' && cid) {
+    const L = [
+      {
+        n: 'Entre phase et neutre',
+        k: 'doM',
+        x: 'rln',
+        v: cid,
+        h: cid,
+        t: 'R',
+        g: 'cable',
+        p: ['L', 'N'],
+        at: 'OL'
+      },
+      {
+        n: 'Terre, jusqu’au bout',
+        k: 'doM',
+        x: 'cpe',
+        v: cid,
+        h: cid,
+        t: 'C',
+        g: 'cable',
+        p: ['T'],
+        at: '2 Ω au plus'
+      }
+    ];
+    H.lamps
+      .filter(l => l.c === cid && l.cmd !== 'sa' && (!la || l === la))
+      .slice(0, 1)
+      .forEach(l => {
+        L.push({
+          n: l.cmd === 'vv' ? 'Les navettes' : 'Les poussoirs, appuyés',
+          k: 'doM',
+          x: 'cnav',
+          v: cid,
+          h: cid,
+          t: 'C',
+          g: 'inter',
+          p: ['L', '1'],
+          at: 'presque 0 Ω'
+        });
+        if (l.cmd === 'tl')
+          L.push({
+            n: 'Bobine du télérupteur',
+            k: 'doM',
+            x: 'rbob',
+            v: cid,
+            h: cid,
+            t: 'R',
+            g: 'contact',
+            p: ['A1', 'A2'],
+            at: 'environ 1 kΩ'
+          });
+      });
+    if (cid === 'C10')
+      L.unshift(
+        {
+          n: 'Résistance du ballon',
+          k: 'doM',
+          x: 'rce',
+          v: cid,
+          h: cid,
+          z: 'r',
+          t: 'R',
+          g: 'ceau',
+          p: ['R1', 'R2'],
+          at: 'environ 22 Ω'
+        },
+        {
+          n: 'Thermostat de sécurité',
+          k: 'doM',
+          x: 'rce',
+          v: cid,
+          h: cid,
+          z: 's',
+          t: 'C',
+          g: 'ceau',
+          p: ['L', 'N'],
+          at: 'presque 0 Ω'
+        }
+      );
+    return L;
+  }
+  if (out === 'M' && cid)
+    return [
+      ...(ap && !ap.fixed
+        ? [
+            {
+              n: 'L’appareil : ses fils et sa carcasse',
+              k: 'doX',
+              x: 'iso:' + a,
+              deb: st.apps[a].plug ? a : null,
+              t: 'M',
+              g: 'app',
+              p: ['L', 'c'],
+              at: 'plus de 0,5 MΩ'
+            }
+          ]
+        : []),
+      {
+        n: `La ligne ${cid} : ses fils et la terre`,
+        k: 'doM',
+        x: 'iso',
+        v: cid,
+        h: cid,
+        t: 'M',
+        g: 'cable',
+        p: ['L', 'T'],
+        at: 'plus de 0,5 MΩ'
+      }
+    ];
+  if (out === 'D' && ty === 'id')
+    return [
+      {
+        n: 'Essai à 30 mA',
+        k: 'doM',
+        x: 'ctrl',
+        v: a,
+        t: 'D',
+        u: 'mA',
+        g: 'disj',
+        p: ['L'],
+        at: 'coupe entre 15 et 30 mA'
+      }
+    ];
+  return [];
+}
+/** L'outil et la mesure qui correspondent à une action du simulateur. */
+function sosOutil(st, o, x, v) {
+  for (const [k] of SOS_OUT.slice(1)) {
+    const L = sosMes(st, k, o),
+      i = L.findIndex(m => m.x === x && (m.v == null || v == null || String(m.v) === String(v)));
+    if (i >= 0) return [k, i];
+  }
+  return null;
+}
+function sosLit(m, s, st) {
+  const num = r => {
+      const z = r.exec(s);
+      return z ? z[1] : null;
+    },
+    H = st.H;
+  if (m.x === 'v') {
+    if (/saute/.test(s))
+      return m.z === 'npe'
+        ? ['0', 'V', 'Normal entre neutre et terre.']
+        : ['0…229', 'V', 'La valeur saute quand on bouge la fiche : un contact ne tient pas.'];
+    const z = /L-N = (\d+) V · L-PE = (.*?) V · N-PE = \D*(\d+) V/.exec(s) || [],
+      [, ln, lpe, npe] = z;
+    if (m.z === 'ln')
+      return ln === '0'
+        ? ['0', 'V', 'Il manque la phase, ou le neutre. Mesure avec la terre : elle te dira lequel.']
+        : [ln, 'V', 'Phase et neutre arrivent jusqu’ici.'];
+    if (m.z === 'lpe')
+      return /instable/.test(lpe)
+        ? ['0…90', 'V', 'Une valeur basse et qui bouge : la broche de terre n’est reliée à rien.']
+        : lpe === '0'
+          ? ['0', 'V', 'La phase n’arrive pas jusqu’ici.']
+          : [lpe, 'V', 'La phase est là, et la terre aussi.'];
+    return npe === '0'
+      ? ['0', 'V', 'Normal : neutre et terre sont presque au même niveau.']
+      : [
+          npe,
+          'V',
+          'Le neutre est coupé, et la phase revient par un appareil branché. Ce fil bleu est dangereux.'
+        ];
+  }
+  const v = num(/:[^:]*?(230|\b0) V/);
+  if (['ein', 'eout', 'eA1', 'cjb', 'cjs'].includes(m.x)) {
+    const on = v === '230';
+    return [
+      on ? '230' : '0',
+      'V',
+      {
+        ein: [
+          'La phase n’arrive pas à l’interrupteur : la panne est avant.',
+          'La phase arrive bien à l’interrupteur.'
+        ],
+        eout: [
+          'Rien ne sort. Si la commande est sur « allumé », c’est elle.',
+          'La commande laisse passer. On cherche plus loin, vers la lampe.'
+        ],
+        eA1: [
+          'L’ordre n’arrive pas à la bobine : poussoir ou fil de commande.',
+          'L’ordre arrive bien à la bobine.'
+        ],
+        cjb: [
+          st.night
+            ? 'En heures creuses, il devrait recevoir 230 V : l’ordre n’arrive pas.'
+            : 'Normal en journée. Attends les heures creuses pour conclure.',
+          'Le contacteur reçoit l’ordre de coller.'
+        ],
+        cjs: ['Le ballon ne reçoit rien. Regarde la position du contacteur.', 'Le ballon est alimenté.']
+      }[m.x][on ? 1 : 0]
+    ];
+  }
+  if (m.x === 'ich') {
+    const I = num(/: ([\d,]+) A/),
+      n = parseFloat(I.replace(',', '.')),
+      cal = circ(H, m.v).cal;
+    return [
+      I,
+      'A',
+      n > cal
+        ? `Plus que le calibre de ${cal} A : ce circuit est trop chargé.`
+        : n
+          ? `En dessous du calibre de ${cal} A.`
+          : 'Aucun courant : la ligne est coupée, ou rien n’est en marche.'
+    ];
+  }
+  if (m.x === 'ifu') {
+    const z = /: ([\d,]+) (mA|A)/.exec(s),
+      n = parseFloat(z[1].replace(',', '.'));
+    return [
+      z[1],
+      z[2],
+      z[2] === 'A'
+        ? 'L’aller et le retour ne s’annulent pas : une partie du courant revient par un autre chemin.'
+        : n >= 15
+          ? 'Beaucoup : à partir de 15 mA, un différentiel de 30 mA peut tomber.'
+          : 'Une petite fuite normale.'
+    ];
+  }
+  if (m.x === 'rln') {
+    if (/COURT/.test(s)) return ['0,2', 'Ω', 'Les deux fils se touchent : court-circuit dans la ligne.'];
+    if (/OL/.test(s)) return ['OL', '', 'Aucun passage : la ligne n’est pas en court-circuit.'];
+    const W = Object.values(H.apps)
+      .filter(a => a.c === m.v && st.apps[a.key].plug && !a.fixed)
+      .reduce((t, a) => t + a.w, 0);
+    return [
+      fr(rd(52900 / Math.max(1, W), 0)),
+      'Ω',
+      'Ce sont les appareils encore branchés que tu mesures. Débranche-les, et recommence.'
+    ];
+  }
+  if (m.x === 'cpe')
+    return /OL/.test(s)
+      ? ['OL', '', 'La terre est coupée quelque part sur la ligne.']
+      : ['0,4', 'Ω', 'La terre arrive jusqu’au dernier point.'];
+  if (m.x === 'cnav')
+    return /OL/.test(s)
+      ? ['OL', '', s.replace(/^[^:]*: /, '')]
+      : ['0,3', 'Ω', 'Tout passe : ' + s.replace(/^[^:]*: /, '')];
+  if (m.x === 'rbob')
+    return /OL/.test(s)
+      ? ['OL', '', 'Le fil de la bobine est coupé.']
+      : ['1,1', 'kΩ', 'La bobine conduit : elle est bonne.'];
+  if (m.x === 'rce') {
+    const r = /résistance OL/.test(s),
+      t = /sécurité OL/.test(s);
+    return m.z === 'r'
+      ? r
+        ? ['OL', '', 'La résistance est coupée : elle ne chauffera plus.']
+        : ['22', 'Ω', '230 × 230 ÷ 22 donne 2 400 W : c’est la bonne valeur.']
+      : t
+        ? ['OL', '', 'La sécurité est ouverte : elle a déclenché.']
+        : ['0', 'Ω', 'La sécurité est fermée, le courant peut passer.'];
+  }
+  if (m.x === 'ctrl') {
+    const z = /à (\d+) mA en (\d+) ms/.exec(s);
+    return z
+      ? [
+          z[1],
+          'mA',
+          `Il a coupé à ${z[1]} mA, en ${z[2]} millièmes de seconde : il protège. Pense à le relever.`
+        ]
+      : /aucun/.test(s)
+        ? ['> 150', 'mA', 'Il n’a pas coupé : il ne protège plus personne.']
+        : ['–', '', s];
+  }
+  // isolement
+  const k = /([\d,]+) MΩ/.exec(s);
+  if (/L \/ N ≈ 0/.test(s)) return ['0,00', 'MΩ', 'Phase et neutre se touchent : court-circuit.'];
+  if (/N \/ PE ≈ 0/.test(s)) return ['0,00', 'MΩ', 'Le neutre touche la terre quelque part.'];
+  if (/>/.test(s)) return ['> ' + (k ? k[1] : '200'), 'MΩ', 'Excellent : aucune fuite.'];
+  return [k ? k[1] : '–', 'MΩ', 'Sous 0,5 MΩ : le courant fuit ici.'];
+}
+/** Le gros plan, avec les pointes posées. val vide : l'appareil attend. */
+function sosVueM(m, val) {
+  const r = FILM_GP[m.g](m.a || {}, 9, {}),
+    P = { ...r.pts };
+  let plus = '';
+  // l'interrupteur se mesure par rapport au neutre
+  if (m.g === 'inter' && m.p.includes('N')) {
+    P.N = [306, 214];
+    plus = `${flC(306, 214, 10, '#2f8fdc', 'stroke="#14204a" stroke-width="3"')}${flT(306, 194, 'neutre', 13)}`;
+  }
+  return boSvg(
+    `${r.fond || flAtelier({})}<g transform="translate(0,-28)">${r.h}${plus}</g>${filmMesure(
+      {},
+      { me: { t: m.t, a: m.p[0], b: m.p[1], v: val ? val[0] : '', u: val ? val[1] : '', n: m.n, at: m.at } },
+      null,
+      { pts: P, sig: '' },
+      { x: 0, y: -28, z: 1 },
+      val ? 1 : 0
+    )}`,
+    360,
+    396
+  );
+}
+/** Le mode d'emploi, en quatre images. */
+function sosAide(fin) {
+  const prise = { t: 'V', g: 'prise', p: ['L', 'N'], n: 'Phase et neutre', at: '230 V' },
+    bt = (k, on) =>
+      `<span class="${on ? 'on' : ''}" style="--q:${SOS_OUT[k][2]}"><i>${k ? `<u></u>` : ic('hand')}</i>${SOS_OUT[k][1]}</span>`,
+    P = [
+      [
+        'Écoute le client',
+        `<div class="sos-am">${boSvg(boArt(['cli', { n: 'Mme Chevalier', h: 0 }]), 360, 300, 'preserveAspectRatio="xMidYMin slice"')}</div>`,
+        'Onglet *Client*. Choisis un sujet, puis une question. Ce qu’il a vu te dit déjà où chercher.'
+      ],
+      [
+        'Ouvre le tableau',
+        ecTab({
+          cpt: 'heures pleines',
+          r: [
+            [
+              'ID1',
+              1,
+              [
+                ['C1', 16, 1],
+                ['C2', 20, 0],
+                ['C3', 20, 1]
+              ]
+            ]
+          ]
+        }),
+        'Onglet *Tableau*. Une manette en rouge est tombée. Touche-la pour la relever, la baisser ou la consigner.'
+      ],
+      [
+        'Prends un appareil de mesure',
+        `<div class="sos-ou demo">${[0, 1, 2, 3].map(k => bt(k, k === 1)).join('')}</div>`,
+        'Ta caisse à outils est en bas, dans *Tableau* et dans *Maison*. Prends le voltmètre : les endroits à mesurer s’entourent de jaune.'
+      ],
+      [
+        'Touche l’endroit, et lis',
+        `<div class="sos-am">${sosVueM(prise, ['230', 'V'])}</div>`,
+        'Touche une prise, puis choisis où poser les pointes. La valeur s’affiche, avec ce qu’elle veut dire. Tout est noté dans ton *Carnet*.'
+      ],
+      [
+        'Conclus',
+        `<div class="sos-am">${boSvg(boArt(['moi', {}]), 360, 300, 'preserveAspectRatio="xMidYMin slice"')}</div>`,
+        'Tu sais ce que c’est ? *J’ai trouvé*, en haut à droite. Tu bloques ? Le chef te montre l’étape suivante.'
+      ]
+    ],
+    d = document.createElement('div');
+  let i = 0;
+  d.className = 'sos-aid';
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-label', 'Comment ça marche');
+  document.body.append(d);
+  const ferme = () => {
+      d.remove();
+      sosS().vuA = 1;
+      save();
+      if (fin) fin();
+    },
+    vue = () => {
+      const [t, v, x] = P[i];
+      d.innerHTML = `<div><header><small>${i + 1} sur ${P.length}</small><button id="adx">Passer</button></header>${v}<h2>${t}</h2><p>${boTx(x)}</p><footer>${i ? `<button class="btn" id="adp">Retour</button>` : ''}<button class="btn y" id="ads">${i + 1 < P.length ? 'Suite' : 'C’est parti'}</button></footer></div>`;
+      d.querySelector('#adx').onclick = ferme;
+      d.querySelector('#ads').onclick = () => (++i < P.length ? vue() : ferme());
+      if (i) d.querySelector('#adp').onclick = () => (i--, vue());
+    };
+  bacDefsOn();
+  vue();
 }
 
 // ─── src/40-ateliers/36_bulles_themes.js ───
@@ -124361,7 +127157,8 @@ function boPasse(n = 1) {
     if (s.t % 40 === 0) ev.push({ k: 'mois' });
     if (s.t % 480 === 0) ((s.ca = 0), (s.an = (s.an || 1) + 1));
   }
-  if (s.ap.length < (s.ch ? 4 : 3)) boOffres();
+  if (s.ap.length < (s.ch ? 4 : 3) || (sosRv().length && s.t >= (s.rvT || 0) && !s.ap.some(a => a.rv)))
+    boOffres();
   save();
   return ev.filter(Boolean);
 }
@@ -130086,11 +132883,18 @@ function boPanne(ap, fin) {
     st = newSim({ k: ap.p });
   st.gr = ri(0, 97);
   st.H.client = ap.cl;
+  st.jeu = 1;
   const rev = () => {
     const a = sosS(),
       n = a.n - S0.n;
     if (!n) return fin({ ok: false, note: 0, ab: 1 });
-    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5, saf: [...new Set(st.safety || [])] });
+    fin({
+      ok: a.ok > S0.ok,
+      note: a.som - S0.som,
+      h: 1.5,
+      saf: [...new Set(st.safety || [])],
+      aban: st.aban
+    });
   };
   go(() => sosRun(st, rev));
 }
@@ -130401,6 +133205,19 @@ function boDispo() {
 function boOffres() {
   const s = boS(),
     vise = s.ch === 0 ? 3 : Math.min(7, 4 + Math.floor(Math.max(0, boNote() - 3.5) * 2) + (s.ch > 1 ? 1 : 0));
+  // une panne dont on a demandé la solution revient, chez un autre client
+  const R = sosRv().filter(p => !s.ap.some(a => a.p === p));
+  if (R.length && s.t >= (s.rvT || 0) && !s.ap.some(a => a.rv)) {
+    s.rvT = s.t + ri(12, 24);
+    s.ap.unshift({
+      id: s.id++,
+      k: 'dep',
+      rv: 1,
+      cl: pick(boClis.filter(c => !s.ap.some(a => a.cl === c))),
+      p: pick(R),
+      lim: s.t + ri(8, 14)
+    });
+  }
   let g = 0;
   while (s.ap.length < vise && g++ < 30) {
     const nd = s.ap.filter(a => a.k === 'dep').length,
@@ -130530,7 +133347,7 @@ function boOJour(h, O, fait) {
     carte = a => {
       const J = a.k === 'ch' ? BO_CH[a.ty] : null,
         presse = a.lim - s.t <= 1;
-      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
+      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}${a.rv ? ', à retravailler' : ''}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
     };
   h.innerHTML = `${
     pret
@@ -130614,6 +133431,7 @@ function boPrend(a) {
     s.der = [a.p, ...(s.der || [])].slice(0, 14);
     const et = r.ok ? Math.max(1, Math.min(5, r.note)) : 1.8;
     s.st.dep += r.ok ? 1 : 0;
+    if (r.aban) s.rvT = s.t + ri(6, 12);
     s.st.ok += r.ok ? 1 : 0;
     boXp({ dep: r.ok ? 14 + et * 3 : 5, ctl: 4, cli: 4 });
     if (!s.ch) {
@@ -130630,9 +133448,14 @@ function boPrend(a) {
                 'Trouvé, prouvé, réparé. C’est comme ça qu’on fait.',
                 'Joli. J’en connais qui auraient changé la moitié du tableau.'
               ])
-            : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
+            : r.aban
+              ? 'Tu as demandé la solution. C’est fait pour ça.'
+              : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
           x: [
             `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`,
+            ...(r.aban
+              ? ['Je te remettrai *une panne du même genre* cette semaine. Cette fois, tu la trouveras.']
+              : []),
             ...(r.saf && r.saf.length
               ? [`*Par contre, on parle sécurité.* ${r.saf[0]} C’est noté dans ton profil.`]
               : [])
@@ -130671,9 +133494,11 @@ function boPrend(a) {
         nt: et,
         x: sup
           ? `${a.cl} a une autre idée en tête : *${BO_CH[sup].n.toLowerCase()}*. La demande est sur ton bureau.`
-          : a.k === 'ind'
-            ? 'Client professionnel : il paiera à 30 jours.'
-            : ''
+          : r.aban
+            ? 'Tu as demandé la solution : *la même panne reviendra* sur ton bureau, chez quelqu’un d’autre.'
+            : a.k === 'ind'
+              ? 'Client professionnel : il paiera à 30 jours.'
+              : ''
       },
       () => boApres(1)
     );
@@ -132439,7 +135264,19 @@ function prQs(d, n) {
       ...Object.entries(BO_SIT).flatMap(([g, L]) => L.map(q => [boQ(q), PR_SI[g]])),
       ...BO_SAQ.map(q => [boQ(q), 'norme']),
       ...BO_BUR.map(q => [boQ(q), 'devis']),
-      ...BO_REC.map(q => [{ ...boQ(q), d: 'cli' }, 'cli'])
+      ...BO_REC.map(q => [{ ...boQ(q), d: 'cli' }, 'cli']),
+      ...EC_CLI.map(q => [{ ...boQ(q), d: 'cli' }, 'cli']),
+      ...EC_APP.map(([q, ...z]) => [{ ...boQ([q + ' Que sors-tu ?', ...z]), d: 'mes' }, 'mes']),
+      ...[...EC_NEU, ...EC_MOT, ...EC_CHA].map(q => [{ ...boQ(q), d: 'dep' }, 'dep']),
+      ...Object.entries(SOS_PQ).flatMap(([k, L]) =>
+        L.filter(q => q[0] === 'k').map(q => [
+          {
+            ...boQ([`Panne : ${FAULTS.find(f => f.k === k).name.toLowerCase()}. ${q[1]}`, ...q.slice(2)]),
+            d: 'dep'
+          },
+          'dep'
+        ])
+      )
     ]
       .map(([q, g]) => ({ ...q, d: q.d || prDom(q, g) }))
       .filter(q => q.d === d && !E.some(e => e.q === q.q));
@@ -132447,7 +135284,6 @@ function prQs(d, n) {
 }
 function prEntraine(d, back) {
   if (!S.bo) return boiteHome(back);
-  if (d === 'dep') return sosHome(back);
   const p0 = prPhoto(),
     ft = [],
     P = {
@@ -132472,7 +135308,8 @@ function prEntraine(d, back) {
       ],
       cab: [['brn', J => J.brn], ['q'], ['brn', J => J.brn]],
       mes: [['ctl', J => J.ctl], ['q'], ['ctl', J => J.ctl]],
-      cli: [['q'], ['q'], ['q']]
+      cli: [['q'], ['q'], ['q']],
+      dep: [['q'], ['q'], ['q']]
     }[d],
     Q = prQs(d, 3),
     F = {
@@ -132596,7 +135433,7 @@ function prPage(h, rev, court) {
   }
   h.innerHTML = `<div class="prf-c">${prRadar()}</div>
  ${f && prPc(f) < 90 ? `<section class="prf-n"><small>À travailler d’abord</small><b>${PR_D[f].n}</b><p>${PR_D[f].t}${P.er.some(e => e.d === f) ? ` Ta dernière erreur : ${boTx(P.er.find(e => e.d === f).q || '')}` : ''}</p><button class="btn y" data-pt="${f}">Trois exercices</button></section>` : f ? '<p class="bo-par"><b>Aucun point faible en ce moment.</b> Continue, et reviens voir après un chantier plus dur.</p>' : ''}
- ${rat ? `<button class="bo-pe" id="prr"><i>${ic('redo')}</i><span><b>Refaire mes questions ratées</b><small>${rat} question${rat > 1 ? 's' : ''} de chantier. Réussie deux fois, une question s’efface${P.ac ? `. Déjà ${P.ac} corrigée${P.ac > 1 ? 's' : ''}` : ''}</small></span></button>` : ''}${court ? `<button class="bo-pe" id="prt"><i>${ic('chart')}</i><span><b>Voir tout mon profil</b><small>Domaine par domaine, mes erreurs, mes derniers débriefings</small></span></button>` : ''}
+ ${rat ? `<button class="bo-pe" id="prr"><i>${ic('redo')}</i><span><b>Refaire mes questions ratées</b><small>${rat} question${rat > 1 ? 's' : ''} de chantier. Réussie deux fois, une question s’efface${P.ac ? `. Déjà ${P.ac} corrigée${P.ac > 1 ? 's' : ''}` : ''}</small></span></button>` : ''}${sosRv().length ? `<button class="bo-pe" id="prv"><i>${ic('wrench')}</i><span><b>Reprendre une panne ratée</b><small>${sosRvTx()}</small></span></button>` : ''}${court ? `<button class="bo-pe" id="prt"><i>${ic('chart')}</i><span><b>Voir tout mon profil</b><small>Domaine par domaine, mes erreurs, mes derniers débriefings</small></span></button>` : ''}
 ${
   court
     ? ''
@@ -132620,6 +135457,7 @@ ${
   $$('[data-pd]').forEach(
     b => (b.onclick = () => go(() => prDebrief(P.deb[+b.dataset.pd], () => go(rev), 1)))
   );
+  if ($('#prv')) $('#prv').onclick = () => go(() => sosReprend(rev));
   if ($('#prr')) $('#prr').onclick = () => go(() => prRefaire(rev));
 }
 /** La page « Mon profil de terrain », hors du jeu. */

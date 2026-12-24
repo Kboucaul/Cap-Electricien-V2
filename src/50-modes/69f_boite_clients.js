@@ -261,11 +261,18 @@ function boPanne(ap, fin) {
     st = newSim({ k: ap.p });
   st.gr = ri(0, 97);
   st.H.client = ap.cl;
+  st.jeu = 1;
   const rev = () => {
     const a = sosS(),
       n = a.n - S0.n;
     if (!n) return fin({ ok: false, note: 0, ab: 1 });
-    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5, saf: [...new Set(st.safety || [])] });
+    fin({
+      ok: a.ok > S0.ok,
+      note: a.som - S0.som,
+      h: 1.5,
+      saf: [...new Set(st.safety || [])],
+      aban: st.aban
+    });
   };
   go(() => sosRun(st, rev));
 }

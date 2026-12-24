@@ -479,8 +479,8 @@
   filter: none;
 }
 .sos-ob .on {
-  border-color: #f0a800;
-  background: light-dark(#fff6d2, #3a3218);
+  border-color: var(--ok);
+  background: var(--okbg);
 }
 .sos-ob b {
   font-size: 14.5px;
