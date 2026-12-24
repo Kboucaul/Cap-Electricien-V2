@@ -17,7 +17,10 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get('SORTIE') or os.path.join(ROOT, 'audio')
 # voix 0 à 4 : femmes, 5 à 9 : hommes
-VOIX = {'cours': 5, 'jury': 0, 'c2': 2, 'c3': 3, 'c4': 4, 'c7': 7, 'c8': 8, 'c9': 9}
+VOIX = {'cours': 5, 'jury': 0, 'c2': 2, 'c3': 3, 'c4': 4, 'c7': 7, 'c8': 8, 'c9': 9,
+        # les personnages de « Ma boîte »
+        'morel': 4, 'sofiane': 6, 'lou': 3, 'vasseur': 9, 'sanchez': 2, 'marin': 7, 'delmas': 7, 'kaba': 0, 'nadia': 1, 'rey': 8, 'mathis': 8}
+DEBIT = {'morel': 0.97, 'lou': 1.05, 'sanchez': 0.92, 'vasseur': 0.98, 'mathis': 1.04}  # chacun son rythme
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', "a|bé|cé|dé|e|effe|gé|hache|i|ji|ka|elle|emme|enne|o|pé|cu|erre|esse|té|u|vé|double vé|ixe|i grec|zède".split('|')))
 MOTS = {'VAT': 'V A T', 'VMC': 'V M C', 'PAF': 'paf', 'AUTO': 'auto', 'TV': 'T V', 'IP': 'I P', 'COP': 'cope', 'LED': 'lède', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
 UNITES = (('kVA', 'kilovoltampère'), ('kWh', 'kilowattheure'), ('Wh', 'wattheure'), ('kW', 'kilowatt'), ('kWc', 'kilowatt-crête'), ('kA', 'kiloampère'), ('kV', 'kilovolt'), ('kN', 'kilonewton'), ('mA', 'milliampère'), ('ms', 'milliseconde'), ('mm²', 'millimètre carré'), ('m²', 'mètre carré'), ('cm²', 'centimètre carré'), ('m³', 'mètre cube'), ('cm', 'centimètre'), ('mm', 'millimètre'), ('km', 'kilomètre'), ('MΩ', 'mégohm'), ('kΩ', 'kiloohm'), ('Ω', 'ohm'), ('Hz', 'hertz'), ('lm', 'lumen'), ('dB', 'décibel'), ('kg', 'kilo'), ('A', 'ampère'), ('V', 'volt'), ('W', 'watt'), ('m', 'mètre'), ('s', 'seconde'), ('h', 'heure'))
@@ -141,7 +144,7 @@ if __name__ == '__main__':
         best = None
         for e in range(6 if ecoute else 1):
             d = dire(t, e % 2 == 1)
-            vit = [1.0, 1.0, 0.96, 0.96, 1.03, 0.93][e]
+            vit = [1.0, 1.0, 0.96, 0.96, 1.03, 0.93][e] * DEBIT.get(q['v'], 1)
             a, sr = parle(d, VOIX[q['v']], vit)
             debit = len(d) * sr / len(a)
             if debit > 18:  # une phrase courte sort parfois trop vite

@@ -11,6 +11,10 @@ const pnjN = (s, k) => {
   return h;
 };
 function pnjSvg(nom, hum = 0) {
+  // un personnage de l'histoire garde son visage partout
+  const hk = Object.keys(HI_PERSO).find(k => HI_PERSO[k].n === nom);
+  if (hk)
+    return `<svg class="pnj" viewBox="0 0 160 190" aria-hidden="true"><g transform="translate(5.6,4) scale(.62)">${hiPerso(hk, ['i', 'n', 'c'][hum]).replace('class="hi-bo"', 'class="hi-bo pnj-o"')}</g></svg>`;
   const fem = /^Mme|^Mlle/.test(nom),
     P = (k, L) => L[pnjN(nom, k) % L.length],
     [pe, om] = P(1, [

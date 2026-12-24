@@ -60,8 +60,8 @@ HTML = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cahier de l'apprentissage · Électricien</title>
-<link rel="apple-touch-icon" href="__P__apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="__P__icon-192.png">
+<link rel="apple-touch-icon" href="__P__apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="__P__icon-192.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Cahier élec">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ __CSS__
 <div class="bk-p" style="--d:1"><div class="f"><div class="bk-lines"></div><em>Mes révisions</em><svg viewBox="0 0 120 60"><path d="M10 48c20-30 40 10 60-18s30-8 40-14" fill="none" stroke="#1f8a4c" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
 <div class="bk-c"><div class="f"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Cahier de l'apprentissage</b><i>Électricien</i></div><div class="b"></div></div>
 </div></div></div>
-<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="#1d2b4f"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
+<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1d2f6b"/><path d="M126 214v90M256 134v90M386 54v90" stroke="#e08d49" stroke-width="42" stroke-linecap="round"/><path d="M74 318q0-34 34-34h36q34 0 34 34v200H74z" fill="#b0602f"/><path d="M204 238q0-34 34-34h36q34 0 34 34v280H204z" fill="#3a90ff"/><path d="M334 158q0-34 34-34h36q34 0 34 34v360H334z" fill="#2bb052"/><path d="M334 236l104-49v52l-104 49zM334 340l104-49v52l-104 49zM334 444l104-49v52l-104 49z" fill="#ffd62e"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
 __JS__

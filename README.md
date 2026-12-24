@@ -79,6 +79,7 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 
 `30c_catalogue.js` est la **seule** liste des outils (`TOOLS`) : chaque outil a une place (`t` : onglet, `g` : groupe).
 Les onglets, la recherche, « Reprendre », « Surprends-moi » et les liens cours → pratique (`PRAT`) la lisent tous.
+L'icône de l'application vient de `outils/logo.svg` (trois fils : phase, neutre, terre).
 Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `STAGES` range les chapitres en étapes.
 `30d_accueil.js` dessine les pages, `nextStep()` choisit la carte « À faire maintenant ».
 
@@ -106,6 +107,12 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 - `39s_suivre_schemas.js`, `39t_suivre.js` : suivre le courant sur un schéma. Un schéma est une liste de traits (`suF`) et d'appareils (`suC`) entre des nœuds ; les chemins (`suChemin`) et les tensions (`suVolt`) sont calculés, jamais écrits à la main. État : `S.su`.
 - `45-animations/59m` à `59x` : les interventions filmées. Moteur `59m`, scènes `59n`/`59o`, films ensuite (`film({ id, f, t, s, c, g, p: [chapitre, étape, …] })`). `59x_film_liens.js` les relie aux cours, aux leçons et aux dépannages (`flRow`).
 - `50-modes/69a` à `69i` : « Ma boîte », le grand jeu. Règles et chiffres 2026 dans `69a` (salaires, TVA, charges), postes de chantier dans `69b`/`69c`, les 23 types de chantiers dans `69d` (`BO_CH`), questions dans `69e`, clients et devis dans `69f`, décor `69g`, bureau `69h`, déroulé et équipe `69i`. État : `S.bo`.
+- `50-modes/69k_boite_ville.js` : la carte de la ville, en perspective (`viP(i, j, z)`). `VI_LIEUX` place les bâtiments et leurs habitants ; `viRoule` fait rouler le fourgon ; `boFiche` ouvre la fiche d'une demande.
+- `50-modes/69l_boite_acteurs.js` : les personnages (`HI_PERSO`, `hiPerso(qui, expression)`) et les décors des scènes (`hiDecor`).
+- `50-modes/69m_boite_histoire.js` : l'histoire. Une scène = une entrée de `HI` (répliques, choix, effets, condition). Les choix sont retenus dans `S.bo.hf`, la parole du joueur dans `S.bo.par`.
+- `50-modes/69n_boite_progres.js` : la semaine en ville (`BO_EV`), les talents (`BO_TAL`), le dépôt à aménager (`BO_AME`), le livre d'or, les trophées (`BO_TRO`), l'envoi de l'équipe (`boDelegue`, `boConfie`), les conseils de route (`VI_CON`).
+- `50-modes/69o_boite_epreuves.js` : les quatre grandes épreuves (`EP`), avec leur horloge.
+- `50-modes/69p_boite_gestes.js` : les gestes du chantier (boîte de niveau, dénudage et couple, mise en service) et la pièce qui prend forme (`chVue`, une entrée de `CH_VU` par type de chantier).
 - `50-modes/69j_boite_profil.js` : débriefing de fin de chantier et profil de terrain en 8 domaines (`PR_D`). `prNote(domaine, juste)` note un geste, `prFaute` garde l'erreur pour la refaire. État : `S.prof`.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
 - `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.

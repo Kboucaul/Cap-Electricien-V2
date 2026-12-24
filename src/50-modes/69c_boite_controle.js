@@ -286,7 +286,10 @@ function boControle(J, fin) {
     const n2 = c.pts.length,
       dess = () => {
         const H = lu ? 396 : Math.min(372, Math.max(262, ...Object.values(r.pts).map(q => q[1] + 62)));
-        boCadre(J, { t: `Contrôles, ${k + 1} sur ${L.length}`, h: H });
+        boCadre(J, {
+          t: `Contrôles, ${k + 1} sur ${L.length}${S.bo && boT('oeil') ? `, ${J.def.length || 'aucun'} défaut${J.def.length > 1 ? 's' : ''}` : ''}`,
+          h: H
+        });
         const v = def ? c.ko : c.ok;
         $('#bsc').innerHTML = boSvg(
           `${r.fond || flAtelier(J.F || {})}<g transform="translate(0,-28)">${r.h}</g>${
@@ -475,8 +478,9 @@ function boCamion(J, fin) {
     $('#bgo').onclick = () => {
       const P = new Set([...C].map(i => A[i]));
       let ou = O.filter(o => !P.has(o[0]));
-      const sauve = ou.length > 0 && s && s.veh === 'neuf';
-      if (sauve) ou = ou.slice(1);
+      const ra = s ? (s.veh === 'neuf' ? 1 : 0) + (boA('rayon') ? 1 : 0) : 0,
+        sauve = ou.length > 0 && ra;
+      if (sauve) ou = ou.slice(ra);
       const tr = [...P].filter(n => J.cam.ko.includes(n)).length;
       fxSound(ou.length ? 'ko' : 'ok');
       ou.forEach(o =>
@@ -485,7 +489,7 @@ function boCamion(J, fin) {
       boPa(
         ou.length
           ? `<h2 class="bo-q">Sur place, il manque ${ou.length > 1 ? 'des choses' : 'quelque chose'}</h2>${ou.map(o => `<div class="bo-fb ko"><b>${esc(o[0])}</b><p>${boTx(o[1])}</p></div>`).join('')}<p class="bo-cons">Aller-retour chez le grossiste : tu perds ${ou.length > 1 ? 'une heure' : 'une demi-heure'}.</p><button class="btn y bo-go" id="bgo">Au travail</button>`
-          : `<h2 class="bo-q">Rien n’a été oublié${sauve ? ' (merci le fourgon bien rangé)' : ''}.</h2><p class="bo-cons">${tr ? `${tr} article${tr > 1 ? 's' : ''} pour rien, mais ça ne coûte que de la place.` : 'Le camion est chargé au plus juste.'}</p><button class="btn y bo-go" id="bgo">Au travail</button>`
+          : `<h2 class="bo-q">Rien n’a été oublié${sauve ? ' (merci le rangement)' : ''}.</h2><p class="bo-cons">${tr ? `${tr} article${tr > 1 ? 's' : ''} pour rien, mais ça ne coûte que de la place.` : 'Le camion est chargé au plus juste.'}</p><button class="btn y bo-go" id="bgo">Au travail</button>`
       );
       $('#bgo').onclick = () =>
         fin({

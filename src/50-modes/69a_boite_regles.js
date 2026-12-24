@@ -123,6 +123,16 @@ function boNew(nom) {
     ml: {}, // petits mots déjà lus, étapes de l'histoire
     st: { ok: 0, dep: 0, ch: 0, ans: 0, ok2: 0, q: 0, qok: 0, sec: 0 },
     der: [],
+    clt: {}, // ce que chaque client pense de toi { n, b, d }
+    par: 50, // ta parole, de 0 à 100
+    hf: {}, // faits retenus par l'histoire
+    hv: {}, // scènes vécues
+    tal: [], // talents choisis
+    am: [], // aménagements du dépôt
+    lo: [], // livre d'or
+    tro: {}, // trophées
+    epo: {}, // épreuves réussies
+    ev: { k: 'calme', s: 0, vu: 0 }, // la semaine en ville
     id: 1
   };
   boOffres();
@@ -144,7 +154,7 @@ function boXp(o) {
     s.cp[k] = (s.cp[k] || 0) + Math.round(v);
     if (boCp(k).n > a) up.push(`${BO_CP.find(c => c[0] === k)[1]} niveau ${boCp(k).n}`);
   }
-  if (up.length) toast(up.join(', ') + ' !');
+  if (up.length) toast(`${up.join(', ')} !${boTalN() ? ' Un talent à choisir' : ''}`);
 }
 const boNote = () => {
   const r = boS().rep;
@@ -203,10 +213,13 @@ function boPasse(n = 1) {
       ev.push({ k: 'eur', x: `${f.q} a payé ${boE(f.m)}.` });
     }
     s.fac = s.fac.filter(f => f.t > s.t);
-    // demandes périmées
+    // demandes périmées : certains appellent la concurrence
+    s.ap.filter(a => a.lim <= s.t).forEach(a => ev.push(boPerdu(a)));
     s.ap = s.ap.filter(a => a.lim > s.t);
     // devis en attente de réponse
     for (const c of s.ct.filter(c => c.et === 'att' && c.rep <= s.t)) ev.push(boReponse(c));
+    if (s.t % 10 === 0) boEvSem();
+    ev.push(...boRetours());
     if (s.ch >= 1) ev.push(...boEquipeBosse());
     if (s.t % 40 === 0) ev.push({ k: 'mois' });
     if (s.t % 480 === 0) ((s.ca = 0), (s.an = (s.an || 1) + 1));
@@ -233,7 +246,7 @@ function boVend(q, ht, taux, del = 0) {
   s.caT = (s.caT || 0) + ht;
   s.caM = (s.caM || 0) + ht;
   s.tva += tv;
-  if (del) s.fac.push({ q, m: boR(ht + tv), t: s.t + del });
+  if (del) s.fac.push({ q, m: boR(ht + tv), t: s.t + (del >= 40 && boT('delai') ? 20 : del) });
   else {
     s.eur += boR(ht + tv);
     boLg(q, ht + tv);
@@ -258,6 +271,7 @@ function boCharges() {
   const s = boS(),
     v = BO_VEH[s.veh] || BO_VEH.occ,
     L = [],
+    ass = boT('assure') ? 0.85 : 1,
     nv = 1 + s.eq.filter(e => e.k !== 'app').length * (s.ch > 1 ? 1 : 0);
   if (s.ch === 1)
     L.push([
@@ -267,15 +281,17 @@ function boCharges() {
     ]);
   L.push([
     'Assurances décennale et responsabilité civile',
-    -(s.ch === 1 ? 78 : 125 + s.eq.length * 45),
+    -(s.ch === 1 ? 78 : 125 + s.eq.length * 45) * ass,
     'Obligatoires. Elles se paient même les mois sans chantier.'
   ]);
-  L.push([`${v[0]}${nv > 1 ? ` × ${nv}` : ''}`, -v[1] * nv, v[2]]);
+  L.push([`${v[0]}${nv > 1 ? ` × ${nv}` : ''}`, -v[1] * nv * ass, v[2]]);
   L.push(['Carburant et entretien', -(s.veh === 'elec' ? 95 : 190) * nv, '']);
   L.push(['Téléphone, logiciel de devis, banque', -58, '']);
+  if (boA('tri')) L.push(['Cuivre recyclé', 45, 'Les chutes et les vieux câbles se revendent au poids.']);
+  if (boA('pv')) L.push(['Électricité produite sur le toit', 95, '']);
   if (s.pret) L.push(['Remboursement du prêt', -s.pret.m, `Encore ${s.pret.n} mois.`]);
   if (s.ch >= 2) {
-    L.push(['Local et stock', -520, '']);
+    L.push(['Local et stock', -430, '']);
     L.push(['Expert-comptable', -(140 + s.eq.length * 35), 'Il fait aussi les fiches de paie.']);
   }
   for (const e of s.eq)

@@ -6,7 +6,7 @@
 function boVisite(J, fin) {
   const L = J.vis.map(k => boVi[k](J.a)),
     vu = {},
-    NB = 4;
+    NB = boT('ecoute') ? 5 : 4;
   boCadre(J, {
     t: 'La visite',
     h: 236,
@@ -156,6 +156,8 @@ function boJuge(J) {
       (J.tol || 0) +
       Math.max(-0.1, (boNote() - 3.8) * 0.12) +
       (boCp('cli').n - 1) * 0.02 +
+      ((s.par == null ? 50 : s.par) - 50) * 0.0012 +
+      (boA('show') ? 0.05 : 0) +
       (s.veh === 'elec' ? 0.02 : 0);
   return { r, k: r <= tol ? 'oui' : r <= tol + 0.16 ? 'nego' : 'non', bas: r < 0.78 };
 }
@@ -262,6 +264,8 @@ function boPanne(ap, fin) {
   st.gr = ri(0, 97);
   st.H.client = ap.cl;
   st.jeu = 1;
+  // le flair : quatre pannes impossibles déjà barrées dans le carnet
+  if (S.bo && boT('flair')) st.ec = shuf(FAULTS.filter(z => z.k !== ap.p).map(z => z.k)).slice(0, 4);
   const rev = () => {
     const a = sosS(),
       n = a.n - S0.n;

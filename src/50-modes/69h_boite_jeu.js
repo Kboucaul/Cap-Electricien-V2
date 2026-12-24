@@ -27,7 +27,11 @@ const boGo = f => go(f);
 /** Un message plein écran : personnage, texte, bouton. */
 function boDit(o, fin) {
   bacDefsOn();
-  app.innerHTML = `<div class="bo-at bo-msg"><div class="bo-sc" style="aspect-ratio:360/250">${boSvg(o.art ? boArt(o.art) : boDecor(), 360, o.art ? 300 : 200, 'preserveAspectRatio="xMidYMid slice"')}</div><div class="bo-pa"><p class="bo-qui">${esc(o.qui || '')}</p><h2 class="bo-q">${boTx(o.t)}</h2>${(o.x || []).map(x => `<p class="bo-par">${boTx(x)}</p>`).join('')}${o.h || ''}<button class="btn y bo-go" id="bgo">${o.b || 'Continuer'}</button>${o.b2 ? `<button class="btn" id="bg2">${o.b2}</button>` : ''}</div></div>`;
+  // les personnages de l'histoire gardent toujours le même visage
+  const hp = Object.keys(HI_PERSO).find(
+    k => (o.qui || '').startsWith(HI_PERSO[k].n) || (k === 'nadia' && o.qui === 'Ta comptable')
+  );
+  app.innerHTML = `<div class="bo-at bo-msg"><div class="bo-sc" style="aspect-ratio:360/250">${hp ? `<svg viewBox="0 40 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hiDecor(hp === 'delmas' || hp === 'nadia' ? 'bureau' : 'depot')}<g transform="translate(52,28) scale(1.07)">${hiPerso(hp, (o.art && o.art[1] && o.art[1].h) === 0 ? 'i' : 'c')}</g></svg>` : boSvg(o.art ? boArt(o.art) : boDecor(), 360, o.art ? 300 : 200, 'preserveAspectRatio="xMidYMid slice"')}</div><div class="bo-pa"><p class="bo-qui">${esc(o.qui || '')}</p><h2 class="bo-q">${boTx(o.t)}</h2>${(o.x || []).map(x => `<p class="bo-par">${boTx(x)}</p>`).join('')}${o.h || ''}<button class="btn y bo-go" id="bgo">${o.b || 'Continuer'}</button>${o.b2 ? `<button class="btn" id="bg2">${o.b2}</button>` : ''}</div></div>`;
   scrollTo(0, 0);
   $('#bgo').onclick = () => fin(true);
   if (o.b2) $('#bg2').onclick = () => fin(false);
@@ -37,7 +41,7 @@ function boiteHome(back = home) {
   BO_BACK = back;
   if (S.bo) return boBureau();
   bacDefsOn();
-  app.innerHTML = `<div class="bo-in"><button class="back" id="bk">${ic('back')} Retour</button><div class="bo-in-h">${boSvg(boArt(['cli', { n: 'Mme Morel', h: 1 }]), 360, 300, 'preserveAspectRatio="xMidYMid slice"')}<h1>Ma boîte</h1></div>
+  app.innerHTML = `<div class="bo-in"><button class="back" id="bk">${ic('back')} Retour</button><div class="bo-in-h"><svg viewBox="0 30 360 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hiDecor('depot')}<g transform="translate(40,42) scale(1.16)">${hiPerso('morel', 'r')}</g></svg><h1>Ma boîte</h1></div>
  <blockquote class="bo-dit">« Alors c’est toi, le petit nouveau ? Mireille Morel. Trente-cinq ans que je tire des câbles dans cette ville. Je t’apprends le métier, le vrai. Et un jour, tu me piqueras mes clients. »</blockquote>
  <ol class="bo-ch">${BO_CHAP.map(([a], i) => `<li><b>${a}</b><span>${['Dépannages et chantiers pour Morel. Une paie, des habilitations.', 'Ton enseigne, tes prix, tes devis, tes factures.', 'Une société, des salariés qui t’appellent du chantier.', 'Former celui ou celle qui prendra ta place.'][i]}</span></li>`).join('')}</ol>
  <label class="bo-nom">Ton prénom<input id="bnom" maxlength="16" value="${boAttr(S.nom || '')}" autocomplete="off"></label><button class="btn y bo-go" id="bgo">Premier jour de travail</button>
@@ -163,7 +167,12 @@ function boDispo() {
 }
 function boOffres() {
   const s = boS(),
-    vise = s.ch === 0 ? 3 : Math.min(7, 4 + Math.floor(Math.max(0, boNote() - 3.5) * 2) + (s.ch > 1 ? 1 : 0));
+    vise =
+      s.ch === 0
+        ? 3
+        : Math.min(7, 4 + Math.floor(Math.max(0, boNote() - 3.5) * 2) + (s.ch > 1 ? 1 : 0)) +
+          (boT('bouche') ? 1 : 0) +
+          (boA('neon') ? 1 : 0);
   // une panne dont on a demandé la solution revient, chez un autre client
   const R = sosRv().filter(p => !s.ap.some(a => a.p === p));
   if (R.length && s.t >= (s.rvT || 0) && !s.ap.some(a => a.rv)) {
@@ -207,7 +216,7 @@ function boOffres() {
         cl,
         p,
         lim: s.t + ri(2, 6),
-        nu: Math.random() < 0.12 && s.ch ? 1 : 0
+        nu: Math.random() < (boT('nuit') ? 0.36 : 0.12) && s.ch ? 1 : 0
       });
     } else {
       const D = boDispo().filter(t => !pris.includes(t));
@@ -240,6 +249,7 @@ function boJ(c) {
   J.ph = J.ph.filter(
     ([k]) => boS().ch || c.ch0 === 0 || !['visite', 'devis', 'fin'].includes(k) || k === 'fin'
   );
+  if (c.g != null) J.ph = chGestes(J.ph, c.g);
   return J;
 }
 /** Phrase d'appel d'une panne. */
@@ -288,11 +298,13 @@ function boBureau(ong) {
       ['eur', 'euro', s.ch ? 'Comptes' : 'Ma paie']
     ];
   if (!T.some(t => t[0] === BO_ONG)) BO_ONG = 'jour';
-  app.innerHTML = `<div class="bo" style="--mq:${s.mq ? s.mq.c : '#ffcf1a'}"><div class="bo-dec">${boSvg(boDecor(), 360, 200, 'preserveAspectRatio="xMidYMax slice"')}<button class="bo-x" id="bq" aria-label="Quitter le jeu">${ic('back')}</button></div>
+  app.innerHTML = `<div class="bo" style="--mq:${s.mq ? s.mq.c : '#ffcf1a'}">${BO_ONG === 'jour' ? viHtml() : `<div class="bo-dec">${boSvg(boDecor(), 360, 200, 'preserveAspectRatio="xMidYMax slice"')}<button class="bo-x" id="bq" aria-label="Quitter le jeu">${ic('back')}</button></div>`}
  <section class="bo-tet"><div><b>${boDate()}</b><small>${boDate2()}</small></div><div class="bo-eur"><b>${boE(s.ch ? s.eur : s.perso)}</b><small>${s.ch ? 'sur le compte' : 'de côté'}</small></div><div class="bo-nt"><b>${s.rep.n ? fr(rd(boNote(), 1)) : '–'}</b><small>sur 5</small></div></section>
  <main id="bom"></main>
- <nav class="bo-nav">${T.map(([k, i, n]) => `<button data-o="${k}" class="${BO_ONG === k ? 'on' : ''}">${ic(i)}<span>${n}</span></button>`).join('')}</nav></div>`;
+ <nav class="bo-nav">${T.map(([k, i, n]) => `<button data-o="${k}" class="${BO_ONG === k ? 'on' : ''}">${ic(i)}<span>${n}</span>${(k === 'moi' && boTalN()) || (k === 'dep' && s.ch >= 0 && 0) ? '<u class="bo-nv" aria-label="Nouveau"></u>' : ''}</button>`).join('')}</nav></div>`;
   scrollTo(0, 0);
+  if (BO_ONG === 'jour') viBranche();
+  boTrophees();
   $('#bq').onclick = () => go(BO_BACK || home);
   $$('[data-o]').forEach(b => (b.onclick = () => boBureau(b.dataset.o)));
   ({ jour: boOJour, eq: boOEquipe, dep: boODepot, moi: boOMoi, eur: boOComptes })[BO_ONG]($('#bom'), O, fait);
@@ -303,24 +315,37 @@ function boOJour(h, O, fait) {
     // le chantier en cours passe avant tout
     act = s.ct.filter(c => c.et === 'on'),
     aVen = s.ct.filter(c => c.et !== 'on'),
+    hi = hiPrete(),
     carte = a => {
       const J = a.k === 'ch' ? BO_CH[a.ty] : null,
         presse = a.lim - s.t <= 1;
-      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}${a.rv ? ', à retravailler' : ''}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
+      return `<button class="bo-ap${presse ? ' vite' : ''}" data-a="${a.id}"><span class="bo-pt2">${a.k === 'ind' || (J && J.pro) ? `<i class="pro">${ic('wrench')}</i>` : pnjSvg(a.cl, 0)}</span><span class="bo-ap-t"><small>${J ? 'Chantier' : BO_AN[a.k]}${a.rv ? ', à retravailler' : ''}${a.vs ? ', après Vasseur' : ''}${a.nu ? ', en soirée' : ''}</small><b>${esc(J ? J.n : a.cl)}</b><em>${boTx(`« ${boAppelTx(a)} »`)}</em><span class="bo-ap-b">${J ? `${esc(a.cl)}, ${J.d > 2 ? Math.ceil(J.d / 2) + ' jours' : 'une journée au plus'}` : a.k === 'sav' ? 'À ta charge' : 'Une demi-journée'}<i>${presse ? 'dernière chance' : 'jusqu’à ' + boDate(a.lim).toLowerCase()}</i></span></span></button>`;
     };
   h.innerHTML = `${
     pret
-      ? `<button class="bo-gr" id="bpl"><b>${['Tu es prêt à créer ton entreprise', 'Tu es prêt à créer ta société', 'Mme Morel veut te parler', 'L’heure de passer la main'][s.ch]}</b><span>Tous les objectifs sont atteints</span></button>`
+      ? `<button class="bo-gr" id="bpl"><b>${(s.epo || {})[s.ch] ? ['Tu es prêt à créer ton entreprise', 'Tu es prêt à créer ta société', 'Mme Morel veut te parler', 'L’heure de passer la main'][s.ch] : EP_NOM[s.ch]}</b><span>${(s.epo || {})[s.ch] ? 'L’épreuve est réussie' : 'Tous les objectifs sont atteints : la grande épreuve t’attend'}</span></button>`
       : `<button class="bo-ob" id="bob"><span><b>${BO_CHAP[s.ch][0]}</b><small>${fait} objectif${fait > 1 ? 's' : ''} sur ${O.length}</small></span><i class="bo-bar"><u style="width:${Math.max(3, (O.reduce((a, o) => a + o[1], 0) / O.length) * 100)}%"></u></i></button>`
   }
+ ${hi ? `<button class="vi-hi" id="bhi"><i>${hiTete(hi.L.map(l => l[0]).find(q => HI_PERSO[q]) || 'morel', 'n')}</i><span><small>L’histoire</small><b>${esc(hi.t)}</b><em>${viGet(hi.ou || 'morel')[4]}</em></span></button>` : ''}
+ ${boTalN() ? `<button class="bo-pe neuf" id="btal"><i>${ic('star')}</i><span><b>Un talent à choisir</b><small>Une de tes compétences vient de monter</small></span></button>` : ''}
+ ${boGazette()}
  ${act.length ? `<h2 class="bo-h2">En cours</h2>${act.map(c => boCarteCt(c)).join('')}` : ''}
  ${aVen.length ? `<h2 class="bo-h2">Devis et chantiers à venir</h2>${aVen.map(c => boCarteCt(c)).join('')}` : ''}
  <h2 class="bo-h2">${s.ch ? 'Le téléphone sonne' : 'Le tableau de Mme Morel'}</h2>${s.ap.map(carte).join('') || '<p class="bo-pt">Rien pour l’instant. Avance d’une demi-journée.</p>'}
  <h2 class="bo-h2">Entre deux</h2><button class="bo-pe" id="bpt"><i>${ic('bolt')}</i><span><b>Petits travaux</b><small>${s.ch ? 'Trois questions rapides, une demi-journée, 90 à 170 €' : 'Trois questions rapides, une journée au côté de Sofiane, une prime'}</small></span></button>${s.ch ? `<button class="bo-pe" id="bpr"><i>${ic('phone')}</i><span><b>Se faire connaître</b><small>Une demi-journée : flyers, chantiers photographiés, clients rappelés</small></span></button>` : ''}`;
-  if ($('#bpl')) $('#bpl').onclick = boPalier;
+  if ($('#bpl')) $('#bpl').onclick = epFiche;
+  if ($('#bhi')) $('#bhi').onclick = () => hiVa(hi);
+  if ($('#btal')) $('#btal').onclick = () => boTalents(() => boBureau('jour'));
+  if (s.ev) s.ev.vu = 1;
   if ($('#bob')) $('#bob').onclick = () => boBureau('moi');
-  $$('[data-a]').forEach(b => (b.onclick = () => boPrend(s.ap.find(a => a.id === +b.dataset.a))));
-  $$('[data-c]').forEach(b => (b.onclick = () => boOuvre(s.ct.find(c => c.id === +b.dataset.c))));
+  $$('[data-a]').forEach(b => (b.onclick = () => boFiche(s.ap.find(a => a.id === +b.dataset.a))));
+  $$('[data-c]').forEach(
+    b =>
+      (b.onclick = () => {
+        const c = s.ct.find(c => c.id === +b.dataset.c);
+        c && (c.et === 'on' || (c.et === 'sig' && c.deb <= s.t)) ? viVaCt(c) : boOuvre(c);
+      })
+  );
   $('#bpt').onclick = boPetits;
   if ($('#bpr'))
     $('#bpr').onclick = () => {
@@ -348,9 +373,13 @@ function boCarteCt(c) {
     et = {
       on: p ? `Étape : ${p[2].toLowerCase()}` : '',
       att: `Réponse attendue ${boDans(c.rep)}`,
+      del: `${s.eq
+        .filter(e => (c.eq || []).includes(e.id))
+        .map(e => e.p)
+        .join(' et ')} : fini ${boDans(c.fin)}`,
       sig: c.deb > s.t ? `Signé. Début possible ${boDans(c.deb)}` : 'Signé, à commencer'
     }[c.et];
-  return `<button class="bo-ct ${c.et}" data-c="${c.id}"><span class="bo-pt2">${pnjSvg(/^M/.test(c.cl) ? c.cl : 'M. X', 1)}</span><span><b>${esc(T.n)}</b><small>${esc(c.cl)}${c.dv ? `, ${boE(c.dv.ht)} HT` : ''}</small><i class="bo-bar"><u style="width:${(c.ip / J.ph.length) * 100}%"></u></i><em>${et}</em></span>${ic('back')}</button>`;
+  return `<button class="bo-ct ${c.et}" data-c="${c.id}"><span class="bo-pt2">${pnjSvg(/^M/.test(c.cl) ? c.cl : 'M. X', 1)}</span><span><b>${esc(T.n)}</b><small>${esc(c.cl)}${c.dv ? `, ${boE(c.dv.ht)} HT` : ''}</small><i class="bo-bar"><u style="width:${c.et === 'del' ? Math.max(6, Math.min(100, ((s.t - c.q0) / Math.max(1, c.fin - c.q0)) * 100)) : (c.ip / J.ph.length) * 100}%"></u></i><em>${et}</em></span>${ic('back')}</button>`;
 }
 
 // ---------- prendre une mission ----------
@@ -363,7 +392,19 @@ function boPrend(a) {
         s.ch ? 'Trois chantiers ouverts : finis-en un d’abord' : 'Finis d’abord ton chantier en cours'
       );
     s.ap = s.ap.filter(x => x !== a);
-    const c = { id: a.id, ty: a.ty, cl: a.cl, sd: a.sd, ip: 0, et: 'on', nt: [], h: 0, x: [], t0: s.t };
+    const c = {
+      id: a.id,
+      ty: a.ty,
+      cl: a.cl,
+      sd: a.sd,
+      ip: 0,
+      et: 'on',
+      nt: [],
+      h: 0,
+      x: [],
+      t0: s.t,
+      g: ri(0, 5)
+    };
     if (!s.ch) c.ch0 = 1;
     s.ct.unshift(c);
     (s.vuC || (s.vuC = {}))[a.ty] = (s.vuC[a.ty] || 0) + 1;
@@ -388,7 +429,9 @@ function boPrend(a) {
     }
     s.ap = s.ap.filter(x => x !== a);
     s.der = [a.p, ...(s.der || [])].slice(0, 14);
-    const et = r.ok ? Math.max(1, Math.min(5, r.note)) : 1.8;
+    const et = r.ok ? Math.max(1, Math.min(5, r.note + (boT('pedago') ? 0.1 : 0))) : 1.8;
+    boLivre(a.cl, et, boAvisTx(et), r.ok, BO_AN[a.k]);
+    if (r.ok && a.vs) s.st.vs = (s.st.vs || 0) + 1;
     s.st.dep += r.ok ? 1 : 0;
     if (r.aban) s.rvT = s.t + ri(6, 12);
     s.st.ok += r.ok ? 1 : 0;
@@ -423,8 +466,8 @@ function boPrend(a) {
         () => boApres(4)
       );
     }
-    const pc = a.k === 'dep' ? boPiece(a.p) : a.k === 'ind' ? 46 : 0,
-      h = a.k === 'vis' ? 2 : r.ok ? Math.max(1, r.h || 1.5) : 1,
+    const pc = (a.k === 'dep' ? boPiece(a.p) : a.k === 'ind' ? 46 : 0) * (boT('stock') ? 0.5 : 1),
+      h = a.k === 'vis' ? (boT('visite') ? 3 : 2) : r.ok ? Math.max(1, r.h || 1.5) : 1,
       maj = a.nu ? 1.5 : 1,
       mo = (r.ok ? h * s.th : 0.5 * s.th) * maj,
       ht = s.dp + mo + (r.ok ? pc * 1.6 : 0),
@@ -481,7 +524,7 @@ function boPrend(a) {
 function boFacture(o, fin) {
   const s = boS(),
     tv = boTva();
-  app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">${o.b || 'Encaisser'}</button></div>`;
+  app.innerHTML = `<div class="bo-at bo-fact">${o.sc ? `<div class="bo-sc ch-fin">${o.sc}</div>` : ''}<div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">${o.b || 'Encaisser'}</button></div>`;
   scrollTo(0, 0);
   if (o.nt >= 4) fxConfetti($('.bo-fa'), 50);
   fxSound(o.nt >= 3 ? 'win' : 'tick');
@@ -616,8 +659,33 @@ function boMoisFin(fin) {
   save();
   app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${BO_MOIS[(boMois() + 11) % 12]}</small><h2>Le bilan du mois</h2><dl><dt>Tu as facturé</dt><dd>${boE(ca)}</dd></dl><h3>Ce que tu paies</h3><dl>${L.map(([a, b, x]) => `<dt>${esc(a)}${x ? `<small>${esc(x)}</small>` : ''}</dt><dd>${b < 0 ? '−' : '+'} ${boE(Math.abs(b))}</dd>`).join('')}<dt class="t">Total</dt><dd class="t">− ${boE(-tot)}</dd></dl><dl><dt class="t">Sur le compte</dt><dd class="t${s.eur < 0 ? ' ko' : ''}">${boE(s.eur)}</dd></dl></div><p class="bo-par">${s.eur < 0 ? 'Tu es à découvert. Facture vite, ou baisse tes charges.' : ca > -tot ? 'Le mois est positif : tes prix tiennent.' : av > 4000 ? 'Le mois te coûte plus qu’il ne rapporte. Ta réserve amortit, pas longtemps.' : 'Tu dépenses plus que tu ne gagnes. Regarde ton taux horaire et le nombre de demi-journées vides.'}</p><button class="btn y bo-go" id="bgo">Mois suivant</button></div>`;
   scrollTo(0, 0);
+  const seuil = s.ch > 1 ? -6000 : -2500,
+    pret = s.ch > 1 ? [12000, 535] : [6000, 268],
+    // ce que coûte vraiment une heure : toutes les charges, divisées par les heures qu'on peut facturer
+    gens = 1 + s.eq.filter(e => e.k !== 'app').length,
+    cout = Math.round(-tot / (gens * 95));
   $('#bgo').onclick = () => {
-    if (s.eur > -2500) return fin();
+    if (s.eur > seuil && ca < -tot * 1.08 && s.th < 66 && s.th < cout + 8) {
+      const n = Math.min(66, s.th + 6);
+      return boDit(
+        {
+          qui: 'Nadia, ta comptable',
+          t: `Ton heure est à ${s.th} €. Sais-tu ce qu’elle te coûte ?`,
+          x: [
+            `Toutes tes charges du mois, divisées par les heures que vous pouvez vraiment facturer : *environ ${cout} € de l’heure*, avant le moindre bénéfice.`,
+            'Les heures de route, de devis et de rangement ne se facturent pas. C’est le taux horaire qui les paie.'
+          ],
+          b: `Passer à ${n} €`,
+          b2: 'Garder mon prix'
+        },
+        oui => {
+          if (oui) s.th = n;
+          save();
+          fin();
+        }
+      );
+    }
+    if (s.eur > seuil) return fin();
     // la banque appelle
     if (!s.pret) {
       return boDit(
@@ -626,20 +694,54 @@ function boMoisFin(fin) {
           qui: 'M. Delmas, ta banque',
           t: 'Nous devons parler de votre découvert.',
           x: [
-            'Je peux vous prêter *6 000 €* sur deux ans, 268 € par mois. Mais il va falloir facturer plus juste.',
+            `Je peux vous prêter *${boE(pret[0])}* sur deux ans, ${pret[1]} € par mois. Mais il va falloir facturer plus juste.`,
             'Un conseil : comptez vos heures *vraiment* passées, pas celles que vous espériez.'
           ],
           b: 'Accepter le prêt'
         },
         () => {
-          s.eur += 6000;
-          s.pret = { m: 268, n: 24 };
-          boLg('Prêt bancaire', 6000);
+          s.eur += pret[0];
+          s.pret = { m: pret[1], n: 24 };
+          boLg('Prêt bancaire', pret[0]);
           save();
           fin();
         }
       );
     }
+    // une société qui ferme : on repart seul, à son compte, sans perdre son métier
+    if (s.ch > 1)
+      return boDit(
+        {
+          qui: 'Nadia, ta comptable',
+          t: 'On ferme la société. Proprement, avant de devoir de l’argent à tout le monde.',
+          x: [
+            'Tu gardes ton nom, ton camion, tes outils, tes talents et tes clients. L’équipe retrouve du travail chez des confrères.',
+            'Tu repars seul, comme au début. *Beaucoup de bons patrons sont passés par là.* Cette fois, on regarde les comptes chaque semaine.'
+          ],
+          b: 'Repartir à mon compte'
+        },
+        () => {
+          Object.assign(s, {
+            ch: 1,
+            eur: 3500,
+            pret: null,
+            eq: [],
+            fac: [],
+            ct: [],
+            tva: 0,
+            tvaOn: 0,
+            ca: 0,
+            caT: 12000,
+            caM: 0,
+            okA: s.st.ok,
+            hT: s.t + 6
+          });
+          s.st.ch0 = s.st.ch;
+          boOffres();
+          save();
+          boBureau('jour');
+        }
+      );
     boDit(
       {
         art: ['cli', { n: 'Mme Morel', h: 0 }],

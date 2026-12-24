@@ -699,7 +699,7 @@ function sosRun(st, back) {
     K = sosK(st), // ce qu'on sait déjà : le chef s'en sert pour guider
     guide = s.aide !== 0,
     rep = {}, // réponses reçues, par question
-    sus = {}, // carnet : 1 suspect, 2 écarté
+    sus = Object.fromEntries((st.ec || []).map(k => [k, 2])), // carnet : 1 suspect, 2 écarté
     chat = [];
   let tab = 'cli',
     th = null, // thème de questions ouvert

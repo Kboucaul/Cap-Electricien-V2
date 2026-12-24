@@ -16,6 +16,16 @@ function boOuvre(c) {
       },
       () => boBureau('jour')
     );
+  if (c.et === 'del')
+    return boDit(
+      {
+        qui: s.eq.find(e => (c.eq || []).includes(e.id))?.p || 'L’équipe',
+        t: '« Ça avance, patron. »',
+        x: [`*${J.n}*, chez ${c.cl}. Fini ${boDans(c.fin)}.`],
+        b: 'Retour au bureau'
+      },
+      () => boBureau('jour')
+    );
   if (c.et === 'sig') {
     if (c.deb > s.t)
       return boDit(
@@ -31,8 +41,11 @@ function boOuvre(c) {
         },
         () => boBureau('jour')
       );
+    // une équipe libre peut le faire sans toi
+    const E = s.ch >= 2 && !c.moi ? s.eq.filter(e => !e.oc && e.k !== 'app') : [];
+    if (E.length && c.mat == null) return boQuiFait(c, J, E);
     if (c.mat == null) {
-      c.mat = boMat(J);
+      c.mat = boR(boPrix(boMat(J)));
       boAchat(`Matériel, ${c.cl}`, c.mat);
       if (c.dv.ac)
         boVend(
@@ -47,6 +60,41 @@ function boOuvre(c) {
   }
   boEtape(c, J);
 }
+/** Un chantier signé, une équipe : qui le fait ? */
+function boQuiFait(c, J, E) {
+  const s = boS(),
+    ap = s.eq.find(e => e.k === 'app' && !e.oc),
+    paye = () => {
+      c.mat = boR(boPrix(boMat(J)));
+      boAchat(`Matériel, ${c.cl}`, c.mat);
+      if (c.dv.ac)
+        boVend(
+          `Acompte, ${c.cl}`,
+          c.dv.ht * c.dv.ac,
+          J.tva != null ? J.tva : J.a.pro && c.ty !== 'immeuble' ? 0.2 : J.a.neuf ? 0.2 : 0.1,
+          0
+        );
+    };
+  app.innerHTML = `<div class="bo-at"><header class="bo-h"><button class="bo-x" id="bx" aria-label="Retour">${ic('x')}</button><div><b>Qui fait ce chantier ?</b><small>${esc(J.n)}, ${esc(c.cl)}</small></div></header><div class="bo-sc" style="aspect-ratio:360/250">${chSvg(J, 0)}</div><div class="bo-pa"><button class="bo-pe" id="bmo"><i>${ic('user')}</i><span><b>Moi</b><small>Tu mènes chaque étape. Tu contrôles tout, et tu apprends</small></span></button>${E.map(
+    e =>
+      `<button class="bo-pe" data-q="${e.id}"><i class="tete">${eqTete(e)}</i><span><b>${esc(e.p)}${ap ? ` et ${esc(ap.p)}` : ''}</b><small>${['', 'Débute : le client risque de le voir', 'Correct, à surveiller', 'Solide', 'Très solide', 'Aussi bien que toi'][e.niv]}. Environ ${(n => (n < 2 ? 'une demi-journée' : n < 3 ? 'une journée' : `${Math.ceil(n / 2)} jours`))(boDuree(J, ap ? [e, ap] : [e]))}</small></span></button>`
+  ).join('')}</div></div>`;
+  scrollTo(0, 0);
+  $('#bx').onclick = () => boBureau('jour');
+  $('#bmo').onclick = () => ((c.moi = 1), boOuvre(c));
+  $$('[data-q]').forEach(
+    b =>
+      (b.onclick = () => {
+        paye();
+        boConfie(c, J, [E.find(e => e.id === +b.dataset.q), ...(ap ? [ap] : [])]);
+      })
+  );
+}
+/** Le visage d'un salarié. */
+const eqTete = e => {
+  const k = Object.keys(HI_PERSO).find(k => HI_PERSO[k].n === e.p);
+  return k ? hiTete(k, e.mor > 45 ? 'c' : 'i') : pnjSvg((e.f ? 'Mme ' : 'M. ') + e.p, e.mor > 55 ? 1 : 0);
+};
 /** Lance l'étape en cours. */
 function boEtape(c, J) {
   const s = boS(),
@@ -83,6 +131,7 @@ function boEtape(c, J) {
     let d = p[1];
     if (d && s.ch > 1 && d > 1 && s.eq.some(e => e.k !== 'app' && !e.oc)) d = Math.ceil(d / 2);
     if (d && s.out.includes('rain') && k === 'pass') d = Math.max(0, d - 1);
+    if (d && ((boT('rapide') && k === 'banc') || (boT('modele') && (k === 'tab' || k === 'at')))) d--;
     if (!d) return go(() => boEtape(c, J));
     boApres(d * (s.ch ? 1 : 2), () => boPause(c, J, r));
   };
@@ -103,7 +152,8 @@ function boEtape(c, J) {
     secu: () => {
       // de temps en temps, l'étiquette du tableau ment
       const A = J.tb.L.flat().filter(m => m.k !== 'id' && m.k !== J.tb.c && m.k !== 'g');
-      if (c.pi === undefined) c.pi = J.tb.c !== 'g' && A.length && Math.random() < 0.3 ? pick(A).k : null;
+      if (c.pi === undefined)
+        c.pi = J.tb.c !== 'g' && A.length && Math.random() < 0.3 && !boT('reper') ? pick(A).k : null;
       J.piege = c.pi;
       boSecu(J, r => {
         if (r.n > 0.9) s.st.sec = Math.max(0, s.st.sec - 1);
@@ -152,6 +202,9 @@ function boEtape(c, J) {
       J.def = [...c.def];
       boControle(J, fin);
     },
+    niv: () => boNiveau(J, fin),
+    den: () => boSerre(J, fin),
+    net: () => boNettoie(J, fin),
     fin: () => boRecep(J, fin)
   }[k];
   // l'atelier de câblage s'annonce : on sait ce qu'on va monter
@@ -180,18 +233,12 @@ function boEtape(c, J) {
 /** Fin d'une demi-journée de chantier. */
 function boPause(c, J, r) {
   const s = boS();
-  boDit(
-    {
-      qui: boDate(),
-      t: r.n >= 0.9 ? 'Belle demi-journée.' : r.n >= 0.6 ? 'Le chantier avance.' : 'Demi-journée difficile.',
-      x: [
-        `${J.n}, chez ${c.cl}. Prochaine étape : *${(J.ph[c.ip] || ['', '', 'réception'])[2].toLowerCase()}*.`,
-        ...(c.h ? [`Retard accumulé : ${fr(c.h / 2, 1)} h.`] : [])
-      ],
-      b: 'Continuer le chantier',
-      b2: 'Rentrer au dépôt'
-    },
-    oui => (oui && s.ct.includes(c) ? go(() => boEtape(c, J)) : boBureau('jour'))
+  chTableau(
+    c,
+    J,
+    r,
+    () => (s.ct.includes(c) ? go(() => boEtape(c, J)) : boBureau('jour')),
+    () => boBureau('jour')
   );
 }
 /** Le devis part chez le client. */
@@ -265,7 +312,10 @@ function boReponse(c) {
           return toast('Signé');
         }
         // expliquer marche mieux quand on sait parler et qu'on est bien noté
-        if (Math.random() < 0.25 + boCp('cli').n * 0.09 + Math.max(0, boNote() - 3.5) * 0.2) {
+        if (
+          Math.random() <
+          0.25 + (boT('nego') ? 0.25 : 0) + boCp('cli').n * 0.09 + Math.max(0, boNote() - 3.5) * 0.2
+        ) {
           signe();
           toast('Il a compris, et il signe à ton prix');
           boXp({ cli: 12 });
@@ -306,12 +356,21 @@ function boFinCt(c, J) {
       fin: 1,
       camion: 1,
       fils: 1,
+      niv: 1,
+      den: 1.5,
+      net: 0.5,
       visite: 1,
       devis: 0.5
     },
     sp = c.nt.reduce((a, [k]) => a + (PD[k] || 1), 0),
     q = c.nt.reduce((a, [k, n]) => a + n * (PD[k] || 1), 0) / sp,
-    et = Math.max(1, Math.min(5, 1.6 + q * 3.5 - Math.min(0.8, c.h * 0.08))),
+    et = Math.max(
+      1,
+      Math.min(
+        5,
+        1.6 + q * 3.5 - Math.min(0.8, c.h * 0.08) + (boT('propre') ? 0.2 : 0) + (boT('pedago') ? 0.1 : 0)
+      )
+    ),
     T = BO_CH[c.ty],
     AV =
       et >= 4.6
@@ -332,6 +391,8 @@ function boFinCt(c, J) {
   if (s.ch) xp.ges = (xp.ges || 0) + 8;
   boXp(xp);
   boAvis(et);
+  const av = pick(AV);
+  boLivre(c.cl, et, av, 1, T.n);
   if (c.rate && c.rate.length)
     s.sav = [...(s.sav || []), { t: s.t + ri(14, 34), cl: c.cl, ty: c.ty, sd: c.sd, r: c.rate[0] }];
   bump(true, 30 + Math.round(q * 40));
@@ -339,7 +400,7 @@ function boFinCt(c, J) {
     const pr = Math.round(20 + q * 45);
     s.pri = (s.pri || 0) + (pr || Math.round(20 + q * 45));
     save();
-    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(pick(AV))} »</blockquote></div><p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Débriefing</button></div>`;
+    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-sc ch-fin">${chSvg(J, 5)}</div><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(av)} »</blockquote></div><p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Débriefing</button></div>`;
     scrollTo(0, 0);
     if (et >= 4) fxConfetti($('.bo-fa'), 50);
     fxSound('win');
@@ -362,7 +423,8 @@ function boFinCt(c, J) {
       tx,
       ttc,
       nt: et,
-      av: pick(AV),
+      av,
+      sc: chSvg(J, 5),
       b: 'Encaisser, puis débriefing',
       x: `Matériel : ${boE(c.mat)}. Il reste ${boE(mg)} pour environ ${fr(Math.round(hr))} heures de travail : *${boE(mg / hr)} de l’heure*, avant tes charges.${J.a.pro ? ' Client professionnel : paiement à 30 jours.' : ''}`
     },
@@ -391,8 +453,9 @@ function boSav(a) {
       boControle(J, r => {
         s.ap = s.ap.filter(x => x !== a);
         const ok = !(r.rate && r.rate.length);
-        boAvis(ok ? 3.4 : 1);
-        if (s.ch) ((s.eur -= 85), boLg(`Retour en garantie, ${a.cl}`, -85));
+        const n = ok ? (boT('dossier') ? 4.2 : 3.4) : 1;
+        boAvis(n);
+        if (s.ch && !boT('dossier')) ((s.eur -= 85), boLg(`Retour en garantie, ${a.cl}`, -85));
         boXp({ ctl: 10 });
         boDit(
           {
@@ -431,6 +494,9 @@ function boPalier() {
       oui => {
         if (!oui) return boBureau('jour');
         s.ch = 2;
+        s.okB = s.st.ok;
+        s.hT = 0;
+        s.pos = null;
         s.eur -= 1200;
         boLg('Création de la société : statuts, greffe, annonce', -1200);
         s.moi = 1900;
@@ -451,20 +517,21 @@ function boPalier() {
       }
     );
   if (s.ch === 2) {
-    const lou = s.eq.find(e => e.k === 'app') || s.eq[0];
+    const lou = s.eq.find(e => e.p === 'Lou') || s.eq.find(e => e.k === 'app') || s.eq[0];
     return boDit(
       {
         art: ['cli', { n: 'Mme Morel', h: 1 }],
         qui: 'Mme Morel',
         t: 'Je pose la caisse à outils. Cette fois, c’est vrai.',
         x: [
-          'Trente-huit ans, et deux genoux en mauvais état. Mes clients demandent *à qui je les laisse*. J’ai dit ton nom.',
+          'Trente-sept ans de métier, et deux genoux en mauvais état. Mes clients demandent *à qui je les laisse*. J’ai dit ton nom.',
           `Un conseil : la dernière chose qu’un bon artisan construit, c’est *celui qui le remplace*. Regarde ${lou.p}.`
         ],
         b: 'Merci pour tout, Mireille'
       },
       () => {
         s.ch = 3;
+        s.hT = s.t + 1;
         s.lou = lou.id;
         lou.x = lou.x || 0;
         for (const n of [5, 4.7, 4.8, 4.5]) boAvis(n);
@@ -499,19 +566,25 @@ function boPalier() {
     oui => {
       if (oui) {
         s.fini = 1;
-        fxConfetti(app, 160);
         bump(true, 500);
         save();
-        return boDit(
-          {
-            qui: 'Carrière accomplie',
-            t: `De salarié à patron, et de patron à maître.`,
-            x: [
-              'Tu peux continuer à prendre des missions, autant que tu veux. Ou recommencer une nouvelle carrière, depuis l’onglet Progrès.'
-            ],
-            b: 'Retour au bureau'
-          },
-          () => boBureau('moi')
+        return boScene(
+          { id: 'fin', t: 'Quelques années plus tard', dec: 'depot', L: hiFin(s) },
+          () => (
+            setTimeout(() => fxConfetti(app, 160), 60),
+            boDit(
+              {
+                qui: 'Carrière accomplie',
+                t: `De salarié à patron, et de patron à maître.`,
+                x: [
+                  'Tu peux continuer à prendre des missions, autant que tu veux. Ou recommencer une nouvelle carrière, depuis l’onglet Progrès.'
+                ],
+                b: 'Retour au bureau'
+              },
+              () => boBureau('moi')
+            )
+          ),
+          { libre: 1 }
         );
       }
       boBureau('jour');
@@ -607,6 +680,9 @@ function boCreer() {
     $('#bgo').onclick = () => {
       Object.assign(s, {
         ch: 1,
+        okA: s.st.ok,
+        hT: 0,
+        pos: null,
         mq: { n: nom.trim() || `${s.nom} Électricité`, c },
         out: [...C],
         veh,
@@ -643,9 +719,9 @@ function boCreer() {
 // ---------- équipe ----------
 function boOEquipe(h) {
   const s = boS();
-  h.innerHTML = `${s.eq.length ? s.eq.map(e => `<div class="bo-sa"><span class="bo-pt2">${pnjSvg((e.f ? 'Mme ' : 'M. ') + e.p, e.mor > 55 ? 1 : 0)}</span><div><b>${esc(e.p)}</b><small>${e.k === 'app' ? `Apprenti${e.f ? 'e' : ''}` : ['', 'Ouvrier professionnel', 'Ouvrier professionnel', 'Compagnon', 'Compagnon confirmé', 'Chef d’équipe'][e.niv]}, ${boE(boCout(e))} par mois</small><span class="bo-mi"><i>Savoir</i><i class="bo-bar"><u style="width:${e.k === 'app' ? Math.min(100, e.x) : ((e.niv - 1) / 4) * 100 + Math.min(20, e.x / 5)}%"></u></i></span><span class="bo-mi"><i>Moral</i><i class="bo-bar"><u style="width:${e.mor}%;background:${e.mor < 35 ? '#e53935' : e.mor < 60 ? '#f2b705' : '#1f9d55'}"></u></i></span></div><div class="bo-sb"><button class="btn" data-f="${e.id}">Former</button><button class="btn" data-g="${e.id}">Augmenter</button><button class="btn ko" data-r="${e.id}">Se séparer</button></div></div>`).join('') : '<p class="bo-par">Personne pour l’instant. Un salarié te coûte environ une fois et demie son salaire net, et te rapporte ses heures facturées, s’il est bien conseillé.</p>'}
+  h.innerHTML = `${s.eq.length ? s.eq.map(e => `<div class="bo-sa"><span class="bo-pt2">${eqTete(e)}</span><div><b>${esc(e.p)}${e.oc ? ' <em class="bo-oc">en mission</em>' : ''}</b><small>${e.k === 'app' ? `Apprenti${e.f ? 'e' : ''}` : ['', 'Ouvrier professionnel', 'Ouvrier professionnel', 'Compagnon', 'Compagnon confirmé', 'Chef d’équipe'][e.niv]}, ${boE(boCout(e))} par mois</small><span class="bo-mi"><i>Savoir</i><i class="bo-bar"><u style="width:${e.k === 'app' ? Math.min(100, e.x) : ((e.niv - 1) / 4) * 100 + Math.min(20, e.x / 5)}%"></u></i></span><span class="bo-mi"><i>Moral</i><i class="bo-bar"><u style="width:${e.mor}%;background:${e.mor < 35 ? '#e53935' : e.mor < 60 ? '#f2b705' : '#1f9d55'}"></u></i></span></div><div class="bo-sb"><button class="btn" data-f="${e.id}">Former</button><button class="btn" data-g="${e.id}">Augmenter</button><button class="btn ko" data-r="${e.id}">Se séparer</button></div></div>`).join('') : '<p class="bo-par">Personne pour l’instant. Un salarié te coûte environ une fois et demie son salaire net, et te rapporte ses heures facturées, s’il est bien conseillé.</p>'}
  <h2 class="bo-h2">Recruter</h2><button class="bo-pe" id="brc"><i>${ic('user')}</i><span><b>Un électricien</b><small>Trois candidats, un entretien technique. Une demi-journée</small></span></button>${s.eq.some(e => e.k === 'app') ? '' : `<button class="bo-pe" id="bra"><i>${ic('book')}</i><span><b>Un apprenti</b><small>Il apprend avec toi, prépare son CAP, et coûte peu</small></span></button>`}
- <p class="bo-pt">Tes salariés font les petits travaux et les dépannages simples. Sur un long chantier, ils te font gagner du temps. Quand ils doutent, ils t’appellent.</p>`;
+ <p class="bo-pt">Envoie-les sur un dépannage depuis sa fiche, ou confie-leur un chantier signé. Le reste du temps, ils font les petits travaux. Quand ils doutent, ils t’appellent.</p>`;
   $('#brc').onclick = boRecrute;
   if ($('#bra'))
     $('#bra').onclick = () => {
@@ -729,6 +805,7 @@ function boOEquipe(h) {
 }
 /** Un salarié progresse ; l'apprenti passe son CAP à 100. */
 function boSavoir(e, x) {
+  if (boA('etabli')) x *= 1.5;
   e.x += x;
   if (e.k === 'app') {
     if (e.x >= 100) {
@@ -880,7 +957,7 @@ function boEquipeBosse() {
   if (!s.eq.length) return ev;
   let ca = 0;
   for (const e of s.eq) {
-    e.mor = Math.max(5, Math.min(100, e.mor - 0.25));
+    e.mor = Math.max(5, Math.min(100, e.mor - (boA('cafe') ? 0.12 : 0.25)));
     boSavoir(e, e.k === 'app' ? 0.35 : 0.22);
     if (e.cap === 1) {
       e.cap = 2;
@@ -896,8 +973,9 @@ function boEquipeBosse() {
         }
       });
     }
+    if (e.oc) continue; // en mission : il ne fait pas de petits travaux
     if (e.k !== 'app')
-      ca += (3.4 * s.th * (0.45 + e.niv * 0.1) * (0.6 + e.mor / 200) * (0.9 + Math.random() * 0.2)) / 1;
+      ca += (3.4 * s.th * (0.6 + e.niv * 0.1) * (0.6 + e.mor / 200) * (0.9 + Math.random() * 0.2)) / 1;
     else ca += 12;
   }
   s.prod = (s.prod || 0) + ca;
@@ -957,7 +1035,14 @@ function boTel(ev, fin) {
       save();
       fin();
     },
-    { t: `${e.p} t’appelle`, qui: `${e.p}, depuis le chantier`, go: 'Raccrocher' }
+    {
+      t: `${e.p} t’appelle`,
+      qui: `${e.p}, depuis le chantier`,
+      go: 'Raccrocher',
+      sc: BO_SAQ[i][5]
+        ? ''
+        : (k => (k ? hiVig(k, 'i', 'chantier') : ''))(Object.keys(HI_PERSO).find(k => HI_PERSO[k].n === e.p))
+    }
   );
 }
 
@@ -984,9 +1069,10 @@ function boODepot(h) {
      ([k, v]) =>
        `<button class="bo-pe${s.veh === k ? ' ok' : ''}" data-v="${k}"${s.veh === k ? ' disabled' : ''}><i>${ic(s.veh === k ? 'okc' : 'play')}</i><span><b>${v[0]}</b><small>${v[2]}</small><em>${s.veh === k ? 'le tien' : boE(v[1]) + ' HT par mois'}</em></span></button>`
    )
-   .join('')}`
+   .join('')}${boAmeHtml()}`
      : '<p class="bo-pt">Chez Morel, les outils et le camion sont à l’entreprise. Prends-en soin.</p>'
  }`;
+  boAmeClic();
   $$('[data-h]').forEach(b => (b.onclick = () => boForme(b.dataset.h)));
   $$('[data-u]').forEach(
     b =>
@@ -1085,7 +1171,7 @@ function boForme(k) {
 // ---------- progrès ----------
 function boOMoi(h, O) {
   const s = boS();
-  h.innerHTML = `<h2 class="bo-h2">Ton profil</h2><div id="prb"></div><h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
+  h.innerHTML = `${boVieHtml()}<h2 class="bo-h2">Ton profil</h2><div id="prb"></div><h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
  <h2 class="bo-h2">Le chemin</h2><ol class="bo-ch">${BO_CHAP.map(([a, b], i) => `<li class="${i < s.ch || s.fini ? 'ok' : i === s.ch ? 'on' : ''}"><b>${a}</b><span>${i === 1 && s.mq ? esc(s.mq.n) : b}</span></li>`).join('')}</ol>
  <h2 class="bo-h2">En chiffres</h2><dl class="bo-pay"><dt>Pannes réparées</dt><dd>${s.st.dep}</dd><dt>Chantiers réceptionnés</dt><dd>${s.st.ch}</dd><dt>Bonnes décisions de terrain</dt><dd>${s.st.qok} sur ${s.st.q}</dd>${s.ch ? `<dt>Facturé depuis tes débuts</dt><dd>${boE(s.caT || 0)}</dd>` : ''}<dt>Temps passé</dt><dd>${boMois()} mois et ${boSem() % 4} semaine${boSem() % 4 > 1 ? 's' : ''}</dd></dl>
  <details class="fold"><summary>Ton expérience <small>elle monte à chaque mission</small></summary><div class="bo-cp">${BO_CP.map(
@@ -1095,6 +1181,7 @@ function boOMoi(h, O) {
    }
  ).join('')}</div></details>
  <details class="fold"><summary>Recommencer une carrière</summary><p class="bo-par">Efface l’entreprise, l’équipe et l’argent du jeu. Ton profil et le reste du cahier ne bougent pas.</p><button class="btn ko" id="brz">Tout effacer et recommencer</button></details>`;
+  boVieClic();
   prPage($('#prb'), () => boBureau('moi'), 1);
   $('#brz').onclick = e => {
     if (!e.target.dataset.s) {
