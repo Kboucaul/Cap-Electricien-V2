@@ -193,12 +193,7 @@ const appLe = a =>
     ? "l'"
     : ['box', 'console', 'bouil', 'cafe', 'tondeuse', 'perceuse', 'vmc', 'plaque'].includes(a.key)
       ? 'la '
-      : 'le ') +
-  a.n
-    .toLowerCase()
-    .replace(' led', ' LED')
-    .replace(' 200 l', '')
-    .replace('vmc', 'VMC');
+      : 'le ') + a.n.toLowerCase().replace(' led', ' LED').replace(' 200 l', '').replace('vmc', 'VMC');
 
 // ---------- Catalogue des pannes ----------
 const TRAPS = [
@@ -1766,8 +1761,8 @@ function simRun(st, back) {
     const saf = [...new Set(st.safety)].length,
       fresh = st.log.slice(0, Math.max(1, Math.min(3, newN)));
     app.innerHTML = `<div class="wrap player sm" style="--c:#b71c1c;max-width:820px">
-  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div></div>
-  <div class="sm-call"><div class="dx-msg c first">« ${esc(F.call(H, t))} »</div><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
+  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div><p class="sm-pb">${boTx(`« ${F.call(H, t)} »`)}</p></div>
+  <div class="sm-call"><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
   <h3 class="sm-h">${ic('bolt')} Le tableau</h3>
   <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
   <div id="sheet"></div>

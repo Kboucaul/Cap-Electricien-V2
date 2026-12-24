@@ -95,3 +95,21 @@
 .sos {
   grid-template-rows: auto minmax(0, 1fr) auto auto;
 }
+/* simulateur : la phrase du client reste dans l'en-tête fixe */
+.sm-top:has(.sm-pb) {
+  flex-wrap: wrap;
+}
+.sm-top .dx-who {
+  flex: 1;
+  min-width: 0;
+}
+.sm-pb {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: light-dark(#e6eefb, #1d2b50);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
