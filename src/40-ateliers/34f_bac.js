@@ -914,6 +914,7 @@ function bacOpen(B0, back, intro, opt = {}) {
   // ---------- fiches (feuille du bas) ----------
   const sheet = (html, bind) => {
     const sh = $('#bsh');
+    if (!sh) return; // écran déjà quitté
     $('#bshi').innerHTML = `<button class="bac-shx" id="bshx" aria-label="Fermer">${ic('x')}</button>${html}`;
     sh.hidden = false;
     $('#bshx').onclick = closeSheet;

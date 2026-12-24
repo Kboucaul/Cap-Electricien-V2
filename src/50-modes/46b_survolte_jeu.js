@@ -1761,7 +1761,7 @@ function runGame(back) {
         w = e.offsetWidth / 2 + 8,
         W0 = D.sv.clientWidth,
         H0 = D.sv.clientHeight;
-      e.style.transform = `translate(${Math.max(w, Math.min(W0 - w, x))}px,${Math.max(D.sq.hidden ? 150 : 270, Math.min(H0 - (D.sd.hidden ? 130 : 260), y))}px) translate(-50%,-100%)`;
+      e.style.transform = `translate(${Math.max(w, Math.min(W0 - w, x))}px,${Math.max(D.sq.hidden ? 150 : D.sq.offsetTop + D.sq.offsetHeight + e.offsetHeight + 14, Math.min(H0 - (D.sd.hidden ? 130 : 260), y))}px) translate(-50%,-100%)`;
     }
     if (G.infoT > 0 && (G.infoT -= d) <= 0) D.sif.hidden = true;
   };
