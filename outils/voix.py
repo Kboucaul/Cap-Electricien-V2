@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get('SORTIE') or os.path.join(ROOT, 'audio')
 VOIX = {'cours': 5, 'jury': 0}
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', "a|bé|cé|dé|e|effe|gé|hache|i|ji|ka|elle|emme|enne|o|pé|cu|erre|esse|té|u|vé|double vé|ixe|i grec|zède".split('|')))
-MOTS = {'COP': 'cope', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
+MOTS = {'COP': 'cope', 'LED': 'lède', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
 UNITES = (('kVA', 'kilovoltampère'), ('kWh', 'kilowattheure'), ('Wh', 'wattheure'), ('kW', 'kilowatt'), ('kWc', 'kilowatt-crête'), ('kA', 'kiloampère'), ('kV', 'kilovolt'), ('kN', 'kilonewton'), ('mA', 'milliampère'), ('ms', 'milliseconde'), ('mm²', 'millimètre carré'), ('m²', 'mètre carré'), ('cm²', 'centimètre carré'), ('m³', 'mètre cube'), ('cm', 'centimètre'), ('mm', 'millimètre'), ('km', 'kilomètre'), ('MΩ', 'mégohm'), ('kΩ', 'kiloohm'), ('Ω', 'ohm'), ('Hz', 'hertz'), ('lm', 'lumen'), ('dB', 'décibel'), ('kg', 'kilo'), ('A', 'ampère'), ('V', 'volt'), ('W', 'watt'), ('m', 'mètre'), ('s', 'seconde'), ('h', 'heure'))
 
 
@@ -139,7 +139,11 @@ if __name__ == '__main__':
         best = None
         for e in range(6 if ecoute else 1):
             d = dire(t, e % 2 == 1)
-            a, sr = parle(d, VOIX[q['v']], [1.0, 1.0, 0.96, 0.96, 1.03, 0.93][e])
+            vit = [1.0, 1.0, 0.96, 0.96, 1.03, 0.93][e]
+            a, sr = parle(d, VOIX[q['v']], vit)
+            debit = len(d) * sr / len(a)
+            if debit > 18:  # une phrase courte sort parfois trop vite
+                a, sr = parle(d, VOIX[q['v']], vit * max(0.72, 16.5 / debit))
             m = ecoute(a, sr) if ecoute else t
             k = ecart(t, m)
             if best is None or k < best[0]:

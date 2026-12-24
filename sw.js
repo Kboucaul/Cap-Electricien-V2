@@ -1,7 +1,7 @@
 // Service worker : l'app marche sans réseau (métro, chantier sans 4G).
 // HTML : réseau d'abord (toujours la dernière version), cache si hors ligne.
 // Polices et icônes : cache d'abord.
-const C = 'cahier-v5';
+const C = 'cahier-v6';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all([
   c.addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png']).catch(() => { }),
   c.add('./lib/three-0.188.0-3.min.js').catch(() => { }) // moteur du labo 3D
