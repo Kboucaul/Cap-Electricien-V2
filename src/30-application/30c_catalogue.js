@@ -100,8 +100,8 @@ const TOOLS = {
     g: 'Câbler',
     i: 'sand',
     n: 'Bac à sable',
-    d: 'câble ce que tu veux, tout est simulé',
-    k: 'libre simulation pile plaque',
+    d: 'expériences, défis, ou câble ce que tu veux',
+    k: 'libre simulation pile plaque expérience défi',
     run: () => go(() => bacHome(home))
   },
   't-rj': {
@@ -385,7 +385,8 @@ const TOOLS = {
     g: 'Jeux sans fin',
     i: 'bulb',
     n: 'Haut Voltige',
-    d: () => `vole, évite, passe par le bon portail${(S.vol || {}).best ? ` · record ${dNum(S.vol.best)}` : ''}`,
+    d: () =>
+      `vole, évite, passe par le bon portail${(S.vol || {}).best ? ` · record ${dNum(S.vol.best)}` : ''}`,
     c: 'vol-t',
     k: 'ampoule voler ailes portail oiseau flappy jeu',
     run: () => go(() => hvHome(home))

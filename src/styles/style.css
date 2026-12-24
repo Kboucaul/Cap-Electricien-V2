@@ -4213,50 +4213,6 @@ mark {
   background: var(--paper);
   color: var(--ink);
 }
-.bac-goal {
-  background: var(--volt2);
-  border-bottom: 2px solid var(--line2);
-  max-height: 28vh;
-  overflow: auto;
-}
-.bac-gh {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  width: 100%;
-  text-align: left;
-  padding: 8px 12px;
-  gap: 0 8px;
-  color: var(--ink);
-}
-.bac-gh small {
-  grid-column: 1;
-  color: var(--ink2);
-  font-weight: 700;
-}
-.bac-gh span {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  align-self: center;
-}
-.bac-goal ol {
-  margin: 0 12px 10px 30px;
-  padding: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.bac-goal li {
-  margin: 3px 0;
-}
-.bac-gb {
-  padding: 0 12px 10px;
-}
-.bac-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--paper2);
-}
 .bac-svg {
   display: block;
   width: 100%;
@@ -4265,88 +4221,6 @@ mark {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-}
-.bgdot {
-  fill: var(--line2);
-}
-.bac-float {
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-end;
-}
-.bac-fb,
-.bac-pow {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 40px;
-  padding: 6px 9px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line2);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 12px;
-}
-.bac-fb.sm {
-  width: 40px;
-  justify-content: center;
-  padding: 0;
-}
-.bac-fb.on {
-  border-color: var(--ink);
-  background: var(--volt2);
-}
-.bac-pow {
-  border-color: var(--ink);
-}
-.bac-pow.on {
-  background: #2e9d3a;
-  color: #fff;
-  border-color: #1b5e20;
-}
-.bac-meter {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  max-width: calc(100% - 130px);
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: #ffc400;
-  color: #1d2b4f;
-  border: 1.5px solid transparent;
-  display: flex;
-  flex-direction: column;
-  box-shadow: none;
-}
-.bac-meter.hv {
-  background: #ff8a80;
-}
-.bac-meter .bmv {
-  font:
-    900 24px/1.1 'Nunito',
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-.bac-meter small {
-  font-weight: 700;
-  font-size: 12px;
-}
-.bac-sub {
-  padding: 6px 8px;
-  border-top: 2px solid var(--line2);
-  background: var(--paper2);
-}
-.bac-sub small {
-  display: block;
-  color: var(--ink2);
-  font-weight: 700;
-  font-size: 12.5px;
-  line-height: 1.3;
 }
 .bac-cols,
 .bac-seg {
@@ -4388,64 +4262,6 @@ mark {
   height: 26px;
   background: var(--line2);
   flex: none;
-}
-.bac-jr {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 10px;
-  border-top: 2px solid var(--line2);
-  background: var(--paper);
-  text-align: left;
-  min-height: 46px;
-  color: var(--ink);
-}
-.bjl {
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.bjl.old {
-  opacity: 0.55;
-  -webkit-line-clamp: 1;
-}
-.bjl.ko {
-  color: var(--ko);
-}
-.bjl.ok {
-  color: var(--ok);
-}
-.bjl.warn {
-  color: #c77700;
-}
-.bac-tools {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  border-top: 2px solid var(--line2);
-  background: var(--paper2);
-}
-.bac-tools button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 6px 0 5px;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--ink2);
-  min-height: 52px;
-}
-.bac-tools button[aria-pressed='true'] {
-  color: var(--ink);
-  background: var(--volt2);
-  box-shadow: inset 0 3px 0 var(--volt);
-}
-.bac-tools button[data-tool='add'] {
-  color: var(--ink);
 }
 .bac-sheet {
   position: absolute;
@@ -4543,38 +4359,6 @@ mark {
   height: 40px;
   flex: none;
 }
-.bac-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.bac-list > button,
-.bac-li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  text-align: left;
-  padding: 8px 10px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line2);
-  background: var(--paper2);
-  color: var(--ink);
-}
-.bac-list > button {
-  flex-direction: column;
-  align-items: flex-start;
-}
-.bac-list small,
-.bac-li small {
-  display: block;
-  color: var(--ink2);
-  font-weight: 700;
-  font-size: 12.5px;
-}
-.bac-li > span {
-  flex: 1;
-  min-width: 0;
-}
 .bac .btn.small {
   min-height: 38px;
   padding: 6px 10px;
@@ -4590,12 +4374,6 @@ mark {
   gap: 8px;
   margin-top: 12px;
 }
-.bac-saverow {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-.bac-saverow input,
 .bac-dh input {
   flex: 1;
   min-width: 0;
@@ -4721,150 +4499,6 @@ mark {
   font-size: 14.5px;
 }
 /* plan de travail */
-.bbox {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-.bdev text.bt {
-  font:
-    800 11.5px 'Nunito',
-    sans-serif;
-  fill: var(--ink);
-}
-.bdev text.bs {
-  font:
-    700 10.5px 'Nunito',
-    sans-serif;
-  fill: var(--ink2);
-}
-.bmini {
-  font:
-    800 8.5px 'Nunito',
-    sans-serif;
-  fill: #37474f;
-}
-.bterm {
-  fill: #e8c27a;
-  stroke: #6d5320;
-  stroke-width: 2;
-}
-.btl {
-  font:
-    800 10px 'Nunito',
-    sans-serif;
-  fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--paper2);
-  stroke-width: 3px;
-}
-.bterm-g.live .bterm {
-  stroke: #ff1744;
-  stroke-width: 3.5;
-}
-.bterm-g.live .btl {
-  fill: #e53935;
-}
-.bterm-g.sel .bterm {
-  fill: var(--volt);
-  stroke-width: 3.5;
-}
-.bterm-g.pr0 .bterm,
-.bprobe.pr0 {
-  fill: #e53935;
-}
-.bterm-g.pr1 .bterm,
-.bprobe.pr1 {
-  fill: #111;
-}
-.bprobe {
-  stroke: #fff;
-  stroke-width: 2;
-  opacity: 0.8;
-  pointer-events: none;
-}
-.bw,
-.bwo,
-.bhalo,
-.bhot,
-.bflow,
-.bzapw,
-.bcu {
-  fill: none;
-  stroke-linecap: round;
-  pointer-events: none;
-}
-.bwo {
-  stroke: #0005;
-}
-.bhalo {
-  stroke: #ff1744;
-  opacity: 0.22;
-}
-.bhot {
-  stroke: #ff6d00;
-  animation: bacHot 1s ease-in-out infinite alternate;
-}
-.bflow {
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-dasharray: 2 10;
-  opacity: 0.9;
-  animation: bacFlow 1s linear infinite alternate;
-}
-.bzapw {
-  stroke: #ffeb3b;
-  animation: bacZap 0.12s steps(2) infinite;
-}
-.bcu {
-  stroke: #c8773a;
-  stroke-width: 3.4;
-}
-.bnoc {
-  fill: none;
-  stroke: #e53935;
-  stroke-width: 2.5;
-  stroke-dasharray: 3 2;
-}
-.bloose {
-  fill: none;
-  stroke: #ff6d00;
-  stroke-width: 2.5;
-  stroke-dasharray: 2 3;
-}
-.bwhit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 18;
-  stroke-linecap: round;
-}
-.bfeh {
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-.bfe.live .bfeh {
-  stroke: #ff1744;
-  stroke-width: 3.5;
-}
-.bwt {
-  font:
-    800 10.5px 'Nunito',
-    sans-serif;
-  fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--paper2);
-  stroke-width: 3px;
-  pointer-events: none;
-}
-.bwt.hot {
-  fill: #e65100;
-}
-.bprev {
-  stroke-width: 4;
-  stroke-dasharray: 6 5;
-  stroke-linecap: round;
-  pointer-events: none;
-}
 .bspark path {
   fill: #ffeb3b;
   stroke: #ff6d00;
@@ -4884,18 +4518,6 @@ mark {
 }
 .slatd {
   animation: bacUp 1.2s linear infinite reverse;
-}
-.bac-stage.bshake {
-  animation: shk 0.08s linear 6;
-}
-.bac-stage.bflash::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #ff1744;
-  opacity: 0;
-  pointer-events: none;
-  animation: bacFlash 0.6s ease-out;
 }
 @keyframes bacFlow {
   to {
@@ -4951,37 +4573,9 @@ mark {
     opacity: 0;
   }
 }
-.bac-meter[hidden] {
-  display: none;
-}
-.bnoc,
-.bloose,
 .bspark,
 .bac-svg circle[fill='url(#hglow)'] {
   pointer-events: none;
-}
-.bac-float {
-  pointer-events: none;
-}
-.bac-float > * {
-  pointer-events: auto;
-}
-@media (max-width: 560px) {
-  .bac-fb span {
-    display: none;
-  }
-  .bac-fb {
-    width: 40px;
-    justify-content: center;
-    padding: 0;
-  }
-  .bac-pow {
-    flex-direction: column;
-    gap: 0;
-    width: 48px;
-    padding: 4px 0;
-    font-size: 10px;
-  }
 }
 .bac-cols i {
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent);
@@ -5046,120 +4640,7 @@ mark {
   letter-spacing: 0.04em;
   color: var(--ink2);
 }
-.bac-start {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.bac-start button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  text-align: left;
-  padding: 12px;
-  border-radius: 14px;
-  border: 1.5px solid var(--bord);
-  background: var(--paper2);
-  color: var(--ink);
-  box-shadow: none;
-  font-size: 15px;
-}
-.bac-start small {
-  color: var(--ink2);
-  font-weight: 700;
-  font-size: 12.5px;
-}
-.bac-coach {
-  position: absolute;
-  left: 8px;
-  right: 64px;
-  bottom: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  pointer-events: none;
-}
-.bac-coach[hidden] {
-  display: none;
-}
-.bac-coach > * {
-  pointer-events: auto;
-}
-.bac-coachbar {
-  display: flex;
-  align-self: flex-start;
-  max-width: 100%;
-  border-radius: 14px;
-  border: 1.5px solid var(--bord);
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  box-shadow: none;
-  overflow: hidden;
-}
-.bac-coachbar button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 64px;
-  min-height: 46px;
-  padding: 5px 8px 4px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink);
-  border-left: 1.5px solid var(--line2);
-}
-.bac-coachbar button:first-child {
-  border-left: 0;
-}
-.bac-coachbar button.on {
-  background: var(--volt2);
-}
-.bac-coachbar .ic {
-  width: 19px;
-  height: 19px;
-}
-.bac-hint {
-  border-radius: 14px;
-  border: 1.5px solid var(--bord);
-  border-left: 6px solid #f0a500;
-  background: var(--paper);
-  padding: 8px 10px;
-  box-shadow: none;
-}
-.bac-hint-h {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.bac-hint-h span {
-  display: flex;
-  gap: 4px;
-}
-.bac-hint-h button {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  border: 1.5px solid var(--line2);
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--ink);
-}
-.bac-hint-h button:disabled {
-  opacity: 0.35;
-}
-.bac-hint-h .ic {
-  width: 16px;
-  height: 16px;
-}
-.bac-hint p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-}
+
 .bac-ret {
   padding: 10px 12px;
   border-radius: 12px;

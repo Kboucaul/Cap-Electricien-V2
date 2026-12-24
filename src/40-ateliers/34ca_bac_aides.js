@@ -101,7 +101,7 @@ const BAC_AIDES = {
     ind: [
       'Le disjoncteur protège le câble : son calibre dépend de la section.',
       '1,5 mm² → 16 A au plus ; 2,5 mm² → 20 A.',
-      'Pour garder les deux appareils (environ 18 A) : 20 A et 2,5 mm².'
+      'Radiateur et bouilloire (environ 17 A) : 20 A et 2,5 mm². L’aspirateur en plus dépasse 20 A : il lui faut un autre circuit.'
     ],
     solP: [['Q', 'In', 20]],
     sol: [
@@ -112,7 +112,7 @@ const BAC_AIDES = {
       ['P1.N', 'P2.N', 'N', 2.5],
       ['P1.PE', 'P2.PE', 'PE', 2.5]
     ],
-    ret: 'On choisit d’abord la section d’après le courant, puis un calibre qui protège cette section. Un calibre trop fort laisse le câble chauffer sans jamais couper.'
+    ret: 'On choisit d’abord la section d’après le courant, puis un calibre qui protège cette section. Si un appareil fait dépasser 20 A sur des prises, on le met sur un autre circuit. Un calibre trop fort laisse le câble chauffer sans jamais couper.'
   },
   reparer: {
     ind: [

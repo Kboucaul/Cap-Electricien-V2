@@ -14,7 +14,18 @@ const bacGeoCache = {};
 const bacG = d => bacGeoCache[d.ty] || (bacGeoCache[d.ty] = bacGeo(d));
 
 // ---------- construction ----------
-const bacNew = () => ({ devs: [], wires: [], n: 1 });
+// g : version du dessin des appareils. Les montages enregistrés avant la version 2 avaient des appareils
+// moins hauts : on écarte leurs rangées pour que rien ne se chevauche.
+const BAC_KY = 1.2;
+const bacNew = () => ({ devs: [], wires: [], n: 1, g: 2 });
+function bacMig(B) {
+  if (!B || B.g === 2) return B;
+  for (const d of B.devs || []) d.y = Math.round((d.y * BAC_KY) / 6) * 6;
+  for (const w of B.wires || [])
+    for (const e of ['a', 'b']) if (!w[e].d) w[e].y = Math.round(w[e].y * BAC_KY);
+  B.g = 2;
+  return B;
+}
 const bacParseEnd = x =>
   Array.isArray(x) ? { x: x[0], y: x[1] } : { d: x.slice(0, x.indexOf('.')), k: x.slice(x.indexOf('.') + 1) };
 
@@ -26,11 +37,11 @@ function bacEndPos(B, w, e) {
   const t = bacG(d).term[E.k] || { x: 0, y: 0, s: 't' };
   return { x: d.x + t.x, y: d.y + t.y, s: t.s === 'b' ? 1 : -1 };
 }
-// longueur proposée d'après la distance sur le plan (1 m pour 60 unités, arrondie au demi-mètre)
+// longueur proposée d'après la distance sur le plan (1 m pour 70 unités, arrondie au demi-mètre)
 function bacAutoLen(B, w) {
   const A = bacEndPos(B, w, 'a'),
     Z = bacEndPos(B, w, 'b');
-  return Math.max(0.5, Math.round((Math.hypot(A.x - Z.x, A.y - Z.y) / 60) * 2) / 2);
+  return Math.max(0.5, Math.round((Math.hypot(A.x - Z.x, A.y - Z.y) / 70) * 2) / 2);
 }
 function bacMkWire(B, a, b, c = 'L', s = 1.5, len = null, ea = 'ok', eb = 'ok') {
   const w = {
@@ -47,33 +58,52 @@ function bacMkWire(B, a, b, c = 'L', s = 1.5, len = null, ea = 'ok', eb = 'ok') 
   return w;
 }
 function bacFromExp(e) {
-  const B = { devs: [], wires: [], n: 1, exp: e.id };
-  for (const [id, ty, lab, x, y, p] of e.dev) B.devs.push({ id, ty, lab, x, y, p: { ...(p || {}) } });
+  const B = { devs: [], wires: [], n: 1, exp: e.id, g: 2 },
+    ky = y => Math.round((y * BAC_KY) / 6) * 6;
+  for (const [id, ty, lab, x, y, p] of e.dev) B.devs.push({ id, ty, lab, x, y: ky(y), p: { ...(p || {}) } });
+  const pt = E => (Array.isArray(E) ? [E[0], ky(E[1])] : E);
   for (const [a, b, c, s, len, ea, eb] of e.w)
-    B.wires.push(bacMkWire(B, a, b, c, s || 1.5, len, ea || 'ok', eb || 'ok'));
+    B.wires.push(bacMkWire(B, pt(a), pt(b), c, s || 1.5, len, ea || 'ok', eb || 'ok'));
   return B;
 }
 // un montage de l'atelier de câblage, posé sur le plan (avec ou sans ses fils)
 function bacFromCircuit(cid, wired) {
   const C = CIRCUITS[cid],
-    B = { devs: [], wires: [], n: 1, cir: cid, cirW: !!wired };
-  let x = 20,
-    y = 20,
-    rowH = 0;
-  for (const d0 of C.dev) {
-    const d = { id: d0.id, ty: d0.ty, lab: d0.lab, p: JSON.parse(JSON.stringify(d0.p || {})), x: 0, y: 0 },
-      g = bacG(d);
-    if ((d0.br || x + g.w > 760) && x > 20) {
-      y += rowH + 120;
-      x = 20;
-      rowH = 0;
-    }
-    d.x = x;
-    d.y = y;
-    x += g.w + 34;
-    rowH = Math.max(rowH, g.h);
+    B = { devs: [], wires: [], n: 1, cir: cid, cirW: !!wired, g: 2 };
+  // disposition en rangées, dans l'ordre du schéma : on garde celle qui laisse les appareils les plus
+  // grands sur un écran tenu à la main (les sauts de ligne du schéma sont préférés à taille voisine)
+  const L = C.dev.map(d0 => ({
+      d: { id: d0.id, ty: d0.ty, lab: d0.lab, p: JSON.parse(JSON.stringify(d0.p || {})), x: 0, y: 0 },
+      br: !!d0.br
+    })),
+    gap = Math.min(120, 72 + C.nets.length * 6),
+    flow = (max, useBr) => {
+      let x = 18,
+        y = 18,
+        rowH = 0,
+        W = 0;
+      const pos = L.map(({ d, br }) => {
+        const g = bacG(d);
+        if (((br && useBr) || x + g.w > max) && x > 18) {
+          y += rowH + gap;
+          x = 18;
+          rowH = 0;
+        }
+        const q = { x, y };
+        x += g.w + 36;
+        W = Math.max(W, x - 36);
+        rowH = Math.max(rowH, g.h);
+        return q;
+      });
+      return { pos, z: Math.min(1.1, 330 / W, 460 / (y + rowH)) * (useBr ? 1.12 : 1) };
+    },
+    best = [330, 420, 520, 640, 780]
+      .flatMap(m => [flow(m, true), flow(m, false)])
+      .reduce((a, b) => (b.z > a.z + 0.001 ? b : a));
+  L.forEach(({ d }, k) => {
+    Object.assign(d, best.pos[k]);
     B.devs.push(d);
-  }
+  });
   if (wired) {
     const src = C.dev.find(d => d.ty === 'src' || d.ty === 'src3'),
       In = (src && src.p && src.p.In) || 16,

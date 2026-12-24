@@ -26,7 +26,7 @@ src/
                          correction expliquée, page du jour, examen blanc, fiches, photo de profil, icônes
   40-ateliers/           ateliers pratiques : moteur de simulation électrique, montages, banc et platine,
                          simulateur de dépannage, tableaux, mots croisés, bulles de mots, consignation, devis,
-                         diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34f)
+                         diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34h)
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
@@ -114,13 +114,17 @@ sur le moteur de `22_cablage.js` :
   effets du courant sur le corps, géométrie des appareils ;
 - `34ca_bac_aides.js` : indices, solutions (pas à pas ou complète) et « à retenir » de chaque expérience ;
 - `34c_bac_experiences.js` : expériences guidées (court-circuit, surcharge, défaut d'isolement, tableau, plaque de cuisson, fil pilote, sonnette, piles…) et leur classement ;
-- `34d_bac_rendu.js` : dessin réaliste de chaque appareil selon son état calculé ;
+- `34d_bac_rendu.js` : dessin réaliste de chaque appareil selon son état calculé, avec ses contacts internes et sa bobine (les dégradés vivent une fois dans la page : `bacDefsOn()`) ;
+- `34db_bac_fils.js` : cheminement des fils rangés (plus court chemin sur une grille, autour des appareils), fils souples, image d'un montage (`bacMini`) ;
 - `34e_bac_modele.js` : passage du montage au moteur (chaque fil devient R = ρ × L / S), récit de ce qui change,
   « pourquoi ? », découpage en circuits (ce que protège chaque disjoncteur), analyse NF C 15-100 et contrôle à l'ohmmètre ;
-- `34f_bac.js` : l'écran (gestes, outils, fiches, sauvegarde dans `S.bac`).
+- `34f_bac.js` : l'écran (gestes, outils, fiches, tiroir de matériel, sauvegarde dans `S.bac`) ; le dessin se fait par couches, seul ce qui change est refait ;
+- `34ga_bac_pas.js` : étapes qui se cochent seules (`BAC_OBS`, même ordre que `obs`) et défis (`BAC_DEFIS`), jugés sur la simulation ;
+- `34h_bac_accueil.js` : accueil et bibliothèque (expériences, défis, montages du CAP, montages enregistrés).
 
 Pour ajouter un appareil : son type dans `DEV` et `build()` (`22_cablage.js`), une entrée dans `BAC_CAT`,
-son dessin dans `bacDevVis()`. Pour une expérience : une entrée dans `BAC_EXP`.
+son dessin dans `bacDevVis()`. Pour une expérience : une entrée dans `BAC_EXP`
+et ses étapes dans `BAC_OBS`.
 
 ### Labo 3D
 

@@ -197,7 +197,7 @@ function wireList(back = home, only, flt = 'all') {
     chip = (k, t) => `<button data-f="${k}" aria-pressed="${flt === k}">${t}</button>`,
     show = id => flt === 'all' || (flt === 'todo' ? !S.wiring[id] : CIRCUITS[id].cat === flt);
   const N = nx && CIRCUITS[nx];
-  app.innerHTML = `<div class="wrap cab" style="--c:#2e7d32;--on:#fff"><svg width="0" height="0" style="position:absolute" aria-hidden="true">${BAC_DEFS}</svg><button class="back" id="bk">${ic('back')} Retour</button>
+  app.innerHTML = `<div class="wrap cab" style="--c:#2e7d32;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="cab-hero"><div class="cab-ring" style="--p:${pc}"><b>${ok}<small>/${ids.length}</small></b></div><div><h2>Atelier de câblage</h2><p>Choisis un montage, câble-le sur le plan de travail, essaie-le sous tension, puis fais-le valider.</p></div></header>
  ${
    N

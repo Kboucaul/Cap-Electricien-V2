@@ -204,7 +204,8 @@ const BAC_EXP = [
     dev: [
       ['Q', 'src', 'Disjoncteur 32 A', 20, 20, { In: 32, idg: 'ID1' }],
       ['P1', 'prise', 'Prise 1', 20, 240, { app: 'radiateur' }],
-      ['P2', 'prise', 'Prise 2', 190, 240, { app: 'bouilloire' }]
+      ['P2', 'prise', 'Prise 2', 190, 240, { app: 'bouilloire' }],
+      ['P3', 'prise', 'Prise 3', 360, 240, { app: 'aspi' }]
     ],
     w: [
       ['Q.L', 'P1.L', 'L'],
@@ -212,12 +213,15 @@ const BAC_EXP = [
       ['Q.PE', 'P1.PE', 'PE'],
       ['P1.L', 'P2.L', 'L'],
       ['P1.N', 'P2.N', 'N'],
-      ['P1.PE', 'P2.PE', 'PE']
+      ['P1.PE', 'P2.PE', 'PE'],
+      ['P2.L', 'P3.L', 'L'],
+      ['P2.N', 'P3.N', 'N'],
+      ['P2.PE', 'P3.PE', 'PE']
     ],
     obs: [
-      'Mets sous tension : environ 18 A circulent dans du 1,5 mm², prévu pour 16 A au plus.',
+      'Mets sous tension : radiateur, bouilloire et aspirateur font passer plus de 20 A dans du 1,5 mm², prévu pour 16 A au plus.',
       'Le disjoncteur de 32 A ne déclenche pas : il ne protège plus le câble, qui s’échauffe (les fils rougissent).',
-      'Ouvre la fiche du disjoncteur et choisis 16 A : le thermique coupe. Le disjoncteur protège le câble, pas l’appareil.'
+      'Ouvre la fiche du disjoncteur et choisis 16 A : le thermique coupe au bout de quelques secondes. Le disjoncteur protège le câble, pas l’appareil.'
     ]
   },
   {
@@ -444,7 +448,7 @@ const BAC_EXP = [
     ],
     obs: [
       'Mets sous tension : 3 × 20 W = 60 W, le transformateur est à sa puissance nominale (5 A au secondaire).',
-      'Repique un 4ᵉ spot (fiche d’un spot) : 80 W pour 60 VA, la protection thermique du transformateur coupe au bout de quelques secondes.',
+      'Repique deux spots de plus (fiche d’un spot) : 100 W pour 60 VA, la protection thermique du transformateur coupe au bout de quelques secondes.',
       'En très basse tension, le courant est fort : 5 A pour 60 W. Regarde la chute de tension dans les fils fins ou longs.',
       'Branche un spot 12 V directement en 230 V : il grille aussitôt.'
     ]

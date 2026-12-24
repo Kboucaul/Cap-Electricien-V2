@@ -520,19 +520,22 @@ function bacBody(mA) {
 }
 
 // ---------- géométrie d'un appareil posé ----------
-// Bornes sur le bord haut (t) ou bas (b), espacées de 36 ; hauteur fixe.
-const BAC_H = 96;
+// Bornes à vis dans le bornier du haut (t) ou du bas (b), espacées de 36.
+// Un appareil qui a les deux borniers (disjoncteur, contacteur…) est un peu plus haut.
+const BAC_H = 140;
+const BAC_H2 = 160;
+const BAC_BY = 17; // distance entre le bord et l'axe des vis
 function bacGeo(d) {
   const T = termsOf(d),
     top = T.filter(t => t.s === 't'),
     bot = T.filter(t => t.s === 'b'),
     n = Math.max(top.length, bot.length),
     w = Math.max(118, 30 + n * 36),
-    h = BAC_H,
+    h = d.ty.startsWith('wago') ? 100 : d.ty === 'bar6' ? 92 : top.length && bot.length ? BAC_H2 : BAC_H,
     term = {};
   const place = (arr, y, s) =>
     arr.forEach((t, k) => (term[t.k] = { x: Math.round((w - (arr.length - 1) * 36) / 2 + k * 36), y, s }));
-  place(top, 0, 't');
-  place(bot, h, 'b');
+  place(top, BAC_BY, 't');
+  place(bot, h - BAC_BY, 'b');
   return { w, h, term };
 }
