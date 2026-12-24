@@ -261,6 +261,7 @@ const BO_AN = {
 // ---------- le bureau ----------
 let BO_ONG = 'jour';
 function boBureau(ong) {
+  PR_C = null;
   if (ong) BO_ONG = ong;
   bacDefsOn();
   const s = boS(),
@@ -270,7 +271,7 @@ function boBureau(ong) {
       ['jour', 'clock', 'Le jour'],
       ...(s.ch >= 2 ? [['eq', 'user', 'Équipe']] : []),
       ['dep', 'wrench', 'Dépôt'],
-      ['moi', 'star', 'Progrès'],
+      ['moi', 'chart', 'Profil'],
       ['eur', 'euro', s.ch ? 'Comptes' : 'Ma paie']
     ];
   if (!T.some(t => t[0] === BO_ONG)) BO_ONG = 'jour';
@@ -394,7 +395,10 @@ function boPrend(a) {
               ])
             : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
           x: [
-            `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`
+            `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`,
+            ...(r.saf && r.saf.length
+              ? [`*Par contre, on parle sécurité.* ${r.saf[0]} C’est noté dans ton profil.`]
+              : [])
           ]
         },
         () => boApres(4)
@@ -456,7 +460,7 @@ function boPrend(a) {
 function boFacture(o, fin) {
   const s = boS(),
     tv = boTva();
-  app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">Encaisser</button></div>`;
+  app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">${o.b || 'Encaisser'}</button></div>`;
   scrollTo(0, 0);
   if (o.nt >= 4) fxConfetti($('.bo-fa'), 50);
   fxSound(o.nt >= 3 ? 'win' : 'tick');
@@ -510,7 +514,7 @@ function boApres(n, vers) {
           { n: e.n || 'Au bureau', quit: suite, c: s.mq && s.mq.c },
           e.q,
           ok => (e.f && e.f(ok), save(), suite()),
-          { t: e.t || 'Au bureau', qui: e.qui }
+          { t: e.t || 'Au bureau', qui: e.qui, d: 'devis' }
         );
       suite();
     };

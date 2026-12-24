@@ -55,9 +55,21 @@ function boEtape(c, J) {
   const k = p[0].replace(/\d$/, '');
   J.ip = c.ip;
   J.np = J.ph.length;
+  // tout ce qui se passe pendant l'étape nourrit le débriefing du chantier
+  if (!c.ft) ((c.ft = []), (c.p0 = prPhoto()));
+  PR_C = c.ft;
+  PR_DANG = 0;
   J.quit = () => (save(), boBureau('jour'));
   const fin = r => {
     c.nt.push([k, rd(r.n, 2)]);
+    if (PR_DANG) c.dang = 1;
+    // vouloir toucher sans preuve d'absence de tension : la note de sécurité s'en ressent
+    if (PR_PH[k])
+      prNote(
+        k === 'at' && J.at !== 'rj' ? 'norme' : PR_PH[k],
+        k === 'secu' && PR_DANG ? 0.1 : r.n,
+        k === 'secu' ? 1.4 : 1
+      );
     c.h += r.h || 0;
     c.x.push(...(r.x || []));
     if (J.pos) c.pos = J.pos;
@@ -77,11 +89,11 @@ function boEtape(c, J) {
   const nQ = n => {
     // situations : dans les familles du chantier, jamais deux fois de suite les mêmes
     const vu = s.vuS || (s.vuS = []),
-      P = BO_CH[c.ty].g.flatMap(g => BO_SIT[g].map((q, i) => [g + i, q])),
+      P = BO_CH[c.ty].g.flatMap(g => BO_SIT[g].map((q, i) => [g + i, q, PR_SI[g]])),
       L = [...shuf(P.filter(q => !vu.includes(q[0]))), ...shuf(P.filter(q => vu.includes(q[0])))].slice(0, n);
     L.forEach(q => vu.push(q[0]));
     if (vu.length > 40) vu.splice(0, vu.length - 40);
-    return L.map(q => boQ(q[1]));
+    return L.map(q => ({ ...boQ(q[1]), d: prDom(boQ(q[1]), q[2] || 'norme') }));
   };
   const lance = {
     visite: () => boVisite(J, fin),
@@ -322,34 +334,16 @@ function boFinCt(c, J) {
   boAvis(et);
   if (c.rate && c.rate.length)
     s.sav = [...(s.sav || []), { t: s.t + ri(14, 34), cl: c.cl, ty: c.ty, sd: c.sd, r: c.rate[0] }];
-  const nm = {
-      visite: 'Visite',
-      etude: 'Étude',
-      devis: 'Devis',
-      camion: 'Camion',
-      secu: 'Sécurité',
-      impl: 'Implantation',
-      pass: 'Gaines',
-      fils: 'Fils',
-      brn: 'Raccordement',
-      banc: 'Câblage',
-      tab: 'Tableau',
-      sit: 'Imprévus',
-      ctl: 'Contrôles',
-      at: 'Atelier',
-      fin: 'Réception'
-    },
-    R = `<div class="bo-bi">${c.nt.map(([k, n]) => `<span><b>${nm[k]}</b>${starsH(boEt(n))}</span>`).join('')}</div>${c.x.length ? `<ul class="bo-li">${[...new Set(c.x)].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   bump(true, 30 + Math.round(q * 40));
   if (!s.ch) {
     const pr = Math.round(20 + q * 45);
     s.pri = (s.pri || 0) + (pr || Math.round(20 + q * 45));
     save();
-    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(pick(AV))} »</blockquote></div>${R}<p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Rentrer au dépôt</button></div>`;
+    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(pick(AV))} »</blockquote></div><p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Débriefing</button></div>`;
     scrollTo(0, 0);
     if (et >= 4) fxConfetti($('.bo-fa'), 50);
     fxSound('win');
-    $('#bgo').onclick = () => boApres(1);
+    $('#bgo').onclick = () => prFinChantier(c, J, et, () => boApres(1));
     return;
   }
   const tx = J.tva != null ? J.tva : J.a.pro && c.ty !== 'immeuble' ? 0.2 : J.a.neuf ? 0.2 : 0.1,
@@ -369,10 +363,10 @@ function boFinCt(c, J) {
       ttc,
       nt: et,
       av: pick(AV),
-      R,
+      b: 'Encaisser, puis débriefing',
       x: `Matériel : ${boE(c.mat)}. Il reste ${boE(mg)} pour environ ${fr(Math.round(hr))} heures de travail : *${boE(mg / hr)} de l’heure*, avant tes charges.${J.a.pro ? ' Client professionnel : paiement à 30 jours.' : ''}`
     },
-    () => boApres(1)
+    () => prFinChantier(c, J, et, () => boApres(1))
   );
 }
 /** Un défaut laissé passer aux contrôles revient. */
@@ -1091,14 +1085,17 @@ function boForme(k) {
 // ---------- progrès ----------
 function boOMoi(h, O) {
   const s = boS();
-  h.innerHTML = `<h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
- <h2 class="bo-h2">Ce que tu sais faire</h2><div class="bo-cp">${BO_CP.map(([k, n, i]) => {
-   const c = boCp(k);
-   return `<div><i>${ic(i)}</i><b>${n}</b><span>niveau ${c.n}</span><i class="bo-bar"><u style="width:${Math.max(3, c.p * 100)}%"></u></i></div>`;
- }).join('')}</div>
+  h.innerHTML = `<h2 class="bo-h2">Ton profil</h2><div id="prb"></div><h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
  <h2 class="bo-h2">Le chemin</h2><ol class="bo-ch">${BO_CHAP.map(([a, b], i) => `<li class="${i < s.ch || s.fini ? 'ok' : i === s.ch ? 'on' : ''}"><b>${a}</b><span>${i === 1 && s.mq ? esc(s.mq.n) : b}</span></li>`).join('')}</ol>
  <h2 class="bo-h2">En chiffres</h2><dl class="bo-pay"><dt>Pannes réparées</dt><dd>${s.st.dep}</dd><dt>Chantiers réceptionnés</dt><dd>${s.st.ch}</dd><dt>Bonnes décisions de terrain</dt><dd>${s.st.qok} sur ${s.st.q}</dd>${s.ch ? `<dt>Facturé depuis tes débuts</dt><dd>${boE(s.caT || 0)}</dd>` : ''}<dt>Temps passé</dt><dd>${boMois()} mois et ${boSem() % 4} semaine${boSem() % 4 > 1 ? 's' : ''}</dd></dl>
- <details class="fold"><summary>Recommencer une carrière</summary><p class="bo-par">Efface l’entreprise, l’équipe et l’argent du jeu. Le reste du cahier ne bouge pas.</p><button class="btn ko" id="brz">Tout effacer et recommencer</button></details>`;
+ <details class="fold"><summary>Ton expérience <small>elle monte à chaque mission</small></summary><div class="bo-cp">${BO_CP.map(
+   ([k, n, i]) => {
+     const c = boCp(k);
+     return `<div><i>${ic(i)}</i><b>${n}</b><span>niveau ${c.n}</span><i class="bo-bar"><u style="width:${Math.max(3, c.p * 100)}%"></u></i></div>`;
+   }
+ ).join('')}</div></details>
+ <details class="fold"><summary>Recommencer une carrière</summary><p class="bo-par">Efface l’entreprise, l’équipe et l’argent du jeu. Ton profil et le reste du cahier ne bougent pas.</p><button class="btn ko" id="brz">Tout effacer et recommencer</button></details>`;
+  prPage($('#prb'), () => boBureau('moi'), 1);
   $('#brz').onclick = e => {
     if (!e.target.dataset.s) {
       e.target.dataset.s = 1;

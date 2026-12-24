@@ -1005,6 +1005,7 @@ function mmMission(i, back) {
       const et = !ok ? 0 : err || aide ? (err > 1 ? 1 : 2) : 3,
         s = mmS();
       s[i] = Math.max(s[i] || 0, et);
+      prNote('mes', [0, 0.4, 0.75, 1][et], 0.7);
       bump(ok, ok ? 10 + et * 3 : 2);
       save();
       fxSound(ok ? 'ok' : 'ko');

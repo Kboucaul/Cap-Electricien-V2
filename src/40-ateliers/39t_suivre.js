@@ -413,6 +413,7 @@ function suJoue(ix, back) {
     const s = suS(),
       et = err === 0 ? 3 : err <= 2 ? 2 : 1;
     s[ix] = Math.max(s[ix] || 0, et);
+    prNote('cab', [0, 0.4, 0.75, 1][et], 0.7);
     save();
     app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-sc" style="aspect-ratio:360/${M.H};border-radius:20px">${boSvg(suDessin(M, { s: {} }), 360, M.H, 'class="su-s"')}</div><h2 class="bo-q" style="margin-top:16px">${esc(M.n)} <span class="stars">${starsH(et)}</span></h2><p class="bo-par">${et === 3 ? 'Sans une erreur. Tu lis ce schéma.' : `${err} étape${err > 1 ? 's' : ''} à refaire pour les trois étoiles.`}</p><button class="btn y bo-go" id="bgo">${ix + 1 < SU_N.length ? 'Schéma suivant' : 'Terminer'}</button><button class="btn" id="bre">Refaire celui-ci</button><button class="btn" id="bli">Tous les schémas</button></div>`;
     scrollTo(0, 0);

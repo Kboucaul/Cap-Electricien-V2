@@ -631,6 +631,7 @@ function pfPlan(i, back) {
       tot = I.g.reduce((a, _, q) => a + pfBon(I, q).length, 0),
       sw = Object.values(I.pts).some(p => ['i', 'ii', 'v', 'bp'].includes(p[2]));
     s[i] = Math.max(s[i] || 0, et);
+    prNote('pose', [0, 0.4, 0.75, 1][et], 0.7);
     bump(true, 14 + et * 4);
     save();
     fxSound('win');

@@ -38,6 +38,10 @@ function boVisite(J, fin) {
           tot = Math.min(NB, ut.length),
           n2 = ut.length - ou.length;
         J.oubli = ou.map(([q]) => q[4]);
+        if (n2 < tot)
+          ou.slice(0, 2).forEach(
+            ([q]) => q[3] && prFaute('devis', { p: 'La visite', q: `Question oubliée : ${q[0]}`, x: q[3] })
+          );
         boPa(
           `<h2 class="bo-q">${n2 >= tot ? 'Rien d’important ne t’a échappé' : 'Une question utile a manqué'}</h2>${E.map(m => `<div class="bo-fb ko"><p>${boTx(m)}</p></div>`).join('') || '<div class="bo-fb ok"><p>Tu sais ce qu’il faut pour chiffrer juste.</p></div>'}<button class="btn y bo-go" id="bgo">Continuer</button>`
         );
@@ -114,12 +118,30 @@ function boDevis(J, fin) {
                 : J.a.neuf
                   ? 'Logement achevé depuis *moins de deux ans* : le taux réduit ne s’applique pas, c’est 20 %.'
                   : 'Travaux d’amélioration dans un logement de plus de deux ans : *10 %*. À 20 %, tu fais payer ton client pour rien.';
+          prFaute('devis', {
+            p: 'Le devis',
+            q: `TVA pour : ${J.n.toLowerCase()}`,
+            toi: `${fr(D.tv * 100, 1)} %`,
+            b: `${fr(vrai * 100, 1)} %`,
+            x: msg
+          });
           return dess();
         }
         J.dv.ht = ht();
         const q = D.h / J.h,
           x = [];
         // heures : trop peu, on travaille pour rien
+        if (q < 0.8 || q > 1.4)
+          prFaute('devis', {
+            p: 'Le devis',
+            q: 'Heures prévues',
+            toi: `${fr(D.h, 1)} h`,
+            b: `environ ${fr(J.h, 1)} h`,
+            x:
+              q < 0.8
+                ? 'Tu as sous-estimé le temps : les heures en trop, c’est toi qui les offres.'
+                : 'Tu as vu très large : un devis trop haut fait partir le client.'
+          });
         fin({ n: Math.max(0.3, 1 - err * 0.2 - (q < 0.8 ? 0.3 : q > 1.4 ? 0.2 : 0)), h: 0, x });
       };
     };
@@ -201,9 +223,9 @@ const BO_REC = [
 ];
 /** Poste : la réception. Une question du client, puis le bilan du chantier. */
 function boRecep(J, fin) {
-  boQuest(J, boQ(pick(BO_REC)), ok => fin({ n: ok ? 1 : 0.4, h: 0, x: [] }), {
+  boQuest(J, { ...boQ(pick(BO_REC)), d: 'cli' }, ok => fin({ n: ok ? 1 : 0.4, h: 0, x: [] }), {
     t: 'Réception',
-    go: 'Bilan du chantier'
+    go: 'Facture et débriefing'
   });
 }
 
@@ -243,7 +265,7 @@ function boPanne(ap, fin) {
     const a = sosS(),
       n = a.n - S0.n;
     if (!n) return fin({ ok: false, note: 0, ab: 1 });
-    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5 });
+    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5, saf: [...new Set(st.safety || [])] });
   };
   go(() => sosRun(st, rev));
 }

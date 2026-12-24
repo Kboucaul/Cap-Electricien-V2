@@ -1350,6 +1350,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     } catch (e) {
       errs = ['Le montage ne correspond plus aux appareils de cet exercice.'];
     }
+    if (BO_EX && errs.length) BO_EX.er = String(errs[0]);
     // atelier de câblage : réussite enregistrée et XP (sauf si la solution a été utilisée)
     let rw = '';
     if (AT && B.cir === AT && !errs.length) {

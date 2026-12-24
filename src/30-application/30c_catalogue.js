@@ -415,6 +415,20 @@ const TOOLS = {
         )
       )
   },
+  't-prof': {
+    t: 'exo',
+    g: 'Où j’en suis',
+    i: 'user',
+    n: 'Mon profil de terrain',
+    d: () => {
+      const f = prFaible();
+      return f
+        ? `à travailler d’abord : ${PR_D[f].n.toLowerCase()}`
+        : 'sécurité, normes, câblage, mesures : tes points forts et faibles';
+    },
+    k: 'profil sécurité points faibles améliorer débriefing erreurs chantier radar compétences',
+    run: () => go(() => profilView(home))
+  },
   't-bilan': {
     t: 'exo',
     g: 'Où j’en suis',
@@ -519,7 +533,7 @@ function toolOpen(id) {
   T.run();
 }
 const toolBind = (root = document) =>
-  root.querySelectorAll('.tool[id], .bo-car').forEach(b => {
+  root.querySelectorAll('.tool[id], .bo-car, .prf-a').forEach(b => {
     if (TOOLS[b.id]) b.onclick = () => toolOpen(b.id);
   });
 // outils trouvés par la recherche

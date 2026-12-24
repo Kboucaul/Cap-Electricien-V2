@@ -19,6 +19,13 @@ function boSecu(J, fin) {
     cls = '';
   boCadre(J, { t: 'Se protéger', h: 268 });
   const pos = {};
+  const A0 = [
+    ['cad', 'Cadenas et étiquette'],
+    ['v1', 'Tester le VAT sur une source connue'],
+    ['v2', 'VAT : phase-neutre, phase-terre, neutre-terre'],
+    ['v3', 'Retester le VAT sur la source'],
+    ['go', 'Commencer le travail']
+  ];
   const dess = () => {
     const W = 40;
     $('#bsc').innerHTML = boSvg(
@@ -53,13 +60,7 @@ function boSecu(J, fin) {
           dess();
         })
     );
-    const A = [
-      ['cad', 'Cadenas et étiquette'],
-      ['v1', 'Tester le VAT sur une source connue'],
-      ['v2', 'VAT : phase-neutre, phase-terre, neutre-terre'],
-      ['v3', 'Retester le VAT sur la source'],
-      ['go', 'Commencer le travail']
-    ];
+    const A = A0;
     boPa(
       `<div class="bo-fb ${cls}"><p>${boTx(dit)}</p></div><p class="bo-cons">Touche un disjoncteur pour le manœuvrer.</p><div class="bo-r serre">${(J._or || (J._or = shuf(A))).map(([k, t]) => `<button data-a="${k}" class="${(k === 'cad' && cad) || (k === 'v1' && [1, 2, 3].includes(vat)) || (k === 'v2' && [2, 3].includes(vat)) || (k === 'v3' && vat === 3) ? 'ok' : ''}">${t}</button>`).join('')}</div>`
     );
@@ -67,6 +68,7 @@ function boSecu(J, fin) {
   };
   const non = m => {
     err++;
+    prFaute('secu', { p: 'Se protéger', q: geste, x: m });
     dit = m;
     cls = 'ko';
     fxSound('ko');
@@ -79,7 +81,9 @@ function boSecu(J, fin) {
     fxSound('ok');
     dess();
   };
+  let geste = '';
   const act = k => {
+    geste = (A0.find(z => z[0] === k) || ['', ''])[1];
     if (k === 'cad') {
       if (!bas)
         return non('Un cadenas sur un disjoncteur *fermé* n’a jamais protégé personne. On coupe d’abord.');
@@ -127,6 +131,7 @@ function boSecu(J, fin) {
       if (!bas || bas !== vrai || vat !== 3) {
         if (vat < 3 || vat === 9) {
           boS() && boS().st.sec++;
+          PR_DANG = 1;
           return non(
             !bas
               ? 'Le circuit est *sous tension*. Arrête-toi.'
@@ -219,6 +224,13 @@ function boTablo(J, fin) {
       if (E.length) {
         err++;
         msg = E[0];
+        prFaute('norme', {
+          p: 'Au tableau',
+          q: `Protéger : ${Q.n.toLowerCase()}`,
+          toi: `${cal} A et ${fr(sec)} mm²`,
+          b: `${Q.cal} A et ${fr(Q.sec)} mm²${Q.a ? ', sous un différentiel type A' : ''}`,
+          x: msg
+        });
         fxSound('ko');
         return dess();
       }
@@ -330,6 +342,20 @@ function boControle(J, fin) {
               m = `Pas ces points-là. ${c.px || ''}`;
             if (m) {
               err++;
+              prFaute('mes', {
+                p: 'Contrôles',
+                q: c.q,
+                toi:
+                  ap !== c.ap
+                    ? BO_APN[ap]
+                    : st !== c.st
+                      ? st === 'h'
+                        ? 'hors tension'
+                        : 'sous tension'
+                      : 'mauvais points',
+                b: `${BO_APN[c.ap]}, ${c.st === 'h' ? 'hors tension' : 'sous tension'}`,
+                x: m
+              });
               msg = m;
               fxSound('ko');
               return dess();
@@ -344,6 +370,14 @@ function boControle(J, fin) {
             if (def) {
               // défaut laissé passer : il reviendra
               rates.push(c.k);
+              prFaute('mes', {
+                p: 'Contrôles',
+                g: 1,
+                q: c.q,
+                toi: `« Conforme » avec ${v[0]} ${v[1] == null ? FL_AP[c.ap][2] : v[1]}`,
+                b: `Pas conforme. Attendu : ${c.at}`,
+                x: `${c.def.n}. ${c.def.g || ''}`
+              });
               fxSound('ko');
               msg = null;
               return suite(
@@ -360,6 +394,7 @@ function boControle(J, fin) {
               err++;
               fxSound('ko');
               msg = `Relis la valeur : elle respecte la limite (${c.at}).`;
+              prFaute('mes', { p: 'Contrôles', q: c.q, toi: 'Pas conforme', b: 'Conforme', x: msg });
               return dess();
             }
             repare();
@@ -382,6 +417,13 @@ function boControle(J, fin) {
               const q = R[+b.dataset.i];
               if (q.i) {
                 err++;
+                prFaute('mes', {
+                  p: 'Réparer le défaut',
+                  q: `Défaut : ${c.def.n}`,
+                  toi: q.t,
+                  b: c.def.fix[0],
+                  x: c.def.g || ''
+                });
                 b.classList.add('ko');
                 b.disabled = true;
                 return fxSound('ko');
@@ -437,6 +479,9 @@ function boCamion(J, fin) {
       if (sauve) ou = ou.slice(1);
       const tr = [...P].filter(n => J.cam.ko.includes(n)).length;
       fxSound(ou.length ? 'ko' : 'ok');
+      ou.forEach(o =>
+        prFaute('pose', { p: 'Charger le camion', q: `Oublié : ${o[0].toLowerCase()}`, x: o[1] })
+      );
       boPa(
         ou.length
           ? `<h2 class="bo-q">Sur place, il manque ${ou.length > 1 ? 'des choses' : 'quelque chose'}</h2>${ou.map(o => `<div class="bo-fb ko"><b>${esc(o[0])}</b><p>${boTx(o[1])}</p></div>`).join('')}<p class="bo-cons">Aller-retour chez le grossiste : tu perds ${ou.length > 1 ? 'une heure' : 'une demi-heure'}.</p><button class="btn y bo-go" id="bgo">Au travail</button>`
@@ -466,6 +511,7 @@ function boAtelier(J, lance, fin, o = {}) {
     BO_EX = null;
     if (E && E.ok) return fin({ n: o.note ? o.note() : Math.max(0.55, 1 - (E.n - 1) * 0.15), h: 0, x: [] });
     // revenu sans avoir réussi
+    if (E && E.er) prFaute('cab', { p: o.t || 'Atelier', q: 'Les essais ne passaient pas', x: E.er });
     boCadre(J, { t: o.t || 'Atelier' });
     $('#bsc').remove();
     boPa(

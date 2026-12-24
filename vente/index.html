@@ -21471,6 +21471,394 @@ svg .bo-poi {
   margin-top: 12px;
 }
 
+/* Profil de terrain et débriefing */
+.prf-c {
+  padding: 8px 6px 12px;
+  border-radius: 24px;
+  background: #14204a;
+  color: #fff;
+}
+.prf-r {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.prf-r text {
+  fill: #fff;
+  font:
+    800 13.5px Nunito,
+    sans-serif;
+}
+.prf-r text.v {
+  font-size: 15px;
+  filter: brightness(1.45);
+}
+.prf-r .g {
+  fill: none;
+  stroke: #34437a;
+  stroke-width: 1.4;
+}
+.prf-r .ap {
+  fill: rgb(255 207 26 / 28%);
+  stroke: #ffcf1a;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.prf-r .av {
+  fill: none;
+  stroke: #b7c8ea;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.prf-r .pt {
+  stroke: #14204a;
+  stroke-width: 2;
+}
+.prf-l {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 2px 8px 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.prf-l span {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #26356b;
+}
+.prf-l b {
+  margin-left: 3px;
+  color: #ffcf1a;
+}
+.prf-l .up b {
+  color: #7fe3a6;
+}
+.prf-l .dn b {
+  color: #ff9d8a;
+}
+.prf-h {
+  margin: 2px 0 8px;
+  font:
+    800 29px/1.12 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.prf-d .bo-par {
+  margin: 0 0 4px;
+}
+.prf-b {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prf-b li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.prf-b svg {
+  flex: none;
+  width: 24px;
+  color: light-dark(#1f9d55, #6fd89a);
+}
+/* une faute : ce que tu as fait, ce qu'il fallait, pourquoi */
+.prf-e {
+  margin: 0 0 10px;
+  padding: 14px 16px 13px;
+  border-radius: 18px;
+  background: light-dark(#fff, #1a2340);
+}
+.prf-e small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+.prf-e small svg {
+  width: 17px;
+}
+.prf-e small em {
+  margin-left: auto;
+  font-style: normal;
+  color: light-dark(#b3261e, #ff9d8a);
+}
+.prf-e > b {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.prf-e b b {
+  display: inline;
+}
+.prf-e p {
+  margin: 7px 0 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.prf-e .ko,
+.prf-e .ok {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid light-dark(#e3e8f2, #2c3860);
+}
+.prf-e i {
+  font-style: normal;
+  font-weight: 800;
+}
+.prf-e .ko i {
+  color: light-dark(#b3261e, #ff9d8a);
+}
+.prf-e .ok i {
+  color: light-dark(#1f7a43, #6fd89a);
+}
+.prf-p summary {
+  min-height: 48px;
+  padding: 12px 4px;
+  font-weight: 800;
+  font-size: 16px;
+}
+/* la priorité : le seul bloc jaune de l'écran */
+.prf-n {
+  margin: 16px 0 4px;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.prf-n small {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.prf-n > b {
+  display: block;
+  font:
+    800 26px/1.1 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.prf-n p {
+  margin: 6px 0 13px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.prf-n p b {
+  padding: 0;
+  background: none;
+}
+.prf-n .btn,
+.prf-n .btn.y {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  border-color: #14204a;
+  background: #14204a;
+  color: #fff;
+  box-shadow: none;
+}
+.prf-n .btn + .btn:not(.y) {
+  margin-top: 8px;
+  background: none;
+  color: #14204a;
+}
+/* un domaine, à ouvrir */
+.prf-dm {
+  margin: 0 0 8px;
+  border-radius: 18px;
+  background: light-dark(#fff, #1a2340);
+}
+.prf-dm > summary {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 13px;
+  min-height: 72px;
+  padding: 11px 16px 11px 12px;
+  list-style: none;
+}
+.prf-dm > summary::-webkit-details-marker {
+  display: none;
+}
+.prf-dm > summary > i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--q);
+  color: #fff;
+}
+.prf-dm > summary > i svg {
+  width: 23px;
+}
+.prf-dm > summary b {
+  font-size: 17.5px;
+}
+.prf-dm > summary small {
+  float: right;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+.prf-dm > summary > span > u {
+  display: block;
+  clear: both;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 8px;
+  background: light-dark(#e3e8f2, #2c3860);
+  overflow: hidden;
+  text-decoration: none;
+}
+.prf-dm > summary u u {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--q);
+}
+.prf-dm > summary em {
+  min-width: 34px;
+  font:
+    800 23px 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+  font-style: normal;
+  text-align: right;
+}
+.prf-dm > div {
+  padding: 0 14px 15px;
+}
+.prf-dm > div > p {
+  margin: 2px 2px 11px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.prf-dm .prf-e {
+  background: light-dark(#eef1f8, #111a34);
+}
+.prf-dm .bo-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.prf-dm .btn {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 7px 8px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.prf-dm .prf-w {
+  margin-top: 8px;
+}
+.prf-h12 {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+.prf-h12 i {
+  width: 11px;
+  border-radius: 4px;
+}
+.prf-h12 small {
+  margin-left: 7px;
+  font-size: 13.5px;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+/* la page à part, et la ligne de l'accueil */
+.prf {
+  --bop: light-dark(#fff, #1a2340);
+  --bof: light-dark(#eef1f8, #0d1429);
+  --bol: light-dark(#dfe4ee, #2c3860);
+  --bot: light-dark(#4b5a78, #b3bfdc);
+}
+.prf-t {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 4px 0 16px;
+}
+.prf-t > span {
+  flex: none;
+  width: 64px;
+}
+.prf-t > span svg {
+  width: 64px;
+  display: block;
+  border-radius: 22px;
+}
+.prf-t h1 {
+  margin: 0;
+  font:
+    800 31px/1.05 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.prf-t p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bot);
+}
+.prf-a {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin: -6px 0 16px;
+  padding: 12px 16px 12px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: light-dark(#fff, #1a2340);
+  color: var(--ink);
+  text-align: left;
+  font-family: Nunito, sans-serif;
+}
+.prf-a > i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--q);
+  color: #fff;
+}
+.prf-a svg {
+  width: 23px;
+}
+.prf-a b {
+  display: block;
+  font-size: 17px;
+}
+.prf-a small {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: light-dark(#4b5a78, #b3bfdc);
+}
+
 /* Suivre le courant : un plan bleu, le courant en rouge, le retour en bleu clair */
 .su-hero {
   --hc: #10284f;
@@ -43685,6 +44073,20 @@ const TOOLS = {
         )
       )
   },
+  't-prof': {
+    t: 'exo',
+    g: 'Où j’en suis',
+    i: 'user',
+    n: 'Mon profil de terrain',
+    d: () => {
+      const f = prFaible();
+      return f
+        ? `à travailler d’abord : ${PR_D[f].n.toLowerCase()}`
+        : 'sécurité, normes, câblage, mesures : tes points forts et faibles';
+    },
+    k: 'profil sécurité points faibles améliorer débriefing erreurs chantier radar compétences',
+    run: () => go(() => profilView(home))
+  },
   't-bilan': {
     t: 'exo',
     g: 'Où j’en suis',
@@ -43789,7 +44191,7 @@ function toolOpen(id) {
   T.run();
 }
 const toolBind = (root = document) =>
-  root.querySelectorAll('.tool[id], .bo-car').forEach(b => {
+  root.querySelectorAll('.tool[id], .bo-car, .prf-a').forEach(b => {
     if (TOOLS[b.id]) b.onclick = () => toolOpen(b.id);
   });
 // outils trouvés par la recherche
@@ -44142,7 +44544,7 @@ function homeAcc() {
        `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
    )
    .join('')}</div></section>
- ${boCarte()}
+ ${boCarte()}${prLigne()}
  <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
  <h2 class="sec">Où trouver quoi ?</h2>
  <div class="doors">${TABS.slice(1)
@@ -48084,6 +48486,7 @@ function consPlay(s, back, exam) {
     st.n++;
     const sc = errs + hints;
     if (!sc) st.perfect++;
+    prNote('secu', Math.max(0.1, 1 - sc * 0.15));
     bump(!sc, sc ? 8 : 25);
     save();
     if (exam) return exam(Math.max(0, 1 - sc * 0.15), errs, hints);
@@ -55752,6 +56155,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     } catch (e) {
       errs = ['Le montage ne correspond plus aux appareils de cet exercice.'];
     }
+    if (BO_EX && errs.length) BO_EX.er = String(errs[0]);
     // atelier de câblage : réussite enregistrée et XP (sauf si la solution a été utilisée)
     let rw = '';
     if (AT && B.cir === AT && !errs.length) {
@@ -63968,6 +64372,10 @@ function sosRun(st, back) {
     if (ok) s.ok++;
     s.eur += tot2;
     s.som += note;
+    // le profil de terrain retient la note, et la sécurité à part
+    prNote('dep', ok ? (note - 1) / 4 : 0.15);
+    prNote('secu', saf.length ? Math.max(0, 0.5 - saf.length * 0.2) : 1, 0.6);
+    saf.forEach(x => prFaute('secu', { p: 'Dépannage', q: `Chez ${H.client} : ${F.name || F.k}`, x }));
     s.best[F.k] = Math.max(s.best[F.k] || 0, et);
     bump(ok, 15 + et * 10 + bon * 4);
     save();
@@ -72053,6 +72461,7 @@ function ecLecon(i, back) {
     const et = ok >= EC_NB ? 3 : ok >= EC_NB - 2 ? 2 : ok >= EC_NB / 2 ? 1 : 0,
       nx = ECOLE[i + 1];
     s[l.id] = Math.max(s[l.id] || 0, et);
+    prNote({ appareil: 'mes', mesure: 'mes', fuite: 'mes', client: 'cli' }[l.id] || 'dep', ok / EC_NB, 0.7);
     save();
     cadre(
       100,
@@ -73086,6 +73495,7 @@ function mmMission(i, back) {
       const et = !ok ? 0 : err || aide ? (err > 1 ? 1 : 2) : 3,
         s = mmS();
       s[i] = Math.max(s[i] || 0, et);
+      prNote('mes', [0, 0.4, 0.75, 1][et], 0.7);
       bump(ok, ok ? 10 + et * 3 : 2);
       save();
       fxSound(ok ? 'ok' : 'ko');
@@ -73736,6 +74146,7 @@ function pfPlan(i, back) {
       tot = I.g.reduce((a, _, q) => a + pfBon(I, q).length, 0),
       sw = Object.values(I.pts).some(p => ['i', 'ii', 'v', 'bp'].includes(p[2]));
     s[i] = Math.max(s[i] || 0, et);
+    prNote('pose', [0, 0.4, 0.75, 1][et], 0.7);
     bump(true, 14 + et * 4);
     save();
     fxSound('win');
@@ -75577,6 +75988,7 @@ function suJoue(ix, back) {
     const s = suS(),
       et = err === 0 ? 3 : err <= 2 ? 2 : 1;
     s[ix] = Math.max(s[ix] || 0, et);
+    prNote('cab', [0, 0.4, 0.75, 1][et], 0.7);
     save();
     app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-sc" style="aspect-ratio:360/${M.H};border-radius:20px">${boSvg(suDessin(M, { s: {} }), 360, M.H, 'class="su-s"')}</div><h2 class="bo-q" style="margin-top:16px">${esc(M.n)} <span class="stars">${starsH(et)}</span></h2><p class="bo-par">${et === 3 ? 'Sans une erreur. Tu lis ce schéma.' : `${err} étape${err > 1 ? 's' : ''} à refaire pour les trois étoiles.`}</p><button class="btn y bo-go" id="bgo">${ix + 1 < SU_N.length ? 'Schéma suivant' : 'Terminer'}</button><button class="btn" id="bre">Refaire celui-ci</button><button class="btn" id="bli">Tous les schémas</button></div>`;
     scrollTo(0, 0);
@@ -124115,6 +124527,7 @@ function boQuest(J, Q, fin, o = {}) {
         if (!ok) fxBuzz(40);
         const s = boS();
         if (s) (s.st.q++, ok && s.st.qok++);
+        prQuestion(Q, ok, c.t, o.d || 'norme', o.t || Q.t);
         bump(ok, ok ? 6 : 1);
         $('#bfb').innerHTML =
           `<div class="bo-fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'C’est ça.' : esc((Q.w || [])[c.i - 1] || 'Mauvais choix.')}</b><p>${boTx(Q.x)}</p></div><button class="btn y bo-go" id="bgo">${o.go || 'Continuer'}</button>`;
@@ -124319,6 +124732,9 @@ function boImpl(J, fin) {
         })
       );
       const n = vu.filter(Boolean).length;
+      vu.forEach(
+        (m, k) => m && prFaute('pose', { p: 'Implantation', q: `Placer : ${I[k].n.toLowerCase()}`, x: m })
+      );
       err += n;
       if (n) sel = vu.findIndex(Boolean);
       fxSound(n ? 'ko' : 'ok');
@@ -124432,6 +124848,7 @@ function boPassage(J, fin) {
       if (E.length) {
         err++;
         msg = E[0];
+        prFaute('pose', { p: 'Passage des gaines', q: 'Le tracé des gaines', x: msg });
         fxSound('ko');
         return pan();
       }
@@ -124569,6 +124986,13 @@ function boFils(J, fin) {
           msg = tr
             ? `${PF_FIL[tr][0]} : ce fil n’a rien à faire ici. ${q.x || ''}`
             : `Il manque : ${PF_FIL[ma][0].toLowerCase()}. ${q.x || ''}`;
+          prFaute('pose', {
+            p: 'Fils et gaines',
+            q: q.n,
+            toi: [...C].map(w => PF_FIL[w][0].toLowerCase()).join(', '),
+            b: q.f.map(w => PF_FIL[w][0].toLowerCase()).join(', '),
+            x: q.x || ''
+          });
           return dess();
         }
         et = 1;
@@ -124586,6 +125010,13 @@ function boFils(J, fin) {
           g < b
             ? `${n} fils de ${fr(q.s)} mm² occupent ${fr(rd(n * PF_SEC[q.s], 0))} mm². Une gaine de ${g} n’en accepte que ${PF_ICTA.find(z => z[0] === g)[1]} : ça ne passera pas, ou ça chauffera.`
             : `Elle conviendrait, mais une gaine de ${b} suffit : ${n} fils de ${fr(q.s)} mm² occupent ${fr(rd(n * PF_SEC[q.s], 0))} mm² sur les ${PF_ICTA.find(z => z[0] === b)[1]} permis.`;
+        prFaute('pose', {
+          p: 'Fils et gaines',
+          q: `Gaine pour ${n} fils de ${fr(q.s)} mm²`,
+          toi: `${g} mm`,
+          b: `${b} mm`,
+          x: msg
+        });
         return dess();
       }
       fxSound('ok');
@@ -124698,6 +125129,13 @@ function boBornes(J, fin) {
           err++;
           fxSound('ko');
           msg = `Borne *${B.b[f][0]}* : ${nm(P[f])} n’est pas le bon fil. ${B.x || 'Phase sur L, neutre sur N, vert-jaune sur la terre.'}`;
+          prFaute('cab', {
+            p: 'Raccordement',
+            q: `${B.t || 'Bornier'}, borne ${B.b[f][0]}`,
+            toi: nm(P[f]),
+            b: [].concat(B.b[f][1]).map(nm).join(' ou '),
+            x: B.x || ''
+          });
           FI.push(P[f]);
           delete P[f];
           return dess();
@@ -124715,6 +125153,13 @@ function boBornes(J, fin) {
           d > 0
             ? 'Trop long : du *cuivre nu dépasse* de la borne. Un doigt ou un autre fil peut le toucher.'
             : 'Trop court : la vis serre *l’isolant*. Ça tient aujourd’hui, ça chauffe demain.';
+        prFaute('cab', {
+          p: 'Raccordement',
+          q: 'Dénuder le fil',
+          toi: `${mm} mm`,
+          b: `${B.mm} mm, gravés au dos de l’appareil`,
+          x: msg
+        });
         return dess();
       }
       fxSound('win');
@@ -124746,6 +125191,13 @@ function boSecu(J, fin) {
     cls = '';
   boCadre(J, { t: 'Se protéger', h: 268 });
   const pos = {};
+  const A0 = [
+    ['cad', 'Cadenas et étiquette'],
+    ['v1', 'Tester le VAT sur une source connue'],
+    ['v2', 'VAT : phase-neutre, phase-terre, neutre-terre'],
+    ['v3', 'Retester le VAT sur la source'],
+    ['go', 'Commencer le travail']
+  ];
   const dess = () => {
     const W = 40;
     $('#bsc').innerHTML = boSvg(
@@ -124780,13 +125232,7 @@ function boSecu(J, fin) {
           dess();
         })
     );
-    const A = [
-      ['cad', 'Cadenas et étiquette'],
-      ['v1', 'Tester le VAT sur une source connue'],
-      ['v2', 'VAT : phase-neutre, phase-terre, neutre-terre'],
-      ['v3', 'Retester le VAT sur la source'],
-      ['go', 'Commencer le travail']
-    ];
+    const A = A0;
     boPa(
       `<div class="bo-fb ${cls}"><p>${boTx(dit)}</p></div><p class="bo-cons">Touche un disjoncteur pour le manœuvrer.</p><div class="bo-r serre">${(J._or || (J._or = shuf(A))).map(([k, t]) => `<button data-a="${k}" class="${(k === 'cad' && cad) || (k === 'v1' && [1, 2, 3].includes(vat)) || (k === 'v2' && [2, 3].includes(vat)) || (k === 'v3' && vat === 3) ? 'ok' : ''}">${t}</button>`).join('')}</div>`
     );
@@ -124794,6 +125240,7 @@ function boSecu(J, fin) {
   };
   const non = m => {
     err++;
+    prFaute('secu', { p: 'Se protéger', q: geste, x: m });
     dit = m;
     cls = 'ko';
     fxSound('ko');
@@ -124806,7 +125253,9 @@ function boSecu(J, fin) {
     fxSound('ok');
     dess();
   };
+  let geste = '';
   const act = k => {
+    geste = (A0.find(z => z[0] === k) || ['', ''])[1];
     if (k === 'cad') {
       if (!bas)
         return non('Un cadenas sur un disjoncteur *fermé* n’a jamais protégé personne. On coupe d’abord.');
@@ -124854,6 +125303,7 @@ function boSecu(J, fin) {
       if (!bas || bas !== vrai || vat !== 3) {
         if (vat < 3 || vat === 9) {
           boS() && boS().st.sec++;
+          PR_DANG = 1;
           return non(
             !bas
               ? 'Le circuit est *sous tension*. Arrête-toi.'
@@ -124946,6 +125396,13 @@ function boTablo(J, fin) {
       if (E.length) {
         err++;
         msg = E[0];
+        prFaute('norme', {
+          p: 'Au tableau',
+          q: `Protéger : ${Q.n.toLowerCase()}`,
+          toi: `${cal} A et ${fr(sec)} mm²`,
+          b: `${Q.cal} A et ${fr(Q.sec)} mm²${Q.a ? ', sous un différentiel type A' : ''}`,
+          x: msg
+        });
         fxSound('ko');
         return dess();
       }
@@ -125057,6 +125514,20 @@ function boControle(J, fin) {
               m = `Pas ces points-là. ${c.px || ''}`;
             if (m) {
               err++;
+              prFaute('mes', {
+                p: 'Contrôles',
+                q: c.q,
+                toi:
+                  ap !== c.ap
+                    ? BO_APN[ap]
+                    : st !== c.st
+                      ? st === 'h'
+                        ? 'hors tension'
+                        : 'sous tension'
+                      : 'mauvais points',
+                b: `${BO_APN[c.ap]}, ${c.st === 'h' ? 'hors tension' : 'sous tension'}`,
+                x: m
+              });
               msg = m;
               fxSound('ko');
               return dess();
@@ -125071,6 +125542,14 @@ function boControle(J, fin) {
             if (def) {
               // défaut laissé passer : il reviendra
               rates.push(c.k);
+              prFaute('mes', {
+                p: 'Contrôles',
+                g: 1,
+                q: c.q,
+                toi: `« Conforme » avec ${v[0]} ${v[1] == null ? FL_AP[c.ap][2] : v[1]}`,
+                b: `Pas conforme. Attendu : ${c.at}`,
+                x: `${c.def.n}. ${c.def.g || ''}`
+              });
               fxSound('ko');
               msg = null;
               return suite(
@@ -125087,6 +125566,7 @@ function boControle(J, fin) {
               err++;
               fxSound('ko');
               msg = `Relis la valeur : elle respecte la limite (${c.at}).`;
+              prFaute('mes', { p: 'Contrôles', q: c.q, toi: 'Pas conforme', b: 'Conforme', x: msg });
               return dess();
             }
             repare();
@@ -125109,6 +125589,13 @@ function boControle(J, fin) {
               const q = R[+b.dataset.i];
               if (q.i) {
                 err++;
+                prFaute('mes', {
+                  p: 'Réparer le défaut',
+                  q: `Défaut : ${c.def.n}`,
+                  toi: q.t,
+                  b: c.def.fix[0],
+                  x: c.def.g || ''
+                });
                 b.classList.add('ko');
                 b.disabled = true;
                 return fxSound('ko');
@@ -125164,6 +125651,9 @@ function boCamion(J, fin) {
       if (sauve) ou = ou.slice(1);
       const tr = [...P].filter(n => J.cam.ko.includes(n)).length;
       fxSound(ou.length ? 'ko' : 'ok');
+      ou.forEach(o =>
+        prFaute('pose', { p: 'Charger le camion', q: `Oublié : ${o[0].toLowerCase()}`, x: o[1] })
+      );
       boPa(
         ou.length
           ? `<h2 class="bo-q">Sur place, il manque ${ou.length > 1 ? 'des choses' : 'quelque chose'}</h2>${ou.map(o => `<div class="bo-fb ko"><b>${esc(o[0])}</b><p>${boTx(o[1])}</p></div>`).join('')}<p class="bo-cons">Aller-retour chez le grossiste : tu perds ${ou.length > 1 ? 'une heure' : 'une demi-heure'}.</p><button class="btn y bo-go" id="bgo">Au travail</button>`
@@ -125193,6 +125683,7 @@ function boAtelier(J, lance, fin, o = {}) {
     BO_EX = null;
     if (E && E.ok) return fin({ n: o.note ? o.note() : Math.max(0.55, 1 - (E.n - 1) * 0.15), h: 0, x: [] });
     // revenu sans avoir réussi
+    if (E && E.er) prFaute('cab', { p: o.t || 'Atelier', q: 'Les essais ne passaient pas', x: E.er });
     boCadre(J, { t: o.t || 'Atelier' });
     $('#bsc').remove();
     boPa(
@@ -129372,6 +129863,10 @@ function boVisite(J, fin) {
           tot = Math.min(NB, ut.length),
           n2 = ut.length - ou.length;
         J.oubli = ou.map(([q]) => q[4]);
+        if (n2 < tot)
+          ou.slice(0, 2).forEach(
+            ([q]) => q[3] && prFaute('devis', { p: 'La visite', q: `Question oubliée : ${q[0]}`, x: q[3] })
+          );
         boPa(
           `<h2 class="bo-q">${n2 >= tot ? 'Rien d’important ne t’a échappé' : 'Une question utile a manqué'}</h2>${E.map(m => `<div class="bo-fb ko"><p>${boTx(m)}</p></div>`).join('') || '<div class="bo-fb ok"><p>Tu sais ce qu’il faut pour chiffrer juste.</p></div>'}<button class="btn y bo-go" id="bgo">Continuer</button>`
         );
@@ -129448,12 +129943,30 @@ function boDevis(J, fin) {
                 : J.a.neuf
                   ? 'Logement achevé depuis *moins de deux ans* : le taux réduit ne s’applique pas, c’est 20 %.'
                   : 'Travaux d’amélioration dans un logement de plus de deux ans : *10 %*. À 20 %, tu fais payer ton client pour rien.';
+          prFaute('devis', {
+            p: 'Le devis',
+            q: `TVA pour : ${J.n.toLowerCase()}`,
+            toi: `${fr(D.tv * 100, 1)} %`,
+            b: `${fr(vrai * 100, 1)} %`,
+            x: msg
+          });
           return dess();
         }
         J.dv.ht = ht();
         const q = D.h / J.h,
           x = [];
         // heures : trop peu, on travaille pour rien
+        if (q < 0.8 || q > 1.4)
+          prFaute('devis', {
+            p: 'Le devis',
+            q: 'Heures prévues',
+            toi: `${fr(D.h, 1)} h`,
+            b: `environ ${fr(J.h, 1)} h`,
+            x:
+              q < 0.8
+                ? 'Tu as sous-estimé le temps : les heures en trop, c’est toi qui les offres.'
+                : 'Tu as vu très large : un devis trop haut fait partir le client.'
+          });
         fin({ n: Math.max(0.3, 1 - err * 0.2 - (q < 0.8 ? 0.3 : q > 1.4 ? 0.2 : 0)), h: 0, x });
       };
     };
@@ -129535,9 +130048,9 @@ const BO_REC = [
 ];
 /** Poste : la réception. Une question du client, puis le bilan du chantier. */
 function boRecep(J, fin) {
-  boQuest(J, boQ(pick(BO_REC)), ok => fin({ n: ok ? 1 : 0.4, h: 0, x: [] }), {
+  boQuest(J, { ...boQ(pick(BO_REC)), d: 'cli' }, ok => fin({ n: ok ? 1 : 0.4, h: 0, x: [] }), {
     t: 'Réception',
-    go: 'Bilan du chantier'
+    go: 'Facture et débriefing'
   });
 }
 
@@ -129577,7 +130090,7 @@ function boPanne(ap, fin) {
     const a = sosS(),
       n = a.n - S0.n;
     if (!n) return fin({ ok: false, note: 0, ab: 1 });
-    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5 });
+    fin({ ok: a.ok > S0.ok, note: a.som - S0.som, h: 1.5, saf: [...new Set(st.safety || [])] });
   };
   go(() => sosRun(st, rev));
 }
@@ -129985,6 +130498,7 @@ const BO_AN = {
 // ---------- le bureau ----------
 let BO_ONG = 'jour';
 function boBureau(ong) {
+  PR_C = null;
   if (ong) BO_ONG = ong;
   bacDefsOn();
   const s = boS(),
@@ -129994,7 +130508,7 @@ function boBureau(ong) {
       ['jour', 'clock', 'Le jour'],
       ...(s.ch >= 2 ? [['eq', 'user', 'Équipe']] : []),
       ['dep', 'wrench', 'Dépôt'],
-      ['moi', 'star', 'Progrès'],
+      ['moi', 'chart', 'Profil'],
       ['eur', 'euro', s.ch ? 'Comptes' : 'Ma paie']
     ];
   if (!T.some(t => t[0] === BO_ONG)) BO_ONG = 'jour';
@@ -130118,7 +130632,10 @@ function boPrend(a) {
               ])
             : 'Ça arrive. J’ai envoyé Sofiane finir. Demain, tu recommences.',
           x: [
-            `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`
+            `Avis du client : *${fr(rd(et, 1))} sur 5*.${pr ? ` Je te mets ${pr} € de prime sur la paie.` : ''}`,
+            ...(r.saf && r.saf.length
+              ? [`*Par contre, on parle sécurité.* ${r.saf[0]} C’est noté dans ton profil.`]
+              : [])
           ]
         },
         () => boApres(4)
@@ -130180,7 +130697,7 @@ function boPrend(a) {
 function boFacture(o, fin) {
   const s = boS(),
     tv = boTva();
-  app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">Encaisser</button></div>`;
+  app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>${esc(s.mq ? s.mq.n : '')}</small><h2>${esc(o.t)}</h2><p>${esc(o.cl)}</p><dl>${o.L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${boE(b)}</dd>`).join('')}<dt class="t">Total HT</dt><dd class="t">${boE(o.ht)}</dd>${tv ? `<dt>TVA ${fr(o.tx * 100)} %</dt><dd>${boE(o.ht * o.tx)}</dd><dt class="t">Total TTC</dt><dd class="t">${boE(o.ttc)}</dd>` : '<dt class="p">TVA non applicable, article 293 B du CGI</dt>'}</dl>${o.nt ? `<p class="bo-av2"><span>${'★'.repeat(Math.round(o.nt))}${'☆'.repeat(5 - Math.round(o.nt))}</span> ${fr(rd(o.nt, 1))} sur 5</p>` : ''}${o.av ? `<blockquote>« ${esc(o.av)} »</blockquote>` : ''}</div>${o.R || ''}${o.x ? `<p class="bo-par">${boTx(o.x)}</p>` : ''}<button class="btn y bo-go" id="bgo">${o.b || 'Encaisser'}</button></div>`;
   scrollTo(0, 0);
   if (o.nt >= 4) fxConfetti($('.bo-fa'), 50);
   fxSound(o.nt >= 3 ? 'win' : 'tick');
@@ -130234,7 +130751,7 @@ function boApres(n, vers) {
           { n: e.n || 'Au bureau', quit: suite, c: s.mq && s.mq.c },
           e.q,
           ok => (e.f && e.f(ok), save(), suite()),
-          { t: e.t || 'Au bureau', qui: e.qui }
+          { t: e.t || 'Au bureau', qui: e.qui, d: 'devis' }
         );
       suite();
     };
@@ -130434,9 +130951,21 @@ function boEtape(c, J) {
   const k = p[0].replace(/\d$/, '');
   J.ip = c.ip;
   J.np = J.ph.length;
+  // tout ce qui se passe pendant l'étape nourrit le débriefing du chantier
+  if (!c.ft) ((c.ft = []), (c.p0 = prPhoto()));
+  PR_C = c.ft;
+  PR_DANG = 0;
   J.quit = () => (save(), boBureau('jour'));
   const fin = r => {
     c.nt.push([k, rd(r.n, 2)]);
+    if (PR_DANG) c.dang = 1;
+    // vouloir toucher sans preuve d'absence de tension : la note de sécurité s'en ressent
+    if (PR_PH[k])
+      prNote(
+        k === 'at' && J.at !== 'rj' ? 'norme' : PR_PH[k],
+        k === 'secu' && PR_DANG ? 0.1 : r.n,
+        k === 'secu' ? 1.4 : 1
+      );
     c.h += r.h || 0;
     c.x.push(...(r.x || []));
     if (J.pos) c.pos = J.pos;
@@ -130456,11 +130985,11 @@ function boEtape(c, J) {
   const nQ = n => {
     // situations : dans les familles du chantier, jamais deux fois de suite les mêmes
     const vu = s.vuS || (s.vuS = []),
-      P = BO_CH[c.ty].g.flatMap(g => BO_SIT[g].map((q, i) => [g + i, q])),
+      P = BO_CH[c.ty].g.flatMap(g => BO_SIT[g].map((q, i) => [g + i, q, PR_SI[g]])),
       L = [...shuf(P.filter(q => !vu.includes(q[0]))), ...shuf(P.filter(q => vu.includes(q[0])))].slice(0, n);
     L.forEach(q => vu.push(q[0]));
     if (vu.length > 40) vu.splice(0, vu.length - 40);
-    return L.map(q => boQ(q[1]));
+    return L.map(q => ({ ...boQ(q[1]), d: prDom(boQ(q[1]), q[2] || 'norme') }));
   };
   const lance = {
     visite: () => boVisite(J, fin),
@@ -130701,34 +131230,16 @@ function boFinCt(c, J) {
   boAvis(et);
   if (c.rate && c.rate.length)
     s.sav = [...(s.sav || []), { t: s.t + ri(14, 34), cl: c.cl, ty: c.ty, sd: c.sd, r: c.rate[0] }];
-  const nm = {
-      visite: 'Visite',
-      etude: 'Étude',
-      devis: 'Devis',
-      camion: 'Camion',
-      secu: 'Sécurité',
-      impl: 'Implantation',
-      pass: 'Gaines',
-      fils: 'Fils',
-      brn: 'Raccordement',
-      banc: 'Câblage',
-      tab: 'Tableau',
-      sit: 'Imprévus',
-      ctl: 'Contrôles',
-      at: 'Atelier',
-      fin: 'Réception'
-    },
-    R = `<div class="bo-bi">${c.nt.map(([k, n]) => `<span><b>${nm[k]}</b>${starsH(boEt(n))}</span>`).join('')}</div>${c.x.length ? `<ul class="bo-li">${[...new Set(c.x)].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   bump(true, 30 + Math.round(q * 40));
   if (!s.ch) {
     const pr = Math.round(20 + q * 45);
     s.pri = (s.pri || 0) + (pr || Math.round(20 + q * 45));
     save();
-    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(pick(AV))} »</blockquote></div>${R}<p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Rentrer au dépôt</button></div>`;
+    app.innerHTML = `<div class="bo-at bo-fact"><div class="bo-fa"><small>Morel Électricité</small><h2>Chantier terminé</h2><p>${esc(J.n)}, ${esc(c.cl)}</p><p class="bo-av2"><span>${'★'.repeat(Math.round(et))}${'☆'.repeat(5 - Math.round(et))}</span> ${fr(rd(et, 1))} sur 5</p><blockquote>« ${esc(pick(AV))} »</blockquote></div><p class="bo-par">Prime de chantier : <b>${boE(Math.round(20 + q * 45))}</b>, sur ta prochaine paie.</p><button class="btn y bo-go" id="bgo">Débriefing</button></div>`;
     scrollTo(0, 0);
     if (et >= 4) fxConfetti($('.bo-fa'), 50);
     fxSound('win');
-    $('#bgo').onclick = () => boApres(1);
+    $('#bgo').onclick = () => prFinChantier(c, J, et, () => boApres(1));
     return;
   }
   const tx = J.tva != null ? J.tva : J.a.pro && c.ty !== 'immeuble' ? 0.2 : J.a.neuf ? 0.2 : 0.1,
@@ -130748,10 +131259,10 @@ function boFinCt(c, J) {
       ttc,
       nt: et,
       av: pick(AV),
-      R,
+      b: 'Encaisser, puis débriefing',
       x: `Matériel : ${boE(c.mat)}. Il reste ${boE(mg)} pour environ ${fr(Math.round(hr))} heures de travail : *${boE(mg / hr)} de l’heure*, avant tes charges.${J.a.pro ? ' Client professionnel : paiement à 30 jours.' : ''}`
     },
-    () => boApres(1)
+    () => prFinChantier(c, J, et, () => boApres(1))
   );
 }
 /** Un défaut laissé passer aux contrôles revient. */
@@ -131470,14 +131981,17 @@ function boForme(k) {
 // ---------- progrès ----------
 function boOMoi(h, O) {
   const s = boS();
-  h.innerHTML = `<h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
- <h2 class="bo-h2">Ce que tu sais faire</h2><div class="bo-cp">${BO_CP.map(([k, n, i]) => {
-   const c = boCp(k);
-   return `<div><i>${ic(i)}</i><b>${n}</b><span>niveau ${c.n}</span><i class="bo-bar"><u style="width:${Math.max(3, c.p * 100)}%"></u></i></div>`;
- }).join('')}</div>
+  h.innerHTML = `<h2 class="bo-h2">Ton profil</h2><div id="prb"></div><h2 class="bo-h2">${BO_CHAP[s.ch][0]} : tes objectifs</h2><ol class="bo-obj">${O.map(([t, p, v]) => `<li class="${p >= 1 ? 'ok' : ''}"><b>${t}</b><span>${v}</span><i class="bo-bar"><u style="width:${Math.max(2, p * 100)}%"></u></i></li>`).join('')}</ol>
  <h2 class="bo-h2">Le chemin</h2><ol class="bo-ch">${BO_CHAP.map(([a, b], i) => `<li class="${i < s.ch || s.fini ? 'ok' : i === s.ch ? 'on' : ''}"><b>${a}</b><span>${i === 1 && s.mq ? esc(s.mq.n) : b}</span></li>`).join('')}</ol>
  <h2 class="bo-h2">En chiffres</h2><dl class="bo-pay"><dt>Pannes réparées</dt><dd>${s.st.dep}</dd><dt>Chantiers réceptionnés</dt><dd>${s.st.ch}</dd><dt>Bonnes décisions de terrain</dt><dd>${s.st.qok} sur ${s.st.q}</dd>${s.ch ? `<dt>Facturé depuis tes débuts</dt><dd>${boE(s.caT || 0)}</dd>` : ''}<dt>Temps passé</dt><dd>${boMois()} mois et ${boSem() % 4} semaine${boSem() % 4 > 1 ? 's' : ''}</dd></dl>
- <details class="fold"><summary>Recommencer une carrière</summary><p class="bo-par">Efface l’entreprise, l’équipe et l’argent du jeu. Le reste du cahier ne bouge pas.</p><button class="btn ko" id="brz">Tout effacer et recommencer</button></details>`;
+ <details class="fold"><summary>Ton expérience <small>elle monte à chaque mission</small></summary><div class="bo-cp">${BO_CP.map(
+   ([k, n, i]) => {
+     const c = boCp(k);
+     return `<div><i>${ic(i)}</i><b>${n}</b><span>niveau ${c.n}</span><i class="bo-bar"><u style="width:${Math.max(3, c.p * 100)}%"></u></i></div>`;
+   }
+ ).join('')}</div></details>
+ <details class="fold"><summary>Recommencer une carrière</summary><p class="bo-par">Efface l’entreprise, l’équipe et l’argent du jeu. Ton profil et le reste du cahier ne bougent pas.</p><button class="btn ko" id="brz">Tout effacer et recommencer</button></details>`;
+  prPage($('#prb'), () => boBureau('moi'), 1);
   $('#brz').onclick = e => {
     if (!e.target.dataset.s) {
       e.target.dataset.s = 1;
@@ -131527,6 +132041,603 @@ function boOComptes(h) {
         $('.bo').scrollTop = y;
       })
   );
+}
+
+// ─── src/50-modes/69j_boite_profil.js ───
+/**
+ * Mon profil de terrain et le débriefing d'après-chantier
+ *
+ * S.prof = { d: { domaine: { s, w, n, h: [dernières notes] } }, er: [fautes], ac: fautes corrigées, deb: [derniers débriefings] }
+ * prNote(domaine, 0 à 1) : une note de plus, les récentes comptent davantage.
+ * prFaute(domaine, { p: poste, q: de quoi il s'agissait, toi, b: ce qu'il fallait, x: pourquoi, r: réponses, a: image }) :
+ *   rangée dans le chantier en cours (PR_C) et dans le profil. Une question ratée se rejoue ; juste deux fois, elle s'efface.
+ */
+const PR_D = {
+    secu: {
+      n: 'Sécurité',
+      i: 'shield',
+      t: 'Consigner, prouver l’absence de tension, dire non au danger.',
+      o: 't-cons',
+      on: 'Atelier consignation',
+      m: 'securite'
+    },
+    norme: {
+      n: 'Normes',
+      i: 'book',
+      t: 'Sections, calibres, hauteurs, volumes, tableau.',
+      o: 't-tab',
+      on: 'Atelier tableau',
+      m: 'pieces'
+    },
+    devis: {
+      n: 'Devis',
+      i: 'euro',
+      t: 'Poser les bonnes questions, chiffrer, choisir la TVA.',
+      o: 't-devis',
+      on: 'Atelier devis'
+    },
+    pose: {
+      n: 'Pose',
+      i: 'schema',
+      t: 'Préparer, implanter, tracer, choisir fils et gaines.',
+      o: 't-pf',
+      on: 'Les fils dans les gaines',
+      m: 'cables'
+    },
+    cab: {
+      n: 'Câblage',
+      i: 'plug',
+      t: 'Le bon fil sur la bonne borne, et bien serré.',
+      o: 't-su',
+      on: 'Suivre le courant',
+      m: 'schemas'
+    },
+    mes: {
+      n: 'Mesures',
+      i: 'meter',
+      t: 'Choisir l’appareil, mesurer, conclure juste.',
+      o: 't-mm',
+      on: 'Labo multimètre',
+      m: 'mesures'
+    },
+    cli: {
+      n: 'Client',
+      i: 'user',
+      t: 'Expliquer, décider, tenir parole.',
+      o: 't-ecole',
+      on: 'École du dépannage'
+    },
+    dep: {
+      n: 'Dépannage',
+      i: 'wrench',
+      t: 'Écouter, éliminer, mesurer, prouver.',
+      o: 't-ecole',
+      on: 'École du dépannage',
+      m: 'depannage'
+    }
+  },
+  PR_K = Object.keys(PR_D),
+  // l'étape d'un chantier et le domaine qu'elle note (étude, imprévus et réception : question par question)
+  PR_PH = {
+    visite: 'devis',
+    devis: 'devis',
+    camion: 'pose',
+    secu: 'secu',
+    impl: 'pose',
+    pass: 'pose',
+    fils: 'pose',
+    brn: 'cab',
+    banc: 'cab',
+    at: 'cab',
+    tab: 'norme',
+    ctl: 'mes'
+  },
+  PR_PN = {
+    visite: 'Visite',
+    etude: 'Étude',
+    devis: 'Devis',
+    camion: 'Camion',
+    secu: 'Sécurité',
+    impl: 'Implantation',
+    pass: 'Gaines',
+    fils: 'Fils',
+    brn: 'Raccords',
+    banc: 'Câblage',
+    tab: 'Tableau',
+    sit: 'Imprévus',
+    ctl: 'Contrôles',
+    at: 'Atelier',
+    fin: 'Réception'
+  },
+  // les familles d'imprévus
+  PR_SI = {
+    mur: 'pose',
+    occ: 'cli',
+    gen: 'secu',
+    tab: 'norme',
+    cui: 'norme',
+    sdb: 'norme',
+    lum: 'cab',
+    ext: 'pose',
+    res: 'cab',
+    ve: 'norme',
+    pv: 'secu',
+    mot: 'cab',
+    pro: 'norme',
+    anc: 'norme'
+  };
+let PR_C = null, // les fautes du chantier en cours
+  PR_DANG = 0; // a voulu commencer sans preuve d'absence de tension
+const prS = () => S.prof || (S.prof = { d: {}, er: [], ac: 0, deb: [] });
+/** Le domaine d'une question, d'après ses mots. */
+function prDom(Q, def) {
+  const t = Q.q + ' ' + Q.r[0];
+  if (/saute dès|disjoncte|bourdonne|brillent encore|entre phase et/i.test(Q.q)) return 'dep';
+  return /TVA|devis|acompte|assurance|trésorerie|marge|chiffre d’affaires|avenant|Consuel|relancer|avis d’une étoile/i.test(
+    t
+  )
+    ? 'devis'
+    : /VAT|cadenas|consign|hors tension|sans couper|amiante|harnais|escabeau|picot|secousse|arrêt d’urgence|balis|touret|enroulé|toiture|tournevis testeur|picotement|ouvrir un connecteur|connecteur est|coupe d’abord|tu coupes/i.test(
+          t
+        )
+      ? 'secu'
+      : /mégohm|ohmmètre|la pince|mesure[rs]? |\d Ω|ohms|vérificateur/i.test(t)
+        ? 'mes'
+        : def;
+}
+function prNote(d, n, w = 1) {
+  const D = prS().d,
+    q = D[d] || (D[d] = { s: 0, w: 0, n: 0, h: [] });
+  n = Math.max(0, Math.min(1, n));
+  q.s = q.s * 0.9 + n * w;
+  q.w = q.w * 0.9 + w;
+  q.n++;
+  q.h.push(rd(n, 2));
+  if (q.h.length > 12) q.h.shift();
+}
+/** De 0 à 100, ou null tant qu'il n'y a rien. */
+const prPc = d => {
+  const q = prS().d[d];
+  return q && q.w ? Math.round((q.s / q.w) * 100) : null;
+};
+const prPhoto = () => Object.fromEntries(PR_K.map(k => [k, prPc(k)]));
+const prMot = (p, n) =>
+  p == null
+    ? 'pas encore noté'
+    : n < 3
+      ? 'encore peu de mesures'
+      : p < 55
+        ? 'à travailler'
+        : p < 75
+          ? 'en progrès'
+          : p < 90
+            ? 'solide'
+            : 'maîtrisé';
+const prCoul = p =>
+  p == null ? '#8d97a8' : p < 55 ? '#e0483b' : p < 75 ? '#e8a100' : p < 90 ? '#2f7fd6' : '#1f9d55';
+const prCle = (d, f) => d + '|' + (f.r || f.toi ? f.q : (f.q || '') + (f.x || '').slice(0, 50));
+function prFaute(d, f) {
+  const e = { d, ...f },
+    k = prCle(d, f),
+    L = prS().er,
+    v = L.find(z => z.k === k);
+  if (PR_C) {
+    const m = PR_C.find(z => prCle(z.d, z) === k);
+    if (m) m.f = (m.f || 1) + 1;
+    else PR_C.push(e);
+  }
+  if (v) {
+    v.f++;
+    v.ok = 0;
+    L.splice(L.indexOf(v), 1);
+    L.unshift(v);
+  } else L.unshift({ ...e, k, f: 1, ok: 0 });
+  if (L.length > 60) L.length = 60;
+}
+/** Une question de chantier vient d'être répondue. */
+function prQuestion(Q, ok, choix, def, poste) {
+  if (!Q.r || Q.nn) return;
+  const d = Q.d || prDom(Q, def),
+    L = prS().er,
+    v = L.find(z => z.r && z.q === Q.q);
+  prNote(d, ok ? 1 : 0, 0.5);
+  if (!ok)
+    return prFaute(d, {
+      p: (poste || '').replace(/,.*/, ''),
+      q: Q.q,
+      toi: choix,
+      b: Q.r[0],
+      x: Q.x,
+      r: Q.r,
+      a: Q.a
+    });
+  if (v && ++v.ok >= 2) {
+    L.splice(L.indexOf(v), 1);
+    prS().ac = (prS().ac || 0) + 1;
+  }
+}
+/** Le domaine le plus faible parmi ceux déjà notés au moins deux fois. */
+function prFaible() {
+  const D = prS().d,
+    L = PR_K.filter(k => D[k] && D[k].n >= 2)
+      .map(k => [k, prPc(k)])
+      .sort((a, b) => a[1] - b[1]);
+  return L.length ? L[0][0] : null;
+}
+
+// ---------- le dessin du profil ----------
+/** Radar à huit branches. av : la photo d'avant, en pointillé. */
+function prRadar(av, ap = prPhoto()) {
+  const C = [180, 158],
+    R = 104,
+    pt = (i, r) => {
+      const a = ((i * 45 - 90) * Math.PI) / 180;
+      return [C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r];
+    },
+    pol = P =>
+      PR_K.map((k, i) =>
+        pt(i, 8 + ((P[k] == null ? 0 : P[k]) / 100) * (R - 8))
+          .map(z => rd(z, 1))
+          .join()
+      ).join(' ');
+  return `<svg class="prf-r" viewBox="0 0 360 316" role="img" aria-label="Profil : ${PR_K.map(k => `${PR_D[k].n} ${ap[k] == null ? 'pas noté' : ap[k] + ' sur 100'}`).join(', ')}">${[
+    1, 0.75, 0.5, 0.25
+  ]
+    .map(
+      z =>
+        `<polygon points="${PR_K.map((_, i) =>
+          pt(i, R * z)
+            .map(q => rd(q, 1))
+            .join()
+        ).join(' ')}" class="g"/>`
+    )
+    .join(
+      ''
+    )}${PR_K.map((_, i) => `<path d="M${C}L${pt(i, R)}" class="g"/>`).join('')}${av ? `<polygon points="${pol(av)}" class="av"/>` : ''}<polygon points="${pol(ap)}" class="ap"/>${PR_K.map(
+    (k, i) => {
+      const [x, y] = pt(i, 8 + ((ap[k] || 0) / 100) * (R - 8)),
+        [tx, ty] = pt(i, R + 17),
+        an = [0, 4].includes(i) ? 'middle' : i < 4 ? 'start' : 'end';
+      return `<circle cx="${x}" cy="${y}" r="5.5" fill="${prCoul(ap[k])}" class="pt"/><text x="${tx}" y="${ty + (i === 0 ? -9 : i === 4 ? 13 : 1)}" text-anchor="${an}">${PR_D[k].n}</text><text x="${tx}" y="${ty + (i === 0 ? 7 : i === 4 ? 29 : 17)}" text-anchor="${an}" class="v" fill="${prCoul(ap[k])}">${ap[k] == null ? '–' : ap[k]}</text>`;
+    }
+  ).join('')}</svg>`;
+}
+/** Une faute, telle qu'on la raconte au débriefing. */
+const prCarte = e =>
+  `<article class="prf-e"><small>${ic(PR_D[e.d].i)} ${PR_D[e.d].n}${e.p ? `, ${e.p.toLowerCase()}` : ''}${e.f > 1 ? ` <em>${e.f} fois</em>` : ''}</small><b>${boTx(e.q || '')}</b>${e.toi ? `<p class="ko"><i>Toi</i><span>${boTx(e.toi)}</span></p>` : ''}${e.b ? `<p class="ok"><i>Il fallait</i><span>${boTx(e.b)}</span></p>` : ''}${e.x ? `<p>${boTx(e.x)}</p>` : ''}</article>`;
+
+// ---------- le débriefing ----------
+/** Ce qu'on retient d'un chantier : la phrase d'ouverture, puis la priorité. */
+function prVerdict(D) {
+  const g = D.ft.filter(e => e.g).length,
+    n = D.ft.length,
+    dom = Object.entries(
+      D.ft.reduce((a, e) => ((a[e.d] = (a[e.d] || 0) + (e.g ? 3 : e.d === 'secu' ? 2 : 1)), a), {})
+    ).sort((a, b) => b[1] - a[1])[0],
+    pr = D.dang ? 'secu' : g ? 'mes' : dom ? dom[0] : null;
+  const T = D.dang
+    ? [
+        'Assieds-toi. On parle sécurité d’abord.',
+        'Tu as voulu toucher aux fils *sans avoir prouvé l’absence de tension*. Ici, le jeu t’a arrêté. Sur un vrai chantier, personne ne t’arrête. Le reste passe après.'
+      ]
+    : g
+      ? [
+          'Tu as signé une mesure fausse.',
+          'Un défaut est resté chez le client, avec *ta signature* en dessous. Il va rappeler. Une valeur se compare toujours à la limite, avant d’écrire « conforme ».'
+        ]
+      : !n
+        ? [
+            pick([
+              'Rien à redire. Zéro faute.',
+              'Propre du premier trait au dernier contrôle.',
+              'Je n’ai rien noté sur mon carnet. C’est rare.'
+            ]),
+            'Quand tout va bien, on se demande *pourquoi* : tu as pris ton temps au bon moment. Garde ça.'
+          ]
+        : n <= 2
+          ? [
+              'Bon chantier. Un détail à reprendre.',
+              `Ça s’est joué sur *${PR_D[pr].n.toLowerCase()}*. Regarde, corrige, et la prochaine fois tu n’y penseras même plus.`
+            ]
+          : D.et >= 3.6
+            ? [
+                'Le client est content. Moi, j’ai quelques remarques.',
+                `Le travail est fini et il tient. Mais tu t’es repris *${n} fois*, surtout côté *${PR_D[pr].n.toLowerCase()}*.`
+              ]
+            : [
+                'C’était dur, celui-là. On reprend calmement.',
+                `*${n} points* à revoir. Ne retiens pas tout : commence par *${PR_D[pr].n.toLowerCase()}*, le reste suivra.`
+              ];
+  return { t: T[0], x: T[1], pr };
+}
+/** Écran de débriefing. D = { n, cl, et, nt, ft, x, dang, p0, p1, v, ch }. relire : on consulte un ancien. */
+function prDebrief(D, fin, relire) {
+  const v = D.v || (D.v = prVerdict(D)),
+    ch = D.ch,
+    B = [...new Set([...D.nt.filter(z => z[1] >= 0.92).map(z => z[0])])],
+    BIEN = [
+      ...new Set(D.x.filter(x => !/oublié|collègue|reprise/i.test(x))),
+      ...(B.includes('secu') ? ['Consignation dans l’ordre, du premier coup.'] : []),
+      ...(B.includes('ctl') ? ['Contrôles menés sans une erreur.'] : []),
+      ...(B.includes('banc') || B.includes('brn') ? ['Câblage bon du premier coup.'] : []),
+      ...(B.includes('pass') ? ['Gaines tracées proprement.'] : []),
+      ...(B.includes('visite') ? ['À la visite, tu as posé les bonnes questions.'] : [])
+    ].slice(0, 4),
+    bouge = PR_K.filter(k => D.p1[k] != null && D.p1[k] !== D.p0[k]),
+    G = [...D.ft].sort((a, b) => (b.g || 0) - (a.g || 0) || (b.d === 'secu') - (a.d === 'secu')),
+    pr = v.pr;
+  bacDefsOn();
+  app.innerHTML = `<div class="bo-at prf-d" style="--mq:${(S.bo && S.bo.mq && S.bo.mq.c) || '#ffcf1a'}"><div class="bo-sc" style="aspect-ratio:360/196">${boSvg(boArt(ch < 3 ? ['cli', { n: 'Mme Morel', h: D.dang || (D.ft.length > 4 && D.et < 3.6) ? 0 : 1 }] : ['moi', {}]), 360, 300, 'preserveAspectRatio="xMidYMin slice"')}</div><div class="bo-pa">
+ <p class="bo-qui">Débriefing, ${ch === 0 ? 'Mme Morel au dépôt' : ch < 3 ? 'Mme Morel au téléphone' : 'ton carnet du soir'}</p><h1 class="prf-h">${esc(v.t)}</h1><p class="bo-par">${boTx(v.x)}</p>
+ <h2 class="bo-h2">Étape par étape</h2><div class="bo-bi">${D.nt.map(([k, n]) => `<span><b>${PR_PN[k]}</b>${starsH(boEt(n))}</span>`).join('')}</div>
+ ${BIEN.length ? `<h2 class="bo-h2">Ce que tu as bien fait</h2><ul class="prf-b">${BIEN.map(x => `<li>${ic('okc')}<span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
+ ${G.length ? `<h2 class="bo-h2">Ce qu’on reprend</h2>${G.slice(0, 5).map(prCarte).join('')}${G.length > 5 ? `<details class="prf-p"><summary>Voir ${G.length - 5} autre${G.length > 6 ? 's' : ''} point${G.length > 6 ? 's' : ''}</summary>${G.slice(5).map(prCarte).join('')}</details>` : ''}` : ''}
+ <h2 class="bo-h2">Ton profil après ce chantier</h2><div class="prf-c">${prRadar(D.p0, D.p1)}<p class="prf-l">${
+   bouge.length
+     ? bouge
+         .map(k => {
+           const d = D.p0[k] == null ? null : D.p1[k] - D.p0[k];
+           return `<span class="${d == null ? 'nv' : d > 0 ? 'up' : 'dn'}">${PR_D[k].n} <b>${d == null ? D.p1[k] : d > 0 ? '+' + d : '−' + -d}</b></span>`;
+         })
+         .join('')
+     : 'Ton profil n’a pas bougé.'
+ }</p></div>
+ ${pr ? `<section class="prf-n"><small>Ta priorité</small><b>${PR_D[pr].n}</b><p>${PR_D[pr].t}</p><button class="btn y" id="ptr">Trois exercices, maintenant</button>${PR_D[pr].m ? '<button class="btn" id="pco">Relire le cours</button>' : ''}</section>` : ''}
+ <button class="btn ${pr ? '' : 'y '}bo-go" id="bgo">${relire ? 'Fermer' : ch ? 'Retour au bureau' : 'Rentrer au dépôt'}</button></div></div>`;
+  scrollTo(0, 0);
+  $('.bo-at').scrollTop = 0;
+  $$('.confetti').forEach(z => z.remove());
+  if (!relire && !D.ft.length) fxConfetti($('.prf-h'), 60);
+  $('#bgo').onclick = fin;
+  const rev = () => prDebrief(D, fin, relire);
+  if ($('#ptr')) $('#ptr').onclick = () => go(() => prEntraine(pr, rev));
+  if ($('#pco')) $('#pco').onclick = () => go(() => modView(PR_D[pr].m));
+}
+/** Fin de chantier : on range le débriefing, puis on le montre. */
+function prFinChantier(c, J, et, fin) {
+  const s = boS(),
+    D = {
+      n: J.n,
+      cl: c.cl,
+      et: rd(et, 1),
+      nt: c.nt,
+      ft: c.ft || [],
+      x: [...new Set(c.x)],
+      dang: c.dang || 0,
+      p0: c.p0 || prPhoto(),
+      p1: prPhoto(),
+      ch: s.ch,
+      j: boDate2()
+    },
+    P = prS();
+  prVerdict(D);
+  // pour relire plus tard, sans les images des questions
+  P.deb.unshift({ ...D, ft: D.ft.map(({ a, r, ...e }) => e) });
+  P.deb.length = Math.min(P.deb.length, 8);
+  save();
+  go(() => prDebrief(D, fin));
+}
+
+// ---------- s'entraîner ----------
+/** Un chantier au hasard qui contient ce qu'il faut. */
+function prJ(ok) {
+  const T = shuf([
+    ...new Set([...boDispo(), ...Object.keys(BO_CH).filter(k => !BO_CH[k].form && !BO_CH[k].hab)])
+  ]);
+  for (const ty of T) {
+    const J = boJ({ ty, cl: pick(boClis), sd: ri(1, 1e9), ip: 0 });
+    if (ok(J)) return J;
+  }
+  return null;
+}
+/** Des questions du domaine : d'abord celles que tu as ratées. */
+function prQs(d, n) {
+  const E = prS()
+      .er.filter(e => e.d === d && e.r)
+      .map(({ q, r, x, a }) => ({ q, r, x, a, d })),
+    B = [
+      ...Object.entries(BO_SIT).flatMap(([g, L]) => L.map(q => [boQ(q), PR_SI[g]])),
+      ...BO_SAQ.map(q => [boQ(q), 'norme']),
+      ...BO_BUR.map(q => [boQ(q), 'devis']),
+      ...BO_REC.map(q => [{ ...boQ(q), d: 'cli' }, 'cli'])
+    ]
+      .map(([q, g]) => ({ ...q, d: q.d || prDom(q, g) }))
+      .filter(q => q.d === d && !E.some(e => e.q === q.q));
+  return [...shuf(E), ...shuf(B)].slice(0, n);
+}
+function prEntraine(d, back) {
+  if (!S.bo) return boiteHome(back);
+  if (d === 'dep') return sosHome(back);
+  const p0 = prPhoto(),
+    ft = [],
+    P = {
+      secu: [
+        ['q'],
+        [
+          'secu',
+          J => {
+            const A = J.tb.L.flat().filter(m => m.k !== 'id' && m.k !== J.tb.c && m.k !== 'g');
+            J.piege = J.tb.c !== 'g' && A.length && Math.random() < 0.5 ? pick(A).k : null;
+            return 1;
+          }
+        ],
+        ['q']
+      ],
+      norme: [['tab', J => J.nb], ['q'], ['tab', J => J.nb]],
+      devis: [['visite', J => J.vis], ['devis', J => J.mat], ['q']],
+      pose: [
+        ['impl', J => J.M],
+        ['pass', J => J.M],
+        ['fils', J => J.fils]
+      ],
+      cab: [['brn', J => J.brn], ['q'], ['brn', J => J.brn]],
+      mes: [['ctl', J => J.ctl], ['q'], ['ctl', J => J.ctl]],
+      cli: [['q'], ['q'], ['q']]
+    }[d],
+    Q = prQs(d, 3),
+    F = {
+      secu: boSecu,
+      tab: boTablo,
+      visite: boVisite,
+      devis: boDevis,
+      impl: boImpl,
+      pass: boPassage,
+      fils: boFils,
+      brn: boBornes,
+      ctl: boControle
+    };
+  let i = 0,
+    tot = 0,
+    dv = null;
+  const cadre = J =>
+      Object.assign(J, {
+        n: `Entraînement : ${PR_D[d].n.toLowerCase()}`,
+        cl: '',
+        np: 3,
+        ip: i,
+        quit: () => go(back)
+      }),
+    suite = n => {
+      tot += n;
+      i++;
+      save();
+      go(pas);
+    },
+    pas = () => {
+      PR_C = ft;
+      if (i >= P.length) return bilan();
+      const [k, ok] = P[i];
+      if (k === 'q') {
+        const q = Q.shift() || prQs(d, 1)[0];
+        return boQuest(cadre({ F: { lieu: 'maison', dec: 'jour' } }), q, juste => suite(juste ? 1 : 0), {
+          t: `Exercice ${i + 1} sur ${P.length}`,
+          d
+        });
+      }
+      // la visite et le devis se font chez le même client, le tracé suit l'implantation
+      const J = ((k === 'devis' || k === 'pass') && dv) || prJ(ok);
+      if (!J) return suite(1);
+      if (k === 'visite' || k === 'impl') dv = J;
+      if (k === 'ctl') {
+        J.ctl = shuf(J.ctl).slice(0, 1);
+        J.def = Math.random() < 0.5 ? [J.ctl[0].k] : [];
+      }
+      if (k === 'fils') J.fils = J.fils.slice(0, 2);
+      F[k](cadre(J), r => {
+        prNote(PR_PH[k], r.n, 0.7);
+        suite(r.n);
+      });
+    },
+    bilan = () => {
+      PR_C = null;
+      const n = tot / P.length,
+        a = p0[d],
+        b = prPc(d);
+      save();
+      app.innerHTML = `<div class="bo-at prf-d"><header class="bo-h"><div><b>${PR_D[d].n}</b><small>Entraînement terminé</small></div></header><div class="bo-pa"><h1 class="prf-h">${n >= 0.95 ? 'Trois sur trois. C’est rentré.' : n >= 0.6 ? 'Ça vient.' : 'Encore une fois, et ça ira mieux.'}</h1><p class="bo-par">${PR_D[d].n} : <b>${b}</b> sur 100${a == null || a === b ? '' : b > a ? `, tu gagnes ${b - a} point${b - a > 1 ? 's' : ''}` : `, tu perds ${a - b} point${a - b > 1 ? 's' : ''}`}.</p>${ft.map(prCarte).join('')}<div class="prf-c">${prRadar(p0)}</div><button class="btn y bo-go" id="bre">Trois autres</button><button class="btn" id="bgo">Terminé</button></div></div>`;
+      $('#bre').onclick = () => go(() => prEntraine(d, back));
+      $('#bgo').onclick = () => go(back);
+      fxSound(n >= 0.6 ? 'win' : 'tick');
+    };
+  pas();
+}
+/** Toutes les questions ratées, l'une après l'autre. */
+function prRefaire(back) {
+  const L = prS()
+    .er.filter(e => e.r)
+    .slice(0, 8)
+    .map(({ q, r, x, a, d }) => ({ q, r, x, a, d }));
+  if (!L.length) return back();
+  const n0 = L.length,
+    ac = prS().ac || 0,
+    J = {
+      n: 'Mes questions ratées',
+      cl: '',
+      np: n0,
+      ip: 0,
+      F: { lieu: 'maison', dec: 'jour' },
+      quit: () => go(back)
+    };
+  let bon = 0;
+  PR_C = null;
+  const pas = () => {
+    if (J.ip >= n0) {
+      save();
+      const e = (prS().ac || 0) - ac;
+      app.innerHTML = `<div class="bo-at prf-d"><div class="bo-pa"><h1 class="prf-h" style="margin-top:40px">${bon} sur ${n0}</h1><p class="bo-par">${e ? `<b>${e} question${e > 1 ? 's' : ''}</b> juste${e > 1 ? 's' : ''} pour la deuxième fois : ${e > 1 ? 'elles sortent' : 'elle sort'} de ta liste.` : 'Une question sort de la liste quand tu l’as réussie deux fois.'}</p><button class="btn y bo-go" id="bgo">Retour au profil</button></div></div>`;
+      $('#bgo').onclick = () => go(back);
+      return;
+    }
+    boQuest(
+      J,
+      L[J.ip],
+      ok => {
+        bon += ok ? 1 : 0;
+        J.ip++;
+        pas();
+      },
+      { t: `Question ${J.ip + 1} sur ${n0}` }
+    );
+  };
+  pas();
+}
+
+// ---------- la page ----------
+/** Le corps du profil, dans le jeu comme sur la page à part. rev : où revenir après un exercice. */
+function prPage(h, rev, court) {
+  const P = prS(),
+    D = P.d,
+    vus = PR_K.filter(k => D[k]),
+    f = prFaible(),
+    rat = P.er.filter(e => e.r).length;
+  if (!vus.length) {
+    h.innerHTML = `<div class="prf-c">${prRadar()}</div><p class="bo-par">Ton profil se remplit à chaque chantier, à chaque dépannage, et avec les ateliers de Pratique. Après un chantier, un débriefing te dit ce qui était bien et ce qu’il faut reprendre.</p>`;
+    return;
+  }
+  h.innerHTML = `<div class="prf-c">${prRadar()}</div>
+ ${f && prPc(f) < 90 ? `<section class="prf-n"><small>À travailler d’abord</small><b>${PR_D[f].n}</b><p>${PR_D[f].t}${P.er.some(e => e.d === f) ? ` Ta dernière erreur : ${boTx(P.er.find(e => e.d === f).q || '')}` : ''}</p><button class="btn y" data-pt="${f}">Trois exercices</button></section>` : f ? '<p class="bo-par"><b>Aucun point faible en ce moment.</b> Continue, et reviens voir après un chantier plus dur.</p>' : ''}
+ ${rat ? `<button class="bo-pe" id="prr"><i>${ic('redo')}</i><span><b>Refaire mes questions ratées</b><small>${rat} question${rat > 1 ? 's' : ''} de chantier. Réussie deux fois, une question s’efface${P.ac ? `. Déjà ${P.ac} corrigée${P.ac > 1 ? 's' : ''}` : ''}</small></span></button>` : ''}${court ? `<button class="bo-pe" id="prt"><i>${ic('chart')}</i><span><b>Voir tout mon profil</b><small>Domaine par domaine, mes erreurs, mes derniers débriefings</small></span></button>` : ''}
+${
+  court
+    ? ''
+    : `<h2 class="bo-h2">Domaine par domaine</h2>${[...PR_K]
+        .sort((a, b) => (prPc(a) == null ? 101 : prPc(a)) - (prPc(b) == null ? 101 : prPc(b)))
+        .map(k => {
+          const p = prPc(k),
+            q = D[k] || { n: 0, h: [] },
+            L = P.er.filter(e => e.d === k),
+            m = z => z.reduce((a, b) => a + b, 0) / z.length,
+            te = q.h.length >= 6 ? m(q.h.slice(-3)) - m(q.h.slice(-6, -3)) : 0;
+          return `<details class="prf-dm" style="--q:${prCoul(p)}"><summary><i>${ic(PR_D[k].i)}</i><span><b>${PR_D[k].n}</b><small>${prMot(p, q.n)}${te > 0.12 ? ', en hausse' : te < -0.12 ? ', en baisse' : ''}</small><u class="bo-bar"><u style="width:${p == null ? 0 : Math.max(3, p)}%"></u></u></span><em>${p == null ? '–' : p}</em></summary><div><p>${PR_D[k].t}</p>${q.h.length ? `<p class="prf-h12" aria-label="Dernières notes">${q.h.map(z => `<i style="height:${Math.round(8 + z * 30)}px;background:${prCoul(z * 100)}"></i>`).join('')}<small>tes ${q.h.length} dernières notes</small></p>` : ''}${L.length ? L.slice(0, 4).map(prCarte).join('') : p == null ? '' : '<p>Aucune erreur en attente.</p>'}<div class="bo-2"><button class="btn y" data-pt="${k}">M’entraîner</button><button class="btn" data-po="${k}">${PR_D[k].on}</button></div>${PR_D[k].m ? `<button class="btn prf-w" data-pm="${k}">Relire le cours</button>` : ''}</div></details>`;
+        })
+        .join('')}
+ ${P.deb.length ? `<h2 class="bo-h2">Mes derniers débriefings</h2>${P.deb.map((d, i) => `<button class="bo-pe" data-pd="${i}"><i>${ic('book')}</i><span><b>${esc(d.n)}</b><small>${esc(d.cl)}, ${d.j}. ${fr(d.et)} sur 5, ${d.ft.length ? `${d.ft.length} point${d.ft.length > 1 ? 's' : ''} à revoir` : 'sans faute'}</small></span></button>`).join('')}` : ''}`
+}`;
+  if ($('#prt')) $('#prt').onclick = () => go(() => profilView(rev));
+  $$('[data-pt]').forEach(b => (b.onclick = () => go(() => prEntraine(b.dataset.pt, rev))));
+  $$('[data-po]').forEach(b => (b.onclick = () => toolOpen(PR_D[b.dataset.po].o)));
+  $$('[data-pm]').forEach(b => (b.onclick = () => go(() => modView(PR_D[b.dataset.pm].m))));
+  $$('[data-pd]').forEach(
+    b => (b.onclick = () => go(() => prDebrief(P.deb[+b.dataset.pd], () => go(rev), 1)))
+  );
+  if ($('#prr')) $('#prr').onclick = () => go(() => prRefaire(rev));
+}
+/** La page « Mon profil de terrain », hors du jeu. */
+function profilView(back = home) {
+  const P = prS(),
+    s = S.bo;
+  app.innerHTML = `<div class="wrap prf"><button class="back" id="bk">${ic('back')} Retour</button><header class="prf-t"><span>${avatarSvg(null, 64)}</span><div><h1>${S.nom ? esc(S.nom) : 'Mon profil'}</h1><p>${titreNext().T[1]} ${esc(titreNext().T[2])}${s ? `, ${s.st.ch} chantier${s.st.ch > 1 ? 's' : ''} et ${s.st.dep} dépannage${s.st.dep > 1 ? 's' : ''} réussis` : ''}</p></div></header><div id="prb"></div>${Object.keys(P.d).length ? '' : `<button class="btn y bo-go" id="pgo">Commencer un chantier</button>`}</div>`;
+  scrollTo(0, 0);
+  $('#bk').onclick = () => go(back);
+  if ($('#pgo')) $('#pgo').onclick = () => toolOpen('t-bo');
+  prPage($('#prb'), () => profilView(back));
+}
+/** Le rappel du profil sur l'accueil : le point à travailler, en une ligne. */
+function prLigne() {
+  const f = prFaible();
+  if (!f) return '';
+  const p = prPc(f);
+  return `<button class="prf-a" id="t-prof" style="--q:${prCoul(p)}"><i>${ic(PR_D[f].i)}</i><span><b>Mon profil de terrain</b><small>${p < 90 ? `À travailler d’abord : ${PR_D[f].n.toLowerCase()}, ${p} sur 100` : 'Aucun point faible en ce moment'}</small></span></button>`;
 }
 
 // ─── src/99-demarrage/99_boot.js ───

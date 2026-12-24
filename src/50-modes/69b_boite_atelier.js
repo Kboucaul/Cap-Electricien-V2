@@ -67,6 +67,7 @@ function boQuest(J, Q, fin, o = {}) {
         if (!ok) fxBuzz(40);
         const s = boS();
         if (s) (s.st.q++, ok && s.st.qok++);
+        prQuestion(Q, ok, c.t, o.d || 'norme', o.t || Q.t);
         bump(ok, ok ? 6 : 1);
         $('#bfb').innerHTML =
           `<div class="bo-fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'C’est ça.' : esc((Q.w || [])[c.i - 1] || 'Mauvais choix.')}</b><p>${boTx(Q.x)}</p></div><button class="btn y bo-go" id="bgo">${o.go || 'Continuer'}</button>`;
@@ -271,6 +272,9 @@ function boImpl(J, fin) {
         })
       );
       const n = vu.filter(Boolean).length;
+      vu.forEach(
+        (m, k) => m && prFaute('pose', { p: 'Implantation', q: `Placer : ${I[k].n.toLowerCase()}`, x: m })
+      );
       err += n;
       if (n) sel = vu.findIndex(Boolean);
       fxSound(n ? 'ko' : 'ok');
@@ -384,6 +388,7 @@ function boPassage(J, fin) {
       if (E.length) {
         err++;
         msg = E[0];
+        prFaute('pose', { p: 'Passage des gaines', q: 'Le tracé des gaines', x: msg });
         fxSound('ko');
         return pan();
       }
@@ -521,6 +526,13 @@ function boFils(J, fin) {
           msg = tr
             ? `${PF_FIL[tr][0]} : ce fil n’a rien à faire ici. ${q.x || ''}`
             : `Il manque : ${PF_FIL[ma][0].toLowerCase()}. ${q.x || ''}`;
+          prFaute('pose', {
+            p: 'Fils et gaines',
+            q: q.n,
+            toi: [...C].map(w => PF_FIL[w][0].toLowerCase()).join(', '),
+            b: q.f.map(w => PF_FIL[w][0].toLowerCase()).join(', '),
+            x: q.x || ''
+          });
           return dess();
         }
         et = 1;
@@ -538,6 +550,13 @@ function boFils(J, fin) {
           g < b
             ? `${n} fils de ${fr(q.s)} mm² occupent ${fr(rd(n * PF_SEC[q.s], 0))} mm². Une gaine de ${g} n’en accepte que ${PF_ICTA.find(z => z[0] === g)[1]} : ça ne passera pas, ou ça chauffera.`
             : `Elle conviendrait, mais une gaine de ${b} suffit : ${n} fils de ${fr(q.s)} mm² occupent ${fr(rd(n * PF_SEC[q.s], 0))} mm² sur les ${PF_ICTA.find(z => z[0] === b)[1]} permis.`;
+        prFaute('pose', {
+          p: 'Fils et gaines',
+          q: `Gaine pour ${n} fils de ${fr(q.s)} mm²`,
+          toi: `${g} mm`,
+          b: `${b} mm`,
+          x: msg
+        });
         return dess();
       }
       fxSound('ok');
@@ -650,6 +669,13 @@ function boBornes(J, fin) {
           err++;
           fxSound('ko');
           msg = `Borne *${B.b[f][0]}* : ${nm(P[f])} n’est pas le bon fil. ${B.x || 'Phase sur L, neutre sur N, vert-jaune sur la terre.'}`;
+          prFaute('cab', {
+            p: 'Raccordement',
+            q: `${B.t || 'Bornier'}, borne ${B.b[f][0]}`,
+            toi: nm(P[f]),
+            b: [].concat(B.b[f][1]).map(nm).join(' ou '),
+            x: B.x || ''
+          });
           FI.push(P[f]);
           delete P[f];
           return dess();
@@ -667,6 +693,13 @@ function boBornes(J, fin) {
           d > 0
             ? 'Trop long : du *cuivre nu dépasse* de la borne. Un doigt ou un autre fil peut le toucher.'
             : 'Trop court : la vis serre *l’isolant*. Ça tient aujourd’hui, ça chauffe demain.';
+        prFaute('cab', {
+          p: 'Raccordement',
+          q: 'Dénuder le fil',
+          toi: `${mm} mm`,
+          b: `${B.mm} mm, gravés au dos de l’appareil`,
+          x: msg
+        });
         return dess();
       }
       fxSound('win');

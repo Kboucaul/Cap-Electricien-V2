@@ -1533,6 +1533,10 @@ function sosRun(st, back) {
     if (ok) s.ok++;
     s.eur += tot2;
     s.som += note;
+    // le profil de terrain retient la note, et la sécurité à part
+    prNote('dep', ok ? (note - 1) / 4 : 0.15);
+    prNote('secu', saf.length ? Math.max(0, 0.5 - saf.length * 0.2) : 1, 0.6);
+    saf.forEach(x => prFaute('secu', { p: 'Dépannage', q: `Chez ${H.client} : ${F.name || F.k}`, x }));
     s.best[F.k] = Math.max(s.best[F.k] || 0, et);
     bump(ok, 15 + et * 10 + bon * 4);
     save();

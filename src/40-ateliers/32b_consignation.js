@@ -651,6 +651,7 @@ function consPlay(s, back, exam) {
     st.n++;
     const sc = errs + hints;
     if (!sc) st.perfect++;
+    prNote('secu', Math.max(0.1, 1 - sc * 0.15));
     bump(!sc, sc ? 8 : 25);
     save();
     if (exam) return exam(Math.max(0, 1 - sc * 0.15), errs, hints);

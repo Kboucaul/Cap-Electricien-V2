@@ -1561,6 +1561,7 @@ function ecLecon(i, back) {
     const et = ok >= EC_NB ? 3 : ok >= EC_NB - 2 ? 2 : ok >= EC_NB / 2 ? 1 : 0,
       nx = ECOLE[i + 1];
     s[l.id] = Math.max(s[l.id] || 0, et);
+    prNote({ appareil: 'mes', mesure: 'mes', fuite: 'mes', client: 'cli' }[l.id] || 'dep', ok / EC_NB, 0.7);
     save();
     cadre(
       100,
