@@ -9,6 +9,7 @@
 const ANIMS = [];
 IC.lire = '<path d="M7 4.5v15a.8.8 0 0 0 1.2.7l12-7.5a.8.8 0 0 0 0-1.4l-12-7.5A.8.8 0 0 0 7 4.5z"/>';
 const anim = o => ANIMS.push(o);
+const AN_NEUF = 58; // à partir de ce rang, « nouveau » tant que l'animation n'a pas été vue
 const aC = {
   L: '#e8935a', // phase
   N: '#4fb0ff', // neutre
@@ -23,6 +24,8 @@ const aC = {
   carte: '#1c2a56'
 };
 const aClamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const aV = (e, ...n) => Math.max(...n.map(q => aClamp(1 - Math.abs(e - q) * 1.7))); // visible aux étapes n
+const aG = (e, n) => aClamp((e - n + 0.75) * 1.6); // apparaît à l'étape n et reste
 
 /** Boîte à dessin sur un contexte 2D. K.t : temps, K.dt : durée de l'image. */
 function aKit(x) {
@@ -493,6 +496,59 @@ function aKit(x) {
     K.txt(v, px, py - 8, { s: 12.5, c: '#14204a', max: 44 });
     K.txt(s, px, py + 13, { s: 13, c });
   };
+  /** Carte à choisir : allumée (on), faite (ok) ou en attente. */
+  K.carte = (px, py, w, h, s, on = 0, o = {}) => {
+    K.box(px, py, w, h, {
+      f: on > 0.5 ? o.f || aC.or : o.ok ? '#1f6a45' : aC.carte,
+      c: on > 0.5 ? '#fff' : '#4a5a92',
+      r: 11
+    });
+    K.txt(s, px + w / 2, py + h / 2 + 0.5, { s: o.s || 14, c: on > 0.5 ? '#14204a' : '#fff', max: w - 12 });
+  };
+  /** Forme pleine à partir de points. */
+  K.poly = (P, f, c, lw = 2.5) => {
+    x.save();
+    x.beginPath();
+    P.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])));
+    x.closePath();
+    if (f) ((x.fillStyle = f), x.fill());
+    if (c) ((x.strokeStyle = c), (x.lineWidth = lw), (x.lineJoin = 'round'), x.stroke());
+    x.restore();
+  };
+  /** Éclair. */
+  K.ecl = (px, py, r = 12, c = aC.or) =>
+    K.poly(
+      [
+        [0.25, -1],
+        [-0.55, 0.15],
+        [-0.05, 0.15],
+        [-0.25, 1],
+        [0.55, -0.2],
+        [0.05, -0.2]
+      ].map(q => [px + q[0] * r, py + q[1] * r]),
+      c,
+      '#14204a',
+      1.5
+    );
+  /** Maison ; k : lumière aux fenêtres. */
+  K.maison = (px, py, w = 70, k = 0, c = '#dfe6f5') => {
+    K.box(px - w / 2, py - w * 0.55, w, w * 0.55, { f: c, r: 3 });
+    K.poly(
+      [
+        [px - w * 0.62, py - w * 0.53],
+        [px, py - w * 1.02],
+        [px + w * 0.62, py - w * 0.53]
+      ],
+      '#c8553d'
+    );
+    [-0.24, 0.24].forEach(q => {
+      K.lueur(px + q * w, py - w * 0.3, w * 0.5, '#ffcf4a', k * 0.6);
+      K.box(px + q * w - w * 0.12, py - w * 0.42, w * 0.24, w * 0.24, {
+        f: k > 0.05 ? `rgb(255,${190 + 40 * k},${90 + 60 * k})` : '#3a4676',
+        r: 2
+      });
+    });
+  };
   return K;
 }
 
@@ -741,6 +797,7 @@ function animHome(back = home, but = null) {
     n = ANIMS.filter(a => s.vu[a.id]).length;
   app.innerHTML = `<div class="wrap an" style="--c:#2457c5;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
  <header class="ht"><h1>Tout comprendre</h1><p>Chaque notion du CAP en une animation d'une minute, expliquée étape par étape. ${n ? `${n} vue${n > 1 ? 's' : ''} sur ${ANIMS.length}.` : `${ANIMS.length} animations.`}</p></header>
+ <div class="cn-search">${ic('search')}<input type="search" id="anq" placeholder="Chercher : fusible, neutre, fibre…" aria-label="Chercher une animation" autocomplete="off"></div>
  <div class="an-nav">${STAGES.map(([t], i) => `<button data-st="${i}">${esc(t)}</button>`).join('')}</div>
  ${STAGES.map(
    ([t, ids], i) =>
@@ -748,10 +805,10 @@ function animHome(back = home, but = null) {
        .flatMap(anMod)
        .map(
          a =>
-           `<button class="an-k${s.vu[a.id] ? ' vu' : ''}" data-an="${a.id}" data-m="${a.m}"><canvas width="360" height="280" data-c="${a.id}"></canvas><b>${esc(a.t)}</b><small>${esc(a.s)}</small></button>`
+           `<button class="an-k${s.vu[a.id] ? ' vu' : ''}" data-an="${a.id}" data-m="${a.m}"><canvas width="360" height="280" data-c="${a.id}"></canvas><b>${esc(a.t)}${ANIMS.indexOf(a) >= AN_NEUF && !s.vu[a.id] ? ' <em>nouveau</em>' : ''}</b><small>${esc(a.s)}</small></button>`
        )
        .join('')}</div></section>`
- ).join('')}</div>`;
+ ).join('')}<p class="muted" id="anv" hidden>Aucune animation avec ces mots.</p></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-st]').forEach(
     b => (b.onclick = () => $('#as' + b.dataset.st).scrollIntoView({ block: 'start', behavior: 'smooth' }))
@@ -775,6 +832,25 @@ function animHome(back = home, but = null) {
     { rootMargin: '300px' }
   );
   $$('canvas[data-c]').forEach(c => io.observe(c));
+  // recherche : titre, accroche et textes, sans tenir compte des accents
+  const net = t =>
+      t
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase(),
+    TX = Object.fromEntries(
+      ANIMS.map(a => [a.id, net([a.t, a.s, a.h || '', ...a.et.map(e => anTxt(e.x))].join(' '))])
+    );
+  $('#anq').oninput = e => {
+    const M = net(e.target.value).split(/\s+/).filter(Boolean);
+    $$('[data-an]').forEach(b => (b.hidden = !M.every(m => TX[b.dataset.an].includes(m))));
+    let vide = true;
+    $$('.an section').forEach(
+      x => (x.hidden = !x.querySelector('[data-an]:not([hidden])')) || (vide = false)
+    );
+    $('.an-nav').hidden = !!M.length;
+    $('#anv').hidden = !vide;
+  };
   if (but) {
     const b = document.querySelector(`[data-an="${but}"]`);
     if (b) b.scrollIntoView({ block: 'center' });
