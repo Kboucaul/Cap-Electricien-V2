@@ -98,7 +98,7 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 - `35f_sos.js` : SOS Dépannage, l'enquête libre. Même logement simulé que `23_sim.js` (`newSim`, `simEval`, `simActs`) ; questions au client dans `SOS_Q`. État : `S.sos`.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
 - `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.
-- `46a_survolte_monde.js` : décor, personnages, obstacles de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` : les sept boss, un par étape de `STAGES`. Réglages : `RUN_MODES`. État : `S.run`.
+- `46a_survolte_monde.js` : personnages, obstacles, caméra de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` : les sept boss, un par étape de `STAGES` ; `46d_survolte_mondes.js` : les sept mondes (`RUN_MONDES`), dessinés par la carte graphique ; on en change après chaque boss. Réglages : `RUN_MODES`. État : `S.run`.
 - `47_jeux_sans_fin.js` : Coupe-Jus (`S.cj`), Tout s'allume (`S.net`), Grosse section (`S.g2k`).
 
 ### Bac à sable
@@ -132,7 +132,7 @@ Fichiers `50_l3d_moteur.js` à `57_l3d_accueil.js` (`src/40-ateliers/`) et `src/
 Les références (normes, seuils, hypothèses) sont en tête de chaque fichier. Pour ajouter un appareil à l'autopsie :
 une entrée dans `L3_DEV`.
 
-Le moteur `lib/three-0.188.0-2.min.js` est fabriqué une fois à partir de `outils/three/entree.js` :
+Le moteur `lib/three-0.188.0-3.min.js` est fabriqué une fois à partir de `outils/three/entree.js` :
 
 ```
 npm i three esbuild

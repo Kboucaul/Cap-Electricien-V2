@@ -18,7 +18,7 @@ const RUN_MODES = {
     vies: 4,
     v0: 13.5,
     acc: 0.65,
-    qe: 17,
+    qe: 13,
     base: 2,
     bp: 8,
     c: '#2e9e5b'
@@ -30,7 +30,7 @@ const RUN_MODES = {
     vies: 3,
     v0: 16,
     acc: 1,
-    qe: 15,
+    qe: 11.5,
     base: 3,
     bp: 11,
     c: '#f0a800'
@@ -42,7 +42,7 @@ const RUN_MODES = {
     vies: 3,
     v0: 19.5,
     acc: 1.35,
-    qe: 13,
+    qe: 10,
     base: 4,
     bp: 14,
     dur: true,
@@ -55,13 +55,12 @@ const RUN_MODES = {
     vies: 3,
     v0: 16,
     acc: 1,
-    qe: 15,
+    qe: 11.5,
     base: 3,
     bp: 11,
     c: '#2f7dff'
   }
 };
-const RUN_COL = ['#2f7dff', '#f39a00', '#e23b86'];
 function runS() {
   const s = S.run || (S.run = {});
   // nouvelle course, nouveaux records : l'ancien est gardé de côté
@@ -91,7 +90,7 @@ const runCfg = mode => {
     vies: c.vies || m.vies,
     v0: c.vit ? [13, 16, 20][c.vit - 1] : m.v0,
     acc: c.vit ? [0.6, 1, 1.4][c.vit - 1] : m.acc,
-    qe: c.q ? [28, 15, 9][c.q - 1] : m.qe,
+    qe: c.q ? [24, 11.5, 7][c.q - 1] : m.qe,
     base: m.base,
     bp: m.bp,
     dur: c.dur == null ? !!m.dur : c.dur,
@@ -287,7 +286,7 @@ function runGame(back) {
     GR = 39, // gravité et élan : 2 m de haut, 0,64 s
     JV = 12.5;
   W.setHero(sv.ten);
-  W.reset(0);
+  W.reset(0, sv.mo || 0);
   W.chauffe();
   let cfg = runCfg(sv.mode),
     G = null,
@@ -312,6 +311,10 @@ function runGame(back) {
     D.sif.innerHTML = h;
     D.sif.hidden = false;
     G.infoT = d;
+  };
+  const lieu = () => {
+    const B = RUN_MONDES[G.mo % RUN_MONDES.length];
+    info(`<b>${B.n}</b><span>${B.dit}</span>`, 'zone', 5.5);
   };
   const cours1 = t => {
     const s = String(t || '').split(/(?<=[.!?])\s/)[0];
@@ -398,7 +401,8 @@ function runGame(back) {
     evAt: 0,
     evi: 0,
     safe: 1,
-    zone: 0,
+    mo: 0, // monde traversé, un de plus à chaque boss battu
+    fr: 0, // distance où commence le suivant
     ok: 0,
     serie: 0,
     miss: [],
@@ -420,7 +424,6 @@ function runGame(back) {
     G.obs.forEach(o => W.put(o.t, o.g));
     G.plat.forEach(o => W.put('passerelle', o.g));
     G.cad.forEach(o => W.put('cadeau', o.g));
-    W.ARC[2].visible = W.ARC[3].visible = false;
     W.warn.forEach(w => (w.visible = false));
     W.foud.forEach(w => (w.visible = false));
     G.obs = [];
@@ -441,7 +444,9 @@ function runGame(back) {
     if (G) vide();
     G = RUN = neuf();
     Object.assign(G, { tick, sim, stop, cfg, D, bouge, saute, glisse, boost, W });
-    W.reset(0);
+    G.mo = typeof defi === 'number' ? defi : 0;
+    W.reset(0, G.mo);
+    if (sv.tuto) G.lieuA = 9;
     G.st = 'run';
     G.play = true;
     G.cv = 4;
@@ -454,9 +459,9 @@ function runGame(back) {
       G.evAt = 0;
       G.bossAt = 0;
     } else if (!sv.tuto) {
-      ajoute('armoire', 1, 30);
-      ajoute('longue', 1, 56);
-      ajoute('chemin', 1, 82);
+      ajoute('disj', 1, 30);
+      ajoute('cable', 1, 56);
+      ajoute('gaine', 1, 82);
       G.hints = [
         [30, 'Glisse à gauche ou à droite', 'l', () => G.lane !== 1],
         [56, 'Glisse vers le haut : saute', 'u', () => G.air],
@@ -482,7 +487,7 @@ function runGame(back) {
   const ajoute = (t, lane, s) => {
     const o = { t, d: RUN_OBS[t], lane, s, g: W.get(t) };
     o.g.position.set(o.d.w ? 0 : LX[lane], t === 'roule' ? 0.82 : 0, -s);
-    if (t === 'caisse' || t === 'touret') o.g.rotation.y = (Math.random() - 0.5) * 0.4;
+    if (t === 'domino' || t === 'bobinage') o.g.rotation.y = (Math.random() - 0.5) * 0.4;
     G.obs.push(o);
     return o;
   };
@@ -513,9 +518,9 @@ function runGame(back) {
     ['mmh', 0.32, 1.6]
   ];
   const TYPE = {
-    b: ['barriere', 'cones', 'caisse', 'touret', 'flaque'],
-    h: ['poutre'],
-    m: ['armoire', 'transfo', 'camion']
+    b: ['fusible', 'resist', 'domino', 'bobinage', 'flaque'],
+    h: ['agrafe'],
+    m: ['disj', 'wago', 'condo', 'bornier']
   };
   const tire = () => {
     const d = dif(),
@@ -527,7 +532,7 @@ function runGame(back) {
   const rang = s => {
     let p = tire();
     if (p === 'B' || p === 'H') {
-      ajoute(p === 'B' ? 'longue' : 'chemin', 1, s);
+      ajoute(p === 'B' ? 'cable' : 'gaine', 1, s);
       p = p === 'B' ? 'bbb' : 'hhh';
     } else {
       p = shuf([...p]).join('');
@@ -559,32 +564,10 @@ function runGame(back) {
       G.piste0 = true;
       return;
     }
-    const k = ['q', 'p', 'q', 'o'][G.evi++ % 4];
+    const k = ['q', 'q', 'o'][G.evi++ % 3];
     if (k === 'o') {
       G.orage = { s0, n: 5 + Math.min(4, Math.floor(G.m / 900)), k: 0, st: 0, t: 0 };
       G.cur = s0 + v * (2 + G.orage.n * 1.15);
-    } else if (k === 'p') {
-      const a = 10 * ri(2, 6),
-        b = pick([2, 2, 3]),
-        q = {
-          bonus: true,
-          st: 0,
-          s0,
-          s1: s0 + v * 2.6,
-          D: shuf([
-            { t: '+' + a, f: e => e + a },
-            { t: '×' + b, f: e => Math.min(e * b, e + 150) }
-          ]),
-          a: W.ARC[2]
-        };
-      q.D.forEach((d, i) => {
-        W.porte(i, d.t, RUN_COL[i * 2], true);
-        q.a.vit[i].visible = true;
-      });
-      q.a.position.z = -q.s1;
-      q.a.visible = true;
-      G.q = q;
-      G.cur = q.s1 + 14;
     } else {
       G.q = { st: 0, s0 };
       G.piste0 = true;
@@ -636,7 +619,7 @@ function runGame(back) {
   const prevoir = () => {
     while (!G.piste0 && G.cur < G.m + VUE) {
       if (G.cur >= G.evAt) {
-        // un seul portique ou orage à la fois, jamais pendant un vol
+        // une seule question ou un seul orage à la fois, jamais pendant un vol
         if (!G.q && !G.orage && !G.fly && !G.boss) {
           evenement();
           continue;
@@ -656,17 +639,17 @@ function runGame(back) {
         if (Math.random() < 0.4) boite(l, s + 26, 3.1);
         const aut = [0, 1, 2].filter(i => i !== l),
           a = pick(aut);
-        ajoute(pick(['armoire', 'transfo']), a, s + 8);
+        ajoute(pick(['disj', 'wago', 'condo']), a, s + 8);
         ajoute(
           pick(TYPE.b),
           aut.find(i => i !== a),
           s + 15
         );
-        ajoute(pick(['armoire', 'transfo']), a, s + 23);
+        ajoute(pick(['disj', 'wago', 'condo']), a, s + 23);
         G.safe = l;
         G.cur += 28 + vit() * 0.95;
       } else if (r < 0.2 && G.m > 260) {
-        // tourets fous qui roulent vers toi
+        // des tourets sans freins roulent vers toi
         const l = ri(0, 2),
           k = (l + ri(1, 2)) % 3;
         ajoute('roule', l, s + 26).rl = 7;
@@ -695,7 +678,7 @@ function runGame(back) {
   // ============================================================ actions du joueur
   const bouge = d => {
     if (G.st !== 'run') return;
-    const l = Math.max(0, Math.min(G.n - 1, G.lane + d));
+    const l = Math.max(0, Math.min(2, G.lane + d));
     if (l === G.lane) return;
     G.pl = G.lane;
     G.lane = l;
@@ -785,7 +768,7 @@ function runGame(back) {
     D.srg.classList.add('on');
   };
   const cadeau = () => {
-    const libre = !G.orage && !G.boss && !(G.q && G.q.bonus),
+    const libre = !G.orage && !G.boss,
       L = ['aimant', 'aimant', 'x2', 'eclairs', 'jus'];
     if (G.vies < G.max) L.push('vie', 'vie', 'vie');
     if (G.sh < 2) L.push('bouclier', 'bouclier');
@@ -974,20 +957,6 @@ function runGame(back) {
     }
   };
 
-  // ---- portes bonus (+ ou ×), à prendre en changeant de couloir
-  const bonusFin = q => {
-    const d = q.D[G.lane],
-      g = Math.round(d.f(G.ecl) - G.ecl);
-    q.st = 2;
-    q.a.vit[G.lane].visible = false;
-    W.burst(G.lane ? 1.9 : -1.9, 1.6, 0, '#ffe14a', 46, 8);
-    G.n = 3;
-    G.lane = G.lane ? 2 : 0;
-    gagne(Math.max(0, g));
-    jxFx('cadeau');
-    pop(`${d.t}  →  +${g}`, 'gold');
-  };
-
   // ============================================================ boules d'énergie et boss
   const tir = (c, a, b, dur, fin) => {
     const o = W.orbes.find(x => !x.visible);
@@ -1140,15 +1109,15 @@ function runGame(back) {
   };
   // ce que le boss lance : [genre, couloirs] ; tout se saute, se passe dessous ou s'évite
   const JETS = [
-    ['longue', [1]],
-    ['chemin', [1]],
+    ['cable', [1]],
+    ['gaine', [1]],
     ['roule', [0, 1]],
     ['roule', [1, 2]],
     ['roule', [0, 2]],
-    ['touret', [0, 1, 2]],
-    ['caisse', [0, 2]],
-    ['armoire', [0, 1]],
-    ['armoire', [1, 2]]
+    ['bobinage', [0, 1, 2]],
+    ['domino', [0, 2]],
+    ['disj', [0, 1]],
+    ['disj', [1, 2]]
   ];
   const bossVit = (d, d0) => {
     const b = G.boss,
@@ -1195,7 +1164,7 @@ function runGame(back) {
             if (k === 'roule') o.rl = 3;
           });
           const lb = [0, 1, 2].filter(l => !L.includes(l));
-          if (lb.length && k !== 'longue' && k !== 'chemin') ligne(pick(lb), s - 3, 4);
+          if (lb.length && k !== 'cable' && k !== 'gaine') ligne(pick(lb), s - 3, 4);
           b.j++;
           jxFx('couloir');
         }
@@ -1287,6 +1256,10 @@ function runGame(back) {
           pop(RUN_UP[k][0], 'gold');
           hud(true);
           reprise(true);
+          // un boss battu, un nouveau monde : son entrée est juste devant
+          sv.mo = ++G.mo % RUN_MONDES.length;
+          G.fr = G.m + 54;
+          W.monde(sv.mo, G.fr);
         })
     );
   };
@@ -1463,12 +1436,8 @@ function runGame(back) {
     G.y = 0;
     G.air = false;
     G.lane = 1;
-    G.n = 3;
     G.orage = null;
-    if (G.q) {
-      if (G.q.a) G.q.a.visible = false;
-      G.q = null;
-    }
+    G.q = null;
     if (G.piste0 && !G.boss) reprise(false);
     // un boss t'attend là où il en était
     if (G.boss && G.boss.max) Object.assign(G.boss, { st: 'souffle', t: -2.5, go: 0, fini: 0 });
@@ -1643,7 +1612,7 @@ function runGame(back) {
     if (!G) {
       G = RUN = neuf();
       Object.assign(G, { tick, sim, stop, cfg, D, bouge, saute, glisse, boost, W });
-      W.reset(0);
+      W.reset(0, sv.mo || 0);
     }
     G.st = 'menu';
     G.play = false;
@@ -1819,7 +1788,7 @@ function runGame(back) {
     G.boP = G.bo > 0;
 
     // ---- déplacements
-    const tx = G.n === 2 ? (G.lane ? 1.9 : -1.9) : LX[G.lane],
+    const tx = LX[G.lane],
       dx = tx - G.x,
       px = G.x;
     G.x += Math.sign(dx) * Math.min(Math.abs(dx), Math.abs(dx) * (1 - Math.exp(-d * 17)) + 2.5 * d);
@@ -2019,24 +1988,10 @@ function runGame(back) {
       G.cad.splice(i, 1);
     }
 
-    // ---- portique, orage, consignes du premier départ
+    // ---- colis du drone, orage, consignes du premier départ
     if (G.q) {
       const k = G.q;
-      if (k.st === 0 && G.m >= k.s0) {
-        if (!k.bonus) colisOuvre(k);
-        else {
-          k.st = 1;
-          G.n = 2;
-          G.lane = G.lane === 1 ? (G.pl === 0 ? 0 : 1) : G.lane ? 1 : 0;
-          pop('Choisis ta porte', 'small');
-        }
-      }
-      if (k.bonus) {
-        if (k.st === 1 && G.m >= k.s1) bonusFin(k);
-        // le portique passe tout près de la caméra : on l'efface dès qu'il est franchi
-        if (k.st === 2 && G.m > k.s1 + 2.6) k.a.visible = false;
-        if (k.st === 2 && G.m > k.s1 + 10) G.q = null;
-      }
+      if (k.st === 0 && G.m >= k.s0) colisOuvre(k);
     }
     if (G.boss) {
       bossVit(d, d0);
@@ -2071,14 +2026,17 @@ function runGame(back) {
       }
     }
 
-    // ---- changement de quartier
-    const z = Math.floor((G.m + 24) / RUN_ZONE);
-    if (z !== G.zone) {
-      G.zone = z;
-      const i = z % RUN_BIO.length;
-      W.zone(i);
-      if (!G.q && !G.boss) info(`<b>${RUN_BIO[i].n}</b>`, 'zone', 2.4);
-      jxMuffle(!!RUN_BIO[i].tunnel, 1500);
+    // ---- on entre dans le monde suivant
+    if (G.fr && G.m >= G.fr) {
+      G.fr = 0;
+      lieu();
+      jxFx('survolte');
+      fxBuzz([25, 30, 60]);
+      W.secoue(0.5);
+    }
+    if (G.lieuA && G.m > G.lieuA) {
+      G.lieuA = 0;
+      lieu();
     }
     if (Math.floor(G.m / 500) > Math.floor(m0 / 500)) stat('dist', Math.floor(G.m));
     if (sv.best > 150 && m0 < sv.best && G.m >= sv.best) {

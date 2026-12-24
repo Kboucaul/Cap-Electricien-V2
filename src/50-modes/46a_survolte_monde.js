@@ -6,69 +6,6 @@
  * le coureur reste en z = 0. Chaque objet est fondu en un seul maillage (runFuse) pour rester fluide sur téléphone.
  */
 
-const RUN_ZONE = 450; // longueur d'un quartier, en mètres
-// ciel : 8 couleurs du haut vers le bas (l'horizon est vers la 5e)
-const RUN_BIO = [
-  {
-    n: 'Les toits du soir',
-    ciel: ['#0a1230', '#1f2b5e', '#7d4a74', '#f08a4b', '#ffc46b', '#c9705a', '#2a2350', '#141a38'],
-    fog: '#e08a55',
-    hemi: ['#aebfff', '#6b4a3a', 1.5],
-    sun: ['#ffd9a8', 2.1],
-    sol: '#3b4668',
-    bar: '#aeb8cc',
-    ville: '#ffffff',
-    deco: ['pylone', 'panneau', 'pylone', 'lampe']
-  },
-  {
-    n: 'Le grand chantier',
-    ciel: ['#1e6fb8', '#3f97d8', '#86c5ea', '#d3ecf2', '#fff0c9', '#e9d3a4', '#b79a6c', '#8a6f4a'],
-    fog: '#d9e6e2',
-    hemi: ['#ffffff', '#c79f6a', 2],
-    sun: ['#fff3d2', 2.6],
-    sol: '#9a8464',
-    bar: '#e0b877',
-    ville: '#dfe9f2',
-    deco: ['grue', 'echaf', 'panneau', 'echaf']
-  },
-  {
-    n: 'La galerie technique',
-    tunnel: true,
-    ciel: ['#050814', '#070b1a', '#0a1024', '#0d142c', '#0f1833', '#0d142c', '#0a1024', '#050814'],
-    fog: '#0d1530',
-    hemi: ['#bcd0ff', '#39406a', 1.7],
-    sun: ['#cfe0ff', 1.3],
-    sol: '#2a3352',
-    bar: '#ffcf1a',
-    ville: '#000000',
-    deco: []
-  },
-  {
-    n: 'La ville néon',
-    ciel: ['#04030f', '#130a33', '#3a1160', '#a01f78', '#ff5a7a', '#8a1c66', '#1d0d3a', '#0a0720'],
-    fog: '#7a1d66',
-    hemi: ['#b9a4ff', '#5a1a5e', 1.5],
-    sun: ['#ff9fd0', 1.8],
-    sol: '#241d48',
-    bar: '#35e0ff',
-    ville: '#ffc4ea',
-    deco: ['panneau', 'neon', 'panneau', 'neon']
-  },
-  {
-    n: 'Le poste sous l’orage',
-    pluie: true,
-    ciel: ['#05070f', '#0d1826', '#1d3242', '#39586a', '#6f93a0', '#2c4654', '#14232e', '#090f16'],
-    fog: '#33505c',
-    hemi: ['#a9c8d8', '#2c3b40', 1.4],
-    sun: ['#cfe8ff', 1.5],
-    sol: '#2f3f47',
-    bar: '#8fb8b2',
-    ville: '#8fa6b4',
-    deco: ['pylone', 'transfo', 'pylone', 'lampe']
-  }
-];
-const runBio = s => RUN_BIO[Math.floor(Math.max(0, s) / RUN_ZONE) % RUN_BIO.length];
-
 /** Tenues du vestiaire : casque, gilet, pantalon, manches, bandoulière, éclats. */
 const RUN_TEN = [
   { id: 'base', n: 'Apprenti', p: 0, c: ['#ffcf1a', '#ff6a1a', '#26345f', '#33406e', '#2f8fdc'] },
@@ -200,53 +137,71 @@ function runKit() {
 }
 
 // ---------- objets de la piste ----------
-/** Obstacles : k = b (bas, on saute), h (haut, on glisse dessous), m (mur, on évite) ; e = demi-épaisseur, h/lo = hauteurs. */
+/** Obstacles, des composants géants : k = b (bas, on saute), h (haut, on glisse dessous), m (mur, on évite) ; e = demi-épaisseur, h/lo = hauteurs. */
 const RUN_OBS = {
-  barriere: { k: 'b', e: 0.2, h: 0.95, n: 'une barrière de chantier' },
-  cones: { k: 'b', e: 0.4, h: 0.85, n: 'trois cônes orange' },
-  caisse: { k: 'b', e: 0.4, h: 0.85, n: 'une caisse à outils' },
-  touret: { k: 'b', e: 0.8, h: 0.9, n: 'un touret de câble' },
+  fusible: { k: 'b', e: 0.4, h: 0.92, n: 'un fusible géant' },
+  resist: { k: 'b', e: 0.4, h: 0.85, n: 'une résistance' },
+  domino: { k: 'b', e: 0.4, h: 0.85, n: 'une barrette de dominos' },
+  bobinage: { k: 'b', e: 0.8, h: 0.9, n: 'une bobine de cuivre' },
   flaque: { k: 'b', e: 0.7, h: 0.55, n: 'une flaque sous tension' },
-  longue: { k: 'b', e: 0.2, h: 0.95, w: 1, n: 'une barrière gigantesque' },
-  poutre: { k: 'h', e: 0.3, lo: 1.32, h: 3, n: 'un chemin de câbles, en pleine tête' },
-  chemin: { k: 'h', e: 0.35, lo: 1.32, h: 3, w: 1, n: 'une gaine de ventilation' },
-  armoire: { k: 'm', e: 0.5, h: 2.7, n: 'une armoire électrique' },
-  transfo: { k: 'm', e: 0.8, h: 2.3, n: 'un transformateur' },
-  camion: { k: 'm', e: 2.3, h: 2.5, n: 'une camionnette mal garée' },
-  roule: { k: 'm', e: 0.8, h: 1.45, n: 'un touret fou' }
+  cable: { k: 'b', e: 0.2, h: 0.95, w: 1, n: 'un câble en travers' },
+  agrafe: { k: 'h', e: 0.3, lo: 1.32, h: 3, n: 'une attache de câble, en pleine tête' },
+  gaine: { k: 'h', e: 0.35, lo: 1.32, h: 3, w: 1, n: 'une gaine tendue en travers' },
+  disj: { k: 'm', e: 0.5, h: 2.7, n: 'un disjoncteur géant' },
+  wago: { k: 'm', e: 0.8, h: 2.3, n: 'un connecteur à leviers' },
+  condo: { k: 'm', e: 0.8, h: 2.5, n: 'un condensateur' },
+  bornier: { k: 'm', e: 2.3, h: 2.5, n: 'un bornier long comme un bus' },
+  roule: { k: 'm', e: 0.8, h: 1.45, n: 'un touret en balade' }
 };
 const RUN_FAB = {
-  barriere(K) {
-    [-0.85, 0.85].forEach(
-      x => (K.box(0.12, 0.95, 0.1, '#e9edf5', x, 0.47, 0), K.box(0.16, 0.08, 0.7, '#39435f', x, 0.04, 0))
+  fusible(K) {
+    const r = [0, 0, Math.PI / 2];
+    K.cyl(0.38, 1.3, '#fbf6ea', 0, 0.48, 0, { n: 20, r });
+    K.cyl(0.385, 0.24, '#e0382f', -0.12, 0.48, 0, { n: 20, r });
+    K.cyl(0.385, 0.08, '#1d2b4f', 0.2, 0.48, 0, { n: 20, r });
+    [-1, 1].forEach(q => {
+      K.cyl(0.44, 0.42, '#e3b04a', q * 0.78, 0.48, 0, { n: 20, r });
+      K.cyl(0.46, 0.07, '#fff0b8', q * 0.6, 0.48, 0, { n: 20, r, l: 1 });
+      K.box(0.3, 0.1, 0.7, '#39435f', q * 0.78, 0.05, 0);
+    });
+  },
+  resist(K) {
+    const r = [0, 0, Math.PI / 2];
+    K.cyl(0.29, 1, '#ecd9ae', 0, 0.52, 0, { n: 18, r });
+    [-0.5, 0.5].forEach(x => K.sph(0.35, '#ecd9ae', x, 0.52, 0, { n: 16, m: 12 }));
+    [
+      ['#7a4522', -0.5, 0.36],
+      ['#1a1d2b', -0.2, 0.3],
+      ['#e0382f', 0.08, 0.3],
+      ['#f0b429', 0.5, 0.36]
+    ].forEach(([c, x, q]) => K.cyl(q, 0.13, c, x, 0.52, 0, { n: 18, r }));
+    [-1, 1].forEach(q => {
+      K.cyl(0.05, 0.3, '#dfe5ee', q * 0.92, 0.52, 0, { n: 8, r });
+      K.cyl(0.05, 0.54, '#dfe5ee', q * 1.04, 0.27, 0, { n: 8 });
+    });
+  },
+  domino(K) {
+    [-0.6, 0, 0.6].forEach((x, i) => {
+      K.box(0.56, 0.62, 0.74, '#f4f7fb', x, 0.35, 0);
+      K.box(0.4, 0.16, 0.5, '#dbe4f0', x, 0.7, 0);
+      [-0.17, 0.17].forEach(z => {
+        K.cyl(0.11, 0.06, '#e3b04a', x, 0.8, z, { n: 12 });
+        K.box(0.16, 0.03, 0.035, '#7a5a1a', x, 0.835, z);
+      });
+      K.cyl(0.13, 0.2, ['#8a4b2a', '#2f8fdc', '#58b947'][i], x, 0.34, 0.45, {
+        n: 12,
+        r: [Math.PI / 2, 0, 0]
+      });
+    });
+    K.box(1.8, 0.06, 0.8, '#39435f', 0, 0.03, 0);
+  },
+  bobinage(K) {
+    [0.08, 0.84].forEach(y => K.cyl(0.92, 0.12, '#20263a', 0, y, 0, { n: 24 }));
+    K.cyl(0.66, 0.66, '#b8562a', 0, 0.46, 0, { n: 24 });
+    [0.21, 0.34, 0.47, 0.6, 0.73].forEach((y, i) =>
+      K.tor(0.7, 0.075, i % 2 ? '#f2a066' : '#e07b3c', 0, y, 0, { r: [Math.PI / 2, 0, 0] })
     );
-    [0.42, 0.8].forEach(y => {
-      for (let i = 0; i < 6; i++)
-        K.box(0.36, 0.26, 0.08, i % 2 ? '#f5f7fb' : '#e0382f', -0.9 + i * 0.36, y, 0.06);
-    });
-    [-0.85, 0.85].forEach(x => K.sph(0.1, '#ffb52e', x, 1.03, 0, { l: 1 }));
-  },
-  cones(K) {
-    [-0.72, 0, 0.72].forEach((x, i) => {
-      const z = i === 1 ? 0.2 : -0.1;
-      K.box(0.56, 0.06, 0.56, '#e8601c', x, 0.03, z);
-      K.cyl(0.22, 0.8, '#ff7a1f', x, 0.45, z, { r2: 0.04 });
-      K.cyl(0.165, 0.16, '#ffffff', x, 0.45, z, { r2: 0.13 });
-    });
-  },
-  caisse(K) {
-    K.box(1.5, 0.55, 0.7, '#d8342a', 0, 0.28, 0);
-    K.box(1.5, 0.12, 0.7, '#a3221b', 0, 0.6, 0);
-    K.box(0.7, 0.07, 0.1, '#20263a', 0, 0.86, 0);
-    [-0.32, 0.32].forEach(x => K.box(0.08, 0.2, 0.1, '#20263a', x, 0.76, 0));
-    [-0.4, 0.4].forEach(x => K.box(0.16, 0.18, 0.05, '#ffcf1a', x, 0.52, 0.36));
-    K.bolt(0.32, '#ffffff', 0, 0.28, 0.36, { l: 1 });
-  },
-  touret(K) {
-    [0.08, 0.84].forEach(y => K.cyl(0.92, 0.12, '#c58a4a', 0, y, 0, { n: 24 }));
-    K.cyl(0.7, 0.66, '#ff7a1f', 0, 0.46, 0, { n: 24 });
-    [0.28, 0.46, 0.64].forEach(y => K.tor(0.7, 0.05, '#c9540f', 0, y, 0, { r: [Math.PI / 2, 0, 0] }));
-    K.cyl(0.16, 0.04, '#5b3b1c', 0, 0.92, 0);
+    K.cyl(0.2, 0.04, '#ffcf1a', 0, 0.92, 0);
   },
   flaque(K) {
     K.cyl(0.95, 0.03, '#4fb3ff', 0, 0.09, 0, { n: 20, l: 1 });
@@ -257,77 +212,94 @@ const RUN_FAB = {
       [0.5, 0.15]
     ].forEach(([x, z], i) => K.bolt(0.62 + i * 0.05, '#fff6a8', x, 0.42, z, { l: 1 }));
   },
-  longue(K) {
-    [-3.7, -1.2, 1.2, 3.7].forEach(
-      x => (K.box(0.14, 1, 0.12, '#e9edf5', x, 0.5, 0), K.box(0.18, 0.08, 0.8, '#39435f', x, 0.04, 0))
-    );
-    for (let i = 0; i < 14; i++)
-      K.box(0.56, 0.32, 0.09, i % 2 ? '#1d2b4f' : '#ffcf1a', -3.64 + i * 0.56, 0.74, 0.07);
-    for (let i = 0; i < 14; i++)
-      K.box(0.56, 0.12, 0.08, i % 2 ? '#ffcf1a' : '#1d2b4f', -3.64 + i * 0.56, 0.3, 0.07);
-  },
-  poutre(K) {
-    [-1.12, 1.12].forEach(x => K.box(0.14, 3, 0.2, '#8fa0bf', x, 1.5, 0));
-    for (let i = 0; i < 6; i++) K.box(0.4, 0.62, 0.34, i % 2 ? '#1d2b4f' : '#ffcf1a', -1 + i * 0.4, 1.76, 0);
-    K.box(2.5, 0.14, 0.5, '#cfd8e6', 0, 2.14, 0);
-    [
-      ['#e0382f', -0.7],
-      ['#2f8fdc', -0.2],
-      ['#58b947', 0.35],
-      ['#ff7a1f', 0.8]
-    ].forEach(([c, x]) => K.tor(0.26, 0.045, c, x, 2.62, 0, { a: Math.PI, r: [0, 0, 0] }));
-    K.box(2.4, 0.1, 0.16, '#8fa0bf', 0, 2.95, 0);
-  },
-  chemin(K) {
-    [-4, 4].forEach(x => K.box(0.24, 3.4, 0.24, '#8fa0bf', x, 1.7, 0));
-    K.box(8.2, 0.75, 0.6, '#c3ccda', 0, 1.78, 0);
-    for (let i = 0; i < 9; i++) K.box(0.07, 0.78, 0.64, '#8794ab', -3.6 + i * 0.9, 1.78, 0);
-    for (let i = 0; i < 4; i++) K.box(1.1, 0.22, 0.02, '#ffcf1a', -3 + i * 2, 1.56, 0.32, { l: 1 });
-    [-2.4, 0, 2.4].forEach(x => K.box(0.06, 1, 0.06, '#39435f', x, 2.6, 0));
-  },
-  armoire(K) {
-    K.box(1.95, 2.6, 0.95, '#d5dbe4', 0, 1.36, 0);
-    K.box(2.05, 0.14, 1.05, '#8d97a8', 0, 0.07, 0);
-    K.box(2.05, 0.1, 1.05, '#8d97a8', 0, 2.68, 0);
-    K.box(0.03, 2.4, 0.02, '#8d97a8', 0, 1.36, 0.48);
-    [-0.12, 0.12].forEach(x => K.box(0.06, 0.34, 0.08, '#20263a', x, 1.4, 0.5));
-    K.cyl(0.42, 0.03, '#ffcf1a', -0.5, 1.85, 0.49, { n: 3, r: [Math.PI / 2, 0, 0] });
-    K.bolt(0.34, '#1d2b4f', -0.5, 1.8, 0.51);
-    [
-      ['#ff4a3a', 0.3],
-      ['#58e06a', 0.5],
-      ['#ffcf1a', 0.7]
-    ].forEach(([c, x]) => K.sph(0.07, c, x, 2.2, 0.49, { l: 1 }));
-  },
-  transfo(K) {
-    K.box(1.7, 1.9, 1.3, '#3f7d5a', 0, 1.05, 0);
-    for (let i = 0; i < 7; i++) K.box(0.08, 1.5, 1.7, '#2f6246', -0.72 + i * 0.24, 1, 0);
-    K.box(2, 0.14, 1.6, '#254d37', 0, 0.07, 0);
-    [-0.5, 0, 0.5].forEach(x => {
-      [2.1, 2.25, 2.4].forEach((y, j) => K.cyl(0.15 - j * 0.025, 0.09, '#c98f6a', x, y, 0));
-      K.sph(0.07, '#ffe9a8', x, 2.5, 0, { l: 1 });
+  cable(K) {
+    const r = [0, 0, Math.PI / 2];
+    K.cyl(0.3, 8.2, '#20263a', 0, 0.62, 0, { n: 18, r });
+    for (let i = 0; i < 10; i++) K.cyl(0.315, 0.4, '#ffcf1a', -3.7 + i * 0.82, 0.62, 0, { n: 18, r });
+    [-3.6, -1.2, 1.2, 3.6].forEach(x => {
+      K.box(0.16, 0.36, 0.5, '#e9edf5', x, 0.18, 0);
+      K.tor(0.33, 0.05, '#e9edf5', x, 0.62, 0, { r: [0, Math.PI / 2, 0] });
     });
-    K.cyl(0.36, 0.03, '#ffcf1a', 0, 1.15, 0.87, { n: 3, r: [Math.PI / 2, 0, 0] });
-    K.bolt(0.3, '#1d2b4f', 0, 1.1, 0.89);
   },
-  camion(K) {
-    K.box(2, 1.7, 3.4, '#f4f6fa', 0, 1.45, -0.55);
-    K.box(2, 1.1, 1.1, '#f4f6fa', 0, 1.1, 1.65);
-    K.box(1.8, 0.75, 0.12, '#24304f', 0, 1.88, 1.2, { r: [-0.5, 0, 0] });
-    K.box(2.03, 0.26, 4.5, '#ffcf1a', 0, 1.05, -0.05);
-    K.box(2.03, 0.1, 4.5, '#e0382f', 0, 0.86, -0.05);
-    [-0.68, 0.68].forEach(
-      x => (
-        K.box(0.42, 0.24, 0.06, '#fff7cf', x, 0.98, 2.23, { l: 1 }),
-        [1.35, -1.55].forEach(z =>
-          K.cyl(0.36, 0.26, '#171b28', x * 1.35, 0.36, z, { r: [0, 0, Math.PI / 2] })
-        )
-      )
+  agrafe(K) {
+    [-1.1, 1.1].forEach(x => {
+      K.cyl(0.13, 2.9, '#f4f6fa', x, 1.45, 0, { n: 12 });
+      K.cyl(0.24, 0.1, '#c9d2de', x, 0.05, 0, { n: 14 });
+    });
+    for (let i = 0; i < 6; i++) K.box(0.4, 0.62, 0.34, i % 2 ? '#1d2b4f' : '#ffcf1a', -1 + i * 0.4, 1.76, 0);
+    K.box(2.4, 0.16, 0.5, '#f4f6fa', 0, 2.15, 0);
+    [
+      ['#8a4b2a', -0.7],
+      ['#2f8fdc', 0],
+      ['#58b947', 0.7]
+    ].forEach(([c, x]) => K.cyl(0.3, 1.6, c, x, 2.52, 0, { n: 16, r: [Math.PI / 2, 0, 0] }));
+    K.box(2.4, 0.14, 0.4, '#f4f6fa', 0, 2.92, 0);
+  },
+  gaine(K) {
+    const r = [0, 0, Math.PI / 2];
+    [-4, 4].forEach(x => K.box(0.24, 3.2, 0.24, '#c9d2de', x, 1.6, 0));
+    K.cyl(0.36, 8.2, '#c95f14', 0, 1.78, 0, { n: 18, r });
+    for (let i = 0; i < 21; i++)
+      K.tor(0.38, 0.07, i % 2 ? '#ff8a1f' : '#ffb067', -4 + i * 0.4, 1.78, 0, {
+        r: [0, Math.PI / 2, 0],
+        n: 18
+      });
+    [-2.4, 0, 2.4].forEach(x => K.box(0.5, 0.24, 0.06, '#ffe14a', x, 1.52, 0.42, { l: 1 }));
+  },
+  disj(K) {
+    K.box(1.9, 2.6, 0.7, '#f4f6fa', 0, 1.36, -0.1);
+    K.box(1.9, 1.3, 0.3, '#ffffff', 0, 1.36, 0.36);
+    K.box(1.94, 0.1, 0.74, '#c9d2de', 0, 0.08, -0.1);
+    K.box(0.7, 0.62, 0.1, '#1d2b4f', 0, 1.5, 0.5);
+    K.box(0.52, 0.2, 0.34, '#2456c5', 0, 1.62, 0.62, { r: [-0.35, 0, 0] });
+    K.box(0.4, 0.13, 0.03, '#ff4a3a', 0, 1.02, 0.52, { l: 1 });
+    [-0.72, 0.72].forEach(x => K.bolt(0.34, '#1d2b4f', x, 1.62, 0.51));
+    [0.32, 2.42].forEach(y =>
+      [-0.45, 0.45].forEach(x => {
+        K.cyl(0.2, 0.06, '#dfe5ee', x, y, 0.27, { n: 14, r: [Math.PI / 2, 0, 0] });
+        K.box(0.3, 0.05, 0.03, '#6a7487', x, y, 0.31, { r: [0, 0, 0.6] });
+      })
     );
-    K.box(1.2, 0.2, 0.06, '#39435f', 0, 0.62, 2.23);
-    [-0.45, 0.45].forEach(x => K.box(0.06, 0.06, 3.6, '#8794ab', x, 2.42, -0.4));
-    for (let i = 0; i < 5; i++) K.box(0.95, 0.05, 0.08, '#8794ab', 0, 2.46, -1.9 + i * 0.75);
-    K.sph(0.15, '#ff9d2e', 0, 2.4, 1.1, { l: 1 });
+    K.box(0.9, 0.09, 0.02, '#58b947', 0, 1.9, 0.52, { l: 1 });
+  },
+  wago(K) {
+    K.box(1.8, 1.5, 1.3, '#dfe8f2', 0, 0.78, 0);
+    K.box(1.84, 0.14, 1.34, '#aab8cc', 0, 0.07, 0);
+    [-0.58, 0, 0.58].forEach((x, i) => {
+      K.box(0.46, 0.2, 1.15, '#ff7a1f', x, 1.72, 0.05, { r: [i === 1 ? -0.55 : 0, 0, 0] });
+      K.box(0.46, 0.34, 0.2, '#ff9d52', x, i === 1 ? 2.05 : 1.72, 0.6);
+      K.cyl(0.19, 0.06, '#20263a', x, 0.72, 0.66, { n: 14, r: [Math.PI / 2, 0, 0] });
+      K.cyl(0.13, 0.14, ['#8a4b2a', '#1a1d2b', '#e0382f'][i], x, 0.72, 0.7, {
+        n: 12,
+        r: [Math.PI / 2, 0, 0]
+      });
+    });
+  },
+  condo(K) {
+    K.cyl(0.84, 2.1, '#2347a0', 0, 1.2, 0, { n: 24 });
+    K.cyl(0.87, 0.16, '#1a2f6e', 0, 0.12, 0, { n: 24 });
+    K.cyl(0.8, 0.14, '#e9eef6', 0, 2.32, 0, { n: 24, r2: 0.72 });
+    K.box(1.1, 0.03, 0.09, '#8794ab', 0, 2.4, 0);
+    K.box(0.09, 0.03, 1.1, '#8794ab', 0, 2.4, 0);
+    [0.55, 1.2, 1.85].forEach(y => K.box(0.34, 0.12, 0.06, '#ffffff', 0, y, 0.83, { l: 1 }));
+    K.box(0.62, 2.05, 0.05, '#8fb4ff', 0, 1.2, 0.79);
+  },
+  bornier(K) {
+    const C = ['#aab4c4', '#aab4c4', '#2f8fdc', '#58b947'];
+    for (let i = 0; i < 8; i++) {
+      const z = -1.97 + i * 0.563,
+        c = C[i % 4];
+      K.box(1.95, 1.7, 0.5, c, 0, 0.9, z);
+      K.box(1.3, 0.6, 0.5, c, 0, 1.95, z);
+      if (i % 4 === 3) K.box(1.32, 0.18, 0.52, '#ffe14a', 0, 2.1, z);
+      [-0.42, 0.42].forEach(x => K.cyl(0.15, 0.06, '#e3b04a', x, 2.27, z, { n: 12 }));
+      [-0.8, 0.8].forEach(x => K.cyl(0.15, 0.06, '#dfe5ee', x, 1.77, z, { n: 12 }));
+    }
+    K.box(2.02, 0.12, 4.6, '#39435f', 0, 0.06, 0);
+    [-0.55, 0, 0.55].forEach((x, i) =>
+      K.cyl(0.2, 0.1, ['#8a4b2a', '#1a1d2b', '#8794ab'][i], x, 0.95, 2.28, { n: 14, r: [Math.PI / 2, 0, 0] })
+    );
+    K.box(1.3, 0.16, 0.04, '#ffcf1a', 0, 1.45, 2.25, { l: 1 });
   },
   roule(K) {
     [-0.62, 0.62].forEach(x => K.cyl(0.8, 0.12, '#c58a4a', x, 0, 0, { n: 26, r: [0, 0, Math.PI / 2] }));
@@ -335,105 +307,35 @@ const RUN_FAB = {
     [0, 1, 2, 3].forEach(i =>
       [-0.69, 0.69].forEach(x => K.box(0.04, 1.3, 0.12, '#8a5a2a', x, 0, 0, { r: [(i * Math.PI) / 4, 0, 0] }))
     );
-    // il a l'air de mauvais poil
+    // il a perdu ses freins, et il a l'air surpris
     [-0.25, 0.25].forEach(
-      x => (K.sph(0.13, '#ffffff', x, 0.2, 0.52), K.sph(0.06, '#14204a', x * 0.9, 0.17, 0.64))
+      x => (
+        K.sph(0.15, '#ffffff', x, 0.2, 0.52),
+        K.sph(0.075, '#14204a', x, 0.2, 0.65),
+        K.sph(0.025, '#ffffff', x + 0.03, 0.24, 0.72)
+      )
     );
-    K.box(0.3, 0.06, 0.1, '#14204a', -0.27, 0.36, 0.56, { r: [0, 0, -0.45] });
-    K.box(0.3, 0.06, 0.1, '#14204a', 0.27, 0.36, 0.56, { r: [0, 0, 0.45] });
+    K.sph(0.09, '#14204a', 0, -0.14, 0.56, { s: [1, 1.25, 0.6] });
   },
-  // rampe de 5 m puis plancher de 23 m, à 2 m du sol ; s = début de la rampe
+  // rampe de 5 m puis plancher de 23 m, à 2 m du sol ; s = début de la rampe : une barre de cuivre sur ses isolateurs
   passerelle(K) {
     const a = Math.atan2(2, 5);
-    K.box(2.1, 0.12, 5.4, '#e0b877', 0, 1, -2.5, { r: [a, 0, 0] });
+    K.box(2.1, 0.12, 5.4, '#e58a4c', 0, 1, -2.5, { r: [a, 0, 0] });
     for (let i = 0; i < 6; i++)
-      K.box(2.14, 0.05, 0.16, '#ffcf1a', 0, 0.3 + i * 0.34, -0.5 - i * 0.84, { r: [a, 0, 0] });
-    K.box(2.1, 0.14, 23, '#d9a964', 0, 1.93, -16.5);
+      K.box(1.5, 0.05, 0.16, '#ffe9a8', 0, 0.3 + i * 0.34, -0.5 - i * 0.84, { r: [a, 0, 0], l: 1 });
+    K.box(2.1, 0.16, 23, '#e58a4c', 0, 1.92, -16.5);
     [-1, 1].forEach(x => {
-      K.box(0.08, 0.1, 23, '#ffcf1a', x * 1.05, 2.02, -16.5);
-      for (let i = 0; i < 6; i++) {
-        K.box(0.1, 1.95, 0.1, '#8fa0bf', x, 0.95, -5.3 - i * 4.4);
-        if (i < 5) K.bar([x, 0.1, -5.3 - i * 4.4], [x, 1.85, -9.7 - i * 4.4], 0.035, '#8fa0bf');
-      }
+      K.box(0.1, 0.1, 23, '#ffd9a8', x * 1.02, 2.02, -16.5, { l: 1 });
     });
-    [0, 1, 2, 3, 4, 5].forEach(i => K.box(2, 0.08, 0.08, '#8fa0bf', 0, 1.8, -5.3 - i * 4.4));
+    for (let i = 0; i < 6; i++) {
+      const z = -5.3 - i * 4.4;
+      [0.25, 0.65, 1.05, 1.45].forEach(y => K.cyl(0.42, 0.2, '#8a3b2a', 0, y, z, { n: 14 }));
+      K.cyl(0.24, 1.8, '#b5543c', 0, 0.92, z, { n: 12 });
+    }
   }
 };
 
-// ---------- décor du bord de piste ----------
-const RUN_DECO = {
-  pylone(K) {
-    const c = '#8fa0bf';
-    [-1, 1].forEach(q => {
-      K.bar([q, -12, 0], [q * 0.25, 9, 0], 0.1, c);
-      for (let k = 0; k < 6; k++)
-        K.bar([q * (1 - k * 0.13), -8 + k * 3, 0], [-q * (1 - (k + 1) * 0.13), -5 + k * 3, 0], 0.06, c);
-    });
-    [5, 7.4].forEach(
-      y => (
-        K.bar([-2.6, y, 0], [2.6, y, 0], 0.09, c),
-        [-2.5, 2.5].forEach(x => K.cyl(0.13, 0.8, '#c9e6ef', x, y - 0.45, 0, { n: 6 }))
-      )
-    );
-    // câbles tendus vers l'arrière et l'avant
-    [-2.5, 2.5].forEach(x =>
-      [4.15, 6.55].forEach(y => {
-        for (let k = 0; k < 8; k++) {
-          const f = u => [x, y - 5 * u * (1 - u), 14 - u * 28];
-          K.bar(f(k / 8), f((k + 1) / 8), 0.03, '#20294d');
-        }
-      })
-    );
-  },
-  lampe(K) {
-    K.cyl(0.12, 9, '#39435f', 0, 0, 0, { n: 8 });
-    K.bar([0, 4.4, 0], [-1.9, 5, 0], 0.08, '#39435f');
-    K.box(0.9, 0.14, 0.4, '#39435f', -2.1, 5.02, 0);
-    K.box(0.75, 0.08, 0.32, '#ffe9a8', -2.1, 4.93, 0, { l: 1 });
-  },
-  neon(K) {
-    [
-      ['#ff4fa3', 0],
-      ['#35e0ff', 0.7],
-      ['#ffcf1a', 1.4]
-    ].forEach(([c, i]) => K.tor(1.5 - i * 0.62, 0.09, c, -0.4, 4.4, 0, { l: 1 }));
-    K.cyl(0.14, 12, '#2a2350', -0.4, -3, 0, { n: 8 });
-    K.box(0.12, 5, 0.12, '#35e0ff', 1.6, 2, 0, { l: 1 });
-  },
-  transfo(K) {
-    K.box(3, 3.4, 3, '#4a6a72', 0, 0.4, 0);
-    for (let i = 0; i < 6; i++) K.box(0.14, 2.6, 3.6, '#36525a', -1.2 + i * 0.48, 0.4, 0);
-    [-0.9, 0, 0.9].forEach(
-      x => (
-        [2.4, 2.9, 3.4, 3.9].forEach(y => K.cyl(0.26, 0.2, '#b98a6a', x, y, 0, { n: 10 })),
-        K.sph(0.16, '#d6f4ff', x, 4.3, 0, { l: 1 })
-      )
-    );
-  },
-  grue(K) {
-    const c = '#ffb300';
-    for (let i = 0; i < 9; i++) {
-      [-0.45, 0.45].forEach(x => K.box(0.12, 3, 0.12, c, x, -9 + i * 3, 0));
-      K.bar([-0.45, -10.5 + i * 3, 0], [0.45, -7.5 + i * 3, 0], 0.06, c);
-    }
-    K.box(12, 0.3, 0.6, c, -3, 17, 0);
-    K.box(1.6, 1.4, 1.2, '#e9edf5', 0.2, 15.8, 0.4);
-    K.box(1.8, 1.4, 1, '#6a7487', 4, 16.6, 0);
-    K.cyl(0.04, 7, '#20294d', -6.5, 13.4, 0, { n: 5 });
-    K.box(1.8, 0.6, 1.2, '#c58a4a', -6.5, 9.6, 0);
-  },
-  echaf(K) {
-    for (let y = 0; y < 4; y++) {
-      K.box(3, 0.12, 5.6, '#e0b877', 0, -1.6 + y * 2.3, 0);
-      [-1.4, 1.4].forEach(x =>
-        [-2.7, 2.7].forEach(z => K.box(0.1, 2.3, 0.1, '#7d8aa3', x, -0.4 + y * 2.3, z))
-      );
-      K.bar([-1.4, -1.5 + y * 2.3, 2.7], [-1.4, 0.7 + y * 2.3, -2.7], 0.05, '#7d8aa3');
-    }
-    K.box(0.6, 0.5, 0.6, '#e0382f', -0.6, 1, 1.4);
-    K.box(0.9, 0.7, 0.8, '#5f86c9', 0.4, 3.4, -1.2);
-  }
-};
+// ---------- enseignes (le reste du décor est dans 46d_survolte_mondes.js) ----------
 const RUN_ENS = [
   'CHEZ OHM',
   'BAR À WATTS',
@@ -468,57 +370,47 @@ function runWorld(host) {
     };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- ciel, brume et lumières, fondus d'un quartier à l'autre
-  const cv = document.createElement('canvas');
-  cv.width = 4;
-  cv.height = 128;
-  const x2 = cv.getContext('2d'),
-    sky = new T.CanvasTexture(cv);
-  sky.colorSpace = T.SRGBColorSpace;
-  scene.background = sky;
-  scene.fog = new T.Fog('#e08a55', 42, 132);
-  const hemi = new T.HemisphereLight('#aebfff', '#6b4a3a', 1.5),
-    sun = new T.DirectionalLight('#ffd9a8', 2.1);
+  // --- brume et lumières, fondues d'un monde à l'autre
+  const UB = { value: new T.Vector2() },
+    TU = runTunnel(T, UB),
+    U = TU.U;
+  scene.add(TU.G);
+  scene.background = new T.Color();
+  scene.fog = new T.Fog('#7a3112', 42, 134);
+  const hemi = new T.HemisphereLight('#ffffff', '#333333', 1.8),
+    sun = new T.DirectionalLight('#ffffff', 2);
   sun.position.set(-5, 9, 7);
   scene.add(hemi, sun);
   const toA = b => ({
-      ciel: b.ciel.map(c => new T.Color(c)),
       fog: new T.Color(b.fog),
+      fin: new T.Color(b.fin),
       h1: new T.Color(b.hemi[0]),
       h2: new T.Color(b.hemi[1]),
       hi: b.hemi[2],
       s: new T.Color(b.sun[0]),
-      si: b.sun[1]
+      si: b.sun[1],
+      e: new T.Color(b.el[0])
     }),
-    AMB = RUN_BIO.map(toA),
-    cur = toA(RUN_BIO[0]);
+    AMB = RUN_MONDES.map(toA),
+    cur = toA(RUN_MONDES[0]);
   let ambT = 0,
     ambK = 1,
     flash = 0,
-    pluie = 0;
+    orage = 0;
+  const brut = (u, h) => u.value.setStyle(h, T.LinearSRGBColorSpace); // couleurs du tunnel : déjà prêtes pour l'écran
   const paint = k => {
     const B = AMB[ambT];
-    cur.ciel.forEach((c, i) => c.lerp(B.ciel[i], k));
-    cur.fog.lerp(B.fog, k);
-    cur.h1.lerp(B.h1, k);
-    cur.h2.lerp(B.h2, k);
-    cur.s.lerp(B.s, k);
+    for (const q of ['fog', 'fin', 'h1', 'h2', 's', 'e']) cur[q].lerp(B[q], k);
     cur.hi += (B.hi - cur.hi) * k;
     cur.si += (B.si - cur.si) * k;
-    const g = x2.createLinearGradient(0, 0, 0, 128);
-    [0, 0.13, 0.22, 0.29, 0.33, 0.42, 0.6, 1].forEach((p, i) =>
-      g.addColorStop(p, '#' + cur.ciel[i].getHexString())
-    );
-    x2.fillStyle = g;
-    x2.fillRect(0, 0, 4, 128);
-    sky.needsUpdate = true;
     scene.fog.color.copy(cur.fog);
     hemi.color.copy(cur.h1);
     hemi.groundColor.copy(cur.h2);
     sun.color.copy(cur.s);
     sun.intensity = cur.si;
+    boutM.color.copy(cur.fin);
+    U.uE.value.copy(cur.e).convertLinearToSRGB();
   };
-  paint(1);
 
   // --- la piste : tout ce qui est dedans est rangé par distance s (z = -s)
   const piste = new T.Group();
@@ -533,112 +425,6 @@ function runWorld(host) {
     piste.add(m);
     return m;
   };
-  const NS = 46,
-    slab = inst(new T.BoxGeometry(8.2, 0.4, 3.9), new T.MeshLambertMaterial(), NS),
-    rung = inst(new T.BoxGeometry(8.6, 0.12, 0.22), new T.MeshLambertMaterial(), NS),
-    slabS = new Array(NS);
-  const putSlab = (i, s) => {
-    slabS[i] = s;
-    const B = runBio(s);
-    slab.setMatrixAt(i, mt.makeTranslation(0, -0.22, -s));
-    slab.setColorAt(i, col.set(B.sol));
-    rung.setMatrixAt(i, mt.makeTranslation(0, 0, -s - 2));
-    rung.setColorAt(i, col.set(B.bar));
-    slab.instanceMatrix.needsUpdate =
-      rung.instanceMatrix.needsUpdate =
-      slab.instanceColor.needsUpdate =
-      rung.instanceColor.needsUpdate =
-        true;
-  };
-  // conducteurs et rambardes : fixes, ils n'ont pas de repère visible
-  scene.add(
-    fuse(K => {
-      [
-        [-4.15, '#8a4b2a'],
-        [-1.2, '#2f8fdc'],
-        [1.2, '#58b947'],
-        [4.15, '#1c1f25']
-      ].forEach(([x, c]) => K.cyl(0.09, 176, c, x, 0.09, -76, { n: 8, r: [Math.PI / 2, 0, 0] }));
-      [-4.35, 4.35].forEach(x => K.box(0.12, 0.5, 176, '#ffcf1a', x, 0.1, -76));
-    })
-  );
-
-  // --- immeubles
-  const wc = document.createElement('canvas');
-  wc.width = 64;
-  wc.height = 128;
-  const w2 = wc.getContext('2d');
-  w2.fillStyle = '#1a2242';
-  w2.fillRect(0, 0, 64, 128);
-  for (let y = 6; y < 124; y += 12)
-    for (let x = 6; x < 60; x += 14) {
-      w2.fillStyle = Math.random() < 0.42 ? pick(['#ffd766', '#ffe9ae', '#ffb84d']) : '#2b3560';
-      w2.fillRect(x, y, 8, 7);
-    }
-  const wt = new T.CanvasTexture(wc);
-  wt.colorSpace = T.SRGBColorSpace;
-  const NB = 58,
-    PB = 3,
-    bat = inst(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ map: wt }), NB),
-    batS = new Array(NB);
-  const putBat = (i, s) => {
-    batS[i] = s;
-    const B = runBio(s),
-      w = 5 + Math.random() * 5,
-      h = 12 + Math.random() * 28;
-    if (B.tunnel) bat.setMatrixAt(i, ZERO);
-    else {
-      qt.position.set((i % 2 ? 1 : -1) * (12.5 + Math.random() * 20), h / 2 - 16, -s);
-      qt.scale.set(w, h, w);
-      qt.updateMatrix();
-      bat.setMatrixAt(i, qt.matrix);
-    }
-    bat.setColorAt(i, col.set(B.ville));
-    bat.instanceMatrix.needsUpdate = bat.instanceColor.needsUpdate = true;
-  };
-
-  // --- galerie technique
-  const tc = document.createElement('canvas');
-  tc.width = 512;
-  tc.height = 128;
-  const t2 = tc.getContext('2d');
-  t2.fillStyle = '#26315a';
-  t2.fillRect(0, 0, 512, 128);
-  for (let i = 0; i < 9; i++) {
-    t2.fillStyle = i % 2 ? '#2c3866' : '#222c52';
-    t2.fillRect(i * 57, 0, 55, 122);
-  }
-  [
-    [70, '#e0382f'],
-    [80, '#2f8fdc'],
-    [90, '#58b947'],
-    [100, '#ff8a1f'],
-    [402, '#2f8fdc'],
-    [412, '#ffcf1a'],
-    [422, '#e0382f'],
-    [432, '#58b947']
-  ].forEach(([x, c]) => {
-    t2.fillStyle = c;
-    t2.fillRect(x, 0, 6, 128);
-  });
-  t2.fillStyle = '#e8f4ff';
-  [176, 324].forEach(x => t2.fillRect(x, 14, 12, 92));
-  t2.fillStyle = '#ffcf1a';
-  t2.fillRect(0, 122, 512, 6);
-  const tt = new T.CanvasTexture(tc);
-  tt.colorSpace = T.SRGBColorSpace;
-  const tg = new T.CylinderGeometry(7.4, 7.4, 10, 22, 1, true, Math.PI * 0.62, Math.PI * 1.76);
-  tg.rotateX(Math.PI / 2);
-  tg.rotateZ(Math.PI);
-  const NT = 17,
-    tun = inst(tg, new T.MeshBasicMaterial({ map: tt, side: T.BackSide }), NT),
-    tunS = new Array(NT);
-  const putTun = (i, s) => {
-    tunS[i] = s;
-    tun.setMatrixAt(i, runBio(s).tunnel && runBio(s + 9).tunnel ? mt.makeTranslation(0, 0.7, -s - 5) : ZERO);
-    tun.instanceMatrix.needsUpdate = true;
-  };
-
   // --- bord de piste
   const ec = document.createElement('canvas');
   ec.width = 1024;
@@ -665,16 +451,12 @@ function runWorld(host) {
   et.colorSpace = T.SRGBColorSpace;
   const em = new T.MeshBasicMaterial({ map: et, side: T.DoubleSide }),
     eg = RUN_ENS.map((_, i) => {
-      const g = new T.PlaneGeometry(6.4, 1.6),
+      const g = new T.PlaneGeometry(5.2, 1.3),
         u = g.attributes.uv;
       for (let k = 0; k < 4; k++)
         u.setXY(k, (u.getX(k) + (i % 2)) / 2, (u.getY(k) + 3 - Math.floor(i / 2)) / 4);
       return g;
     });
-  RUN_DECO.panneau = K => {
-    [-2.4, 2.4].forEach(x => K.box(0.18, 14, 0.18, '#39435f', x, -3, -0.12));
-    K.box(6.7, 1.9, 0.1, '#0b0e22', 0, 4.6, -0.08);
-  };
   const DK = Object.keys(RUN_DECO),
     dGeo = {};
   DK.forEach(k => (dGeo[k] = fuse(RUN_DECO[k])));
@@ -694,28 +476,32 @@ function runWorld(host) {
       piste.add(G);
       return G;
     });
+  let front = 1e6, // distance où commence le monde suivant
+    mA = 0,
+    mB = 0;
   const putDeco = (i, s) => {
     const G = deco[i],
-      B = runBio(s);
-    G.s = s;
-    const k = B.deco.length ? pick(B.deco) : null,
+      B = RUN_MONDES[s < front ? mA : mB],
+      k = pick(B.deco),
+      F = RUN_DECO[k],
       sd = i % 2 ? 1 : -1;
+    G.s = s;
     DK.forEach(q => (G.k[q].visible = q === k));
-    G.position.set(sd * (k === 'grue' ? 13 : k === 'panneau' ? 8.6 : k === 'echaf' ? 8 : 7.4), 0, -s);
-    G.rotation.y =
-      k === 'panneau'
-        ? -sd * 0.42
-        : k === 'lampe'
-          ? sd > 0
-            ? 0
-            : Math.PI
-          : k === 'grue' && sd < 0
-            ? Math.PI
-            : 0;
-    if (k === 'panneau') G.en.geometry = pick(eg);
+    G.visible = Math.abs(s - front) > 5;
+    if (F.tour) {
+      G.position.set(0, 0, -s);
+      G.rotation.y = 0;
+    } else if (k === 'panneau') {
+      G.position.set(sd * 4.5, 1.3, -s);
+      G.rotation.y = -sd * 0.34;
+      G.en.geometry = pick(eg);
+    } else {
+      G.position.set(sd * 5.75, 0, -s);
+      G.rotation.y = sd > 0 ? 0 : Math.PI;
+    }
   };
 
-  // --- pluie, neige et traits de vitesse
+  // --- traits de vitesse
   const NR = 90,
     rp = new Float32Array(NR * 6),
     rg = new T.BufferGeometry();
@@ -759,6 +545,23 @@ function runWorld(host) {
       s.scale.setScalar(k);
       return s;
     };
+
+  // --- la lumière au bout du tunnel, et l'anneau à la frontière de deux mondes
+  const bout = halo('#ffffff', 34),
+    boutM = bout.material;
+  bout.position.set(0, 3.4, -150);
+  boutM.opacity = 0.95;
+  scene.add(bout);
+  const bord = fuse(K => {
+    K.tor(6.5, 0.22, '#ffffff', 0, 2.7, 0, { n: 54, l: 1 });
+    K.tor(6.05, 0.08, '#9fe6ff', 0, 2.7, 0, { n: 54, l: 1 });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      K.bolt(0.9, '#ffe14a', Math.cos(a) * 5.4, 2.7 + Math.sin(a) * 5.4, 0, { l: 1 });
+    }
+  });
+  bord.visible = false;
+  piste.add(bord);
 
   // --- éclairs à ramasser
   const NE = 110,
@@ -1192,70 +995,6 @@ function runWorld(host) {
     }
   };
 
-  // ------------------------------------------------------------ portiques
-  const DT = [0, 1, 2].map(() => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const t = new T.CanvasTexture(c);
-    t.colorSpace = T.SRGBColorSpace;
-    return { x: c.getContext('2d'), t };
-  });
-  const porte = (i, txt, c, big) => {
-    const q = DT[i].x;
-    q.clearRect(0, 0, 256, 256);
-    q.globalAlpha = 0.84;
-    q.fillStyle = c;
-    q.fillRect(0, 0, 256, 256);
-    q.globalAlpha = 1;
-    q.strokeStyle = '#ffffff';
-    q.lineWidth = 10;
-    q.strokeRect(8, 8, 240, 240);
-    q.fillStyle = '#ffffff';
-    q.textAlign = 'center';
-    q.textBaseline = 'middle';
-    let fs = big ? 92 : 46,
-      L;
-    for (; fs > 18; fs -= 3) {
-      q.font = `800 ${fs}px Nunito, system-ui, sans-serif`;
-      L = [''];
-      for (const w of txt.split(' ')) {
-        const l = L[L.length - 1];
-        if (l && q.measureText(l + ' ' + w).width > 214) L.push(w);
-        else L[L.length - 1] = l ? l + ' ' + w : w;
-      }
-      if (L.length * fs * 1.12 < 214 && L.every(l => q.measureText(l).width <= 220)) break;
-    }
-    L.forEach((l, k) => q.fillText(l, 128, 130 + (k - (L.length - 1) / 2) * fs * 1.12));
-    DT[i].t.needsUpdate = true;
-  };
-  const arche = n => {
-    const G = new T.Group(),
-      w = n === 2 ? 3.8 : 2.4,
-      vit = [];
-    for (let i = 0; i < n; i++) {
-      const p = new T.Mesh(
-        new T.PlaneGeometry(w - 0.2, 3),
-        new T.MeshBasicMaterial({ map: DT[i].t, transparent: true, side: T.DoubleSide, fog: false })
-      );
-      p.position.set((i - (n - 1) / 2) * w, 1.6, 0);
-      vit.push(p);
-      G.add(p);
-    }
-    G.add(
-      fuse(K => {
-        for (let i = 0; i <= n; i++) K.box(0.2, 3.5, 0.3, '#ffcf1a', (i - n / 2) * w, 1.7, 0);
-        K.box(n * w + 0.4, 0.5, 0.5, '#1d2b4f', 0, 3.5, 0);
-        for (let i = 0; i < 9; i++) K.box(0.34, 0.1, 0.52, '#ffe14a', -3.3 + i * 0.82, 3.5, 0, { l: 1 });
-      })
-    );
-    G.visible = false;
-    G.vit = vit;
-    G.n = n;
-    piste.add(G);
-    return G;
-  };
-  const ARC = { 2: arche(2), 3: arche(3) };
-
   // ------------------------------------------------------------ caméra et image
   let W0 = 300,
     H0 = 500,
@@ -1268,11 +1007,13 @@ function runWorld(host) {
     fov0 = cam.aspect < 0.75 ? 70 : cam.aspect < 1.2 ? 60 : 52;
     cam.fov = fov0;
     cam.updateProjectionMatrix();
+    U.uP.value = H0 * pr * 1.15;
   };
   const ro = new ResizeObserver(size);
   ro.observe(host);
   size();
   let camB = 0,
+    plonge = 0, // élan au passage d'un monde à l'autre
     cm = 0, // 0 : menu, face au coureur ; 1 : course, dans son dos
     fovK = 0,
     shake = 0,
@@ -1281,6 +1022,16 @@ function runWorld(host) {
   const P = { ph: 0, t: 0, sq: 0, zt: 0, cur: new Array(13).fill(0) };
   const cible = new T.Vector3();
 
+  const reglM = () => {
+    U.uA.value = mA;
+    U.uB.value = mB;
+    U.uL.value = front;
+    brut(U.uFa, RUN_MONDES[mA].fog);
+    brut(U.uFb, RUN_MONDES[mB].fog);
+    scene.background.set(RUN_MONDES[mB].fog);
+    U.uSg.value = RUN_MONDES[ambT].el[1];
+    orage = RUN_MONDES[ambT].orage ? 1 : 0;
+  };
   const W = {
     T,
     scene,
@@ -1289,10 +1040,8 @@ function runWorld(host) {
     Z,
     warn,
     foud,
-    ARC,
     piste,
     ecl,
-    porte,
     burst,
     get,
     put,
@@ -1300,20 +1049,25 @@ function runWorld(host) {
     get hero() {
       return hero;
     },
-    /** Redispose tout le décor autour de la distance m. */
-    reset(m = 0) {
-      for (let i = 0; i < NS; i++) putSlab(i, m - 12 + i * 4);
-      for (let i = 0; i < NB; i++) putBat(i, m - 14 + i * PB);
-      for (let i = 0; i < NT; i++) putTun(i, Math.floor(m / 10) * 10 - 20 + i * 10);
-      for (let i = 0; i < ND; i++) putDeco(i, m - 8 + i * PD);
-      W.zone(Math.floor(m / RUN_ZONE) % RUN_BIO.length, true);
+    /** Redispose tout le décor autour de la distance m, dans le monde i. */
+    reset(m = 0, i = 0) {
+      mA = mB = ambT = i;
+      front = 1e6;
+      bord.visible = false;
+      reglM();
+      ambK = 1;
+      paint(1);
+      for (let q = 0; q < ND; q++) putDeco(q, m + 6 + q * PD);
       piste.position.z = m;
     },
-    zone(i, now) {
-      ambT = i;
-      ambK = now ? 1 : 0;
-      if (now) paint(1);
-      pluie = RUN_BIO[i].pluie ? 1 : 0;
+    /** Annonce le monde i : il commence à la distance s, on y plonge en courant. */
+    monde(i, s) {
+      mB = i;
+      front = s;
+      bord.position.z = -s;
+      bord.visible = true;
+      reglM();
+      deco.forEach((G, q) => G.s > s - 5 && putDeco(q, G.s));
     },
     flash(k) {
       flash = Math.max(flash, k);
@@ -1353,6 +1107,7 @@ function runWorld(host) {
       boss = runBossMk(i);
       boss.G.position.set(0, 9, -26);
       boss.hit = 0;
+      boss.G.traverse(n => n.material && runPlie(n.material, UB));
       scene.add(boss.G);
       bombre.visible = true;
     },
@@ -1378,16 +1133,35 @@ function runWorld(host) {
     step(dt, o) {
       P.t += dt;
       piste.position.z = o.m;
-      for (let i = 0; i < NS; i++) if (slabS[i] < o.m - 14) putSlab(i, slabS[i] + NS * 4);
-      for (let i = 0; i < NB; i++) if (batS[i] < o.m - 18) putBat(i, batS[i] + NB * PB);
-      for (let i = 0; i < NT; i++) if (tunS[i] < o.m - 24) putTun(i, tunS[i] + NT * 10);
-      for (let i = 0; i < ND; i++) if (deco[i].s < o.m - 24) putDeco(i, deco[i].s + ND * PD);
-      if (ambK < 1) {
-        ambK = Math.min(1, ambK + dt / 2.2);
-        paint(ambK >= 1 ? 1 : dt * 2.6);
+      for (let i = 0; i < ND; i++) if (deco[i].s < o.m - 14) putDeco(i, deco[i].s + ND * PD);
+      // on franchit la frontière : le monde d'après devient le monde
+      if (o.m >= front) {
+        mA = ambT = mB;
+        ambK = 0;
+        front = 1e6;
+        flash = 1;
+        plonge = 1;
+        reglM();
       }
-      // orage : la foudre éclaire tout de temps en temps
-      if (pluie && Math.random() < dt * 0.22) flash = 0.7;
+      if (bord.visible) {
+        bord.rotation.z += dt * 0.7;
+        if (front > 1e5 && o.m > -bord.position.z + 9) bord.visible = false;
+      }
+      if (ambK < 1) {
+        ambK = Math.min(1, ambK + dt / 1.6);
+        paint(ambK >= 1 ? 1 : dt * 4);
+      }
+      U.uT.value = (U.uT.value + dt) % 1000;
+      U.uM.value = o.m;
+      // la route tourne et ondule doucement, presque droite face à un boss
+      const vi = calm || cm < 0.02 ? 0 : (1 - camB * 0.75) * cm;
+      UB.value.set(
+        (Math.sin(o.m / 83) + Math.sin(o.m / 37 + 1) * 0.35) * 0.00105 * vi,
+        (Math.sin(o.m / 118 + 2) * 0.00042 + 0.00012) * vi
+      );
+      bout.position.set(0, 3, -112);
+      // arc : la foudre éclaire tout de temps en temps
+      if (orage && Math.random() < dt * 0.3) flash = Math.max(flash, 0.55);
       flash = Math.max(0, flash - dt * 3);
       hemi.intensity = cur.hi + flash * 4.5;
 
@@ -1577,31 +1351,28 @@ function runWorld(host) {
       }
       pg.attributes.position.needsUpdate = pg.attributes.color.needsUpdate = true;
 
-      // ---- pluie ou traits de vitesse
-      const vit = o.boost || o.vite,
-        pl = pluie && ambK > 0.4;
-      traits.visible = !calm && !!(vit || pl);
+      // ---- traits de vitesse
+      const vit = o.boost || plonge > 0.12;
+      traits.visible = !calm && !!vit;
       if (traits.visible) {
-        const vx = vit ? 58 : o.v;
         for (let i = 0; i < NR; i++) {
           const q = RP[i];
-          q[2] += vx * dt;
-          if (!vit) q[1] -= 24 * dt;
+          q[2] += 58 * dt;
           if (q[2] > 6) q[2] -= 46;
-          if (q[1] < 0) q[1] += 11;
           const j = i * 6;
-          rp[j] = rp[j + 3] = q[0] + (vit && Math.abs(q[0]) < 2.2 ? (q[0] < 0 ? -3 : 3) : 0);
+          rp[j] = rp[j + 3] = q[0] + (Math.abs(q[0]) < 2.2 ? (q[0] < 0 ? -3 : 3) : 0);
           rp[j + 1] = q[1];
-          rp[j + 4] = vit ? q[1] : q[1] + 0.7;
+          rp[j + 4] = q[1];
           rp[j + 2] = q[2];
-          rp[j + 5] = vit ? q[2] - 3.4 : q[2] - 0.25;
+          rp[j + 5] = q[2] - 3.4;
         }
         rg.attributes.position.needsUpdate = true;
       }
 
       // ---- caméra
       shake = Math.max(0, shake - dt * 2.4);
-      fovK += ((o.boost ? 13 : o.vite ? 8 : 0) - fovK) * Math.min(1, dt * 5);
+      plonge = Math.max(0, plonge - dt * 0.9);
+      fovK += ((o.boost ? 13 : 0) + plonge * 26 - fovK) * Math.min(1, dt * 7);
       camB += ((o.boss ? 1 : 0) - camB) * Math.min(1, dt * 2);
       const po = cam.aspect < 1,
         e = cm * cm * (3 - 2 * cm),
@@ -1643,18 +1414,15 @@ function runWorld(host) {
     /** Compile tout d'avance : pas d'à-coup au premier obstacle. */
     chauffe() {
       const L = Object.keys(proto).map(k => [k, get(k)]);
-      ARC[2].visible = ARC[3].visible = true;
       [warn, foud].forEach(a => a.forEach(m => (m.visible = true)));
       bulle.visible = aura.visible = drone.visible = traits.visible = colis.visible = true;
       hero.os.forEach(b => (b.visible = true));
       ecl.count = 1;
       ren.compile(scene, cam);
-      DT.forEach(d => ren.initTexture && ren.initTexture(d.t));
       ren.render(scene, cam);
       L.forEach(([k, m]) => put(k, m));
-      for (const k of ['barriere', 'cones', 'touret', 'armoire', 'transfo', 'poutre'])
+      for (const k of ['fusible', 'resist', 'bobinage', 'disj', 'wago', 'agrafe'])
         for (let i = 0; i < 2; i++) free[k].push(proto[k].clone());
-      ARC[2].visible = ARC[3].visible = false;
       [warn, foud].forEach(a => a.forEach(m => (m.visible = false)));
       traits.visible = colis.visible = false;
       ecl.count = 0;
@@ -1668,10 +1436,16 @@ function runWorld(host) {
           m.dispose();
         }
       });
-      sky.dispose();
       ren.dispose();
       ren.forceContextLoss();
     }
   };
+  U.uP.value = 1;
+  reglM();
+  paint(1);
+  // la route se courbe au loin : tous les matériaux du décor suivent
+  Object.values(proto)
+    .concat(scene)
+    .forEach(g => g.traverse(n => [].concat(n.material || []).forEach(m => runPlie(m, UB))));
   return W;
 }

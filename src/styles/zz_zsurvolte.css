@@ -194,12 +194,16 @@
   color: #ffdb4d;
 }
 .sv-info.zone {
-  background: none;
+  background: #0b1433c4;
   text-align: center;
-  text-shadow: 0 2px 12px #000c;
 }
 .sv-info.zone b {
   font-size: 25px;
+}
+.sv-info.zone span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
 }
 @keyframes svin {
   from {

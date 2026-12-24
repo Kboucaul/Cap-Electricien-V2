@@ -6,7 +6,7 @@
  * dès que l'écran change (son conteneur quitte la page).
  */
 
-const L3_LIB = 'three-0.188.0-2.min.js';
+const L3_LIB = 'three-0.188.0-3.min.js';
 const L3 = { p: null };
 IC.lab3 =
   '<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M12.8 11l-2.6 3.6h2.4l-.8 3.2"/>';
