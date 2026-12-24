@@ -712,19 +712,21 @@ function sosRun(st, back) {
     sens = '', // ce que la dernière action veut dire
     montre = null, // ce que le chef montre du doigt { o, a, q }
     aide = guide, // la carte du chef est ouverte
+    dejaVu = '', // onglet et consigne du dernier dessin
     ouvert = null, // objet dont le panneau est ouvert
     outil = 'main', // ce qu'on a en main dans la caisse à outils
     MV = null, // la vue de mesure ouverte { o, L, i, res }
     MES = null; // que faire du résultat de la mesure en cours
   const loc = F.where(H, t);
-  chat.push(['c', F.call(H, t)]);
-  logS(st, `Le client : « ${F.call(H, t)} »`, 'ask');
+  const appel = F.call(H, t); // le problème de départ, rappelé sur tous les écrans
+  chat.push(['c', appel]);
+  logS(st, `Le client : « ${appel} »`, 'ask');
   st.n = 0;
   lus = st.log.length;
 
-  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="cj-ib" id="sai" aria-label="Comment ça marche">?</button><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
- <section class="sos-gd" id="sgd"></section>
- <main id="sm"></main>
+  app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="cj-ib" id="sai" aria-label="Comment ça marche">?</button><button class="sos-dg" id="sdg">J’ai trouvé</button>
+ <button class="sos-pb" id="spb" aria-label="Relire le problème de départ"><i>${pnjSvg(H.client, 0)}</i><span>${boTx(`« ${appel} »`)}</span><u aria-hidden="true"></u></button></header>
+ <div class="sos-de" id="sde"><section class="sos-gd" id="sgd"></section><main id="sm"></main></div>
  <div class="sos-ev" id="sev" hidden></div>
  <div class="sos-ou" id="sou" role="toolbar" aria-label="Caisse à outils"></div>
  <nav class="sos-n">${[
@@ -805,7 +807,7 @@ function sosRun(st, back) {
     h.className = 'sos-gd' + (aide ? '' : ' ferme');
     h.innerHTML = `<ol class="sos-et">${CHEF_ET.map((n, i) => `<li class="${i < p.ph ? 'fait' : i === p.ph ? 'on' : ''}">${n}</li>`).join('')}</ol>${
       aide
-        ? `<div class="sos-ch2"><i>${CHEF_SVG}</i><div>${sens && tab === 'cli' ? '' : sens && !ouvert ? `<p class="sens">${esc(sens)}</p>` : ''}<b>${esc(p.t)}</b>${p.go.lu && tab === 'tab' ? '' : `<p>${esc(p.p)}</p>`}</div>${
+        ? `<div class="sos-ch2"><i>${CHEF_SVG}</i><div>${sens && tab === 'cli' ? '' : sens && !ouvert ? `<p class="sens">${boTx(sens)}</p>` : ''}<b>${boTx(p.t)}</b>${p.go.lu && tab === 'tab' ? '' : `<p>${boTx(p.p)}</p>`}</div>${
             p.go.lu && tab === 'tab'
               ? `<div class="sos-lu">${CHEF_LU.map(([k, n]) => `<button data-lu="${k}">${n}</button>`).join('')}</div>`
               : `<button class="sos-va" id="sva">${p.fin ? 'Conclure' : 'Montre-moi'}</button>`
@@ -873,9 +875,16 @@ function sosRun(st, back) {
     E('sh').textContent =
       `${H.lab} · ${st.night ? '22 h 45' : '10 h'}${st.rain ? ' · il pleut' : ''}${st.consAll ? ' · tout est consigné' : ''}`;
     document.querySelectorAll('.sos-n button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    E('spb').hidden = tab === 'cli' && chat.length === 1; // sa bulle le dit déjà
+    const d = E('sde'),
+      y = d.scrollTop;
     chef();
     caisse();
     ({ cli: client, tab: tableau, mai: maison, car: carnet })[tab]();
+    // la page garde sa place, sauf si l'onglet ou la consigne du chef a changé
+    const vu = tab + (aide ? E('sgd').textContent : '');
+    d.scrollTop = vu === dejaVu ? y : 0;
+    dejaVu = vu;
   };
   const recu = (cle, txt, r) => {
     chat.push(['m', txt], ['c', r]);
@@ -945,7 +954,7 @@ function sosRun(st, back) {
       hum = K.q.calme || n > 5 ? 2 : n > 1 ? 1 : 0;
     m.className = 'cli';
     m.innerHTML = `<section class="sos-sc">${sosScene(st)}${pnjSvg(H.client, hum)}<div class="sos-bu">${mien ? `<small>${esc(mien)}</small>` : ''}<p>${esc(dit)}</p></div></section>${
-      sens && aide ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''
+      sens && aide ? `<p class="sos-se">${CHEF_SVG}<span>${boTx(sens)}</span></p>` : ''
     }<div id="sqg"></div>`;
     quGrille(E('sqg'), {
       th: SOS_TH,
@@ -1130,13 +1139,13 @@ function sosRun(st, back) {
       cid = m.h || (/^(p|c):/.test(o) ? o.split(':')[1] : null),
       p = aide ? chefPas(st, K) : null;
     h.hidden = false;
-    h.innerHTML = `<header><button class="cj-ib" id="msx" aria-label="Fermer">${ic('x')}</button><div><b>${esc(nomO(o))}</b><small>${esc(FL_AP[m.t][1])}${cid ? (st.consAll || st.cons[cid] ? ', circuit consigné' : powered(st, circ(H, cid)) ? ', sous tension' : ', disjoncteur baissé') : ''}</small></div></header>
+    h.innerHTML = `<header><button class="cj-ib" id="msx" aria-label="Fermer">${ic('x')}</button><div><b>${esc(nomO(o))}</b><small>${esc(FL_AP[m.t][1])}${cid ? (st.consAll || st.cons[cid] ? ', circuit consigné' : powered(st, circ(H, cid)) ? ', sous tension' : ', disjoncteur baissé') : ''}</small></div><p>${boTx(`« ${appel} »`)}</p></header>
  <main><div class="sos-am">${sosVueM(m, i == null ? null : val)}</div>
  ${
    blo
      ? `<div class="ms-r"><b>Hors tension d’abord</b><p>${esc(blo)}</p><button class="btn y" id="msb">Le faire, puis mesurer</button></div>`
      : i != null && val
-       ? `<div class="ms-r ok"><b>${esc(val[0])} ${esc(val[1])}</b><p>${boTx(val[2])}</p>${aide && sens && sens !== val[2] ? `<p class="ms-c">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}</div>`
+       ? `<div class="ms-r ok"><b>${esc(val[0])} ${esc(val[1])}</b><p>${boTx(val[2])}</p>${aide && sens && sens !== val[2] ? `<p class="ms-c">${CHEF_SVG}<span>${boTx(sens)}</span></p>` : ''}</div>`
        : `<div class="ms-r"><b>Où poser ${m.p.length > 1 ? 'les pointes' : 'l’appareil'} ?</b><p>Choisis ci-dessous.</p></div>`
  }
  <div class="ms-b">${L.map((z, k) => `<button data-i="${k}" class="${k === i ? 'on' : ''}"><b>${esc(z.n)}</b>${MV.res[k] ? `<em>${esc(MV.res[k][0])} ${esc(MV.res[k][1])}</em>` : ''}</button>`).join('')}</div>
@@ -1475,8 +1484,8 @@ function sosRun(st, back) {
          .join('')}</div>`
      : ''
  }
- ${res && aide && sens ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}
- ${aide ? `<div class="sos-sui"><b>${esc(p.t)}</b><p>${esc(p.p)}</p>${la ? '' : `<button class="btn y" id="ssu">${p.fin ? 'Conclure' : 'Étape suivante'}</button>`}</div>` : ''}
+ ${res && aide && sens ? `<p class="sos-se">${CHEF_SVG}<span>${boTx(sens)}</span></p>` : ''}
+ ${aide ? `<div class="sos-sui"><b>${boTx(p.t)}</b><p>${boTx(p.p)}</p>${la ? '' : `<button class="btn y" id="ssu">${p.fin ? 'Conclure' : 'Étape suivante'}</button>`}</div>` : ''}
  ${G.map(([g, L]) => `<h4>${ic(GI[g] || 'hand')} ${g}</h4><div class="sos-ac deux">${L.map(x => `<button data-k="${act.indexOf(x)}" data-a="${x.k}|${esc(x.x)}" class="${x.on ? 'on' : ''}${x.h && !(st.consAll || st.cons[x.h]) ? ' h' : ''}">${esc(x.n)}</button>`).join('')}</div>`).join('')}`;
     E('ssh').hidden = false;
     if (res) box.scrollTop = 0;
@@ -1537,6 +1546,25 @@ function sosRun(st, back) {
   };
   E('ssh').onclick = e => e.target.id === 'ssh' && ferme();
 
+  /** Relire le problème de départ, et tout ce que le client a répondu. */
+  E('spb').onclick = () => {
+    ouvert = null;
+    const box = E('ssi'),
+      L = Object.keys(rep).map(k => [SOS_Q.find(z => z[0] === k)[2], rep[k]]);
+    E('ssh').hidden = false;
+    box.innerHTML = `<header><div><h3>Le problème de départ</h3><p>${esc(H.client)}, ${esc(H.lab)}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
+ <blockquote class="sos-rp">${boTx(`« ${appel} »`)}</blockquote>
+ ${L.length ? `<h4>Ce qu’on t’a répondu</h4><dl class="sos-rd">${L.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl>` : ''}
+ <button class="btn" id="scl">Poser une question au client</button>`;
+    box.scrollTop = 0;
+    E('sfx').onclick = ferme;
+    E('scl').onclick = () => {
+      tab = 'cli';
+      ferme();
+      dessine();
+    };
+  };
+
   // ---------- conclure : d'abord ce qui ressemble à ce que dit le client, puis tout le reste ----------
   const trouve = () => {
     ouvert = null;
@@ -1549,6 +1577,7 @@ function sosRun(st, back) {
       S1 = FAULTS.filter(x => pr.includes(x.k) || sus[x.k] === 1).sort((x, y) => ra(x) - ra(y));
     E('ssh').hidden = false;
     box.innerHTML = `<header><div><h3>Quelle est la cause ?</h3><p>${aide && p.fin ? esc(p.p) : aide ? 'Tu n’as pas encore tout prouvé, mais tu peux tenter.' : 'Si tu te trompes, l’enquête continue.'}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
+ <blockquote class="sos-rp">${boTx(`« ${appel} »`)}</blockquote>
  <div class="sos-cau">${S1.map(bt).join('')}</div>
  <details class="fold"><summary>Voir toutes les autres pannes</summary>${FAM_ORDER.map(f => {
    const Q = FAULTS.filter(x => x.fam === f && !S1.includes(x));
