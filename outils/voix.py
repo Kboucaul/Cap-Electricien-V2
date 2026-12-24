@@ -18,7 +18,7 @@ OUT = os.environ.get('SORTIE') or os.path.join(ROOT, 'audio')
 VOIX = {'cours': 5, 'jury': 0}
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', "a|bé|cé|dé|e|effe|gé|hache|i|ji|ka|elle|emme|enne|o|pé|cu|erre|esse|té|u|vé|double vé|ixe|i grec|zède".split('|')))
 MOTS = {'COP': 'cope', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
-UNITES = (('kWh', 'kilowattheure'), ('Wh', 'wattheure'), ('kW', 'kilowatt'), ('kWc', 'kilowatt-crête'), ('kA', 'kiloampère'), ('kV', 'kilovolt'), ('kN', 'kilonewton'), ('mA', 'milliampère'), ('ms', 'milliseconde'), ('mm²', 'millimètre carré'), ('m²', 'mètre carré'), ('cm²', 'centimètre carré'), ('m³', 'mètre cube'), ('cm', 'centimètre'), ('mm', 'millimètre'), ('km', 'kilomètre'), ('MΩ', 'mégohm'), ('kΩ', 'kiloohm'), ('Ω', 'ohm'), ('Hz', 'hertz'), ('lm', 'lumen'), ('dB', 'décibel'), ('kg', 'kilo'), ('A', 'ampère'), ('V', 'volt'), ('W', 'watt'), ('m', 'mètre'), ('s', 'seconde'), ('h', 'heure'))
+UNITES = (('kVA', 'kilovoltampère'), ('kWh', 'kilowattheure'), ('Wh', 'wattheure'), ('kW', 'kilowatt'), ('kWc', 'kilowatt-crête'), ('kA', 'kiloampère'), ('kV', 'kilovolt'), ('kN', 'kilonewton'), ('mA', 'milliampère'), ('ms', 'milliseconde'), ('mm²', 'millimètre carré'), ('m²', 'mètre carré'), ('cm²', 'centimètre carré'), ('m³', 'mètre cube'), ('cm', 'centimètre'), ('mm', 'millimètre'), ('km', 'kilomètre'), ('MΩ', 'mégohm'), ('kΩ', 'kiloohm'), ('Ω', 'ohm'), ('Hz', 'hertz'), ('lm', 'lumen'), ('dB', 'décibel'), ('kg', 'kilo'), ('A', 'ampère'), ('V', 'volt'), ('W', 'watt'), ('m', 'mètre'), ('s', 'seconde'), ('h', 'heure'))
 
 
 def cle(t):
@@ -41,6 +41,7 @@ def dire(t, epelle=False):
     t = re.sub(r"\b(un|cet|chaque|l'|d') ?EPI\b", r'\1 équipement de protection', t)
     t = re.sub(r'\bEPI\b', 'équipements de protection', t)
     t = re.sub(r'NF C 15-100', 'N F C quinze cent', t)
+    t = re.sub(r'\b(\d)G(\d)', r'\1 gé \2', t)
     t = re.sub(r'\bRJ45\b', 'erre ji quarante-cinq', t)
     t = re.sub(r'\b[Tt]ype (A|B|F|C|D)\b', lambda m: f'type {m[1]}', t)
 
@@ -49,7 +50,7 @@ def dire(t, epelle=False):
         return f"{m[1]} {' '.join(w + 's' for w in u.split(' ')) if pl else u}"
 
     for a, b in UNITES:
-        t = re.sub(r'(?<![A-Za-z\d,])(\d+(?:,\d+)?) ?' + a + r'(?![\w²³])', lambda m: unite(m, b), t)
+        t = re.sub(r'(?<![A-Za-z\d,])(\d+(?:,\d+)?) ?' + a + r"(?![\w²³'])", lambda m: unite(m, b), t)
     t = re.sub(r'(\d+),5 (m[èi]\w+ carrés?)', r'\1 \2 et demi', t)
     t = re.sub(r'(\d+),(0*)(\d+)', lambda m: f"{m[1]} virgule {'zéro ' * len(m[2])}{m[3]}", t)
     t = re.sub(r'\b(\d+)/(\d+)/(\d+)\b', r'\1, \2, \3', t)
@@ -71,7 +72,9 @@ def dire(t, epelle=False):
     t = re.sub(r'\b0(\d)\b', r'zéro \1', t)
     t = re.sub(r'\d+', lambda m: nombre(m[0]), t)
     t = re.sub(r'\bun (heure|seconde|milliseconde)s?\b', r'une \1', t)
-    return re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', t)).strip()
+    t = re.sub(r'\bde un\b', "d'un", t)
+    t = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s+', ' ', t)).strip()
+    return re.sub(r'(^|[.!?] )([a-zà-ÿ])', lambda m: m[1] + m[2].upper(), t)
 
 
 def plat(t):
