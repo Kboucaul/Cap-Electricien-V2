@@ -656,7 +656,8 @@ function boOEquipe(h) {
   if ($('#bra'))
     $('#bra').onclick = () => {
       const f = Math.random() < 0.5,
-        p = f ? 'Lou' : 'Mathéo';
+        libre = L => L.find(n => !s.eq.some(e => e.p === n)) || L[0],
+        p = libre(f ? ['Lou', 'Jade', 'Nina', 'Zoé'] : ['Mathéo', 'Enzo', 'Sami', 'Noé']);
       boDit(
         {
           art: ['cli', { n: (f ? 'Mme ' : 'M. ') + p, h: 1 }],
