@@ -152,7 +152,10 @@ function jxFx(k, n = 0) {
     else if (k === 'saut') jxTone(260, t, 0.17, { w: 'triangle', to: 620, v: 0.18 });
     else if (k === 'atter') jxNoise(t, 0.06, { ty: 'lowpass', f: 700, v: 0.22 });
     else if (k === 'glisse') jxNoise(t, 0.26, { ty: 'bandpass', f: 2600, to: 700, v: 0.2 });
-    else if (k === 'couloir') jxNoise(t, 0.07, { ty: 'bandpass', f: 1400, to: 3000, v: 0.09 });
+    else if (k === 'aile') {
+      jxNoise(t, 0.1, { ty: 'bandpass', f: 700, to: 1900, v: 0.16 });
+      jxTone(330, t, 0.1, { w: 'sine', to: 520, v: 0.09 });
+    } else if (k === 'couloir') jxNoise(t, 0.07, { ty: 'bandpass', f: 1400, to: 3000, v: 0.09 });
     else if (k === 'choc') {
       jxNoise(t, 0.3, { ty: 'lowpass', f: 3000, to: 300, v: 0.42 });
       jxTone(320, t, 0.34, { w: 'sawtooth', to: 55, v: 0.24 });

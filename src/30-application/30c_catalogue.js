@@ -28,7 +28,7 @@ const TAB_TXT = {
   prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax: 'Jouer et souffler : la course, les câbles qui tombent, les anecdotes'
+  relax: 'Jouer et souffler : la course, l’ampoule volante, les câbles, les anecdotes'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -336,6 +336,16 @@ const TOOLS = {
     c: 'run-t',
     k: 'course infinie coureur jeu runner boss',
     run: () => go(() => runHome(home))
+  },
+  't-vol': {
+    t: 'relax',
+    g: 'Jeux sans fin',
+    i: 'bulb',
+    n: 'Haut Voltige',
+    d: () => `vole, évite, passe par le bon portail${(S.vol || {}).best ? ` · record ${dNum(S.vol.best)}` : ''}`,
+    c: 'vol-t',
+    k: 'ampoule voler ailes portail oiseau flappy jeu',
+    run: () => go(() => hvHome(home))
   },
   't-cj': {
     t: 'relax',

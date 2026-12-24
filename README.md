@@ -94,6 +94,7 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 
 - `src/45-animations/` : les cours animés. `58_anim_moteur.js` dessine et joue, `59a` à `59d` contiennent les animations : `anim({ id, m: module, t: titre, s: sous-titre, h: partie du cours, p: réglages de départ, et: [{ x: légende, p: réglages visés, r: curseur }], d(K, p) })`.
 - Après avoir changé une légende ou une question du jury, refaire les voix : `python3 build.py && node outils/voix_textes.js > textes.json && python3 outils/voix.py textes.json && python3 build.py`.
+- `48_coupe_jus.js`, `48b_haut_voltige.js`, `49_grosse_section.js` : les jeux dessinés sur canvas (images préparées une fois, puis copiées). `47_jeux_sans_fin.js` : Tout s'allume et les fonctions communes.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
 - `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.
 - `46a_survolte_monde.js` : décor, personnages, obstacles de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` : les sept boss, un par étape de `STAGES`. Réglages : `RUN_MODES`. État : `S.run`.
