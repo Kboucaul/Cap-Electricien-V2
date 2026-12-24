@@ -1363,7 +1363,7 @@ function bacOpen(B0, back, intro, opt = {}) {
       } else
         rw = `<div class="cab-win sol"><b>Montage conforme</b><span>Tu as utilisé la solution : pas d'XP cette fois. Touche « Recommencer » et refais-le seul pour le valider.</span></div>`;
       const nx = cabNext(AT, opt.list);
-      rw += `<div class="cab-acts">${nx ? `<button class="btn" id="cnx">Montage suivant : ${esc(CIRCUITS[nx].t)} ›</button>` : ''}<button class="btn ghost" id="cls">Retour à la liste</button></div>`;
+      rw += `<div class="cab-acts">${nx ? `<button class="btn" id="cnx">Montage suivant : ${esc(CIRCUITS[nx].t)} ›</button>` : ''}<button class="btn ghost" id="cls">${BO_EX ? 'Retour au chantier' : 'Retour à la liste'}</button></div>`;
     }
     sheet(
       `<h3>Essais de l'atelier : ${esc(C.t)}</h3>${rw}${

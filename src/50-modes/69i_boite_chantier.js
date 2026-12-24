@@ -111,7 +111,7 @@ function boEtape(c, J) {
         fin,
         {
           t: 'Câblage',
-          non: `Le montage « ${CIRCUITS[cid].t} » n’est pas encore conforme. Dans l’atelier, touche la coche en haut pour lancer les essais.`
+          non: `Le montage « ${CIRCUITS[cid].t} » n’est pas encore conforme. Dans l’atelier, touche Vérifier pour lancer les essais.`
         }
       );
     },
@@ -157,7 +157,7 @@ function boEtape(c, J) {
     });
     boPa(
       k === 'banc'
-        ? `<h2 class="bo-q">${esc(CIRCUITS[cid].t)}</h2><p class="bo-cons">${esc(CIRCUITS[cid].but)}</p><p class="bo-cons">Tire les fils de borne à borne, essaie, puis touche la <b>coche</b> en haut pour lancer les essais. Une fois conforme, reviens au chantier.</p><button class="btn y bo-go" id="bgo">Câbler</button>`
+        ? `<h2 class="bo-q">${esc(CIRCUITS[cid].t)}</h2><p class="bo-cons">${esc(CIRCUITS[cid].but)}</p><p class="bo-cons">Tire les fils de borne à borne, essaie, puis touche <b>Vérifier</b> pour lancer les essais. Une fois conforme, reviens au chantier.</p><button class="btn y bo-go" id="bgo">Câbler</button>`
         : `<h2 class="bo-q">${J.at === 'rj' ? 'Raccorde la prise en T568B' : 'Compose le tableau, puis fais-le valider'}</h2><p class="bo-cons">Quand c’est bon, reviens au chantier avec la flèche de retour.</p><button class="btn y bo-go" id="bgo">C’est parti</button>`
     );
     $('#bgo').onclick = lance;
