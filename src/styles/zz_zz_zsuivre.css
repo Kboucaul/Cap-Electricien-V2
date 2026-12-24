@@ -1,0 +1,142 @@
+/* Suivre le courant : un plan bleu, le courant en rouge, le retour en bleu clair */
+.su-hero {
+  --hc: #10284f;
+}
+.bo-sc:has(.su-s) {
+  background: #10284f;
+}
+.su-s {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.su-s .f,
+.su-s .rl,
+.su-s .rn,
+.su-s .a path {
+  fill: none;
+  stroke: #dfe9fb;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.su-s .a path[stroke-width='4'] {
+  stroke-width: 4;
+}
+.su-s .a path[stroke-width='2'] {
+  stroke-width: 2;
+}
+.su-s .rl {
+  stroke: #ff7a59;
+  stroke-width: 5;
+}
+.su-s .rn {
+  stroke: #5fb8ff;
+  stroke-width: 5;
+}
+.su-s .cr {
+  fill: #10284f;
+  stroke: #dfe9fb;
+  stroke-width: 3;
+}
+.su-s .br {
+  fill: #b98900;
+  stroke: #ffcf1a;
+  stroke-width: 3;
+}
+.su-s .pl {
+  fill: #dfe9fb;
+}
+.su-s .f.ph,
+.su-s .a.ph path {
+  stroke: #ff7a59;
+}
+.su-s .f.ph,
+.su-s .f.ne,
+.su-s .f.ou,
+.su-s .f.fx {
+  stroke-width: 5.5;
+}
+.su-s .a.ph .cr {
+  stroke: #ff7a59;
+}
+.su-s .f.ne,
+.su-s .a.ne path {
+  stroke: #5fb8ff;
+}
+.su-s .f.mk {
+  stroke: #ffcf1a;
+  stroke-width: 5.5;
+}
+.su-s .f.ou {
+  stroke: #ffcf1a;
+  stroke-dasharray: 3 9;
+}
+.su-s .f.fx {
+  stroke: #93a5c9;
+  stroke-dasharray: 1 8;
+}
+.su-s .cp {
+  stroke: #ffcf1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.su-s .hs path {
+  stroke: #ffcf1a;
+}
+.su-s .ec {
+  fill: none;
+  stroke: #fff6cf;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17;
+  animation: suEc 0.7s linear infinite;
+}
+@keyframes suEc {
+  to {
+    stroke-dashoffset: -17.1;
+  }
+}
+.su-s text {
+  font:
+    800 13.5px Nunito,
+    sans-serif;
+  fill: #fff;
+}
+.su-s text.p {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #b7c8ea;
+}
+.su-s text.m {
+  text-anchor: middle;
+  font-size: 16px;
+}
+.su-s text.v {
+  text-anchor: middle;
+  font-size: 13px;
+  fill: #14204a;
+}
+.su-s text.l {
+  font-size: 16px;
+  fill: #ff9a80;
+}
+.su-s text.n {
+  fill: #8bcbff;
+}
+.su-s .z {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+  pointer-events: stroke;
+}
+.su-s .z.r {
+  stroke: none;
+  fill: transparent;
+  pointer-events: fill;
+}
+@media (prefers-reduced-motion: reduce) {
+  .su-s .ec {
+    animation: none;
+  }
+}

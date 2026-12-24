@@ -79,8 +79,8 @@ function boObj() {
         s.hab.includes('b1v') ? 'fait' : 'au dépôt'
       ],
       [
-        'Une note de 4 sur 5, avec 6 avis',
-        Math.min(k(s.rep.n, 6), nt >= 4 ? 1 : nt / 4 - 0.01),
+        'Une note de 3,8 sur 5, avec 6 avis',
+        Math.min(k(s.rep.n, 6), nt >= 3.8 ? 1 : nt / 3.8 - 0.01),
         `${s.rep.n ? fr(rd(nt, 1)) : '–'}, ${s.rep.n} avis`
       ],
       ['Mettre 3 500 € de côté', k(s.perso, 3500), boE(s.perso)]
@@ -99,7 +99,7 @@ function boObj() {
         s.out.includes('ctrl') ? 'fait' : 'au dépôt'
       ],
       ['Obtenir l’habilitation BC', s.hab.includes('bc') ? 1 : 0, s.hab.includes('bc') ? 'fait' : 'au dépôt'],
-      ['Garder 4,2 sur 5', nt >= 4.2 ? 1 : nt / 4.2 - 0.01, fr(rd(nt, 1))],
+      ['Garder 4 sur 5', nt >= 4 ? 1 : nt / 4 - 0.01, fr(rd(nt, 1))],
       ['8 000 € sur le compte', k(s.eur, 8000), boE(s.eur)]
     ];
   if (s.ch === 2)
@@ -120,7 +120,7 @@ function boObj() {
       ],
       ['Facturer 120 000 € depuis tes débuts', k(s.caT || 0, 120000), boE(s.caT || 0)],
       ['Réussir un chantier de plus de 5 000 €', s.st.gros ? 1 : 0, s.st.gros ? 'fait' : 'pas encore'],
-      ['Garder 4,3 sur 5', nt >= 4.3 ? 1 : nt / 4.3 - 0.01, fr(rd(nt, 1))],
+      ['Garder 4,2 sur 5', nt >= 4.2 ? 1 : nt / 4.2 - 0.01, fr(rd(nt, 1))],
       ['25 000 € sur le compte', k(s.eur, 25000), boE(s.eur)]
     ];
   const ap = s.eq.find(e => e.id === s.lou);

@@ -89,6 +89,16 @@ const TOOLS = {
     k: 'va-et-vient télérupteur simple allumage montage platine',
     run: () => go(wireList)
   },
+  't-su': {
+    t: 'prat',
+    g: 'Câbler',
+    i: 'bolt',
+    n: 'Suivre le courant sur un schéma',
+    d: () =>
+      `${SU_N.length} schémas, trait par trait : va-et-vient, télérupteur, contacteur, moteur${Object.keys(S.su || {}).length ? ` · ${Object.keys(S.su).length} faits` : ''}`,
+    k: 'schéma développé lire trait par trait phase neutre auto-maintien verrouillage étoile triangle heures creuses panne',
+    run: () => go(() => suHome(home))
+  },
   't-pf': {
     t: 'prat',
     g: 'Câbler',
@@ -530,7 +540,7 @@ const PRAT = {
   protections: ['t-lab', 't-tab'],
   cables: ['t-pf', 't-gest', 't-2k'],
   eclairage: ['t-wire', 't-bac'],
-  schemas: ['t-pf', 't-wire'],
+  schemas: ['t-su', 't-pf', 't-wire'],
   logement: ['t-norme', 't-tab'],
   pieces: ['t-norme', 't-tab'],
   tableau: ['t-tab', 't-lab'],

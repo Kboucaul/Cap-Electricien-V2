@@ -473,8 +473,7 @@ function boPalier() {
         s.ch = 3;
         s.lou = lou.id;
         lou.x = lou.x || 0;
-        s.rep.n += 4;
-        s.rep.s += 19;
+        for (const n of [5, 4.7, 4.8, 4.5]) boAvis(n);
         for (let i = 0; i < 2; i++) boPlus();
         fxSound('win');
         save();

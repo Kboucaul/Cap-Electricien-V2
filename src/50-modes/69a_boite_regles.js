@@ -148,12 +148,14 @@ function boXp(o) {
 }
 const boNote = () => {
   const r = boS().rep;
-  return r.n ? r.s / r.n : 0;
+  return r.n ? r.s / (r.p || r.n) : 0;
 };
+/** Un avis de plus. Les plus récents comptent davantage : une mauvaise passe se rattrape. */
 function boAvis(n) {
   const r = boS().rep;
+  r.p = (r.p || r.n) * 0.93 + 1;
+  r.s = r.s * 0.93 + n;
   r.n++;
-  r.s += n;
 }
 
 // ---------- le temps ----------

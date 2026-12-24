@@ -47,8 +47,8 @@ function boArt(a, F = {}) {
  */
 function boQuest(J, Q, fin, o = {}) {
   const L = shuf(Q.r.map((t, i) => ({ t, i }))),
-    img = Q.a ? boSvg(boArt(Q.a, J.F), 360, 300, 'preserveAspectRatio="xMidYMin slice"') : '';
-  boCadre(J, { t: o.t || Q.t || 'Sur le chantier', sc: img, h: img ? 236 : 0 });
+    img = o.sc || (Q.a ? boSvg(boArt(Q.a, J.F), 360, 300, 'preserveAspectRatio="xMidYMin slice"') : '');
+  boCadre(J, { t: o.t || Q.t || 'Sur le chantier', sc: img, h: img ? o.h || 236 : 0 });
   if (!img) $('#bsc').remove();
   boPa(
     `${o.qui ? `<p class="bo-qui">${esc(o.qui)}</p>` : ''}<h2 class="bo-q">${boTx(Q.q)}</h2><div class="bo-r">${L.map((c, i) => `<button data-i="${i}">${boTx(c.t)}</button>`).join('')}</div><div id="bfb"></div>`
