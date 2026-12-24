@@ -704,6 +704,481 @@ function ecRepare(h, fini) {
   );
 }
 
+/** Des situations de chantier, sans répétition : [situation, bonne réponse, deux fausses, pourquoi]. */
+const EC_PIO = {};
+const ecSitu = (id, L, q) => (h, fini) => {
+  if (!(EC_PIO[id] || []).length) EC_PIO[id] = shuf(L.map((_, i) => i));
+  const [t, a, b, c, x] = L[EC_PIO[id].pop()];
+  ecChoix(
+    h,
+    {
+      v: `<p class="ec-si">${esc(t)}</p>`,
+      q,
+      D: [
+        [a, 1],
+        [b, 0],
+        [c, 0]
+      ],
+      x
+    },
+    fini
+  );
+};
+const EC_APP = [
+  [
+    'Avant de toucher les fils d’une boîte, tu veux prouver qu’il n’y a plus de tension.',
+    'Un VAT',
+    'Un multimètre',
+    'Un tournevis testeur',
+    'Le VAT se teste avant et après, et ne se trompe pas de position. Lui seul prouve une absence de tension.'
+  ],
+  [
+    'Tu veux savoir combien consomme un radiateur, sans couper le fil.',
+    'Une pince ampèremétrique',
+    'Un ohmmètre',
+    'Un VAT',
+    'La pince lit le champ autour d’un seul conducteur. Phase seule, jamais phase et neutre ensemble.'
+  ],
+  [
+    'Un circuit neuf est câblé. L’isolant a-t-il souffert pendant le tirage ?',
+    'Un mégohmmètre, sous 500 V',
+    'Un ohmmètre ordinaire',
+    'Une pince',
+    'Un ohmmètre travaille avec quelques volts : il ne voit pas un isolant abîmé. L’essai se fait sous 500 V, hors tension.'
+  ],
+  [
+    'Le différentiel de 30 mA coupe-t-il assez vite ?',
+    'Un contrôleur d’installation, en test différentiel',
+    'Le bouton T suffit',
+    'Un voltmètre',
+    'Le bouton T prouve que le mécanisme bouge. L’appareil, lui, mesure le courant et le temps de coupure.'
+  ],
+  [
+    'Le conducteur de terre va-t-il bien du tableau à la prise ?',
+    'Un ohmmètre, en continuité, hors tension',
+    'Une pince',
+    'Un mégohmmètre sous 500 V',
+    'On cherche une valeur proche de zéro : c’est un test de continuité.'
+  ],
+  [
+    'La prise de terre du jardin est-elle assez bonne ?',
+    'Un mesureur de terre, barrette ouverte',
+    'Un voltmètre entre terre et neutre',
+    'Un VAT',
+    'Il faut un appareil fait pour, et la barrette ouverte pour ne mesurer que ce piquet.'
+  ],
+  [
+    'Le disjoncteur saute le soir, quand tout tourne. Tu soupçonnes une surcharge.',
+    'Une pince, appareils en marche',
+    'Un mégohmmètre',
+    'Un testeur de continuité',
+    'On compare le courant réel au calibre. Au-dessus, c’est une surcharge.'
+  ],
+  [
+    'Le moteur triphasé tourne à l’envers après une réparation au tableau.',
+    'Un indicateur d’ordre des phases',
+    'Un ohmmètre',
+    'Une pince',
+    'Il affiche 1-2-3 ou 3-2-1. On échange deux phases, et on contrôle de nouveau.'
+  ],
+  [
+    'La résistance du chauffe-eau est-elle coupée ?',
+    'Un ohmmètre, circuit coupé',
+    'Un voltmètre aux bornes, circuit coupé',
+    'Une pince, circuit coupé',
+    '230² divisé par la puissance donne la valeur attendue. OL : elle est coupée.'
+  ],
+  [
+    'Il y a 230 V à la prise sans rien brancher, et l’appareil ne marche pas. Tu soupçonnes un mauvais contact.',
+    'Un voltmètre, avec l’appareil en marche',
+    'Un voltmètre, sans rien brancher',
+    'Un VAT',
+    'Un mauvais contact ne se voit qu’en charge : la tension s’effondre quand le courant passe.'
+  ],
+  [
+    'Une petite fuite fait tomber le différentiel une fois par semaine.',
+    'Une pince de fuite, autour de phase et neutre ensemble',
+    'Une pince ordinaire sur la phase',
+    'Un ohmmètre',
+    'Phase et neutre s’annulent. Ce qui reste, ce sont les milliampères qui partent à la terre.'
+  ],
+  [
+    'Un câble doit être quelque part derrière ce placo. Avant de percer ?',
+    'Un détecteur de câbles et de métaux',
+    'Un multimètre',
+    'Frapper le mur',
+    'Il ne remplace pas la règle des verticales, mais il évite de mauvaises surprises.'
+  ],
+  [
+    'La prise RJ45 fonctionne, mais le débit est bas.',
+    'Un testeur réseau',
+    'Un ohmmètre sur une seule paire',
+    'Un VAT',
+    'Il contrôle les huit fils, leur ordre et les paires. Une seule paire en défaut, et le débit tombe.'
+  ],
+  [
+    'Un disjoncteur te paraît très chaud, mais tu ne veux rien démonter tout de suite.',
+    'Une caméra thermique, tableau en charge',
+    'Le dos de la main sur la borne',
+    'Un ohmmètre',
+    'Elle montre la borne qui chauffe parmi les autres. On coupe ensuite pour resserrer.'
+  ]
+];
+const EC_NEU = [
+  [
+    'Dans toute la maison, certaines lampes brillent trop fort, d’autres faiblissent. L’installation est en triphasé.',
+    'Le neutre général est coupé ou desserré',
+    'Une phase est coupée',
+    'Les ampoules sont usées',
+    'Sans neutre, chaque phase n’a plus ses 230 V : l’une monte, l’autre descend. Urgent : on coupe au disjoncteur général.'
+  ],
+  [
+    'Entre phase et neutre : 0 V. Entre phase et terre : 230 V.',
+    'Le neutre est coupé avant cette prise',
+    'La phase est coupée',
+    'La terre est mauvaise',
+    'La phase est bien là, puisque la terre la voit. C’est le retour qui manque.'
+  ],
+  [
+    'Interrupteur fermé, lampe éteinte. 230 V entre le fil bleu de la douille et la terre.',
+    'Le neutre est coupé, la phase passe à travers la lampe',
+    'C’est normal',
+    'Le fil bleu est une terre',
+    'Un neutre relié est à presque 0 V de la terre. Ici il est en l’air, et la phase le rejoint à travers l’ampoule. Ce fil bleu est dangereux.'
+  ],
+  [
+    'Deux différentiels tombent ensemble quand tu allumes le couloir.',
+    'Le neutre du couloir est repris sous l’autre rangée',
+    'Les deux différentiels sont morts',
+    'Une surcharge',
+    'Le courant part par une rangée et revient par l’autre. Chacune voit une différence.'
+  ],
+  [
+    'Une lampe avec son interrupteur sur le neutre. Lampe éteinte, que trouve-t-on dans la douille ?',
+    '230 V par rapport à la terre',
+    '0 V partout',
+    '12 V',
+    'La phase arrive toujours. On coupe la phase, jamais le neutre seul.'
+  ],
+  [
+    'On remplace un disjoncteur unipolaire. Le client demande pourquoi le neuf coupe deux fils.',
+    'Pour isoler aussi le neutre',
+    'Pour consommer moins',
+    'Pour aller plus vite',
+    'En coupant phase et neutre, on peut travailler sans surprise venue d’un autre circuit.'
+  ],
+  [
+    'En ouvrant un neutre dans une vieille boîte, tu vois une petite étincelle. Le circuit est pourtant coupé.',
+    'Ce neutre sert aussi à un autre circuit',
+    'Le disjoncteur est lent',
+    'C’est de l’électricité statique',
+    'Neutre commun à deux circuits : le courant de l’autre y passe. On referme, on coupe tout, et on sépare les neutres.'
+  ],
+  [
+    'Entre neutre et terre, tu lis 2 V quand le four chauffe, 0 V sinon.',
+    'Normal : c’est la chute de tension du neutre',
+    'Le neutre est coupé',
+    'La terre est à refaire',
+    'Un fil qui porte 15 A perd un peu de tension. Quelques volts en charge, c’est attendu.'
+  ],
+  [
+    'Au tableau, un fil bleu est raccordé sur la sortie phase d’un disjoncteur.',
+    'À reprendre : le bleu est réservé au neutre',
+    'C’est une question de goût',
+    'Il suffit de mettre du ruban noir',
+    'Quand un neutre existe, le bleu lui est réservé. Le suivant qui ouvrira la boîte y croira.'
+  ],
+  [
+    'Un différentiel neuf tombe dès qu’on branche un appareil, n’importe lequel, même neuf.',
+    'Le neutre et la terre se touchent quelque part en aval',
+    'Tous les appareils sont en défaut',
+    'Le différentiel est trop puissant',
+    'Une partie du courant de retour prend la terre. Sans appareil, pas de courant, donc rien ne se voit.'
+  ]
+];
+const EC_MOT = [
+  [
+    'Il ronfle fort et ne démarre pas.',
+    'Couper tout de suite, et contrôler les trois phases',
+    'Le lancer à la main',
+    'Régler le relais plus haut',
+    'Il manque sans doute une phase, ou la machine est bloquée. En quelques minutes, il grille.'
+  ],
+  [
+    'Le relais thermique déclenche après dix minutes de travail.',
+    'Mesurer le courant à la pince et le comparer à la plaque',
+    'Augmenter le réglage',
+    'Remplacer le contacteur',
+    'Si le courant dépasse la plaque, la machine force. S’il est normal, le relais est mal réglé ou fatigué.'
+  ],
+  [
+    'Le contacteur colle, mais le moteur ne tourne pas.',
+    'Mesurer la tension à la sortie du contacteur, puis du relais',
+    'Changer la bobine',
+    'Changer le bouton marche',
+    'Il colle : la commande est bonne. On cherche dans la puissance : fusible, contact, relais, câble.'
+  ],
+  [
+    'On appuie sur marche, rien ne colle, aucun bruit.',
+    'Suivre la tension dans la commande, contact après contact',
+    'Changer le moteur',
+    'Inverser deux phases',
+    'Le contacteur ne reçoit rien. Fusible de commande, arrêt d’urgence, 95-96, S0, S1 : un de ces contacts est ouvert.'
+  ],
+  [
+    'La machine tourne tant qu’on appuie, et s’arrête quand on relâche.',
+    'Le contact d’auto-maintien 13-14 ou son fil',
+    'Le bouton arrêt',
+    'Le relais thermique',
+    'La bobine marche, l’arrêt aussi. Il ne manque que le chemin parallèle au bouton.'
+  ],
+  [
+    'Le contacteur bourdonne et vibre.',
+    'Saleté sur l’armature, ou tension de bobine trop basse',
+    'Moteur trop puissant',
+    'Phases dans le désordre',
+    'Il ne se ferme pas complètement. Il chauffe, et ses contacts s’abîment.'
+  ],
+  [
+    'Il tourne à l’envers après le changement du câble.',
+    'Échanger deux phases',
+    'Échanger les trois',
+    'Passer en triangle',
+    'Deux phases échangées inversent le champ. En décaler trois ne change rien.'
+  ],
+  [
+    'Mégohmmètre entre U1 et la carcasse : 0,02 MΩ.',
+    'Isolement détruit : moteur à remplacer ou à rebobiner',
+    'Valeur normale',
+    'Il faut resserrer les barrettes',
+    'Il faut au moins 0,5 MΩ sous 500 V, et un moteur sain en donne beaucoup plus.'
+  ],
+  [
+    'Entre U1 et U2 : 8 Ω. V1 et V2 : 8 Ω. W1 et W2 : OL.',
+    'Un enroulement est coupé',
+    'Tout va bien',
+    'Le couplage est mauvais',
+    'Les trois enroulements doivent être identiques. Celui-ci ne conduit plus.'
+  ],
+  [
+    'Plaque : 230/400 V, 6,1/3,5 A. Couplé en étoile sur 400 V. Quel réglage pour le relais ?',
+    '3,5 A',
+    '6,1 A',
+    '9,6 A',
+    'En 400 V, on prend le courant qui va avec 400 V.'
+  ],
+  [
+    'Après une coupure de courant, la machine est repartie toute seule.',
+    'Danger : la commande doit être à auto-maintien',
+    'C’est pratique',
+    'Le relais thermique est en cause',
+    'Un interrupteur maintenu relance la machine. Avec un auto-maintien, il faut un nouvel appui sur marche.'
+  ],
+  [
+    'Un fusible aM a fondu sur une phase. Que fais-tu ?',
+    'Chercher la cause, puis changer les trois',
+    'Remplacer celui-là par un plus gros',
+    'Mettre du fil de cuivre',
+    'Les deux autres ont souffert aussi. Et un court-circuit ne disparaît pas tout seul.'
+  ]
+];
+const EC_CHA = [
+  [
+    'Pas d’eau chaude. Le disjoncteur du ballon est levé, le contacteur ne colle pas la nuit.',
+    'Chercher dans la commande : 2 A, contact du compteur, bobine',
+    'Changer la résistance',
+    'Vider le ballon',
+    'S’il ne colle pas, la puissance n’y est pour rien.'
+  ],
+  [
+    'En marche forcée, l’eau chauffe très bien.',
+    'Résistance et thermostat sont bons, la commande est en cause',
+    'La résistance est morte',
+    'Le ballon est entartré',
+    'La marche forcée ferme les contacts à la main : tout ce qui est après fonctionne.'
+  ],
+  [
+    'L’eau est tiède et il n’y en a plus après deux douches.',
+    'Résistance entartrée, ou thermostat réglé trop bas',
+    'Fuite à la terre',
+    'Neutre coupé',
+    'Le calcaire isole la résistance. Elle chauffe, mais l’eau en profite mal.'
+  ],
+  [
+    'Le différentiel saute quand le ballon se met à chauffer.',
+    'Isolement de la résistance percé',
+    'Surcharge du circuit',
+    'Thermostat trop chaud',
+    'L’eau touche le fil chauffant. On le prouve au mégohmmètre, résistance débranchée.'
+  ],
+  [
+    'Le bouton de sécurité du thermostat est sorti.',
+    'L’eau a trop chauffé : trouver pourquoi avant de réarmer',
+    'Le réarmer et partir',
+    'Le ponter',
+    'La sécurité a coupé. Thermostat bloqué fermé ou entartrage : si on réarme sans chercher, ça recommence.'
+  ],
+  [
+    'Ballon de 2 200 W. Tu lis 24 Ω à la résistance.',
+    'Elle est bonne',
+    'Elle est coupée',
+    'Elle est en court-circuit',
+    '230² ÷ 2 200 = 24 Ω.'
+  ],
+  [
+    'Tu as remplacé la résistance. Quand remettre le courant ?',
+    'Quand l’eau coule sans air à un robinet chaud',
+    'Tout de suite',
+    'Au bout de cinq minutes',
+    'Le ballon doit être plein. À sec, une résistance neuve grille en quelques secondes.'
+  ],
+  [
+    'Deux foyers sur quatre sont froids sur la plaque.',
+    'Un fil d’alimentation ou un pont du bornier est desserré',
+    'Le disjoncteur est trop gros',
+    'Le différentiel est du mauvais type',
+    'Beaucoup de plaques séparent leurs foyers en deux groupes. Un groupe sans alimentation : on regarde le bornier.'
+  ],
+  [
+    'Le bornier de la plaque est brun et sent le plastique.',
+    'Connexion desserrée : refaire à neuf, au bon couple',
+    'Nettoyer et remettre en service',
+    'Augmenter le disjoncteur',
+    'Un mauvais contact sous 30 A chauffe énormément. Les pièces brûlées ne se réutilisent pas.'
+  ],
+  [
+    'Le 32 A de la plaque tombe après vingt minutes, tous feux au maximum. À la pince : 31 A.',
+    'Sous le calibre : disjoncteur fatigué, ou borne qui chauffe',
+    'C’est un court-circuit',
+    'La plaque fuit à la terre',
+    'Le courant est normal. On vérifie le serrage, puis on remplace le disjoncteur.'
+  ],
+  [
+    'Le contacteur jour-nuit est resté sur I. Le client se plaint de quoi ?',
+    'D’une facture plus lourde',
+    'De l’eau froide',
+    'D’un disjoncteur qui saute',
+    'En position I, le ballon chauffe jour et nuit. On le remet sur Auto.'
+  ],
+  [
+    'Le four fait tomber le différentiel, mais seulement après dix minutes.',
+    'Une résistance du four fuit une fois chaude',
+    'Le disjoncteur est trop faible',
+    'Le neutre est coupé',
+    'L’isolant laisse passer quand il chauffe. On mesure l’isolement juste après l’arrêt.'
+  ]
+];
+const EC_CLI = [
+  [
+    '« C’est grave ? » demande la cliente. Une borne avait brûlé derrière une prise.',
+    '« La borne était desserrée, elle chauffait. Je l’ai refaite, et j’ai vérifié les autres du circuit. »',
+    '« Un arc série sur conducteur mal serti. »',
+    '« Non, rien du tout. »',
+    'Des mots simples, ce qui s’est passé, ce que tu as fait.'
+  ],
+  [
+    'Tu n’as pas trouvé la panne, elle est revenue toute seule.',
+    '« Je n’ai pas reproduit le défaut. Notez l’heure et ce qui tourne quand ça recommence. »',
+    '« C’est réparé. »',
+    '« Vous avez dû vous tromper. »',
+    'On ne dit jamais réparé sans preuve. Et le client devient tes yeux.'
+  ],
+  [
+    'Le client veut remettre un 32 A sur ses prises « pour que ça tienne ».',
+    '« Le fil du mur chaufferait avant que ça coupe. On va plutôt créer un deuxième circuit. »',
+    '« D’accord, c’est vous qui voyez. »',
+    '« C’est interdit, point. »',
+    'On refuse, on explique le danger, on propose une solution.'
+  ],
+  [
+    'Quelle ligne écris-tu dans le compte rendu ?',
+    '« Isolement mesuré : 0,08 MΩ avant, 210 MΩ après remplacement du câble. »',
+    '« Problème réglé. »',
+    '« Câble pas terrible, changé. »',
+    'Une valeur avant, une valeur après : la preuve de ton travail.'
+  ],
+  [
+    'Tu découvres une prise sans terre dans la cuisine, sans rapport avec la panne.',
+    'Le signaler par écrit, avec un devis',
+    'Ne rien dire, ce n’est pas la demande',
+    'La débrancher sans prévenir',
+    'Tu as un devoir de conseil. Par écrit, il te protège aussi.'
+  ],
+  [
+    'La cliente touche le frigo et sent un picotement. Elle est au téléphone.',
+    '« Ne touchez plus à rien, coupez le disjoncteur général, j’arrive. »',
+    '« Débranchez-le vous-même. »',
+    '« Mettez des chaussures. »',
+    'On met d’abord la personne à l’abri. Le diagnostic vient après.'
+  ],
+  [
+    'Le client te demande de « juste remettre en route », sans payer la recherche.',
+    '« Si je relance sans chercher, ça peut brûler cette nuit. Voici ce que je propose. »',
+    '« D’accord. »',
+    '« Au revoir. »',
+    'Remettre sous tension un défaut connu, c’est ta responsabilité.'
+  ],
+  [
+    'Fin d’intervention. Que montres-tu au client ?',
+    'Le bouton T du différentiel, et comment l’essayer',
+    'Comment démonter une prise',
+    'Rien, il n’y connaît rien',
+    'Un essai régulier du bouton T : un geste simple, qui sauve.'
+  ],
+  [
+    'Il te demande combien va coûter le dépannage, avant que tu viennes.',
+    '« Le déplacement et le diagnostic coûtent tant. Ensuite, un devis avant de réparer. »',
+    '« On verra sur place. »',
+    '« Pas cher. »',
+    'Le prix du déplacement et du diagnostic s’annonce avant. Le devis est dû en dépannage.'
+  ],
+  [
+    'Le client a « un peu regardé » avant toi. Comment lui demander ?',
+    '« Montrez-moi ce que vous avez touché, ça va nous faire gagner du temps. »',
+    '« Qui a fait n’importe quoi ? »',
+    'Ne pas demander',
+    'Sans reproche, il dira tout. Et c’est souvent là que se cache la panne.'
+  ]
+];
+/** Chasser une fuite : on ouvre la ligne boîte après boîte, et le mégohmmètre dit de quel côté elle se trouve. */
+function ecFuite(h, fini) {
+  const N = 8,
+    k = ri(1, N),
+    bon = pick([180, 240, 320, 410]),
+    mau = pick(['0,03', '0,08', '0,12']);
+  let a = 1,
+    b = N,
+    n = 0;
+  const ideal = 3,
+    dess = msg => {
+      h.innerHTML = `<h3 class="ec-q">Le circuit fuit : ${mau} MΩ. Huit tronçons, un seul est abîmé.</h3>
+ <p class="muted">Circuit consigné, appareils débranchés. Touche une boîte : tu sépares la ligne en deux et tu mesures côté tableau.</p>
+ <div class="ec-tr">${Array.from({ length: N }, (_, i) => `<span class="${i + 1 < a || i + 1 > b ? 'ok' : ''}"><i></i>${i + 1}</span>${i < N - 1 ? `<button data-b="${i + 1}" aria-label="Boîte entre les tronçons ${i + 1} et ${i + 2}"${i + 1 < a || i + 1 >= b ? ' disabled' : ''}></button>` : ''}`).join('')}</div>
+ ${msg || ''}<p class="ec-tx">${n} mesure${n > 1 ? 's' : ''}. ${b - a + 1 > 1 ? `Encore ${b - a + 1} tronçons suspects.` : ''}</p>`;
+      h.querySelectorAll('[data-b]').forEach(
+        z =>
+          (z.onclick = () => {
+            const m = +z.dataset.b,
+              ici = k <= m;
+            n++;
+            fxSound('tick');
+            if (ici) b = m;
+            else a = m + 1;
+            const t = `<div class="ec-lcd"><small>Tronçons 1 à ${m}, 500 V</small><div><b>${ici ? mau : bon}</b><i>MΩ</i></div></div>`;
+            dess(t);
+            if (a === b)
+              fini(
+                n <= ideal,
+                n <= ideal
+                  ? `Tronçon ${k}, en ${n} mesure${n > 1 ? 's' : ''}. En coupant par la moitié, huit tronçons se règlent en trois mesures.`
+                  : `Tronçon ${k}, mais en ${n} mesures. En coupant chaque fois au milieu, trois suffisent.`
+              );
+          })
+      );
+    };
+  dess();
+}
+
 // ---------- les leçons ----------
 const ecMot = L =>
   `<div class="ec-mo">${L.map(([i, c, t, x]) => `<div style="--q:${c}"><i>${ic(i)}</i><span><b>${t}</b><small>${x}</small></span></div>`).join('')}</div>`;
@@ -905,6 +1380,126 @@ const ECOLE = [
       ]
     ],
     ex: ecRepare
+  },
+  {
+    id: 'appareil',
+    n: 'Quel appareil sortir ?',
+    d: 'chaque question a son instrument',
+    i: 'meter',
+    an: ['mesurer', 'vat', 'isolement'],
+    cours: [
+      [
+        'Une question, un appareil',
+        () =>
+          ecMot([
+            ['shield', '#c2352b', 'Y a-t-il du danger ?', 'le VAT, testé avant et après'],
+            ['bolt', '#0f6ea8', 'Combien ça tire ?', 'la pince, autour d’un seul fil'],
+            ['meter', '#b87400', 'Est-ce que ça passe ?', 'l’ohmmètre, hors tension'],
+            ['lock', '#7a3fb0', 'L’isolant est-il sain ?', 'le mégohmmètre, sous 500 V']
+          ]),
+        'Avant de sortir un appareil, dis la question à voix haute. L’appareil vient tout seul.'
+      ]
+    ],
+    ex: ecSitu('app', EC_APP, 'Que sors-tu de la caisse ?')
+  },
+  {
+    id: 'fuite',
+    n: 'Chasser une fuite',
+    d: 'trois mesures au mégohmmètre, huit tronçons',
+    i: 'drop',
+    an: ['isolement', 'fuite', 'moitie'],
+    cours: [
+      [
+        'On ouvre, on mesure d’un côté',
+        () =>
+          ecMot([
+            ['lock', '#c2352b', 'Consigne et débranche', 'aucun appareil sur la ligne'],
+            ['scis', '#0f6ea8', 'Ouvre une boîte au milieu', 'la ligne est coupée en deux'],
+            ['meter', '#2f7d46', 'Mesure côté tableau', 'bon ? la fuite est de l’autre côté']
+          ]),
+        'Comme pour une coupure, on élimine la moitié à chaque fois. Seul l’appareil change : 0,5 MΩ au moins, sous 500 V.'
+      ]
+    ],
+    ex: ecFuite
+  },
+  {
+    id: 'neutre',
+    n: 'Les tours du neutre',
+    d: 'coupé, partagé, inversé : il trompe tout le monde',
+    i: 'zin',
+    an: ['neutre', 'neutrecoupe', 'deuxdiff'],
+    cours: [
+      [
+        'Un neutre n’est inoffensif que s’il est relié',
+        () =>
+          ecMot([
+            ['okc', '#2f7d46', 'Neutre relié', 'presque 0 V avec la terre'],
+            ['bolt', '#c2352b', 'Neutre coupé', 'la phase revient à travers l’appareil'],
+            ['shield', '#b87400', 'Neutre partagé', 'les différentiels tombent sans fuite']
+          ]),
+        'C’est le fil le plus sous-estimé. On le mesure, on le coupe avec la phase, et on ne le mélange jamais.'
+      ]
+    ],
+    ex: ecSitu('neu', EC_NEU, 'Ta conclusion ?')
+  },
+  {
+    id: 'moteur',
+    n: 'Le moteur qui refuse',
+    d: 'commande ou puissance ?',
+    i: 'motor',
+    an: ['contacteur', 'thermique', 'etoiletri'],
+    cours: [
+      [
+        'Le contacteur te répond',
+        () =>
+          ecMot([
+            ['okc', '#2f7d46', 'Il colle', 'la commande est bonne, cherche la puissance'],
+            ['x', '#c2352b', 'Il ne colle pas', 'cherche la commande, contact après contact']
+          ]),
+        'Une seule question coupe le problème en deux. Écoute le « clac » avant de sortir le multimètre.'
+      ]
+    ],
+    ex: ecSitu('mot', EC_MOT, 'Que fais-tu, ou que conclus-tu ?')
+  },
+  {
+    id: 'chaud',
+    n: 'Eau chaude et cuisson',
+    d: 'les gros appareils et leurs pannes préférées',
+    i: 'flame',
+    an: ['ballon', 'journuit', 'plaque'],
+    cours: [
+      [
+        'Le ballon en trois étages',
+        () =>
+          ecMot([
+            ['clock', '#0f6ea8', 'La commande', 'compteur, disjoncteur 2 A, bobine'],
+            ['bolt', '#b87400', 'La puissance', 'disjoncteur 20 A, contacts'],
+            ['flame', '#c2352b', 'Le ballon', 'thermostat, sécurité, résistance']
+          ]),
+        'La marche forcée est ton meilleur outil : si l’eau chauffe, les deux derniers étages sont bons.'
+      ]
+    ],
+    ex: ecSitu('cha', EC_CHA, 'Ton diagnostic ?')
+  },
+  {
+    id: 'client',
+    n: 'Expliquer au client',
+    d: 'des mots simples, des preuves, un écrit',
+    i: 'user',
+    an: ['sixetapes'],
+    cours: [
+      [
+        'Trois phrases suffisent',
+        () =>
+          ecMot([
+            ['search', '#0f6ea8', 'Ce que j’ai trouvé', 'une borne desserrée, brûlée'],
+            ['wrench', '#2f7d46', 'Ce que j’ai fait', 'refaite, et mesurée'],
+            ['eye', '#b87400', 'Ce qu’il faut surveiller', 'ou prévoir, avec un devis']
+          ]),
+        'Un client qui a compris rappelle le même électricien. Et une mesure écrite vaut mieux qu’une promesse.'
+      ]
+    ],
+    ex: ecSitu('cli', EC_CLI, 'Que dis-tu, ou que fais-tu ?')
   }
 ];
 const ecS = () => S.ecole || (S.ecole = {});

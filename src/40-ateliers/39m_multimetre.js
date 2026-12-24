@@ -499,6 +499,330 @@ const MM_M = [
             : `${F[k]}1 et ${F[k]}2 : OL. Les deux autres font ${fr(R)} Ω. Le moteur ne tournera pas correctement.`
       };
     }
+  },
+  {
+    n: 'Trois fils sans couleur',
+    dit: 'Une vieille installation, trois fils noirs. Lequel est la phase ?',
+    ind: 'Mesure les trois couples, en alternatif. La phase est le fil commun aux deux mesures à 230 V.',
+    i() {
+      const [l, n, t] = shuf(['1', '2', '3']);
+      return {
+        E: () => [mmSrc('b' + l, 'b' + n, 231), { a: 'b' + n, b: 'b' + t, r: 24 }],
+        pts: { b1: [96, 128, '1'], b2: [180, 128, '2'], b3: [264, 128, '3'] },
+        svg: () =>
+          `${[96, 180, 264].map(x => `<path d="M${x} 236V150" stroke="#2a2f42" stroke-width="12"/><rect x="${x - 32}" y="66" width="64" height="106" rx="9" fill="#f3f6fc" stroke="#8d97a8" stroke-width="3"/>${mmVis(x, 128)}`).join('')}`,
+        min: 3,
+        cle: (p, l2, m) => m.mode === 'V~' && p.r && p.n && [p.r, p.n].sort().join(''),
+        q: 'La phase est le fil…',
+        D: ['1', '2', '3'].map(z => [z, z === l]),
+        ordre: 1,
+        x: `Le fil ${l} : 230 V avec chacun des deux autres. Entre le neutre et la terre, presque 0. Pour distinguer ces deux-là, il faut encore remonter jusqu’au tableau.`
+      };
+    }
+  },
+  {
+    n: 'Phase ou neutre coupé ?',
+    dit: 'Cette prise est morte, mais le disjoncteur est levé. Quel fil manque ?',
+    ind: 'La broche de terre sert de témoin : phase et neutre, puis phase et terre.',
+    i() {
+      const b = ri(0, 1),
+        U = ri(228, 235);
+      return {
+        E: () =>
+          b
+            ? [
+                { a: 'G', b: 'T', v: U, r: 24 },
+                { a: 'N', b: 'T', r: 24 },
+                { a: 'G', b: 'L', r: 9e7 }
+              ]
+            : [mmSrc('L', 'T', U), { a: 'N', b: 'T', r: 2e8 }, { a: 'L', b: 'N', r: 4e8 }],
+        pts: { N: [152, 124, 'N'], L: [204, 124, 'L'], T: [178, 84, 'terre'] },
+        svg: () => mmPrise(178, 120),
+        min: 2,
+        cle: (p, l, m) => m.mode === 'V~' && (p.is('L', 'N') ? 'ln' : p.is('L', 'T') ? 'lt' : ''),
+        q: 'Quel fil est coupé en amont ?',
+        D: [
+          ['La phase', b],
+          ['Le neutre', !b]
+        ],
+        ordre: 1,
+        x: b
+          ? 'Une vingtaine de volts, c’est une tension fantôme : un fil en l’air à côté d’un autre. La phase n’arrive plus. On remonte vers la prise précédente.'
+          : 'Presque rien entre phase et neutre, 230 V entre phase et terre : la phase est là, le neutre manque. La prise est morte, et pourtant dangereuse.'
+      };
+    }
+  },
+  {
+    n: 'La rallonge qui faiblit',
+    dit: 'Au bout de la rallonge, le chauffage de chantier tire 12 A. Mesure la tension à vide, puis en charge.',
+    ind: 'Une pointe dans chaque trou. Lis d’abord sans l’appareil, puis allume-le.',
+    i() {
+      const b = ri(0, 1),
+        L = b ? 20 : 50,
+        S2 = b ? 2.5 : 1.5,
+        Rl = (2 * 0.0225 * L) / S2,
+        U = 232;
+      return {
+        sw: { c: 0 },
+        E: s => [mmSrc('A', 'N', U), { a: 'A', b: 'L', r: Rl }, ...(s.c ? [{ a: 'L', b: 'N', r: 19 }] : [])],
+        pts: { N: [196, 128, ''], L: [240, 128, ''] },
+        svg: s =>
+          `<path d="M20 200C60 90 100 220 150 128" fill="none" stroke="#e8590c" stroke-width="9" stroke-linecap="round"/><text x="20" y="40" class="g">${L} m en ${fr(S2)} mm²</text>${mmPrise(218, 126, 0.86)}<g data-sw="c" role="button" tabindex="0" aria-label="Allumer le chauffage"><rect x="292" y="60" width="58" height="116" rx="9" fill="${s.c ? '#c2352b' : '#39435f'}"/><path d="M304 84h34M304 104h34M304 124h34" stroke="${s.c ? '#ffcf1a' : '#8d97a8'}" stroke-width="6" stroke-linecap="round"/><text x="321" y="164" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${s.c ? 'ON' : 'OFF'}</text></g>`,
+        min: 2,
+        cle: (p, l, m, s) => p.is('L', 'N') && m.mode === 'V~' && 'c' + s.c,
+        q: 'Cette rallonge convient-elle ?',
+        D: [
+          ['Oui, la chute est faible', b],
+          ['Non, elle est trop longue ou trop fine', !b]
+        ],
+        ordre: 1,
+        x: b
+          ? 'Quelques volts perdus en charge, moins de 5 % : c’est bon.'
+          : 'À vide, tout semble normal. En charge, plus de 15 V disparaissent dans le câble, plus de 5 %. Un appareil faiblit, et la rallonge chauffe. Une tension se juge toujours en charge.'
+      };
+    }
+  },
+  {
+    n: 'La bobine du contacteur',
+    dit: 'Le contacteur du ballon ne colle plus. Est-ce sa bobine ?',
+    ind: 'Coupe la commande, puis mesure en ohms entre A1 et A2.',
+    i() {
+      const b = ri(0, 1),
+        R = pick([1350, 1800, 2400]);
+      return {
+        sw: { q: 1 },
+        E: s => [
+          mmSrc('L', 'N', 230),
+          ...(s.q
+            ? [
+                { a: 'L', b: 'A1', r: 0.05 },
+                { a: 'N', b: 'A2', r: 0.05 }
+              ]
+            : []),
+          ...(b
+            ? [{ a: 'A1', b: 'A2', r: R }]
+            : [
+                { a: 'A1', b: 'x', r: 1 },
+                { a: 'A2', b: 'y', r: 1 }
+              ])
+        ],
+        pts: { A1: [208, 66, 'A1'], A2: [208, 186, 'A2'] },
+        svg: s =>
+          `${mmFil('M80 82H130V66H208', '#d8402f')}${mmFil('M80 104H118V186H208', '#2f8fdc')}<rect x="172" y="34" width="150" height="184" rx="12" fill="#f3f6fc" stroke="#8d97a8" stroke-width="3"/><rect x="232" y="96" width="66" height="60" rx="7" fill="#2a2f42"/><text x="265" y="132" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">25 A</text>${mmVis(208, 66)}${mmVis(208, 186)}${mmDisj(52, 92, s.q)}`,
+        pret: (p, l, m, s) => p.is('A1', 'A2') && (m.mode === 'ohm' || m.mode === 'bip') && !s.q,
+        q: 'Cette bobine ?',
+        D: [
+          ['Elle est bonne', b],
+          ['Elle est coupée', !b]
+        ],
+        x: b
+          ? 'Elle conduit : une bobine de ce genre fait quelques centaines d’ohms à quelques kilo-ohms. S’il ne colle pas, c’est la commande qui n’arrive pas : disjoncteur 2 A, contact du compteur.'
+          : 'OL : son fil est coupé. Contacteur à remplacer.'
+      };
+    }
+  },
+  {
+    n: 'Le contact qui colle',
+    dit: 'Le ballon chauffe toute la journée. Contrôle le contact 1-2 du contacteur, bobine sans tension.',
+    ind: 'Disjoncteur coupé. Au repos, ce contact doit être ouvert.',
+    i() {
+      const b = ri(0, 1);
+      return {
+        sw: { q: 1 },
+        E: s => [
+          mmSrc('L', 'N', 230),
+          { a: 'N', b: 'c', r: 1 },
+          ...(s.q ? [{ a: 'L', b: 'P1', r: 0.05 }] : []),
+          ...(b ? [{ a: 'P1', b: 'P2', r: 0.3 }] : []),
+          { a: 'P2', b: 'd', r: 24 },
+          ...(s.q ? [{ a: 'd', b: 'N', r: 0.05 }] : [])
+        ],
+        pts: { P1: [208, 66, '1'], P2: [208, 186, '2'] },
+        svg: s =>
+          `${mmFil('M80 92H130V66H208', '#d8402f')}<rect x="172" y="34" width="150" height="184" rx="12" fill="#f3f6fc" stroke="#8d97a8" stroke-width="3"/><path d="M208 84V104M208 168V148L190 112" stroke="#14204a" stroke-width="4" fill="none" stroke-linecap="round"/><text x="236" y="118" class="g">bobine</text><text x="236" y="142" class="g">au repos</text>${mmVis(208, 66)}${mmVis(208, 186)}${mmDisj(52, 92, s.q)}`,
+        pret: (p, l, m, s) => p.is('P1', 'P2') && (m.mode === 'ohm' || m.mode === 'bip') && !s.q,
+        q: 'Ce contact ?',
+        D: [
+          ['Il est soudé : contacteur à changer', b],
+          ['Il est ouvert, c’est normal', !b]
+        ],
+        x: b
+          ? 'Il passe alors que la bobine est au repos : ses pastilles se sont soudées. Le ballon chauffe jour et nuit.'
+          : 'OL au repos : il est sain. On cherche ailleurs : contacteur resté sur I, ou contact du compteur toujours fermé.'
+      };
+    }
+  },
+  {
+    n: 'Le court-circuit dans le câble',
+    dit: 'Câble débranché des deux côtés. Deux de ses fils se touchent. Lesquels ?',
+    ind: 'Mesure les trois couples. Un seul doit sonner.',
+    i() {
+      const P = [
+          ['L', 'N'],
+          ['L', 'T'],
+          ['N', 'T']
+        ],
+        k = ri(0, 2);
+      return {
+        E: () => P.map(([a, b], i) => (i === k ? { a, b, r: 0.4 } : { a, b: b + 'z' + i, r: 1 })),
+        pts: { L: [286, 74, ''], N: [286, 122, ''], T: [286, 170, ''] },
+        svg: () =>
+          `<rect x="10" y="94" width="150" height="56" rx="14" fill="#8b95a9"/>${[
+            ['#8a4f2a', 74],
+            ['#2f8fdc', 122],
+            ['#58b947', 170]
+          ]
+            .map(
+              ([c, y]) =>
+                mmFil(`M156 122C200 122 200 ${y} 262 ${y}`, c) +
+                `<path d="M262 ${y}h24" stroke="#c98f12" stroke-width="6"/>`
+            )
+            .join('')}`,
+        min: 3,
+        cle: (p, l, m) => (m.mode === 'ohm' || m.mode === 'bip') && p.r && p.n && [p.r, p.n].sort().join(''),
+        q: 'Quels fils se touchent ?',
+        D: [
+          ['Phase et neutre', k === 0],
+          ['Phase et terre', k === 1],
+          ['Neutre et terre', k === 2]
+        ],
+        ordre: 1,
+        x: [
+          'Phase et neutre : à la remise du courant, le disjoncteur coupe aussitôt.',
+          'Phase et terre : le différentiel et le disjoncteur réagissent tout de suite.',
+          'Neutre et terre : le disjoncteur ne voit rien, mais le différentiel saute dès qu’un appareil marche sur sa rangée.'
+        ][k]
+      };
+    }
+  },
+  {
+    n: 'L’interrupteur mal placé',
+    dit: 'Lampe éteinte, ampoule retirée. Mesure entre le plot central de la douille et la terre.',
+    ind: 'En alternatif, interrupteur ouvert, puis fermé.',
+    i() {
+      const b = ri(0, 1);
+      return {
+        sw: { k: 0 },
+        E: s => [
+          mmSrc('L', 'G', 231),
+          { a: 'G', b: 'T', r: 24 },
+          ...(b
+            ? [
+                { a: 'L', b: 'P', r: 0.1 },
+                ...(s.k ? [{ a: 'G', b: 'C', r: 0.1 }] : [{ a: 'C', b: 'G', r: 5e8 }])
+              ]
+            : [
+                { a: 'C', b: 'G', r: 0.1 },
+                ...(s.k ? [{ a: 'L', b: 'P', r: 0.1 }] : [{ a: 'P', b: 'G', r: 1e6 }])
+              ])
+        ],
+        pts: { P: [128, 104, 'plot'], C: [170, 150, 'culot'], T: [66, 186, 'terre'] },
+        svg: s =>
+          `<circle cx="128" cy="120" r="74" fill="#fff" stroke="#b9c3d8" stroke-width="3"/><circle cx="128" cy="120" r="54" fill="#dfe6f2" stroke="#c98f12" stroke-width="6"/><circle cx="128" cy="104" r="13" fill="#c98f12"/><g data-sw="k" role="button" tabindex="0" aria-label="Basculer l’interrupteur"><rect x="244" y="66" width="86" height="106" rx="12" fill="#fff" stroke="#8d97a8" stroke-width="3"/><rect x="264" y="84" width="46" height="70" rx="6" fill="${s.k ? '#ffe58a' : '#dfe6f2'}" stroke="#8d97a8" stroke-width="2"/><path d="M264 ${s.k ? 119 : 119}h46" stroke="#8d97a8" stroke-width="2"/></g><text x="287" y="196" text-anchor="middle" class="g">${s.k ? 'fermé' : 'ouvert'}</text>`,
+        min: 2,
+        cle: (p, l, m, s) => p.is('P', 'T') && m.mode === 'V~' && 'k' + s.k,
+        q: 'Ta conclusion ?',
+        D: [
+          ['L’interrupteur coupe le neutre : à corriger', b],
+          ['Il coupe bien la phase', !b]
+        ],
+        x: b
+          ? '230 V au plot, même interrupteur ouvert. La lampe s’éteint quand même, mais celui qui change l’ampoule est en danger.'
+          : 'Rien quand il est ouvert, 230 V quand il est fermé : la phase est coupée avant la douille. C’est ce qu’on veut.'
+      };
+    }
+  },
+  {
+    n: 'Une phase manque',
+    dit: 'Le moteur ronflait, on l’a arrêté. À l’arrivée, mesure chaque phase par rapport au neutre.',
+    ind: 'Trois mesures en alternatif : L1, L2, L3, toujours avec N.',
+    i() {
+      const k = ri(0, 3),
+        P = ['L1', 'L2', 'L3'];
+      return {
+        E: () => P.map((q, i) => (i === k ? { a: q, b: 'N', r: 2e6 } : mmSrc(q, 'N', 231, i * 120))),
+        pts: { L1: [66, 122, 'L1'], L2: [142, 122, 'L2'], L3: [218, 122, 'L3'], N: [294, 122, 'N'] },
+        svg: () =>
+          `${[
+            [66, '#8a4f2a'],
+            [142, '#2a2f42'],
+            [218, '#8d97a8'],
+            [294, '#2f8fdc']
+          ]
+            .map(
+              ([x, c]) =>
+                `<path d="M${x} 236V150" stroke="${c}" stroke-width="12"/><rect x="${x - 32}" y="62" width="64" height="112" rx="9" fill="#f3f6fc" stroke="#8d97a8" stroke-width="3"/>${mmVis(x, 122)}`
+            )
+            .join('')}`,
+        min: 3,
+        cle: (p, l, m) => m.mode === 'V~' && (p.r === 'N' ? p.n : p.n === 'N' ? p.r : ''),
+        q: 'Que constates-tu ?',
+        D: [...P.map((q, i) => [`${q} manque`, i === k]), ['Les trois sont là', k === 3]],
+        ordre: 1,
+        x:
+          k < 3
+            ? `0 V sur ${P[k]}. Sur deux phases, le moteur ne démarre pas, ronfle et grille en quelques minutes. On regarde le fusible ou le disjoncteur de cette phase.`
+            : 'Trois fois 230 V : l’alimentation est bonne. On cherche du côté du moteur : enroulement, charge bloquée, couplage.'
+      };
+    }
+  },
+  {
+    n: 'Que dit le fil pilote ?',
+    dit: 'Le radiateur est allumé, mais il fait froid. Mesure entre le fil pilote et le neutre.',
+    ind: 'En alternatif. L’absence de tension est aussi un ordre.',
+    i() {
+      const b = ri(0, 1);
+      return {
+        E: () => [mmSrc('L', 'N', 230), b ? { a: 'L', b: 'FP', r: 100 } : { a: 'FP', b: 'N', r: 8e5 }],
+        pts: { L: [100, 122, 'L'], N: [180, 122, 'N'], FP: [260, 122, 'FP'] },
+        svg: () =>
+          `${[
+            [100, '#8a4f2a'],
+            [180, '#2f8fdc'],
+            [260, '#22262f']
+          ]
+            .map(
+              ([x, c]) =>
+                `<path d="M${x} 236V150" stroke="${c}" stroke-width="12"/><rect x="${x - 32}" y="62" width="64" height="112" rx="9" fill="#f3f6fc" stroke="#8d97a8" stroke-width="3"/>${mmVis(x, 122)}`
+            )
+            .join('')}`,
+        pret: (p, l, m) => p.is('FP', 'N') && m.mode === 'V~',
+        q: 'Quel ordre reçoit le radiateur ?',
+        D: [
+          ['Confort', !b],
+          ['Éco', b]
+        ],
+        ordre: 1,
+        x: b
+          ? '230 V : l’alternance complète, c’est l’ordre Éco. Le radiateur obéit. C’est la centrale ou l’horloge qu’il faut régler.'
+          : '0 V : pas de signal, donc Confort. L’ordre est bon : on regarde la consigne et le thermostat du radiateur.'
+      };
+    }
+  },
+  {
+    n: 'Il manque des volts au panneau',
+    dit: 'Un panneau solaire débranché, en plein soleil. Mesure sa tension à vide.',
+    ind: 'Un panneau donne du continu : V⎓. Fil rouge sur le plus.',
+    i() {
+      const b = ri(0, 1),
+        U = b ? rd(36.4 + Math.random() * 2, 1) : rd(24.2 + Math.random() * 1.4, 1);
+      return {
+        dc: 1,
+        E: () => [{ a: 'P', b: 'M', v: U, r: 4 }],
+        pts: { P: [292, 84, '+'], M: [292, 166, '−'] },
+        svg: () =>
+          `<g transform="translate(24 24)"><rect width="206" height="190" rx="6" fill="#16315f" stroke="#c9ccd4" stroke-width="5"/>${[1, 2, 3, 4, 5].map(i => `<path d="M${i * 34.3} 4V186" stroke="#3b62a8" stroke-width="${i % 2 ? 1.5 : 3.5}"/>`).join('')}${[1, 2, 3].map(i => `<path d="M4 ${i * 47}H202" stroke="#3b62a8" stroke-width="1.5"/>`).join('')}</g>${mmFil('M232 84H270', '#d8402f')}${mmFil('M232 166H270', '#22262f')}<rect x="268" y="72" width="38" height="24" rx="8" fill="#22262f"/><rect x="268" y="154" width="38" height="24" rx="8" fill="#22262f"/><text x="128" y="16" text-anchor="middle" class="g">Plaque : Voc 40 V</text>`,
+        pret: (p, l) => p.is('P', 'M') && Math.abs(l.U || 0) > 1 && !l.faux,
+        q: 'Ce panneau ?',
+        D: [
+          ['Il est normal', b],
+          ['Un groupe de cellules ne compte plus', !b]
+        ],
+        x: b
+          ? `${fr(U)} V pour 40 V annoncés : normal. Au soleil le panneau est chaud, et la chaleur baisse un peu sa tension.`
+          : `${fr(U)} V au lieu de 40 : il manque un tiers. Un panneau est fait de trois groupes de cellules, chacun avec sa diode. Une diode en court-circuit efface son groupe. L’ombre, elle, fait surtout baisser le courant.`
+      };
+    }
   }
 ];
 const mmS = () => S.mm || (S.mm = {});

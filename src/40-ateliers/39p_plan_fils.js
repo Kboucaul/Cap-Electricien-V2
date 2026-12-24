@@ -14,7 +14,14 @@ const PF_FIL = {
   V: ['Navette 1', '#8a4fc0'],
   W: ['Navette 2', '#c06fd8'],
   C: ['Retour poussoirs', '#4b5a78'],
-  P: ['Retour prise', '#e08a1f']
+  P: ['Retour prise', '#e08a1f'],
+  V2: ['Navette 3', '#4a56c8'],
+  W2: ['Navette 4', '#8d9bf0'],
+  PV: ['Petite vitesse', '#3a4256'],
+  GV: ['Grande vitesse', '#a9b3c9'],
+  M: ['Montée', '#3a4256'],
+  D: ['Descente', '#8a4f2a'],
+  FP: ['Fil pilote', '#22262f']
 };
 const PF_N = [
   {
@@ -199,6 +206,264 @@ const PF_N = [
       V: ['v', 'w'],
       W: ['v', 'w']
     }
+  },
+  {
+    n: 'Interrupteur à témoin',
+    d: 'Le voyant s’allume avec la lampe du garage. Il a donc besoin, lui aussi, du neutre.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      i: [180, 78, 'i', 'Interrupteur à témoin'],
+      x: [316, 206, 'x', 'Lampe du garage']
+    },
+    g: [
+      ['t', 'i'],
+      ['i', 'x']
+    ],
+    l: { L: ['t', 'i'], N: ['t', 'i', 'x'], T: ['t', 'x'], R: ['i', 'x'] }
+  },
+  {
+    n: 'Cinq prises, une boîte',
+    d: 'Deux prises à la suite d’un côté, trois de l’autre. En 2,5 mm².',
+    s: 2.5,
+    pts: {
+      t: [40, 130, 'tab', 'Tableau'],
+      b: [136, 130, 'b', 'Boîte'],
+      a: [180, 48, 'p', 'Prise 1'],
+      c: [306, 48, 'p', 'Prise 2'],
+      d: [170, 212, 'p', 'Prise 3'],
+      e: [246, 130, 'p', 'Prise 4'],
+      f: [322, 212, 'p', 'Prise 5']
+    },
+    g: [
+      ['t', 'b'],
+      ['b', 'a'],
+      ['a', 'c'],
+      ['b', 'd'],
+      ['d', 'e'],
+      ['e', 'f']
+    ],
+    l: {
+      L: ['t', 'a', 'c', 'd', 'e', 'f'],
+      N: ['t', 'a', 'c', 'd', 'e', 'f'],
+      T: ['t', 'a', 'c', 'd', 'e', 'f']
+    }
+  },
+  {
+    n: 'Détecteur de mouvement',
+    d: 'La lampe est commandée par un détecteur trois fils. Il est en double isolation.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      d: [180, 78, 'd', 'Détecteur'],
+      x: [316, 206, 'x', 'Lampe']
+    },
+    g: [
+      ['t', 'd'],
+      ['d', 'x']
+    ],
+    l: { L: ['t', 'd'], N: ['t', 'd', 'x'], T: ['t', 'x'], R: ['d', 'x'] }
+  },
+  {
+    n: 'Détecteur et marche forcée',
+    d: 'L’interrupteur se met en parallèle du détecteur, pour garder la lampe allumée.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      b: [180, 140, 'b', 'Boîte'],
+      i: [318, 206, 'i', 'Interrupteur'],
+      d: [96, 50, 'd', 'Détecteur'],
+      x: [266, 50, 'x', 'Lampe']
+    },
+    g: [
+      ['t', 'b'],
+      ['b', 'i'],
+      ['b', 'd'],
+      ['b', 'x']
+    ],
+    l: { L: ['t', 'd', 'i'], N: ['t', 'd', 'x'], T: ['t', 'x'], R: ['d', 'i', 'x'] }
+  },
+  {
+    n: 'VMC à deux vitesses',
+    d: 'La commande est en cuisine. Le caisson, au grenier, a une borne de terre.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      c: [180, 206, 'o', 'Commande'],
+      m: [312, 70, 'm', 'VMC']
+    },
+    g: [
+      ['t', 'c'],
+      ['c', 'm']
+    ],
+    l: { L: ['t', 'c'], N: ['t', 'm'], T: ['t', 'm'], PV: ['c', 'm'], GV: ['c', 'm'] }
+  },
+  {
+    n: 'Volet roulant',
+    d: 'L’interrupteur montée-descente est près de la fenêtre. Le moteur a quatre fils.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      c: [190, 206, 'o', 'Commande'],
+      m: [312, 70, 'm', 'Moteur']
+    },
+    g: [
+      ['t', 'c'],
+      ['c', 'm']
+    ],
+    l: { L: ['t', 'c'], N: ['t', 'm'], T: ['t', 'm'], M: ['c', 'm'], D: ['c', 'm'] }
+  },
+  {
+    n: 'Deux radiateurs et le fil pilote',
+    d: 'Deux sorties de câble à la suite, 1 500 W chacune. La terre va jusqu’à chaque boîte, même si le radiateur n’en a pas besoin.',
+    s: 1.5,
+    pts: {
+      t: [40, 206, 'tab', 'Tableau'],
+      a: [180, 78, 'o', 'Radiateur 1'],
+      b: [318, 206, 'o', 'Radiateur 2']
+    },
+    g: [
+      ['t', 'a'],
+      ['a', 'b']
+    ],
+    l: { L: ['t', 'a', 'b'], N: ['t', 'a', 'b'], T: ['t', 'a', 'b'], FP: ['t', 'a', 'b'] }
+  },
+  {
+    n: 'Télérupteur, trois poussoirs, deux lampes',
+    d: 'Une gaine pour les poussoirs, une autre pour les lampes.',
+    s: 1.5,
+    pts: {
+      t: [40, 130, 'tab', 'Tableau'],
+      a: [124, 212, 'bp', 'Poussoir 1'],
+      b: [222, 212, 'bp', 'Poussoir 2'],
+      c: [320, 212, 'bp', 'Poussoir 3'],
+      x: [170, 56, 'x', 'Lampe 1'],
+      y: [302, 56, 'x', 'Lampe 2']
+    },
+    g: [
+      ['t', 'a'],
+      ['a', 'b'],
+      ['b', 'c'],
+      ['t', 'x'],
+      ['x', 'y']
+    ],
+    l: {
+      L: ['t', 'a', 'b', 'c'],
+      C: ['t', 'a', 'b', 'c'],
+      N: ['t', 'x', 'y'],
+      T: ['t', 'x', 'y'],
+      R: ['t', 'x', 'y']
+    }
+  },
+  {
+    n: 'Cage d’escalier, deux étages',
+    d: 'Une seule colonne monte du tableau. À chaque palier : une boîte, un poussoir, une lampe.',
+    s: 1.5,
+    pts: {
+      t: [36, 212, 'tab', 'Tableau'],
+      b: [130, 142, 'b', 'Boîte 1'],
+      d: [256, 142, 'b', 'Boîte 2'],
+      a: [130, 222, 'bp', 'Poussoir 1'],
+      c: [256, 222, 'bp', 'Poussoir 2'],
+      x: [130, 54, 'x', 'Lampe 1'],
+      y: [256, 54, 'x', 'Lampe 2']
+    },
+    g: [
+      ['t', 'b'],
+      ['b', 'd'],
+      ['b', 'a'],
+      ['d', 'c'],
+      ['b', 'x'],
+      ['d', 'y']
+    ],
+    l: { L: ['t', 'a', 'c'], C: ['t', 'a', 'c'], N: ['t', 'x', 'y'], T: ['t', 'x', 'y'], R: ['t', 'x', 'y'] }
+  },
+  {
+    n: 'Trois commandes, sans boîte',
+    d: 'Deux va-et-vient aux extrémités, un permutateur entre les deux.',
+    s: 1.5,
+    pts: {
+      t: [40, 64, 'tab', 'Tableau'],
+      v: [56, 206, 'v', 'Va-et-vient 1'],
+      p: [180, 206, 'k', 'Permutateur'],
+      w: [304, 206, 'v', 'Va-et-vient 2'],
+      x: [316, 64, 'x', 'Lampe']
+    },
+    g: [
+      ['t', 'v'],
+      ['v', 'p'],
+      ['p', 'w'],
+      ['w', 'x']
+    ],
+    l: {
+      L: ['t', 'v'],
+      N: ['t', 'x'],
+      T: ['t', 'x'],
+      R: ['w', 'x'],
+      V: ['v', 'p'],
+      W: ['v', 'p'],
+      V2: ['p', 'w'],
+      W2: ['p', 'w']
+    }
+  },
+  {
+    n: 'Trois commandes, avec une boîte',
+    d: 'Tout passe par la boîte. Le permutateur ne reçoit ni phase, ni neutre.',
+    s: 1.5,
+    pts: {
+      t: [40, 60, 'tab', 'Tableau'],
+      b: [180, 128, 'b', 'Boîte'],
+      v: [56, 212, 'v', 'Va-et-vient 1'],
+      p: [180, 218, 'k', 'Permutateur'],
+      w: [304, 212, 'v', 'Va-et-vient 2'],
+      x: [312, 54, 'x', 'Lampe']
+    },
+    g: [
+      ['t', 'b'],
+      ['b', 'v'],
+      ['b', 'p'],
+      ['b', 'w'],
+      ['b', 'x']
+    ],
+    l: {
+      L: ['t', 'v'],
+      N: ['t', 'x'],
+      T: ['t', 'x'],
+      R: ['w', 'x'],
+      V: ['v', 'p'],
+      W: ['v', 'p'],
+      V2: ['p', 'w'],
+      W2: ['p', 'w']
+    }
+  },
+  {
+    n: 'Double va-et-vient',
+    d: 'Deux lampes, chacune commandée des deux bouts du couloir. Attention au diamètre.',
+    s: 1.5,
+    pts: {
+      t: [40, 64, 'tab', 'Tableau'],
+      v: [70, 206, 'v', 'Va-et-vient 1'],
+      w: [226, 206, 'v', 'Va-et-vient 2'],
+      x: [200, 64, 'x', 'Lampe 1'],
+      y: [318, 64, 'x', 'Lampe 2']
+    },
+    g: [
+      ['t', 'v'],
+      ['v', 'w'],
+      ['w', 'x'],
+      ['x', 'y']
+    ],
+    l: {
+      L: ['t', 'v'],
+      N: ['t', 'x', 'y'],
+      T: ['t', 'x', 'y'],
+      R: ['w', 'x'],
+      R2: ['w', 'y'],
+      V: ['v', 'w'],
+      W: ['v', 'w'],
+      V2: ['v', 'w'],
+      W2: ['v', 'w']
+    }
   }
 ];
 /** Les fils qui passent dans la gaine k : ceux qui ont des bornes des deux côtés. */
@@ -294,7 +559,15 @@ function pfPlan(i, back) {
                   ? `<circle r="15" fill="#fff" stroke="#14204a" stroke-width="3"/><circle r="4" fill="#14204a"/>`
                   : t === 'x'
                     ? '<circle r="17" fill="#fffdf5" stroke="#14204a" stroke-width="3.5"/><path d="M-12 -12L12 12M12 -12L-12 12" stroke="#14204a" stroke-width="3.5"/>'
-                    : `<circle r="25" fill="#fffdf5"/><g transform="translate(-33 -22) scale(.55)" fill="none" color="#14204a" stroke="#14204a" stroke-width="5.5" stroke-linecap="round">${sy ? sy.d : ''}</g>`,
+                    : t === 'o'
+                      ? '<rect x="-21" y="-15" width="42" height="30" rx="4" fill="#fffdf5" stroke="#14204a" stroke-width="3.5"/><path d="M-10 0h20" stroke="#14204a" stroke-width="3"/>'
+                      : t === 'm'
+                        ? '<circle r="18" fill="#fffdf5" stroke="#14204a" stroke-width="3.5"/><path d="M-7 7V-7L0 2L7 -7V7" fill="none" stroke="#14204a" stroke-width="3" stroke-linejoin="round"/>'
+                        : t === 'k'
+                          ? '<circle r="25" fill="#fffdf5"/><path d="M-15 15L15 -15M-15 -15L15 15M15 -15l6 6M-15 15l-6 -6M-15 -15l6 -6M15 15l-6 6" stroke="#14204a" stroke-width="3.4" stroke-linecap="round"/><circle r="5" fill="#14204a"/>'
+                          : t === 'd'
+                            ? '<path d="M-19 9a19 19 0 0 1 38 0z" fill="#fffdf5" stroke="#14204a" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 16l-5 9M0 17v10M12 16l5 9" stroke="#14204a" stroke-width="3"/>'
+                            : `<circle r="25" fill="#fffdf5"/><g transform="translate(-33 -22) scale(.55)" fill="none" color="#14204a" stroke="#14204a" stroke-width="5.5" stroke-linecap="round">${sy ? sy.d : ''}</g>`,
             bas = y > 130;
           return `<g transform="translate(${x} ${y})" pointer-events="none">${c}<text y="${bas ? 40 : -31}" text-anchor="${x < 70 ? 'start' : x > 290 ? 'end' : 'middle'}" x="${x < 70 ? -30 : x > 290 ? 30 : 0}">${esc(n)}</text></g>`;
         })

@@ -485,3 +485,67 @@
   width: 100%;
   margin: 10px 0 0;
 }
+/* une situation de chantier, en grand, avant les réponses */
+.ec-si {
+  margin: 4px 0 14px;
+  padding: 16px 18px;
+  border-radius: 20px 20px 20px 6px;
+  background: light-dark(#fff, #1a2340);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+/* la ligne à ouvrir boîte après boîte */
+.ec-tr {
+  display: flex;
+  align-items: center;
+  margin: 26px 0 18px;
+}
+.ec-tr span {
+  position: relative;
+  flex: 1;
+  padding-top: 24px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.ec-tr span i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 9px;
+  background: #e0762b;
+}
+.ec-tr span.ok i {
+  background: #1f9d55;
+}
+.ec-tr span.ok {
+  opacity: 0.55;
+}
+.ec-tr button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 26px;
+  height: 44px;
+  margin: -20px -3px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ec-tr button::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #14204a;
+  border-radius: 7px;
+  background: #ffcf1a;
+}
+.ec-tr button:disabled::before {
+  border-color: #8d97a8;
+  background: light-dark(#e3e8f2, #39435f);
+}

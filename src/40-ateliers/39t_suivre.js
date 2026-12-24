@@ -433,7 +433,7 @@ function suHome(back = home) {
  <header class="ec-hero su-hero"><div class="mm-ico">${ic('schema')}</div><div><h2>Suivre le courant</h2><p>Sur le schéma, trait par trait : de la phase au neutre, puis tout seul face à une panne.</p></div></header>
  <button class="btn y rn-go" id="go">${ic('play')} ${nx < 0 ? 'Un schéma au hasard' : nx ? 'Continuer' : 'Commencer'}</button>
  <ol class="ec-l">${SU_N.map((m, i) => `<li><button data-l="${i}" class="${i === nx ? 'on' : ''}"><i>${s[i] ? '✓' : i + 1}</i><span><b>${m.n}</b></span>${lib(i) ? starsH(s[i] || 0) : ic('lock')}</button></li>`).join('')}</ol>
- <p class="note">Tous ces schémas sont dessinés comme au CAP : la phase en haut, le neutre en bas, les contacts au repos, et chaque circuit de haut en bas.</p></div>`;
+ <p class="note">Tous ces schémas sont dessinés comme au CAP : la phase en haut, le neutre en bas, les contacts au repos, et chaque circuit de haut en bas.</p>${anRow(ANIMS.filter(a => ['developpe', 'contacts', 'contacteur', 'inversion'].includes(a.id)))}</div>`;
   const va = i =>
     go(() =>
       lib(i) ? suJoue(i, () => suHome(back)) : proScreen(() => suHome(back), 'la suite des schémas')
