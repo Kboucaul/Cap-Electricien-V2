@@ -40,6 +40,7 @@ const PRO_TOOLS = {
   't-bac': 'le bac à sable',
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
+  't-sos': 'SOS Dépannage',
   't-norme': "l'atelier NF C 15-100 en 3D",
   't-cons': "l'atelier consignation",
   't-devis': "l'atelier devis"

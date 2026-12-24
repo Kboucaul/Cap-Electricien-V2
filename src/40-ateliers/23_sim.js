@@ -187,6 +187,14 @@ const lampOf = (H, c, p) => H.lamps.find(l => l.c === c && l.p === p);
 const circ = (H, id) => H.C.find(c => c.id === id);
 const cLab = (H, id) => `${id} « ${circ(H, id).n} »`;
 
+/** Nom d'un appareil avec son article : « la bouilloire », « l'aspirateur ». */
+const appLe = a =>
+  (['aspi', 'ordi'].includes(a.key)
+    ? "l'"
+    : ['box', 'console', 'bouil', 'cafe', 'tondeuse', 'perceuse', 'vmc', 'plaque'].includes(a.key)
+      ? 'la '
+      : 'le ') + a.n.toLowerCase();
+
 // ---------- Catalogue des pannes ----------
 const TRAPS = [
   'Remplacer le disjoncteur par un calibre supérieur',
@@ -234,17 +242,17 @@ const FAULTS = [
       st.apps[t.a].on = 1;
     },
     call: (H, t) =>
-      `Le disjoncteur ${t.c} a sauté d'un coup avec un « clac » quand j'ai allumé ${H.apps[t.a].n.toLowerCase()}.`,
+      `Le disjoncteur ${t.c} a sauté d'un coup avec un « clac » quand j'ai allumé ${appLe(H.apps[t.a])}.`,
     ask: {
       quand: "Il y a une heure, au moment où j'ai allumé l'appareil.",
-      quoi: (H, t) => `J'ai mis en marche ${H.apps[t.a].n.toLowerCase()}.`,
+      quoi: (H, t) => `J'ai mis en marche ${appLe(H.apps[t.a])}.`,
       travaux: 'Non, aucun travaux.',
       meteo: 'Rien de particulier.'
     },
     clue: "Le cordon de l'appareil est écrasé et noirci près de la fiche.",
     expert: (H, t) => [
       'Observer : le disjoncteur a déclenché instantanément → court-circuit probable.',
-      `Débrancher ${H.apps[t.a].n.toLowerCase()}, réarmer une fois : le circuit tient.`,
+      `Débrancher ${appLe(H.apps[t.a])}, réarmer une fois : le circuit tient.`,
       "Remettre l'appareil en marche (ou l'essayer ailleurs) : déclenchement immédiat → appareil en cause.",
       "Laisser l'appareil débranché et conseiller réparation ou remplacement."
     ]
@@ -332,10 +340,10 @@ const FAULTS = [
       st.apps[t.a].on = 1;
     },
     call: (H, t) =>
-      `L'interrupteur différentiel ${circ(H, t.c).idr} saute dès que je mets en route ${H.apps[t.a].n.toLowerCase()}.`,
+      `L'interrupteur différentiel ${circ(H, t.c).idr} saute dès que je mets en route ${appLe(H.apps[t.a])}.`,
     ask: {
       quand: "À chaque fois que je l'allume, depuis deux jours.",
-      quoi: (H, t) => `J'ai mis en route ${H.apps[t.a].n.toLowerCase()}.`,
+      quoi: (H, t) => `J'ai mis en route ${appLe(H.apps[t.a])}.`,
       travaux: 'Non.',
       meteo: 'Il fait sec.'
     },
@@ -343,7 +351,7 @@ const FAULTS = [
     expert: (H, t) => [
       `Constater que ${circ(H, t.c).idr} est déclenché.`,
       `Méthode d'isolement : abaisser les disjoncteurs de la rangée, réarmer ${circ(H, t.c).idr}, remonter un par un → ${t.c} est suspect.`,
-      `Sur ${t.c}, débrancher les appareils un par un : sans ${H.apps[t.a].n.toLowerCase()}, plus de déclenchement.`,
+      `Sur ${t.c}, débrancher les appareils un par un : sans ${appLe(H.apps[t.a])}, plus de déclenchement.`,
       "Mesurer l'isolement de l'appareil débranché : bien en dessous de 0,5 MΩ.",
       "Laisser l'appareil débranché et conseiller la réparation."
     ]
@@ -525,7 +533,7 @@ const FAULTS = [
       ),
     where: (H, t) => `Connexion entre ${circ(H, t.c).pts[t.p - 1].n} et ${circ(H, t.c).pts[t.p].n}`,
     call: (H, t) =>
-      `Une partie des prises de ${circ(H, t.c).n.toLowerCase()} ne marche plus, mais rien n'a sauté au tableau.`,
+      `Une partie des prises (${circ(H, t.c).n.replace(/^Prises /, '')}) ne marche plus, mais rien n'a sauté au tableau.`,
     ask: {
       quand: 'Depuis hier soir.',
       quoi: "J'ai passé l'aspirateur et bougé un meuble contre le mur.",
@@ -551,7 +559,7 @@ const FAULTS = [
       ),
     where: (H, t) => `Connexion entre ${circ(H, t.c).pts[t.p - 1].n} et ${circ(H, t.c).pts[t.p].n}`,
     call: (H, t) =>
-      `Plusieurs prises de ${circ(H, t.c).n.toLowerCase()} ne fonctionnent plus, le disjoncteur est pourtant enclenché.`,
+      `Plusieurs prises (${circ(H, t.c).n.replace(/^Prises /, '')}) ne fonctionnent plus, le disjoncteur est pourtant enclenché.`,
     ask: {
       quand: 'Depuis ce matin.',
       quoi: 'On a remplacé une prise nous-mêmes hier.',
@@ -614,7 +622,7 @@ const FAULTS = [
       st.apps[t.a].on = 1;
     },
     call: (H, t) =>
-      `Quand je touche ${H.apps[t.a].n.toLowerCase()}, je sens des picotements dans les doigts ! Rien ne saute au tableau.`,
+      `Quand je touche ${appLe(H.apps[t.a])}, je sens des picotements dans les doigts ! Rien ne saute au tableau.`,
     ask: {
       quand: "Depuis quelques jours, surtout quand j'ai les mains humides.",
       quoi: 'Je touche simplement la carcasse.',
@@ -1268,123 +1276,18 @@ const short = n =>
     .replace(/ \(.*\)$/, '')
     .replace(' plan de travail', '')
     .split(/[,:]/)[0];
-function simRun(st, back) {
-  carnetAtelier('depannage');
-  {
-    const tb = [
-      ...st.H.ids.filter(i => !st.ids[i.id]).map(i => `${i.id} (toute la rangée)`),
-      ...st.H.C.filter(c => !st.brk[c.id]).map(c => `${c.id} « ${c.n} »`)
-    ];
-    st.log.push({
-      t: 'obs',
-      m: `À ton arrivée : ${st.linkyCut ? 'tout est coupé, ' : ''}${tb.length ? 'déclenché(s) au tableau : ' + tb.join(', ') + '.' : 'aucun appareil de protection déclenché au tableau.'}`
-    });
-  }
+/**
+ * Tout ce que l'on peut faire dans un logement : manipuler (doA), agir et inspecter (doX), mesurer (doM).
+ * h.after(messages) : après chaque action · h.val(id) : appareil ou circuit choisi · h.close() : referme le panneau.
+ */
+function simActs(st, h) {
   const H = st.H,
     F = st.F,
-    t = st.t;
-  const sel = { tab: 'act' };
-  let prevDev = null,
-    seenLog = st.log.length - 1;
-  const rnd = () => {
-    const cur = {},
-      newN = st.log.length - seenLog;
-    seenLog = st.log.length;
-    const devB = (lab, on, sub, act, cls = '') => {
-      cur[act] = on ? 1 : 0;
-      const chg = prevDev && act in prevDev && prevDev[act] !== cur[act];
-      return `<button class="tb ${on ? 'on' : 'off'} ${cls}${chg ? ' chg' : ''}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    t = st.t,
+    act = f => {
+      f();
+      h.after(simEval(st));
     };
-    const rows = H.ids
-      .map(
-        i =>
-          `<div class="trow"><div class="tid">${devB(i.id, st.ids[i.id], `30 mA ${i.cal} A type ${i.ty}`, 'id:' + i.id, 'idb')}</div><div class="tbrk">${H.C.filter(
-            c => c.idr === i.id
-          )
-            .map(c =>
-              devB(
-                c.id,
-                st.brk[c.id] && !st.cons[c.id],
-                `${c.cal} A · ${short(c.n)}${st.cons[c.id] ? ' · consigné' : ''}`,
-                'c:' + c.id,
-                st.cons[c.id] ? 'lock' : ''
-              )
-            )
-            .join('')}</div></div>`
-      )
-      .join('');
-    const linky = fk(st, 'reseau')
-      ? 'Écran éteint'
-      : st.linkyCut
-        ? 'COUPURE · Dépassement de puissance'
-        : `${st.night ? 'Heures creuses' : 'Heures pleines'} · ${f1(H.C.reduce((s, c) => s + circI(st, c.id) * 230, 0) / 1000)} kVA`;
-    const saf = [...new Set(st.safety)].length,
-      fresh = st.log.slice(0, Math.max(1, Math.min(3, newN)));
-    app.innerHTML = `<div class="wrap player sm" style="--c:#b71c1c;max-width:820px">
-  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div></div>
-  <div class="sm-call"><div class="dx-msg c first">« ${esc(F.call(H, t))} »</div><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
-  <h3 class="sm-h">${ic('bolt')} Le tableau</h3>
-  <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
-  <div id="sheet"></div>
-  <div class="sm-tabs" role="tablist">${[
-    ['act', 'Agir', 'hand'],
-    ['mes', 'Mesurer', 'meter'],
-    ['ask', 'Questionner', 'phone'],
-    ['log', `Journal · ${st.log.length}`, 'book']
-  ]
-    .map(
-      ([k, n, i]) =>
-        `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${IC[i] ? ic(i) : ''}<span>${n}</span></button>`
-    )
-    .join('')}</div>
-  <div id="pane" class="note sm-pane"></div>
-  <div class="sm-dock"><div class="sm-feed">${fresh.map((l, k) => `<div class="lg ${l.t}${newN > 0 && k < newN ? ' new' : ''}">${esc(l.m)}</div>`).join('')}</div><div class="sm-dacts"><button class="sm-jr" id="jr">${ic('book')} Journal</button><button class="dx-found" id="diag">${ic('exam')} Mon diagnostic</button></div></div></div>`;
-    prevDev = cur;
-    $('#jr').onclick = () => {
-      sel.tab = 'log';
-      rnd();
-      $('#pane').scrollIntoView({ block: 'start', behavior: 'smooth' });
-    };
-    $('#sheet').onclick = e => e.target.id === 'sheet' && ($('#sheet').innerHTML = '');
-    $('#quit').onclick = () => go(back);
-    $('#diag').onclick = () => diag();
-    $$('[data-tb]').forEach(
-      b =>
-        (b.onclick = () => {
-          sel.tab = b.dataset.tb;
-          rnd();
-        })
-    );
-    $$('[data-dev]').forEach(b => (b.onclick = () => devSheet(b.dataset.dev)));
-    pane();
-  };
-  const lg = l => `<div class="lg ${l.t}">${esc(l.m)}</div>`;
-  const act = f => {
-    f();
-    simEval(st);
-    rnd();
-  };
-  const devSheet = d => {
-    const box = $('#sheet');
-    let html = '';
-    if (d === 'agcp')
-      html = `<b>AGCP</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="agcp1">${st.agcp && !st.linkyCut ? 'Ouvrir (abaisser)' : 'Réarmer (abaisser puis relever)'}</button></div>`;
-    else if (d === 'cj')
-      html = `<b>Contacteur jour/nuit</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="cjA">Auto</button><button class="btn" data-a="cjI">I · Marche forcée</button><button class="btn" data-a="cj0">0 · Arrêt</button></div>`;
-    else if (d.startsWith('id:')) {
-      const i = d.slice(3);
-      html = `<b>Interrupteur différentiel ${i}</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="idr:${i}">${st.ids[i] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="idt:${i}">Appuyer sur Test</button><button class="btn" data-a="idall:${i}">Abaisser tous ses disjoncteurs</button></div>`;
-    } else {
-      const c = d.slice(2),
-        C2 = circ(H, c);
-      html = `<b>${esc(cLab(H, c))}</b><div class="acts" style="justify-content:flex-start">${st.cons[c] ? `<button class="btn" data-a="dec:${c}">Déconsigner</button>` : `<button class="btn" data-a="brk:${c}">${st.brk[c] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="con:${c}">${ic('helmet')} Consigner</button>`}</div><p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">${C2.pts.map(p => esc(p.n)).join(' · ')}</p>`;
-    }
-    html += `<div class="acts" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost" data-a="consall">${st.consAll ? 'Déconsigner tout le tableau' : 'Consigner tout le tableau'}</button><button class="btn ghost" id="cls">Fermer</button></div>`;
-    box.innerHTML = `<div class="note sheet">${html}</div>`;
-    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    $('#cls', box).onclick = () => (box.innerHTML = '');
-    $$('[data-a]', box).forEach(b => (b.onclick = () => doA(b.dataset.a)));
-  };
   const doA = a =>
     act(() => {
       const [k, v] = a.split(':');
@@ -1485,84 +1388,8 @@ function simRun(st, back) {
           );
         }
       }
-      $('#sheet').innerHTML = '';
+      h.close();
     });
-  const pane = () => {
-    const p = $('#pane');
-    if (sel.tab === 'log') {
-      p.innerHTML = `<div class="logbox">${st.log.map(lg).join('') || 'Journal vide.'}</div>`;
-      return;
-    }
-    if (sel.tab === 'ask') {
-      const Q = [
-        ['quand', 'Depuis quand / à quel moment ça arrive ?'],
-        ['quoi', 'Que faisiez-vous à ce moment-là ?'],
-        ['travaux', 'Y a-t-il eu des travaux ou des changements récents ?'],
-        ['meteo', 'Quel temps faisait-il ?'],
-        ['voisins', 'Les voisins ont-ils du courant ?']
-      ];
-      p.innerHTML = `<div class="opts">${Q.map(([k, q]) => `<button class="opt" data-q="${k}">${esc(q)}</button>`).join('')}</div>`;
-      $$('[data-q]', p).forEach(
-        b =>
-          (b.onclick = () => {
-            const k = b.dataset.q;
-            let r = F.ask && F.ask[k];
-            if (typeof r === 'function') r = r(H, t);
-            if (!r)
-              r = k === 'voisins' ? 'Oui, je crois que les voisins ont du courant.' : 'Je ne sais pas trop.';
-            logS(st, `« ${r} »`, 'ask');
-            rnd();
-          })
-      );
-      return;
-    }
-    if (sel.tab === 'act') {
-      const groups = H.C.map(c => {
-        const apps = Object.values(H.apps).filter(a => a.c === c.id),
-          lamps = H.lamps.filter(l => l.c === c.id);
-        if (!apps.length && !lamps.length) return '';
-        return `<details class="grp"><summary><b>${c.id}</b> ${esc(c.n)} ${powered(st, c) ? '' : '<span class="tag" style="background:var(--kobg)">coupé</span>'}</summary>
-    ${apps
-      .map(a => {
-        const A = st.apps[a.key],
-          on = appHeats(st, a);
-        return `<div class="itm"><span><b>${esc(a.n)}</b><small>${A.plug ? (A.moved ? 'branché ailleurs' : 'branché') : 'débranché'} · ${A.on ? 'en marche' : 'arrêté'}${on ? ' · fonctionne' : A.on && A.plug ? ' · ne fonctionne pas' : ''}</small></span><span class="mini">${a.fixed ? '' : `<button data-x="plug:${a.key}">${A.plug ? 'Débrancher' : 'Brancher'}</button>`}<button data-x="on:${a.key}">${A.on ? 'Arrêter' : 'Mettre en marche'}</button>${!a.fixed && A.plug === 0 ? `<button data-x="iso:${a.key}">Isolement de l'appareil</button>` : ''}${!a.fixed ? `<button data-x="mv:${a.key}">${A.moved ? 'Remettre à sa place' : 'Essayer sur une autre prise'}</button>` : ''}${a.key === 'four' ? `<button data-x="clock">Régler l'horloge</button>` : ''}</span></div>`;
-      })
-      .join('')}
-    ${lamps
-      .map(l => {
-        const s = st.lamps[l.key];
-        const lit = lampLit(st, l);
-        let ctr = '';
-        if (l.cmd === 'sa') ctr = `<button data-x="sa:${l.key}">Interrupteur : ${s ? 'ON' : 'off'}</button>`;
-        if (l.cmd === 'vv')
-          ctr = `<button data-x="vv0:${l.key}">Va-et-vient A : pos. ${s[0] + 1}</button><button data-x="vv1:${l.key}">Va-et-vient B : pos. ${s[1] + 1}</button>`;
-        if (l.cmd === 'tl')
-          ctr = [0, 1, 2].map(b => `<button data-x="bp${b}:${l.key}">Poussoir ${b + 1}</button>`).join('');
-        return `<div class="itm"><span><b>${esc(l.n)}</b><small>${lit ? 'allumé' : 'éteint'} · commande ${{ sa: 'simple allumage', vv: 'va-et-vient', tl: 'télérupteur' }[l.cmd]}</small></span><span class="mini">${ctr}<button data-x="nl:${l.key}">Essayer une lampe neuve</button></span></div>`;
-      })
-      .join('')}</details>`;
-      }).join('');
-      p.innerHTML = `<div class="mini" style="margin-bottom:8px"><button data-x="look">Regarder et sentir (sans démonter)</button><button data-x="hc">${st.night ? 'Revenir en heures pleines' : 'Attendre les heures creuses (22 h 30)'}</button></div>${groups}
-   <details class="grp"><summary><b>Démonter / inspecter</b> (consignation exigée)</summary>${H.C.map(c => `<div class="itm"><span><b>${c.id}</b><small>${esc(c.n)}</small></span><span class="mini">${c.pts.map(pt => `<button data-x="insp:${c.id}:${pt.i}">${esc(pt.n)}</button>`).join('')}<button data-x="inspb:${c.id}">Boîtes de dérivation et parcours</button></span></div>`).join('')}<div class="itm"><span><b>Tableau</b><small>raccordements des rangées</small></span><span class="mini"><button data-x="insptab">Ouvrir le tableau</button></span></div></details>`;
-      $$('[data-x]', p).forEach(b => (b.onclick = () => doX(b.dataset.x)));
-      return;
-    }
-    if (sel.tab === 'mes') {
-      const ptOpts = H.C.flatMap(c =>
-        c.pts.map(pt => `<option value="${c.id}:${pt.i}">${c.id} · ${esc(pt.n)}</option>`)
-      ).join('');
-      const cOpts = H.C.map(c => `<option value="${c.id}">${c.id} · ${esc(c.n)}</option>`).join('');
-      const lOpts = H.lamps.map(l => `<option value="${l.key}">${esc(l.n)}</option>`).join('');
-      p.innerHTML = `<div class="mform"><b>${ic('meter')} Multimètre sous tension (EPI, CAT III)</b><select id="m1">${ptOpts}</select><button class="btn" data-m="v">Mesurer L-N, L-PE, N-PE</button></div>
-   <div class="mform"><b>${ic('bulb')} Éclairage sous tension</b><select id="m5">${lOpts}</select><div class="mini"><button data-m="ein">Entrée de la commande</button><button data-m="eout">Sortie de la commande (retour)</button><button data-m="eA1">Bobine A1-A2 pendant un appui</button></div></div>
-   <div class="mform"><b>${ic('meter')} Pince ampèremétrique</b><select id="m2">${cOpts}</select><div class="mini"><button data-m="ich">Courant de charge (un conducteur)</button><button data-m="ifu">Courant de fuite (L + N ensemble)</button></div></div>
-   ${H.C.find(c => c.id === 'C10') ? `<div class="mform"><b>${ic('flame')} Chauffe-eau sous tension</b><div class="mini"><button data-m="cjb">Bobine du contacteur J/N</button><button data-m="cjs">Bornes du chauffe-eau</button></div></div>` : ''}
-   <div class="mform"><b>${ic('shield')} Contrôleur de différentiel</b><select id="m4">${H.ids.map(i => `<option>${i.id}</option>`).join('')}</select><button class="btn" data-m="ctrl">Essai à 30 mA</button></div>
-   <div class="mform hors"><b>${ic('helmet')} Hors tension — consignation obligatoire</b><select id="m3">${cOpts}</select><div class="mini"><button data-m="rln">Résistance phase-neutre (appareils débranchés)</button><button data-m="iso">Isolement du circuit 500 V</button><button data-m="cpe">Continuité du PE jusqu'au dernier point</button><button data-m="cnav">Continuité des navettes / poussoirs</button><button data-m="rbob">Résistance bobine du télérupteur</button><button data-m="rce">Résistance et thermostat du chauffe-eau</button></div></div>`;
-      $$('[data-m]', p).forEach(b => (b.onclick = () => doM(b.dataset.m)));
-    }
-  };
   const doX = x =>
     act(() => {
       const [k, v, w] = x.split(':');
@@ -1706,7 +1533,7 @@ function simRun(st, back) {
     });
   const doM = m =>
     act(() => {
-      const g = id => $('#' + id).value;
+      const g = h.val;
       if (m === 'v') {
         const [c, p] = g('m1').split(':');
         const C2 = circ(H, c);
@@ -1879,6 +1706,201 @@ function simRun(st, back) {
         }
       }
     });
+  return { doA, doX, doM, act };
+}
+function simRun(st, back) {
+  carnetAtelier('depannage');
+  {
+    const tb = [
+      ...st.H.ids.filter(i => !st.ids[i.id]).map(i => `${i.id} (toute la rangée)`),
+      ...st.H.C.filter(c => !st.brk[c.id]).map(c => `${c.id} « ${c.n} »`)
+    ];
+    st.log.push({
+      t: 'obs',
+      m: `À ton arrivée : ${st.linkyCut ? 'tout est coupé, ' : ''}${tb.length ? 'déclenché(s) au tableau : ' + tb.join(', ') + '.' : 'aucun appareil de protection déclenché au tableau.'}`
+    });
+  }
+  const H = st.H,
+    F = st.F,
+    t = st.t;
+  const sel = { tab: 'act' };
+  let prevDev = null,
+    seenLog = st.log.length - 1;
+  const rnd = () => {
+    const cur = {},
+      newN = st.log.length - seenLog;
+    seenLog = st.log.length;
+    const devB = (lab, on, sub, act, cls = '') => {
+      cur[act] = on ? 1 : 0;
+      const chg = prevDev && act in prevDev && prevDev[act] !== cur[act];
+      return `<button class="tb ${on ? 'on' : 'off'} ${cls}${chg ? ' chg' : ''}" data-dev="${act}"><b>${esc(lab)}</b><small>${esc(sub)}</small><i>${on ? 'I' : 'O'}</i></button>`;
+    };
+    const rows = H.ids
+      .map(
+        i =>
+          `<div class="trow"><div class="tid">${devB(i.id, st.ids[i.id], `30 mA ${i.cal} A type ${i.ty}`, 'id:' + i.id, 'idb')}</div><div class="tbrk">${H.C.filter(
+            c => c.idr === i.id
+          )
+            .map(c =>
+              devB(
+                c.id,
+                st.brk[c.id] && !st.cons[c.id],
+                `${c.cal} A · ${short(c.n)}${st.cons[c.id] ? ' · consigné' : ''}`,
+                'c:' + c.id,
+                st.cons[c.id] ? 'lock' : ''
+              )
+            )
+            .join('')}</div></div>`
+      )
+      .join('');
+    const linky = fk(st, 'reseau')
+      ? 'Écran éteint'
+      : st.linkyCut
+        ? 'COUPURE · Dépassement de puissance'
+        : `${st.night ? 'Heures creuses' : 'Heures pleines'} · ${f1(H.C.reduce((s, c) => s + circI(st, c.id) * 230, 0) / 1000)} kVA`;
+    const saf = [...new Set(st.safety)].length,
+      fresh = st.log.slice(0, Math.max(1, Math.min(3, newN)));
+    app.innerHTML = `<div class="wrap player sm" style="--c:#b71c1c;max-width:820px">
+  <div class="sm-top"><button class="dx-x" id="quit" aria-label="Quitter">${ic('x')}</button><div class="dx-av">🏠</div><div class="dx-who"><b>Chez ${esc(H.client)}</b><small>${esc(H.lab)} · ${st.night ? '🌙 22 h 45' : '☀️ 10 h'}${st.rain ? ' · 🌧️ pluie' : ''}</small></div><div class="sm-chips"><span>${st.n} action${st.n > 1 ? 's' : ''}</span><span class="${saf ? 'bad' : 'good'}">${saf ? `⚠ ${saf} faute${saf > 1 ? 's' : ''}` : '🦺 sécurité OK'}</span></div></div>
+  <div class="sm-call"><div class="dx-msg c first">« ${esc(F.call(H, t))} »</div><small>Abonnement ${H.kva} kVA · AGCP ${H.agcp} A. Touche un appareil du tableau pour le manipuler.</small></div>
+  <h3 class="sm-h">${ic('bolt')} Le tableau</h3>
+  <div class="tableau"><div class="trow trh"><div class="linky"><b>Compteur</b><small>${esc(linky)}</small></div>${devB('AGCP', st.agcp, `500 mA S · ${H.agcp} A`, 'agcp')}${H.C.find(c => c.id === 'C10') ? `<button class="tb cj" data-dev="cj"><b>Contacteur J/N</b><small>position ${{ A: 'Auto', I: 'Marche forcée', 0: 'Arrêt' }[st.ceMode]}</small><i>${st.ceMode}</i></button>` : ''}</div>${rows}</div>
+  <div id="sheet"></div>
+  <div class="sm-tabs" role="tablist">${[
+    ['act', 'Agir', 'hand'],
+    ['mes', 'Mesurer', 'meter'],
+    ['ask', 'Questionner', 'phone'],
+    ['log', `Journal · ${st.log.length}`, 'book']
+  ]
+    .map(
+      ([k, n, i]) =>
+        `<button role="tab" data-tb="${k}" aria-selected="${sel.tab === k}">${IC[i] ? ic(i) : ''}<span>${n}</span></button>`
+    )
+    .join('')}</div>
+  <div id="pane" class="note sm-pane"></div>
+  <div class="sm-dock"><div class="sm-feed">${fresh.map((l, k) => `<div class="lg ${l.t}${newN > 0 && k < newN ? ' new' : ''}">${esc(l.m)}</div>`).join('')}</div><div class="sm-dacts"><button class="sm-jr" id="jr">${ic('book')} Journal</button><button class="dx-found" id="diag">${ic('exam')} Mon diagnostic</button></div></div></div>`;
+    prevDev = cur;
+    $('#jr').onclick = () => {
+      sel.tab = 'log';
+      rnd();
+      $('#pane').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    $('#sheet').onclick = e => e.target.id === 'sheet' && ($('#sheet').innerHTML = '');
+    $('#quit').onclick = () => go(back);
+    $('#diag').onclick = () => diag();
+    $$('[data-tb]').forEach(
+      b =>
+        (b.onclick = () => {
+          sel.tab = b.dataset.tb;
+          rnd();
+        })
+    );
+    $$('[data-dev]').forEach(b => (b.onclick = () => devSheet(b.dataset.dev)));
+    pane();
+  };
+  const lg = l => `<div class="lg ${l.t}">${esc(l.m)}</div>`;
+  const { doA, doX, doM } = simActs(st, {
+    after: () => rnd(),
+    val: id => $('#' + id).value,
+    close: () => ($('#sheet').innerHTML = '')
+  });
+  const devSheet = d => {
+    const box = $('#sheet');
+    let html = '';
+    if (d === 'agcp')
+      html = `<b>AGCP</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="agcp1">${st.agcp && !st.linkyCut ? 'Ouvrir (abaisser)' : 'Réarmer (abaisser puis relever)'}</button></div>`;
+    else if (d === 'cj')
+      html = `<b>Contacteur jour/nuit</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="cjA">Auto</button><button class="btn" data-a="cjI">I · Marche forcée</button><button class="btn" data-a="cj0">0 · Arrêt</button></div>`;
+    else if (d.startsWith('id:')) {
+      const i = d.slice(3);
+      html = `<b>Interrupteur différentiel ${i}</b><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="idr:${i}">${st.ids[i] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="idt:${i}">Appuyer sur Test</button><button class="btn" data-a="idall:${i}">Abaisser tous ses disjoncteurs</button></div>`;
+    } else {
+      const c = d.slice(2),
+        C2 = circ(H, c);
+      html = `<b>${esc(cLab(H, c))}</b><div class="acts" style="justify-content:flex-start">${st.cons[c] ? `<button class="btn" data-a="dec:${c}">Déconsigner</button>` : `<button class="btn" data-a="brk:${c}">${st.brk[c] ? 'Ouvrir' : 'Réarmer'}</button><button class="btn" data-a="con:${c}">${ic('helmet')} Consigner</button>`}</div><p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">${C2.pts.map(p => esc(p.n)).join(' · ')}</p>`;
+    }
+    html += `<div class="acts" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost" data-a="consall">${st.consAll ? 'Déconsigner tout le tableau' : 'Consigner tout le tableau'}</button><button class="btn ghost" id="cls">Fermer</button></div>`;
+    box.innerHTML = `<div class="note sheet">${html}</div>`;
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('#cls', box).onclick = () => (box.innerHTML = '');
+    $$('[data-a]', box).forEach(b => (b.onclick = () => doA(b.dataset.a)));
+  };
+  const pane = () => {
+    const p = $('#pane');
+    if (sel.tab === 'log') {
+      p.innerHTML = `<div class="logbox">${st.log.map(lg).join('') || 'Journal vide.'}</div>`;
+      return;
+    }
+    if (sel.tab === 'ask') {
+      const Q = [
+        ['quand', 'Depuis quand / à quel moment ça arrive ?'],
+        ['quoi', 'Que faisiez-vous à ce moment-là ?'],
+        ['travaux', 'Y a-t-il eu des travaux ou des changements récents ?'],
+        ['meteo', 'Quel temps faisait-il ?'],
+        ['voisins', 'Les voisins ont-ils du courant ?']
+      ];
+      p.innerHTML = `<div class="opts">${Q.map(([k, q]) => `<button class="opt" data-q="${k}">${esc(q)}</button>`).join('')}</div>`;
+      $$('[data-q]', p).forEach(
+        b =>
+          (b.onclick = () => {
+            const k = b.dataset.q;
+            let r = F.ask && F.ask[k];
+            if (typeof r === 'function') r = r(H, t);
+            if (!r)
+              r = k === 'voisins' ? 'Oui, je crois que les voisins ont du courant.' : 'Je ne sais pas trop.';
+            logS(st, `« ${r} »`, 'ask');
+            rnd();
+          })
+      );
+      return;
+    }
+    if (sel.tab === 'act') {
+      const groups = H.C.map(c => {
+        const apps = Object.values(H.apps).filter(a => a.c === c.id),
+          lamps = H.lamps.filter(l => l.c === c.id);
+        if (!apps.length && !lamps.length) return '';
+        return `<details class="grp"><summary><b>${c.id}</b> ${esc(c.n)} ${powered(st, c) ? '' : '<span class="tag" style="background:var(--kobg)">coupé</span>'}</summary>
+    ${apps
+      .map(a => {
+        const A = st.apps[a.key],
+          on = appHeats(st, a);
+        return `<div class="itm"><span><b>${esc(a.n)}</b><small>${A.plug ? (A.moved ? 'branché ailleurs' : 'branché') : 'débranché'} · ${A.on ? 'en marche' : 'arrêté'}${on ? ' · fonctionne' : A.on && A.plug ? ' · ne fonctionne pas' : ''}</small></span><span class="mini">${a.fixed ? '' : `<button data-x="plug:${a.key}">${A.plug ? 'Débrancher' : 'Brancher'}</button>`}<button data-x="on:${a.key}">${A.on ? 'Arrêter' : 'Mettre en marche'}</button>${!a.fixed && A.plug === 0 ? `<button data-x="iso:${a.key}">Isolement de l'appareil</button>` : ''}${!a.fixed ? `<button data-x="mv:${a.key}">${A.moved ? 'Remettre à sa place' : 'Essayer sur une autre prise'}</button>` : ''}${a.key === 'four' ? `<button data-x="clock">Régler l'horloge</button>` : ''}</span></div>`;
+      })
+      .join('')}
+    ${lamps
+      .map(l => {
+        const s = st.lamps[l.key];
+        const lit = lampLit(st, l);
+        let ctr = '';
+        if (l.cmd === 'sa') ctr = `<button data-x="sa:${l.key}">Interrupteur : ${s ? 'ON' : 'off'}</button>`;
+        if (l.cmd === 'vv')
+          ctr = `<button data-x="vv0:${l.key}">Va-et-vient A : pos. ${s[0] + 1}</button><button data-x="vv1:${l.key}">Va-et-vient B : pos. ${s[1] + 1}</button>`;
+        if (l.cmd === 'tl')
+          ctr = [0, 1, 2].map(b => `<button data-x="bp${b}:${l.key}">Poussoir ${b + 1}</button>`).join('');
+        return `<div class="itm"><span><b>${esc(l.n)}</b><small>${lit ? 'allumé' : 'éteint'} · commande ${{ sa: 'simple allumage', vv: 'va-et-vient', tl: 'télérupteur' }[l.cmd]}</small></span><span class="mini">${ctr}<button data-x="nl:${l.key}">Essayer une lampe neuve</button></span></div>`;
+      })
+      .join('')}</details>`;
+      }).join('');
+      p.innerHTML = `<div class="mini" style="margin-bottom:8px"><button data-x="look">Regarder et sentir (sans démonter)</button><button data-x="hc">${st.night ? 'Revenir en heures pleines' : 'Attendre les heures creuses (22 h 30)'}</button></div>${groups}
+   <details class="grp"><summary><b>Démonter / inspecter</b> (consignation exigée)</summary>${H.C.map(c => `<div class="itm"><span><b>${c.id}</b><small>${esc(c.n)}</small></span><span class="mini">${c.pts.map(pt => `<button data-x="insp:${c.id}:${pt.i}">${esc(pt.n)}</button>`).join('')}<button data-x="inspb:${c.id}">Boîtes de dérivation et parcours</button></span></div>`).join('')}<div class="itm"><span><b>Tableau</b><small>raccordements des rangées</small></span><span class="mini"><button data-x="insptab">Ouvrir le tableau</button></span></div></details>`;
+      $$('[data-x]', p).forEach(b => (b.onclick = () => doX(b.dataset.x)));
+      return;
+    }
+    if (sel.tab === 'mes') {
+      const ptOpts = H.C.flatMap(c =>
+        c.pts.map(pt => `<option value="${c.id}:${pt.i}">${c.id} · ${esc(pt.n)}</option>`)
+      ).join('');
+      const cOpts = H.C.map(c => `<option value="${c.id}">${c.id} · ${esc(c.n)}</option>`).join('');
+      const lOpts = H.lamps.map(l => `<option value="${l.key}">${esc(l.n)}</option>`).join('');
+      p.innerHTML = `<div class="mform"><b>${ic('meter')} Multimètre sous tension (EPI, CAT III)</b><select id="m1">${ptOpts}</select><button class="btn" data-m="v">Mesurer L-N, L-PE, N-PE</button></div>
+   <div class="mform"><b>${ic('bulb')} Éclairage sous tension</b><select id="m5">${lOpts}</select><div class="mini"><button data-m="ein">Entrée de la commande</button><button data-m="eout">Sortie de la commande (retour)</button><button data-m="eA1">Bobine A1-A2 pendant un appui</button></div></div>
+   <div class="mform"><b>${ic('meter')} Pince ampèremétrique</b><select id="m2">${cOpts}</select><div class="mini"><button data-m="ich">Courant de charge (un conducteur)</button><button data-m="ifu">Courant de fuite (L + N ensemble)</button></div></div>
+   ${H.C.find(c => c.id === 'C10') ? `<div class="mform"><b>${ic('flame')} Chauffe-eau sous tension</b><div class="mini"><button data-m="cjb">Bobine du contacteur J/N</button><button data-m="cjs">Bornes du chauffe-eau</button></div></div>` : ''}
+   <div class="mform"><b>${ic('shield')} Contrôleur de différentiel</b><select id="m4">${H.ids.map(i => `<option>${i.id}</option>`).join('')}</select><button class="btn" data-m="ctrl">Essai à 30 mA</button></div>
+   <div class="mform hors"><b>${ic('helmet')} Hors tension — consignation obligatoire</b><select id="m3">${cOpts}</select><div class="mini"><button data-m="rln">Résistance phase-neutre (appareils débranchés)</button><button data-m="iso">Isolement du circuit 500 V</button><button data-m="cpe">Continuité du PE jusqu'au dernier point</button><button data-m="cnav">Continuité des navettes / poussoirs</button><button data-m="rbob">Résistance bobine du télérupteur</button><button data-m="rce">Résistance et thermostat du chauffe-eau</button></div></div>`;
+      $$('[data-m]', p).forEach(b => (b.onclick = () => doM(b.dataset.m)));
+    }
+  };
   const diag = () => {
     const fams = shuf(FAULTS.filter(f => f.k !== F.k)).sort((a, b) => (b.fam === F.fam) - (a.fam === F.fam));
     const causes = shuf([F.name, ...fams.slice(0, 3).map(f => f.name)]);

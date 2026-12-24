@@ -526,6 +526,7 @@ function bacOpen(B0, back, intro, opt = {}) {
       lastSvg = html;
     }
     setVB();
+    if (!$('#bpow')) return;
     $('#bpow').classList.toggle('on', bacAnyOn(sim));
     $('#bvt').classList.toggle('on', vueT);
     $('#bvi').classList.toggle('on', vueI);

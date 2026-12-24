@@ -762,7 +762,7 @@ function diagHome(back = home) {
     seenOf = L => L.filter(x => st.done[x.ci + '-' + x.k]).length,
     pc = Math.round((Object.keys(st.done).length / DSC.length) * 100);
   app.innerHTML = `<div class="wrap dxh" style="--c:#5e35b1;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="dxh-hero"><div class="dxh-ph" aria-hidden="true"><span>${ic('phone')}</span></div><div><h2>Diagnostic express</h2><p>Un client appelle et décrit sa panne avec ses mots. Pose les bonnes questions, le moins possible, et trouve la panne avant de prendre la route.</p></div></header>
+ <header class="dxh-hero"><div class="dxh-ph" aria-hidden="true"><span>${ic('phone')}</span></div><div><h2>Diagnostic express</h2><p>Un client appelle et décrit sa panne avec ses mots. Pose toutes les questions que tu veux, et trouve la panne avant de prendre la route.</p></div></header>
  <div class="dxh-stats"><div><b>${st.n}</b><small>appels</small></div><div><b>${st.ok}</b><small>bons diagnostics</small></div><div><b>${st.perfect || 0}</b><small>★★★</small></div><div><b>${pc} %</b><small>des ${DSC.length} cas</small></div></div>
  <button class="dxh-go" id="go"><span class="dxh-ring">${ic('phone')}</span><span><b>Décrocher le téléphone</b><small>Un appel au hasard, tous niveaux</small></span></button>
  <h3 class="cab-h">Par niveau</h3><div class="dlevels">${DLVL.map((n, i) => {
@@ -804,12 +804,31 @@ const DQS = {
   picote: 'Un picotement ?',
   age: "L'âge de l'installation ?"
 };
-/** Étoiles selon le nombre d'indices utilisés (pour un bon diagnostic). */
-const diagStars = n => (n <= 2 ? 3 : n <= 4 ? 2 : 1);
+// autres mots qui mènent au même indice, pour les questions écrites à la main
+const DQ_MOTS = {
+  quoi: 'saute tombe disjoncte declenche baisse',
+  reset: 'remonte rearme relever tient',
+  quand: 'moment instant minutes commence',
+  zone: 'maison piece partie partout etage coupe',
+  appareil: 'marche allume utilise machine',
+  debranch: 'debranche enlever retirer',
+  meteo: 'pluie pleut pleuvait humide orage temps',
+  travaux: 'travaux perce bricole peinture renovation',
+  odeur: 'odeur brule sent fumee chaud noir',
+  bruit: 'bruit claque gresille bourdonne entend',
+  lumiere: 'lumiere lampe ampoule eclairage clignote',
+  voisins: 'voisin rue quartier immeuble',
+  linky: 'compteur linky ecran',
+  heure: 'heure nuit soir matin',
+  picote: 'picote decharge electrise chatouille touche',
+  age: 'age ancien vieux date annee neuf'
+};
+/** Étoiles selon le nombre de fausses pistes : les questions, elles, sont libres. */
+const diagStars = n => Math.max(1, 3 - n);
 
 /**
- * Un appel : le scénario est affiché d'emblée, chaque question est un indice qui coûte
- * des points, et les pistes possibles sont visibles : on donne son diagnostic quand on veut.
+ * Un appel : le client raconte, on pose autant de questions qu'on veut (proposées ou écrites à la main),
+ * et on donne son diagnostic quand on veut. Une fausse piste ne termine pas l'appel : elle coûte une étoile.
  */
 function diagCall(fam, back, lvl = 0) {
   carnetAtelier('depannage');
@@ -838,15 +857,15 @@ function diagCall(fam, back, lvl = 0) {
   // pistes proposées : plus le niveau monte, plus elles sont proches (même famille) et nombreuses
   const same = shuf(DCASES.filter((x, i) => i !== sc.ci && x.fam === c.fam)),
     diff = shuf(DCASES.filter(x => x.fam !== c.fam)),
-    nSame = [0, 0, 1, 3, 4][c.lvl] || 2,
-    nOpt = c.lvl >= 4 ? 5 : 4,
+    nSame = [0, 1, 3, 4, 5][c.lvl] || 2,
+    nOpt = c.lvl >= 4 ? 7 : c.lvl >= 2 ? 6 : 5,
     picks = same
       .slice(0, nSame)
       .concat(diff)
       .slice(0, nOpt - 1);
   const opts = shuf([c.diag, ...picks.map(x => x.diag)]);
   const asked = [],
-    MAXQ = 10,
+    rates = [], // diagnostics déjà écartés
     calm = FX_CALM(),
     av = indus ? '👷' : who[0].startsWith('Mme') ? '👩' : '👨',
     groups = DQ_GROUPS.map(([t, keys]) => [t, keys.filter(k => DQ.some(q => q[0] === k))]),
@@ -905,14 +924,15 @@ function diagCall(fam, back, lvl = 0) {
       };
   };
   let lastSaid = '';
-  // humeur du client : sa patience baisse à chaque question
-  const MOODS = [
-    [0, '😊', 'calme'],
-    [3, '🙂', 'attentif'],
-    [6, '😐', "s'impatiente"],
-    [8, '😤', 'pressé']
-  ];
-  const mood = () => MOODS.filter(m => asked.length >= m[0]).pop();
+  // le client a tout son temps : seule une fausse piste le fait douter
+  const mood = () =>
+    rates.length > 1
+      ? [0, '😕', 'il doute un peu']
+      : rates.length
+        ? [0, '🤔', 'il réfléchit']
+        : asked.length > 3
+          ? [0, '🙂', 'en confiance']
+          : [0, '😊', 'à l’écoute'];
   const leave = () => {
     hush();
     go(back);
@@ -968,12 +988,10 @@ function diagCall(fam, back, lvl = 0) {
     if (wh === 'c') say((lastSaid = txt));
   };
   const starsLive = () => {
-    const n = asked.length,
-      s = diagStars(n),
-      left = n <= 2 ? 2 - n : n <= 4 ? 4 - n : -1,
+    const nu = asked.filter(k => useful.has(k)).length,
       M = mood();
     $('#stars').innerHTML =
-      `${starsH(s)}<small>${left > 0 ? `encore ${left} question${left > 1 ? 's' : ''} sans perdre d'étoile` : left === 0 ? 'la prochaine question coûte une étoile' : 'gain minimum'}</small>`;
+      `${starsH(diagStars(rates.length))}<small>${nu ? `${nu} indice${nu > 1 ? 's' : ''} qui parle${nu > 1 ? 'nt' : ''}` : 'questions illimitées'}</small>`;
     const me = $('#mood');
     if (me && me.textContent !== M[1]) {
       me.textContent = M[1];
@@ -982,35 +1000,74 @@ function diagCall(fam, back, lvl = 0) {
       me.classList.add('pop');
     }
     $('#md').textContent = M[2];
-    $('#pat').style.setProperty('--p', Math.max(0, 100 - n * 10));
+    $('#pat').style.setProperty('--p', Math.min(100, (nu / Math.max(1, useful.size)) * 100));
   };
   const dock = () => {
     starsLive();
     const n = asked.length,
       d = $('#dock');
     if (answered) return;
-    d.innerHTML =
-      n < MAXQ
+    d.innerHTML = `${
+      n < DQ.length
         ? `<div class="dx-tabs">${groups.map(([, keys], i) => (keys.some(k => !asked.includes(k)) ? `<button data-g="${i}" aria-pressed="${i === grp}">${gShort[i] || groups[i][0]}</button>` : '')).join('')}</div>
   <div class="dx-qs">${groups[grp][1]
     .filter(k => !asked.includes(k))
     .map(k => `<button data-q="${k}"${busy ? ' disabled' : ''}>${esc(qTxt(k))}</button>`)
-    .join('')}</div>
-  <div class="dx-bar"><small>${n}/${MAXQ} questions</small><button class="dx-found" id="found">${ic('okc')} J'ai trouvé !</button></div>`
-        : `<div class="dx-bar"><small>Le client n'a plus de temps.</small><button class="dx-found" id="found">${ic('okc')} Donner mon diagnostic</button></div>`;
+    .join('')}</div>`
+        : ''
+    }
+  <form class="dx-libre" id="dxf"><input id="dxl" autocomplete="off" enterkeyhint="send" placeholder="Ou écris ta question…" aria-label="Ta question"><button class="dx-found" type="button" id="found">${ic('okc')} J'ai trouvé</button></form>`;
+    $('#dxf').onsubmit = e => {
+      e.preventDefault();
+      const v = $('#dxl').value.trim();
+      if (v) libre(v);
+    };
     $$('[data-g]', d).forEach(b => (b.onclick = () => ((grp = +b.dataset.g), dock())));
     $$('[data-q]', d).forEach(b => (b.onclick = () => askQ(b.dataset.q)));
     $('#found', d).onclick = choose;
   };
-  const askQ = k => {
+  /** Question écrite à la main : on retrouve l'indice qui lui ressemble le plus. */
+  const libre = txt => {
+    if (busy || answered) return;
+    const M = nrm(txt)
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length > 3 && !STOPW.has(w)),
+      L = DQ.map(q => {
+        const K = nrm(q[1] + ' ' + (DQS[q[0]] || '') + ' ' + (DQ_MOTS[q[0]] || '')).split(/[^a-z0-9]+/);
+        return [
+          M.reduce(
+            (a, w) =>
+              a +
+              (K.includes(w)
+                ? 2
+                : w.length > 4 && K.some(k => k.length > 4 && k.slice(0, 5) === w.slice(0, 5))
+                  ? 1.5
+                  : 0),
+            0
+          ),
+          q[0]
+        ];
+      }).sort((a, b) => b[0] - a[0]);
+    if (L[0][0] >= 1.5) return askQ(L[0][1], txt);
+    bubble('m', txt);
+    bubble(
+      'c',
+      pick([
+        'Euh… je ne suis pas sûr de comprendre. Demandez-moi ce que j’ai vu, senti ou entendu.',
+        'Vous pouvez me le dire plus simplement ?'
+      ])
+    );
+    dock();
+  };
+  const askQ = (k, txt) => {
     if (busy || answered) return;
     busy = true;
-    asked.push(k);
+    if (!asked.includes(k)) asked.push(k);
     if (!groups[grp][1].some(x => !asked.includes(x)))
       grp = groups.findIndex(([, ks]) => ks.some(x => !asked.includes(x)));
     if (grp < 0) grp = 0;
     hush();
-    bubble('m', qTxt(k));
+    bubble('m', txt || qTxt(k));
     fxSound('tick');
     dock();
     $('#chat').insertAdjacentHTML(
@@ -1018,21 +1075,12 @@ function diagCall(fam, back, lvl = 0) {
       '<div class="dx-msg c typing"><span class="dx-wave"><i></i><i></i><i></i><i></i><i></i></span><small>parle…</small></div>'
     );
     toEnd();
-    const n = asked.length,
-      extra =
-        n === MAXQ
-          ? ' Bon, écoutez, j’ai assez répondu ! Vous en pensez quoi ?'
-          : n === 6
-            ? ' … Vous en avez encore pour longtemps ?'
-            : n === 8
-              ? ' Faites vite s’il vous plaît, je n’ai pas toute la journée !'
-              : '';
     setTimeout(
       () => {
         const ty = $('.dx-msg.typing');
         if (!ty) return;
         ty.remove();
-        bubble('c', ans[k] + extra);
+        bubble('c', ans[k]);
         fxSound('pop');
         busy = false;
         dock();
@@ -1057,23 +1105,47 @@ function diagCall(fam, back, lvl = 0) {
   };
   const choose = () =>
     sheet(
-      `<button class="dx-x sm" id="shx" aria-label="Revenir à l'appel">${ic('x')}</button><h3>Ton diagnostic</h3><p class="dx-sub">${asked.length ? `Avec ${asked.length} question${asked.length > 1 ? 's' : ''}` : 'Sans aucune question'} : ${starsH(diagStars(asked.length))} si c'est juste.</p>
-  <div class="dx-opts">${opts.map((o, i) => `<button data-o="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(o)}</span></button>`).join('')}</div>`,
+      `<button class="dx-x sm" id="shx" aria-label="Revenir à l'appel">${ic('x')}</button><h3>Ton diagnostic</h3><p class="dx-sub">${starsH(diagStars(rates.length))} si c'est juste. Une fausse piste n’arrête pas l’appel, elle coûte une étoile.</p>
+  <div class="dx-opts">${opts.map((o, i) => `<button data-o="${i}"${rates.includes(i) ? ' disabled' : ''}><i>${String.fromCharCode(65 + i)}</i><span>${esc(o)}</span></button>`).join('')}</div>`,
       r => {
         $('#shx', r).onclick = () => $('#dxs').remove();
         $$('[data-o]', r).forEach(b => (b.onclick = () => answer(+b.dataset.o)));
       }
     );
   const answer = i => {
-    if (answered) return;
+    if (answered || rates.includes(i)) return;
+    // fausse piste : le client dit ce qui ne colle pas, et l'appel continue
+    if (opts[i] !== c.diag && rates.length < 2) {
+      rates.push(i);
+      $('#dxs').remove();
+      hush();
+      bubble('m', 'Je pense que c’est : ' + opts[i]);
+      const k = pick([...useful].filter(q => !asked.includes(q) && ans[q] && DQ.some(z => z[0] === q)));
+      setTimeout(
+        () => {
+          if (!$('#chat')) return;
+          bubble(
+            'c',
+            k
+              ? `Hmm, ça m’étonnerait. ${DQS[k]} ${ans[k]}`
+              : 'Hmm, avec tout ce que je vous ai dit, ça m’étonnerait. Relisez mes réponses ?'
+          );
+          if (k) asked.push(k);
+          dock();
+        },
+        calm ? 60 : 800
+      );
+      fxSound('ko');
+      return dock();
+    }
     answered = true;
     clearInterval(timer);
     hush();
     const ok = opts[i] === c.diag,
       n = asked.length,
       nu = asked.filter(k => useful.has(k)).length,
-      stars = ok ? diagStars(n) : 0,
-      xp = ok ? 10 + stars * 5 : 2,
+      stars = ok ? diagStars(rates.length) : 0,
+      xp = (ok ? 10 + stars * 5 : 2) + Math.min(8, nu),
       dur = mm(Math.round((Date.now() - t0) / 1000)),
       now = new Date();
     st.n++;

@@ -220,3 +220,9 @@ function jxBtnBind(el, th) {
     } else jxMus(null);
   };
 }
+// l'application passe en arrière-plan : tout se tait, et reprend au retour
+document.addEventListener('visibilitychange', () => {
+  if (!JXS.ac) return;
+  if (document.hidden) JXS.ac.suspend();
+  else if (jxOn()) JXS.ac.resume();
+});
