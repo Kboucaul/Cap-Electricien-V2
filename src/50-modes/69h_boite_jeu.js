@@ -38,7 +38,7 @@ function boiteHome(back = home) {
   if (S.bo) return boBureau();
   bacDefsOn();
   app.innerHTML = `<div class="bo-in"><button class="back" id="bk">${ic('back')} Retour</button><div class="bo-in-h">${boSvg(boArt(['cli', { n: 'Mme Morel', h: 1 }]), 360, 300, 'preserveAspectRatio="xMidYMid slice"')}<h1>Ma boîte</h1></div>
- <blockquote class="bo-dit">« Alors c’est toi, le petit nouveau ? Mireille Morel. Trente ans que je tire des câbles dans cette ville. Je t’apprends le métier, le vrai. Et un jour, tu me piqueras mes clients. »</blockquote>
+ <blockquote class="bo-dit">« Alors c’est toi, le petit nouveau ? Mireille Morel. Trente-cinq ans que je tire des câbles dans cette ville. Je t’apprends le métier, le vrai. Et un jour, tu me piqueras mes clients. »</blockquote>
  <ol class="bo-ch">${BO_CHAP.map(([a], i) => `<li><b>${a}</b><span>${['Dépannages et chantiers pour Morel. Une paie, des habilitations.', 'Ton enseigne, tes prix, tes devis, tes factures.', 'Une société, des salariés qui t’appellent du chantier.', 'Former celui ou celle qui prendra ta place.'][i]}</span></li>`).join('')}</ol>
  <label class="bo-nom">Ton prénom<input id="bnom" maxlength="16" value="${boAttr(S.nom || '')}" autocomplete="off"></label><button class="btn y bo-go" id="bgo">Premier jour de travail</button>
  <p class="bo-pt">Une carrière complète, qui se joue sur des semaines. Tout est sauvegardé. Les salaires, taxes et cotisations sont ceux de 2026, arrondis ; les prix sont des ordres de grandeur.</p></div>`;

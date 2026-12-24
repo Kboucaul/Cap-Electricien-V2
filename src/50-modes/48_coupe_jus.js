@@ -28,6 +28,43 @@ const CJ_FOND = [
   ['#4a3a16', '#1a1408', '#ffd23d']
 ];
 const cjS = () => S.cj || (S.cj = { best: 0, by: {}, lv: 0, mode: 'normal' });
+/**
+ * Réglage des gestes. dep : part de case à parcourir avant le premier pas de côté. tap : mouvement permis pour tourner (points).
+ * bas : attente et distance avant la descente. v, d, r : vitesse, distance (en cases) et droiture d'un vrai coup sec vers le bas.
+ * rep : attente puis cadence quand on garde une flèche appuyée. neuf : un câble tout juste arrivé ne peut pas être lâché.
+ */
+const CJ_GE = {
+  doux: { n: 'Doux', dep: 0.82, tap: 13, bas: [280, 1.25], v: 0.75, d: 1.8, r: 2.2, rep: [300, 95], neuf: 320 },
+  moyen: {
+    n: 'Moyen',
+    dep: 0.66,
+    tap: 11,
+    bas: [230, 1.05],
+    v: 0.72,
+    d: 1.4,
+    r: 1.7,
+    rep: [240, 70],
+    neuf: 220
+  },
+  vif: { n: 'Vif', dep: 0.5, tap: 9, bas: [210, 0.95], v: 0.42, d: 0.8, r: 1, rep: [185, 48], neuf: 0 }
+};
+const cjGe = () => CJ_GE[cjS().ge] || CJ_GE.doux;
+/** Le choix du réglage : trois boutons. */
+const cjGeHtml = () =>
+  `<div class="cj-ge" role="radiogroup" aria-label="Sensibilité des gestes"><span>Gestes</span>${Object.entries(
+    CJ_GE
+  )
+    .map(([k, g]) => `<button role="radio" data-ge="${k}" aria-checked="${cjGe() === g}">${g.n}</button>`)
+    .join('')}</div>`;
+const cjGeBind = () =>
+  $$('[data-ge]').forEach(
+    b =>
+      (b.onclick = () => {
+        cjS().ge = b.dataset.ge;
+        save();
+        $$('[data-ge]').forEach(z => z.setAttribute('aria-checked', z === b));
+      })
+  );
 
 // ---------- images ----------
 const CJ_SP = {};
@@ -308,12 +345,13 @@ function cjHome(back = home) {
        `<button role="radio" data-md="${k}" style="--mc:${m.c}"><b>${m.n}</b><small>${s.by[k] ? `record ${dNum(s.by[k])}` : m.d}</small></button>`
    )
    .join('')}</div>
- <button class="btn y rn-go" id="go">${ic('lire')} Jouer</button>
+ <button class="btn y rn-go" id="go">${ic('lire')} Jouer</button>${cjGeHtml()}
  <details class="fold"><summary>${ic('info')} Comment on joue</summary><ul class="rn-help"><li><b>Glisse</b> : le câble suit ton doigt, à gauche et à droite.</li><li><b>Touche</b> l’écran : il tourne.</li><li><b>Glisse vers le bas</b> d’un coup sec : il tombe. Lentement : il descend avec ton doigt.</li><li>Quand une ligne disparaît, ce qui était dessus tombe : les <b>réactions en chaîne</b> rapportent beaucoup.</li><li>Chaque défaut éliminé charge la <b>foudre</b>. Pleine, touche-la : ton câble coupera toute sa rangée et toute sa colonne.</li><li>Armoire pleine ? Une fois par partie, une bonne réponse fait de la place.</li><li>Clavier : flèches, espace pour tomber, F pour la foudre, P pour la pause.</li></ul></details></div>`;
   $('#bk').onclick = () => go(back);
   const show = () => $$('[data-md]').forEach(b => b.setAttribute('aria-checked', b.dataset.md === s.mode));
   $$('[data-md]').forEach(b => (b.onclick = () => ((s.mode = b.dataset.md), save(), show())));
   show();
+  cjGeBind();
   // décor animé : des câbles tombent derrière le titre
   const cv = $('#cjd'),
     x = cv.getContext('2d'),
@@ -953,10 +991,11 @@ function cjGame(mode, back) {
     G.st = 'pause';
     jxMuffle(true);
     ov(
-      `<div class="rn-card"><h3>Pause</h3><p>${dNum(G.sc)} points, niveau ${G.lv}.</p><button class="btn y rn-go" id="jok">Reprendre</button><div class="sv-2"><button class="btn" id="jno">Quitter</button>${jxBtn('jso')}</div></div>`
+      `<div class="rn-card"><h3>Pause</h3><p>${dNum(G.sc)} points, niveau ${G.lv}.</p><button class="btn y rn-go" id="jok">Reprendre</button>${cjGeHtml()}<div class="sv-2"><button class="btn" id="jno">Quitter</button>${jxBtn('jso')}</div></div>`
     );
     E('jok').onclick = () => (ov(''), jxMuffle(false), (G.st = was));
     E('jno').onclick = () => (garde(), go(back));
+    cjGeBind();
     jxBtnBind(E('jso'), () => 'cables');
   };
   E('jp').onclick = pause;
@@ -1241,10 +1280,17 @@ function cjGame(mode, back) {
   };
 
   // ============================================================ commandes
-  let GE = null; // geste : { x0, y0, c0, id de la pièce, bas : la descente est permise, H : historique }
+  let GE = null, // geste : { x0, y0, c0, k : colonnes parcourues, id de la pièce, bas : la descente est permise, H : historique }
+    nId = 0,
+    nT = 0; // la pièce en cours, et depuis quand elle est là
   const suisDoigt = () => {
     if (!GE || G.st !== 'tombe') return;
-    const but = Math.max(0, Math.min(CJ_W - 1, GE.c0 + Math.round((GE.x - GE.x0) / (cs * 0.92))));
+    // un pas ne se fait qu'une fois la case presque traversée, et ne se défait pas au moindre tremblement
+    const d = (GE.x - GE.x0) / cs,
+      dep = cjGe().dep;
+    while (d >= GE.k + dep) GE.k++;
+    while (d <= GE.k - dep) GE.k--;
+    const but = Math.max(0, Math.min(CJ_W - 1, GE.c0 + GE.k));
     let n = 0;
     while (G.p.c !== but && n++ < 8) if (!shift(Math.sign(but - G.p.c))) break;
   };
@@ -1261,6 +1307,7 @@ function cjGame(mode, back) {
       xd: e.clientX,
       yd: e.clientY,
       c0: G.p ? G.p.c : 3,
+      k: 0,
       id: G.p ? G.p.id : 0,
       t: performance.now(),
       bas: true,
@@ -1279,12 +1326,15 @@ function cjGame(mode, back) {
     if (GE.H.length > 12) GE.H.shift();
     const dx = Math.abs(GE.x - GE.xd),
       dy = GE.y - GE.yd;
-    if (dx > 9 || Math.abs(dy) > 9) GE.mv = true;
+    const g = cjGe();
+    if (dx > g.tap || Math.abs(dy) > g.tap) GE.mv = true;
     if (G.p && GE.id !== G.p.id) {
       // nouvelle pièce sous le même doigt : elle repart de sa propre colonne
       if (GE.id) {
         GE.c0 = G.p.c;
         GE.x0 = GE.x;
+        GE.k = 0;
+        GE.bas = false; // ce geste visait la pièce d'avant : il ne lâche pas la nouvelle
       }
       GE.id = G.p.id;
     }
@@ -1295,14 +1345,20 @@ function cjGame(mode, back) {
     if (GE.sens === 'v' && dx > cs * 1.1 && dx > Math.abs(GE.y - GE.y0)) {
       GE.sens = 'h';
       GE.x0 = GE.x;
+      GE.k = 0;
       GE.c0 = G.p ? G.p.c : 3;
     }
-    if (GE.bas && performance.now() - GE.t > 210)
-      while (GE.y - GE.y0 > cs * 0.95) {
-        GE.y0 += cs * 0.95;
+    if (GE.bas && GE.sens !== 'h' && performance.now() - GE.t > g.bas[0])
+      while (GE.y - GE.y0 > cs * g.bas[1]) {
+        GE.y0 += cs * g.bas[1];
         if (!descend()) break;
       }
   });
+  /** Faire tomber, sauf si la pièce vient d'arriver : on visait celle d'avant. */
+  const lache = () => {
+    if (G.p && performance.now() - nT < cjGe().neuf) return;
+    chute();
+  };
   const leve = () => {
     const g = GE;
     GE = null;
@@ -1311,13 +1367,15 @@ function cjGame(mode, back) {
     if (!g.mv && n - g.t < 320) return turn();
     // vitesse du doigt sur les derniers instants : un coup sec vers le bas fait tomber
     const h = g.H.find(q => n - q[0] < 110) || g.H[0],
-      v = (g.y - h[1]) / Math.max(12, n - h[0]);
-    if (g.bas && g.sens !== 'h' && v > 0.42 && g.y - g.yd > 26) chute();
+      v = (g.y - h[1]) / Math.max(12, n - h[0]),
+      o = cjGe(),
+      dy = g.y - g.yd;
+    if (g.bas && g.sens !== 'h' && v > o.v && dy > cs * o.d && dy > Math.abs(g.x - g.xd) * o.r) lache();
   };
   zone.addEventListener('pointerup', leve);
   zone.addEventListener('pointercancel', () => (GE = null));
   root.addEventListener('contextmenu', e => e.preventDefault());
-  const act = { l: () => shift(-1), r: () => shift(1), t: turn, d: chute };
+  const act = { l: () => shift(-1), r: () => shift(1), t: turn, d: lache };
   root.querySelectorAll('[data-k]').forEach(b => {
     let tm = 0;
     const fin = () => (clearTimeout(tm), b.classList.remove('on'));
@@ -1328,9 +1386,10 @@ function cjGame(mode, back) {
       const k = b.dataset.k;
       act[k]();
       if (k === 'l' || k === 'r') {
-        const rep = () => (act[k](), (tm = setTimeout(rep, 48)));
+        const [att, cad] = cjGe().rep,
+          rep = () => (act[k](), (tm = setTimeout(rep, cad)));
         clearTimeout(tm);
-        tm = setTimeout(rep, 185);
+        tm = setTimeout(rep, att);
       }
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => b.addEventListener(n, fin));
@@ -1365,6 +1424,9 @@ function cjGame(mode, back) {
   size();
   ro.observe(E('jb'));
   let last = 0;
+  const arrivee = now => {
+    if (G.p && G.p.id !== nId) ((nId = G.p.id), (nT = now));
+  };
   const loop = now => {
     if (!cv.isConnected) {
       ro.disconnect();
@@ -1377,6 +1439,7 @@ function cjGame(mode, back) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.04, (now - (last || now)) / 1000);
     last = now;
+    arrivee(now);
     if (document.hidden || G.gel) return;
     avance(dt);
     dessine();

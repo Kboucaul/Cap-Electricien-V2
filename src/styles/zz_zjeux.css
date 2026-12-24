@@ -410,9 +410,39 @@ html:has(.cj-g, .sv, .hv) body {
   width: 100%;
   max-width: 430px;
   display: grid;
-  grid-template-columns: 1fr 1fr 78px 1fr 1fr;
+  grid-template-columns: 1fr 1fr 62px 1fr 1fr;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+.cj-k .cj-fo {
+  justify-self: center;
+}
+.cj-ge {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr;
+  align-items: center;
+  gap: 7px;
+  margin: 13px 0 4px;
+}
+.cj-ge span {
+  padding-right: 6px;
+  font-weight: 800;
+  font-size: 15.5px;
+}
+.cj-ge button {
+  min-height: 44px;
+  border: 2px solid var(--line2);
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font:
+    800 15px Nunito,
+    sans-serif;
+}
+.cj-ge button[aria-checked='true'] {
+  border-color: #ffcf1a;
+  background: #ffcf1a;
+  color: #14204a;
 }
 .cj-k button {
   display: grid;
@@ -442,16 +472,16 @@ html:has(.cj-g, .sv, .hv) body {
 }
 .cj-k .cj-fo {
   position: relative;
-  width: 78px;
-  height: 78px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #0b1433;
   color: #ffffff70;
 }
 .cj-fo svg {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 29px;
+  height: 29px;
   fill: currentColor;
 }
 .cj-fo i {
