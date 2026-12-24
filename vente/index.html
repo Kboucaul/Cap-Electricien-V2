@@ -15497,6 +15497,694 @@ html:has(.cj-g, .sv, .hv) body {
   text-decoration: line-through;
 }
 
+/* ---------- SOS Dépannage : le chef, le client dessiné, les tuiles de questions ---------- */
+.sos {
+  grid-template-rows: auto auto 1fr auto;
+}
+.pnj {
+  display: block;
+  overflow: visible;
+}
+.pnj-o {
+  opacity: 0;
+}
+.pnj-y {
+  transform-origin: 80px 73px;
+  animation: pnjy 4.6s infinite;
+}
+@keyframes pnjy {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.pnj.parle .pnj-b {
+  opacity: 0;
+}
+.pnj.parle .pnj-o {
+  opacity: 1;
+  transform-origin: 80px 98px;
+  animation: pnjo 0.24s infinite alternate;
+}
+@keyframes pnjo {
+  from {
+    transform: scale(0.8, 0.3);
+  }
+  to {
+    transform: scale(1, 1.1);
+  }
+}
+
+/* choix de l'aide, sur l'accueil */
+.sos-ai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.sos-ai button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 8px 12px;
+  border: 3px solid #ffffff30;
+  border-radius: 19px;
+  background: #ffffff14;
+  color: #fff;
+  text-align: center;
+  font: inherit;
+}
+.sos-ai button[aria-pressed='true'] {
+  border-color: #ffcf1a;
+  background: #ffffff26;
+}
+.sos-ai svg {
+  width: 58px;
+  height: 58px;
+}
+.sos-ai b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sos-hero .sos-ai small {
+  display: block;
+  margin-top: 3px;
+  padding: 0;
+  background: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sos-5 {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 16px;
+  padding: 10px 16px;
+  border-radius: 19px;
+  background: var(--paper2);
+  border: 2px solid var(--line2);
+  list-style: none;
+}
+.sos-5 li {
+  display: grid;
+  grid-template-columns: 30px auto 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+}
+.sos-5 i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0f6ea8;
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+}
+.sos-5 b {
+  font-size: 17px;
+}
+.sos-5 small {
+  font-size: 15px;
+  color: var(--ink2);
+}
+.sos-ec {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 15px 17px;
+  border: 0;
+  border-radius: 19px;
+  background: #ffcf1a;
+  color: #14204a;
+  text-align: left;
+  font: inherit;
+}
+.sos-ec svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.sos-ec b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.sos-ec small {
+  font-size: 15px;
+}
+.sos-pl small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+
+/* la méthode et la carte du chef */
+.sos-gd {
+  padding: 8px 12px 10px;
+  background: #123a6b;
+  color: #fff;
+}
+.sos-et {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 736px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.sos-et li {
+  padding: 6px 0 0;
+  border-top: 5px solid #ffffff38;
+  border-radius: 3px;
+  color: #c5d8f2;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.sos-et .fait {
+  border-color: #5fd08a;
+}
+.sos-et .on {
+  border-color: #ffcf1a;
+  color: #fff;
+  font-weight: 800;
+}
+.sos-ch2 {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 4px 11px;
+  max-width: 736px;
+  margin: 9px auto 0;
+}
+.chf {
+  overflow: hidden;
+}
+.sos-ch2 > i svg {
+  width: 50px;
+  height: 56px;
+  margin-left: -3px;
+}
+.sos-ch2 b {
+  display: block;
+  font-size: 17.5px;
+  line-height: 1.2;
+}
+.sos-ch2 p {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  line-height: 1.32;
+  color: #dbe8fa;
+}
+.sos-ch2 p.sens {
+  margin: 0 0 7px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: #ffffff1f;
+  color: #fff;
+}
+.sos-va,
+.sos-ap {
+  grid-column: 1 / -1;
+  min-height: 46px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 14px;
+  background: #ffcf1a;
+  color: #14204a;
+  font:
+    800 17px Nunito,
+    sans-serif;
+}
+.sos-ap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 736px;
+  margin: 8px auto 0;
+  background: #ffffff24;
+  color: #fff;
+}
+.sos-ap svg {
+  width: 32px;
+  height: 34px;
+}
+.sos-lu {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 6px;
+}
+.sos-lu button {
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 13px;
+  background: #fff;
+  color: #14204a;
+  font:
+    800 15px/1.15 Nunito,
+    sans-serif;
+}
+.sos-lu button:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+/* ce que ça veut dire */
+.sos-se {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 14px 0;
+  padding: 9px 13px;
+  border-radius: 15px;
+  background: light-dark(#fff3c4, #3a3214);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.sos-se svg {
+  width: 36px;
+  height: 40px;
+}
+.sos-sh .sos-se {
+  margin: 0 0 8px;
+}
+.sos-sui {
+  margin: 0 0 8px;
+  padding: 11px 14px;
+  border-radius: 17px;
+  background: #123a6b;
+  color: #fff;
+}
+.sos-sui b {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.sos-sui p {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  line-height: 1.32;
+  color: #dbe8fa;
+}
+
+/* le client chez lui */
+.sos main.cli {
+  display: block;
+  padding: 0 0 16px;
+  overflow-y: auto;
+}
+.sos-sc {
+  position: relative;
+  min-height: 176px;
+  padding: 14px 14px 16px 132px;
+  overflow: hidden;
+}
+.sos-dec {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sos-dec.noir {
+  filter: brightness(0.38);
+}
+.sos-sc > .pnj {
+  position: absolute;
+  left: 2px;
+  bottom: -14px;
+  width: 134px;
+  height: 160px;
+}
+.sos-bu {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 110px;
+  padding: 13px 16px;
+  border-radius: 21px;
+  background: #fff;
+  color: #14204a;
+  box-shadow: 0 5px 16px #0003;
+  animation: svin 0.28s;
+}
+.sos-bu::before {
+  content: '';
+  position: absolute;
+  left: -13px;
+  top: 58px;
+  border: 9px solid transparent;
+  border-right-color: #fff;
+  border-left-width: 0;
+  border-right-width: 15px;
+}
+.sos-bu p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.sos-bu small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f6ea8;
+}
+
+/* questions : les sujets en tuiles, puis de grandes bulles */
+.qg {
+  padding: 13px 14px 0;
+}
+.qg-t {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.qg-t button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  min-height: 104px;
+  padding: 10px 3px 8px;
+  border: 0;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--q) 13%, var(--paper2));
+  color: var(--ink);
+  font:
+    800 13px/1.16 Nunito,
+    sans-serif;
+}
+.qg-t i,
+.qg header i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--q);
+  color: #fff;
+}
+.qg svg {
+  width: 25px;
+  height: 25px;
+}
+.qg-t em {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  min-width: 24px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 21px;
+}
+.qg-t .fait i {
+  opacity: 0.45;
+}
+.qg-e {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 11px;
+  border: 2px dashed var(--line2);
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font:
+    700 15.5px Nunito,
+    sans-serif;
+}
+.qg-e svg {
+  width: 21px;
+  height: 21px;
+}
+.qg-f {
+  display: grid;
+  grid-template-columns: 1fr 50px;
+  gap: 8px;
+  margin-top: 11px;
+}
+.qg-f input {
+  min-width: 0;
+  height: 50px;
+  padding: 0 17px;
+  border: 2px solid var(--line2);
+  border-radius: 25px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    600 16px Nunito,
+    sans-serif;
+}
+.qg-f button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.qg header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 11px;
+}
+.qg header b {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.qg header button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-right: -2px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--line);
+  color: var(--ink);
+}
+.qg header i {
+  width: 40px;
+  height: 40px;
+}
+.qg-l {
+  display: grid;
+  gap: 9px;
+}
+.qg-l button {
+  position: relative;
+  min-height: 56px;
+  margin-right: 12px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--q);
+  color: #fff;
+  text-align: left;
+  font:
+    800 17px/1.22 Nunito,
+    sans-serif;
+  animation: qgin 0.24s backwards;
+}
+.qg-l button:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.qg-l button:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.qg-l button:nth-child(n + 4) {
+  animation-delay: 0.12s;
+}
+@keyframes qgin {
+  from {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+}
+.qg-l button::after {
+  content: '';
+  position: absolute;
+  right: -11px;
+  bottom: 14px;
+  border: 8px solid transparent;
+  border-left-color: var(--q);
+  border-right-width: 0;
+  border-left-width: 13px;
+}
+.qg-l b {
+  font-weight: inherit;
+}
+.qg-l .fait {
+  background: color-mix(in srgb, var(--q) 13%, var(--paper2));
+  color: var(--ink);
+}
+.qg-l .fait::after {
+  display: none;
+}
+.qg-l .fait b {
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+.qg-l small {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* montré du doigt par le chef */
+.montre {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid #ffb300 !important;
+  outline-offset: 2px;
+  animation: montre 1.1s infinite;
+}
+@keyframes montre {
+  50% {
+    outline-offset: 6px;
+    outline-color: #ffcf1a;
+  }
+}
+
+/* panneau d'un objet : deux colonnes nettes */
+.sos-sh h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sos-sh h4 svg {
+  width: 20px;
+  height: 20px;
+}
+.sos-ac.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sos-ac.deux button {
+  min-height: 56px;
+  padding: 8px 12px;
+}
+.sos-ac.deux button:only-child {
+  grid-column: 1 / -1;
+}
+.sos-cau {
+  display: grid;
+  gap: 8px;
+}
+.sos-cau button {
+  padding: 12px 15px;
+  border: 2px solid var(--line2);
+  border-radius: 17px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.sos-cau b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.sos-cau small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+.sos-cau .on {
+  border-color: #f0a800;
+  background: light-dark(#fff3c4, #3a3214);
+}
+.sos-cau .non {
+  opacity: 0.45;
+}
+.sos-seul .btn {
+  width: 100%;
+  margin: 10px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pnj-y,
+  .montre,
+  .qg-l button {
+    animation: none;
+  }
+}
+@media (max-width: 359px) {
+  .qg-t {
+    gap: 6px;
+  }
+  .sos-sc {
+    padding-left: 112px;
+  }
+  .sos-sc > .pnj {
+    width: 112px;
+  }
+}
+
+/* les mêmes tuiles dans l'appel du Diagnostic express */
+.dx-dock .qg {
+  padding: 0;
+}
+.dx-dock .qg-t {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.dx-dock .qg-t button {
+  width: calc(25% - 6px);
+  min-height: 90px;
+}
+.dx-dock .qg-t i {
+  width: 40px;
+  height: 40px;
+}
+.dx-dock .qg-l {
+  max-height: 262px;
+  padding: 3px;
+  overflow-y: auto;
+}
+.dx-dock .qg-l button {
+  min-height: 50px;
+  padding: 10px 15px;
+}
+.dx-dock .qg-l button:disabled {
+  opacity: 0.55;
+}
+
 /* ---------- Survolté : la course ---------- */
 .sv {
   position: fixed;
@@ -16857,6 +17545,494 @@ html:has(.cj-g, .sv, .hv) body {
 }
 .rn-qq {
   text-wrap: pretty;
+}
+
+/* ---------- École du dépannage ---------- */
+.ec-hero {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 14px;
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #14508a, #0b2a55 80%);
+  color: #fff;
+}
+.ec-hero svg {
+  width: 82px;
+  height: 92px;
+}
+.ec-hero h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.02;
+}
+.ec-hero p {
+  margin: 7px 0 0;
+  font-size: 16px;
+}
+.ec-h .rn-go,
+.ec .rn-go {
+  width: 100%;
+  margin: 14px 0 0;
+}
+.ec-l {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.ec-l button {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 11px 14px;
+  border: 2px solid var(--line2);
+  border-radius: 19px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.ec-l .on {
+  border-color: #0f6ea8;
+  border-width: 3px;
+}
+.ec-l i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--line);
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 800;
+}
+.ec-l .on i {
+  background: #0f6ea8;
+  color: #fff;
+}
+.ec-l b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.ec-l small {
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.ec-l svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* une leçon */
+.ec-t {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 13px;
+  margin: 8px 0 16px;
+}
+.ec-t span {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ec-t span i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: #2f9d57;
+  transition: width 0.3s;
+}
+.ec-n {
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.08;
+}
+.ec-tx {
+  margin: 14px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.ec-mo {
+  display: grid;
+  gap: 9px;
+}
+.ec-mo > div {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px 11px 11px;
+  border-radius: 19px;
+  background: color-mix(in srgb, var(--q) 13%, var(--paper2));
+}
+.ec-mo i {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--q);
+  color: #fff;
+}
+.ec-mo svg {
+  width: 30px;
+  height: 30px;
+}
+.ec-mo b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.18;
+}
+.ec-mo small {
+  font-size: 16px;
+  line-height: 1.28;
+}
+.ec-fo {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 22px 14px;
+  border-radius: 20px;
+  background: #0b2a55;
+  color: #fff;
+}
+.ec-fo b {
+  font-size: 36px;
+}
+.ec-fo span {
+  font-size: 19px;
+  font-weight: 700;
+}
+.ec-dit {
+  margin: 0 0 12px;
+  padding: 11px 15px;
+  border-radius: 17px;
+  background: var(--line);
+  font-size: 17px;
+  font-weight: 700;
+}
+.ec-cl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: end;
+  gap: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: light-dark(#f1dfc3, #3a3340);
+  padding: 12px 14px 0 4px;
+}
+.ec-cl svg {
+  width: 100px;
+  height: 118px;
+  margin-bottom: -6px;
+}
+.ec-cl p {
+  align-self: center;
+  margin: 0 0 12px;
+  padding: 12px 15px;
+  border-radius: 18px;
+  background: #fff;
+  color: #14204a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ec-q {
+  margin: 17px 0 10px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.ec-ch {
+  display: grid;
+  gap: 9px;
+}
+.ec-ch button {
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2.5px solid var(--line2);
+  border-radius: 17px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ec-ch small {
+  font-weight: 600;
+  color: var(--ink2);
+}
+.ec-ch .ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.ec-ch .ko {
+  border-color: var(--ko);
+  background: var(--kobg);
+}
+.ec-ch .off,
+.ec-ch button:disabled:not(.ok, .ko) {
+  opacity: 0.6;
+}
+.ec-ch.rang {
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+}
+.ec-ch.rang button {
+  padding: 0;
+  text-align: center;
+  font-size: 19px;
+}
+.ec-ch.num button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.ec-ch.num i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--line2);
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 800;
+}
+.ec-ch.num .ok i {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: #fff;
+}
+.ec-ch .non {
+  animation: ecnon 0.32s;
+}
+@keyframes ecnon {
+  25% {
+    transform: translateX(-9px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+#ecf .fb {
+  margin-top: 14px;
+}
+.ec-tb {
+  font-family: Nunito, sans-serif;
+}
+.ec-r1 {
+  grid-template-columns: 1fr auto !important;
+}
+.ec-fi {
+  padding: 15px 17px;
+  border: 2px solid var(--line2);
+  border-radius: 19px;
+  background: var(--paper2);
+}
+.ec-fi p {
+  margin: 0;
+  font-size: 18px;
+}
+.ec-fi ul {
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ec-fi li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1.5px solid var(--line);
+  font-size: 17px;
+}
+.ec-etat {
+  margin: 12px 0 0;
+  padding: 11px 15px;
+  border-radius: 15px;
+  background: light-dark(#eaf4fb, #14283c);
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.ec-lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+}
+/* afficheur */
+.ec-lcd {
+  padding: 15px 17px 13px;
+  border: 5px solid #ffcf1a;
+  border-radius: 22px;
+  background: #2a2f42;
+  color: #fff;
+}
+.ec-lcd > small {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ec-lcd > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 7px 15px;
+  border-radius: 12px;
+  background: #c3dba9;
+  color: #17210c;
+}
+.ec-lcd > div > b {
+  font:
+    800 46px/1.05 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -1px;
+}
+.ec-lcd > div > i {
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 800;
+}
+.ec-lcd.trois {
+  margin-top: 12px;
+}
+.ec-lcd.trois > div {
+  justify-content: space-between;
+}
+.ec-lcd.trois span {
+  display: grid;
+  justify-items: center;
+}
+.ec-lcd.trois i {
+  font-style: normal;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.ec-lcd.trois b {
+  font:
+    800 27px/1.1 ui-monospace,
+    Menlo,
+    monospace;
+}
+/* une ligne de prises */
+.ec-li {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 9px;
+  position: relative;
+}
+.ec-li > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 62px;
+  padding: 5px 0;
+  border: 2.5px solid var(--line2);
+  border-radius: 15px;
+  background: var(--paper2);
+  color: var(--ink);
+  font: inherit;
+}
+.ec-li > * + *::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 12px;
+  height: 5px;
+  background: #c98a4b;
+}
+.ec-li .dep {
+  background: #0b2a55;
+  color: #fff;
+}
+.ec-li svg {
+  width: 23px;
+  height: 23px;
+}
+.ec-li b {
+  font-size: 15px;
+  line-height: 1;
+}
+.ec-li small {
+  font-size: 15px;
+  font-weight: 800;
+}
+.ec-li .ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.ec-li .ko {
+  border-color: var(--ko);
+  background: var(--kobg);
+}
+.ec-li.demo {
+  grid-template-columns: repeat(6, 1fr);
+}
+/* schéma */
+.ec-sc {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  background: #fffdf5;
+  border: 2px solid var(--line2);
+}
+.ec-sc text {
+  font:
+    700 13px Nunito,
+    sans-serif;
+  fill: #14204a;
+}
+.ec-sc .n {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ec-sc .n.b {
+  fill: #fff;
+}
+.ec-sc .v {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ec-sc [data-p] {
+  cursor: pointer;
+}
+.ec-fin {
+  padding: 26px 0;
+  text-align: center;
+}
+.ec-fin h2 {
+  margin: 10px 0 2px;
+  font-size: 38px;
+}
+.ec-fin p {
+  font-size: 18px;
+}
+.ec-fin .btn {
+  width: 100%;
+  margin: 10px 0 0;
 }
 
 </style>
@@ -33320,7 +34496,12 @@ const appLe = a =>
     ? "l'"
     : ['box', 'console', 'bouil', 'cafe', 'tondeuse', 'perceuse', 'vmc', 'plaque'].includes(a.key)
       ? 'la '
-      : 'le ') + a.n.toLowerCase();
+      : 'le ') +
+  a.n
+    .toLowerCase()
+    .replace(' led', ' LED')
+    .replace(' 200 l', '')
+    .replace('vmc', 'VMC');
 
 // ---------- Catalogue des pannes ----------
 const TRAPS = [
@@ -37806,6 +38987,18 @@ const TOOLS = {
     k: 'norme logement cuisine',
     run: () => go(normeHome)
   },
+  't-ecole': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'book',
+    n: 'École du dépannage',
+    d: () => {
+      const n = ECOLE.filter(l => (S.ecole || {})[l.id]).length;
+      return `commence ici : la méthode en ${ECOLE.length} leçons${n ? ` · ${n} réussie${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
+    run: () => go(() => ecoleHome(home))
+  },
   't-sos': {
     t: 'prat',
     g: 'Dépanner',
@@ -37813,7 +39006,7 @@ const TOOLS = {
     n: 'SOS Dépannage',
     d: () => {
       const q = S.sos || {};
-      return `l’enquête libre : parle, fouille, mesure sans limite${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
+      return `chez le client, avec le chef qui te guide, ou seul${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
     },
     c: 'sos-t2',
     k: 'panne enquête client libre multimètre intervention sos',
@@ -38158,7 +39351,7 @@ const PRAT = {
   comm: ['t-rj', 't-gest'],
   gtb: ['t-wire', 't-diag'],
   maintenance: ['t-lab', 't-pass'],
-  depannage: ['t-sos', 't-sim', 't-diag'],
+  depannage: ['t-ecole', 't-sos', 't-diag'],
   energie: ['t-calc', 't-diag'],
   pv: ['t-calc', 't-xp'],
   irve: ['t-calc', 't-xp'],
@@ -51006,10 +52199,10 @@ function diagCall(fam, back, lvl = 0) {
     rates = [], // diagnostics déjà écartés
     calm = FX_CALM(),
     av = indus ? '👷' : who[0].startsWith('Mme') ? '👩' : '👨',
-    groups = DQ_GROUPS.map(([t, keys]) => [t, keys.filter(k => DQ.some(q => q[0] === k))]),
-    gShort = ['Ce qui se passe', 'Contexte', 'Il remarque', 'Vérifier'];
+    recu = {}, // réponses entendues
+    themes = DX_TH.map(([n, i, c, Q]) => [n, i, c, Q.filter(k => DQ.some(q => q[0] === k))]);
   let answered = false,
-    grp = 0,
+    grp = null, // sujet de questions ouvert
     busy = false,
     t0 = 0,
     timer = null;
@@ -51142,26 +52335,28 @@ function diagCall(fam, back, lvl = 0) {
   };
   const dock = () => {
     starsLive();
-    const n = asked.length,
-      d = $('#dock');
+    const d = $('#dock');
     if (answered) return;
-    d.innerHTML = `${
-      n < DQ.length
-        ? `<div class="dx-tabs">${groups.map(([, keys], i) => (keys.some(k => !asked.includes(k)) ? `<button data-g="${i}" aria-pressed="${i === grp}">${gShort[i] || groups[i][0]}</button>` : '')).join('')}</div>
-  <div class="dx-qs">${groups[grp][1]
-    .filter(k => !asked.includes(k))
-    .map(k => `<button data-q="${k}"${busy ? ' disabled' : ''}>${esc(qTxt(k))}</button>`)
-    .join('')}</div>`
-        : ''
-    }
+    d.innerHTML = `<div id="dxq"></div>
   <form class="dx-libre" id="dxf"><input id="dxl" autocomplete="off" enterkeyhint="send" placeholder="Ou écris ta question…" aria-label="Ta question"><button class="dx-found" type="button" id="found">${ic('okc')} J'ai trouvé</button></form>`;
+    quGrille($('#dxq'), {
+      th: themes,
+      txt: qTxt,
+      rep: k => recu[k] || '',
+      ouvert: grp,
+      ecrire: false,
+      va: i => {
+        grp = i;
+        dock();
+      },
+      pose: k => askQ(k)
+    });
+    if (busy) $$('[data-q]', d).forEach(b => (b.disabled = true));
     $('#dxf').onsubmit = e => {
       e.preventDefault();
       const v = $('#dxl').value.trim();
       if (v) libre(v);
     };
-    $$('[data-g]', d).forEach(b => (b.onclick = () => ((grp = +b.dataset.g), dock())));
-    $$('[data-q]', d).forEach(b => (b.onclick = () => askQ(b.dataset.q)));
     $('#found', d).onclick = choose;
   };
   /** Question écrite à la main : on retrouve l'indice qui lui ressemble le plus. */
@@ -51201,9 +52396,7 @@ function diagCall(fam, back, lvl = 0) {
     if (busy || answered) return;
     busy = true;
     if (!asked.includes(k)) asked.push(k);
-    if (!groups[grp][1].some(x => !asked.includes(x)))
-      grp = groups.findIndex(([, ks]) => ks.some(x => !asked.includes(x)));
-    if (grp < 0) grp = 0;
+    grp = themes.findIndex(z => z[3].includes(k));
     hush();
     bubble('m', txt || qTxt(k));
     fxSound('tick');
@@ -51219,6 +52412,7 @@ function diagCall(fam, back, lvl = 0) {
         if (!ty) return;
         ty.remove();
         bubble('c', ans[k]);
+        recu[k] = ans[k];
         fxSound('pop');
         busy = false;
         dock();
@@ -55261,19 +56455,40 @@ function sosHome(back = home) {
     [, rg] = sosRang(s.eur),
     nx = SOS_RANG.find(r => r[0] > s.eur),
     vus = FAULTS.filter(f => s.best[f.k]).length;
+  if (s.aide == null) s.aide = 1;
   app.innerHTML = `<div class="wrap sos-h"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="sos-hero"><small>${rg}</small><h2>SOS Dépannage</h2><p>Tu arrives chez le client, et tu es libre : parle-lui, fouille la maison, manipule, mesure tout ce que tu veux. Aucune limite, aucun compte à rebours.</p><button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ <header class="sos-hero"><small>${rg}</small><h2>SOS Dépannage</h2><p>Un client t’attend avec une vraie panne. Parle-lui, manipule, mesure, trouve la cause.</p>
+ <div class="sos-ai" role="group" aria-label="Aide">${[
+   [1, 'Avec le chef', 'il te dit quoi faire, et pourquoi'],
+   [0, 'Seul', 'tu peux l’appeler si tu bloques']
+ ]
+   .map(
+     ([k, n, d]) =>
+       `<button data-ai="${k}" aria-pressed="${s.aide === k}">${k ? CHEF_SVG : ic('user')}<span><b>${n}</b><small>${d}</small></span></button>`
+   )
+   .join('')}</div>
+ <button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ <ol class="sos-5">${CHEF_ET.map((n, i) => `<li><i>${i + 1}</i><b>${n}</b><small>${['le client', 'le tableau, l’odeur', 'un circuit, un appareil', 'pour prouver', 'et réparer'][i]}</small></li>`).join('')}</ol>
  <div class="dxh-stats"><div><b>${dNum(s.eur)} €</b><small>gagnés</small></div><div><b>${s.ok}</b><small>pannes trouvées</small></div><div><b>${s.n ? fr(rd(s.som / s.n, 1)) : '–'}</b><small>avis sur 5</small></div><div><b>${vus}/${FAULTS.length}</b><small>pannes connues</small></div></div>
  ${nx ? `<p class="muted">Encore ${dNum(nx[0] - s.eur)} € pour devenir ${nx[1].toLowerCase()}.</p>` : ''}
- <h3 class="cab-h">Ou choisis ta spécialité du jour</h3><div class="sos-fa">${FAM_ORDER.map(f => {
+ <h3 class="cab-h">S’entraîner sur un type de panne</h3><div class="sos-fa">${FAM_ORDER.map(f => {
    const L = FAULTS.filter(x => x.fam === f);
    return `<button data-f="${esc(f)}"><b>${esc(f)}</b><small>${L.filter(x => s.best[x.k]).length} / ${L.length} trouvées</small></button>`;
  }).join('')}</div>
- <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? esc(f.name) : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details>
- <p class="muted">Tu préfères des étapes guidées ? Le <b>simulateur de dépannage</b> et le <b>diagnostic express</b> sont toujours là, juste à côté.</p></div>`;
+ <button class="sos-ec" id="ec">${ic('book')}<span><b>École du dépannage</b><small>La méthode, étape par étape, avec des exercices</small></span></button>
+ <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? `${esc(f.name)}<small>${esc(CHEF_SIG[f.k])}</small>` : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details></div>`;
   $('#bk').onclick = () => go(back);
   const part = f => go(() => sosRun(sosNew(f), () => sosHome(back)));
   $('#go').onclick = () => part(null);
+  $('#ec').onclick = () => go(() => ecoleHome(() => sosHome(back)));
+  $$('[data-ai]').forEach(
+    b =>
+      (b.onclick = () => {
+        s.aide = +b.dataset.ai;
+        save();
+        $$('[data-ai]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      })
+  );
   $$('[data-f]').forEach(b => (b.onclick = () => part(b.dataset.f)));
 }
 /** Un nouveau client, en évitant les pannes vues juste avant. */
@@ -55294,18 +56509,22 @@ function sosRun(st, back) {
     F = st.F,
     t = st.t,
     s = sosS(),
-    fem = /^Mme/.test(H.client),
-    av = fem ? '👩' : '👨',
-    vu = {}, // questions posées
+    K = sosK(st), // ce qu'on sait déjà : le chef s'en sert pour guider
+    guide = s.aide !== 0,
+    rep = {}, // réponses reçues, par question
     sus = {}, // carnet : 1 suspect, 2 écarté
     chat = [];
   let tab = 'cli',
-    grp = 0,
+    th = null, // thème de questions ouvert
     piece = 0,
     essais = 0,
     conseils = 0,
     lus = 0,
     val = '',
+    der = null, // dernière action [k, x, v]
+    sens = '', // ce que la dernière action veut dire
+    montre = null, // ce que le chef montre du doigt { o, a, q }
+    aide = guide, // la carte du chef est ouverte
     ouvert = null; // objet dont le panneau est ouvert
   const loc = F.where(H, t);
   chat.push(['c', F.call(H, t)]);
@@ -55314,10 +56533,11 @@ function sosRun(st, back) {
   lus = st.log.length;
 
   app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
+ <section class="sos-gd" id="sgd"></section>
  <main id="sm"></main>
  <div class="sos-ev" id="sev" hidden></div>
  <nav class="sos-n">${[
-   ['cli', 'phone', 'Client'],
+   ['cli', 'user', 'Client'],
    ['tab', 'tab', 'Tableau'],
    ['mai', 'house', 'Maison'],
    ['car', 'book', 'Carnet']
@@ -55333,6 +56553,8 @@ function sosRun(st, back) {
     after: msgs => {
       const L = st.log.slice(0, st.log.length - lus);
       lus = st.log.length;
+      sens = der ? chefNote(st, K, der[0], der[1], der[2], msgs) : '';
+      montre = null;
       if (msgs.length) {
         fxSound('ko');
         fxBuzz([50, 40, 70]);
@@ -55347,9 +56569,10 @@ function sosRun(st, back) {
         );
     }
   });
-  const agir = (k, x, v) => {
+  const agir = (k, x, v, f) => {
     if (v != null) val = v;
-    if (k === 'libre') return A.act(x);
+    der = [k, x, v];
+    if (k === 'libre') return A.act(f);
     A[k](x);
   };
   let evT = 0;
@@ -55364,40 +56587,118 @@ function sosRun(st, back) {
   };
 
   /** Débranche d'un coup les appareils mobiles d'un circuit. */
-  const surC = id =>
-      Object.values(H.apps).filter(
-        a => a.c === id && !a.fixed && st.apps[a.key].plug && !st.apps[a.key].moved
-      ),
+  const surC = id => chefBr(st, id),
     toutDeb = id => ({
       n: 'Débrancher tout ce qui est dessus',
       k: 'libre',
-      x: () => {
+      x: 'deb',
+      f: () => {
         const L = surC(id);
         L.forEach(a => (st.apps[a.key].plug = 0));
         logS(st, `Tu débranches tout sur ${id} : ${L.map(a => a.n.toLowerCase()).join(', ')}.`, 'act');
       }
     });
 
+  // ---------- le chef ----------
+  /** La méthode, et la prochaine chose à faire (toujours visible avec le chef, sur demande sans lui). */
+  const chef = () => {
+    const p = chefPas(st, K),
+      h = E('sgd');
+    h.className = 'sos-gd' + (aide ? '' : ' ferme');
+    h.innerHTML = `<ol class="sos-et">${CHEF_ET.map((n, i) => `<li class="${i < p.ph ? 'fait' : i === p.ph ? 'on' : ''}">${n}</li>`).join('')}</ol>${
+      aide
+        ? `<div class="sos-ch2"><i>${CHEF_SVG}</i><div>${sens && tab === 'cli' ? '' : sens && !ouvert ? `<p class="sens">${esc(sens)}</p>` : ''}<b>${esc(p.t)}</b>${p.go.lu && tab === 'tab' ? '' : `<p>${esc(p.p)}</p>`}</div>${
+            p.go.lu && tab === 'tab'
+              ? `<div class="sos-lu">${CHEF_LU.map(([k, n]) => `<button data-lu="${k}">${n}</button>`).join('')}</div>`
+              : `<button class="sos-va" id="sva">${p.fin ? 'Conclure' : 'Montre-moi'}</button>`
+          }</div>`
+        : `<button class="sos-ap" id="sap">${CHEF_SVG} Je bloque : je fais quoi ?</button>`
+    }`;
+    const va = E('sva'),
+      ap = E('sap');
+    if (va) va.onclick = () => vaVoir(p);
+    if (ap)
+      ap.onclick = () => {
+        conseils++;
+        aide = true;
+        logS(st, `Le chef, au téléphone : « ${p.t}. ${p.p} »`, 'ask');
+        lus = st.log.length;
+        dessine();
+      };
+    h.querySelectorAll('[data-lu]').forEach(
+      b =>
+        (b.onclick = () => {
+          const r = chefLu(st, K);
+          if (b.dataset.lu !== r) {
+            b.disabled = true;
+            fxSound('ko');
+            return evenement(['Regarde mieux la position des manettes : en rouge, c’est coupé.'], true);
+          }
+          K.lu = 1;
+          sens = CHEF_LU_X[r];
+          logS(st, `Au tableau : ${b.textContent.toLowerCase()}.`, 'obs');
+          lus = st.log.length;
+          fxSound('ok');
+          dessine();
+        })
+    );
+  };
+  /** « Montre-moi » : ouvre le bon endroit et désigne le bon bouton, sans appuyer à sa place. */
+  const vaVoir = p => {
+    const g = p.go;
+    E('sev').hidden = true;
+    sens = '';
+    if (g.fin) return trouve();
+    montre = { o: g.o, a: g.a, q: g.q };
+    if (g.q) {
+      tab = 'cli';
+      th = SOS_TH.findIndex(z => z[3].includes(g.q));
+      ferme();
+      return dessine();
+    }
+    tab = g.t;
+    if (g.o && /^[apl]:/.test(g.o)) {
+      const pi = SOS_P.findIndex((_, i) => points(i).some(o => o.o === g.o));
+      if (pi >= 0) piece = pi;
+    }
+    ferme();
+    dessine();
+    if (g.o && !['nuit', 'sens'].includes(g.o)) objet(g.o);
+    else {
+      const b = document.querySelector('#sm .montre');
+      if (b) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  };
+
   // ---------- écrans ----------
   const dessine = () => {
     E('sh').textContent =
       `${H.lab} · ${st.night ? '22 h 45' : '10 h'}${st.rain ? ' · il pleut' : ''}${st.consAll ? ' · tout est consigné' : ''}`;
     document.querySelectorAll('.sos-n button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    chef();
     ({ cli: client, tab: tableau, mai: maison, car: carnet })[tab]();
   };
-  const reponse = q => {
-    const r = q[4](st);
-    vu[q[0]] = 1;
-    return r;
-  };
-  const demande = q => {
-    chat.push(['m', q[2]]);
-    const r = reponse(q);
-    chat.push(['c', r]);
-    logS(st, `« ${r} »`, 'ask');
+  const recu = (cle, txt, r) => {
+    chat.push(['m', txt], ['c', r]);
+    if (cle) {
+      K.q[cle] = 1;
+      rep[cle] = r;
+    }
+    sens = cle ? chefEcoute(cle, r) : '';
+    montre = null;
+    if (cle) logS(st, `« ${r} »`, 'ask');
     lus = st.log.length;
     fxSound('pop');
-    client(true);
+    dessine();
+    const p = document.querySelector('.sos-sc .pnj');
+    if (p) {
+      p.classList.add('parle');
+      setTimeout(() => p.classList.remove('parle'), Math.min(2600, 500 + r.length * 26));
+    }
+  };
+  const pose = cle => {
+    const q = SOS_Q.find(z => z[0] === cle);
+    recu(cle, q[2], q[4](st));
   };
   /** Question écrite à la main : on cherche celle qui lui ressemble le plus. */
   const libre = txt => {
@@ -55424,44 +56725,42 @@ function sosRun(st, back) {
         );
       },
       L = SOS_Q.map(q => [note(q), q]).sort((a, b) => b[0] - a[0]);
-    chat.push(['m', txt]);
     if (L[0][0] >= 1.4) {
-      const r = reponse(L[0][1]);
-      chat.push(['c', r]);
-      logS(st, `« ${r} »`, 'ask');
-      lus = st.log.length;
-    } else
-      chat.push([
-        'c',
-        pick([
-          'Je ne suis pas sûr de comprendre. Vous pouvez le dire autrement ?',
-          'Oh, là, vous me parlez chinois ! Demandez-moi plutôt ce que j’ai vu ou entendu.'
-        ])
-      ]);
-    fxSound('pop');
-    client(true);
-  };
-  const client = bas => {
-    const m = E('sm');
-    m.className = 'cli';
-    m.innerHTML = `<div class="sos-c" id="sc">${chat.map(([w, x]) => `<div class="${w}">${w === 'c' ? `<i>${av}</i>` : ''}<p>${esc(x)}</p></div>`).join('')}</div>
- <div class="sos-q"><div class="sos-g">${SOS_G.map((g, i) => `<button data-g="${i}" aria-pressed="${i === grp}">${g}</button>`).join('')}</div>
- <div class="sos-ql">${SOS_Q.filter(q => q[1] === grp)
-   .map(q => `<button data-q="${q[0]}" class="${vu[q[0]] ? 'vu' : ''}">${esc(q[2])}</button>`)
-   .join('')}</div>
- <form id="sf"><input id="sx" autocomplete="off" enterkeyhint="send" placeholder="Ou écris ta propre question…" aria-label="Ta question"><button aria-label="Envoyer">${ic('lire')}</button></form></div>`;
-    const c = E('sc');
-    c.scrollTop = c.scrollHeight;
-    if (bas && c.lastElementChild) c.lastElementChild.classList.add('nv');
-    m.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => ((grp = +b.dataset.g), client())));
-    m.querySelectorAll('[data-q]').forEach(
-      b => (b.onclick = () => demande(SOS_Q.find(q => q[0] === b.dataset.q)))
+      th = SOS_TH.findIndex(z => z[3].includes(L[0][1][0]));
+      return recu(L[0][1][0], txt, L[0][1][4](st));
+    }
+    recu(
+      null,
+      txt,
+      pick([
+        'Je ne suis pas sûr de comprendre. Vous pouvez le dire autrement ?',
+        'Demandez-moi plutôt ce que j’ai vu, senti ou entendu. Le reste, c’est votre métier !'
+      ])
     );
-    E('sf').onsubmit = e => {
-      e.preventDefault();
-      const v = E('sx').value.trim();
-      if (v) libre(v);
-    };
+  };
+  const client = () => {
+    const m = E('sm'),
+      dit = chat[chat.length - 1][1],
+      mien = chat.length > 1 ? chat[chat.length - 2][1] : '',
+      n = Object.keys(rep).length,
+      hum = K.q.calme || n > 5 ? 2 : n > 1 ? 1 : 0;
+    m.className = 'cli';
+    m.innerHTML = `<section class="sos-sc">${sosScene(st)}${pnjSvg(H.client, hum)}<div class="sos-bu">${mien ? `<small>${esc(mien)}</small>` : ''}<p>${esc(dit)}</p></div></section>${
+      sens && aide ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''
+    }<div id="sqg"></div>`;
+    quGrille(E('sqg'), {
+      th: SOS_TH,
+      txt: q => SOS_Q.find(z => z[0] === q)[2],
+      rep: q => rep[q] || '',
+      dit: montre && montre.q,
+      ouvert: th,
+      va: i => {
+        th = i;
+        client();
+      },
+      pose,
+      libre
+    });
   };
   const mod = (id, on, cal, nom, lock) =>
     `<button class="sos-m${on ? '' : ' off'}${lock ? ' lock' : ''}" data-o="${id}"><small>${esc(cal)}</small><i></i><b>${esc(nom)}</b></button>`;
@@ -55545,17 +56844,15 @@ function sosRun(st, back) {
   const carnet = () => {
     const m = E('sm');
     m.className = 'car';
-    m.innerHTML = `<h3>Mes suspects</h3><p class="muted">Touche une fois : je soupçonne. Deux fois : j’écarte.</p>${FAM_ORDER.map(
-      f =>
-        `<h4>${esc(f)}</h4><div class="sos-su">${FAULTS.filter(x => x.fam === f)
-          .map(
-            x =>
-              `<button data-s="${x.k}" class="${['', 'oui', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`
-          )
-          .join('')}</div>`
-    ).join('')}
- <h3>Ce que je sais <small>${st.log.length} notes</small></h3><div class="sos-lo">${st.log.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>
- <div class="sos-b2"><button data-o="chef">${ic('user')} Demander conseil au chef${conseils ? ` (${conseils})` : ''}</button></div>`;
+    const pr = chefProche(st, K),
+      su = L =>
+        `<div class="sos-su">${L.map(x => `<button data-s="${x.k}" class="${['', 'oui', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`).join('')}</div>`;
+    m.innerHTML = `<h3>Ce que je sais <small>${st.log.length} notes</small></h3><div class="sos-lo">${st.log.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>
+ <h3>Mes suspects</h3><p class="muted">Touche une fois : je soupçonne. Deux fois : j’écarte.</p>${su(FAULTS.filter(x => pr.includes(x.k)))}
+ <details class="fold"><summary>Les autres pannes</summary>${FAM_ORDER.map(f => {
+   const L = FAULTS.filter(x => x.fam === f && !pr.includes(x.k));
+   return L.length ? `<h4>${esc(f)}</h4>${su(L)}` : '';
+ }).join('')}</details>`;
     m.querySelectorAll('[data-s]').forEach(
       b =>
         (b.onclick = () => {
@@ -55566,26 +56863,32 @@ function sosRun(st, back) {
     );
     lie(m);
   };
-  const lie = m => m.querySelectorAll('[data-o]').forEach(b => (b.onclick = () => objet(b.dataset.o)));
+  const lie = m =>
+    m.querySelectorAll('[data-o]').forEach(b => {
+      b.onclick = () => objet(b.dataset.o);
+      if (montre && montre.o === b.dataset.o) b.classList.add('montre');
+    });
 
   // ---------- le panneau d'un objet : tout ce qu'on peut faire avec ----------
   const objet = o => {
     if (o === 'nuit') return agir('doX', 'hc');
     if (o === 'sens') return agir('doX', 'look');
-    if (o === 'chef') {
-      const L = F.expert(H, t),
-        c = L[Math.min(conseils, L.length - 1)];
-      conseils++;
-      logS(st, `Le chef, au téléphone : « ${c} »`, 'ask');
-      lus = st.log.length;
-      carnet();
-      return evenement([`Le chef : « ${c} »`], true);
-    }
     ouvert = o;
+    sens = '';
     panneau(o);
   };
   /** Mesure hors tension : si le circuit n'est pas consigné, on le propose au lieu de bloquer. */
   const hors = (cid, n, k, x, v) => ({ n, k, x, v, h: cid });
+  const GI = {
+    Manœuvrer: 'hand',
+    Position: 'hand',
+    Avancer: 'hand',
+    Essayer: 'play',
+    Mesurer: 'meter',
+    'Mesurer sur la ligne': 'meter',
+    'Mesurer hors tension': 'lock',
+    Démonter: 'wrench'
+  };
   const panneau = (o, res) => {
     const [ty, a, b] = o.split(':');
     let ti = '',
@@ -55642,6 +56945,11 @@ function sosRun(st, back) {
         ]
       ];
     } else if (ty === 'cpt') {
+      if (!K.cpt) {
+        K.cpt = 1;
+        K.noir = fk(st, 'reseau');
+        chef();
+      }
       ti = 'Compteur';
       sous = fk(st, 'reseau')
         ? 'L’écran est entièrement éteint. Dehors, les lampadaires aussi.'
@@ -55821,19 +57129,40 @@ function sosRun(st, back) {
     }
     const box = E('ssi'),
       act = G.flatMap(g => g[1]);
+    const p = aide ? chefPas(st, K) : null,
+      la = p && p.go.o === o && p.go.a; // la suite se passe sur ce même objet
+    if (la) montre = { o, a: la };
     box.innerHTML = `<header><div><h3>${esc(ti)}</h3><p>${esc(sous)}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
- ${res && res.length ? `<div class="sos-re">${res.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>` : ''}
- ${G.map(([g, L]) => `<h4>${g}</h4><div class="sos-ac">${L.map(x => `<button data-k="${act.indexOf(x)}" class="${x.on ? 'on' : ''}${x.h && !(st.consAll || st.cons[x.h]) ? ' h' : ''}">${esc(x.n)}</button>`).join('')}</div>`).join('')}`;
+ ${
+   res && res.length
+     ? `<div class="sos-re">${[...res]
+         .reverse()
+         .map(l => `<p class="${l.t}">${esc(l.m)}</p>`)
+         .join('')}</div>`
+     : ''
+ }
+ ${res && aide && sens ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}
+ ${aide ? `<div class="sos-sui"><b>${esc(p.t)}</b><p>${esc(p.p)}</p>${la ? '' : `<button class="btn y" id="ssu">${p.fin ? 'Conclure' : 'Étape suivante'}</button>`}</div>` : ''}
+ ${G.map(([g, L]) => `<h4>${ic(GI[g] || 'hand')} ${g}</h4><div class="sos-ac deux">${L.map(x => `<button data-k="${act.indexOf(x)}" data-a="${x.k}|${esc(x.x)}" class="${x.on ? 'on' : ''}${x.h && !(st.consAll || st.cons[x.h]) ? ' h' : ''}">${esc(x.n)}</button>`).join('')}</div>`).join('')}`;
     E('ssh').hidden = false;
     if (res) box.scrollTop = 0;
+    if (montre && montre.o === o && montre.a) {
+      const b = [...box.querySelectorAll('[data-a]')].find(z => z.dataset.a === montre.a);
+      if (b) {
+        b.classList.add('montre');
+        if (!res || la)
+          setTimeout(() => b.isConnected && b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+      }
+    }
     E('sfx').onclick = ferme;
+    if (E('ssu')) E('ssu').onclick = () => vaVoir(p);
     box.querySelectorAll('[data-k]').forEach(
       b =>
         (b.onclick = () => {
           const x = act[+b.dataset.k];
           if (x.h && !(st.consAll || st.cons[x.h])) return consigne(x, o);
           if (x.x === 'iso' && surC(x.h).length) return consigne(x, o, true);
-          agir(x.k, x.x, x.v);
+          agir(x.k, x.x, x.v, x.f);
         })
     );
   };
@@ -55851,43 +57180,40 @@ function sosRun(st, back) {
     E('sfx').onclick = ferme;
     E('sc2').onclick = () => panneau(o);
     E('sc1').onclick = () => {
-      const n0 = st.log.length;
       ouvert = null;
       const lu0 = lus;
-      if (x.x === 'iso' && surC(x.h).length) A.act(toutDeb(x.h).x);
-      if (!deja) A.doA('con:' + x.h);
+      if (x.x === 'iso' && surC(x.h).length) agir('libre', 'deb', null, toutDeb(x.h).f);
+      if (!deja) agir('doA', 'con:' + x.h);
       ouvert = o;
       lus = lu0;
       E('sev').hidden = true;
-      if (x.v != null) val = x.v;
-      A[x.k](x.x);
-      return n0;
+      agir(x.k, x.x, x.v);
     };
   };
   const ferme = () => {
     ouvert = null;
     E('ssh').hidden = true;
+    chef();
   };
   E('ssh').onclick = e => e.target.id === 'ssh' && ferme();
 
-  // ---------- le diagnostic : toutes les causes, tous les endroits ----------
+  // ---------- conclure : d'abord ce qui ressemble à ce que dit le client, puis tout le reste ----------
   const trouve = () => {
     ouvert = null;
-    const box = E('ssi');
+    const box = E('ssi'),
+      p = chefPas(st, K),
+      pr = chefProche(st, K),
+      ra = x => (sus[x.k] === 1 ? 0 : sus[x.k] === 2 ? 2 : 1),
+      bt = x =>
+        `<button data-c="${x.k}" class="${['', 'on', 'non'][sus[x.k] || 0]}"><b>${esc(x.name)}</b>${aide || essais ? `<small>${esc(CHEF_SIG[x.k])}</small>` : ''}</button>`,
+      S1 = FAULTS.filter(x => pr.includes(x.k) || sus[x.k] === 1).sort((x, y) => ra(x) - ra(y));
     E('ssh').hidden = false;
-    const L = [...FAULTS].sort(
-        (a, b) =>
-          (sus[a.k] === 1 ? 0 : sus[a.k] === 2 ? 2 : 1) - (sus[b.k] === 1 ? 0 : sus[b.k] === 2 ? 2 : 1)
-      ),
-      bt = x => `<button data-c="${x.k}" class="${['', 'on', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`,
-      S1 = L.filter(x => sus[x.k] === 1);
-    box.innerHTML = `<header><div><h3>Quelle est la cause ?</h3><p>Toutes les pannes possibles sont là. Si tu te trompes, l’enquête continue.</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
- ${S1.length ? `<h4>Tes suspects</h4><div class="sos-ac">${S1.map(bt).join('')}</div>` : ''}${FAM_ORDER.map(
-   f => {
-     const Q = L.filter(x => x.fam === f && sus[x.k] !== 1);
-     return Q.length ? `<h4>${esc(f)}</h4><div class="sos-ac">${Q.map(bt).join('')}</div>` : '';
-   }
- ).join('')}`;
+    box.innerHTML = `<header><div><h3>Quelle est la cause ?</h3><p>${aide && p.fin ? esc(p.p) : aide ? 'Tu n’as pas encore tout prouvé, mais tu peux tenter.' : 'Si tu te trompes, l’enquête continue.'}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
+ <div class="sos-cau">${S1.map(bt).join('')}</div>
+ <details class="fold"><summary>Voir toutes les autres pannes</summary>${FAM_ORDER.map(f => {
+   const Q = FAULTS.filter(x => x.fam === f && !S1.includes(x));
+   return Q.length ? `<h4>${esc(f)}</h4><div class="sos-cau">${Q.map(bt).join('')}</div>` : '';
+ }).join('')}</details>`;
     box.scrollTop = 0;
     E('sfx').onclick = ferme;
     box
@@ -55896,9 +57222,16 @@ function sosRun(st, back) {
   };
   const ou = f => {
     const box = E('ssi'),
-      L = [...new Set(f.cand(H).map(c => f.where(H, c)))];
+      C = f.cand(H),
+      L = [...new Set(C.map(c => f.where(H, c)))],
+      cir = L.map(l => (C.find(c => f.where(H, c) === l) || {}).c || '');
     if (L.length < 2) return juge(f, L[0] || '');
-    box.innerHTML = `<header><div><h3>Et à quel endroit ?</h3><p>${esc(f.name)}</p></div><button class="cj-ib" id="sfx" aria-label="Revenir">${ic('back')}</button></header><div class="sos-ac">${L.map((x, i) => `<button data-l="${i}">${esc(x)}</button>`).join('')}</div>`;
+    // beaucoup d'endroits possibles : on les range par circuit
+    const G = L.length > 7 ? [...new Set(cir)] : [''];
+    box.innerHTML = `<header><div><h3>Et à quel endroit ?</h3><p>${esc(f.name)}</p></div><button class="cj-ib" id="sfx" aria-label="Revenir">${ic('back')}</button></header>${G.map(
+      g =>
+        `${g ? `<h4>${esc(chefC(H, g))}</h4>` : ''}<div class="sos-ac deux">${L.map((x, i) => (!g || cir[i] === g ? `<button data-l="${i}">${esc(x)}</button>` : '')).join('')}</div>`
+    ).join('')}`;
     box.scrollTop = 0;
     E('sfx').onclick = trouve;
     box.querySelectorAll('[data-l]').forEach(b => (b.onclick = () => juge(f, L[+b.dataset.l])));
@@ -55913,14 +57246,17 @@ function sosRun(st, back) {
     const box = E('ssi'),
       m = okC
         ? 'La cause est la bonne, mais pas à cet endroit. Mesure de proche en proche : où est-ce que ça change ?'
-        : f.fam === F.fam
-          ? 'Tu es dans la bonne famille de pannes, mais ce n’est pas celle-là. Relis tes notes : quelle mesure la contredit ?'
-          : 'Non. Avec cette panne-là, le tableau ou les mesures se comporteraient autrement. Je l’ai rayée de tes suspects.';
+        : `On reconnaît cette panne à ceci : ${esc(CHEF_SIG[f.k])}. Compare avec tes notes.`;
     logS(st, `Fausse piste : ${f.name}${okC ? ' (mauvais endroit)' : ''}.`, 'warn');
     lus = st.log.length;
-    box.innerHTML = `<header><div><h3>${okC ? 'Presque !' : 'Pas cette fois'}</h3><p>${m}</p></div></header><button class="btn y" id="sc1">Continuer l’enquête</button><button class="btn" id="sc2">Demander conseil au chef</button><button class="btn" id="sc3">Donner ma langue au chat</button>`;
+    box.innerHTML = `<header><div><h3>${okC ? 'Presque !' : 'Ce n’est pas ça'}</h3><p>${m}</p></div></header><button class="btn y" id="sc1">Continuer l’enquête</button><button class="btn" id="sc2">Que faire maintenant ?</button><button class="btn" id="sc3">Voir la solution</button>`;
     E('sc1').onclick = () => (ferme(), dessine());
-    E('sc2').onclick = () => (ferme(), (tab = 'car'), dessine(), objet('chef'));
+    E('sc2').onclick = () => {
+      if (!aide) conseils++;
+      aide = true;
+      ferme();
+      dessine();
+    };
     E('sc3').onclick = () => ((st.aban = 1), repare());
   };
   const repare = () => {
@@ -55996,7 +57332,13 @@ function sosRun(st, back) {
   };
   const bilan = (ok, bon, tot) => {
     const saf = [...new Set(st.safety)],
-      et = !ok ? 0 : essais <= 1 && !saf.length && !conseils ? 3 : essais <= 2 && saf.length < 2 ? 2 : 1,
+      et = !ok
+        ? 0
+        : essais <= 1 && !saf.length && !conseils && !guide
+          ? 3
+          : essais <= 2 && saf.length < 2
+            ? 2
+            : 1,
       note = Math.max(
         1,
         Math.min(
@@ -56034,6 +57376,7 @@ function sosRun(st, back) {
    .join(
      ''
    )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}
+ ${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.<button class="btn" id="b3">Une panne du même genre, seul</button></p>` : ''}
  <div class="acts"><button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button></div></div>`;
     scrollTo(0, 0);
     const r1 = sosRang(s.eur)[1];
@@ -56041,6 +57384,12 @@ function sosRun(st, back) {
     if (r1 !== r0) toast(`Promotion : ${r1} !`);
     E('b2').onclick = () => go(back);
     E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b3'))
+      E('b3').onclick = () => {
+        s.aide = 0;
+        save();
+        go(() => sosRun(sosNew(F.fam), back));
+      };
   };
 
   E('quit').onclick = () => {
@@ -56055,8 +57404,1688 @@ function sosRun(st, back) {
   E('sdg').onclick = trouve;
   document
     .querySelectorAll('.sos-n button')
-    .forEach(b => (b.onclick = () => ((tab = b.dataset.t), ferme(), dessine())));
+    .forEach(b => (b.onclick = () => ((tab = b.dataset.t), (sens = ''), ferme(), dessine())));
   dessine();
+}
+
+// ─── src/40-ateliers/35g_sos_chef.js ───
+/**
+ * SOS Dépannage : le chef, qui guide pas à pas
+ *
+ * Il ne connaît pas la panne. Il applique la méthode (écouter, observer, isoler, mesurer, conclure) à partir de ce que
+ * le client a dit et de ce que l'élève a vu, manipulé ou mesuré :
+ * - sosK(st) : ce qu'on sait à l'arrivée · chefNote(st, K, k, x, v, msgs) : retient une action et dit ce qu'elle veut dire
+ * - chefPas(st, K) : la prochaine chose à faire { ph, t, p, go }, ou la conclusion { ph: 4, fin: 1 }
+ * go : { t: onglet, o: objet à ouvrir, a: action à montrer ('doM|rln') } · { q: question } · { lu: 1 } : lire le tableau
+ */
+const CHEF_ET = ['Écouter', 'Observer', 'Isoler', 'Mesurer', 'Conclure'];
+/** Ce que le client annonce au téléphone : le chef a le droit de s'en servir. */
+const CHEF_SYM = {
+  cc_cable: 'disj',
+  cc_app: 'disj',
+  surch: 'disj',
+  disj_faible: 'disj',
+  fuite_app: 'id',
+  fuite_ext: 'id',
+  ncross: 'id',
+  npe: 'id',
+  cumul: 'id',
+  id_amont: 'id',
+  cefuite: 'id',
+  id_hs: 'test',
+  open_N: 'prises',
+  open_L: 'prises',
+  borne: 'borne',
+  pique: 'pique',
+  lampe: 'lampe',
+  inter: 'lampe',
+  vvnav: 'lampe',
+  tlbob: 'lampe',
+  tlbp: 'lampe',
+  tlcont: 'lampe',
+  plaque: 'plaque',
+  four: 'four',
+  cehc: 'eau',
+  cethermo: 'eau',
+  ceres: 'eau',
+  linky: 'tout',
+  reseau: 'tout'
+};
+/** Les deux ou trois questions qui comptent, selon ce que le client annonce, et pourquoi on les pose. */
+const CHEF_Q = {
+  disj: [
+    ['delai', 'Tout de suite, c’est un court-circuit. Au bout d’un moment, c’est une surcharge.'],
+    ['quoi', 'L’appareil qu’il utilisait est le premier suspect.'],
+    ['travaux', 'Une vis dans un câble, ça arrive après des travaux.']
+  ],
+  id: [
+    ['quand', 'La pluie, la nuit, un appareil : le moment désigne souvent le coupable.'],
+    ['travaux', 'Une boîte rouverte ou un disjoncteur changé expliquent beaucoup de défauts.'],
+    ['meteo', 'L’humidité fait fuir le courant vers la terre.']
+  ],
+  test: [
+    ['boutonT', 'Il faut savoir ce qu’il a vraiment essayé.'],
+    ['age', 'Un différentiel vieillit, comme tout mécanisme.']
+  ],
+  prises: [
+    ['zone', 'La première prise morte montre où chercher : la coupure est juste avant.'],
+    ['travaux', 'Une prise changée récemment est le premier endroit à ouvrir.']
+  ],
+  borne: [
+    ['odeur', 'Une odeur de chaud, c’est une borne mal serrée : il y a un risque de feu.'],
+    ['repet', 'Si ça revient en bougeant la fiche, c’est un mauvais contact.']
+  ],
+  pique: [
+    ['picote', 'Il faut savoir quel appareil, et qui l’a touché.'],
+    ['intervenu', 'Si on a refait la prise, la terre a pu être oubliée.']
+  ],
+  lampe: [
+    ['ampoule', 'Une ampoule neuve qui n’éclaire pas, ça écarte déjà une cause.'],
+    ['lumieres', 'Si les autres marchent, le circuit est alimenté : le défaut est local.']
+  ],
+  plaque: [
+    ['odeur', 'Une odeur de brûlé, c’est une connexion qui a chauffé.'],
+    ['quoi', 'Deux foyers à fond, c’est le courant maximum : un mauvais serrage ne résiste pas.']
+  ],
+  four: [
+    ['quand', 'Juste après une coupure de courant ? Pense aux réglages de l’appareil.'],
+    ['clign', 'Un affichage qui clignote attend qu’on le règle.']
+  ],
+  eau: [
+    ['eau', 'Froide, tiède, ou brûlante avant la panne : ce n’est pas la même cause.'],
+    ['travaux', 'Le contacteur dépend du compteur. S’il a été changé…']
+  ],
+  tout: [
+    ['voisins', 'S’ils n’ont plus de courant non plus, le défaut n’est pas chez ton client.'],
+    ['quoi', 'Beaucoup d’appareils en même temps, ça fait couper le compteur.']
+  ]
+};
+/** Ce que veut dire la réponse du client : [questions concernées, ce qu'il dit, ce que le chef en pense] */
+const CHEF_SENS = [
+  [
+    'quand travaux quoi intervenu',
+    /plinthe|viss|étagère/i,
+    'Une vis a pu traverser un câble. Retiens l’endroit.'
+  ],
+  [
+    'travaux intervenu',
+    /ajouté une prise|repiqu/i,
+    'Une boîte a été rouverte. Un fil peut y toucher ce qu’il ne devrait pas.'
+  ],
+  [
+    'quand travaux intervenu',
+    /disjoncteur|voisin/i,
+    'Quelqu’un a touché au tableau juste avant. Garde ça en tête.'
+  ],
+  [
+    'travaux intervenu quoi',
+    /changé (une|la) prise|remplacé une prise/i,
+    'Une prise refaite juste avant la panne : ce sera un des premiers endroits à ouvrir.'
+  ],
+  [
+    'quand travaux intervenu',
+    /repeint|peinture|plaques/i,
+    'On a démonté l’appareillage. Un fil est peut-être mal remis.'
+  ],
+  [
+    'quand travaux intervenu',
+    /Linky|compteur/i,
+    'C’est le compteur qui donne l’ordre « heures creuses » au contacteur. À vérifier.'
+  ],
+  [
+    'quand travaux intervenu meteo exter',
+    /pluie|pleut|terrasse|goutte/i,
+    'La pluie et une fuite à la terre vont souvent ensemble : pense au circuit extérieur.'
+  ],
+  [
+    'quand quoi eau repet delai',
+    /22 h|nuit|même heure/i,
+    'À cette heure-là, le chauffe-eau se met en marche. C’est un bon suspect.'
+  ],
+  ['quand meteo', /orage/i, 'Un orage peut abîmer un appareil de protection.'],
+  [
+    'delai',
+    /tout de suite|même seconde|à la seconde|instant|même pas une seconde/i,
+    'Immédiat : le défaut est franc. Ce n’est pas une simple surcharge.'
+  ],
+  [
+    'delai',
+    /quart d’heure|minutes/i,
+    'Au bout d’un moment : c’est la protection contre la surcharge, elle chauffe avant de couper.'
+  ],
+  [
+    'repet quand',
+    /hasard|sans logique/i,
+    'Rien de régulier : plusieurs petites causes peuvent s’additionner.'
+  ],
+  ['repet', /fiche|deux/i, 'Une fois sur deux : il y a un contact qui se fait mal.'],
+  [
+    'nouveau quoi',
+    /console|ordinateur|box/i,
+    'Chaque appareil électronique laisse fuir un peu de courant vers la terre. Additionnés…'
+  ],
+  ['quoi', /en même temps/i, 'Additionne leurs puissances et divise par 230 : tu as le courant demandé.'],
+  [
+    'odeur',
+    /^Oui|chaud|tiède|midi/i,
+    'Une odeur ou de la chaleur, c’est un contact qui chauffe. Il y a un risque de feu : à traiter vite.'
+  ],
+  ['bruit', /clac sec|étincelle/i, 'Un claquement sec : c’est un court-circuit.'],
+  [
+    'bruit',
+    /aucun clac|Avec le mauvais|plus maintenant/i,
+    'Pas de clac : l’appareil de commande ne reçoit pas l’ordre, ou il est mort.'
+  ],
+  [
+    'picote',
+    /^Oui/i,
+    'Danger : la carcasse est sous tension et la terre ne fait pas son travail. Fais tout débrancher.'
+  ],
+  ['reset', /^Non/i, 'Il ne tient pas : le défaut est là en permanence. On ne force pas.'],
+  [
+    'reset',
+    /tant que|jusqu/i,
+    'Il tient tant qu’on n’utilise pas quelque chose. C’est donc cette chose qu’il faut trouver.'
+  ],
+  [
+    'debranch',
+    /quand même|pareil|toujours pas/i,
+    'Même tout débranché : ce ne sont pas les appareils. C’est la ligne, ou la protection.'
+  ],
+  [
+    'debranch',
+    /ça tient|il tient|aucun problème|jamais/i,
+    'Sans les appareils, ça va : la ligne est sûrement bonne.'
+  ],
+  [
+    'ailleurs',
+    /aussi|Pareil|sauter/i,
+    'Le défaut suit l’appareil : c’est lui qui est en panne, pas la prise.'
+  ],
+  [
+    'ailleurs',
+    /marche|aucun souci/i,
+    'L’appareil est bon. Le défaut est donc dans la prise ou dans la ligne.'
+  ],
+  [
+    'ampoule',
+    /neuve|deux|change rien|pareil/i,
+    'Il a déjà changé l’ampoule : on cherche plutôt du côté de la commande ou des fils.'
+  ],
+  [
+    'ampoule',
+    /sous la main/i,
+    'Pas encore essayé : c’est le test le plus simple, garde-le pour tout de suite.'
+  ],
+  [
+    'voisins',
+    /non plus|dans le noir/i,
+    'Toute la rue est coupée : le défaut est chez Enedis, pas chez ton client.'
+  ],
+  ['voisins', /^Oui/i, 'Le réseau de la rue est bon. Le défaut est chez le client.'],
+  [
+    'compteur',
+    /dépassée|dépassement/i,
+    'Le compteur a coupé tout seul : on lui demandait trop de puissance.'
+  ],
+  ['compteur', /tout noir/i, 'Compteur éteint : le courant n’arrive même pas jusqu’à lui.'],
+  [
+    'zone',
+    /à partir de/i,
+    'La ligne passe de prise en prise. Le défaut est entre la dernière qui marche et la première morte.'
+  ],
+  [
+    'zone',
+    /Tout\. Plus rien/i,
+    'Toutes les pièces à la fois : on regarde d’abord le compteur et le disjoncteur général.'
+  ],
+  [
+    'forcer eau',
+    /ça rechauffe|l’eau chauffe/i,
+    'Le ballon marche. C’est l’ordre de marche qui n’arrive pas.'
+  ],
+  [
+    'forcer eau',
+    /reste froide|rien ne change|même en forçant/i,
+    'Même forcé, il ne chauffe pas : on ira voir du côté du ballon.'
+  ],
+  ['eau', /brûlante/i, 'Trop chaude, puis plus rien : une sécurité a dû couper.'],
+  ['saute', /différentiel|bouton T/i, 'Un différentiel : du courant part vers la terre.'],
+  ['saute', /petit disjoncteur|le disjoncteur C/i, 'Un disjoncteur : trop de courant sur ce circuit.'],
+  [
+    'saute',
+    /levé|baissé/i,
+    'Rien n’est tombé : ni court-circuit, ni grosse fuite. On cherche plutôt une coupure.'
+  ],
+  [
+    'travaux intervenu',
+    /^Non|^Pas que/i,
+    'Pas de travaux : pense plutôt à un appareil, à l’usure ou à l’humidité.'
+  ]
+];
+function chefEcoute(q, rep) {
+  const r = CHEF_SENS.find(z => z[0].split(' ').includes(q) && z[1].test(rep));
+  return r ? r[2] : '';
+}
+/** À quoi on reconnaît chaque panne : affiché au moment de conclure. */
+const CHEF_SIG = {
+  cc_cable: 'saute tout de suite, même avec tout débranché ; presque 0 Ω entre phase et neutre',
+  cc_app: 'saute à la seconde où un appareil précis se met en marche',
+  surch: 'saute au bout de quelques minutes ; le courant mesuré dépasse le calibre',
+  disj_faible: 'saute au bout de quelques minutes ; le courant mesuré est sous le calibre',
+  fuite_app: 'le différentiel tombe avec un appareil précis ; son isolement est très faible',
+  fuite_ext: 'le différentiel tombe quand il pleut ; isolement très faible sur la ligne extérieure',
+  ncross: 'deux différentiels tombent ensemble ; pourtant l’isolement est bon',
+  npe: 'tombe avec n’importe quel appareil ; neutre et terre se touchent (N-PE proche de 0)',
+  cumul: 'tombe sans régularité ; chaque appareil fuit un peu, aucun n’est en défaut',
+  id_hs: 'le bouton T et le contrôleur ne le font pas déclencher',
+  id_amont: 'retombe alors que tous les disjoncteurs de sa rangée sont baissés',
+  open_N: '0 V entre L et N, mais 230 V entre L et PE',
+  open_L: '0 V entre L et N, et 0 V entre L et PE',
+  borne: 'la tension saute quand on bouge la fiche ; la prise est tiède',
+  pique: 'on sent des picotements ; la terre n’arrive pas à la prise et l’appareil fuit',
+  lampe: 'tout est bon jusqu’au luminaire ; une lampe neuve s’allume',
+  inter: '230 V à l’entrée de l’interrupteur, 0 V à la sortie quand il est fermé',
+  vvnav: 'ne s’allume que dans une position sur quatre',
+  tlbob: '230 V sur la bobine pendant l’appui, mais aucun clac',
+  tlbp: 'un seul poussoir ne fait rien, les autres marchent',
+  tlcont: 'le télérupteur claque, mais rien ne sort de son contact',
+  plaque: 'disjoncteur levé, mais 0 V dans la boîte de connexion',
+  four: '230 V à la prise, l’affichage clignote',
+  cehc: 'chauffe sur « I » ; en heures creuses, 0 V sur la bobine du contacteur',
+  cethermo: '230 V au ballon, 0 A ; le thermostat de sécurité est ouvert',
+  ceres: '230 V au ballon, 0 A ; la résistance mesure OL',
+  cefuite: 'le différentiel tombe quand le ballon chauffe ; isolement très faible',
+  linky: 'le compteur affiche un dépassement de puissance',
+  reseau: 'compteur éteint, et les voisins sont coupés aussi'
+};
+/** Pannes qui ressemblent à ce que le client annonce : celles qu'on propose en premier au moment de conclure. */
+const CHEF_PROCHE = {
+  disj: ['cc_cable', 'cc_app', 'surch', 'disj_faible'],
+  id: ['fuite_app', 'fuite_ext', 'npe', 'ncross', 'cumul', 'id_amont', 'cefuite'],
+  test: ['id_hs', 'id_amont'],
+  prises: ['open_L', 'open_N', 'borne'],
+  borne: ['borne', 'open_L', 'open_N', 'surch'],
+  pique: ['pique', 'fuite_app', 'npe'],
+  plaque: ['plaque', 'four', 'surch', 'open_L'],
+  four: ['four', 'plaque', 'cc_app'],
+  eau: ['cehc', 'cethermo', 'ceres', 'cefuite'],
+  tout: ['reseau', 'linky']
+};
+const chefProche = (st, K) =>
+  K.sym !== 'lampe'
+    ? CHEF_PROCHE[K.sym]
+    : { sa: ['lampe', 'inter'], vv: ['lampe', 'vvnav'], tl: ['lampe', 'tlbob', 'tlbp', 'tlcont'] }[K.l.cmd];
+
+/** Ce qu'on sait en arrivant. */
+function sosK(st) {
+  const { H, t } = st,
+    sym = CHEF_SYM[st.F.k];
+  return {
+    sym,
+    q: {},
+    n: 0, // actions techniques déjà faites
+    lu: 0, // le tableau a été lu
+    D: H.ids.filter(i => !st.ids[i.id]).map(i => i.id), // différentiels tombés
+    B: H.C.filter(c => !st.brk[c.id]).map(c => c.id), // disjoncteurs tombés
+    deux: H.ids.filter(i => !st.ids[i.id]).length > 1,
+    app0: Object.values(H.apps)
+      .filter(a => st.apps[a.key].on)
+      .map(a => a.key),
+    nuit0: st.night,
+    l: sym === 'lampe' ? lampOf(H, t.c, t.p) : null,
+    c: ['prises', 'borne', 'pique', 'plaque', 'four'].includes(sym) ? t.c : sym === 'eau' ? 'C10' : null,
+    p: sym === 'borne' || sym === 'pique' ? t.p : 0,
+    a: sym === 'pique' ? t.a : null,
+    i: sym === 'test' ? t.i : null,
+    bas: {}, // rangée essayée avec tout baissé : 1 tient, 0 retombe
+    vide: {}, // circuit essayé avec tout débranché : 1 tient, 0 retombe
+    saut: {}, // dernier déclenchement vu sur un disjoncteur { inst, I }
+    ok: {}, // circuits remis sans rien faire tomber
+    appOk: {},
+    v: {},
+    ich: {},
+    ifu: {},
+    rln: {},
+    iso: {},
+    isoA: {},
+    cpe: {},
+    nav: {},
+    bp: {},
+    vv: {},
+    eout: {}
+  };
+}
+const chefBr = (st, c) =>
+  Object.values(st.H.apps).filter(a => a.c === c && !a.fixed && st.apps[a.key].plug && !st.apps[a.key].moved);
+const chefEn = a => a.replace(/^l'/, 'l’');
+/** « du four », « de la box », « de l’aspirateur » */
+const chefDe = a => 'de ' + chefEn(appLe(a)),
+  chefDu = a => chefDe(a).replace(/^de le /, 'du ');
+/** « C4 (prises chambres) » */
+const chefC = (H, id) =>
+  `${id} (${circ(H, id)
+    .n.replace(/ \(.*\)$/, '')
+    .split(/ ?[:,]/)[0]
+    .toLowerCase()
+    .replace('vmc', 'VMC')})`;
+
+/** Retient ce qu'une action apprend, et renvoie ce que ça veut dire. */
+function chefNote(st, K, k, x, v, msgs) {
+  const { H } = st,
+    [a, b, c2] = String(x).split(':'),
+    L0 = (st.log.find(l => l.t !== 'trip') || { m: '' }).m,
+    tb = msgs
+      .map(m => /^Le disjoncteur (\w+) .*déclenche (instant|au bout)[^(]*(?:\(([\d,]+) A)?/.exec(m))
+      .filter(Boolean)
+      .map(r => ({ c: r[1], inst: r[2] === 'instant', I: r[3] ? parseFloat(r[3].replace(',', '.')) : 0 })),
+    ti = msgs
+      .map(m => /^L'interrupteur différentiel (\w+) déclenche/.exec(m))
+      .filter(Boolean)
+      .map(r => r[1]);
+  K.n++;
+  if (ti.length > 1) K.deux = true;
+  ti.forEach(i => K.D.includes(i) || K.D.push(i));
+  tb.forEach(z => {
+    if (!K.B.includes(z.c)) K.B.push(z.c);
+    K.saut[z.c] = z;
+  });
+  const lampes = () => {
+    if (!K.l) return '';
+    const on = lampLit(st, K.l);
+    if (K.l.cmd === 'vv') K.vv[st.lamps[K.l.key].join('')] = on ? 1 : 0;
+    if (on) K.vue = 1;
+    return on;
+  };
+  const saute = z => {
+    const cal = circ(H, z.c).cal;
+    if (z.inst) return '';
+    return z.I > cal
+      ? `${f1(z.I)} A demandés pour un calibre de ${cal} A : il coupe parce qu’il y a trop d’appareils à la fois. Il fait son travail.`
+      : `${f1(z.I)} A seulement, pour un calibre de ${cal} A : il n’aurait pas dû couper. C’est lui le suspect.`;
+  };
+  // un circuit sous tension qui tient : la ligne est bonne
+  const tient = () => {
+    let dit = '';
+    H.C.forEach(c => {
+      if (!powered(st, c) || tb.some(z => z.c === c.id)) return;
+      K.ok[c.id] = 1;
+      if ((c.id === K.cc || K.B.includes(c.id)) && !chefBr(st, c.id).length && K.vide[c.id] !== 1) {
+        const avait = Object.values(H.apps).some(q => q.c === c.id && !q.fixed);
+        if (avait) {
+          K.vide[c.id] = 1;
+          dit = `${c.id} tient, avec tout débranché : le câble est bon. Le coupable est un des appareils.`;
+        }
+      }
+    });
+    Object.values(H.apps).forEach(q => {
+      if (appHeats(st, q) && !msgs.length) K.appOk[q.key] = 1;
+    });
+    return dit;
+  };
+  const tombeApp = q => {
+    if (!q) return '';
+    if (tb.length) {
+      K.app = q.key;
+      return tb[0].inst
+        ? `Tout de suite, dès que tu remets ${chefEn(appLe(q))} : il y a un court-circuit dedans.`
+        : saute(tb[0]);
+    }
+    if (ti.length) {
+      K.app = q.key;
+      return `Le différentiel tombe avec ${chefEn(appLe(q))}. Est-ce vraiment lui ? On le vérifie en mesurant son isolement.`;
+    }
+    return '';
+  };
+
+  if (k === 'doA') {
+    if (a === 'brk') {
+      if (!st.brk[b] && !tb.some(z => z.c === b)) return '';
+      if (tb.some(z => z.c === b)) {
+        const z = K.saut[b];
+        if (!chefBr(st, b).length) {
+          K.vide[b] = 0;
+          return `Il retombe alors que plus rien n’est branché : le défaut est dans la ligne, pas dans un appareil. Ne réarme plus.`;
+        }
+        return z.inst
+          ? 'Il claque tout de suite : c’est un court-circuit. Câble ou appareil ? Débranche tout et réarme une seule fois.'
+          : saute(z);
+      }
+      if (ti.length) {
+        K.cc = b;
+        if (!chefBr(st, b).length && Object.values(H.apps).some(q => q.c === b && !q.fixed)) K.vide[b] = 0;
+        return K.deux && ti.length > 1
+          ? `Avec ${b}, deux différentiels tombent ensemble : le courant part par une rangée et revient par l’autre. Pense au neutre.`
+          : `C’est en relevant ${b} que ça tombe : la fuite est sur ce circuit. Les autres sont hors de cause.`;
+      }
+      const d = tient();
+      if (d) return d;
+      return powered(st, b) ? `${b} est levé et rien ne tombe : ce circuit n’est pas en cause.` : '';
+    }
+    if (a === 'idr') {
+      if (!st.ids[b] && !ti.includes(b)) return '';
+      const haut = H.C.filter(c => c.idr === b && st.brk[c.id] && !st.cons[c.id]);
+      if (ti.includes(b)) {
+        if (!haut.length) {
+          K.bas[b] = 0;
+          return 'Il retombe alors que tous les disjoncteurs en dessous sont baissés. Aucun circuit n’est en cause : c’est lui, ou ce qu’il y a avant lui.';
+        }
+        if (K.cc && st.brk[K.cc] && !chefBr(st, K.cc).length) {
+          K.vide[K.cc] = 0;
+          return `Il retombe alors que tout est débranché sur ${K.cc} : c’est la ligne qui fuit, pas un appareil.`;
+        }
+        if (haut.length === 1) {
+          K.cc = haut[0].id;
+          return `Seul ${haut[0].id} était levé : la fuite est là.`;
+        }
+        return `${haut.length} circuits sont levés, et l’un d’eux fuit. Pour savoir lequel, baisse-les tous puis relève-les un par un.`;
+      }
+      if (!haut.length) {
+        K.bas[b] = 1;
+        return `${b} tient quand tout est baissé en dessous : il est bon. La fuite est sur un des circuits.`;
+      }
+      return tient() || 'Il tient.';
+    }
+    if (a === 'idt') {
+      if (/ne déclenche PAS/.test(L0)) {
+        K.T = 0;
+        return 'Un différentiel qui ne répond pas au bouton T ne protège plus personne. On confirme au contrôleur.';
+      }
+      if (b === K.i) K.T = 1;
+      return /normalement/.test(L0) ? 'Son mécanisme fonctionne.' : '';
+    }
+    if (a === 'agcp1') {
+      if (st.linkyCut) return 'Il recoupe : tu demandes encore trop de puissance.';
+      if (K.sym === 'tout' && st.agcp) {
+        if (H.C.some(c => powered(st, c))) {
+          K.rev = 1;
+          return 'Tout revient. L’installation est bonne : c’est la puissance demandée qui était trop forte.';
+        }
+        K.rien = 1;
+        return 'Rien ne revient, et le compteur reste éteint : le courant n’arrive pas jusqu’ici.';
+      }
+    }
+    if (a === 'cjI')
+      return 'En position I, le ballon est alimenté sans attendre les heures creuses. Voyons s’il chauffe.';
+  }
+  if (k === 'libre') {
+    if (tient()) return 'Plus rien n’est branché, et ça tient.';
+    return 'Plus rien n’est branché sur cette ligne. Réarme : tu sauras si c’est le câble ou un appareil.';
+  }
+  if (k === 'doX') {
+    if (a === 'plug' || a === 'on' || a === 'mv') {
+      const q = H.apps[b],
+        s = st.apps[b];
+      const r = tombeApp(q);
+      if (r) return r;
+      const d = tient();
+      if (s.plug && s.on && appHeats(st, q)) return `${q.n} fonctionne, et rien ne tombe.`;
+      if (b === K.a && !s.plug)
+        return 'Bien. Plus de danger pour le client. Maintenant, on cherche pourquoi la protection n’a rien vu.';
+      return d;
+    }
+    if (a === 'iso') {
+      K.isoA[b] = /défaut/.test(L0) ? 0 : 1;
+      return K.isoA[b]
+        ? 'Isolement excellent : cet appareil est sain, ce n’est pas lui.'
+        : 'Son isolement est beaucoup trop faible : le courant passe dans la carcasse. L’appareil est à réparer ou à remplacer.';
+    }
+    if (a === 'clock') {
+      K.clock = 1;
+      return appHeats(st, H.apps.four)
+        ? 'Il chauffe : il n’y avait pas de panne, juste un réglage perdu après la coupure.'
+        : '';
+    }
+    if (a === 'sa' || a === 'vv0' || a === 'vv1') {
+      const on = lampes();
+      if (!K.l || b !== K.l.key) return '';
+      if (a === 'sa')
+        return on ? 'Elle s’allume.' : st.lamps[b] ? 'Interrupteur fermé, et pourtant rien ne s’allume.' : '';
+      const n = Object.keys(K.vv).length,
+        ok = Object.values(K.vv).filter(Boolean).length;
+      if (n < 4)
+        return on ? 'Dans cette position, elle s’allume.' : 'Dans cette position, elle reste éteinte.';
+      return ok === 1
+        ? 'Une position sur quatre, au lieu de deux : un seul des deux chemins passe. Une navette est coupée.'
+        : ok
+          ? 'Deux positions sur quatre : c’est le fonctionnement normal d’un va-et-vient.'
+          : 'Aucune position ne marche : le défaut est avant ou après le va-et-vient, pas dans une navette.';
+    }
+    if (/^bp/.test(a)) {
+      const on = lampes(),
+        i = +a[2],
+        clac = /« clac »/.test(L0);
+      if (!K.l || b !== K.l.key) return '';
+      K.bp[i] = clac ? 1 : 0;
+      if (K.nl) K.bpNl = 1;
+      if (!clac) return 'Pas de clac : l’ordre n’arrive pas au télérupteur, ou sa bobine est morte.';
+      return on
+        ? 'Clac, et la lampe s’allume.'
+        : 'Clac : le poussoir et la bobine marchent. Regarde si la lampe suit.';
+    }
+    if (a === 'nl') {
+      const on = lampes();
+      if (!K.l || b !== K.l.key) return '';
+      K.nl = 1;
+      return on
+        ? 'Elle s’allume : c’était la lampe.'
+        : 'Même avec une lampe neuve, rien : vérifie dans l’autre position, puis cherche avant la lampe.';
+    }
+    if (a === 'hc')
+      return st.night ? 'Heures creuses : le chauffe-eau reçoit l’ordre de chauffer, si tout va bien.' : '';
+    if (a === 'look') {
+      K.sens = 1;
+      return /tiède|brûlé|chaud/.test(L0)
+        ? 'De la chaleur ou une odeur : il y a un mauvais contact à cet endroit.'
+        : /clignote/.test(L0)
+          ? 'Un appareil qui clignote attend un réglage.'
+          : /éteint/.test(L0)
+            ? 'Compteur éteint et rue noire : le défaut est sur le réseau public.'
+            : /Rien d'anormal/.test(L0)
+              ? 'Rien à voir ni à sentir. Il faut mesurer.'
+              : '';
+    }
+    if (a === 'insp' || a === 'inspb' || a === 'insptab') {
+      if (/^Stop/.test(L0)) return '';
+      if (/rien d'anormal|corrects/.test(L0)) {
+        K.vuRien = (K.vuRien || 0) + 1;
+        return 'Rien d’anormal ici. Avant d’ouvrir ailleurs, mesure : ça t’évitera de tout démonter.';
+      }
+      K.insp = 1;
+      return 'Voilà la cause, sous tes yeux.';
+    }
+  }
+  if (k === 'doM') {
+    if (a === 'v') {
+      const [c, p] = String(v).split(':'),
+        C = circ(H, c);
+      if (!powered(st, C)) return 'Ce circuit est coupé au tableau : 0 V est normal ici.';
+      const L = lPresent(st, C, +p),
+        N = nPresent(st, C, +p),
+        PE = pePresent(st, C, +p),
+        saut = /saute/.test(L0);
+      K.v[c + ':' + p] = { L, N, PE, saut };
+      if (saut) return 'La tension saute quand on bouge la fiche : le contact se fait mal, et il chauffe.';
+      if (L && N && PE)
+        return 'La phase, le neutre et la terre arrivent jusqu’ici. Tout est bon jusqu’à ce point.';
+      if (!PE) return 'Entre phase et terre, la mesure est instable : la terre n’arrive pas à cette prise.';
+      if (!L) return 'Même 0 V entre phase et terre : la phase n’arrive pas jusqu’ici.';
+      return '0 V entre phase et neutre, mais 230 V entre phase et terre : la phase est là, c’est le neutre qui manque.';
+    }
+    if (a === 'ein') {
+      if (!K.l || v !== K.l.key) return '';
+      K.ein = /230 V/.test(L0) ? 1 : 0;
+      return K.ein
+        ? 'La phase arrive bien à la commande. On va voir si elle en ressort.'
+        : 'La phase n’arrive pas à la commande.';
+    }
+    if (a === 'eout') {
+      if (!K.l || v !== K.l.key) return '';
+      const s = K.l.cmd === 'tl' ? st.tl[v] : K.l.cmd === 'sa' ? st.lamps[v] : 1,
+        u = /230 V/.test(L0) ? 1 : 0;
+      K.eout[s ? 1 : 0] = u;
+      if (u) return 'La phase ressort de la commande : le défaut est plus loin, vers la lampe.';
+      if (K.l.cmd === 'sa')
+        return s
+          ? 'Fermé, 230 V à l’entrée et 0 V à la sortie : le contact de l’interrupteur ne se fait plus.'
+          : 'Interrupteur ouvert : 0 V à la sortie, c’est normal. Ferme-le et recommence.';
+      if (K.l.cmd === 'tl')
+        return K.eout[0] === 0 && K.eout[1] === 0
+          ? '0 V dans les deux positions, alors qu’il claque : son contact ne se ferme plus.'
+          : '0 V : il est peut-être simplement ouvert. Appuie une fois sur un poussoir et recommence.';
+      return '0 V dans cette position.';
+    }
+    if (a === 'eA1') {
+      if (!K.l || v !== K.l.key) return '';
+      K.eA1 = /230 V/.test(L0) ? 1 : 0;
+      return K.eA1
+        ? 'La bobine reçoit bien 230 V, et elle ne claque pas : elle est suspecte.'
+        : 'La bobine ne reçoit rien : l’ordre se perd avant elle, du côté des poussoirs.';
+    }
+    if (a === 'ich') {
+      const I = powered(st, v) ? circI(st, v) : 0,
+        cal = circ(H, v).cal;
+      K.ich[v] = I;
+      if (!powered(st, v)) return 'Le circuit est coupé : 0 A, forcément.';
+      if (v === 'C10' && ceClosed(st))
+        return I > 5
+          ? `${f1(I)} A : le ballon chauffe. C’est bien de l’ordre de marche que vient la panne.`
+          : '0 A : aucun courant ne passe dans le ballon.';
+      return I > cal
+        ? `Au-dessus du calibre de ${cal} A : ça finira par couper.`
+        : `Sous le calibre de ${cal} A : ce courant est normal.`;
+    }
+    if (a === 'ifu') {
+      const r = /: ([\d,]+) (mA|A)/.exec(L0),
+        mA = r ? parseFloat(r[1].replace(',', '.')) * (r[2] === 'A' ? 1000 : 1) : 0;
+      K.ifu[v] = mA;
+      return mA > 500
+        ? 'Énorme : le courant qui part ne revient pas par ce circuit. Le neutre est raccordé ailleurs.'
+        : mA >= 10
+          ? `${f1(mA)} mA de fuite, alors qu’un 30 mA peut couper dès 15 mA. On approche de la limite.`
+          : mA
+            ? 'Une petite fuite normale : l’électronique en laisse toujours passer un peu.'
+            : 'Aucune fuite mesurée ici pour l’instant.';
+    }
+    if (a === 'cjb') {
+      const ok = /: 230 V/.test(L0);
+      if (st.night) K.cjb = ok ? 1 : 0;
+      return st.night
+        ? ok
+          ? 'L’ordre arrive bien à la bobine.'
+          : 'On est en heures creuses, et la bobine ne reçoit rien : l’ordre du compteur n’arrive pas.'
+        : 'En heures pleines, 0 V est normal. Attends les heures creuses pour conclure.';
+    }
+    if (a === 'cjs') {
+      const ok = /: 230 V/.test(L0);
+      if (ceClosed(st)) K.cjs = ok ? 1 : 0;
+      return ok
+        ? 'Le ballon est alimenté. S’il ne chauffe pas, le défaut est dedans.'
+        : ceClosed(st)
+          ? 'Contacteur fermé, mais rien au ballon.'
+          : 'Le contacteur est ouvert : 0 V est normal.';
+    }
+    if (a === 'ctrl') {
+      if (v !== K.i) return /Conforme/.test(L0) ? 'Il a coupé entre 15 et 30 mA : il protège.' : '';
+      K.ctrl = /défectueux/.test(L0) ? 0 : /Conforme/.test(L0) ? 1 : K.ctrl;
+      return K.ctrl === 0
+        ? 'Même avec un vrai courant de défaut, il ne coupe pas : il est à remplacer.'
+        : 'Il protège.';
+    }
+    if (/^Stop/.test(L0)) return '';
+    if (a === 'rln') {
+      if (/COURT-CIRCUIT/.test(L0)) {
+        K.rln[v] = 0;
+        return 'Presque 0 Ω entre phase et neutre, appareils débranchés : ils se touchent quelque part dans la ligne.';
+      }
+      if (/OL/.test(L0)) K.rln[v] = 1;
+      return /OL/.test(L0)
+        ? 'Infinie : phase et neutre ne se touchent pas. Le câble n’est pas en court-circuit.'
+        : 'Débranche les appareils, sinon tu mesures leur résistance.';
+    }
+    if (a === 'iso') {
+      const bad = /N \/ PE ≈ 0/.test(L0) ? 'npe' : /L \/ N/.test(L0) ? 'cc' : /défaut/.test(L0) ? 'bas' : '';
+      K.iso[v] = bad || 'ok';
+      return bad === 'npe'
+        ? 'La phase est bien isolée, mais le neutre touche la terre : dès qu’un courant circule, une partie part par la terre.'
+        : bad === 'cc'
+          ? 'Phase et neutre se touchent.'
+          : bad
+            ? 'Beaucoup trop bas : il faut au moins 0,5 MΩ. Le courant fuit vers la terre sur cette ligne.'
+            : 'Excellent : la ligne est saine. La fuite ne vient pas du câble.';
+    }
+    if (a === 'cpe') {
+      K.cpe[v] = /coupé/.test(L0) ? 0 : 1;
+      return K.cpe[v]
+        ? 'La terre arrive partout sur ce circuit.'
+        : 'La terre est coupée : si un appareil fuit, le courant passe par la personne qui le touche.';
+    }
+    if (a === 'cnav') {
+      if (!K.l || v !== K.l.c) return '';
+      const li = st.log.filter(l => l.m.startsWith(K.l.n) && /navette|poussoirs/.test(l.m))[0],
+        ol = li && /OL/.test(li.m);
+      K.nav[v] = ol ? 0 : 1;
+      return ol ? 'OL : ce chemin est coupé.' : 'Tous les contacts et tous les fils passent.';
+    }
+    if (a === 'rbob') {
+      K.rbob = /coupée/.test(L0) ? 0 : 1;
+      return K.rbob
+        ? 'Environ 1 kΩ : la bobine est bonne.'
+        : 'OL : le fil de la bobine est coupé. Le télérupteur est à remplacer.';
+    }
+    if (a === 'rce') {
+      K.rce = 1;
+      return /chauffant coupé/.test(L0)
+        ? 'La résistance est coupée (OL au lieu d’environ 22 Ω) : elle ne peut plus chauffer.'
+        : /déclenché/.test(L0)
+          ? 'Le thermostat de sécurité a coupé, sûrement parce que l’eau est montée trop haut.'
+          : 'Résistance et thermostat sont bons.';
+    }
+  }
+  return '';
+}
+
+/** La prochaine chose à faire, d'après ce qu'on sait. */
+function chefPas(st, K) {
+  const { H } = st,
+    pas = (ph, t, p, go) => ({ ph, t, p, go }),
+    fin = p => ({ ph: 4, fin: 1, t: 'Tu as de quoi conclure', p, go: { fin: 1 } }),
+    nC = id => chefC(H, id),
+    app = k => H.apps[k],
+    ici = (ph, t, p, o, a) => pas(ph, t, p, { t: /^[apl]:/.test(o) || o === 'sens' ? 'mai' : 'tab', o, a });
+  // 0. le danger passe avant tout
+  if (K.sym === 'pique' && st.apps[K.a].plug && !K.v[K.c + ':' + K.p])
+    return ici(
+      0,
+      `Fais débrancher ${chefEn(appLe(app(K.a)))}, tout de suite`,
+      'Un appareil qui picote a sa carcasse sous tension. On écarte le danger avant de poser des questions.',
+      'a:' + K.a,
+      'doX|plug:' + K.a
+    );
+  // 1. écouter
+  const Q = CHEF_Q[K.sym],
+    pos = Q.filter(q => K.q[q[0]]).length;
+  if (pos < 2 && K.n < 2) {
+    const q = Q.find(z => !K.q[z[0]]);
+    return pas(0, pos ? 'Encore une question au client' : 'Commence par écouter le client', q[1], {
+      t: 'cli',
+      q: q[0]
+    });
+  }
+  // 2. observer
+  if (K.sym === 'tout' && !K.cpt)
+    return ici(
+      1,
+      'Regarde l’écran du compteur',
+      'Toute la maison est coupée : on part de l’arrivée du courant.',
+      'cpt'
+    );
+  if (!K.lu && K.n < 3 && K.sym !== 'tout')
+    return pas(
+      1,
+      'Lis le tableau : qu’est-ce qui est tombé ?',
+      'Ce qui a coupé te dit déjà quel genre de panne tu cherches.',
+      { t: 'tab', lu: 1 }
+    );
+
+  if (K.insp) return fin(K.preuve || 'Tu as vu le défaut de tes yeux.');
+  /** Remet un circuit sous tension : ce qui manque, dans l'ordre. */
+  const leve = (c, ph, t, p) => {
+    const C = circ(H, c);
+    if (st.consAll)
+      return ici(
+        ph,
+        'Déconsigne le tableau',
+        'Tu as fini d’y travailler : on remet en service.',
+        'agcp',
+        'doA|consall'
+      );
+    if (!st.agcp || st.linkyCut)
+      return ici(
+        ph,
+        'Relève le disjoncteur général',
+        'Il faut du courant pour faire l’essai.',
+        'agcp',
+        'doA|agcp1'
+      );
+    if (st.cons[c])
+      return ici(
+        ph,
+        `Déconsigne ${c}`,
+        'La mesure est faite. On retire le cadenas pour continuer.',
+        'c:' + c,
+        'doA|dec:' + c
+      );
+    if (!st.ids[C.idr]) {
+      // tout est débranché, ou l'appareil suspect l'est : on peut relever directement
+      if (st.brk[c] && K.D.includes(C.idr) && chefBr(st, c).length && !(K.app && !st.apps[K.app].plug))
+        return ici(ph, `Baisse ${c}`, `Sinon ${C.idr} retombera aussitôt.`, 'c:' + c, 'doA|brk:' + c);
+      return ici(
+        ph,
+        `Relève ${C.idr}`,
+        st.brk[c] && !chefBr(st, c).length && K.cc === c
+          ? `${c} est vide. Si ${C.idr} tient, le câble est bon : le coupable est un appareil.`
+          : 'Rien n’est alimenté en dessous tant qu’il est tombé.',
+        'id:' + C.idr,
+        'doA|idr:' + C.idr
+      );
+    }
+    if (!st.brk[c]) return ici(ph, t || `Relève ${c}`, p || 'Un essai, un seul.', 'c:' + c, 'doA|brk:' + c);
+    return null;
+  };
+  /** Rebrancher les appareils un par un */
+  const unParUn = c => {
+    const l = leve(c, 2);
+    if (l) return l;
+    const L = Object.values(H.apps)
+        .filter(a => a.c === c && !a.fixed && a.key !== K.app)
+        .sort((a, b) => st.apps[b.key].on - st.apps[a.key].on || b.w - a.w),
+      n = L.find(a => !st.apps[a.key].plug || !st.apps[a.key].on);
+    if (!n) return null;
+    return st.apps[n.key].plug
+      ? ici(
+          2,
+          `Mets ${chefEn(appLe(n))} en marche`,
+          'Un appareil à la fois : celui qui fait tomber est le coupable.',
+          'a:' + n.key,
+          'doX|on:' + n.key
+        )
+      : ici(
+          2,
+          `Rebranche ${chefEn(appLe(n))}`,
+          'Un appareil à la fois : celui qui fait tomber est le coupable.',
+          'a:' + n.key,
+          'doX|plug:' + n.key
+        );
+  };
+  const debranche = c =>
+    ici(
+      2,
+      `Débranche tout ce qui est sur ${c}`,
+      'La question à trancher : le câble, ou un appareil ?',
+      'c:' + c,
+      'libre|deb'
+    );
+  const mesureV = (o, c, p, t, w) => ici(3, t, w, o, 'doM|v');
+  const objP = (c, p) => {
+    const a = Object.values(H.apps).find(q => q.c === c && q.p === p);
+    return a ? 'a:' + a.key : lampOf(H, c, p) ? 'l:' + lampOf(H, c, p).key : `p:${c}:${p}`;
+  };
+
+  // ------------------------------------------------------------ tout est coupé
+  if (K.sym === 'tout') {
+    if (K.noir) {
+      if (!K.q.voisins)
+        return pas(
+          3,
+          'Demande si les voisins ont du courant',
+          'C’est la question qui sépare une panne chez le client d’une panne dans la rue.',
+          { t: 'cli', q: 'voisins' }
+        );
+      return fin(
+        'Compteur éteint, disjoncteur général levé, voisins coupés : le courant n’arrive pas jusqu’à la maison.'
+      );
+    }
+    if (K.rev)
+      return fin(
+        'Le compteur affichait un dépassement, et tout revient quand on demande moins de puissance.'
+      );
+    const gros = Object.values(H.apps)
+        .filter(a => st.apps[a.key].on && st.apps[a.key].plug && a.w >= 1000)
+        .sort((a, b) => b.w - a.w),
+      w = gros.reduce((s, a) => s + a.w, 0);
+    if (gros.length && w > H.kva * 800)
+      return ici(
+        2,
+        `Arrête ${chefEn(appLe(gros[0]))}`,
+        `Les gros appareils en marche demandent ${dNum(w)} W, pour un abonnement de ${H.kva} kVA.`,
+        'a:' + gros[0].key,
+        'doX|on:' + gros[0].key
+      );
+    return ici(
+      2,
+      'Relève le disjoncteur général',
+      'Avec moins de puissance demandée, le compteur doit accepter.',
+      'agcp',
+      'doA|agcp1'
+    );
+  }
+  // ------------------------------------------------------------ le bouton T ne répond pas
+  if (K.sym === 'test') {
+    const i = K.i;
+    if (K.ctrl === 0) return fin('Ni le bouton T, ni le contrôleur ne le font déclencher.');
+    if (!st.ids[i])
+      return ici(2, `Relève ${i}`, 'Il doit être levé pour l’essai.', 'id:' + i, 'doA|idr:' + i);
+    if (K.T == null)
+      return ici(
+        2,
+        `Appuie sur le bouton T de ${i}`,
+        'On refait toujours l’essai du client soi-même.',
+        'id:' + i,
+        'doA|idt:' + i
+      );
+    return ici(
+      3,
+      'Vérifie-le au contrôleur de différentiel',
+      'Le contrôleur envoie un vrai courant de fuite et mesure à combien il coupe.',
+      'id:' + i,
+      'doM|ctrl'
+    );
+  }
+  // ------------------------------------------------------------ un disjoncteur est tombé
+  if (K.sym === 'disj') {
+    const c = K.B[0],
+      z = K.saut[c];
+    if (z && !z.inst)
+      return fin(
+        z.I > circ(H, c).cal
+          ? `Il coupe au bout de quelques minutes, avec ${f1(z.I)} A pour un calibre de ${circ(H, c).cal} A.`
+          : `Il coupe avec ${f1(z.I)} A seulement, pour un calibre de ${circ(H, c).cal} A.`
+      );
+    if (K.app && K.vide[c] === 1)
+      return fin(`À vide, la ligne tient. Avec ${chefEn(appLe(app(K.app)))}, elle claque tout de suite.`);
+    if (K.vide[c] === 0) {
+      if (K.rln[c] === 0)
+        return fin('Il saute même à vide, et il y a presque 0 Ω entre phase et neutre dans la ligne.');
+      return ici(
+        3,
+        `Mesure entre phase et neutre de ${c}, hors tension`,
+        'Si tu trouves presque 0 Ω, les deux fils se touchent. On consigne d’abord.',
+        'c:' + c,
+        'doM|rln'
+      );
+    }
+    if (K.vide[c] == null) {
+      if (chefBr(st, c).length) return debranche(c);
+      const l = leve(
+        c,
+        2,
+        `Réarme ${nC(c)}, une seule fois`,
+        'S’il tient, le câble est bon. S’il retombe, on ne force pas.'
+      );
+      if (l) return l;
+    }
+    return (
+      unParUn(c) ||
+      fin('Tout est rebranché et rien ne tombe. Reprends tes notes : dans quelles conditions ça coupait ?')
+    );
+  }
+  // ------------------------------------------------------------ un différentiel est tombé
+  if (K.sym === 'id') {
+    const mort = K.D.find(i => K.bas[i] === 0);
+    if (mort)
+      return fin(`${mort} retombe avec tous ses disjoncteurs baissés : aucun circuit n’est en cause.`);
+    const c = K.cc;
+    if (!c) {
+      if (st.consAll || !st.agcp) return leve(H.C[0].id, 2);
+      for (const i of K.D) {
+        if (st.ids[i]) continue;
+        const haut = H.C.filter(q => q.idr === i && st.brk[q.id] && !st.cons[q.id]);
+        if (haut.length)
+          return ici(
+            2,
+            `Baisse tous les disjoncteurs de la rangée ${i}`,
+            'On repart de zéro : si la fuite vient d’un circuit, elle disparaît.',
+            'id:' + i,
+            'doA|idall:' + i
+          );
+        return ici(
+          2,
+          `Relève ${i}`,
+          'S’il tient à vide, il est bon : la fuite est sur un de ses circuits.',
+          'id:' + i,
+          'doA|idr:' + i
+        );
+      }
+      const n = H.C.filter(q => K.D.includes(q.idr)).find(q => !st.brk[q.id] && !st.cons[q.id]);
+      if (n)
+        return ici(
+          2,
+          `Relève ${nC(n.id)}`,
+          'Un disjoncteur à la fois. Celui qui fait tomber le différentiel est le coupable.',
+          'c:' + n.id,
+          'doA|brk:' + n.id
+        );
+      if (K.nuit0 && !st.night)
+        return pas(
+          2,
+          'Attends les heures creuses',
+          'Ça tombe toujours la nuit : il faut se remettre dans les mêmes conditions.',
+          { t: 'tab', o: 'nuit' }
+        );
+      const a = K.app0.map(app).find(q => !st.apps[q.key].on || !st.apps[q.key].plug);
+      if (a)
+        return ici(
+          2,
+          `Remets ${chefEn(appLe(a))} en marche`,
+          'Rien ne tombe : il faut retrouver les conditions du client.',
+          'a:' + a.key,
+          st.apps[a.key].plug ? 'doX|on:' + a.key : 'doX|plug:' + a.key
+        );
+      return ici(2, 'Regarde, sens, écoute partout', 'Tout tient pour l’instant. Cherche un indice.', 'sens');
+    }
+    const isole = t => ici(3, `Mesure l’isolement de ${nC(c)}`, t, 'c:' + c, 'doM|iso'),
+      iso = K.iso[c];
+    if (iso === 'npe') return fin(`${c} fait tomber le différentiel, et son neutre touche la terre.`);
+    if (iso === 'bas')
+      return fin(`${c} fait tomber le différentiel, et son isolement est bien en dessous de 0,5 MΩ.`);
+    if (K.deux) {
+      if (!iso)
+        return isole(
+          'Deux différentiels à la fois : on vérifie d’abord que ce n’est pas une fuite ordinaire.'
+        );
+      return ici(
+        3,
+        'Ouvre le tableau et suis les neutres',
+        'L’isolement est bon : ce n’est pas une fuite. Le neutre est peut-être raccordé sur la mauvaise rangée.',
+        'ouvre',
+        st.consAll ? 'doX|insptab' : 'doA|consall'
+      );
+    }
+    const amov = Object.values(H.apps).filter(a => a.c === c && !a.fixed);
+    if (K.vide[c] == null && !K.app && amov.length) {
+      if (chefBr(st, c).length) return debranche(c);
+      const l = leve(
+        c,
+        2,
+        `Relève ${c}, à vide`,
+        'S’il tient, le câble est bon : le coupable est un appareil.'
+      );
+      if (l) return l;
+    }
+    if (K.vide[c] === 0 || !amov.length)
+      return isole(
+        amov.length
+          ? 'Ça tombe même à vide : c’est la ligne qui fuit.'
+          : 'Rien à débrancher ici : on mesure la ligne, hors tension.'
+      );
+    if (!K.app) return unParUn(c) || fin('Rien ne tombe plus. Reprends tes notes.');
+    const a = K.app;
+    if (K.isoA[a] == null)
+      return st.apps[a].plug
+        ? ici(
+            3,
+            `Débranche ${chefEn(appLe(app(a)))}`,
+            'On va mesurer son isolement : il doit être débranché.',
+            'a:' + a,
+            'doX|plug:' + a
+          )
+        : ici(
+            3,
+            `Mesure l’isolement ${chefDu(app(a))}`,
+            'C’est la mesure qui prouve qu’un appareil laisse fuir le courant.',
+            'a:' + a,
+            'doX|iso:' + a
+          );
+    if (K.isoA[a] === 0)
+      return fin(`Sans ${chefEn(appLe(app(a)))}, tout tient, et son isolement est beaucoup trop faible.`);
+    // l'appareil est sain : plusieurs petites fuites, ou la ligne ?
+    const tenaient = amov.filter(q => q.key !== a && K.appOk[q.key]).length;
+    if (tenaient >= 2) {
+      if (K.ifu[c] >= 10)
+        return fin(
+          `${f1(K.ifu[c])} mA de fuite avec les autres appareils, et aucun n’est en défaut : les petites fuites s’additionnent.`
+        );
+      const l = leve(c, 3);
+      if (l) return l;
+      const n = amov.find(q => q.key !== a && K.appOk[q.key] && !(st.apps[q.key].plug && st.apps[q.key].on));
+      if (n)
+        return ici(
+          3,
+          `Remets ${chefEn(appLe(n))} en marche`,
+          'On veut mesurer la fuite de tous les appareils ensemble.',
+          'a:' + n.key,
+          st.apps[n.key].plug ? 'doX|on:' + n.key : 'doX|plug:' + n.key
+        );
+      return ici(
+        3,
+        `Mesure le courant de fuite de ${c}`,
+        'Cet appareil est sain, et d’autres tenaient avant lui. Et si c’était la somme de toutes les petites fuites ?',
+        'c:' + c,
+        'doM|ifu'
+      );
+    }
+    if (!iso)
+      return isole('L’appareil est sain. Reste la ligne : la phase ou le neutre touche peut-être la terre.');
+    return fin('Appareil sain, ligne saine. Reprends tes notes.');
+  }
+  // ------------------------------------------------------------ des prises mortes
+  if (K.sym === 'prises') {
+    const c = K.c,
+      P = circ(H, c).pts,
+      l = leve(c, 2);
+    const M = i => K.v[c + ':' + i],
+      bon = i => M(i) && M(i).L && M(i).N;
+    let lo = -1,
+      hi = P.length;
+    P.forEach((_, i) => {
+      if (!M(i)) return;
+      if (bon(i)) lo = Math.max(lo, i);
+      else hi = Math.min(hi, i);
+    });
+    if (hi < P.length && lo === hi - 1) {
+      const m = M(hi);
+      K.preuve = `« ${P[lo].n} » est bonne, « ${P[hi].n} » ne l’est plus : ${m.L ? 'la phase arrive, pas le neutre' : 'la phase n’arrive pas'}.`;
+      if (st.cons[c] || !l)
+        return ici(
+          3,
+          `Consigne ${c} et ouvre « ${P[hi].n} »`,
+          'Le défaut est dans la connexion entre la dernière bonne et la première mauvaise.',
+          objP(c, hi),
+          `doX|insp:${c}:${hi}`
+        );
+    }
+    if (l) return l;
+    let i;
+    if (K.q.zone && !M(st.t.p)) i = st.t.p;
+    else if (hi < P.length && K.q.zone) i = hi - 1;
+    else i = Math.max(0, Math.min(P.length - 1, Math.floor((lo + hi) / 2)));
+    return mesureV(
+      objP(c, i),
+      c,
+      i,
+      `Mesure les tensions à « ${P[i].n} »`,
+      M(st.t.p) || lo >= 0 || hi < P.length
+        ? 'On resserre : la coupure est entre la dernière prise bonne et la première mauvaise.'
+        : K.q.zone
+          ? 'C’est la première que le client dit morte. Vérifie-le toi-même.'
+          : 'On commence au milieu de la ligne : une seule mesure élimine la moitié des prises.'
+    );
+  }
+  // ------------------------------------------------------------ une prise qui chauffe
+  if (K.sym === 'borne') {
+    const c = K.c,
+      p = K.p,
+      o = objP(c, p),
+      m = K.v[c + ':' + p];
+    if (!K.sens)
+      return ici(
+        1,
+        'Approche-toi : regarde, sens, touche le cache',
+        'Une borne qui chauffe se repère au nez et à la main, avant l’appareil de mesure.',
+        'sens'
+      );
+    if (!m)
+      return (
+        leve(c, 3) ||
+        mesureV(
+          o,
+          c,
+          p,
+          'Mesure les tensions à cette prise, en bougeant la fiche',
+          'Une valeur qui saute trahit un mauvais contact.'
+        )
+      );
+    K.preuve = 'Prise tiède, odeur de brûlé, tension qui saute quand on bouge la fiche.';
+    return ici(
+      3,
+      `Consigne ${c} et ouvre la prise`,
+      'On ne laisse pas une borne qui chauffe : il y a un risque de feu.',
+      o,
+      `doX|insp:${c}:${p}`
+    );
+  }
+  // ------------------------------------------------------------ un appareil qui picote
+  if (K.sym === 'pique') {
+    const c = K.c,
+      m = K.v[c + ':' + K.p],
+      o = 'a:' + K.a;
+    if (!m)
+      return (
+        leve(c, 3) ||
+        mesureV(
+          o,
+          c,
+          K.p,
+          'Mesure les tensions à la prise',
+          'Avec une bonne terre, le différentiel aurait coupé. Vérifie qu’elle arrive.'
+        )
+      );
+    if (K.cpe[c] == null)
+      return ici(
+        3,
+        'Mesure la continuité de la terre',
+        'Hors tension, on suit le fil vert-jaune du tableau jusqu’à la prise.',
+        'c:' + c,
+        'doM|cpe'
+      );
+    if (K.isoA[K.a] == null)
+      return st.apps[K.a].plug
+        ? ici(
+            3,
+            `Débranche ${chefEn(appLe(app(K.a)))}`,
+            'Il faut le débrancher pour le mesurer.',
+            o,
+            'doX|plug:' + K.a
+          )
+        : ici(
+            3,
+            `Mesure l’isolement ${chefDu(app(K.a))}`,
+            'Il y a deux défauts à la fois : la terre, et l’appareil qui fuit.',
+            o,
+            'doX|iso:' + K.a
+          );
+    return fin(
+      'La terre est coupée avant la prise, et l’appareil fuit dans sa carcasse. Il faut réparer les deux.'
+    );
+  }
+  // ------------------------------------------------------------ une lampe
+  if (K.sym === 'lampe') {
+    const l = K.l,
+      o = 'l:' + l.key,
+      lit = lampLit(st, l);
+    if (K.nl && K.vue) return fin('Avec une lampe neuve, elle s’allume.');
+    const alim = l.cmd === 'tl' && K.eout[0] === 0 && K.eout[1] === 0,
+      consigne = st.consAll || st.cons[l.c];
+    if (alim)
+      return fin(
+        'Le télérupteur claque, mais son contact ne laisse rien passer, dans aucune des deux positions.'
+      );
+    if (l.cmd === 'sa') {
+      if (K.eout[1] === 0 && K.ein) return fin('230 V à l’entrée, 0 V à la sortie, interrupteur fermé.');
+      const e = leve(l.c, 2);
+      if (e) return e;
+      if (!st.lamps[l.key])
+        return ici(
+          2,
+          'Mets l’interrupteur sur marche',
+          'On fait l’essai soi-même, et on le laisse fermé pour mesurer.',
+          o,
+          'doX|sa:' + l.key
+        );
+      if (!K.nl && !/ampoule/.test(st.F.call(H, st.t)))
+        return ici(
+          2,
+          'Mets une lampe neuve',
+          'C’est le plus simple et le plus fréquent : on commence toujours par là.',
+          o,
+          'doX|nl:' + l.key
+        );
+      if (K.ein == null)
+        return ici(
+          3,
+          'Mesure la phase à l’entrée de l’interrupteur',
+          'On suit le courant depuis le tableau : est-ce qu’il arrive jusqu’à la commande ?',
+          o,
+          'doM|ein'
+        );
+      if (K.eout[1] == null)
+        return ici(
+          3,
+          'Mesure à la sortie, interrupteur fermé',
+          'Si la phase entre et ne ressort pas, c’est l’interrupteur.',
+          o,
+          'doM|eout'
+        );
+      return ici(
+        2,
+        'Mets une lampe neuve',
+        'La phase arrive jusqu’au luminaire : il ne reste que la lampe.',
+        o,
+        'doX|nl:' + l.key
+      );
+    }
+    if (l.cmd === 'vv') {
+      const n = Object.keys(K.vv).length,
+        ok = Object.values(K.vv).filter(Boolean).length,
+        s = st.lamps[l.key];
+      if (n >= 4 && ok === 1 && !K.nl) {
+        if (K.nav[l.c] === 0) return fin('Une position sur quatre fonctionne, et une navette mesure OL.');
+        return ici(
+          3,
+          'Contrôle la continuité des deux navettes',
+          'Hors tension : un fil bon donne presque 0 Ω, un fil coupé donne OL.',
+          'c:' + l.c,
+          'doM|cnav'
+        );
+      }
+      const e = leve(l.c, 2);
+      if (e) return e;
+      if (n >= 4 && !ok && !K.nl)
+        return ici(
+          2,
+          'Mets une lampe neuve',
+          'Aucune position ne marche : on vérifie la lampe avant de démonter quoi que ce soit.',
+          o,
+          'doX|nl:' + l.key
+        );
+      return ici(
+        2,
+        `Bascule l’interrupteur ${s[0] === s[1] ? 'A' : 'B'}`,
+        n < 4
+          ? `Essaie les quatre combinaisons. Un va-et-vient sain s’allume dans deux d’entre elles. (${n} sur 4)`
+          : 'Avec la lampe neuve, change de position.',
+        o,
+        `doX|${s[0] === s[1] ? 'vv0' : 'vv1'}:${l.key}`
+      );
+    }
+    // télérupteur
+    if (K.nav[l.c] === 0) return fin('Un seul poussoir ne fait rien, et son contact mesure OL.');
+    if (K.rbob === 0) return fin('La bobine reçoit 230 V et ne claque pas : elle mesure OL.');
+    const B = [0, 1, 2],
+      fait = B.filter(i => K.bp[i] != null),
+      non = B.filter(i => K.bp[i] === 0);
+    if (fait.length === 3 && non.length === 3) {
+      if (K.eA1 == null)
+        return (
+          leve(l.c, 3) ||
+          ici(
+            3,
+            'Mesure la bobine A1-A2 pendant un appui',
+            'Est-ce que l’ordre arrive jusqu’au télérupteur ?',
+            o,
+            'doM|eA1'
+          )
+        );
+      return ici(
+        3,
+        'Mesure la résistance de la bobine',
+        'Elle reçoit 230 V sans claquer. Hors tension, on voit si son fil est coupé.',
+        'c:' + l.c,
+        'doM|rbob'
+      );
+    }
+    if (fait.length === 3 && non.length)
+      return ici(
+        3,
+        'Contrôle les contacts des poussoirs',
+        `Seul le poussoir ${non[0] + 1} ne fait rien : la bobine est donc bonne. Vérifie son contact, hors tension.`,
+        'c:' + l.c,
+        'doM|cnav'
+      );
+    const e = leve(l.c, 2);
+    if (e) return e;
+    if (fait.length < 3) {
+      const i = B.find(q => K.bp[q] == null);
+      return ici(
+        2,
+        `Appuie sur le poussoir ${i + 1}, et écoute le tableau`,
+        'Un clac, c’est le télérupteur qui bascule. Essaie les trois.',
+        o,
+        `doX|bp${i}:${l.key}`
+      );
+    }
+    if (K.vue && !K.nl) return fin('Tout fonctionne maintenant. Reprends tes notes.');
+    if (!K.nl)
+      return ici(
+        2,
+        'Mets une lampe neuve',
+        'Il claque avec tous les poussoirs. On vérifie la lampe avant de toucher au tableau.',
+        o,
+        'doX|nl:' + l.key
+      );
+    if (!K.bpNl)
+      return ici(
+        2,
+        'Appuie encore une fois sur un poussoir',
+        'Le télérupteur garde sa position : il faut essayer les deux.',
+        o,
+        'doX|bp0:' + l.key
+      );
+    const s = st.tl[l.key] ? 1 : 0;
+    if (K.eout[s] == null)
+      return ici(
+        3,
+        'Mesure à la sortie du télérupteur',
+        'Il claque, la lampe est neuve. Est-ce que la phase ressort de son contact ?',
+        o,
+        'doM|eout'
+      );
+    return ici(
+      3,
+      'Appuie une fois, puis mesure à nouveau',
+      'Dans une position il est ouvert, dans l’autre il doit laisser passer 230 V.',
+      o,
+      'doX|bp0:' + l.key
+    );
+  }
+  // ------------------------------------------------------------ la plaque, le four
+  if (K.sym === 'plaque') {
+    const m = K.v['C9:0'];
+    if (!m)
+      return (
+        leve('C9', 3) ||
+        mesureV(
+          'a:plaque',
+          'C9',
+          0,
+          'Mesure les tensions dans la boîte de connexion',
+          'Le disjoncteur est levé. Est-ce que le courant arrive jusqu’à la plaque ?'
+        )
+      );
+    K.preuve = 'Disjoncteur levé, mais pas de tension dans la boîte de connexion.';
+    return ici(
+      3,
+      'Consigne C9 et ouvre la boîte',
+      'Entre le tableau et la plaque, il n’y a que le câble et cette boîte.',
+      'a:plaque',
+      'doX|insp:C9:0'
+    );
+  }
+  if (K.sym === 'four') {
+    if (K.clock && appHeats(st, app('four')))
+      return fin('230 V à la prise, et le four chauffe dès que son horloge est réglée.');
+    if (!K.v['C8:0'])
+      return (
+        leve('C8', 3) ||
+        mesureV(
+          'a:four',
+          'C8',
+          0,
+          'Mesure les tensions à la prise du four',
+          'On sépare le problème : l’alimentation, ou l’appareil ?'
+        )
+      );
+    return ici(
+      2,
+      'Règle l’horloge du four',
+      'L’alimentation est bonne. Après une coupure, beaucoup de fours attendent l’heure avant de chauffer.',
+      'a:four',
+      'doX|clock'
+    );
+  }
+  // ------------------------------------------------------------ plus d'eau chaude
+  if (K.rce) return fin('230 V au ballon, aucun courant, et la mesure hors tension montre ce qui est coupé.');
+  if (K.cjb === 0)
+    return fin('Il chauffe en marche forcée, mais en heures creuses l’ordre n’arrive pas à la bobine.');
+  const e = leve('C10', 2);
+  if (K.ich.C10 == null) {
+    if (e) return e;
+    if (!ceClosed(st))
+      return ici(
+        2,
+        'Mets le contacteur jour-nuit sur « I »',
+        'On force la marche : si le ballon chauffe, il est bon, et c’est la commande qui est en panne.',
+        'cj',
+        'doA|cjI'
+      );
+    return ici(
+      3,
+      'Mesure le courant du ballon à la pince',
+      '2 400 W sous 230 V, ça doit donner environ 10 A.',
+      'c:C10',
+      'doM|ich'
+    );
+  }
+  if (K.ich.C10 > 5) {
+    if (st.ceMode !== 'A')
+      return ici(
+        3,
+        'Remets le contacteur sur « Auto »',
+        'Le ballon est bon. On vérifie maintenant l’ordre des heures creuses.',
+        'cj',
+        'doA|cjA'
+      );
+    if (!st.night)
+      return pas(3, 'Attends les heures creuses', 'L’ordre n’est envoyé qu’à partir de cette heure-là.', {
+        t: 'tab',
+        o: 'nuit'
+      });
+    return ici(
+      3,
+      'Mesure la tension sur la bobine du contacteur',
+      'En heures creuses, elle doit recevoir 230 V.',
+      'cj',
+      'doM|cjb'
+    );
+  }
+  if (K.cjs == null)
+    return (
+      e ||
+      ici(
+        3,
+        'Mesure la tension aux bornes du ballon',
+        'Aucun courant : est-ce que la tension arrive ?',
+        'cj',
+        'doM|cjs'
+      )
+    );
+  return ici(
+    3,
+    'Mesure la résistance et le thermostat, hors tension',
+    '230 V arrivent et rien ne passe : quelque chose est coupé dans le ballon.',
+    'c:C10',
+    'doM|rce'
+  );
+}
+/** Lire le tableau : les réponses possibles et la bonne. */
+const CHEF_LU = [
+  ['rien', 'Rien du tout'],
+  ['disj', 'Un petit disjoncteur'],
+  ['id', 'Un différentiel'],
+  ['deux', 'Deux différentiels']
+];
+const chefLu = (st, K) => (K.D.length > 1 ? 'deux' : K.D.length ? 'id' : K.B.length ? 'disj' : 'rien');
+const CHEF_LU_X = {
+  rien: 'Rien n’a sauté : ce n’est ni un court-circuit, ni une grosse fuite. On cherche une coupure, un mauvais contact ou un appareil en panne.',
+  disj: 'Un disjoncteur coupe quand il y a trop de courant : une surcharge, ou un court-circuit. La panne est sur ce circuit.',
+  id: 'Un différentiel coupe quand du courant fuit vers la terre. Il faut trouver lequel de ses circuits.',
+  deux: 'Deux à la fois, c’est rare avec une simple fuite. Pense au neutre : il revient peut-être par la mauvaise rangée.'
+};
+
+// ─── src/40-ateliers/35h_sos_client.js ───
+/**
+ * Le client, dessiné, et la façon de lui poser des questions
+ *
+ * pnjSvg(nom, humeur) : un visage par nom, toujours le même · sosScene(st, nom, humeur) : l'entrée du logement ·
+ * quGrille(hôte, o) : les thèmes en grosses tuiles, puis les questions du thème, avec la réponse gardée dessous.
+ */
+/** Nombre tiré d'un texte : le même client garde la même tête. */
+const pnjN = (s, k) => {
+  let h = 7 + k * 31;
+  for (const c of s) h = (h * 33 + c.charCodeAt(0)) >>> 0;
+  return h;
+};
+function pnjSvg(nom, hum = 0) {
+  const fem = /^Mme|^Mlle/.test(nom),
+    P = (k, L) => L[pnjN(nom, k) % L.length],
+    [pe, om] = P(1, [
+      ['#f2c9a5', '#dda984'],
+      ['#e6b38a', '#cc946a'],
+      ['#c98f62', '#ab7348'],
+      ['#8d5a3a', '#724529'],
+      ['#f6d6b8', '#e2b592']
+    ]),
+    ch = P(2, ['#3a2a20', '#6d4526', '#1f1c22', '#a8a29c', '#c08a3e', '#8f3d22']),
+    [ve, vo] = P(3, [
+      ['#2f6fb5', '#24578f'],
+      ['#c2503f', '#9c3d2f'],
+      ['#3f8a63', '#306b4c'],
+      ['#7a5aa6', '#5f4585'],
+      ['#d69a35', '#ae7a22'],
+      ['#4b5a78', '#38455e']
+    ]),
+    co = P(4, fem ? [0, 1, 2, 3] : [0, 1, 2, 3, 4]),
+    lun = pnjN(nom, 5) % 3 === 0,
+    barbe = !fem && pnjN(nom, 6) % 3,
+    // sourcils et bouche selon l'humeur : 0 inquiet, 1 attentif, 2 rassuré
+    so = [
+      ['M56 62q8 -7 16 -4', 'M88 58q8 -3 16 4'],
+      ['M56 60q8 -5 16 -2', 'M88 58q8 -3 16 2'],
+      ['M56 58q8 -5 16 -1', 'M88 57q8 -4 16 1']
+    ][hum],
+    bo = ['M69 99q11 -7 22 0', 'M69 97q11 3 22 0', 'M66 94q14 14 28 0'][hum];
+  const dos = fem
+      ? [
+          `<path d="M40 74q-2 -44 40 -44t40 44q6 34 -2 62h-76q-8 -28 -2 -62z" fill="${ch}"/>`,
+          `<path d="M43 74q-3 -42 37 -42t37 42q2 20 -4 34h-66q-6 -14 -4 -34z" fill="${ch}"/>`,
+          `<circle cx="80" cy="24" r="15" fill="${ch}"/><path d="M44 72q-2 -40 36 -40t36 40z" fill="${ch}"/>`,
+          `<path d="M42 74q-3 -43 38 -43t38 43q3 18 6 26q-14 8 -22 2h-44q-8 6 -22 -2q3 -8 6 -26z" fill="${ch}"/>`
+        ][co]
+      : '',
+    dev = fem
+      ? [
+          `<path d="M45 72q0 -34 36 -34t34 34q-10 -4 -16 -18q-20 16 -54 18z" fill="${ch}"/>`,
+          `<path d="M45 70q2 -33 35 -33t35 33q-9 -3 -12 -13q-22 8 -46 0q-3 10 -12 13z" fill="${ch}"/>`,
+          `<path d="M46 66q4 -30 34 -30t34 30q-14 -14 -34 -14t-34 14z" fill="${ch}"/>`,
+          `<path d="M45 72q-1 -35 36 -35t34 35q-6 -12 -22 -20q-14 16 -48 20z" fill="${ch}"/>`
+        ][co]
+      : [
+          `<path d="M45 68q-3 -36 35 -36t35 36q-5 -14 -12 -17q-20 7 -46 0q-8 5 -12 17z" fill="${ch}"/>`,
+          `<path d="M45 70q-6 -30 14 -36q26 -10 46 8q14 10 10 28q-4 -14 -10 -18q-26 4 -44 -6q-10 6 -16 24z" fill="${ch}"/>`,
+          `<path d="M44 74q-2 -14 4 -20l2 22z M116 74q2 -14 -4 -20l-2 22z" fill="${ch}"/>`,
+          `<path d="M45 68q-2 -35 35 -35t35 35q-3 -13 -9 -18l-5 -5l-6 4l-7 -6l-8 6l-8 -6l-8 6l-7 -4l-5 6q-5 5 -7 17z" fill="${ch}"/>`,
+          `<path d="M43 56q2 -26 37 -26t37 26l12 4q-2 5 -12 4h-74z" fill="${vo}"/>`
+        ][co];
+  return `<svg class="pnj" viewBox="0 0 160 190" aria-hidden="true">${dos}
+ <path d="M6 192q0 -52 44 -60h60q44 8 44 60z" fill="${ve}"/><path d="M60 131l20 22l20 -22l8 2l-28 34l-28 -34z" fill="${vo}"/>
+ <path d="M65 108h30v24q-15 16 -30 0z" fill="${om}"/>
+ <circle cx="45" cy="78" r="8" fill="${pe}"/><circle cx="115" cy="78" r="8" fill="${pe}"/>
+ <path d="M46 68q0 -30 34 -30t34 30v14q0 36 -34 36t-34 -36z" fill="${pe}"/>
+ ${barbe === 1 ? `<path d="M46 82q2 38 34 38t34 -38q-4 12 -14 11q-20 -9 -40 0q-10 1 -14 -11z" fill="${ch}"/>` : ''}
+ ${dev}
+ <g class="pnj-y"><ellipse cx="65" cy="73" rx="4.2" ry="5.2" fill="#1d2233"/><ellipse cx="95" cy="73" rx="4.2" ry="5.2" fill="#1d2233"/><circle cx="66.5" cy="71" r="1.5" fill="#fff"/><circle cx="96.5" cy="71" r="1.5" fill="#fff"/></g>
+ ${lun ? '<g fill="none" stroke="#2a3350" stroke-width="2.6"><circle cx="65" cy="73" r="11.5"/><circle cx="95" cy="73" r="11.5"/><path d="M76.5 72q3.5 -3 7 0M53.5 72l-8 -2M106.5 72l8 -2"/></g>' : ''}
+ <g fill="none" stroke="${ch === '#a8a29c' ? '#837c76' : ch}" stroke-width="3.6" stroke-linecap="round"><path d="${so[0]}"/><path d="${so[1]}"/></g>
+ <path d="M80 76q5 9 -1 12" fill="none" stroke="${om}" stroke-width="3" stroke-linecap="round"/>
+ ${barbe === 2 ? `<path d="M62 94q9 -7 18 -3q9 -4 18 3q-9 4 -18 1q-9 3 -18 -1z" fill="${ch}"/>` : ''}
+ ${hum === 0 ? '' : `<g fill="#e2705a" opacity=".26"><circle cx="55" cy="87" r="7"/><circle cx="105" cy="87" r="7"/></g>`}
+ <path class="pnj-b" d="${bo}" fill="none" stroke="#8e3a30" stroke-width="3.6" stroke-linecap="round"/><ellipse class="pnj-o" cx="80" cy="98" rx="8" ry="6" fill="#6d2620"/></svg>`;
+}
+/** Le chef : même trait, casque jaune et barbe grise. */
+const CHEF_SVG = `<svg class="chf" viewBox="30 14 100 112" aria-hidden="true"><path d="M20 150q6 -22 40 -22h40q34 0 40 22z" fill="#ff7a1f"/><path d="M46 70q0 -30 34 -30t34 30v12q0 36 -34 36t-34 -36z" fill="#e6b38a"/><path d="M46 82q2 40 34 40t34 -40q-4 12 -14 11q-20 -9 -40 0q-10 1 -14 -11z" fill="#c9c4bd"/><path d="M62 94q9 -8 18 -3q9 -5 18 3q-9 5 -18 1q-9 4 -18 -1z" fill="#dedad4"/><ellipse cx="66" cy="75" rx="4" ry="5" fill="#1d2233"/><ellipse cx="94" cy="75" rx="4" ry="5" fill="#1d2233"/><path d="M42 60q0 -38 38 -38t38 38z" fill="#ffcf1a"/><path d="M34 58h92q4 0 4 5t-4 5h-92q-4 0 -4 -5t4 -5z" fill="#f0b400"/><path d="M74 23h12v36h-12z" fill="#f0b400"/><path d="M72 104q8 5 16 0" fill="none" stroke="#8e3a30" stroke-width="3" stroke-linecap="round"/></svg>`;
+/** L'entrée : jour, nuit, pluie, ou maison dans le noir. */
+function sosScene(st) {
+  const nuit = st.night,
+    noir = !st.H.C.some(c => powered(st, c)),
+    ciel = nuit ? '#1b2750' : st.rain ? '#8ea2ba' : '#a9dcf5',
+    G = Array.from(
+      { length: 9 },
+      (_, i) => `<path d="M${252 + ((i * 13) % 52)} ${34 + ((i * 29) % 62)}l-4 12"/>`
+    ).join('');
+  return `<svg class="sos-dec${noir ? ' noir' : ''}" viewBox="0 0 390 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="210" fill="${nuit ? '#4c4a6b' : '#f1dfc3'}"/><path d="M0 150h390v60h-390z" fill="${nuit ? '#3a3a58' : '#d9bf97'}"/><path d="M0 146h390v7h-390z" fill="#fff" opacity=".5"/>
+ <g><rect x="236" y="18" width="88" height="96" rx="6" fill="#fff"/><rect x="243" y="25" width="74" height="82" rx="3" fill="${ciel}"/>${nuit ? '<circle cx="298" cy="44" r="9" fill="#fff3bf"/>' : st.rain ? '' : '<circle cx="298" cy="46" r="11" fill="#ffe27a"/>'}${st.rain ? `<g stroke="#e8f3ff" stroke-width="2.4" stroke-linecap="round">${G}</g>` : ''}<path d="M280 25v82M243 66h74" stroke="#fff" stroke-width="5"/></g>
+ <g><path d="M342 210v-92h30v92z" fill="${nuit ? '#6a5a4a' : '#a9764a'}"/><path d="M334 112h46v9h-46z" fill="${nuit ? '#7d6a55' : '#c08a58'}"/><path d="M357 112q-20 -8 -18 -34q16 6 18 30q0 -28 20 -34q2 30 -20 38z" fill="${nuit ? '#33604a' : '#4f9a63'}"/></g>
+ <g><rect x="14" y="26" width="52" height="42" rx="4" fill="${nuit ? '#7d6a55' : '#c08a58'}"/><rect x="20" y="32" width="40" height="30" fill="#fff6e4"/><path d="M20 62l13 -17l9 10l7 -8l11 15z" fill="#7fb38a"/></g></svg>`;
+}
+
+// ---------- les thèmes ----------
+/** [nom, icône, couleur, questions (clés de SOS_Q)] */
+const SOS_TH = [
+  ['Quand ?', 'clock', '#0f6ea8', ['quand', 'delai', 'repet', 'meteo']],
+  ['Que se passe-t-il ?', 'bolt', '#c2352b', ['quoi', 'saute', 'reset', 'zone']],
+  ['Qu’est-ce qui marche ?', 'bulb', '#b87400', ['prises', 'lumieres', 'eau', 'voisins', 'compteur']],
+  ['Qu’est-ce qui a changé ?', 'wrench', '#2f7d46', ['travaux', 'intervenu', 'nouveau', 'age']],
+  ['Bruit, odeur, picotement', 'eye', '#7a3fb0', ['odeur', 'bruit', 'picote', 'clign', 'rongeurs']],
+  ['Lui faire essayer', 'hand', '#0d7f86', ['debranch', 'ailleurs', 'ampoule', 'boutonT', 'forcer']],
+  ['Son installation', 'house', '#4b5a78', ['schema', 'abo', 'hc', 'exter']],
+  ['Le rassurer', 'heart', '#b8326e', ['calme', 'sante', 'photo', 'prix']]
+];
+/** Les mêmes sujets, pour le Diagnostic express (clés de DQ). */
+const DX_TH = [
+  ['Quand ?', 'clock', '#0f6ea8', ['quand', 'depuis', 'repet', 'heure', 'meteo']],
+  ['Que se passe-t-il ?', 'bolt', '#c2352b', ['quoi', 'reset', 'zone', 'seul', 'appareil']],
+  ['Qu’est-ce qui a changé ?', 'wrench', '#2f7d46', ['travaux', 'reglage', 'age']],
+  ['Autour de lui', 'house', '#4b5a78', ['voisins', 'exterieur', 'abo', 'animaux']],
+  ['Bruit, odeur, picotement', 'eye', '#7a3fb0', ['odeur', 'bruit', 'picote', 'lumiere', 'eau', 'mouv']],
+  [
+    'Lui faire regarder',
+    'search',
+    '#b87400',
+    ['tableau', 'linky', 'voyant', 'branche', 'cable', 'marche', 'plaque']
+  ],
+  ['Lui faire essayer', 'hand', '#0d7f86', ['debranch', 'autre', 'lampe', 'test']]
+];
+/**
+ * o : { th (liste façon SOS_TH), txt(clé), rep(clé) réponse déjà reçue ou '', dit : clé conseillée,
+ *       ouvert : thème ouvert ou null, va(i), pose(clé), libre(texte) }
+ */
+function quGrille(h, o) {
+  const T = o.ouvert != null ? o.th[o.ouvert] : null;
+  h.className = 'qg' + (T ? ' lst' : '');
+  if (!T) {
+    h.innerHTML = `<div class="qg-t">${o.th
+      .map(([n, i, c, Q], k) => {
+        const f = Q.filter(q => o.rep(q)).length;
+        return `<button data-i="${k}" style="--q:${c}" class="${f === Q.length ? 'fait' : ''}${o.dit && Q.includes(o.dit) ? ' montre' : ''}"><i>${ic(i)}</i><span>${esc(n).replace(' ?', '\u00a0?')}</span>${f ? `<em>${f === Q.length ? '✓' : `${f}/${Q.length}`}</em>` : ''}</button>`;
+      })
+      .join(
+        ''
+      )}</div>${o.ecrire === false ? '' : `<button class="qg-e" data-e>${ic('gest')} Écrire ma propre question</button>`}`;
+    h.querySelectorAll('[data-i]').forEach(b => (b.onclick = () => o.va(+b.dataset.i)));
+    if (o.ecrire === false) return;
+    h.querySelector('[data-e]').onclick = e => {
+      e.currentTarget.outerHTML = `<form class="qg-f"><input autocomplete="off" enterkeyhint="send" placeholder="Demande ce que tu veux…" aria-label="Ta question"><button aria-label="Envoyer">${ic('lire')}</button></form>`;
+      const f = h.querySelector('form'),
+        i = f.querySelector('input');
+      i.focus();
+      f.onsubmit = z => {
+        z.preventDefault();
+        const v = i.value.trim();
+        if (v) o.libre(v);
+      };
+    };
+    return;
+  }
+  const [n, i, c, Q] = T;
+  h.innerHTML = `<header style="--q:${c}"><button data-r aria-label="Tous les sujets">${ic('back')}</button><i>${ic(i)}</i><b>${esc(n)}</b></header><div class="qg-l" style="--q:${c}">${Q.map(
+    q => {
+      const r = o.rep(q);
+      return `<button data-q="${q}" class="${r ? 'fait' : ''}${o.dit === q ? ' montre' : ''}"><b>${esc(o.txt(q))}</b>${r ? `<small>${esc(r)}</small>` : ''}</button>`;
+    }
+  ).join('')}</div>`;
+  h.querySelector('[data-r]').onclick = () => o.va(null);
+  h.querySelectorAll('[data-q]').forEach(b => (b.onclick = () => o.pose(b.dataset.q)));
 }
 
 // ─── src/40-ateliers/36_bulles_themes.js ───
@@ -60848,6 +63877,1000 @@ function photoCrop(file, back) {
     };
   };
   img.src = url;
+}
+
+// ─── src/40-ateliers/39e_ecole_depannage.js ───
+/**
+ * École du dépannage : la méthode, une étape à la fois
+ *
+ * ECOLE : 8 leçons { id, n, d, i, cours: [[titre, dessin, texte]], ex(hôte, fini), an: [animations] }.
+ * Un exercice est fabriqué à chaque fois ; il appelle fini(juste, explication). État : S.ecole = { id: étoiles }.
+ * Les situations viennent du simulateur (23_sim.js), des appels du Diagnostic express, ou d'un calcul fait ici.
+ */
+const EC_NB = 6;
+/** Un tableau de poche. o : { cpt, gen, r: [[id, levé, [[nom, calibre, levé]]]] } ; tap(clé) si on peut manipuler. */
+function ecTab(o) {
+  const m = (cle, on, cal, nom, id) =>
+    `<${o.tap ? 'button' : 'span'} class="sos-m${id ? ' id' : ''}${on ? '' : ' off'}" data-m="${cle}"><small>${cal}</small><i></i><b>${nom}</b>${id ? '<em>T</em>' : ''}</${o.tap ? 'button' : 'span'}>`;
+  return `<div class="sos-tb ec-tb">${
+    o.cpt
+      ? `<div class="sos-r1 ec-r1"><span class="sos-cp${o.noir ? ' noir' : ''}"><small>Compteur</small><b>${esc(o.cpt)}</b></span>${m('gen', o.gen !== 0, '45 A', 'Général')}</div>`
+      : ''
+  }${o.r
+    .map(
+      ([id, on, C]) =>
+        `<div class="sos-r">${m(id, on, '30 mA', id, 1)}<div>${C.map(([n, cal, l]) => m(n, l, cal + ' A', n)).join('')}</div></div>`
+    )
+    .join('')}</div>`;
+}
+/** Un afficheur de multimètre */
+const ecLcd = (v, u, ou) =>
+  `<div class="ec-lcd"><small>${esc(ou)}</small><div><b>${esc(v)}</b><i>${esc(u)}</i></div></div>`;
+/** Question à choix : D = [[texte, juste]] */
+function ecChoix(h, { v = '', q, D, x, ordre }, fini) {
+  const L = ordre ? D : shuf(D);
+  h.innerHTML = `${v}<h3 class="ec-q">${q}</h3><div class="ec-ch">${L.map((d, i) => `<button data-i="${i}">${esc(d[0])}</button>`).join('')}</div>`;
+  h.querySelectorAll('[data-i]').forEach(
+    b =>
+      (b.onclick = () => {
+        const ok = !!L[+b.dataset.i][1];
+        h.querySelectorAll('[data-i]').forEach((z, i) => {
+          z.disabled = true;
+          z.classList.add(L[i][1] ? 'ok' : z === b ? 'ko' : 'off');
+        });
+        fini(ok, typeof x === 'function' ? x(L[+b.dataset.i]) : x);
+      })
+  );
+}
+/** Remettre dans l'ordre : on touche les étapes une par une. */
+function ecOrdre(h, q, L, x, fini) {
+  let n = 0,
+    err = 0;
+  h.innerHTML = `<h3 class="ec-q">${q}</h3><p class="muted">Touche les étapes dans l’ordre.</p><div class="ec-ch">${shuf(
+    L.map((t, i) => [t, i])
+  )
+    .map(([t, i]) => `<button data-i="${i}"><i></i><span>${esc(t)}</span></button>`)
+    .join('')}</div>`;
+  h.querySelector('.ec-ch').classList.add('num');
+  h.querySelectorAll('[data-i]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (+b.dataset.i !== n) {
+          err++;
+          fxSound('ko');
+          b.classList.remove('non');
+          void b.offsetWidth;
+          b.classList.add('non');
+          return;
+        }
+        b.disabled = true;
+        b.classList.add('ok');
+        b.querySelector('i').textContent = ++n;
+        fxSound('tick');
+        if (n === L.length) fini(err < 2, (err ? `${err} erreur${err > 1 ? 's' : ''} en route. ` : '') + x);
+      })
+  );
+}
+
+// ---------- les exercices ----------
+/** Leçon 1 : qu'est-ce qui est tombé ? */
+function ecLire(h, fini) {
+  const T = [
+      [
+        'ID1',
+        1,
+        [
+          ['C1', 16, 1],
+          ['C2', 20, 1],
+          ['C3', 20, 1],
+          ['C4', 20, 1]
+        ]
+      ],
+      [
+        'ID2',
+        1,
+        [
+          ['C5', 16, 1],
+          ['C6', 20, 1],
+          ['C7', 32, 1],
+          ['C8', 20, 1]
+        ]
+      ]
+    ],
+    R = [
+      ['Trop de courant sur un circuit', 'disj'],
+      ['Une fuite vers la terre sur un circuit', 'id'],
+      ['Le neutre revient par la mauvaise rangée', 'deux'],
+      ['Une coupure, un contact ou un appareil', 'rien'],
+      ['Trop de puissance pour l’abonnement', 'cpt'],
+      ['Le courant n’arrive plus de la rue', 'noir']
+    ],
+    X = {
+      disj: 'Un petit disjoncteur est baissé : son circuit a demandé trop de courant. Surcharge ou court-circuit, il faut encore le savoir.',
+      id: 'Un différentiel est baissé, et ses disjoncteurs sont levés : du courant part vers la terre sur un des circuits de sa rangée.',
+      deux: 'Une fuite ordinaire fait tomber un seul différentiel. Deux ensemble, c’est souvent un neutre raccordé sous la mauvaise rangée.',
+      rien: 'Rien n’est tombé : il n’y a ni court-circuit, ni grosse fuite. On cherche un fil débranché, un mauvais contact ou un appareil en panne.',
+      cpt: 'Le compteur l’écrit lui-même. On arrête les gros appareils, puis on relève.',
+      noir: 'Compteur éteint alors que le disjoncteur général est levé : le courant n’arrive pas jusqu’à lui. On demande aux voisins, puis on appelle Enedis.'
+    },
+    k = pick(['disj', 'disj', 'id', 'id', 'deux', 'rien', 'cpt', 'noir']);
+  let cpt = 'heures pleines',
+    dit = pick(['« Une partie de la maison est coupée. »', '« J’ai un souci depuis ce matin. »']);
+  if (k === 'disj') pick(pick(T)[2])[2] = 0;
+  if (k === 'id') pick(T)[1] = 0;
+  if (k === 'deux') T[0][1] = T[1][1] = 0;
+  if (k === 'rien')
+    dit = pick([
+      '« La prise du salon est morte. »',
+      '« Le plafonnier ne s’allume plus. »',
+      '« Je n’ai plus d’eau chaude. »'
+    ]);
+  if (k === 'cpt') ((cpt = 'PUISSANCE DÉPASSÉE'), (dit = '« Tout s’est coupé pendant que je cuisinais. »'));
+  if (k === 'noir') ((cpt = 'écran éteint'), (dit = '« Plus rien ne marche, nulle part ! »'));
+  const bon = R.find(r => r[1] === k),
+    D = [bon, ...shuf(R.filter(r => r !== bon && !(k === 'deux' && r[1] === 'id'))).slice(0, 3)].map(r => [
+      r[0],
+      r === bon
+    ]);
+  ecChoix(
+    h,
+    {
+      v: `<p class="ec-dit">${dit}</p>` + ecTab({ cpt, noir: k === 'noir', r: T }),
+      q: 'Quel genre de panne cherches-tu ?',
+      D,
+      x: X[k]
+    },
+    fini
+  );
+}
+/** Leçon 2 : tout de suite, ou au bout d'un moment ? */
+const EC_AP = [
+  ['Bouilloire', 2200],
+  ['Radiateur', 2000],
+  ['Sèche-cheveux', 1800],
+  ['Aspirateur', 1600],
+  ['Micro-ondes', 1200],
+  ['Grille-pain', 900],
+  ['Fer à repasser', 2200],
+  ['Téléviseur', 120],
+  ['Lampadaire', 20],
+  ['Ordinateur', 200]
+];
+function ecTemps(h, fini) {
+  const D = ['Court-circuit', 'Surcharge', 'Disjoncteur fatigué'],
+    k = ri(0, 2),
+    cal = pick([16, 20]);
+  let L,
+    P,
+    n = 0;
+  do {
+    L = shuf(EC_AP).slice(0, k === 1 ? ri(3, 4) : ri(1, 2));
+    P = L.reduce((s, a) => s + a[1], 0);
+  } while (n++ < 200 && (k === 1 ? P / 230 < cal * 1.25 : P / 230 > cal * 0.75));
+  const I = rd(P / 230, 1),
+    quand =
+      k === 0
+        ? pick(['tout de suite, avec un claquement sec', 'à la seconde où on appuie sur le bouton'])
+        : pick(['au bout de dix minutes', 'au bout d’un quart d’heure']),
+    v = `<div class="ec-fi"><p>Le disjoncteur <b>${cal} A</b> coupe <b>${quand}</b>.</p><ul>${L.map(a => `<li><span>${a[0]}</span><b>${dNum(a[1])} W</b></li>`).join('')}</ul></div>`;
+  ecChoix(
+    h,
+    {
+      v,
+      q: 'Qu’est-ce que c’est ?',
+      D: D.map((d, i) => [d, i === k]),
+      ordre: 1,
+      x:
+        k === 0
+          ? `Immédiat et sec : c’est un court-circuit, la partie magnétique a réagi. Les appareils ne demandent que ${fr(I)} A.`
+          : `${dNum(P)} W ÷ 230 V = ${fr(I)} A, pour un calibre de ${cal} A. ${k === 1 ? 'C’est au-dessus : il coupe parce que ça chauffe. C’est une surcharge.' : 'C’est en dessous : il n’aurait pas dû couper. On soupçonne le disjoncteur lui-même.'}`
+    },
+    fini
+  );
+}
+/** Leçon 3 : la question qui fait avancer (appels du Diagnostic express) */
+function ecQuestion(h, fini) {
+  const def = Object.fromEntries(DQ.map(([k, , d]) => [k, d])),
+    ok = k => DQ.some(q => q[0] === k) && k !== 'quoi',
+    V = shuf(DSC.filter(x => DCASES[x.ci].lvl <= 2 && !['mot', 'cmd', 'gtb'].includes(DCASES[x.ci].fam)));
+  const sc = V.find(x => Object.keys(DCASES[x.ci].a).filter(ok).length),
+    c = DCASES[sc.ci],
+    u = pick(Object.keys(c.a).filter(ok)),
+    N = shuf(
+      DQ.map(q => q[0]).filter(
+        k => ok(k) && !c.a[k] && !['age', 'quand', 'depuis', 'zone', 'appareil', 'tableau'].includes(k)
+      )
+    ).slice(0, 2),
+    nom = pick(CLIENTS),
+    q = k => DQS[k] || DQ.find(z => z[0] === k)[1],
+    rep = k => c.a[k] || def[k];
+  ecChoix(
+    h,
+    {
+      v: `<div class="ec-cl">${pnjSvg(nom, 0)}<p>${esc(sc.call)}</p></div>`,
+      q: 'Tu ne peux poser qu’une question. Laquelle ?',
+      D: [u, ...N].map(k => [q(k), k === u, k]),
+      x: d =>
+        `« ${q(u)} » Il répond : « ${rep(u)} » ${d[1] ? 'C’est ce qui fait avancer.' : `Ta question donnait seulement : « ${rep(d[2])} »`} La panne était : ${c.diag.toLowerCase()}.`
+    },
+    fini
+  );
+}
+/** Leçon 4 : trouver le circuit qui fait tomber le différentiel, en manipulant */
+function ecIsole(h, fini) {
+  const st = newSim({ k: pick(['fuite_app', 'fuite_app', 'npe', 'cefuite', 'fuite_ext']) }),
+    id = st.H.ids.find(i => !st.ids[i.id]).id,
+    C = st.H.C.filter(c => c.idr === id);
+  let coups = 0,
+    vu = 0, // un circuit a été pris sur le fait
+    baisse = 0,
+    der = `${id} est tombé. Un de ses circuits laisse fuir du courant. Lequel ?`;
+  const A = simActs(st, {
+    val: () => '',
+    close: () => {},
+    after: msgs => {
+      coups++;
+      const haut = C.filter(c => st.brk[c.id]);
+      if (!haut.length) baisse = 1;
+      if (msgs.length) {
+        fxSound('ko');
+        if (haut.length === 1 || baisse) vu = 1;
+        der = `${id} retombe !${haut.length > 2 && !baisse ? ` Trop de circuits sont levés pour savoir lequel.` : ''}`;
+      } else {
+        fxSound('tick');
+        der = !haut.length
+          ? st.ids[id]
+            ? `${id} tient, à vide. Remonte les circuits un par un.`
+            : 'Tout est baissé. Relève le différentiel.'
+          : st.ids[id]
+            ? 'Rien ne tombe.'
+            : `${id} est encore baissé : les circuits du dessous ne sont pas alimentés.`;
+      }
+      dessine();
+    }
+  });
+  const dessine = () => {
+    h.innerHTML = `${ecTab({ tap: 1, r: [[id, st.ids[id], C.map(c => [c.id, c.cal, st.brk[c.id]])]] })}<p class="ec-etat" aria-live="polite">${der}</p>
+ <p class="ec-lg">${C.map(c => `<span><b>${c.id}</b> ${esc(c.n.replace(/ \(.*/, ''))}</span>`).join('')}</p>
+ <h3 class="ec-q">Quel circuit est en cause ?</h3><div class="ec-ch rang">${C.map(c => `<button data-r="${c.id}"${vu ? '' : ' disabled'}>${c.id}</button>`).join('')}</div>${vu ? '' : '<p class="muted">Touche les manettes. Tu pourras répondre quand tu l’auras pris sur le fait.</p>'}`;
+    h.querySelectorAll('[data-m]').forEach(
+      b => (b.onclick = () => A.doA((b.dataset.m === id ? 'idr:' : 'brk:') + b.dataset.m))
+    );
+    h.querySelectorAll('[data-r]').forEach(
+      b =>
+        (b.onclick = () => {
+          const ok = b.dataset.r === st.t.c || (st.F.k === 'cefuite' && b.dataset.r === 'C10');
+          h.querySelectorAll('button').forEach(z => (z.disabled = true));
+          b.classList.add(ok ? 'ok' : 'ko');
+          const bon = st.t.c || 'C10';
+          fini(
+            ok,
+            `${ok ? `Oui, en ${coups} manœuvres.` : `C’était ${bon}.`} La méthode la plus sûre : tout baisser, relever le différentiel, puis relever les disjoncteurs un par un. Celui qui le fait tomber est le coupable.`
+          );
+        })
+    );
+  };
+  dessine();
+}
+/** Leçon 5 : où s'arrête la tension ? */
+function ecMoitie(h, fini) {
+  const n = ri(6, 9),
+    k = ri(1, n - 1), // première prise morte
+    N = Math.random() < 0.5, // c'est le neutre qui manque
+    M = {};
+  let prise = null;
+  const lit = i => (i < k ? ['230', '230', '0'] : N ? ['0', '230', '230'] : ['0', '0', '0']),
+    dessine = () => {
+      const c = Object.keys(M).length;
+      h.innerHTML = `<p class="ec-dit">« Des prises ne marchent plus, mais rien n’a sauté. »</p><div class="ec-li"><span class="dep">${ic('tab')}</span>${Array.from({ length: n }, (_, i) => `<button data-p="${i}" class="${M[i] ? (i < k ? 'ok' : 'ko') : ''}"><b>${i + 1}</b>${M[i] ? `<small>${lit(i)[0]} V</small>` : ic('plug')}</button>`).join('')}</div>
+ <div class="ec-lcd trois">${prise == null ? '<small>Touche une prise pour y mettre ton multimètre.</small>' : `<small>Prise ${prise + 1}</small><div>${['L-N', 'L-terre', 'N-terre'].map((q, j) => `<span><i>${q}</i><b>${lit(prise)[j]}</b></span>`).join('')}</div>`}</div>
+ <h3 class="ec-q">La coupure est juste avant la prise…</h3><div class="ec-ch rang">${Array.from({ length: n - 1 }, (_, i) => `<button data-r="${i + 1}"${c < 2 ? ' disabled' : ''}>${i + 2}</button>`).join('')}</div><p class="muted">${c} mesure${c > 1 ? 's' : ''}. En coupant la ligne en deux à chaque fois, 3 ou 4 suffisent.</p>`;
+      h.querySelectorAll('[data-p]').forEach(
+        b =>
+          (b.onclick = () => {
+            prise = +b.dataset.p;
+            M[prise] = 1;
+            fxSound('tick');
+            dessine();
+          })
+      );
+      h.querySelectorAll('[data-r]').forEach(
+        b =>
+          (b.onclick = () => {
+            const ok = +b.dataset.r === k;
+            if (!ok)
+              return (
+                h.querySelectorAll('button').forEach(z => (z.disabled = true)),
+                b.classList.add('ko'),
+                fini(false, `Elle est avant la prise ${k + 1} : la ${k} a 230 V, la ${k + 1} n’en a plus.`)
+              );
+            fxSound('ok');
+            ecChoix(
+              h,
+              {
+                v: `<div class="ec-lcd trois"><small>Prise ${k + 1}, la première morte</small><div>${['L-N', 'L-terre', 'N-terre'].map((q, j) => `<span><i>${q}</i><b>${lit(k)[j]}</b></span>`).join('')}</div></div>`,
+                q: 'Et quel fil est coupé ?',
+                D: [
+                  ['La phase', !N],
+                  ['Le neutre', N]
+                ],
+                ordre: 1,
+                x: `Trouvé en ${c} mesure${c > 1 ? 's' : ''}${c > 4 ? ' (4 suffisaient)' : ''}. ${N ? '230 V entre phase et terre : la phase est là. C’est le neutre qui manque.' : '0 V entre phase et terre : la phase n’arrive plus.'}`
+              },
+              fini
+            );
+          })
+      );
+    };
+  dessine();
+}
+/** Leçon 6 : [où on mesure, valeur, unité, ce que ça veut dire, autres lectures, pourquoi] */
+const EC_MES = [
+  [
+    'Prise sous tension, entre phase et neutre',
+    '231',
+    'V',
+    'Tout est normal',
+    ['La phase est coupée', 'Il y a une surcharge'],
+    'Le réseau est à 230 V, avec une marge de plus ou moins 10 % : de 207 à 253 V.'
+  ],
+  [
+    'Prise : 0 V entre L et N. Et entre L et la terre…',
+    '230',
+    'V',
+    'Le neutre est coupé',
+    ['La phase est coupée', 'La terre est coupée'],
+    'La phase arrive, puisqu’on la voit par rapport à la terre. C’est le retour qui manque.'
+  ],
+  [
+    'Prise : 0 V entre L et N. Et entre L et la terre…',
+    '0',
+    'V',
+    'La phase est coupée',
+    ['Le neutre est coupé', 'Il y a une fuite à la terre'],
+    'Aucune tension, ni avec le neutre, ni avec la terre : la phase n’arrive pas.'
+  ],
+  [
+    'Prise : 230 V entre L et N. Et entre L et la terre…',
+    '64',
+    'V instable',
+    'La terre n’arrive pas à la prise',
+    ['La phase est coupée', 'Le disjoncteur est fatigué'],
+    'Une valeur basse qui bouge : le fil de terre n’est relié à rien. Avec une bonne terre, on lirait 230 V.'
+  ],
+  [
+    'Circuit consigné, appareils débranchés, entre phase et neutre',
+    '0,2',
+    'Ω',
+    'Court-circuit dans le câble',
+    ['Le câble est bon', 'Le neutre est coupé'],
+    'Presque zéro : les deux fils se touchent quelque part.'
+  ],
+  [
+    'Circuit consigné, appareils débranchés, entre phase et neutre',
+    'OL',
+    '',
+    'Pas de court-circuit',
+    ['La phase est coupée', 'Court-circuit franc'],
+    'OL veut dire « trop grand pour être mesuré ». Entre deux fils qui ne se touchent pas, c’est ce qu’on veut.'
+  ],
+  [
+    'Circuit consigné, bouilloire de 2 200 W restée branchée',
+    '24',
+    'Ω',
+    'C’est la résistance de la bouilloire',
+    ['Court-circuit dans le câble', 'Défaut d’isolement'],
+    '230² ÷ 2 200 = 24 Ω. D’où la règle : on débranche tout avant de mesurer.'
+  ],
+  [
+    'Isolement sous 500 V, entre les conducteurs et la terre',
+    '0,08',
+    'MΩ',
+    'Défaut d’isolement',
+    ['Isolement correct', 'La terre est coupée'],
+    'Il faut au moins 0,5 MΩ. À 0,08, le courant fuit vers la terre.'
+  ],
+  [
+    'Isolement sous 500 V, entre les conducteurs et la terre',
+    '> 200',
+    'MΩ',
+    'La ligne est saine',
+    ['Défaut d’isolement', 'Court-circuit'],
+    'Très grand, c’est très bien : le minimum est 0,5 MΩ.'
+  ],
+  [
+    'Isolement entre neutre et terre',
+    '0',
+    'MΩ',
+    'Le neutre touche la terre',
+    ['Tout est normal', 'La phase est coupée'],
+    'Dès qu’un appareil marche, une partie du courant rentre par la terre et le différentiel tombe.'
+  ],
+  [
+    'Continuité de la terre, du tableau à la prise',
+    '0,4',
+    'Ω',
+    'La terre arrive bien',
+    ['La terre est coupée', 'Court-circuit entre phase et terre'],
+    'Un fil continu a une résistance très faible. Ici, le chemin vers la terre est bon.'
+  ],
+  [
+    'Continuité de la terre, du tableau à la prise',
+    'OL',
+    '',
+    'Le fil de terre est coupé',
+    ['La terre est excellente', 'Tout est normal'],
+    'OL sur un fil, c’est une coupure. Danger : un défaut ne ferait plus rien déclencher.'
+  ],
+  [
+    'Pince sur la phase d’un circuit protégé en 20 A',
+    '26',
+    'A',
+    'Surcharge',
+    ['Courant normal', 'Court-circuit'],
+    '26 A pour un calibre de 20 : il finira par couper. Un court-circuit, lui, aurait coupé aussitôt.'
+  ],
+  [
+    'Pince sur un circuit protégé en 16 A, qui coupe sans arrêt',
+    '6',
+    'A',
+    'Le disjoncteur est fatigué',
+    ['Surcharge', 'Court-circuit'],
+    '6 A, c’est bien en dessous de 16. Il ne devrait pas couper.'
+  ],
+  [
+    'Pince de fuite sur toute une rangée protégée en 30 mA',
+    '21',
+    'mA',
+    'Trop de petites fuites : il peut tomber',
+    ['Aucun risque de déclenchement', 'Court-circuit'],
+    'Un 30 mA a le droit de déclencher à partir de 15 mA.'
+  ],
+  [
+    'Contrôleur sur un différentiel de 30 mA',
+    '22 mA',
+    'en 24 ms',
+    'Il protège bien',
+    ['Il est à remplacer', 'Il est trop sensible'],
+    'Il doit couper entre 15 et 30 mA, en moins de 300 ms.'
+  ],
+  [
+    'Contrôleur sur un différentiel de 30 mA : on monte jusqu’à 30 mA',
+    'rien',
+    '',
+    'Il est à remplacer tout de suite',
+    ['Il protège bien', 'Il n’y a pas de fuite, tout va bien'],
+    'Il n’a pas coupé avec un vrai courant de défaut : plus personne n’est protégé.'
+  ],
+  [
+    'Bobine d’un télérupteur, pendant l’appui. Aucun clac.',
+    '230',
+    'V',
+    'La bobine est morte',
+    ['Le poussoir est cassé', 'La lampe est grillée'],
+    'L’ordre arrive, et rien ne bouge : c’est la bobine.'
+  ],
+  [
+    'Bobine d’un télérupteur, pendant l’appui. Aucun clac.',
+    '0',
+    'V',
+    'L’ordre n’arrive pas : poussoir ou fil',
+    ['La bobine est morte', 'La lampe est grillée'],
+    'La bobine ne reçoit rien, elle ne peut pas claquer. On remonte vers le poussoir.'
+  ],
+  [
+    'Bornes d’un chauffe-eau : 230 V. Et à la pince…',
+    '0',
+    'A',
+    'Le défaut est dans le ballon',
+    ['Le contacteur est ouvert', 'Le disjoncteur est tombé'],
+    'La tension arrive et rien ne passe : thermostat de sécurité ouvert, ou résistance coupée.'
+  ],
+  [
+    'Résistance d’un chauffe-eau de 2 400 W, hors tension',
+    '22',
+    'Ω',
+    'La résistance est bonne',
+    ['Elle est coupée', 'Elle est en court-circuit'],
+    '230² ÷ 2 400 = 22 Ω. C’est la valeur attendue.'
+  ],
+  [
+    'Résistance d’un chauffe-eau de 2 400 W, hors tension',
+    'OL',
+    '',
+    'La résistance est coupée',
+    ['La résistance est bonne', 'L’isolement est mauvais'],
+    'Aucun chemin pour le courant : elle ne chauffera plus.'
+  ],
+  [
+    'Une cartouche fusible, sortie de son support',
+    'OL',
+    '',
+    'Le fusible a fondu',
+    ['Le fusible est bon', 'Le fusible est trop gros'],
+    'Un fusible bon donne presque 0 Ω. OL, son fil est coupé.'
+  ],
+  [
+    'Prise de terre d’une maison, au contrôleur',
+    '38',
+    'Ω',
+    'Valeur correcte',
+    ['Trop élevée, dangereuse', 'La terre est coupée'],
+    'Avec un disjoncteur général de 500 mA, il faut 100 Ω au maximum. En dessous de 50 Ω, c’est bien.'
+  ],
+  [
+    'Voltmètre entre deux phases d’une arrivée triphasée',
+    '402',
+    'V',
+    'Tout est normal',
+    ['Il y a une surtension', 'Le neutre est coupé'],
+    '400 V entre deux phases, 230 V entre une phase et le neutre.'
+  ],
+  [
+    'VAT sur une borne : aucun voyant. Mais tu ne l’as pas testé avant.',
+    '—',
+    '',
+    'Tu ne peux rien conclure',
+    ['Il n’y a plus de tension', 'La phase est coupée'],
+    'Un VAT en panne n’affiche rien non plus. On le teste avant et après, à chaque fois.'
+  ]
+];
+let ecSac = [];
+function ecMesure(h, fini) {
+  if (!ecSac.length) ecSac = shuf(EC_MES);
+  const [ou, v, u, ok, D, x] = ecSac.pop();
+  ecChoix(
+    h,
+    { v: ecLcd(v, u, ou), q: 'Qu’est-ce que ça veut dire ?', D: [[ok, 1], ...D.map(d => [d, 0])], x },
+    fini
+  );
+}
+/** Leçon 7 : une lampe refuse de s'allumer, l'interrupteur est fermé */
+const EC_LA = [
+  ['Le fil jusqu’à l’interrupteur', 'entre 1 et 2'],
+  ['L’interrupteur', 'entre 2 et 3'],
+  ['Le fil jusqu’à la lampe', 'entre 3 et 4'],
+  ['La lampe', 'entre 4 et 5'],
+  ['Le neutre', 'entre 5 et le tableau']
+];
+let ecLaD = -1;
+function ecLampe(h, fini) {
+  let b;
+  do b = ri(0, 4);
+  while (b === ecLaD);
+  ecLaD = b;
+  const M = {},
+    // le neutre du tableau sert de référence : tout ce qui est avant la coupure est à 230 V
+    u = i => (i <= b ? 230 : 0),
+    P = [
+      [66, 52],
+      [150, 52],
+      [214, 52],
+      [306, 84],
+      [306, 146]
+    ];
+  let der = 'Fil noir sur la barrette de neutre du tableau. Touche un point avec le fil rouge.';
+  const dessine = () => {
+    const c = Object.keys(M).length,
+      W = (d, i) =>
+        `<path d="${d}" fill="none" stroke="${i > 4 ? '#2f8fdc' : i ? '#e08a1f' : '#d8402f'}" stroke-width="5" stroke-linejoin="round"/>`;
+    h.innerHTML = `<svg class="ec-sc" viewBox="0 0 360 206" role="img" aria-label="Schéma d’un simple allumage">
+ <rect x="6" y="28" width="46" height="150" rx="9" fill="#cfd7e7"/><rect x="13" y="38" width="32" height="30" rx="4" fill="#fff"/><rect x="20" y="42" width="18" height="11" rx="2" fill="#1f55c8"/><rect x="13" y="146" width="32" height="20" rx="4" fill="#2f8fdc"/><text x="29" y="94" text-anchor="middle">Tab.</text>
+ ${W('M45 52H150', 0)}${W('M214 52H306V84', 1)}${W('M306 146V156H45', 5)}
+ <circle cx="150" cy="52" r="6" fill="#14204a"/><path d="M150 52L212 49" stroke="#14204a" stroke-width="6" stroke-linecap="round"/><circle cx="214" cy="52" r="6" fill="#14204a"/><text x="182" y="30" text-anchor="middle">Interrupteur fermé</text>
+ <circle cx="306" cy="115" r="24" fill="#fff" stroke="#14204a" stroke-width="4"/><path d="M289 98l34 34M323 98l-34 34" stroke="#14204a" stroke-width="4"/>
+ ${P.map(([x, y], i) => `<g data-p="${i}" role="button" tabindex="0" aria-label="Point ${i + 1}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="15" fill="${M[i] ? (u(i) ? '#2f9d57' : '#c2352b') : '#ffcf1a'}" stroke="#14204a" stroke-width="2.5"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" class="n${M[i] ? ' b' : ''}">${i + 1}</text>${M[i] ? `<text x="${x + (i > 2 ? -22 : 0)}" y="${y + (i > 2 ? 6 : 36)}" text-anchor="${i > 2 ? 'end' : 'middle'}" class="v">${u(i)} V</text>` : ''}</g>`).join('')}</svg>
+ <p class="ec-etat" aria-live="polite">${der}</p><h3 class="ec-q">Qu’est-ce qui est coupé ?</h3><div class="ec-ch">${EC_LA.map(([n, o], i) => `<button data-r="${i}"${c < 2 ? ' disabled' : ''}>${n} <small>${o}</small></button>`).join('')}</div>`;
+    h.querySelectorAll('[data-p]').forEach(
+      g =>
+        (g.onclick = () => {
+          const i = +g.dataset.p;
+          M[i] = 1;
+          der = u(i)
+            ? `Point ${i + 1} : 230 V. La phase arrive jusqu’ici.`
+            : `Point ${i + 1} : 0 V. La coupure est avant.`;
+          fxSound('tick');
+          dessine();
+        })
+    );
+    h.querySelectorAll('[data-r]').forEach(
+      z =>
+        (z.onclick = () => {
+          const ok = +z.dataset.r === b;
+          h.querySelectorAll('.ec-ch button').forEach((q, i) => {
+            q.disabled = true;
+            q.classList.add(i === b ? 'ok' : q === z ? 'ko' : 'off');
+          });
+          fini(
+            ok,
+            b === 4
+              ? 'Le point 5 est encore à 230 V, après la lampe : la phase a traversé son filament et ne trouve pas de sortie. C’est le neutre. Attention, dans ce cas la douille reste dangereuse.'
+              : `230 V au point ${b + 1}, 0 V au point ${b + 2} : ça s’arrête entre les deux. ${c > 3 ? 'En commençant au milieu, deux ou trois mesures suffisent.' : 'Bien visé.'}`
+          );
+        })
+    );
+  };
+  dessine();
+}
+/** Leçon 8 : réparer, contrôler, remettre en service */
+const EC_ORD = [
+  [
+    'Tu dois travailler sur un circuit. Dans quel ordre ?',
+    [
+      'Séparer : ouvrir le disjoncteur',
+      'Condamner : cadenas et pancarte',
+      'Identifier : c’est bien ce circuit',
+      'Vérifier l’absence de tension',
+      'Réparer'
+    ],
+    'Séparer, condamner, identifier, vérifier : ce sont les étapes de la consignation.'
+  ],
+  [
+    'Comment vérifier l’absence de tension ?',
+    [
+      'Tester le VAT sur une source connue',
+      'Vérifier entre tous les conducteurs, et la terre',
+      'Retester le VAT',
+      'Commencer le travail'
+    ],
+    'Le test d’avant et le test d’après prouvent que l’appareil marchait pendant la mesure.'
+  ],
+  [
+    'La réparation est faite. Et ensuite ?',
+    [
+      'Refermer les boîtes et l’appareillage',
+      'Contrôler hors tension : terre et isolement',
+      'Retirer le cadenas et la pancarte',
+      'Remettre sous tension',
+      'Essayer, avec le bouton T du différentiel',
+      'Expliquer au client et noter l’intervention'
+    ],
+    'On contrôle hors tension avant de remettre le courant, jamais l’inverse.'
+  ],
+  [
+    'Un différentiel est tombé. Dans quel ordre chercher ?',
+    [
+      'Baisser tous les disjoncteurs de sa rangée',
+      'Relever le différentiel',
+      'Relever les disjoncteurs un par un',
+      'Débrancher les appareils du circuit fautif',
+      'Les rebrancher un par un'
+    ],
+    'On va du plus grand au plus petit : la rangée, le circuit, puis l’appareil.'
+  ],
+  [
+    'La méthode de dépannage, dans l’ordre',
+    [
+      'Écouter le client',
+      'Observer sans rien toucher',
+      'Isoler la partie en défaut',
+      'Mesurer pour prouver',
+      'Réparer et contrôler'
+    ],
+    'On ne démonte rien avant d’avoir isolé et mesuré.'
+  ]
+];
+const EC_TX = {
+  [TRAPS[0]]: 'Avec un calibre plus gros, le câble n’est plus protégé : il peut chauffer jusqu’au feu.',
+  [TRAPS[1]]: 'À chaque essai, tu remets le défaut sous tension. Il s’aggrave, et peut mettre le feu.',
+  [TRAPS[2]]: 'À 300 mA, un différentiel ne protège plus les personnes.',
+  [TRAPS[3]]: 'Sans terre, la carcasse resterait sous tension sans que rien ne coupe.'
+};
+let ecN8 = 0;
+function ecRepare(h, fini) {
+  if (ecN8++ % 2 === 0) {
+    const [q, L, x] = EC_ORD[Math.floor(ecN8 / 2) % EC_ORD.length];
+    return ecOrdre(h, q, L, x, fini);
+  }
+  const F = pick(FAULTS),
+    tr = pick(TRAPS),
+    au = pick(FAULTS.filter(f => f.fix !== F.fix && f.fam !== F.fam)).fix;
+  ecChoix(
+    h,
+    {
+      v: `<div class="ec-fi"><p>Tu as trouvé : <b>${esc(F.name)}</b>.</p></div>`,
+      q: 'Comment tu répares ?',
+      D: [
+        [F.fix, 1],
+        [tr, 0],
+        [au, 0]
+      ],
+      x: d =>
+        d[1]
+          ? `Et surtout pas « ${tr.toLowerCase()} » : ${EC_TX[tr].charAt(0).toLowerCase() + EC_TX[tr].slice(1)}`
+          : d[0] === tr
+            ? EC_TX[tr]
+            : `Ce remède répare autre chose. Ici : ${F.fix.charAt(0).toLowerCase() + F.fix.slice(1)}.`
+    },
+    fini
+  );
+}
+
+// ---------- les leçons ----------
+const ecMot = L =>
+  `<div class="ec-mo">${L.map(([i, c, t, x]) => `<div style="--q:${c}"><i>${ic(i)}</i><span><b>${t}</b><small>${x}</small></span></div>`).join('')}</div>`;
+const ECOLE = [
+  {
+    id: 'lire',
+    n: 'Lire le tableau',
+    d: 'ce qui est tombé dit déjà quoi chercher',
+    i: 'tab',
+    an: ['troiscauses', 'tableau'],
+    cours: [
+      [
+        'Chaque appareil a son message',
+        () =>
+          ecMot([
+            ['bolt', '#c2352b', 'Un disjoncteur est tombé', 'trop de courant sur son circuit'],
+            ['shield', '#b87400', 'Un différentiel est tombé', 'du courant fuit vers la terre'],
+            ['search', '#0f6ea8', 'Rien n’est tombé', 'une coupure, un contact, un appareil']
+          ]),
+        'Avant de démonter quoi que ce soit, regarde la position des manettes.'
+      ],
+      [
+        'Et si tout est coupé ?',
+        () =>
+          ecMot([
+            ['meter', '#c2352b', 'Il écrit « puissance dépassée »', 'trop d’appareils en même temps'],
+            ['house', '#4b5a78', 'Il est éteint', 'le courant n’arrive plus de la rue']
+          ]),
+        'Regarde l’écran du compteur, puis demande si les voisins ont du courant.'
+      ]
+    ],
+    ex: ecLire
+  },
+  {
+    id: 'temps',
+    n: 'Tout de suite, ou plus tard ?',
+    d: 'court-circuit, surcharge ou disjoncteur fatigué',
+    i: 'clock',
+    an: ['disjoncteur', 'courbes'],
+    cours: [
+      [
+        'Un disjoncteur a deux façons de couper',
+        () =>
+          ecMot([
+            ['bolt', '#c2352b', 'Tout de suite', 'court-circuit : la partie magnétique réagit'],
+            ['flame', '#b87400', 'Au bout d’un moment', 'surcharge : la partie thermique chauffe']
+          ]),
+        'Demande toujours au client : « ça coupe tout de suite, ou après un moment ? »'
+      ],
+      [
+        'Fais le calcul',
+        () => `<div class="ec-fo"><b>I = P ÷ U</b><span>4 200 W ÷ 230 V = 18,3 A</span></div>`,
+        'Additionne les watts des appareils en marche et divise par 230. Au-dessus du calibre, c’est une surcharge. Bien en dessous, c’est le disjoncteur qui est suspect.'
+      ]
+    ],
+    ex: ecTemps
+  },
+  {
+    id: 'quest',
+    n: 'La bonne question',
+    d: 'faire parler le client sans perdre de temps',
+    i: 'user',
+    an: ['sixetapes'],
+    cours: [
+      [
+        'Quatre questions qui marchent presque toujours',
+        () =>
+          ecMot([
+            ['clock', '#0f6ea8', 'Quand ?', 'à une heure, sous la pluie, en allumant…'],
+            ['bolt', '#c2352b', 'Que faisiez-vous ?', 'l’appareil en marche est le premier suspect'],
+            ['wrench', '#2f7d46', 'Qu’est-ce qui a changé ?', 'travaux, appareil neuf, prise refaite'],
+            ['eye', '#7a3fb0', 'Une odeur, un picotement ?', 'là, c’est urgent']
+          ]),
+        'Le client ne connaît pas l’électricité, mais il a tout vu. Demande-lui des faits, pas la cause.'
+      ]
+    ],
+    ex: ecQuestion
+  },
+  {
+    id: 'isole',
+    n: 'Isoler par élimination',
+    d: 'trouver le circuit qui fait tomber le différentiel',
+    i: 'hand',
+    an: ['fuite', 'differentiel'],
+    cours: [
+      [
+        'Du plus grand au plus petit',
+        () =>
+          ecMot([
+            ['tab', '#0f6ea8', '1. Baisse toute la rangée', 'on repart de zéro'],
+            ['shield', '#b87400', '2. Relève le différentiel', 's’il tient, il est bon'],
+            ['hand', '#2f7d46', '3. Relève un par un', 'celui qui fait tomber est le coupable']
+          ]),
+        'S’il retombe avec tout baissé, aucun circuit n’est en cause : c’est lui, ou ce qu’il y a avant lui.'
+      ],
+      [
+        'Puis l’appareil',
+        () =>
+          ecMot([
+            ['plug', '#7a3fb0', 'Débranche tout sur ce circuit', 'ça tient ? le câble est bon'],
+            ['plug', '#c2352b', 'Rebranche un par un', 'le dernier branché est suspect']
+          ]),
+        'La même idée marche partout : on enlève la moitié du problème à chaque essai.'
+      ]
+    ],
+    ex: ecIsole
+  },
+  {
+    id: 'moitie',
+    n: 'Où s’arrête la tension ?',
+    d: 'couper la ligne en deux avec un voltmètre',
+    i: 'search',
+    an: ['moitie', 'prisemorte'],
+    cours: [
+      [
+        'Commence au milieu',
+        () =>
+          `<div class="ec-li demo">${[1, 1, 1, 0, 0, 0].map((x, i) => `<span class="${x ? 'ok' : 'ko'}"><b>${i + 1}</b><small>${x ? 230 : 0} V</small></span>`).join('')}</div>`,
+        'Les prises d’un circuit se suivent. Si celle du milieu est bonne, la coupure est après. Sinon, elle est avant. À chaque mesure, tu élimines la moitié.'
+      ],
+      [
+        'Trois mesures par prise',
+        () =>
+          ecMot([
+            ['meter', '#0f6ea8', 'Phase et neutre', '0 V ? il manque un des deux'],
+            ['meter', '#c2352b', 'Phase et terre', '230 V ? la phase est là'],
+            ['meter', '#2f8fdc', 'Neutre et terre', '230 V ? le neutre est coupé']
+          ]),
+        'La terre sert de témoin : elle te dit lequel des deux fils manque.'
+      ]
+    ],
+    ex: ecMoitie
+  },
+  {
+    id: 'mesure',
+    n: 'Faire parler une mesure',
+    d: 'un chiffre, une conclusion',
+    i: 'meter',
+    an: ['mesurer', 'isolement', 'vat'],
+    cours: [
+      [
+        'Sous tension ou hors tension ?',
+        () =>
+          ecMot([
+            ['bolt', '#c2352b', 'Volts et ampères', 'sous tension, avec tes gants'],
+            ['lock', '#2f7d46', 'Ohms et isolement', 'circuit consigné, appareils débranchés']
+          ]),
+        'Un ohmmètre sur un circuit sous tension donne n’importe quoi, et peut griller.'
+      ],
+      [
+        'Trois valeurs à connaître',
+        () =>
+          ecMot([
+            ['meter', '#0f6ea8', 'Presque 0 Ω', 'les deux points se touchent'],
+            ['meter', '#4b5a78', 'OL', 'aucun passage : c’est coupé'],
+            ['shield', '#b87400', '0,5 MΩ', 'le minimum pour l’isolement']
+          ]),
+        'Un chiffre n’est ni bon ni mauvais tout seul. Demande-toi d’abord ce que tu devrais lire.'
+      ]
+    ],
+    ex: ecMesure
+  },
+  {
+    id: 'lampe',
+    n: 'La lampe qui refuse',
+    d: 'suivre la phase, borne après borne',
+    i: 'bulb',
+    an: ['lampemorte', 'simple'],
+    cours: [
+      [
+        'Suis le courant',
+        () =>
+          ecMot([
+            ['tab', '#c2352b', 'Tableau', 'la phase part d’ici'],
+            ['hand', '#b87400', 'Interrupteur', 'elle entre, elle doit ressortir'],
+            ['bulb', '#0f6ea8', 'Lampe', 'elle revient par le neutre']
+          ]),
+        'Un fil du multimètre reste sur le neutre du tableau, l’autre avance de point en point. Là où 230 V devient 0 V, tu as trouvé.'
+      ]
+    ],
+    ex: ecLampe
+  },
+  {
+    id: 'repare',
+    n: 'Réparer et remettre en service',
+    d: 'dans le bon ordre, sans bricolage',
+    i: 'okc',
+    an: ['consigne', 'modesve'],
+    cours: [
+      [
+        'Jamais sans consigner',
+        () =>
+          ecMot([
+            ['lock', '#c2352b', 'Avant', 'séparer, condamner, identifier, vérifier'],
+            ['meter', '#0f6ea8', 'Après, hors tension', 'continuité de la terre, isolement'],
+            ['okc', '#2f7d46', 'Puis sous tension', 'essai, bouton T, explication au client']
+          ]),
+        'Quatre faux remèdes reviennent souvent. Aucun ne répare, et tous sont dangereux.'
+      ]
+    ],
+    ex: ecRepare
+  }
+];
+const ecS = () => S.ecole || (S.ecole = {});
+function ecoleHome(back = home) {
+  carnetAtelier('depannage');
+  const s = ecS(),
+    nx = ECOLE.findIndex(l => !s[l.id]),
+    lib = i => isPro() || i < 2;
+  app.innerHTML = `<div class="wrap ec-h"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="ec-hero">${CHEF_SVG}<div><h2>École du dépannage</h2><p>La méthode du chef, en ${ECOLE.length} leçons. Une idée, puis ${EC_NB} exercices qui changent à chaque fois.</p></div></header>
+ <button class="btn y rn-go" id="go">${ic('play')} ${nx < 0 ? 'Refaire une leçon au hasard' : nx ? `Continuer : ${ECOLE[nx].n.toLowerCase()}` : 'Commencer'}</button>
+ <ol class="ec-l">${ECOLE.map((l, i) => `<li><button data-l="${i}" class="${i === nx ? 'on' : ''}"><i>${s[l.id] ? '✓' : i + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span>${lib(i) ? starsH(s[l.id] || 0) : ic('lock')}</button></li>`).join('')}</ol>
+ <button class="sos-ec" id="so">${ic('wrench')}<span><b>SOS Dépannage</b><small>Mets la méthode en pratique chez un client, avec le chef</small></span></button></div>`;
+  $('#bk').onclick = () => go(back);
+  const va = i =>
+    lib(i)
+      ? go(() => ecLecon(i, () => ecoleHome(back)))
+      : go(() => proScreen(() => ecoleHome(back), 'la suite de l’école du dépannage'));
+  $('#go').onclick = () => va(nx < 0 ? ri(0, ECOLE.length - 1) : nx);
+  $('#so').onclick = () => go(() => sosHome(() => ecoleHome(back)));
+  $$('[data-l]').forEach(b => (b.onclick = () => va(+b.dataset.l)));
+}
+function ecLecon(i, back) {
+  const l = ECOLE[i],
+    s = ecS();
+  let p = 0,
+    k = 0,
+    ok = 0;
+  const cadre = (pc, h) => {
+    app.innerHTML = `<div class="wrap ec"><header class="ec-t"><button class="dx-x" id="quit" aria-label="Quitter la leçon">${ic('x')}</button><span><i style="width:${pc}%"></i></span></header>${h}</div>`;
+    $('#quit').onclick = () => go(back);
+    scrollTo(0, 0);
+  };
+  const cours = () => {
+    const [t, v, x] = l.cours[p];
+    cadre(
+      (p / (l.cours.length + EC_NB)) * 100,
+      `<h2 class="ec-n">${t}</h2>${v()}<p class="ec-tx">${x}</p>${p === l.cours.length - 1 ? anRow(ANIMS.filter(a => l.an.includes(a.id))) : ''}<button class="btn y rn-go" id="sui">${p === l.cours.length - 1 ? 'À toi' : 'Suite'}</button>`
+    );
+    $('#sui').onclick = () => (++p < l.cours.length ? cours() : exo());
+  };
+  const exo = () => {
+    cadre(
+      ((l.cours.length + k) / (l.cours.length + EC_NB)) * 100,
+      '<div id="ecx"></div><div id="ecf" aria-live="polite"></div>'
+    );
+    l.ex($('#ecx'), (juste, x) => {
+      k++;
+      if (juste) ok++;
+      bump(juste, juste ? 6 : 1);
+      fxSound(juste ? 'ok' : 'ko');
+      $('#ecf').innerHTML =
+        `<div class="fb ${juste ? 'ok' : 'ko'}"><b>${juste ? pick(['Exact.', 'Bien vu.', 'C’est ça.']) : 'Pas tout à fait.'}</b> ${esc(x)}</div><button class="btn y rn-go" id="sui">${k < EC_NB ? 'Suivant' : 'Voir mon résultat'}</button>`;
+      $('#sui').onclick = () => (k < EC_NB ? exo() : fin());
+      $('#sui').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  const fin = () => {
+    const et = ok >= EC_NB ? 3 : ok >= EC_NB - 2 ? 2 : ok >= EC_NB / 2 ? 1 : 0,
+      nx = ECOLE[i + 1];
+    s[l.id] = Math.max(s[l.id] || 0, et);
+    save();
+    cadre(
+      100,
+      `<div class="ec-fin"><div class="dx-st">${starsH(et)}</div><h2>${et === 3 ? 'Sans faute' : et ? 'Leçon réussie' : 'À refaire'}</h2><p>${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${EC_NB}.</p>${
+        et && nx
+          ? `<button class="btn y rn-go" id="sui">Leçon suivante : ${nx.n.toLowerCase()}</button>`
+          : et
+            ? `<button class="btn y rn-go" id="sui">Chez un client, avec le chef</button>`
+            : ''
+      }<button class="btn${et ? '' : ' y rn-go'}" id="re">Refaire cette leçon</button><button class="btn" id="fi">Toutes les leçons</button></div>`
+    );
+    if (et === 3) fxConfetti($('.dx-st'), 50);
+    if ($('#sui'))
+      $('#sui').onclick = () =>
+        nx
+          ? isPro() || i + 1 < 2
+            ? go(() => ecLecon(i + 1, back))
+            : go(() => proScreen(back, 'la suite de l’école du dépannage'))
+          : go(() => ((sosS().aide = 1), sosRun(sosNew(null), back)));
+    $('#re').onclick = () => go(() => ecLecon(i, back));
+    $('#fi').onclick = () => go(back);
+  };
+  cours();
 }
 
 // ─── src/50-modes/40_lecteur.js ───

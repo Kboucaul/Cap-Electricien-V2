@@ -868,10 +868,10 @@ function diagCall(fam, back, lvl = 0) {
     rates = [], // diagnostics déjà écartés
     calm = FX_CALM(),
     av = indus ? '👷' : who[0].startsWith('Mme') ? '👩' : '👨',
-    groups = DQ_GROUPS.map(([t, keys]) => [t, keys.filter(k => DQ.some(q => q[0] === k))]),
-    gShort = ['Ce qui se passe', 'Contexte', 'Il remarque', 'Vérifier'];
+    recu = {}, // réponses entendues
+    themes = DX_TH.map(([n, i, c, Q]) => [n, i, c, Q.filter(k => DQ.some(q => q[0] === k))]);
   let answered = false,
-    grp = 0,
+    grp = null, // sujet de questions ouvert
     busy = false,
     t0 = 0,
     timer = null;
@@ -1004,26 +1004,28 @@ function diagCall(fam, back, lvl = 0) {
   };
   const dock = () => {
     starsLive();
-    const n = asked.length,
-      d = $('#dock');
+    const d = $('#dock');
     if (answered) return;
-    d.innerHTML = `${
-      n < DQ.length
-        ? `<div class="dx-tabs">${groups.map(([, keys], i) => (keys.some(k => !asked.includes(k)) ? `<button data-g="${i}" aria-pressed="${i === grp}">${gShort[i] || groups[i][0]}</button>` : '')).join('')}</div>
-  <div class="dx-qs">${groups[grp][1]
-    .filter(k => !asked.includes(k))
-    .map(k => `<button data-q="${k}"${busy ? ' disabled' : ''}>${esc(qTxt(k))}</button>`)
-    .join('')}</div>`
-        : ''
-    }
+    d.innerHTML = `<div id="dxq"></div>
   <form class="dx-libre" id="dxf"><input id="dxl" autocomplete="off" enterkeyhint="send" placeholder="Ou écris ta question…" aria-label="Ta question"><button class="dx-found" type="button" id="found">${ic('okc')} J'ai trouvé</button></form>`;
+    quGrille($('#dxq'), {
+      th: themes,
+      txt: qTxt,
+      rep: k => recu[k] || '',
+      ouvert: grp,
+      ecrire: false,
+      va: i => {
+        grp = i;
+        dock();
+      },
+      pose: k => askQ(k)
+    });
+    if (busy) $$('[data-q]', d).forEach(b => (b.disabled = true));
     $('#dxf').onsubmit = e => {
       e.preventDefault();
       const v = $('#dxl').value.trim();
       if (v) libre(v);
     };
-    $$('[data-g]', d).forEach(b => (b.onclick = () => ((grp = +b.dataset.g), dock())));
-    $$('[data-q]', d).forEach(b => (b.onclick = () => askQ(b.dataset.q)));
     $('#found', d).onclick = choose;
   };
   /** Question écrite à la main : on retrouve l'indice qui lui ressemble le plus. */
@@ -1063,9 +1065,7 @@ function diagCall(fam, back, lvl = 0) {
     if (busy || answered) return;
     busy = true;
     if (!asked.includes(k)) asked.push(k);
-    if (!groups[grp][1].some(x => !asked.includes(x)))
-      grp = groups.findIndex(([, ks]) => ks.some(x => !asked.includes(x)));
-    if (grp < 0) grp = 0;
+    grp = themes.findIndex(z => z[3].includes(k));
     hush();
     bubble('m', txt || qTxt(k));
     fxSound('tick');
@@ -1081,6 +1081,7 @@ function diagCall(fam, back, lvl = 0) {
         if (!ty) return;
         ty.remove();
         bubble('c', ans[k]);
+        recu[k] = ans[k];
         fxSound('pop');
         busy = false;
         dock();

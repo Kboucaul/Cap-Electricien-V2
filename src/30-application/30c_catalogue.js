@@ -123,6 +123,18 @@ const TOOLS = {
     k: 'norme logement cuisine',
     run: () => go(normeHome)
   },
+  't-ecole': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'book',
+    n: 'École du dépannage',
+    d: () => {
+      const n = ECOLE.filter(l => (S.ecole || {})[l.id]).length;
+      return `commence ici : la méthode en ${ECOLE.length} leçons${n ? ` · ${n} réussie${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
+    run: () => go(() => ecoleHome(home))
+  },
   't-sos': {
     t: 'prat',
     g: 'Dépanner',
@@ -130,7 +142,7 @@ const TOOLS = {
     n: 'SOS Dépannage',
     d: () => {
       const q = S.sos || {};
-      return `l’enquête libre : parle, fouille, mesure sans limite${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
+      return `chez le client, avec le chef qui te guide, ou seul${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
     },
     c: 'sos-t2',
     k: 'panne enquête client libre multimètre intervention sos',
@@ -475,7 +487,7 @@ const PRAT = {
   comm: ['t-rj', 't-gest'],
   gtb: ['t-wire', 't-diag'],
   maintenance: ['t-lab', 't-pass'],
-  depannage: ['t-sos', 't-sim', 't-diag'],
+  depannage: ['t-ecole', 't-sos', 't-diag'],
   energie: ['t-calc', 't-diag'],
   pv: ['t-calc', 't-xp'],
   irve: ['t-calc', 't-xp'],

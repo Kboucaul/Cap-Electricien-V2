@@ -193,7 +193,12 @@ const appLe = a =>
     ? "l'"
     : ['box', 'console', 'bouil', 'cafe', 'tondeuse', 'perceuse', 'vmc', 'plaque'].includes(a.key)
       ? 'la '
-      : 'le ') + a.n.toLowerCase();
+      : 'le ') +
+  a.n
+    .toLowerCase()
+    .replace(' led', ' LED')
+    .replace(' 200 l', '')
+    .replace('vmc', 'VMC');
 
 // ---------- Catalogue des pannes ----------
 const TRAPS = [

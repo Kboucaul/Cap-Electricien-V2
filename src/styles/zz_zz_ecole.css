@@ -1,0 +1,487 @@
+/* ---------- École du dépannage ---------- */
+.ec-hero {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 14px;
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #14508a, #0b2a55 80%);
+  color: #fff;
+}
+.ec-hero svg {
+  width: 82px;
+  height: 92px;
+}
+.ec-hero h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.02;
+}
+.ec-hero p {
+  margin: 7px 0 0;
+  font-size: 16px;
+}
+.ec-h .rn-go,
+.ec .rn-go {
+  width: 100%;
+  margin: 14px 0 0;
+}
+.ec-l {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.ec-l button {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 11px 14px;
+  border: 2px solid var(--line2);
+  border-radius: 19px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.ec-l .on {
+  border-color: #0f6ea8;
+  border-width: 3px;
+}
+.ec-l i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--line);
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 800;
+}
+.ec-l .on i {
+  background: #0f6ea8;
+  color: #fff;
+}
+.ec-l b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.ec-l small {
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.ec-l svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* une leçon */
+.ec-t {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 13px;
+  margin: 8px 0 16px;
+}
+.ec-t span {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ec-t span i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: #2f9d57;
+  transition: width 0.3s;
+}
+.ec-n {
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.08;
+}
+.ec-tx {
+  margin: 14px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.ec-mo {
+  display: grid;
+  gap: 9px;
+}
+.ec-mo > div {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px 11px 11px;
+  border-radius: 19px;
+  background: color-mix(in srgb, var(--q) 13%, var(--paper2));
+}
+.ec-mo i {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--q);
+  color: #fff;
+}
+.ec-mo svg {
+  width: 30px;
+  height: 30px;
+}
+.ec-mo b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.18;
+}
+.ec-mo small {
+  font-size: 16px;
+  line-height: 1.28;
+}
+.ec-fo {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 22px 14px;
+  border-radius: 20px;
+  background: #0b2a55;
+  color: #fff;
+}
+.ec-fo b {
+  font-size: 36px;
+}
+.ec-fo span {
+  font-size: 19px;
+  font-weight: 700;
+}
+.ec-dit {
+  margin: 0 0 12px;
+  padding: 11px 15px;
+  border-radius: 17px;
+  background: var(--line);
+  font-size: 17px;
+  font-weight: 700;
+}
+.ec-cl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: end;
+  gap: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: light-dark(#f1dfc3, #3a3340);
+  padding: 12px 14px 0 4px;
+}
+.ec-cl svg {
+  width: 100px;
+  height: 118px;
+  margin-bottom: -6px;
+}
+.ec-cl p {
+  align-self: center;
+  margin: 0 0 12px;
+  padding: 12px 15px;
+  border-radius: 18px;
+  background: #fff;
+  color: #14204a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ec-q {
+  margin: 17px 0 10px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.ec-ch {
+  display: grid;
+  gap: 9px;
+}
+.ec-ch button {
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2.5px solid var(--line2);
+  border-radius: 17px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ec-ch small {
+  font-weight: 600;
+  color: var(--ink2);
+}
+.ec-ch .ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.ec-ch .ko {
+  border-color: var(--ko);
+  background: var(--kobg);
+}
+.ec-ch .off,
+.ec-ch button:disabled:not(.ok, .ko) {
+  opacity: 0.6;
+}
+.ec-ch.rang {
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+}
+.ec-ch.rang button {
+  padding: 0;
+  text-align: center;
+  font-size: 19px;
+}
+.ec-ch.num button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.ec-ch.num i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--line2);
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 800;
+}
+.ec-ch.num .ok i {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: #fff;
+}
+.ec-ch .non {
+  animation: ecnon 0.32s;
+}
+@keyframes ecnon {
+  25% {
+    transform: translateX(-9px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+#ecf .fb {
+  margin-top: 14px;
+}
+.ec-tb {
+  font-family: Nunito, sans-serif;
+}
+.ec-r1 {
+  grid-template-columns: 1fr auto !important;
+}
+.ec-fi {
+  padding: 15px 17px;
+  border: 2px solid var(--line2);
+  border-radius: 19px;
+  background: var(--paper2);
+}
+.ec-fi p {
+  margin: 0;
+  font-size: 18px;
+}
+.ec-fi ul {
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ec-fi li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1.5px solid var(--line);
+  font-size: 17px;
+}
+.ec-etat {
+  margin: 12px 0 0;
+  padding: 11px 15px;
+  border-radius: 15px;
+  background: light-dark(#eaf4fb, #14283c);
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.ec-lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+}
+/* afficheur */
+.ec-lcd {
+  padding: 15px 17px 13px;
+  border: 5px solid #ffcf1a;
+  border-radius: 22px;
+  background: #2a2f42;
+  color: #fff;
+}
+.ec-lcd > small {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ec-lcd > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 7px 15px;
+  border-radius: 12px;
+  background: #c3dba9;
+  color: #17210c;
+}
+.ec-lcd > div > b {
+  font:
+    800 46px/1.05 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -1px;
+}
+.ec-lcd > div > i {
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 800;
+}
+.ec-lcd.trois {
+  margin-top: 12px;
+}
+.ec-lcd.trois > div {
+  justify-content: space-between;
+}
+.ec-lcd.trois span {
+  display: grid;
+  justify-items: center;
+}
+.ec-lcd.trois i {
+  font-style: normal;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.ec-lcd.trois b {
+  font:
+    800 27px/1.1 ui-monospace,
+    Menlo,
+    monospace;
+}
+/* une ligne de prises */
+.ec-li {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 9px;
+  position: relative;
+}
+.ec-li > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 62px;
+  padding: 5px 0;
+  border: 2.5px solid var(--line2);
+  border-radius: 15px;
+  background: var(--paper2);
+  color: var(--ink);
+  font: inherit;
+}
+.ec-li > * + *::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 12px;
+  height: 5px;
+  background: #c98a4b;
+}
+.ec-li .dep {
+  background: #0b2a55;
+  color: #fff;
+}
+.ec-li svg {
+  width: 23px;
+  height: 23px;
+}
+.ec-li b {
+  font-size: 15px;
+  line-height: 1;
+}
+.ec-li small {
+  font-size: 15px;
+  font-weight: 800;
+}
+.ec-li .ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.ec-li .ko {
+  border-color: var(--ko);
+  background: var(--kobg);
+}
+.ec-li.demo {
+  grid-template-columns: repeat(6, 1fr);
+}
+/* schéma */
+.ec-sc {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  background: #fffdf5;
+  border: 2px solid var(--line2);
+}
+.ec-sc text {
+  font:
+    700 13px Nunito,
+    sans-serif;
+  fill: #14204a;
+}
+.ec-sc .n {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ec-sc .n.b {
+  fill: #fff;
+}
+.ec-sc .v {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ec-sc [data-p] {
+  cursor: pointer;
+}
+.ec-fin {
+  padding: 26px 0;
+  text-align: center;
+}
+.ec-fin h2 {
+  margin: 10px 0 2px;
+  font-size: 38px;
+}
+.ec-fin p {
+  font-size: 18px;
+}
+.ec-fin .btn {
+  width: 100%;
+  margin: 10px 0 0;
+}

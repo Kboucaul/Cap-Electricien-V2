@@ -630,19 +630,40 @@ function sosHome(back = home) {
     [, rg] = sosRang(s.eur),
     nx = SOS_RANG.find(r => r[0] > s.eur),
     vus = FAULTS.filter(f => s.best[f.k]).length;
+  if (s.aide == null) s.aide = 1;
   app.innerHTML = `<div class="wrap sos-h"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="sos-hero"><small>${rg}</small><h2>SOS Dépannage</h2><p>Tu arrives chez le client, et tu es libre : parle-lui, fouille la maison, manipule, mesure tout ce que tu veux. Aucune limite, aucun compte à rebours.</p><button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ <header class="sos-hero"><small>${rg}</small><h2>SOS Dépannage</h2><p>Un client t’attend avec une vraie panne. Parle-lui, manipule, mesure, trouve la cause.</p>
+ <div class="sos-ai" role="group" aria-label="Aide">${[
+   [1, 'Avec le chef', 'il te dit quoi faire, et pourquoi'],
+   [0, 'Seul', 'tu peux l’appeler si tu bloques']
+ ]
+   .map(
+     ([k, n, d]) =>
+       `<button data-ai="${k}" aria-pressed="${s.aide === k}">${k ? CHEF_SVG : ic('user')}<span><b>${n}</b><small>${d}</small></span></button>`
+   )
+   .join('')}</div>
+ <button class="btn y rn-go" id="go">${ic('phone')} Prochain client</button></header>
+ <ol class="sos-5">${CHEF_ET.map((n, i) => `<li><i>${i + 1}</i><b>${n}</b><small>${['le client', 'le tableau, l’odeur', 'un circuit, un appareil', 'pour prouver', 'et réparer'][i]}</small></li>`).join('')}</ol>
  <div class="dxh-stats"><div><b>${dNum(s.eur)} €</b><small>gagnés</small></div><div><b>${s.ok}</b><small>pannes trouvées</small></div><div><b>${s.n ? fr(rd(s.som / s.n, 1)) : '–'}</b><small>avis sur 5</small></div><div><b>${vus}/${FAULTS.length}</b><small>pannes connues</small></div></div>
  ${nx ? `<p class="muted">Encore ${dNum(nx[0] - s.eur)} € pour devenir ${nx[1].toLowerCase()}.</p>` : ''}
- <h3 class="cab-h">Ou choisis ta spécialité du jour</h3><div class="sos-fa">${FAM_ORDER.map(f => {
+ <h3 class="cab-h">S’entraîner sur un type de panne</h3><div class="sos-fa">${FAM_ORDER.map(f => {
    const L = FAULTS.filter(x => x.fam === f);
    return `<button data-f="${esc(f)}"><b>${esc(f)}</b><small>${L.filter(x => s.best[x.k]).length} / ${L.length} trouvées</small></button>`;
  }).join('')}</div>
- <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? esc(f.name) : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details>
- <p class="muted">Tu préfères des étapes guidées ? Le <b>simulateur de dépannage</b> et le <b>diagnostic express</b> sont toujours là, juste à côté.</p></div>`;
+ <button class="sos-ec" id="ec">${ic('book')}<span><b>École du dépannage</b><small>La méthode, étape par étape, avec des exercices</small></span></button>
+ <details class="fold"><summary>${ic('book')} Mon carnet de pannes</summary><ul class="sos-pl">${FAULTS.map(f => `<li class="${s.best[f.k] ? '' : 'no'}">${starsH(s.best[f.k] || 0)}<span>${s.best[f.k] ? `${esc(f.name)}<small>${esc(CHEF_SIG[f.k])}</small>` : 'panne inconnue · ' + esc(f.fam.toLowerCase())}</span></li>`).join('')}</ul></details></div>`;
   $('#bk').onclick = () => go(back);
   const part = f => go(() => sosRun(sosNew(f), () => sosHome(back)));
   $('#go').onclick = () => part(null);
+  $('#ec').onclick = () => go(() => ecoleHome(() => sosHome(back)));
+  $$('[data-ai]').forEach(
+    b =>
+      (b.onclick = () => {
+        s.aide = +b.dataset.ai;
+        save();
+        $$('[data-ai]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      })
+  );
   $$('[data-f]').forEach(b => (b.onclick = () => part(b.dataset.f)));
 }
 /** Un nouveau client, en évitant les pannes vues juste avant. */
@@ -663,18 +684,22 @@ function sosRun(st, back) {
     F = st.F,
     t = st.t,
     s = sosS(),
-    fem = /^Mme/.test(H.client),
-    av = fem ? '👩' : '👨',
-    vu = {}, // questions posées
+    K = sosK(st), // ce qu'on sait déjà : le chef s'en sert pour guider
+    guide = s.aide !== 0,
+    rep = {}, // réponses reçues, par question
     sus = {}, // carnet : 1 suspect, 2 écarté
     chat = [];
   let tab = 'cli',
-    grp = 0,
+    th = null, // thème de questions ouvert
     piece = 0,
     essais = 0,
     conseils = 0,
     lus = 0,
     val = '',
+    der = null, // dernière action [k, x, v]
+    sens = '', // ce que la dernière action veut dire
+    montre = null, // ce que le chef montre du doigt { o, a, q }
+    aide = guide, // la carte du chef est ouverte
     ouvert = null; // objet dont le panneau est ouvert
   const loc = F.where(H, t);
   chat.push(['c', F.call(H, t)]);
@@ -683,10 +708,11 @@ function sosRun(st, back) {
   lus = st.log.length;
 
   app.innerHTML = `<div class="sos" id="sos"><header class="sos-t"><button class="cj-ib" id="quit" aria-label="Partir">${ic('x')}</button><div><b>${esc(H.client)}</b><small id="sh"></small></div><button class="sos-dg" id="sdg">J’ai trouvé</button></header>
+ <section class="sos-gd" id="sgd"></section>
  <main id="sm"></main>
  <div class="sos-ev" id="sev" hidden></div>
  <nav class="sos-n">${[
-   ['cli', 'phone', 'Client'],
+   ['cli', 'user', 'Client'],
    ['tab', 'tab', 'Tableau'],
    ['mai', 'house', 'Maison'],
    ['car', 'book', 'Carnet']
@@ -702,6 +728,8 @@ function sosRun(st, back) {
     after: msgs => {
       const L = st.log.slice(0, st.log.length - lus);
       lus = st.log.length;
+      sens = der ? chefNote(st, K, der[0], der[1], der[2], msgs) : '';
+      montre = null;
       if (msgs.length) {
         fxSound('ko');
         fxBuzz([50, 40, 70]);
@@ -716,9 +744,10 @@ function sosRun(st, back) {
         );
     }
   });
-  const agir = (k, x, v) => {
+  const agir = (k, x, v, f) => {
     if (v != null) val = v;
-    if (k === 'libre') return A.act(x);
+    der = [k, x, v];
+    if (k === 'libre') return A.act(f);
     A[k](x);
   };
   let evT = 0;
@@ -733,40 +762,118 @@ function sosRun(st, back) {
   };
 
   /** Débranche d'un coup les appareils mobiles d'un circuit. */
-  const surC = id =>
-      Object.values(H.apps).filter(
-        a => a.c === id && !a.fixed && st.apps[a.key].plug && !st.apps[a.key].moved
-      ),
+  const surC = id => chefBr(st, id),
     toutDeb = id => ({
       n: 'Débrancher tout ce qui est dessus',
       k: 'libre',
-      x: () => {
+      x: 'deb',
+      f: () => {
         const L = surC(id);
         L.forEach(a => (st.apps[a.key].plug = 0));
         logS(st, `Tu débranches tout sur ${id} : ${L.map(a => a.n.toLowerCase()).join(', ')}.`, 'act');
       }
     });
 
+  // ---------- le chef ----------
+  /** La méthode, et la prochaine chose à faire (toujours visible avec le chef, sur demande sans lui). */
+  const chef = () => {
+    const p = chefPas(st, K),
+      h = E('sgd');
+    h.className = 'sos-gd' + (aide ? '' : ' ferme');
+    h.innerHTML = `<ol class="sos-et">${CHEF_ET.map((n, i) => `<li class="${i < p.ph ? 'fait' : i === p.ph ? 'on' : ''}">${n}</li>`).join('')}</ol>${
+      aide
+        ? `<div class="sos-ch2"><i>${CHEF_SVG}</i><div>${sens && tab === 'cli' ? '' : sens && !ouvert ? `<p class="sens">${esc(sens)}</p>` : ''}<b>${esc(p.t)}</b>${p.go.lu && tab === 'tab' ? '' : `<p>${esc(p.p)}</p>`}</div>${
+            p.go.lu && tab === 'tab'
+              ? `<div class="sos-lu">${CHEF_LU.map(([k, n]) => `<button data-lu="${k}">${n}</button>`).join('')}</div>`
+              : `<button class="sos-va" id="sva">${p.fin ? 'Conclure' : 'Montre-moi'}</button>`
+          }</div>`
+        : `<button class="sos-ap" id="sap">${CHEF_SVG} Je bloque : je fais quoi ?</button>`
+    }`;
+    const va = E('sva'),
+      ap = E('sap');
+    if (va) va.onclick = () => vaVoir(p);
+    if (ap)
+      ap.onclick = () => {
+        conseils++;
+        aide = true;
+        logS(st, `Le chef, au téléphone : « ${p.t}. ${p.p} »`, 'ask');
+        lus = st.log.length;
+        dessine();
+      };
+    h.querySelectorAll('[data-lu]').forEach(
+      b =>
+        (b.onclick = () => {
+          const r = chefLu(st, K);
+          if (b.dataset.lu !== r) {
+            b.disabled = true;
+            fxSound('ko');
+            return evenement(['Regarde mieux la position des manettes : en rouge, c’est coupé.'], true);
+          }
+          K.lu = 1;
+          sens = CHEF_LU_X[r];
+          logS(st, `Au tableau : ${b.textContent.toLowerCase()}.`, 'obs');
+          lus = st.log.length;
+          fxSound('ok');
+          dessine();
+        })
+    );
+  };
+  /** « Montre-moi » : ouvre le bon endroit et désigne le bon bouton, sans appuyer à sa place. */
+  const vaVoir = p => {
+    const g = p.go;
+    E('sev').hidden = true;
+    sens = '';
+    if (g.fin) return trouve();
+    montre = { o: g.o, a: g.a, q: g.q };
+    if (g.q) {
+      tab = 'cli';
+      th = SOS_TH.findIndex(z => z[3].includes(g.q));
+      ferme();
+      return dessine();
+    }
+    tab = g.t;
+    if (g.o && /^[apl]:/.test(g.o)) {
+      const pi = SOS_P.findIndex((_, i) => points(i).some(o => o.o === g.o));
+      if (pi >= 0) piece = pi;
+    }
+    ferme();
+    dessine();
+    if (g.o && !['nuit', 'sens'].includes(g.o)) objet(g.o);
+    else {
+      const b = document.querySelector('#sm .montre');
+      if (b) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  };
+
   // ---------- écrans ----------
   const dessine = () => {
     E('sh').textContent =
       `${H.lab} · ${st.night ? '22 h 45' : '10 h'}${st.rain ? ' · il pleut' : ''}${st.consAll ? ' · tout est consigné' : ''}`;
     document.querySelectorAll('.sos-n button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    chef();
     ({ cli: client, tab: tableau, mai: maison, car: carnet })[tab]();
   };
-  const reponse = q => {
-    const r = q[4](st);
-    vu[q[0]] = 1;
-    return r;
-  };
-  const demande = q => {
-    chat.push(['m', q[2]]);
-    const r = reponse(q);
-    chat.push(['c', r]);
-    logS(st, `« ${r} »`, 'ask');
+  const recu = (cle, txt, r) => {
+    chat.push(['m', txt], ['c', r]);
+    if (cle) {
+      K.q[cle] = 1;
+      rep[cle] = r;
+    }
+    sens = cle ? chefEcoute(cle, r) : '';
+    montre = null;
+    if (cle) logS(st, `« ${r} »`, 'ask');
     lus = st.log.length;
     fxSound('pop');
-    client(true);
+    dessine();
+    const p = document.querySelector('.sos-sc .pnj');
+    if (p) {
+      p.classList.add('parle');
+      setTimeout(() => p.classList.remove('parle'), Math.min(2600, 500 + r.length * 26));
+    }
+  };
+  const pose = cle => {
+    const q = SOS_Q.find(z => z[0] === cle);
+    recu(cle, q[2], q[4](st));
   };
   /** Question écrite à la main : on cherche celle qui lui ressemble le plus. */
   const libre = txt => {
@@ -793,44 +900,42 @@ function sosRun(st, back) {
         );
       },
       L = SOS_Q.map(q => [note(q), q]).sort((a, b) => b[0] - a[0]);
-    chat.push(['m', txt]);
     if (L[0][0] >= 1.4) {
-      const r = reponse(L[0][1]);
-      chat.push(['c', r]);
-      logS(st, `« ${r} »`, 'ask');
-      lus = st.log.length;
-    } else
-      chat.push([
-        'c',
-        pick([
-          'Je ne suis pas sûr de comprendre. Vous pouvez le dire autrement ?',
-          'Oh, là, vous me parlez chinois ! Demandez-moi plutôt ce que j’ai vu ou entendu.'
-        ])
-      ]);
-    fxSound('pop');
-    client(true);
-  };
-  const client = bas => {
-    const m = E('sm');
-    m.className = 'cli';
-    m.innerHTML = `<div class="sos-c" id="sc">${chat.map(([w, x]) => `<div class="${w}">${w === 'c' ? `<i>${av}</i>` : ''}<p>${esc(x)}</p></div>`).join('')}</div>
- <div class="sos-q"><div class="sos-g">${SOS_G.map((g, i) => `<button data-g="${i}" aria-pressed="${i === grp}">${g}</button>`).join('')}</div>
- <div class="sos-ql">${SOS_Q.filter(q => q[1] === grp)
-   .map(q => `<button data-q="${q[0]}" class="${vu[q[0]] ? 'vu' : ''}">${esc(q[2])}</button>`)
-   .join('')}</div>
- <form id="sf"><input id="sx" autocomplete="off" enterkeyhint="send" placeholder="Ou écris ta propre question…" aria-label="Ta question"><button aria-label="Envoyer">${ic('lire')}</button></form></div>`;
-    const c = E('sc');
-    c.scrollTop = c.scrollHeight;
-    if (bas && c.lastElementChild) c.lastElementChild.classList.add('nv');
-    m.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => ((grp = +b.dataset.g), client())));
-    m.querySelectorAll('[data-q]').forEach(
-      b => (b.onclick = () => demande(SOS_Q.find(q => q[0] === b.dataset.q)))
+      th = SOS_TH.findIndex(z => z[3].includes(L[0][1][0]));
+      return recu(L[0][1][0], txt, L[0][1][4](st));
+    }
+    recu(
+      null,
+      txt,
+      pick([
+        'Je ne suis pas sûr de comprendre. Vous pouvez le dire autrement ?',
+        'Demandez-moi plutôt ce que j’ai vu, senti ou entendu. Le reste, c’est votre métier !'
+      ])
     );
-    E('sf').onsubmit = e => {
-      e.preventDefault();
-      const v = E('sx').value.trim();
-      if (v) libre(v);
-    };
+  };
+  const client = () => {
+    const m = E('sm'),
+      dit = chat[chat.length - 1][1],
+      mien = chat.length > 1 ? chat[chat.length - 2][1] : '',
+      n = Object.keys(rep).length,
+      hum = K.q.calme || n > 5 ? 2 : n > 1 ? 1 : 0;
+    m.className = 'cli';
+    m.innerHTML = `<section class="sos-sc">${sosScene(st)}${pnjSvg(H.client, hum)}<div class="sos-bu">${mien ? `<small>${esc(mien)}</small>` : ''}<p>${esc(dit)}</p></div></section>${
+      sens && aide ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''
+    }<div id="sqg"></div>`;
+    quGrille(E('sqg'), {
+      th: SOS_TH,
+      txt: q => SOS_Q.find(z => z[0] === q)[2],
+      rep: q => rep[q] || '',
+      dit: montre && montre.q,
+      ouvert: th,
+      va: i => {
+        th = i;
+        client();
+      },
+      pose,
+      libre
+    });
   };
   const mod = (id, on, cal, nom, lock) =>
     `<button class="sos-m${on ? '' : ' off'}${lock ? ' lock' : ''}" data-o="${id}"><small>${esc(cal)}</small><i></i><b>${esc(nom)}</b></button>`;
@@ -914,17 +1019,15 @@ function sosRun(st, back) {
   const carnet = () => {
     const m = E('sm');
     m.className = 'car';
-    m.innerHTML = `<h3>Mes suspects</h3><p class="muted">Touche une fois : je soupçonne. Deux fois : j’écarte.</p>${FAM_ORDER.map(
-      f =>
-        `<h4>${esc(f)}</h4><div class="sos-su">${FAULTS.filter(x => x.fam === f)
-          .map(
-            x =>
-              `<button data-s="${x.k}" class="${['', 'oui', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`
-          )
-          .join('')}</div>`
-    ).join('')}
- <h3>Ce que je sais <small>${st.log.length} notes</small></h3><div class="sos-lo">${st.log.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>
- <div class="sos-b2"><button data-o="chef">${ic('user')} Demander conseil au chef${conseils ? ` (${conseils})` : ''}</button></div>`;
+    const pr = chefProche(st, K),
+      su = L =>
+        `<div class="sos-su">${L.map(x => `<button data-s="${x.k}" class="${['', 'oui', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`).join('')}</div>`;
+    m.innerHTML = `<h3>Ce que je sais <small>${st.log.length} notes</small></h3><div class="sos-lo">${st.log.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>
+ <h3>Mes suspects</h3><p class="muted">Touche une fois : je soupçonne. Deux fois : j’écarte.</p>${su(FAULTS.filter(x => pr.includes(x.k)))}
+ <details class="fold"><summary>Les autres pannes</summary>${FAM_ORDER.map(f => {
+   const L = FAULTS.filter(x => x.fam === f && !pr.includes(x.k));
+   return L.length ? `<h4>${esc(f)}</h4>${su(L)}` : '';
+ }).join('')}</details>`;
     m.querySelectorAll('[data-s]').forEach(
       b =>
         (b.onclick = () => {
@@ -935,26 +1038,32 @@ function sosRun(st, back) {
     );
     lie(m);
   };
-  const lie = m => m.querySelectorAll('[data-o]').forEach(b => (b.onclick = () => objet(b.dataset.o)));
+  const lie = m =>
+    m.querySelectorAll('[data-o]').forEach(b => {
+      b.onclick = () => objet(b.dataset.o);
+      if (montre && montre.o === b.dataset.o) b.classList.add('montre');
+    });
 
   // ---------- le panneau d'un objet : tout ce qu'on peut faire avec ----------
   const objet = o => {
     if (o === 'nuit') return agir('doX', 'hc');
     if (o === 'sens') return agir('doX', 'look');
-    if (o === 'chef') {
-      const L = F.expert(H, t),
-        c = L[Math.min(conseils, L.length - 1)];
-      conseils++;
-      logS(st, `Le chef, au téléphone : « ${c} »`, 'ask');
-      lus = st.log.length;
-      carnet();
-      return evenement([`Le chef : « ${c} »`], true);
-    }
     ouvert = o;
+    sens = '';
     panneau(o);
   };
   /** Mesure hors tension : si le circuit n'est pas consigné, on le propose au lieu de bloquer. */
   const hors = (cid, n, k, x, v) => ({ n, k, x, v, h: cid });
+  const GI = {
+    Manœuvrer: 'hand',
+    Position: 'hand',
+    Avancer: 'hand',
+    Essayer: 'play',
+    Mesurer: 'meter',
+    'Mesurer sur la ligne': 'meter',
+    'Mesurer hors tension': 'lock',
+    Démonter: 'wrench'
+  };
   const panneau = (o, res) => {
     const [ty, a, b] = o.split(':');
     let ti = '',
@@ -1011,6 +1120,11 @@ function sosRun(st, back) {
         ]
       ];
     } else if (ty === 'cpt') {
+      if (!K.cpt) {
+        K.cpt = 1;
+        K.noir = fk(st, 'reseau');
+        chef();
+      }
       ti = 'Compteur';
       sous = fk(st, 'reseau')
         ? 'L’écran est entièrement éteint. Dehors, les lampadaires aussi.'
@@ -1190,19 +1304,40 @@ function sosRun(st, back) {
     }
     const box = E('ssi'),
       act = G.flatMap(g => g[1]);
+    const p = aide ? chefPas(st, K) : null,
+      la = p && p.go.o === o && p.go.a; // la suite se passe sur ce même objet
+    if (la) montre = { o, a: la };
     box.innerHTML = `<header><div><h3>${esc(ti)}</h3><p>${esc(sous)}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
- ${res && res.length ? `<div class="sos-re">${res.map(l => `<p class="${l.t}">${esc(l.m)}</p>`).join('')}</div>` : ''}
- ${G.map(([g, L]) => `<h4>${g}</h4><div class="sos-ac">${L.map(x => `<button data-k="${act.indexOf(x)}" class="${x.on ? 'on' : ''}${x.h && !(st.consAll || st.cons[x.h]) ? ' h' : ''}">${esc(x.n)}</button>`).join('')}</div>`).join('')}`;
+ ${
+   res && res.length
+     ? `<div class="sos-re">${[...res]
+         .reverse()
+         .map(l => `<p class="${l.t}">${esc(l.m)}</p>`)
+         .join('')}</div>`
+     : ''
+ }
+ ${res && aide && sens ? `<p class="sos-se">${CHEF_SVG}<span>${esc(sens)}</span></p>` : ''}
+ ${aide ? `<div class="sos-sui"><b>${esc(p.t)}</b><p>${esc(p.p)}</p>${la ? '' : `<button class="btn y" id="ssu">${p.fin ? 'Conclure' : 'Étape suivante'}</button>`}</div>` : ''}
+ ${G.map(([g, L]) => `<h4>${ic(GI[g] || 'hand')} ${g}</h4><div class="sos-ac deux">${L.map(x => `<button data-k="${act.indexOf(x)}" data-a="${x.k}|${esc(x.x)}" class="${x.on ? 'on' : ''}${x.h && !(st.consAll || st.cons[x.h]) ? ' h' : ''}">${esc(x.n)}</button>`).join('')}</div>`).join('')}`;
     E('ssh').hidden = false;
     if (res) box.scrollTop = 0;
+    if (montre && montre.o === o && montre.a) {
+      const b = [...box.querySelectorAll('[data-a]')].find(z => z.dataset.a === montre.a);
+      if (b) {
+        b.classList.add('montre');
+        if (!res || la)
+          setTimeout(() => b.isConnected && b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+      }
+    }
     E('sfx').onclick = ferme;
+    if (E('ssu')) E('ssu').onclick = () => vaVoir(p);
     box.querySelectorAll('[data-k]').forEach(
       b =>
         (b.onclick = () => {
           const x = act[+b.dataset.k];
           if (x.h && !(st.consAll || st.cons[x.h])) return consigne(x, o);
           if (x.x === 'iso' && surC(x.h).length) return consigne(x, o, true);
-          agir(x.k, x.x, x.v);
+          agir(x.k, x.x, x.v, x.f);
         })
     );
   };
@@ -1220,43 +1355,40 @@ function sosRun(st, back) {
     E('sfx').onclick = ferme;
     E('sc2').onclick = () => panneau(o);
     E('sc1').onclick = () => {
-      const n0 = st.log.length;
       ouvert = null;
       const lu0 = lus;
-      if (x.x === 'iso' && surC(x.h).length) A.act(toutDeb(x.h).x);
-      if (!deja) A.doA('con:' + x.h);
+      if (x.x === 'iso' && surC(x.h).length) agir('libre', 'deb', null, toutDeb(x.h).f);
+      if (!deja) agir('doA', 'con:' + x.h);
       ouvert = o;
       lus = lu0;
       E('sev').hidden = true;
-      if (x.v != null) val = x.v;
-      A[x.k](x.x);
-      return n0;
+      agir(x.k, x.x, x.v);
     };
   };
   const ferme = () => {
     ouvert = null;
     E('ssh').hidden = true;
+    chef();
   };
   E('ssh').onclick = e => e.target.id === 'ssh' && ferme();
 
-  // ---------- le diagnostic : toutes les causes, tous les endroits ----------
+  // ---------- conclure : d'abord ce qui ressemble à ce que dit le client, puis tout le reste ----------
   const trouve = () => {
     ouvert = null;
-    const box = E('ssi');
+    const box = E('ssi'),
+      p = chefPas(st, K),
+      pr = chefProche(st, K),
+      ra = x => (sus[x.k] === 1 ? 0 : sus[x.k] === 2 ? 2 : 1),
+      bt = x =>
+        `<button data-c="${x.k}" class="${['', 'on', 'non'][sus[x.k] || 0]}"><b>${esc(x.name)}</b>${aide || essais ? `<small>${esc(CHEF_SIG[x.k])}</small>` : ''}</button>`,
+      S1 = FAULTS.filter(x => pr.includes(x.k) || sus[x.k] === 1).sort((x, y) => ra(x) - ra(y));
     E('ssh').hidden = false;
-    const L = [...FAULTS].sort(
-        (a, b) =>
-          (sus[a.k] === 1 ? 0 : sus[a.k] === 2 ? 2 : 1) - (sus[b.k] === 1 ? 0 : sus[b.k] === 2 ? 2 : 1)
-      ),
-      bt = x => `<button data-c="${x.k}" class="${['', 'on', 'non'][sus[x.k] || 0]}">${esc(x.name)}</button>`,
-      S1 = L.filter(x => sus[x.k] === 1);
-    box.innerHTML = `<header><div><h3>Quelle est la cause ?</h3><p>Toutes les pannes possibles sont là. Si tu te trompes, l’enquête continue.</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
- ${S1.length ? `<h4>Tes suspects</h4><div class="sos-ac">${S1.map(bt).join('')}</div>` : ''}${FAM_ORDER.map(
-   f => {
-     const Q = L.filter(x => x.fam === f && sus[x.k] !== 1);
-     return Q.length ? `<h4>${esc(f)}</h4><div class="sos-ac">${Q.map(bt).join('')}</div>` : '';
-   }
- ).join('')}`;
+    box.innerHTML = `<header><div><h3>Quelle est la cause ?</h3><p>${aide && p.fin ? esc(p.p) : aide ? 'Tu n’as pas encore tout prouvé, mais tu peux tenter.' : 'Si tu te trompes, l’enquête continue.'}</p></div><button class="cj-ib" id="sfx" aria-label="Fermer">${ic('x')}</button></header>
+ <div class="sos-cau">${S1.map(bt).join('')}</div>
+ <details class="fold"><summary>Voir toutes les autres pannes</summary>${FAM_ORDER.map(f => {
+   const Q = FAULTS.filter(x => x.fam === f && !S1.includes(x));
+   return Q.length ? `<h4>${esc(f)}</h4><div class="sos-cau">${Q.map(bt).join('')}</div>` : '';
+ }).join('')}</details>`;
     box.scrollTop = 0;
     E('sfx').onclick = ferme;
     box
@@ -1265,9 +1397,16 @@ function sosRun(st, back) {
   };
   const ou = f => {
     const box = E('ssi'),
-      L = [...new Set(f.cand(H).map(c => f.where(H, c)))];
+      C = f.cand(H),
+      L = [...new Set(C.map(c => f.where(H, c)))],
+      cir = L.map(l => (C.find(c => f.where(H, c) === l) || {}).c || '');
     if (L.length < 2) return juge(f, L[0] || '');
-    box.innerHTML = `<header><div><h3>Et à quel endroit ?</h3><p>${esc(f.name)}</p></div><button class="cj-ib" id="sfx" aria-label="Revenir">${ic('back')}</button></header><div class="sos-ac">${L.map((x, i) => `<button data-l="${i}">${esc(x)}</button>`).join('')}</div>`;
+    // beaucoup d'endroits possibles : on les range par circuit
+    const G = L.length > 7 ? [...new Set(cir)] : [''];
+    box.innerHTML = `<header><div><h3>Et à quel endroit ?</h3><p>${esc(f.name)}</p></div><button class="cj-ib" id="sfx" aria-label="Revenir">${ic('back')}</button></header>${G.map(
+      g =>
+        `${g ? `<h4>${esc(chefC(H, g))}</h4>` : ''}<div class="sos-ac deux">${L.map((x, i) => (!g || cir[i] === g ? `<button data-l="${i}">${esc(x)}</button>` : '')).join('')}</div>`
+    ).join('')}`;
     box.scrollTop = 0;
     E('sfx').onclick = trouve;
     box.querySelectorAll('[data-l]').forEach(b => (b.onclick = () => juge(f, L[+b.dataset.l])));
@@ -1282,14 +1421,17 @@ function sosRun(st, back) {
     const box = E('ssi'),
       m = okC
         ? 'La cause est la bonne, mais pas à cet endroit. Mesure de proche en proche : où est-ce que ça change ?'
-        : f.fam === F.fam
-          ? 'Tu es dans la bonne famille de pannes, mais ce n’est pas celle-là. Relis tes notes : quelle mesure la contredit ?'
-          : 'Non. Avec cette panne-là, le tableau ou les mesures se comporteraient autrement. Je l’ai rayée de tes suspects.';
+        : `On reconnaît cette panne à ceci : ${esc(CHEF_SIG[f.k])}. Compare avec tes notes.`;
     logS(st, `Fausse piste : ${f.name}${okC ? ' (mauvais endroit)' : ''}.`, 'warn');
     lus = st.log.length;
-    box.innerHTML = `<header><div><h3>${okC ? 'Presque !' : 'Pas cette fois'}</h3><p>${m}</p></div></header><button class="btn y" id="sc1">Continuer l’enquête</button><button class="btn" id="sc2">Demander conseil au chef</button><button class="btn" id="sc3">Donner ma langue au chat</button>`;
+    box.innerHTML = `<header><div><h3>${okC ? 'Presque !' : 'Ce n’est pas ça'}</h3><p>${m}</p></div></header><button class="btn y" id="sc1">Continuer l’enquête</button><button class="btn" id="sc2">Que faire maintenant ?</button><button class="btn" id="sc3">Voir la solution</button>`;
     E('sc1').onclick = () => (ferme(), dessine());
-    E('sc2').onclick = () => (ferme(), (tab = 'car'), dessine(), objet('chef'));
+    E('sc2').onclick = () => {
+      if (!aide) conseils++;
+      aide = true;
+      ferme();
+      dessine();
+    };
     E('sc3').onclick = () => ((st.aban = 1), repare());
   };
   const repare = () => {
@@ -1365,7 +1507,13 @@ function sosRun(st, back) {
   };
   const bilan = (ok, bon, tot) => {
     const saf = [...new Set(st.safety)],
-      et = !ok ? 0 : essais <= 1 && !saf.length && !conseils ? 3 : essais <= 2 && saf.length < 2 ? 2 : 1,
+      et = !ok
+        ? 0
+        : essais <= 1 && !saf.length && !conseils && !guide
+          ? 3
+          : essais <= 2 && saf.length < 2
+            ? 2
+            : 1,
       note = Math.max(
         1,
         Math.min(
@@ -1403,6 +1551,7 @@ function sosRun(st, back) {
    .join(
      ''
    )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}
+ ${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.<button class="btn" id="b3">Une panne du même genre, seul</button></p>` : ''}
  <div class="acts"><button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button></div></div>`;
     scrollTo(0, 0);
     const r1 = sosRang(s.eur)[1];
@@ -1410,6 +1559,12 @@ function sosRun(st, back) {
     if (r1 !== r0) toast(`Promotion : ${r1} !`);
     E('b2').onclick = () => go(back);
     E('b1').onclick = () => go(() => sosRun(sosNew(null), back));
+    if (E('b3'))
+      E('b3').onclick = () => {
+        s.aide = 0;
+        save();
+        go(() => sosRun(sosNew(F.fam), back));
+      };
   };
 
   E('quit').onclick = () => {
@@ -1424,6 +1579,6 @@ function sosRun(st, back) {
   E('sdg').onclick = trouve;
   document
     .querySelectorAll('.sos-n button')
-    .forEach(b => (b.onclick = () => ((tab = b.dataset.t), ferme(), dessine())));
+    .forEach(b => (b.onclick = () => ((tab = b.dataset.t), (sens = ''), ferme(), dessine())));
   dessine();
 }
