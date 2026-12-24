@@ -1,0 +1,244 @@
+/* ---------- Labo multimètre ---------- */
+.mm-hero {
+  background: linear-gradient(150deg, #b87400, #5d2a12 85%);
+}
+.mm-ico {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 92px;
+  border-radius: 17px;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.mm-ico svg {
+  width: 50px;
+  height: 50px;
+}
+.mm .ec-t {
+  margin-bottom: 8px;
+}
+.mm .ec-t b {
+  font-size: 20px;
+  line-height: 1.12;
+}
+.mm-dit {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mm-sc {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+  border: 2px solid var(--line2);
+  border-radius: 20px;
+  background: light-dark(#fffdf5, #d9e0ee);
+}
+.mm-sc text {
+  font:
+    700 13px Nunito,
+    sans-serif;
+  fill: #14204a;
+}
+.mm-sc .g {
+  font-size: 17px;
+}
+.mm-sc .b {
+  font-weight: 800;
+  font-size: 15px;
+}
+.mm-sc text[fill='#fff'] {
+  fill: #fff;
+}
+.mm-sc .g.b {
+  font-size: 30px;
+}
+.mm-sc .pn {
+  paint-order: stroke;
+  stroke: #fffdf5;
+  stroke-width: 5px;
+}
+.mm-sc [role='button'] {
+  cursor: pointer;
+}
+.mm-sc .pt {
+  fill: #ffcf1a55;
+  stroke: #e69500;
+  stroke-width: 3;
+}
+.mm-msg {
+  margin: 9px 0 0;
+  padding: 10px 14px;
+  border-radius: 15px;
+  background: var(--kobg);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.mm-msg.aide {
+  background: light-dark(#fff3c4, #3a3214);
+}
+.mm-ind {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 5px 0 0 auto;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-weight: 700;
+}
+.mm-ind svg {
+  width: 20px;
+  height: 20px;
+}
+/* l'appareil */
+.mm-ap {
+  margin-top: 8px;
+  padding: 12px;
+  border: 6px solid #ffcf1a;
+  border-radius: 26px;
+  background: #2a2f42;
+  color: #fff;
+}
+.mm-lcd {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 62px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #c3dba9;
+  color: #17210c;
+}
+.mm-lcd b {
+  text-align: right;
+  font:
+    800 44px/1.1 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -1px;
+}
+.mm-lcd i {
+  min-width: 30px;
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 800;
+}
+.mm-lcd small {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.mm-lcd.bip {
+  background: #ffe27a;
+}
+.mm-bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(92px, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mm-cad {
+  width: 100%;
+  display: block;
+}
+.mm-cad [data-md] {
+  cursor: pointer;
+}
+.mm-cad [data-md] circle {
+  fill: #4a5270;
+}
+.mm-cad [data-md] circle.on {
+  fill: #ffcf1a;
+}
+.mm-cad text {
+  font:
+    800 15px Nunito,
+    sans-serif;
+  fill: #fff;
+}
+.mm-cad .on + text {
+  fill: #14204a;
+}
+.mm-bo {
+  display: grid;
+  gap: 7px;
+}
+.mm-bo button {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 10px 0 7px;
+  border: 0;
+  border-radius: 13px;
+  background: #4a5270;
+  color: #fff !important;
+  text-align: left;
+  font:
+    800 16px Nunito,
+    sans-serif;
+  opacity: 1;
+}
+.mm-bo i {
+  width: 28px;
+  height: 28px;
+  border: 5px solid #14182a;
+  border-radius: 50%;
+  background: #000;
+}
+.mm-bo .rouge i {
+  background: #ff3b30;
+  border-color: #a3151c;
+}
+.mm-bo .noir i {
+  background: #5d6880;
+  border-color: #14182a;
+}
+.mm-so {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  font-weight: 700;
+}
+.mm-so button {
+  min-height: 44px;
+  border: 3px solid transparent;
+  border-radius: 13px;
+  background: #4a5270;
+  color: #fff;
+  font:
+    800 15px Nunito,
+    sans-serif;
+}
+.mm-so .r {
+  background: #d8232f;
+}
+.mm-so .n {
+  background: #10131d;
+}
+.mm-so [aria-pressed='true'] {
+  border-color: #ffcf1a;
+}
+.mm-ap > .btn {
+  width: 100%;
+  margin: 10px 0 0;
+}
+#mqf .rn-go,
+#mqf .btn {
+  width: 100%;
+  margin: 10px 0 0;
+}
+#mqf .fb {
+  margin-top: 12px;
+}

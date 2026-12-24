@@ -77,6 +77,15 @@ const TOOLS = {
     k: 'va-et-vient télérupteur simple allumage montage platine',
     run: () => go(wireList)
   },
+  't-pf': {
+    t: 'prat',
+    g: 'Câbler',
+    i: 'schema',
+    n: 'Les fils dans les gaines',
+    d: () => `${PF_N.length} plans : combien de fils, lesquels, et quelle gaine`,
+    k: 'plan architectural conducteurs gaine icta nombre fils boîte dérivation navette retour',
+    run: () => go(() => pfHome(home))
+  },
   't-tab': {
     t: 'prat',
     g: 'Câbler',
@@ -134,6 +143,15 @@ const TOOLS = {
     },
     k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
     run: () => go(() => ecoleHome(home))
+  },
+  't-mm': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'meter',
+    n: 'Labo multimètre',
+    d: () => `${MM_M.length} missions avec un appareil qui réagit comme un vrai`,
+    k: 'multimètre voltmètre ohmmètre ampèremètre continuité mesure pointe fusible',
+    run: () => go(() => mmHome(home))
   },
   't-sos': {
     t: 'prat',
@@ -472,13 +490,13 @@ const PRAT = {
   bases: ['t-bac', 't-calc'],
   puissance: ['t-calc', 't-devis'],
   alternatif: ['t-lab', 't-calc'],
-  mesures: ['t-sim', 't-lab'],
+  mesures: ['t-mm', 't-lab'],
   reseau: ['t-lab', 't-tab'],
   securite: ['t-cons', 't-lab'],
   protections: ['t-lab', 't-tab'],
-  cables: ['t-gest', 't-2k'],
+  cables: ['t-pf', 't-gest', 't-2k'],
   eclairage: ['t-wire', 't-bac'],
-  schemas: ['t-sym', 't-wire'],
+  schemas: ['t-pf', 't-wire'],
   logement: ['t-norme', 't-tab'],
   pieces: ['t-norme', 't-tab'],
   tableau: ['t-tab', 't-lab'],

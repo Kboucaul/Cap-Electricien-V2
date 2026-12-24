@@ -1,0 +1,139 @@
+/* ---------- Les fils dans les gaines ---------- */
+.pf-hero {
+  background: linear-gradient(150deg, #2f7d46, #0f3325 85%);
+}
+.pf-sc {
+  background: #fffdf5;
+}
+.mm-sc.pf-sc text {
+  font-size: 13.5px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #fffdf5;
+  stroke-width: 5px;
+}
+.pf-sc .ga {
+  fill: none;
+  stroke: #cfd7e7;
+  stroke-width: 28;
+  stroke-linecap: round;
+}
+.pf-sc .ga.on {
+  stroke: #ffdf66;
+  stroke-width: 32;
+}
+.pf-sc .ga.ok {
+  stroke: #bfe8cd;
+}
+.pf-sc .ga.ko {
+  stroke: #f8c4bd;
+}
+.pf-sc .ga.ok.on {
+  stroke: #8fd6a8;
+}
+.pf-t {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 10px;
+  text-align: center;
+}
+.pf-t button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--line);
+  color: var(--ink);
+}
+.pf-t .r svg {
+  transform: rotate(180deg);
+}
+.pf-t small {
+  display: block;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.pf-t b {
+  font-size: 19px;
+  line-height: 1.15;
+}
+.pf-f {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.pf-f button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 6px 12px 6px 10px;
+  border: 3px solid var(--line2);
+  border-radius: 17px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.12;
+}
+.pf-f i {
+  width: 34px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--q);
+}
+.pf-f [aria-pressed='true'] {
+  border-color: #0f6ea8;
+  background: light-dark(#dcefff, #17384f);
+}
+.pf-f button:disabled {
+  opacity: 0.5;
+}
+.pf-f [aria-pressed='true']:disabled {
+  opacity: 1;
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.pf-ok {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.pf-ok svg {
+  width: 25px;
+  height: 25px;
+  color: var(--ok);
+}
+.mm .rn-go,
+.mm #re {
+  width: 100%;
+  margin: 13px 0 0;
+}
+.pf-r {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.pf-r th,
+.pf-r td {
+  padding: 8px 6px;
+  border-bottom: 1.5px solid var(--line);
+  text-align: left;
+}
+.pf-r td + td,
+.pf-r th + th {
+  width: 50px;
+  text-align: right;
+  font-weight: 800;
+}

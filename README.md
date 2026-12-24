@@ -98,6 +98,8 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 - `35f_sos.js` : SOS Dépannage, l'enquête libre. Même logement simulé que `23_sim.js` (`newSim`, `simEval`, `simActs`) ; questions au client dans `SOS_Q`. État : `S.sos` (`aide` : 1 avec le chef, 0 seul).
 - `35g_sos_chef.js` : le chef. `chefNote()` retient ce qu'une action apprend, `chefPas()` donne la prochaine étape à partir de ce qu'on sait, sans jamais lire la panne. `35h_sos_client.js` : client dessiné, sujets de questions en tuiles (`SOS_TH`, `DX_TH`, `quGrille`).
 - `39e_ecole_depannage.js` : l'École du dépannage, 8 leçons (`ECOLE`) avec exercices fabriqués à chaque fois. État : `S.ecole`.
+- `39m_multimetre.js` : labo multimètre, 12 missions. L'affichage est calculé (`mmPot`, `mmLit`) sur un petit circuit, erreurs de manipulation comprises. État : `S.mm`.
+- `39p_plan_fils.js` : les fils dans les gaines, 10 plans. Les bonnes réponses sont calculées par `pfBon` à partir des points reliés. État : `S.pf`.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
 - `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.
 - `46a_survolte_monde.js` : personnages, obstacles, caméra de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` et `46f_survolte_boss2.js` : les 21 boss, trois par étape de `STAGES` (`th`) ; `46e_survolte_tenues.js` : le vestiaire (`RUN_TEN`) ; `45b_jeux_explication.js` : la carte d’explication après une réponse (`S.jxEx`) et les gestes du doigt (`gesteJeu`) ; `46d_survolte_mondes.js` : les sept mondes (`RUN_MONDES`), dessinés par la carte graphique ; on en change après chaque boss. Réglages : `RUN_MODES`. État : `S.run`.
