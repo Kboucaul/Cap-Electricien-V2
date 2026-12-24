@@ -95,7 +95,7 @@ const filmFmt = {
 /** Lecture d'une mesure sur le circuit simulé. */
 function filmLit(sim, B, t, a, b) {
   if (t === 'V' || t === 'VAT') return filmFmt.V(sim.V(a, b));
-  if (t === 'R') return filmFmt.R(sim.ohm(a, b));
+  if (t === 'R' || t === 'C') return filmFmt.R(sim.ohm(a, b));
   if (t === 'A') return filmFmt.A(bacWireI(sim, B, filmFil(B, a)));
   return '';
 }

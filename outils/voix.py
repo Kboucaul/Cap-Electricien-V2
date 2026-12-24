@@ -8,16 +8,18 @@
     node outils/voix_textes.js > textes.json && python3 outils/voix.py textes.json && python3 build.py
 
 Les fichiers déjà présents sont gardés, ceux dont le texte n'existe plus sont supprimés.
-Le narrateur dit les cours et les réponses, une voix de femme pose les questions du jury.
+Le narrateur dit les cours et les réponses, une voix de femme pose les questions du jury,
+les clients des interventions filmées ont chacun la leur.
 """
 import difflib, json, os, re, subprocess, sys, unicodedata
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get('SORTIE') or os.path.join(ROOT, 'audio')
-VOIX = {'cours': 5, 'jury': 0}
+# voix 0 à 4 : femmes, 5 à 9 : hommes
+VOIX = {'cours': 5, 'jury': 0, 'c2': 2, 'c3': 3, 'c4': 4, 'c7': 7, 'c8': 8, 'c9': 9}
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', "a|bé|cé|dé|e|effe|gé|hache|i|ji|ka|elle|emme|enne|o|pé|cu|erre|esse|té|u|vé|double vé|ixe|i grec|zède".split('|')))
-MOTS = {'COP': 'cope', 'LED': 'lède', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
+MOTS = {'VAT': 'V A T', 'VMC': 'V M C', 'PAF': 'paf', 'AUTO': 'auto', 'TV': 'T V', 'IP': 'I P', 'COP': 'cope', 'LED': 'lède', 'CAP': 'cap', 'SMS': 'S M S', 'IRVE': 'I R V E', 'DCL': 'dé-cé-elle', 'PER': 'père', 'BR': 'B R', 'BS': 'B S', 'AC': 'A C', 'OL': 'O L', 'PLS': 'P L S', 'DC': 'D C'}
 UNITES = (('kVA', 'kilovoltampère'), ('kWh', 'kilowattheure'), ('Wh', 'wattheure'), ('kW', 'kilowatt'), ('kWc', 'kilowatt-crête'), ('kA', 'kiloampère'), ('kV', 'kilovolt'), ('kN', 'kilonewton'), ('mA', 'milliampère'), ('ms', 'milliseconde'), ('mm²', 'millimètre carré'), ('m²', 'mètre carré'), ('cm²', 'centimètre carré'), ('m³', 'mètre cube'), ('cm', 'centimètre'), ('mm', 'millimètre'), ('km', 'kilomètre'), ('MΩ', 'mégohm'), ('kΩ', 'kiloohm'), ('Ω', 'ohm'), ('Hz', 'hertz'), ('lm', 'lumen'), ('dB', 'décibel'), ('kg', 'kilo'), ('A', 'ampère'), ('V', 'volt'), ('W', 'watt'), ('m', 'mètre'), ('s', 'seconde'), ('h', 'heure'))
 
 

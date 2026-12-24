@@ -104928,7 +104928,7 @@ const filmFmt = {
 /** Lecture d'une mesure sur le circuit simulé. */
 function filmLit(sim, B, t, a, b) {
   if (t === 'V' || t === 'VAT') return filmFmt.V(sim.V(a, b));
-  if (t === 'R') return filmFmt.R(sim.ohm(a, b));
+  if (t === 'R' || t === 'C') return filmFmt.R(sim.ohm(a, b));
   if (t === 'A') return filmFmt.A(bacWireI(sim, B, filmFil(B, a)));
   return '';
 }
@@ -106182,13 +106182,14 @@ const FILM_GP = {
       b = `${flR(168, 74, 24, 14, 3, 'url(#gMe)', 'stroke="#6b7384"')}${flP(`M173 88h14v${fin - 100}l-7 14l-7 -14z`, 'url(#gMe)', 'stroke="#6b7384" stroke-width="1.5"')}${Array.from({ length: 10 }, (_, i) => flL(`M171 ${98 + i * 14}l18 6`, '#6b7384', 2)).join('')}${flEcl(180, a.t === 'vis' ? 222 : 208, 34)}`;
     } else if (a.t === 'ronge')
       b = `${flEcl(196, 206, 26)}<g transform="translate(268,164)">${flP('M-34 10q0 -26 34 -26q28 0 32 26z', '#7d7468', 'stroke="#4b443b" stroke-width="2"')}${flC(-28, -2, 9, '#a89d8d', 'stroke="#4b443b" stroke-width="1.5"')}${flC(-30, 6, 2.4, '#14204a')}${flP('M32 8q28 6 34 -14', 'none', 'stroke="#c99a90" stroke-width="4" stroke-linecap="round"')}</g>`;
+    else if (a.t === 'use') b = flEcl(196, 206, 26);
     else if (a.t === 'chaud') b = `${flSuie(180, 214, 62)}${flFume(166, 176)}`;
     return {
       pts: { L: [66, 196], N: [66, 220], T: [66, 244] },
       fond: `${flR(0, 0, 360, 400, 0, '#e4d6bf')}${flR(0, 92, 360, 262, 0, '#c9b594')}${Array.from({ length: 40 }, (_, i) => flC((i * 83) % 360, 98 + ((i * 47) % 250), 2 + (i % 3), '#b39f7d')).join('')}${flR(0, 88, 360, 6, 0, '#fff', 'opacity=".7"')}`,
       h: `${flR(-10, 172, 380, 96, 44, '#4a5262', 'opacity=".9"')}${Array.from({ length: 25 }, (_, i) => flL(`M${i * 16} 174v92`, '#5f6879', 3)).join('')}${flR(-10, 184, 380, 74, 34, '#2b3140')}${C.map(
         (c, i) => {
-          if (a.t === 'ronge' && i < 2)
+          if (/ronge|use/.test(a.t) && i < 2)
             return `${flFil(`M-10 ${y[i]}H150`, c, 14)}${flFil(`M250 ${y[i]}H370`, c, 14)}${flL(`M150 ${y[i]}q50 ${i ? -10 : 12} 100 0`, '#d98849', 6)}`;
           return flFil(`M-10 ${y[i]}H370`, c, 14);
         }
@@ -106199,11 +106200,12 @@ const FILM_GP = {
   },
   /** Boîte de dérivation ouverte. eau, sorti (fil échappé), chauffe */
   boite(a) {
-    const W = (x, y, c, n = 3) =>
-      `<g transform="translate(${x},${y})">${flR(-26, -16, 52, 34, 5, '#e9eff7', 'fill-opacity=".9" stroke="#8fa0b8" stroke-width="1.5"')}${[-16, 0, 16].map(q => flR(q - 6, -12, 12, 16, 2, 'url(#gWa)')).join('')}</g>`;
+    const CL = FLC[a.c || 'L'],
+      W = (x, y, c, n = 3) =>
+        `<g transform="translate(${x},${y})">${flR(-26, -16, 52, 34, 5, '#e9eff7', 'fill-opacity=".9" stroke="#8fa0b8" stroke-width="1.5"')}${[-16, 0, 16].map(q => flR(q - 6, -12, 12, 16, 2, 'url(#gWa)')).join('')}</g>`;
     return {
       pts: { L: [118, 132], N: [186, 200], T: [250, 146] },
-      h: `${flC(184, 188, 134, '#0a1230', 'opacity=".18"')}${flC(180, 180, 132, '#e6e9ef', 'stroke="#aab2c2" stroke-width="4"')}${flC(180, 180, 114, '#cfd5df')}${flFil('M10 120H70Q104 120 104 146', FLC.L, 11)}${a.sorti ? `${flFil('M350 96H290Q220 96 206 116', FLC.L, 11)}${flL('M206 116l-14 10', '#d98849', 6)}` : flFil('M350 96H240Q134 96 134 146', FLC.L, 11)}${flFil('M10 196H140Q170 196 170 214', FLC.N, 11)}${flFil('M350 190H230Q202 190 202 214', FLC.N, 11)}${flFil('M10 280H190Q238 280 238 170', 'T', 11)}${flFil('M350 262H300Q264 262 264 170', 'T', 11)}${W(118, 146)}${W(186, 214)}${W(250, 160)}${a.sorti ? `<circle cx="196" cy="124" r="26" fill="none" class="flm-ko"/>` : ''}${
+      h: `${flC(184, 188, 134, '#0a1230', 'opacity=".18"')}${flC(180, 180, 132, '#e6e9ef', 'stroke="#aab2c2" stroke-width="4"')}${flC(180, 180, 114, '#cfd5df')}${flFil('M10 120H70Q104 120 104 146', CL, 11)}${a.sorti ? `${flFil('M350 96H290Q220 96 206 116', CL, 11)}${flL('M206 116l-14 10', '#d98849', 6)}` : flFil('M350 96H240Q134 96 134 146', CL, 11)}${flFil('M10 196H140Q170 196 170 214', FLC.N, 11)}${flFil('M350 190H230Q202 190 202 214', FLC.N, 11)}${flFil('M10 280H190Q238 280 238 170', 'T', 11)}${flFil('M350 262H300Q264 262 264 170', 'T', 11)}${W(118, 146)}${W(186, 214)}${W(250, 160)}${a.sorti ? `<circle cx="196" cy="124" r="26" fill="none" class="flm-ko"/>` : ''}${
         a.eau
           ? `${flP('M70 236q50 -14 110 0t112 -2q-22 60 -110 62q-86 -2 -112 -60z', '#6fbdf0', 'opacity=".55"')}<g class="flm-gou">${[
               [96, 98],
@@ -108854,6 +108856,4131 @@ film(({ arr, cli, el, gp, hyp, ess, cr, tab }) => ({
     'Pas de chauffage sur multiprise, pas de multiprises en chaîne.'
   ],
   ret: 'Une multiprise n’ajoute pas de puissance, elle la partage. Le maximum est écrit dessous, et il compte pour tous les appareils ensemble.'
+}));
+
+// ─── src/45-animations/59s_film_lum.js ───
+/** Interventions filmées : éclairage (voir 59m_film_moteur.js) */
+const FL_TBL = [
+  ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+  ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+];
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_ampoule',
+  g: 'lum',
+  n: 1,
+  sim: 'lampe',
+  t: 'Le salon reste noir',
+  s: 'La panne la plus simple, prouvée quand même',
+  cl: 'Mme Leroy',
+  h: 'Lundi, 17 h 30',
+  tb: FL_TBL,
+  m: {
+    cir: 'sa',
+    on: ['Q', 'S'],
+    dev: { E: 'burnt' },
+    lab: { Q: 'C16 éclairage', S: 'Interrupteur', E: 'Salon' }
+  },
+  hy: ['L’ampoule est morte', 'L’interrupteur ne ferme plus', 'Un fil est coupé'],
+  p: [
+    0,
+    arr('Lundi, 17 h 30. La nuit tombe, et le plafonnier de madame Leroy ne s’allume plus.'),
+    cli('J’ai appuyé vingt fois. Les autres pièces marchent.', 0, { b: ['noir', 'Une seule pièce'] }),
+    el('Vous avez essayé une autre ampoule ?', { b: ['lampe', 'Autre ampoule ?'] }),
+    cli('Je n’arrive pas à l’atteindre.', 0, { b: ['non', 'Trop haut'] }),
+    1,
+    tab(
+      'Le disjoncteur éclairage est levé, les autres pièces l’ont confirmé. Le tableau est *hors de cause*.',
+      [],
+      { sur: 'ec' }
+    ),
+    hyp(
+      'Une seule lampe éteinte : il reste trois suspects, et je commence par *le plus facile à essayer*.',
+      '...'
+    ),
+    3,
+    gp(
+      'Courant coupé, ampoule dévissée. À l’ohmmètre, entre le culot et le plot central : *infini*. Le filament est coupé.',
+      'ampoule',
+      {
+        a: {},
+        me: {
+          t: 'R',
+          a: 'a',
+          b: 'b',
+          v: 'OL',
+          n: 'Entre le plot et le culot',
+          at: 'des centaines d’Ω',
+          ok: false
+        }
+      }
+    ),
+    ban(
+      'Je vérifie que rien d’autre ne se cache : interrupteur fermé, la douille reçoit bien *la tension du réseau*.',
+      '',
+      {
+        me: { t: 'V', a: 'E.L', b: 'E.N', n: 'À la douille', at: '230 V', ok: true }
+      }
+    ),
+    hyp(
+      'L’interrupteur ferme, les fils arrivent. C’était l’ampoule, et *je le sais*, je ne l’ai pas supposé.',
+      'oxx'
+    ),
+    4,
+    gp(
+      'Une LED de même culot. Je lis la puissance maximale gravée sur le luminaire avant de choisir.',
+      'led',
+      { a: { k: 0.9, jour: 1, lab: 'même culot, puissance respectée' } }
+    ),
+    5,
+    ban('Remise en service. La lampe s’allume, dans les deux sens.', '', { acts: ['fix', 'S', 'S'] }),
+    ess('Dix minutes en tout. Et une cliente rassurée.', 3),
+    cr('Je note le type d’ampoule : la prochaine fois, elle saura quoi acheter.')
+  ],
+  es: [['Tension à la douille', '228 V'], ['Allumage et extinction'], ['Luminaire bien refixé']],
+  cr: [
+    'Plafonnier du salon éteint, le reste marche.',
+    'Ampoule hors service.',
+    'Ampoule LED posée, tension contrôlée.',
+    'Couper le disjoncteur avant de changer une ampoule.'
+  ],
+  ret: 'Une seule lampe éteinte : essaie une ampoule qui marche avant d’ouvrir quoi que ce soit. Puis mesure, pour être sûr qu’il n’y a rien d’autre.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_inter',
+  g: 'lum',
+  n: 1,
+  sim: 'inter',
+  t: 'Clic, et rien',
+  s: 'Un interrupteur mort, trouvé à la tension puis à l’ohmmètre',
+  cl: 'M. Fontaine',
+  h: 'Mardi, 9 h',
+  tb: FL_TBL,
+  m: {
+    cir: 'sa',
+    on: ['Q', 'S'],
+    dev: { S: 'hs' },
+    lab: { Q: 'C16 éclairage', S: 'Interrupteur', E: 'Chambre' }
+  },
+  hy: ['L’ampoule', 'L’interrupteur', 'Le retour de lampe est coupé'],
+  p: [
+    0,
+    arr('Mardi, 9 h. Dans la chambre de monsieur Fontaine, l’interrupteur est devenu tout mou.'),
+    cli('Avant, ça faisait *clic*. Maintenant ça fait… rien. J’ai déjà changé l’ampoule.', 0, {
+      b: ['son', 'Plus de clic']
+    }),
+    1,
+    hyp('Ampoule neuve : je la barre. Je remonte le chemin de la phase.', 'x..'),
+    3,
+    ban('Interrupteur sur marche, je mesure à la lampe : *zéro*. La phase n’arrive pas jusque-là.', '', {
+      me: { t: 'V', a: 'E.L', b: 'E.N', n: 'À la lampe', at: '230 V', ok: false }
+    }),
+    ban('À l’entrée de l’interrupteur : la tension *est là*.', '', {
+      me: { t: 'V', a: 'S.L', b: 'Q.N', n: 'Entrée de l’interrupteur', at: '230 V', ok: true }
+    }),
+    ban('À sa sortie, toujours sur marche : *zéro*. Elle entre et ne ressort pas.', '', {
+      me: { t: 'V', a: 'S.1', b: 'Q.N', n: 'Sortie de l’interrupteur', at: '230 V', ok: false }
+    }),
+    2,
+    ...sec('C16 éclairage', 1),
+    3,
+    gp(
+      'Interrupteur débranché, sur marche : *infini* entre ses deux bornes. Fermé, il devrait lire presque zéro.',
+      'inter',
+      {
+        a: { casse: 1 },
+        me: { t: 'C', a: 'L', b: '1', v: 'OL', n: 'Interrupteur sur marche', at: 'presque 0 Ω', ok: false }
+      }
+    ),
+    hyp(
+      'La petite lame à l’intérieur est cassée. C’est mécanique, ça arrive après trente ans de clics.',
+      'xox'
+    ),
+    4,
+    gp(
+      'Mécanisme neuf. *La phase sur L*, le retour de lampe sur l’autre borne. Et je tire sur chaque fil.',
+      'inter',
+      { a: {} }
+    ),
+    5,
+    ban('Sous tension : la lampe répond au premier clic.', '', { acts: ['fix', 'S', 'S'] }),
+    ess('Dernier tour.', 3),
+    cr('Je propose de contrôler les autres interrupteurs du même âge.')
+  ],
+  es: [['Allumage et extinction'], ['Phase bien coupée, lampe éteinte', '0 V'], ['Plaque droite, sans jeu']],
+  cr: [
+    'Interrupteur sans clic, lampe éteinte.',
+    'Contact de l’interrupteur cassé.',
+    'Mécanisme remplacé.',
+    'Même âge partout : les autres suivront.'
+  ],
+  ret: 'La tension entre et ne sort pas : l’appareil entre les deux points de mesure est coupé. Cette idée marche pour un interrupteur, un contacteur, un fusible.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_bleucoupe',
+  g: 'lum',
+  n: 3,
+  t: 'Éteint, mais pas mort',
+  s: 'L’interrupteur qui coupe le neutre',
+  cl: 'M. Lemoine',
+  h: 'Jeudi, 10 h',
+  tb: FL_TBL,
+  m: {
+    cir: 'sa',
+    on: ['x:Q.L~S.L', 'x:S.1~E.L', 'x:E.N~Q.N', 'n:Q.L~E.L:L', 'n:E.N~S.1:N', 'n:S.L~Q.N:N', 'Q'],
+    lab: { Q: 'C16 éclairage', S: 'Interrupteur', E: 'Cave' }
+  },
+  hy: ['La lampe est défectueuse', 'La douille est cassée', 'L’interrupteur coupe le neutre'],
+  p: [
+    0,
+    arr('Jeudi, 10 h. Monsieur Lemoine a pris une décharge en changeant une ampoule *éteinte*.'),
+    cli('L’interrupteur était sur arrêt, j’en suis sûr ! Et j’ai pris le jus quand même.', 0, {
+      b: ['picote', 'Sur arrêt !']
+    }),
+    el('Je vous crois. Et ça me fait déjà penser à quelque chose.', { b: ['oui', 'Je vous crois'] }),
+    3,
+    ban(
+      'Interrupteur sur arrêt, lampe éteinte. Phase et neutre à la douille : *zéro*. Tout a l’air sûr.',
+      '',
+      { me: { t: 'V', a: 'E.L', b: 'E.N', n: 'Phase et neutre, lampe éteinte', at: 'presque 0 V', ok: true } }
+    ),
+    ban(
+      'Mais entre la phase et *la terre* : 230 volts. La douille est restée sous tension, lampe éteinte.',
+      '',
+      { me: { t: 'V', a: 'E.L', b: 'E.PE', n: 'Phase et terre, lampe éteinte', at: '0 V', ok: false } }
+    ),
+    1,
+    hyp('La phase arrive toujours à la lampe. Donc l’interrupteur coupe *autre chose*.', 'xx.'),
+    2,
+    ...sec('C16 éclairage', 2),
+    1,
+    gp(
+      'J’ouvre l’interrupteur : *deux fils bleus*. Il coupe le neutre. La lampe s’éteint, mais la phase reste au bout des doigts.',
+      'inter',
+      { a: { bleu: 1 } }
+    ),
+    hyp('Ça marchait depuis vingt ans. Une lampe qui obéit ne prouve pas un câblage correct.', 'xxo'),
+    4,
+    gp(
+      'Je refais la connexion : la *phase* passe par l’interrupteur, le neutre va *directement* à la lampe. Et le retour de lampe aura une vraie couleur, l’orange.',
+      'inter',
+      { a: {} }
+    ),
+    5,
+    ban(
+      'Interrupteur sur arrêt, phase et terre à la douille : *2 volts*, autant dire rien. Cette fois, éteint veut dire hors tension.',
+      '',
+      {
+        acts: ['x:Q.L~E.L', 'x:E.N~S.1', 'x:S.L~Q.N', 'n:Q.L~S.L:L', 'n:S.1~E.L:R', 'n:E.N~Q.N:N'],
+        me: { t: 'V', a: 'E.L', b: 'E.PE', n: 'Phase et terre, lampe éteinte', at: 'presque 0 V', ok: true }
+      }
+    ),
+    ess('Je vérifie tous les interrupteurs de la maison : l’erreur vient rarement seule.', 3),
+    cr('Et je rappelle la règle : pour changer une ampoule, on coupe *au tableau*.')
+  ],
+  es: [
+    ['Lampe éteinte, phase et terre', '2 V'],
+    ['Autres points lumineux contrôlés'],
+    ['Culot relié au neutre']
+  ],
+  cr: [
+    'Décharge en changeant une ampoule, interrupteur sur arrêt.',
+    'Interrupteur câblé sur le neutre.',
+    'Phase remise sur l’interrupteur.',
+    'Couper au tableau avant de changer une ampoule.'
+  ],
+  ret: 'L’interrupteur coupe toujours la phase. Pour le vérifier : lampe éteinte, mesure entre la phase de la douille et la terre. Il faut zéro.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_vv',
+  g: 'lum',
+  n: 2,
+  sim: 'vvnav',
+  t: 'Le va-et-vient à moitié',
+  s: 'Une navette prise pour le commun',
+  cl: 'Mme Bonnet',
+  h: 'Samedi, 9 h 30',
+  tb: FL_TBL,
+  m: {
+    cir: 'vv',
+    on: ['x:Q.L~S1.C', 'x:S1.1~S2.1', 'n:Q.L~S1.1:L', 'n:S1.C~S2.1:R', 'Q'],
+    lab: { Q: 'C16 éclairage', S1: 'Bas', S2: 'Haut', E: 'Escalier' }
+  },
+  hy: ['L’ampoule', 'Un des deux boutons est cassé', 'Deux fils inversés sur un bouton'],
+  p: [
+    0,
+    arr('Samedi, 9 h 30. Madame Bonnet a repeint son escalier, et remonté les boutons elle-même.'),
+    cli(
+      'Avant, j’allumais d’en bas et j’éteignais d’en haut. Maintenant, il faut que *l’autre* soit dans le bon sens.',
+      0,
+      { b: ['lampe', 'Une fois sur deux'] }
+    ),
+    el('Vous avez débranché les fils pour peindre ?', { b: ['quest', 'Fils débranchés ?'] }),
+    cli('Oui… et je les ai remis comme je pouvais.', 1, { b: ['outil', 'Au hasard'] }),
+    1,
+    ban(
+      'Je fais les quatre essais : haut, bas, haut, bas. La lampe ne s’allume que dans *un seul* cas sur quatre. Il en faut deux.',
+      '',
+      { acts: ['S1', 'S2', 'S1', 'S2'] }
+    ),
+    hyp('Ça marche dans une position : l’ampoule et les fils sont bons. C’est l’ordre qui ne va pas.', 'x..'),
+    2,
+    ...sec('C16 éclairage', 0),
+    1,
+    gp(
+      'Derrière le bouton du bas, la phase est sur une *navette* au lieu du *commun*. Le commun, c’est la borne marquée L ou d’une vis d’une autre couleur.',
+      'bornier',
+      {
+        a: {
+          t: 'Va-et-vient du bas',
+          f: [
+            ['1', 'L', 'lache'],
+            ['2', 'R'],
+            ['L', 'R', 'lache']
+          ]
+        }
+      }
+    ),
+    3,
+    gp(
+      'Dans le doute, je cherche le commun à l’ohmmètre : c’est la borne qui touche *l’une ou l’autre* des deux autres, selon la position. Elle bipe ici.',
+      'bornier',
+      {
+        a: {
+          t: 'Va-et-vient débranché',
+          f: [
+            ['1', 'R'],
+            ['2', 'R'],
+            ['L', 'L']
+          ]
+        },
+        me: { t: 'C', a: 'L', b: '1', v: '0,1', n: 'Commun vers borne 1', at: 'presque 0 Ω', ok: true }
+      }
+    ),
+    hyp('Deux fils inversés, rien de cassé. Je n’ai pas besoin de vendre un bouton neuf.', 'xxo'),
+    4,
+    gp(
+      'En bas : la *phase* au commun, les deux navettes sur 1 et 2. En haut : les navettes, et le *retour de lampe* au commun.',
+      'bornier',
+      {
+        a: {
+          t: 'Va-et-vient du bas',
+          f: [
+            ['1', 'R'],
+            ['2', 'R'],
+            ['L', 'L']
+          ]
+        }
+      }
+    ),
+    5,
+    ban('Je refais les quatre essais. Chaque bouton change l’état de la lampe, *à chaque fois*.', '', {
+      acts: ['x:Q.L~S1.1', 'x:S1.C~S2.1', 'n:Q.L~S1.C:L', 'n:S1.1~S2.1:R', 'S1', 'S2', 'S1', 'S2']
+    }),
+    ess('Quatre positions, quatre essais. Jamais moins.', 3),
+    cr('Je lui conseille la photo, avant de débrancher : ça coûte zéro.')
+  ],
+  es: [['Quatre combinaisons essayées'], ['Phase bien coupée'], ['Plaques refixées']],
+  cr: [
+    'Va-et-vient qui ne marche que dans une position.',
+    'Phase et navette inversées au bouton du bas.',
+    'Commun et navettes remis à leur place.',
+    'Une photo avant de débrancher des fils.'
+  ],
+  ret: 'Un va-et-vient a un commun et deux navettes. Phase au commun du premier, lampe au commun du second. On teste toujours les quatre combinaisons.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_teleru',
+  g: 'lum',
+  n: 2,
+  sim: 'tlbob',
+  t: 'Le couloir ne claque plus',
+  s: 'La bobine d’un télérupteur, tension puis résistance',
+  cl: 'M. Gauthier',
+  h: 'Vendredi, 14 h',
+  lieu: 'immeuble',
+  tb: [
+    ['ID1:AC', 'ec:16:Couloir', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: {
+    cir: 'tl',
+    on: ['Q'],
+    dev: { K: 'coil' },
+    lab: { Q: 'C16 couloir', B1: 'Poussoir entrée', B2: 'Poussoir fond', K: 'Télérupteur', E: 'Couloir' }
+  },
+  hy: ['Les deux poussoirs', 'La bobine du télérupteur', 'Le contact du télérupteur'],
+  p: [
+    0,
+    arr('Vendredi, 14 h. Un long couloir, deux poussoirs, et plus de lumière.'),
+    cli('Avant, au tableau, ça faisait *clac* à chaque appui. Plus rien.', 0, { b: ['son', 'Plus de clac'] }),
+    el('Ce silence, c’est une information. La commande n’arrive pas, ou le télérupteur n’écoute plus.', {
+      b: ['son', 'Pas de clac']
+    }),
+    1,
+    ban('J’appuie sur l’un puis sur l’autre. Pas un bruit.', '', { acts: ['+B1', '-B1', '+B2', '-B2'] }),
+    hyp('Deux poussoirs qui lâchent le même jour ? Peu probable.', '...'),
+    3,
+    ban(
+      'Un aide maintient le poussoir appuyé. Aux bornes de la bobine, A1 et A2 : *la tension arrive*. Les poussoirs font leur travail.',
+      'K',
+      {
+        acts: ['+B1'],
+        me: { t: 'V', a: 'K.A1', b: 'K.A2', n: 'Bobine, poussoir appuyé', at: '230 V', ok: true }
+      }
+    ),
+    hyp('Alimentée et muette : la bobine est coupée. Un dernier contrôle, hors tension.', 'x..'),
+    2,
+    ...sec('C16 couloir', 1),
+    3,
+    ban(
+      'Fils de la bobine débranchés, je mesure sa résistance : *infini*. Une bonne bobine donne quelques milliers d’ohms.',
+      'K',
+      {
+        acts: ['-B1', 'Q'],
+        sans: 1,
+        me: { t: 'R', a: 'K.A1', b: 'K.A2', n: 'Résistance de la bobine', at: 'quelques kΩ', ok: false }
+      }
+    ),
+    hyp('Fil de bobine coupé. Le télérupteur se remplace, il ne se répare pas.', 'xox'),
+    4,
+    ban('Télérupteur neuf, *même tension de bobine* : 230 volts. Je recâble borne pour borne.', 'K', {
+      acts: ['fix'],
+      sans: 1,
+      me: { t: 'R', a: 'K.A1', b: 'K.A2', n: 'Bobine neuve', at: 'quelques kΩ', ok: true }
+    }),
+    5,
+    ban('Un appui, allumé. Un appui à l’autre bout, éteint. Et le *clac* est revenu.', '', {
+      acts: ['Q', '+B1', '-B1', '+B2', '-B2']
+    }),
+    ess('Je fais les deux poussoirs, plusieurs fois.', 3),
+    cr('Je note la référence du nouveau.')
+  ],
+  es: [['Chaque poussoir allume et éteint'], ['Pas d’échauffement'], ['Repérage au tableau à jour']],
+  cr: [
+    'Couloir sans lumière, télérupteur silencieux.',
+    'Bobine coupée : 230 V présents, résistance infinie.',
+    'Télérupteur remplacé.',
+    'Rien à prévoir.'
+  ],
+  ret: 'Une bobine alimentée qui ne colle pas : mesure sa résistance hors tension. Infini, elle est coupée. C’est vrai pour un télérupteur comme pour un contacteur.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_poussoir',
+  g: 'lum',
+  n: 2,
+  sim: 'tlbp',
+  t: 'Le télérupteur brûlant',
+  s: 'Un poussoir resté coincé',
+  cl: 'Mme Mercier',
+  h: 'Mercredi, 16 h',
+  tb: [
+    ['ID1:AC', 'ec:16:Couloir', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: {
+    cir: 'tl3',
+    on: ['Q', '+B2'],
+    lab: { Q: 'C16 couloir', B1: 'Entrée', B2: 'Milieu', B3: 'Fond', K: 'Télérupteur' }
+  },
+  hy: ['Le télérupteur est usé', 'Un poussoir reste fermé', 'Trop de lampes'],
+  p: [
+    0,
+    arr('Mercredi, 16 h. Trois poussoirs, un couloir allumé en permanence.'),
+    cli('La lumière ne s’éteint plus, et ça *bourdonne* dans le tableau.', 0, { b: ['son', 'Ça bourdonne'] }),
+    1,
+    tab(
+      'Au tableau, le télérupteur est chaud à la main. Une bobine de télérupteur n’est faite que pour *de courtes impulsions*.',
+      [],
+      { sur: 'ec' }
+    ),
+    hyp('Quelque chose la maintient sous tension en permanence.', '..x'),
+    3,
+    ban('Personne n’appuie, et pourtant : tension *permanente* sur la bobine.', 'K', {
+      me: { t: 'V', a: 'K.A1', b: 'K.A2', n: 'Bobine, personne n’appuie', at: '0 V', ok: false }
+    }),
+    2,
+    ...sec('C16 couloir', 2),
+    3,
+    ban(
+      'Ils sont trois en parallèle : un seul suffit. Je débranche et je teste *un par un*, sans appuyer. L’entrée : ouvert, il est bon.',
+      'B1 B2 B3',
+      {
+        acts: ['Q', 'x:B1.2~B2.2', 'x:B2.2~B3.2'],
+        sans: 1,
+        me: { t: 'C', a: 'B1.1', b: 'B1.2', v: 'OL', n: 'Poussoir entrée, relâché', at: 'OL', ok: true }
+      }
+    ),
+    ban(
+      'Celui du milieu : *0,2 ohm* sans que personne ne le touche. Il est resté collé, une couche de peinture bloque la touche.',
+      'B1 B2 B3',
+      {
+        sans: 1,
+        hl: 'B2',
+        me: { t: 'C', a: 'B2.1', b: 'B2.2', v: '0,2', n: 'Poussoir milieu, relâché', at: 'OL', ok: false }
+      }
+    ),
+    hyp('Voilà pourquoi la bobine chauffait : elle était appuyée jour et nuit.', 'xox'),
+    4,
+    ban(
+      'Poussoir neuf au milieu. Et je remplace *aussi le télérupteur* : sa bobine a cuit pendant des semaines, je ne lui fais plus confiance.',
+      'B1 B2 B3',
+      { acts: ['-B2', 'n:B1.2~B2.2:R', 'n:B2.2~B3.2:R'], sans: 1, hl: 'B2 K' }
+    ),
+    5,
+    ban('Remise en service : la bobine est au repos, *zéro volt*, et chaque poussoir répond.', 'K', {
+      acts: ['Q', '+B1', '-B1'],
+      me: { t: 'V', a: 'K.A1', b: 'K.A2', n: 'Bobine, personne n’appuie', at: '0 V', ok: true }
+    }),
+    ess('Trois poussoirs, allumage et extinction de chacun.', 3),
+    cr('Et la prochaine fois, on démonte les plaques avant de peindre.')
+  ],
+  es: [['Trois poussoirs essayés'], ['Bobine au repos', '0 V'], ['Télérupteur froid après 15 min']],
+  cr: [
+    'Couloir toujours allumé, télérupteur brûlant.',
+    'Poussoir bloqué fermé par la peinture.',
+    'Poussoir et télérupteur remplacés.',
+    'Démonter les plaques avant de peindre.'
+  ],
+  ret: 'Un télérupteur qui bourdonne ou qui chauffe : un poussoir est resté fermé. Ils sont en parallèle, on les teste un par un, débranchés.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_luit',
+  g: 'lum',
+  n: 2,
+  t: 'La LED qui luit la nuit',
+  s: 'Le voyant de l’interrupteur laisse passer un filet',
+  cl: 'M. Renard',
+  h: 'Mardi, 21 h',
+  dec: 'nuit',
+  tb: FL_TBL,
+  m: { cir: 'sav', on: ['Q'], lab: { Q: 'C16 éclairage', S: 'Interrupteur', H: 'Voyant', E: 'Chambre' } },
+  hy: [
+    'L’interrupteur ne coupe plus',
+    'Le voyant laisse passer un petit courant',
+    'Les ampoules sont mauvaises'
+  ],
+  p: [
+    0,
+    arr('Mardi, 21 h. Monsieur Renard dort mal depuis qu’il est passé aux LED.'),
+    cli('Lumière éteinte, elles *brillent encore* un peu. Avec les anciennes ampoules, jamais.', 0, {
+      b: ['lampe', 'Éteintes, elles luisent']
+    }),
+    1,
+    gp(
+      'Dans le noir, on le voit bien : une lueur faible. Et sur l’interrupteur, un petit voyant orange allumé.',
+      'led',
+      { a: { k: 0.16, lab: 'éteinte… ou presque' } }
+    ),
+    hyp(
+      'Le voyant doit bien se refermer quelque part pour briller. *À travers la lampe*, par exemple.',
+      '...'
+    ),
+    3,
+    ban(
+      'Interrupteur ouvert, je mesure à la lampe : *quelques volts*. Une ancienne ampoule n’aurait rien vu. Une LED, si.',
+      '',
+      { me: { t: 'V', a: 'E.L', b: 'E.N', n: 'À la lampe, éteinte', at: '0 V', ok: false } }
+    ),
+    2,
+    ...sec('C16 éclairage', 1),
+    1,
+    gp(
+      'Derrière la touche : le voyant est *en parallèle* du contact. Quand le contact s’ouvre, lui laisse passer un filet de courant.',
+      'inter',
+      { a: { voy: 1 } }
+    ),
+    hyp('Rien n’est cassé. Ce sont deux matériels faits pour des époques différentes.', 'xox'),
+    4,
+    ban(
+      'Le plus simple : retirer le voyant. S’il y tient, je pose un *module pour LED* aux bornes de la lampe, qui absorbe ce filet.',
+      '',
+      { acts: ['Q', 'x:S.L~H.X1', 'x:S.1~H.X2', 'x:H.X2~E.L', 'n:S.1~E.L:R'], sans: 1 }
+    ),
+    5,
+    ban('Interrupteur ouvert, à la lampe : *zéro*. Le noir complet.', '', {
+      acts: ['Q'],
+      me: { t: 'V', a: 'E.L', b: 'E.N', n: 'À la lampe, éteinte', at: '0 V', ok: true }
+    }),
+    ess('On éteint tout, et on attend dix secondes dans le noir.', 3),
+    cr('Je note le modèle de l’interrupteur : la chambre des enfants a le même.')
+  ],
+  es: [['Lampe éteinte', '0 V'], ['Noir complet constaté'], ['Allumage normal']],
+  cr: [
+    'LED qui luisent, interrupteur ouvert.',
+    'Courant du voyant à travers les lampes.',
+    'Voyant retiré.',
+    'Avec des LED, choisir un voyant prévu pour.'
+  ],
+  ret: 'Une LED s’allume avec presque rien. Voyant d’interrupteur ou longs fils côte à côte : un filet de courant suffit. On supprime le voyant ou on ajoute un module prévu pour.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_detecteur',
+  g: 'lum',
+  n: 1,
+  t: 'La terrasse allumée en plein jour',
+  s: 'Détecteur, marche forcée et réglages',
+  cl: 'Mme Chevalier',
+  h: 'Jeudi, 11 h',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'ex:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: {
+    cir: 'det',
+    on: ['Q', 'S'],
+    lab: { Q: 'C16 extérieur', D: 'Détecteur', S: 'Marche forcée', E: 'Terrasse' }
+  },
+  hy: ['Le détecteur est mort', 'La marche forcée est restée enclenchée', 'Le réglage de luminosité'],
+  p: [
+    0,
+    arr('Jeudi, 11 h. Grand soleil, et le projecteur de madame Chevalier éclaire la terrasse.'),
+    cli('Il ne s’éteint plus depuis dimanche. Le détecteur est *mort*, non ?', 0, {
+      b: ['sol', 'Allumé en plein jour']
+    }),
+    el('Peut-être. Mais je regarde le plus bête avant de commander une pièce.', {
+      b: ['quest', 'Le plus simple d’abord']
+    }),
+    1,
+    ban(
+      'Le détecteur commande la lampe par sa sortie S. Et un interrupteur, *en parallèle*, permet de forcer l’allumage.',
+      '',
+      { hl: 'D S' }
+    ),
+    hyp('Deux chemins mènent à cette lampe. J’en coupe un, et je regarde.', '...'),
+    ban('J’ouvre l’interrupteur de marche forcée : *la lampe s’éteint*.', '', { acts: ['S'] }),
+    hyp('Il était caché derrière le rideau, sur marche depuis le repas de dimanche.', 'xox'),
+    3,
+    ban('Je vérifie quand même le détecteur. Au repos, sa sortie est à *zéro*.', '', {
+      me: { t: 'V', a: 'D.S', b: 'D.N', n: 'Sortie du détecteur, au repos', at: '0 V', ok: true }
+    }),
+    ban(
+      'Je passe la main devant : sa sortie passe à *la tension du réseau* et la lampe s’allume. Il est en pleine forme.',
+      '',
+      {
+        acts: ['D'],
+        me: { t: 'V', a: 'D.S', b: 'D.N', n: 'Sortie du détecteur, présence', at: '230 V', ok: true }
+      }
+    ),
+    4,
+    el('Tant que j’y suis, je règle le seuil sur « nuit » et la durée sur deux minutes.', {
+      b: ['temps', 'Nuit, 2 minutes']
+    }),
+    cli('Je me sens un peu bête…', 1, { b: ['pt', ''] }),
+    el(
+      'Pas du tout. C’est l’appel le plus courant avec les détecteurs. Je mets une étiquette sur l’interrupteur.',
+      { b: ['oui', 'Une étiquette'] }
+    ),
+    5,
+    ess('Dernier tour.', 3),
+    cr('Facture honnête : un déplacement, un réglage, aucune pièce.')
+  ],
+  es: [['Repos : lampe éteinte'], ['Présence : lampe allumée'], ['Seuil réglé sur la nuit']],
+  cr: [
+    'Projecteur allumé en permanence.',
+    'Marche forcée restée enclenchée.',
+    'Interrupteur ouvert et repéré, détecteur réglé.',
+    'Aucune pièce à changer.'
+  ],
+  ret: 'Deux commandes en parallèle : si l’une est fermée, l’autre ne peut plus rien éteindre. On ouvre un chemin à la fois avant d’accuser l’appareil.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_spots',
+  g: 'lum',
+  n: 2,
+  t: 'Six spots d’un coup',
+  s: 'Très basse tension : mesurer avant et après l’alimentation',
+  cl: 'M. Roussel',
+  h: 'Lundi, 18 h 45',
+  dec: 'nuit',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'sb:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  hy: ['Les six spots', 'L’alimentation 12 volts', 'L’interrupteur'],
+  p: [
+    0,
+    arr('Lundi, 18 h 45. La salle de bains de monsieur Roussel est dans le noir.'),
+    cli('Les six spots se sont éteints *en même temps*.', 0, { b: ['noir', 'Tous ensemble'] }),
+    el('Six lampes ne meurent pas ensemble. Je cherche ce qu’elles ont *en commun*.', {
+      b: ['quest', 'Leur point commun ?']
+    }),
+    1,
+    hyp('Un seul interrupteur et une seule alimentation pour les six.', 'x..'),
+    gp(
+      'Au-dessus du faux plafond, je trouve le bloc : il transforme le 230 volts en *12 volts continus*.',
+      'driver',
+      { a: {} }
+    ),
+    3,
+    gp('À l’entrée, interrupteur sur marche : *230 volts*. L’interrupteur est innocent.', 'driver', {
+      a: {},
+      me: { t: 'V', a: 'L', b: 'N', v: '230', n: 'Entrée du bloc', at: '230 V', ok: true }
+    }),
+    gp('À la sortie, je passe le multimètre *en continu* : *0 volt*. Il devrait y en avoir 12.', 'driver', {
+      a: { hs: 1 },
+      me: { t: 'DC', a: 'p', b: 'n', v: '0', n: 'Sortie du bloc', at: '12 V', ok: false }
+    }),
+    hyp('Il reçoit et ne donne plus. C’est lui.', 'xox'),
+    2,
+    ...sec('C16 éclairage', 0),
+    4,
+    gp(
+      'Six spots de 5 watts : *30 watts*. L’ancien bloc était un 30 watts, sans marge, *enfoui dans la laine de verre*. Il a cuit.',
+      'driver',
+      { a: { hs: 1, lab: 'chargé à fond, sans air' } }
+    ),
+    gp(
+      'Je pose un bloc de *50 watts*, posé sur une plaque, à l’air libre, et accessible par un trou de spot.',
+      'driver',
+      { a: { p: '50 W', lab: 'de la marge et de l’air' } }
+    ),
+    5,
+    gp('Sortie : *12,1 volts*. Les six spots s’allument.', 'driver', {
+      a: { p: '50 W' },
+      me: { t: 'DC', a: 'p', b: 'n', v: '12,1', n: 'Sortie du bloc', at: '12 V', ok: true }
+    }),
+    ess('Une demi-heure allumés, et je touche le bloc : tiède, pas chaud.', 3),
+    cr('Je note où se cache l’alimentation : le prochain me remerciera.')
+  ],
+  es: [['Six spots allumés'], ['Sortie du bloc', '12,1 V'], ['Bloc tiède après 30 min']],
+  cr: [
+    'Six spots éteints ensemble.',
+    'Alimentation 12 V morte : trop chargée, sous l’isolant.',
+    'Bloc de 50 W posé à l’air libre.',
+    'Emplacement noté sur le plan.'
+  ],
+  ret: 'Plusieurs appareils tombent ensemble : cherche leur point commun. Pour une alimentation, on mesure l’entrée en alternatif et la sortie en continu.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_domino',
+  g: 'lum',
+  n: 2,
+  t: 'La moitié du couloir',
+  s: 'Un fil échappé dans une boîte de dérivation',
+  cl: 'M. Fernandez',
+  h: 'Mercredi, 13 h 30',
+  tb: FL_TBL,
+  m: {
+    cir: 'sa2',
+    on: ['Q', 'S'],
+    open: ['W.b~E1.L'],
+    lab: { Q: 'C16 éclairage', S: 'Interrupteur', W: 'Boîte', E1: 'Couloir 1', E2: 'Couloir 2' }
+  },
+  hy: ['L’ampoule du couloir 1', 'Un fil sorti dans la boîte', 'L’interrupteur'],
+  p: [
+    0,
+    arr('Mercredi, 13 h 30. Deux lampes, un seul interrupteur, et une seule qui s’allume.'),
+    cli('J’ai échangé les ampoules : celle qui ne marchait pas *marche dans l’autre*.', 1, {
+      b: ['lampe', 'J’ai échangé']
+    }),
+    el('Excellent réflexe : vous venez de m’éviter deux mesures.', { b: ['oui', 'Bien vu'] }),
+    1,
+    hyp(
+      'L’ampoule est bonne, l’interrupteur aussi puisqu’il allume l’autre. Il ne reste que *le chemin* vers cette lampe.',
+      'x.x'
+    ),
+    3,
+    ban('Lampe 2 : tension normale. Lampe 1 : *rien*.', 'E1 W', {
+      me: { t: 'V', a: 'E1.L', b: 'E1.N', n: 'À la lampe 1', at: '230 V', ok: false }
+    }),
+    ban('Dans la boîte, la borne commune du retour de lampe est pourtant *bien alimentée*.', 'E1 W Q', {
+      me: { t: 'V', a: 'W.a', b: 'Q.N', n: 'Dans la boîte', at: '230 V', ok: true }
+    }),
+    2,
+    ...sec('C16 éclairage', 2),
+    1,
+    gp(
+      'Je regarde de plus près : le fil orange de la lampe 1 est *sorti de son vieux domino*. La vis a écrasé le brin, il a cassé net.',
+      'boite',
+      { a: { sorti: 1, c: 'R', lab: 'fil échappé' } }
+    ),
+    hyp('Un domino mal serré tient des années… jusqu’à une porte qui claque.', 'xox'),
+    4,
+    gp(
+      'Je recoupe, je dénude, et je remplace le domino par des *connecteurs à levier*. Chaque fil est visible et tiré à la main.',
+      'boite',
+      { a: { c: 'R', lab: 'connecteurs neufs' } }
+    ),
+    5,
+    ban('Les deux lampes s’allument ensemble.', 'E1 E2', {
+      acts: ['fix'],
+      me: { t: 'V', a: 'E1.L', b: 'E1.N', n: 'À la lampe 1', at: '230 V', ok: true }
+    }),
+    ess('Et je referme la boîte *avec son couvercle*.', 3),
+    cr('Je refais les autres connexions de la boîte : elles ont le même âge.')
+  ],
+  es: [
+    ['Deux lampes allumées', '228 V'],
+    ['Connexions refaites et tirées'],
+    ['Couvercle vissé, boîte accessible']
+  ],
+  cr: [
+    'Une lampe sur deux éteinte.',
+    'Fil cassé dans un domino de la boîte.',
+    'Connexions refaites avec des connecteurs à levier.',
+    'Une boîte doit rester accessible.'
+  ],
+  ret: 'Échanger deux ampoules, c’est déjà mesurer. Ensuite, on cherche entre le dernier point alimenté et le premier qui ne l’est plus.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_variateur',
+  g: 'lum',
+  n: 2,
+  t: 'Discothèque au salon',
+  s: 'Variateur et LED qui ne s’entendent pas',
+  cl: 'Mme Arnaud',
+  h: 'Samedi, 20 h',
+  dec: 'nuit',
+  tb: FL_TBL,
+  hy: ['Un mauvais contact', 'Les LED ne sont pas variables', 'Une tension instable'],
+  p: [
+    0,
+    arr('Samedi, 20 h. Chez madame Arnaud, le lustre clignote dès qu’on baisse la lumière.'),
+    cli('À fond, ça va. Au milieu, *ça clignote*, et ça bourdonne.', 0, { b: ['lampe', 'Ça clignote'] }),
+    el('Vous avez changé les ampoules récemment ?', { b: ['quest'] }),
+    cli('Oui, des LED, le mois dernier. Cinq, dans le lustre.', 1, { b: ['oui', '5 LED neuves'] }),
+    1,
+    gp('Le voilà, en direct : variateur au milieu, lumière qui saute.', 'led', {
+      a: { k: 0.7, cl: 1, lab: 'variateur à mi-course' }
+    }),
+    hyp('Trois pistes. La boîte des ampoules est encore dans la poubelle : je lis.', '...'),
+    gp(
+      'Écrit en tout petit : *« ne convient pas aux variateurs »*. Et chaque lampe ne fait que 5 watts.',
+      'plaque',
+      {
+        a: {
+          t: 'AMPOULE LED',
+          l: [
+            ['Tension', '230 V ~'],
+            ['Puissance', '5 W', 1],
+            ['Variable', 'NON', 1]
+          ],
+          lab: '5 × 5 = 25 W'
+        }
+      }
+    ),
+    3,
+    gp(
+      'Le variateur, lui, demande *60 watts au minimum* : il a été choisi pour l’ancien lustre halogène. Avec 25, il est perdu.',
+      'jauge',
+      {
+        a: {
+          min: 0,
+          max: 320,
+          v: 25,
+          t: 'Charge du variateur',
+          n: '25 W',
+          li: [
+            [60, 'minimum'],
+            [300, 'maximum']
+          ]
+        }
+      }
+    ),
+    hyp('Deux raisons pour le même clignotement. Le câblage n’a rien.', 'xox'),
+    2,
+    ...sec('C16 éclairage', 1),
+    4,
+    gp(
+      'Un variateur *prévu pour LED*, dès 5 watts, et cinq ampoules marquées « variable ». Les deux ensemble : l’un sans l’autre ne suffit pas.',
+      'inter',
+      { a: {} }
+    ),
+    5,
+    gp('Réglage du seuil bas : je tourne jusqu’à ce que toutes les lampes *démarrent sans hésiter*.', 'led', {
+      a: { k: 0.45, lab: 'stable, même au minimum' }
+    }),
+    ess('Du minimum au maximum, lentement.', 3),
+    cr('Je laisse les références des ampoules sur la fiche.')
+  ],
+  es: [['Aucun clignotement'], ['Pas de bourdonnement'], ['Démarrage au minimum']],
+  cr: [
+    'Clignotement avec le variateur.',
+    'LED non variables et variateur pour halogènes.',
+    'Variateur LED et ampoules compatibles.',
+    'Lire « variable » ou « dimmable » sur la boîte.'
+  ],
+  ret: 'Un variateur a une puissance minimale. Avec des LED : ampoules marquées variables, et variateur prévu pour elles.'
+}));
+
+// ─── src/45-animations/59t_film_eau.js ───
+/** Interventions filmées : eau chaude et chauffage (voir 59m_film_moteur.js) */
+const FL_TBE = [
+  ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'ce:20', 'cj'],
+  ['ID2:A', 'pl:32', 'cu:20', 'll:20']
+];
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_secu',
+  g: 'eau',
+  n: 1,
+  sim: 'cethermo',
+  t: 'Plus d’eau chaude',
+  s: 'La sécurité du chauffe-eau s’est déclenchée',
+  cl: 'Mme Caron',
+  h: 'Lundi, 7 h 30',
+  dec: 'neige',
+  tb: FL_TBE,
+  hy: ['La résistance est coupée', 'La sécurité thermique s’est déclenchée', 'Le contacteur ne colle pas'],
+  p: [
+    0,
+    arr('Lundi, 7 h 30. Douche froide chez madame Caron, en plein hiver.'),
+    cli('Hier elle était *brûlante*, et ce matin, glacée.', 0, { b: ['froid', 'Brûlante, puis froide'] }),
+    el('Brûlante la veille ? Vous venez peut-être de me donner la réponse.', { b: ['chaud', 'Trop chaude'] }),
+    1,
+    tab('Aucun disjoncteur tombé. Je force le contacteur sur I : il colle, *clac*. La commande est bonne.', [
+      'cj!',
+      'cj+'
+    ]),
+    hyp('Le courant part du tableau. La panne est *au ballon*.', '..x'),
+    2,
+    ...sec('C20 chauffe-eau', 0),
+    3,
+    gp(
+      'Capot retiré. Je mesure d’abord la résistance : *24 ohms*. Pour 2 200 watts, c’est exactement ce qu’il faut.',
+      'ceau',
+      {
+        a: { secu: 1 },
+        me: { t: 'R', a: 'R1', b: 'R2', v: '24', n: 'Résistance du ballon', at: '24 Ω environ', ok: true }
+      }
+    ),
+    gp(
+      'Le petit bouton rouge est *sorti*. C’est la sécurité : elle coupe tout quand l’eau dépasse la température normale.',
+      'ceau',
+      { a: { secu: 1, lab: 'sécurité déclenchée' } }
+    ),
+    hyp('Je pourrais appuyer et partir. Mais elle a sauté *pour une raison*.', 'xox'),
+    gp(
+      'Le thermostat de régulation ne coupait plus : ses contacts sont collés. L’eau a chauffé, chauffé… jusqu’à la sécurité.',
+      'ceau',
+      { a: { calc: 1, lab: 'thermostat collé, tartre' } }
+    ),
+    4,
+    gp(
+      'Je remplace *le thermostat complet*, sonde bien enfoncée, réglé entre 55 et 60 degrés. Et je détartre.',
+      'ceau',
+      { a: { lab: 'thermostat neuf' } }
+    ),
+    5,
+    tab('Remise en route, contacteur forcé. À la pince : *9,5 ampères*. Le ballon chauffe.', ['cj!'], {
+      sur: 'ce',
+      pres: 1,
+      me: { t: 'A', a: 'ce.b', v: '9,5', n: 'Courant du chauffe-eau', at: '9,6 A environ', ok: true }
+    }),
+    tab('Et je remets le contacteur sur *AUTO* avant de partir.', ['cj+']),
+    ess('Dernier tour.', 3),
+    cr('J’explique : une eau brûlante est un signal, il faut appeler tout de suite.')
+  ],
+  es: [['Courant en chauffe', '9,5 A'], ['Thermostat réglé', '60 °C'], ['Contacteur sur AUTO']],
+  cr: [
+    'Eau brûlante, puis plus d’eau chaude.',
+    'Thermostat collé : la sécurité a coupé.',
+    'Thermostat remplacé, ballon détartré.',
+    'Eau trop chaude : couper le ballon et appeler.'
+  ],
+  ret: 'Une sécurité thermique ne saute pas sans raison. Réarmer sans chercher la cause, c’est laisser un ballon monter en température sans gardien.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_resistance',
+  g: 'eau',
+  n: 1,
+  sim: 'ceres',
+  t: 'Le ballon qui ne chauffe plus',
+  s: 'Une résistance coupée, prouvée à l’ohmmètre',
+  cl: 'M. Meunier',
+  h: 'Mardi, 8 h 30',
+  tb: FL_TBE,
+  hy: ['Le contacteur heures creuses', 'La sécurité thermique', 'La résistance est coupée'],
+  p: [
+    0,
+    arr('Mardi, 8 h 30. Monsieur Meunier n’a plus d’eau chaude depuis trois jours.'),
+    cli('Elle est devenue tiède, puis *froide*. Rien n’a sauté.', 0, { b: ['froid', 'Tiède, puis froide'] }),
+    1,
+    tab(
+      'Contacteur sur I : il colle. Je passe la pince sur la phase du chauffe-eau : *zéro ampère*.',
+      ['cj!'],
+      {
+        sur: 'ce',
+        pres: 1,
+        me: { t: 'A', a: 'ce.b', v: '0,00', n: 'Courant du chauffe-eau', at: '9,6 A environ', ok: false }
+      }
+    ),
+    hyp('Il est alimenté et ne consomme rien. Le circuit est ouvert *quelque part dans le ballon*.', 'x..'),
+    2,
+    ...sec('C20 chauffe-eau', 2),
+    3,
+    gp('Capot retiré. La sécurité est *enclenchée*, le bouton n’est pas sorti.', 'ceau', { a: {} }),
+    gp(
+      'Fils de la résistance débranchés, je mesure entre ses deux bornes : *infini*. Le fil chauffant est rompu.',
+      'ceau',
+      {
+        a: {},
+        me: { t: 'R', a: 'R1', b: 'R2', v: 'OL', n: 'Résistance du ballon', at: '24 Ω environ', ok: false }
+      }
+    ),
+    hyp('Pas de fuite vers la cuve, juste une coupure : voilà pourquoi rien n’a sauté.', 'xxo'),
+    4,
+    gp(
+      'Eau fermée, *groupe de sécurité ouvert* pour vider. Dépose, détartrage, résistance neuve, joint neuf.',
+      'ceau',
+      { a: { calc: 1, lab: '15 ans de calcaire' } }
+    ),
+    gp('Avant de refermer, je mesure la neuve : *24 ohms*. Une pièce neuve se contrôle aussi.', 'ceau', {
+      a: {},
+      me: { t: 'R', a: 'R1', b: 'R2', v: '24', n: 'Résistance neuve', at: '24 Ω environ', ok: true }
+    }),
+    el(
+      'Je remplis d’abord, robinet d’eau chaude ouvert, jusqu’à ce que l’eau coule *sans air*. Et seulement après, le courant.',
+      { b: ['eau', 'D’abord l’eau'] }
+    ),
+    5,
+    tab('Contacteur forcé, pince sur la phase : *9,6 ampères*. Ça chauffe.', ['cj!'], {
+      sur: 'ce',
+      pres: 1,
+      me: { t: 'A', a: 'ce.b', v: '9,6', n: 'Courant du chauffe-eau', at: '9,6 A environ', ok: true }
+    }),
+    ess('Contacteur remis sur AUTO, joint sec.', 4),
+    cr('Eau chaude ce soir, le temps d’une chauffe complète.')
+  ],
+  es: [
+    ['Courant en chauffe', '9,6 A'],
+    ['Isolement vers la cuve', '> 100 MΩ'],
+    ['Aucune fuite au joint'],
+    ['Contacteur sur AUTO']
+  ],
+  cr: [
+    'Plus d’eau chaude, rien n’a sauté.',
+    'Résistance coupée : mesure infinie.',
+    'Résistance et joint remplacés.',
+    'Manœuvrer le groupe de sécurité une fois par mois.'
+  ],
+  ret: 'Résistance = tension au carré divisée par la puissance. 230 × 230 ÷ 2 200 = 24 Ω. Infini : coupée. Et on remplit toujours avant de mettre sous tension.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_contacteur',
+  g: 'eau',
+  n: 2,
+  sim: 'cehc',
+  t: 'Le contacteur muet',
+  s: 'Suivre la commande heures creuses pas à pas',
+  cl: 'M. Olivier',
+  h: 'Mercredi, 22 h 45',
+  dec: 'nuit',
+  tb: FL_TBE,
+  m: {
+    cir: 'ce',
+    on: ['Q', 'Q2', 'T'],
+    open: ['T.C2~K.A1'],
+    lab: { Q: 'C20 ballon', Q2: 'C2 commande', T: 'Compteur', K: 'Contacteur', CE: 'Ballon' }
+  },
+  hy: ['La résistance du ballon', 'La bobine du contacteur', 'L’ordre du compteur n’arrive pas'],
+  p: [
+    0,
+    arr('Mercredi, 22 h 45. Les heures creuses ont commencé. Monsieur Olivier attend son *clac*.'),
+    cli('Depuis qu’on a changé mon compteur, plus d’eau chaude, sauf si je mets *le bouton sur I*.', 0, {
+      b: ['temps', 'Depuis le compteur']
+    }),
+    1,
+    ban(
+      'Deux circuits à ne pas confondre : la *puissance*, du disjoncteur au ballon, et la *commande*, du compteur à la bobine.',
+      '',
+      { hl: 'K' }
+    ),
+    hyp('Sur I, l’eau chauffe : le ballon et les contacts sont bons. Il reste la commande.', 'x..'),
+    3,
+    ban(
+      'Bobine du contacteur, bornes A1 et A2, en heures creuses : *zéro volt*. On ne lui dit rien.',
+      'K T',
+      { me: { t: 'V', a: 'K.A1', b: 'K.A2', n: 'Bobine, heures creuses', at: '230 V', ok: false } }
+    ),
+    ban('Je remonte. À la sortie du compteur, borne C2 : *la tension y est*. L’ordre part bien.', 'K T Q2', {
+      me: { t: 'V', a: 'T.C2', b: 'Q2.N', n: 'Sortie C2 du compteur', at: '230 V', ok: true }
+    }),
+    hyp('Il part du compteur et n’arrive pas à la bobine. Entre les deux, *un seul fil*.', 'xxo'),
+    2,
+    ...sec('C2 commande', 1),
+    3,
+    gp('Continuité du petit fil entre C2 et A1 : *infini*. Il a été coupé, ou jamais remis.', 'bornier', {
+      a: {
+        t: 'Contacteur jour/nuit',
+        f: [
+          ['A1', 'R', 'sorti'],
+          ['A2', 'N'],
+          ['1', 'L'],
+          ['2', 'R']
+        ]
+      },
+      me: { t: 'C', a: 'A1', v: 'OL', n: 'Fil C2 vers A1', at: 'presque 0 Ω', ok: false }
+    }),
+    4,
+    gp(
+      'Fil remplacé, en 1,5 millimètre carré, embouts serrés des deux côtés. *Pas touche aux plombs* du compteur : seules C1 et C2 sont pour nous.',
+      'bornier',
+      {
+        a: {
+          t: 'Contacteur jour/nuit',
+          f: [
+            ['A1', 'R'],
+            ['A2', 'N'],
+            ['1', 'L'],
+            ['2', 'R']
+          ]
+        }
+      }
+    ),
+    5,
+    ban(
+      'Remise sous tension, en heures creuses : *clac*. La bobine est alimentée, le ballon chauffe.',
+      'K T CE',
+      { acts: ['fix'], me: { t: 'A', a: 'K.2~CE.L', n: 'Courant du ballon', at: '13 A environ', ok: true } }
+    ),
+    ess('Je vérifie le contacteur dans ses trois positions.', 3),
+    cr('Je note l’heure de l’essai : il doit coller tout seul, sans qu’on le force.')
+  ],
+  es: [['AUTO : il colle en heures creuses'], ['0 : il décolle'], ['Remis sur AUTO']],
+  cr: [
+    'Chauffe-eau froid, sauf en marche forcée.',
+    'Fil de commande C2 vers A1 coupé.',
+    'Fil remplacé, essai en heures creuses.',
+    'Rien à prévoir.'
+  ],
+  ret: 'Ça marche sur I et pas sur AUTO : la puissance est bonne, la commande est coupée. On part de la bobine et on remonte vers le compteur.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr }) => ({
+  id: 'f_enplein',
+  g: 'eau',
+  n: 1,
+  t: 'La facture qui grimpe',
+  s: 'Un chauffe-eau qui marche… au mauvais moment',
+  cl: 'Mme Blanc',
+  h: 'Vendredi, 15 h',
+  tb: FL_TBE,
+  tb0: ['cj!'],
+  hy: [
+    'Le compteur se trompe',
+    'Le chauffe-eau chauffe en heures pleines',
+    'Un appareil consomme en cachette'
+  ],
+  p: [
+    0,
+    arr('Vendredi, 15 h. Aucune panne. Juste une facture qui a doublé.'),
+    cli('Je n’ai rien changé. *Le compteur est faux*, c’est sûr.', 0, { b: ['quest', 'Compteur faux ?'] }),
+    el('C’est très rare. Mais on va mesurer, plutôt que de se faire des idées.', { b: ['pt', 'Mesurons'] }),
+    1,
+    gp('Tout paraît éteint, et le compteur affiche *2 310 voltampères* en plein après-midi.', 'linky', {
+      a: { l1: 'PUISSANCE', l2: '2 310 VA' }
+    }),
+    hyp('Quelque chose de gros tourne. Je coupe les circuits un par un, en regardant l’écran.', 'x..'),
+    tab('Lave-linge, plaque, cuisine : l’écran ne bouge pas. *Chauffe-eau* : il tombe à 110.', [
+      'll-',
+      'pl-',
+      'cu-',
+      'ce-'
+    ]),
+    hyp('Trouvé. Mais que fait un chauffe-eau à 15 heures, avec un contrat heures creuses ?', 'xox'),
+    tab(
+      'Le contacteur est sur *I* : marche forcée. Quelqu’un l’a mis là un jour de froid, et l’a oublié.',
+      [],
+      { sur: 'cj', pres: 1 }
+    ),
+    3,
+    gp(
+      'En heures pleines, le ballon se remet à chauffer *à chaque robinet ouvert*, au tarif le plus cher.',
+      'jauge',
+      {
+        a: {
+          min: 0,
+          max: 24,
+          v: 9,
+          t: 'Chauffe par jour, en heures pleines',
+          n: '9 h',
+          li: [[5, 'la nuit, en général']]
+        }
+      }
+    ),
+    4,
+    tab('Je remets le contacteur sur *AUTO*. Il se tait aussitôt. Il recollera cette nuit.', [
+      'cj+',
+      'ce+',
+      'll+',
+      'pl+',
+      'cu+'
+    ]),
+    cli('C’est tout ?', 1, { b: ['quest', 'C’est tout ?'] }),
+    el('C’est tout. Je vous montre les trois positions, et je les écris sur la porte du tableau.', {
+      b: ['oui', 'AUTO, toujours']
+    }),
+    5,
+    gp('Le compteur est retombé à *110 voltampères* : la box et le réfrigérateur.', 'linky', {
+      a: { l1: 'PUISSANCE', l2: '110 VA' }
+    }),
+    ess('Dernier tour.', 3),
+    cr('Je note l’index : on comparera dans un mois.')
+  ],
+  es: [['Puissance au repos', '110 VA'], ['Contacteur sur AUTO'], ['Consigne écrite au tableau']],
+  cr: [
+    'Facture doublée, sans panne.',
+    'Contacteur jour/nuit laissé en marche forcée.',
+    'Remis sur AUTO, client formé.',
+    'Forcer une fois : penser à remettre sur AUTO.'
+  ],
+  ret: 'I, 0, AUTO. En marche forcée, le ballon chauffe jour et nuit. Pour trouver un gros consommateur : on coupe les circuits un par un en lisant la puissance au compteur.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_convecteur',
+  g: 'eau',
+  n: 1,
+  t: 'La chambre à 14 degrés',
+  s: 'Un radiateur alimenté qui ne chauffe pas',
+  cl: 'Mme Noel',
+  h: 'Jeudi, 8 h 15',
+  dec: 'neige',
+  tb: [
+    ['ID1:AC', 'ec:16', 'ch:20:Chauffage étage', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  hy: ['Le circuit de chauffage est coupé', 'Le thermostat du radiateur', 'La résistance du radiateur'],
+  p: [
+    0,
+    arr('Jeudi, 8 h 15. Neige dehors, et 14 degrés dans la chambre de madame Noel.'),
+    cli('Le voyant du radiateur est *allumé*, mais il reste froid. Les autres chauffent.', 0, {
+      b: ['froid', 'Voyant allumé, froid']
+    }),
+    1,
+    hyp('Les autres radiateurs du même circuit chauffent : le tableau est bon.', 'x..'),
+    3,
+    gp(
+      'Thermostat au maximum. À la sortie de câble, phase et neutre : *229 volts*. Il est bien nourri.',
+      'bornier',
+      {
+        a: {
+          t: 'Sortie de câble du radiateur',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['FP', '#22262e']
+          ]
+        },
+        me: { t: 'V', a: 'L', b: 'N', v: '229', n: 'Phase et neutre', at: '230 V', ok: true }
+      }
+    ),
+    gp('À la pince : *0,02 ampère*. Un radiateur de 1 500 watts devrait en prendre 6,5.', 'bornier', {
+      a: {
+        t: 'Sortie de câble du radiateur',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['FP', '#22262e']
+        ]
+      },
+      me: { t: 'A', a: 'L', v: '0,02', n: 'Courant, thermostat au maximum', at: '6,5 A', ok: false }
+    }),
+    2,
+    ...sec('C20 chauffage étage', 1),
+    3,
+    gp('Radiateur ouvert, résistance débranchée : *infini*. Pour 1 500 watts, j’attends 35 ohms.', 'app', {
+      a: { q: 'rad', fi: 1 },
+      me: { t: 'R', a: 'p', b: 'n', v: 'OL', n: 'Résistance du radiateur', at: '35 Ω environ', ok: false }
+    }),
+    hyp('Le voyant montre que la carte est alimentée. Il ne dit rien de *la résistance*.', 'xxo'),
+    4,
+    cli('On change la pièce ?', 0, { b: ['quest', 'La pièce ?'] }),
+    el(
+      'Elle ne se fait plus. Un radiateur neuf à inertie, *même puissance*, mêmes trois fils : une heure de travail.',
+      { b: ['chaud', 'Un neuf, même puissance'] }
+    ),
+    gp(
+      'Phase, neutre, et le *fil pilote noir*. Pas de vert-jaune : l’appareil est de classe II, double isolation. On l’isole au fond de la boîte.',
+      'bornier',
+      {
+        a: {
+          t: 'Sortie de câble du radiateur',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['FP', '#22262e']
+          ]
+        }
+      }
+    ),
+    5,
+    gp('Le nouveau prend *6,4 ampères*, et la chambre respire déjà.', 'bornier', {
+      a: {
+        t: 'Sortie de câble du radiateur',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['FP', '#22262e']
+        ]
+      },
+      me: { t: 'A', a: 'L', v: '6,4', n: 'Courant en chauffe', at: '6,5 A', ok: true }
+    }),
+    ess('Le programmateur aussi doit être obéi.', 3),
+    cr('Et rien ne sèche sur un radiateur : je le dis à chaque fois.')
+  ],
+  es: [['Courant en chauffe', '6,4 A'], ['Confort et Éco obéissent'], ['Fixation solide, 15 cm du sol']],
+  cr: [
+    'Radiateur froid, voyant allumé.',
+    'Résistance coupée.',
+    'Radiateur remplacé, même puissance.',
+    'Ne pas couvrir les radiateurs.'
+  ],
+  ret: 'Tension présente, courant nul : l’appareil est ouvert à l’intérieur. Ces deux mesures suffisent pour innocenter l’installation.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr }) => ({
+  id: 'f_pilote',
+  g: 'eau',
+  n: 3,
+  t: 'Bloqué en Éco',
+  s: 'Lire un ordre sur le fil pilote',
+  cl: 'M. Guerin',
+  h: 'Lundi, 18 h',
+  dec: 'pluie',
+  tb: [
+    ['ID1:AC', 'ec:16', 'ch:20:Chauffage étage', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  hy: ['Les radiateurs', 'Le programmateur', 'Le fil pilote est coupé'],
+  p: [
+    0,
+    arr('Lundi, 18 h. Monsieur Guerin règle 20 degrés, et n’en obtient que 16.'),
+    cli('*Tous* les radiateurs plafonnent. Le programmateur dit pourtant « Confort ».', 0, {
+      b: ['temps', 'Confort affiché']
+    }),
+    1,
+    hyp('Quatre radiateurs qui font la même chose au même moment : ils obéissent *au même ordre*.', 'x..'),
+    3,
+    gp(
+      'Le fil pilote est noir. Je mesure entre lui et le *neutre* : *230 volts*. En langage de radiateur, ça veut dire Éco.',
+      'bornier',
+      {
+        a: {
+          t: 'Sortie de câble du radiateur',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['FP', '#22262e']
+          ]
+        },
+        me: { t: 'V', a: 'FP', b: 'N', v: '230', n: 'Fil pilote et neutre', at: '0 V en Confort', ok: false }
+      }
+    ),
+    gp(
+      'Le code est simple. Rien : *Confort*. Alternance complète : *Éco*. Demi-alternance négative : *hors gel*. Positive : *arrêt*.',
+      'plaque',
+      {
+        a: {
+          t: 'FIL PILOTE',
+          l: [
+            ['0 V', 'Confort'],
+            ['230 V', 'Éco', 1],
+            ['demie négative', 'Hors gel'],
+            ['demie positive', 'Arrêt']
+          ]
+        }
+      }
+    ),
+    hyp(
+      'Un fil pilote coupé donnerait zéro, donc Confort. Ici l’ordre arrive bien, et *c’est le mauvais*.',
+      'x.x'
+    ),
+    2,
+    tab(
+      'Je coupe le chauffage avant de toucher au programmateur. Attention : le fil pilote peut rester sous tension *par un autre circuit*, je le vérifie au VAT.',
+      ['ch-']
+    ),
+    3,
+    gp(
+      'Programmateur débranché, sa sortie reste *collée* : le petit relais est soudé en position Éco.',
+      'contact',
+      { a: { ferme: 1, sale: 1, lab: 'contact soudé' } }
+    ),
+    hyp('L’écran dit Confort, le relais dit Éco. Les radiateurs écoutent *le relais*.', 'xox'),
+    4,
+    gp(
+      'Programmateur remplacé. Le fil pilote se raccorde sur la même phase que les radiateurs, et *jamais au vert-jaune* : sur un appareil, on ne le relie à rien si on ne s’en sert pas.',
+      'bornier',
+      {
+        a: {
+          t: 'Programmateur',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['FP', '#22262e']
+          ]
+        }
+      }
+    ),
+    5,
+    gp('En Confort, fil pilote et neutre : *0 volt*. Je passe en Éco : 230. Il obéit.', 'bornier', {
+      a: {
+        t: 'Sortie de câble du radiateur',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['FP', '#22262e']
+        ]
+      },
+      me: { t: 'V', a: 'FP', b: 'N', v: '0', n: 'Fil pilote, en Confort', at: '0 V en Confort', ok: true }
+    }),
+    ess('Un ordre, un regard sur chaque radiateur.', 3),
+    cr('Et je règle les horaires avec lui.')
+  ],
+  es: [['Confort', '0 V'], ['Éco', '230 V'], ['Quatre radiateurs obéissent']],
+  cr: [
+    'Tous les radiateurs bloqués en Éco.',
+    'Relais du programmateur collé.',
+    'Programmateur remplacé.',
+    'Horaires réglés avec le client.'
+  ],
+  ret: 'Fil pilote et neutre : 0 V, Confort. 230 V, Éco. Tous les radiateurs se trompent ensemble : c’est l’ordre, pas les radiateurs.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_vmc',
+  g: 'eau',
+  n: 2,
+  t: 'La buée partout',
+  s: 'VMC à l’arrêt : électrique ou mécanique ?',
+  cl: 'Mme Roux',
+  h: 'Mardi, 10 h 15',
+  dec: 'pluie',
+  tb: [
+    ['ID1:AC', 'ec:16', 'vm:2', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: { cir: 'vmc', on: ['Q', 'C'], lab: { Q: 'VMC', C: 'PV / GV', V: 'Caisson' } },
+  hy: ['Pas de tension au moteur', 'Le moteur est grillé', 'La turbine est bloquée'],
+  p: [
+    0,
+    arr('Mardi, 10 h 15. Des vitres qui ruissellent et du noir dans les angles.'),
+    cli('Je n’entends plus la ventilation. Depuis quand ? *Aucune idée*.', 0, {
+      b: ['eau', 'De la buée partout']
+    }),
+    1,
+    gp(
+      'Le test de la feuille de papier : sur la bouche de la salle de bains, elle *tombe*. Aucune aspiration.',
+      'dcl',
+      { a: {} }
+    ),
+    tab(
+      'Son disjoncteur est levé. Une VMC tourne *en permanence* : elle a son circuit à elle, et on ne le coupe pas la nuit.',
+      [],
+      { sur: 'vm' }
+    ),
+    hyp('Trois pistes, et une échelle : le caisson est dans les combles.', '...'),
+    3,
+    ban('Au caisson, petite vitesse : *la tension est là*.', 'C V', {
+      me: { t: 'V', a: 'V.V1', b: 'V.N', n: 'Moteur, petite vitesse', at: '230 V', ok: true }
+    }),
+    hyp('Le courant arrive. J’écarte la commande et le câble.', 'x..'),
+    2,
+    ...sec('VMC', 2),
+    3,
+    ban(
+      'Hors tension, l’enroulement : *presque mille ohms*. Un moteur grillé donnerait l’infini, ou presque rien.',
+      'C V',
+      {
+        acts: ['Q'],
+        sans: 1,
+        me: { t: 'R', a: 'V.V1', b: 'V.N', n: 'Enroulement petite vitesse', at: '≈ 1 kΩ', ok: true }
+      }
+    ),
+    hyp(
+      'Moteur bon, tension bonne. Je pose le multimètre et j’essaie de tourner la turbine à la main : *elle est collée*.',
+      'xxo'
+    ),
+    4,
+    el(
+      'Douze ans de poussière et de graisse. Je dépose la turbine, je la lave, je nettoie les bouches et je refixe une gaine percée.',
+      { b: ['outil', 'Un grand nettoyage'] }
+    ),
+    5,
+    ban('Elle tourne. En grande vitesse aussi. Le moteur prend son courant normal.', 'C V', {
+      acts: ['Q'],
+      me: { t: 'A', a: 'C.1~V.V1', n: 'Courant, petite vitesse', at: '0,2 A environ', ok: true }
+    }),
+    ess('La feuille de papier reste plaquée à chaque bouche.', 3),
+    cr('Bouches à nettoyer tous les trois mois, je le mets dans son téléphone.')
+  ],
+  es: [['Aspiration à chaque bouche'], ['Grande vitesse en cuisine'], ['Entrées d’air des fenêtres libres']],
+  cr: [
+    'VMC arrêtée, humidité dans le logement.',
+    'Turbine bloquée par la graisse.',
+    'Caisson et bouches nettoyés, gaine refixée.',
+    'Nettoyer les bouches tous les trois mois.'
+  ],
+  ret: 'Tension bonne, enroulement bon : la panne n’est pas électrique. Un électricien pose aussi la main sur la mécanique, hors tension.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_chaudiere',
+  g: 'eau',
+  n: 3,
+  t: 'La chaudière se met en défaut',
+  s: 'Phase et neutre inversés, et la flamme devient invisible',
+  cl: 'M. Dupuis',
+  h: 'Mercredi, 11 h',
+  dec: 'neige',
+  tb: [
+    ['ID1:AC', 'ec:16', 'cg:16', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  hy: ['La chaudière est défectueuse', 'Phase et neutre sont inversés', 'Il n’y a pas de terre'],
+  p: [
+    0,
+    arr('Mercredi, 11 h. Le chauffagiste a tout vérifié. Il a demandé un électricien.'),
+    cli('Elle s’allume dix secondes, puis *défaut de flamme*. Et pourtant, la flamme, on la voit !', 0, {
+      b: ['chaud', '10 secondes, puis stop']
+    }),
+    el('Et avant les travaux du tableau, elle marchait ?', { b: ['quest', 'Des travaux ?'] }),
+    cli('Oui. On a refait le tableau la semaine dernière.', 1, { b: ['temps', 'La semaine dernière'] }),
+    1,
+    hyp(
+      'Une chaudière « voit » la flamme en y faisant passer *un minuscule courant*, de la phase vers la terre. Je tiens peut-être quelque chose.',
+      '...'
+    ),
+    3,
+    gp('À son bornier, entre L et N : *231 volts*. Une mesure rapide dirait que tout va bien.', 'bornier', {
+      a: {
+        t: 'Bornier de la chaudière',
+        f: [
+          ['L', 'N'],
+          ['N', 'L'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'V', a: 'L', b: 'N', v: '231', n: 'Entre L et N', at: '230 V', ok: true }
+    }),
+    gp('Mais entre la borne L et *la terre* : *1 volt*. La phase n’est pas là où elle devrait.', 'bornier', {
+      a: {
+        t: 'Bornier de la chaudière',
+        f: [
+          ['L', 'N'],
+          ['N', 'L'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'V', a: 'L', b: 'PE', v: '1', n: 'Entre L et la terre', at: '230 V', ok: false }
+    }),
+    gp(
+      'Entre N et la terre : *230*. Voilà : phase et neutre sont *croisés*. La terre, elle, est bonne.',
+      'bornier',
+      {
+        a: {
+          t: 'Bornier de la chaudière',
+          f: [
+            ['L', 'N'],
+            ['N', 'L'],
+            ['PE', 'T']
+          ]
+        },
+        me: { t: 'V', a: 'N', b: 'PE', v: '230', n: 'Entre N et la terre', at: 'presque 0 V', ok: false }
+      }
+    ),
+    hyp(
+      'Une lampe s’en moque. Cette chaudière, non : sa détection de flamme *exige la phase à sa place*.',
+      'xox'
+    ),
+    2,
+    ...sec('C16 chaudière', 0),
+    4,
+    gp(
+      'Je remets la phase sur L et le neutre sur N. Et je vérifie l’origine : l’inversion était *au disjoncteur*, tout le circuit était à l’envers.',
+      'bornier',
+      {
+        a: {
+          t: 'Bornier de la chaudière',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ]
+        }
+      }
+    ),
+    5,
+    gp('Borne L et terre : *230 volts*. L’ordre est le bon.', 'bornier', {
+      a: {
+        t: 'Bornier de la chaudière',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'V', a: 'L', b: 'PE', v: '230', n: 'Entre L et la terre', at: '230 V', ok: true }
+    }),
+    ess('Dix secondes, vingt, une minute… la flamme tient.', 3),
+    cr('Je contrôle la polarité des autres circuits du nouveau tableau.')
+  ],
+  es: [['Chaudière en marche, 15 min'], ['Polarité des autres circuits'], ['Terre de la chaudière', '0,3 Ω']],
+  cr: [
+    'Chaudière en défaut de flamme après 10 s.',
+    'Phase et neutre inversés au disjoncteur.',
+    'Polarité rétablie, autres circuits contrôlés.',
+    'Après des travaux au tableau : contrôler la polarité.'
+  ],
+  ret: '230 V entre L et N ne prouve pas que chacun est à sa place. La polarité se contrôle avec la terre : L et terre, 230. N et terre, presque 0.'
+}));
+
+// ─── src/45-animations/59u_film_mot.js ───
+/** Interventions filmées : moteurs et commandes (voir 59m_film_moteur.js) */
+
+film(({ arr, cli, el, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_ronfle',
+  g: 'mot',
+  n: 3,
+  t: 'Le moteur ronfle et ne part pas',
+  s: 'Une phase perdue, trouvée étage par étage',
+  cl: 'M. Schmitt',
+  h: 'Mardi, 6 h 40',
+  lieu: 'atelier',
+  m: {
+    cir: 'dd3p',
+    on: ['A', 'K'],
+    open: ['Q.6~K.5'],
+    lab: { A: 'Réseau', Q: 'Sectionneur', K: 'Contacteur', F: 'Thermique', M: 'Convoyeur' }
+  },
+  hy: ['Le moteur est bloqué', 'Une phase manque', 'Le thermique est mal réglé'],
+  p: [
+    0,
+    arr('Mardi, 6 h 40. L’équipe du matin attend, le convoyeur ne démarre pas.'),
+    cli('Il *ronfle*, il ne tourne pas, et au bout de dix secondes tout s’arrête.', 0, {
+      b: ['mot', 'Il ronfle']
+    }),
+    el('Plus personne n’appuie sur Marche. Chaque essai chauffe le bobinage.', {
+      b: ['coup', 'On arrête les essais']
+    }),
+    1,
+    ban('Je suis le chemin de la puissance : réseau, sectionneur, contacteur, thermique, moteur.', '', {
+      sans: 1,
+      acts: ['K']
+    }),
+    hyp('L’arbre tourne librement à la main, moteur consigné : ce n’est pas mécanique.', 'x..'),
+    3,
+    ban(
+      'Écran facial, gants. Sous le sectionneur, entre les phases 1 et 2 : *la tension du réseau*. Entre 2 et 3 : pareil.',
+      'Q K',
+      {
+        me: { t: 'V', a: 'Q.4', b: 'Q.6', n: 'Sortie du sectionneur, 2 et 3', at: '400 V', ok: true }
+      }
+    ),
+    ban(
+      'Un étage plus bas, à l’entrée du contacteur, une brève impulsion : entre 3 et 5, *la moitié*. Ce n’est pas une vraie tension, c’est le moteur qui la renvoie.',
+      'Q K',
+      {
+        acts: ['K'],
+        me: { t: 'V', a: 'K.3', b: 'K.5', n: 'Entrée du contacteur, 3 et 5', at: '400 V', ok: false }
+      }
+    ),
+    hyp('Bonne avant le fil, mauvaise après. La troisième phase se perd *entre les deux appareils*.', 'xox'),
+    2,
+    ...sec('Sectionneur', 1),
+    1,
+    gp(
+      'Le fil de la phase 3 est *noirci dans sa borne*. Desserré, il a chauffé, puis il a lâché.',
+      'bornier',
+      {
+        a: {
+          t: 'Entrée du contacteur',
+          som: 1,
+          f: [
+            ['1', 'L'],
+            ['3', '#1b2136'],
+            ['5', '#8d96a6', 'brule']
+          ],
+          lab: 'phase 3 perdue'
+        }
+      }
+    ),
+    4,
+    gp(
+      'Je recoupe au cuivre propre, embout neuf, serrage *au tournevis dynamométrique*. Et je reprends toutes les bornes : les vibrations desserrent.',
+      'bornier',
+      {
+        a: {
+          t: 'Entrée du contacteur',
+          som: 1,
+          f: [
+            ['1', 'L'],
+            ['3', '#1b2136'],
+            ['5', '#8d96a6']
+          ]
+        }
+      }
+    ),
+    5,
+    ban(
+      'Le convoyeur démarre. À la pince, la phase 3 : elle prend enfin *le même courant* que les deux autres.',
+      'F M',
+      {
+        acts: ['fix'],
+        me: { t: 'A', a: 'F.6~M.W', n: 'Courant de la phase 3', at: '3,5 A, plaque', ok: true }
+      }
+    ),
+    ess('Trois phases, trois mesures.', 4),
+    cr('Je propose une vérification annuelle des serrages, à la caméra thermique.')
+  ],
+  es: [
+    ['Phases 1, 2 et 3', '3,4 A'],
+    ['Isolement du moteur', '80 MΩ'],
+    ['Sens de rotation bon'],
+    ['Armoire resserrée']
+  ],
+  cr: [
+    'Convoyeur qui ronfle sans démarrer.',
+    'Phase 3 coupée : borne desserrée et brûlée.',
+    'Connexion refaite, armoire resserrée.',
+    'Contrôle annuel des serrages.'
+  ],
+  ret: 'Un moteur triphasé qui ronfle a perdu une phase. On descend étage par étage : la tension est bonne avant la panne, bizarre après.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_envers',
+  g: 'mot',
+  n: 2,
+  t: 'La pompe pompe à l’envers',
+  s: 'Ordre des phases et sens de rotation',
+  cl: 'Mme Lefevre',
+  h: 'Vendredi, 13 h',
+  lieu: 'atelier',
+  hy: ['La pompe est usée', 'Deux phases sont inversées', 'Le moteur est mal choisi'],
+  p: [
+    0,
+    arr('Vendredi, 13 h. La pompe d’arrosage revient de réparation, et l’eau n’arrive plus.'),
+    cli('Elle tourne, elle fait du bruit, mais *presque pas de pression*.', 0, {
+      b: ['eau', 'Pas de pression']
+    }),
+    el('Elle a été rebranchée quand ?', { b: ['quest', 'Rebranchée ?'] }),
+    cli('Hier, par mon mari. Il a remis les fils comme avant… à peu près.', 1, {
+      b: ['outil', 'À peu près']
+    }),
+    1,
+    gp(
+      'Une flèche est moulée sur le corps de pompe. Je donne une impulsion : l’arbre part *dans l’autre sens*.',
+      'app',
+      { a: { q: 'pompe' } }
+    ),
+    hyp('Une pompe centrifuge à l’envers brasse l’eau sans la pousser. Elle n’est pas usée.', 'x.x'),
+    3,
+    gp('Rotation de phases à l’arrivée : *directe*, 1, 2, 3. Le réseau est dans l’ordre.', 'bornier', {
+      a: {
+        t: 'Départ pompe',
+        som: 1,
+        f: [
+          ['L1', 'L'],
+          ['L2', '#1b2136'],
+          ['L3', '#8d96a6']
+        ]
+      },
+      me: { t: 'PH', a: 'L1', b: 'L3', v: '1-2-3', n: 'Ordre des phases à l’arrivée', at: '1-2-3', ok: true }
+    }),
+    hyp('Donc l’inversion est *dans la boîte à bornes* du moteur.', 'xox'),
+    2,
+    ...sec('Départ pompe', 0),
+    4,
+    gp(
+      'J’échange *deux* phases, n’importe lesquelles, et je ne touche ni aux barrettes, ni au vert-jaune. Trois phases décalées, et le sens ne changerait pas.',
+      'moteur',
+      { a: { c: 'Y', lab: 'deux fils échangés' } }
+    ),
+    5,
+    gp(
+      'Une impulsion : l’arbre suit la flèche. En charge : *5,1 ampères* pour 5,4 sur la plaque.',
+      'moteur',
+      {
+        a: { c: 'Y' },
+        me: { t: 'A', a: 'U', v: '5,1', n: 'Courant en charge', at: '5,4 A, plaque', ok: true }
+      }
+    ),
+    ess('Le jet repart jusqu’au fond du terrain.', 3),
+    cr('Je repère les fils U, V, W : fini les « à peu près ».')
+  ],
+  es: [['Sens conforme à la flèche'], ['Courant', '5,1 A'], ['Pression au dernier arroseur']],
+  cr: [
+    'Pompe sans pression après réparation.',
+    'Deux phases inversées au moteur.',
+    'Phases échangées, repères posés.',
+    'Toujours essayer le sens par une impulsion.'
+  ],
+  ret: 'Pour inverser un moteur triphasé, on échange deux phases. Et on contrôle le sens par une brève impulsion, avant de le laisser tourner.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_thermique',
+  g: 'mot',
+  n: 3,
+  t: 'Le relais qui saute tous les matins',
+  s: 'Régler un relais thermique sur la plaque du moteur',
+  cl: 'M. Barbier',
+  h: 'Jeudi, 7 h',
+  lieu: 'atelier',
+  hy: ['Le moteur force', 'Le relais est réglé trop bas', 'Une phase manque'],
+  p: [
+    0,
+    arr('Jeudi, 7 h. Le ventilateur de l’atelier s’arrête au bout d’une demi-heure.'),
+    cli('Je réarme, il repart, et ça recommence. J’appuie *dix fois par jour*.', 0, {
+      b: ['temps', 'Dix fois par jour']
+    }),
+    el('Un relais qui saute protège quelque chose. Ou il est mal réglé. On va savoir.', {
+      b: ['quest', 'Pourquoi saute-t-il ?']
+    }),
+    1,
+    gp('La plaque du moteur d’abord : en 400 volts, *3,5 ampères*.', 'plaque', {
+      a: {
+        t: 'MOTEUR 3~',
+        l: [
+          ['Tension', '230/400 V'],
+          ['Puissance', '1,5 kW'],
+          ['Courant', '6,1 / 3,5 A', 1],
+          ['Vitesse', '1 420 tr/min']
+        ]
+      }
+    }),
+    gp('Le relais, lui, est réglé sur *2,6*. Quelqu’un a tourné la molette.', 'therm', {
+      a: { def: 1, r: '2,6', an: -52, lab: 'réglé sous le courant du moteur' }
+    }),
+    hyp('Suspect numéro un. Mais je ne monte pas un réglage *sans mesurer*.', '...'),
+    3,
+    gp(
+      'Ventilateur en marche, pince sur chaque phase : *3,3, 3,4, 3,3 ampères*. Équilibré, et sous la plaque.',
+      'moteur',
+      {
+        a: { c: 'Y' },
+        me: { t: 'A', a: 'V', v: '3,4', n: 'Phase 2, en charge', at: '3,5 A, plaque', ok: true }
+      }
+    ),
+    hyp('Le moteur travaille normalement, les trois phases sont là. C’est *le réglage*.', 'xox'),
+    2,
+    ...sec('Départ ventilateur', 2),
+    4,
+    gp(
+      'Je règle sur *le courant de la plaque*, 3,5 ampères. Ni plus « pour être tranquille », ni moins.',
+      'therm',
+      { a: { r: '3,5', an: 8, lab: 'réglé sur la plaque' } }
+    ),
+    5,
+    gp('Isolement du moteur, puisqu’il a chauffé : *95 mégohms*. Il n’a pas souffert.', 'moteur', {
+      a: { c: 'Y' },
+      me: { t: 'M', a: 'U', b: 'T', v: '95', n: 'Bobinage vers la carcasse', at: 'plus de 0,5 MΩ', ok: true }
+    }),
+    ess('Deux heures de marche. Il ne s’arrête plus.', 3),
+    cr('J’écris la valeur sur la porte de l’armoire : 3,5, et on n’y touche plus.')
+  ],
+  es: [['Trois phases', '3,4 A'], ['Bouton test du relais : il coupe'], ['Deux heures sans arrêt']],
+  cr: [
+    'Relais thermique qui déclenche en 30 minutes.',
+    'Réglé à 2,6 A pour un moteur de 3,5 A.',
+    'Réglé à 3,5 A après mesure des trois phases.',
+    'Valeur notée sur l’armoire.'
+  ],
+  ret: 'Un relais thermique se règle sur le courant de la plaque, pour le couplage utilisé. Et on mesure les trois phases avant de toucher la molette.'
+}));
+
+film(({ arr, cli, el, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_maintien',
+  g: 'mot',
+  n: 3,
+  t: 'Il s’arrête dès que je lâche',
+  s: 'Auto-maintien : le contact 13-14',
+  cl: 'Mme Marie',
+  h: 'Lundi, 14 h 20',
+  lieu: 'atelier',
+  m: {
+    cir: 'auto',
+    on: ['Q'],
+    open: ['S2.1~K.13'],
+    lab: { Q: 'Commande', F: 'Thermique', S1: 'Arrêt', S2: 'Marche', K: 'Contacteur', H: 'Moteur' }
+  },
+  hy: ['Le bouton Marche est usé', 'L’auto-maintien ne se fait pas', 'Le bouton Arrêt reste ouvert'],
+  p: [
+    0,
+    arr('Lundi, 14 h 20. La scie de l’atelier ne marche que si on garde le doigt dessus.'),
+    cli('J’appuie, elle démarre. Je lâche, *elle s’arrête*. J’ai scotché le bouton, mais bon…', 0, {
+      b: ['mot', 'Je lâche, ça s’arrête']
+    }),
+    el('Le scotch, c’est la première chose que j’enlève. *L’arrêt d’urgence ne servirait plus à rien.*', {
+      b: ['coup', 'Pas de scotch !']
+    }),
+    1,
+    ban(
+      'J’appuie : le contacteur colle. Je lâche : il décolle. La bobine et le bouton Marche font leur travail.',
+      '',
+      { acts: ['+S2', '-S2'] }
+    ),
+    hyp(
+      'L’arrêt laisse passer, puisque ça démarre. Il manque *la mémoire* : le contact 13-14, qui doit prendre le relais du doigt.',
+      'x.x'
+    ),
+    3,
+    ban(
+      'Je cherche la tension à la borne 13, au repos : *presque rien*. Elle devrait attendre là, prête.',
+      'S2 K',
+      { me: { t: 'V', a: 'K.13', b: 'Q.N', n: 'Borne 13, au repos', at: '230 V', ok: false } }
+    ),
+    ban('Au bouton Marche, borne 1 : *elle y est*. Entre les deux, le fil est coupé.', 'S2 K', {
+      me: { t: 'V', a: 'S2.1', b: 'Q.N', n: 'Bouton Marche, borne 1', at: '230 V', ok: true }
+    }),
+    hyp('Un seul petit fil manque, et toute la mémoire du montage disparaît.', 'xox'),
+    2,
+    ...sec('Commande', 1),
+    1,
+    gp(
+      'Embout mal serti, le brin est resté dans la goulotte. À la borne 13, il n’y a *plus rien*.',
+      'bornier',
+      {
+        a: {
+          t: 'Contacteur, contact auxiliaire',
+          som: 1,
+          f: [
+            ['13', '#7a3fb0', 'sorti'],
+            ['14', '#7a3fb0'],
+            ['A1', '#7a3fb0'],
+            ['A2', 'N']
+          ]
+        }
+      }
+    ),
+    4,
+    gp(
+      'Fil neuf, embout serti, repéré aux deux bouts. Il relie *la borne 1 du bouton Marche à la borne 13*.',
+      'bornier',
+      {
+        a: {
+          t: 'Contacteur, contact auxiliaire',
+          som: 1,
+          f: [
+            ['13', '#7a3fb0'],
+            ['14', '#7a3fb0'],
+            ['A1', '#7a3fb0'],
+            ['A2', 'N']
+          ]
+        }
+      }
+    ),
+    5,
+    ban(
+      'J’appuie, je lâche : *elle tourne toujours*. J’appuie sur Arrêt : elle s’arrête, et reste arrêtée.',
+      '',
+      { acts: ['fix', '+S2', '-S2', '+S1', '-S1'] }
+    ),
+    ess('L’essai le plus important est le dernier.', 3),
+    cr('Je rappelle la règle à toute l’équipe : on n’attache jamais un bouton.')
+  ],
+  es: [
+    ['Marche maintenue au relâché'],
+    ['Arrêt : elle ne repart pas seule'],
+    ['Coupure de courant : elle ne repart pas']
+  ],
+  cr: [
+    'Moteur qui s’arrête dès qu’on lâche Marche.',
+    'Fil de l’auto-maintien coupé, borne 13.',
+    'Fil remplacé et repéré.',
+    'Ne jamais bloquer un bouton Marche.'
+  ],
+  ret: 'Le contact 13-14, en parallèle du bouton Marche, garde le contacteur collé. S’il manque : ça démarre, et ça s’arrête au relâché.'
+}));
+
+film(({ arr, cli, el, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_bobine',
+  g: 'mot',
+  n: 2,
+  t: 'J’appuie, rien ne colle',
+  s: 'Remonter une commande jusqu’à la bobine',
+  cl: 'M. Lacroix',
+  h: 'Mercredi, 10 h 45',
+  lieu: 'atelier',
+  m: {
+    cir: 'auto',
+    on: ['Q'],
+    dev: { K: 'coil' },
+    lab: { Q: 'Commande', F: 'Thermique', S1: 'Arrêt', S2: 'Marche', K: 'Contacteur', H: 'Moteur' }
+  },
+  hy: ['Le fusible de commande', 'Un bouton', 'La bobine du contacteur'],
+  p: [
+    0,
+    arr('Mercredi, 10 h 45. Le compresseur ne répond plus du tout.'),
+    cli('Pas un bruit. Même pas le *clac* de l’armoire.', 0, { b: ['son', 'Silence total'] }),
+    1,
+    ban(
+      'Une commande, c’est une chaîne : protection, thermique, arrêt, marche, bobine. *Un maillon ouvert et tout s’arrête.*',
+      '',
+      { hl: 'K' }
+    ),
+    hyp('Plutôt que de tout essayer, je mesure *au bout de la chaîne*.', '...'),
+    3,
+    ban(
+      'Bouton Marche maintenu, aux bornes A1 et A2 : *la tension arrive*. Tous les maillons d’avant sont bons, d’un seul coup.',
+      'K S2',
+      {
+        acts: ['+S2'],
+        me: { t: 'V', a: 'K.A1', b: 'K.A2', n: 'Bobine, Marche appuyé', at: '230 V', ok: true }
+      }
+    ),
+    hyp('Une mesure, deux suspects en moins. Elle reçoit son ordre et ne bouge pas.', 'xx.'),
+    2,
+    ...sec('Commande', 0),
+    3,
+    ban('Bobine débranchée : *infini*. Le fil, plus fin qu’un cheveu, est coupé.', 'K', {
+      acts: ['-S2', 'Q'],
+      sans: 1,
+      me: { t: 'R', a: 'K.A1', b: 'K.A2', n: 'Résistance de la bobine', at: 'quelques kΩ', ok: false }
+    }),
+    gp(
+      'Elle a bruni : un contacteur mal fermé *vibre*, et sa bobine chauffe. De la poussière bloquait la partie mobile.',
+      'contact',
+      { a: { col: 1, lab: 'bobine grillée', lx: 248, ly: 180 } }
+    ),
+    hyp('La cause, c’était la poussière. Si je ne change que la bobine, je reviens dans un mois.', 'xxo'),
+    4,
+    ban(
+      'Bobine neuve, *même tension et même fréquence* que l’ancienne. Armoire dépoussiérée, joint de porte remplacé.',
+      'K',
+      {
+        acts: ['fix'],
+        sans: 1,
+        me: { t: 'R', a: 'K.A1', b: 'K.A2', n: 'Bobine neuve', at: 'quelques kΩ', ok: true }
+      }
+    ),
+    5,
+    ban('Marche : *clac*, et le compresseur souffle. Arrêt : il s’arrête.', '', {
+      acts: ['Q', '+S2', '-S2', '+S1', '-S1']
+    }),
+    ess('Dernier tour.', 3),
+    cr('Je note la référence de la bobine dans l’armoire.')
+  ],
+  es: [['Marche et arrêt'], ['Contacteur silencieux, sans vibrer'], ['Armoire propre et fermée']],
+  cr: [
+    'Compresseur sans réaction.',
+    'Bobine du contacteur grillée par la poussière.',
+    'Bobine remplacée, armoire nettoyée.',
+    'Joint de porte à surveiller.'
+  ],
+  ret: 'Mesure aux bornes de la bobine, ordre donné. Tension présente : la bobine est en cause. Tension absente : la panne est avant, on remonte la chaîne.'
+}));
+
+film(({ arr, cli, el, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_arret',
+  g: 'mot',
+  n: 3,
+  t: 'Le bouton d’arrêt fantôme',
+  s: 'Couper la chaîne en deux pour aller vite',
+  cl: 'Mme Picard',
+  h: 'Vendredi, 9 h',
+  lieu: 'atelier',
+  m: {
+    cir: 'auto',
+    on: ['Q'],
+    dev: { S1: 'hs' },
+    lab: { Q: 'Commande', F: 'Thermique', S1: 'Arrêt', S2: 'Marche', K: 'Contacteur', H: 'Moteur' }
+  },
+  hy: ['Le thermique a déclenché', 'Le bouton Arrêt ne referme plus', 'Le bouton Marche est mort'],
+  p: [
+    0,
+    arr('Vendredi, 9 h. La machine à emballer ne démarre plus depuis le nettoyage d’hier.'),
+    cli('On a tout lavé au jet, hier soir. Et ce matin, *plus rien*.', 0, { b: ['eau', 'Lavée au jet'] }),
+    1,
+    hyp(
+      'Sur la bobine, Marche appuyé, je n’ai rien : la panne est *avant*. Trois appareils se suivent.',
+      '...'
+    ),
+    3,
+    ban(
+      'Je coupe la chaîne en deux. À l’entrée du bouton Arrêt : *la tension est là*. Le thermique est donc bon.',
+      'F S1 S2',
+      { me: { t: 'V', a: 'S1.1', b: 'Q.N', n: 'Entrée du bouton Arrêt', at: '230 V', ok: true } }
+    ),
+    ban(
+      'À sa sortie : *2 volts*, autant dire rien. Un bouton Arrêt est fermé au repos : il doit laisser passer.',
+      'F S1 S2',
+      {
+        me: { t: 'V', a: 'S1.2', b: 'Q.N', n: 'Sortie du bouton Arrêt', at: '230 V', ok: false }
+      }
+    ),
+    hyp('Deux mesures, trois suspects, un coupable.', 'xox'),
+    2,
+    ...sec('Commande', 2),
+    3,
+    ban('Débranché, relâché : *infini* entre ses bornes. Il est resté ouvert.', 'S1', {
+      acts: ['Q'],
+      sans: 1,
+      me: { t: 'C', a: 'S1.1', b: 'S1.2', n: 'Bouton Arrêt, relâché', at: 'presque 0 Ω', ok: false }
+    }),
+    gp(
+      'L’eau du nettoyage est entrée derrière la tête du bouton. Le contact est *vert d’oxyde*.',
+      'contact',
+      { a: { sale: 1, lab: 'contact oxydé' } }
+    ),
+    4,
+    cli('En attendant, on peut *le court-circuiter* ?', 0, { b: ['quest', 'Un pont ?'] }),
+    el(
+      'Jamais. Un arrêt ponté, c’est une machine *qu’on ne peut plus arrêter*. Le bloc contact neuf est dans mon camion.',
+      { b: ['non', 'Jamais'] }
+    ),
+    ban(
+      'Bloc contact neuf, joint de tête remplacé, boîtier IP65. Relâché : presque zéro. Appuyé : infini.',
+      'S1',
+      {
+        acts: ['fix'],
+        sans: 1,
+        me: { t: 'C', a: 'S1.1', b: 'S1.2', n: 'Bouton Arrêt neuf, relâché', at: 'presque 0 Ω', ok: true }
+      }
+    ),
+    5,
+    ban('Je démarre, puis j’appuie sur Arrêt : *elle s’arrête*. C’est l’essai que je ne saute jamais.', '', {
+      acts: ['Q', '+S2', '-S2', '+S1', '-S1']
+    }),
+    ess('Tous les arrêts de la machine, un par un.', 3),
+    cr('Consigne écrite : pas de jet d’eau sur les pupitres.')
+  ],
+  es: [['Bouton Arrêt essayé'], ['Arrêt d’urgence essayé'], ['Pas de redémarrage tout seul']],
+  cr: [
+    'Machine sans réaction après lavage.',
+    'Contact du bouton Arrêt oxydé, resté ouvert.',
+    'Bloc contact et joint remplacés.',
+    'Pas de jet d’eau sur les pupitres.'
+  ],
+  ret: 'Une longue chaîne se coupe en deux : on mesure au milieu, puis au milieu de la mauvaise moitié. Et on ne ponte jamais un arrêt.'
+}));
+
+film(({ arr, cli, el, tab, ban, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_volet',
+  g: 'mot',
+  n: 2,
+  t: 'Il monte mais ne descend plus',
+  s: 'Volet roulant : deux enroulements, deux chemins',
+  cl: 'M. Masson',
+  h: 'Lundi, 20 h',
+  dec: 'nuit',
+  tb: [
+    ['ID1:AC', 'ec:16', 'vo:16', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: { cir: 'volet', on: ['Q'], open: ['S.▼~M.▼'], lab: { Q: 'C16 volets', S: 'Commande', M: 'Volet' } },
+  hy: ['Le moteur est grillé', 'Le fil de la descente est coupé', 'L’interrupteur est usé'],
+  p: [
+    0,
+    arr('Lundi, 20 h. Le volet de monsieur Masson est ouvert, et compte bien le rester.'),
+    cli('Il *monte*, mais il ne *descend* plus. Je l’entends même pas forcer.', 0, {
+      b: ['volet', 'Il ne descend plus']
+    }),
+    1,
+    ban(
+      'Un moteur de volet a deux enroulements : un pour monter, un pour descendre. Je demande la montée : il tourne.',
+      '',
+      { acts: ['S#1'], me: { t: 'V', a: 'M.▲', b: 'M.N', n: 'Moteur, montée', at: '230 V', ok: true } }
+    ),
+    hyp('La montée marche : le neutre, la phase et la moitié du moteur sont bons.', '...'),
+    3,
+    ban('Je demande la descente. Au moteur, borne descente : *zéro*. L’ordre n’arrive pas.', '', {
+      acts: ['S#-1'],
+      me: { t: 'V', a: 'M.▼', b: 'M.N', n: 'Moteur, descente', at: '230 V', ok: false }
+    }),
+    ban('À la sortie de l’interrupteur : *la tension est là*. L’interrupteur a fait son travail.', '', {
+      me: { t: 'V', a: 'S.▼', b: 'Q.N', n: 'Commande, descente', at: '230 V', ok: true }
+    }),
+    hyp('L’ordre sort et n’arrive jamais. Il se perd *dans le câble*.', 'xox'),
+    2,
+    ...sec('C16 volets', 1),
+    1,
+    gp(
+      'Dans le coffre, le câble frotte contre le tablier *à chaque passage*. Un fil sur quatre a fini par casser.',
+      'cable',
+      { a: { t: 'use', lab: 'usé par le frottement' } }
+    ),
+    4,
+    gp(
+      'Câble remplacé, avec une *boucle* et des colliers, loin du tablier. Boîte de connexion accessible dans le coffre.',
+      'bornier',
+      {
+        a: {
+          t: 'Volet roulant',
+          f: [
+            ['▲', '#1b2136'],
+            ['▼', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ]
+        }
+      }
+    ),
+    5,
+    ban(
+      'Descente, montée, descente. Il s’arrête tout seul *à chaque bout* : les fins de course sont bonnes.',
+      '',
+      { acts: ['fix', 'S#1', 'S#-1', 'S#-1'] }
+    ),
+    ess('Une dernière chose à lui dire.', 3),
+    cr('Plus de cinq manœuvres d’affilée, et il se met en sécurité thermique : c’est normal.')
+  ],
+  es: [['Montée et descente'], ['Fins de course'], ['Jamais les deux ordres ensemble']],
+  cr: [
+    'Volet qui monte et ne descend plus.',
+    'Fil de descente coupé par frottement.',
+    'Câble remplacé et fixé loin du tablier.',
+    'Après plusieurs manœuvres, pause de 15 minutes.'
+  ],
+  ret: 'Un sens marche et l’autre non : tout ce qui est commun aux deux est bon. Il ne reste que le chemin du sens qui manque.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_condo',
+  g: 'mot',
+  n: 3,
+  t: 'Il faut le lancer à la main',
+  s: 'Condensateur fatigué sur un moteur monophasé',
+  cl: 'M. Boyer',
+  h: 'Samedi, 10 h',
+  hy: ['Le bobinage est coupé', 'Le condensateur est usé', 'La tension est trop faible'],
+  p: [
+    0,
+    arr('Samedi, 10 h. Dans son garage, monsieur Boyer a une technique bien à lui.'),
+    cli('La pompe *grogne*. Je pousse l’hélice avec un bâton, et elle part !', 1, {
+      b: ['mot', 'Je la lance']
+    }),
+    el('Rangez le bâton. Ce que vous faites avec la main, une petite pièce devrait le faire.', {
+      b: ['coup', 'On range le bâton']
+    }),
+    1,
+    gp(
+      'Un moteur monophasé ne sait pas démarrer seul. Un *condensateur* décale le courant d’un second enroulement et lui donne l’élan.',
+      'app',
+      { a: { q: 'pompe', br: 1 } }
+    ),
+    hyp('Il tourne une fois lancé : le bobinage principal est bon, la tension aussi.', 'x.x'),
+    2,
+    ...sec('C16 garage', 0),
+    el(
+      'Attention, un condensateur garde sa charge *courant coupé*. Je le décharge avec une résistance, jamais avec un tournevis.',
+      { b: ['eclair', 'Encore chargé !'] }
+    ),
+    3,
+    gp(
+      'Son sommet est *bombé*. Je le débranche et je mesure : *4,1 microfarads*, pour 20 écrits dessus.',
+      'cond',
+      {
+        a: { gonfle: 1 },
+        me: { t: 'U', a: 'a', b: 'b', v: '4,1', n: 'Condensateur débranché', at: '20 µF ± 5 %', ok: false }
+      }
+    ),
+    hyp('Il n’a plus que le cinquième de sa force. Plus d’élan, donc plus de démarrage.', 'xox'),
+    4,
+    gp(
+      'Un neuf : *même capacité, 20 microfarads*, et une tension au moins égale, 450 volts. Du type « permanent », comme l’ancien.',
+      'cond',
+      {
+        a: {},
+        me: { t: 'U', a: 'a', b: 'b', v: '20,2', n: 'Condensateur neuf', at: '20 µF ± 5 %', ok: true }
+      }
+    ),
+    5,
+    gp('Elle démarre *au quart de tour*, seule. À la pince : 4,6 ampères, pour 4,8 sur la plaque.', 'app', {
+      a: { q: 'pompe', br: 1 }
+    }),
+    ess('Dix démarrages de suite.', 3),
+    cr('Une pièce à quinze euros, et le bâton retourne au jardin.')
+  ],
+  es: [['Dix démarrages sans aide'], ['Courant', '4,6 A'], ['Capot remis']],
+  cr: [
+    'Pompe qui grogne, à lancer à la main.',
+    'Condensateur usé : 4,1 µF au lieu de 20.',
+    'Condensateur remplacé à l’identique.',
+    'Ne jamais lancer un moteur à la main.'
+  ],
+  ret: 'Un moteur monophasé qui part quand on le pousse : condensateur. On le décharge, on le mesure, et on remplace par la même capacité.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_couplage',
+  g: 'mot',
+  n: 4,
+  t: 'Le moteur neuf fume',
+  s: 'Étoile ou triangle : la plaque décide',
+  cl: 'M. Perez',
+  h: 'Mardi, 15 h 30',
+  lieu: 'atelier',
+  hy: [
+    'Le moteur neuf est défectueux',
+    'Le couplage ne va pas avec le réseau',
+    'Le ventilateur est trop lourd'
+  ],
+  p: [
+    0,
+    arr('Mardi, 15 h 30. Un moteur livré ce matin, et déjà une odeur de vernis chaud.'),
+    cli('Je l’ai branché *comme l’ancien*, barrette pour barrette. Il hurle et il fume.', 0, {
+      b: ['chaud', 'Il fume']
+    }),
+    el('Coupé ? Bien. L’ancien et le neuf n’ont peut-être pas la même plaque.', {
+      b: ['quest', 'Même plaque ?']
+    }),
+    1,
+    gp(
+      'Le neuf : *230/400 volts*. Chaque enroulement est fait pour 230. L’ancien était un 400/690.',
+      'plaque',
+      {
+        a: {
+          t: 'MOTEUR 3~',
+          l: [
+            ['Tension', '230/400 V', 1],
+            ['Courant', '8,3 / 4,8 A'],
+            ['Puissance', '2,2 kW'],
+            ['cos φ', '0,82']
+          ]
+        }
+      }
+    ),
+    gp(
+      'Et dans la boîte : trois barrettes verticales. C’est un *triangle*. Chaque enroulement reçoit 400 volts.',
+      'moteur',
+      { a: { c: 'D', lab: 'triangle sur un réseau 400 V' } }
+    ),
+    hyp('230 prévus, 400 reçus. Le moteur est bon, on lui donne *presque le double*.', 'xox'),
+    2,
+    ...sec('Départ moteur', 1),
+    3,
+    gp(
+      'A-t-il survécu ? Barrettes retirées, les trois enroulements : *2,9, 2,9, 3,0 ohms*. Égaux, bon signe.',
+      'moteur',
+      {
+        a: { c: '' },
+        me: {
+          t: 'R',
+          a: 'U',
+          b: 'U2',
+          v: '2,9',
+          n: 'Enroulement U1 et U2',
+          at: 'trois valeurs égales',
+          ok: true
+        }
+      }
+    ),
+    gp('Et l’isolement vers la carcasse : *45 mégohms*. Il a eu chaud, il est encore bon.', 'moteur', {
+      a: { c: '' },
+      me: { t: 'M', a: 'U', b: 'T', v: '45', n: 'Bobinage vers la carcasse', at: 'plus de 0,5 MΩ', ok: true }
+    }),
+    4,
+    gp(
+      'Deux barrettes *à l’horizontale* sur W2, U2, V2 : c’est l’*étoile*. Chaque enroulement reçoit ses 230 volts.',
+      'moteur',
+      { a: { c: 'Y', lab: 'étoile' } }
+    ),
+    gp(
+      'Et le relais thermique se règle sur la bonne moitié de la plaque : *4,8 ampères*, la valeur du 400 volts.',
+      'therm',
+      { a: { r: '4,8', an: 14, min: '4', max: '6' } }
+    ),
+    5,
+    gp('Il tourne sans bruit. À la pince, en charge : *4,5 ampères*.', 'moteur', {
+      a: { c: 'Y' },
+      me: { t: 'A', a: 'U', v: '4,5', n: 'Phase 1, en charge', at: '4,8 A, plaque', ok: true }
+    }),
+    ess('Une heure en charge, main sur la carcasse.', 3),
+    cr('Je scotche une photo du couplage dans l’armoire.')
+  ],
+  es: [['Trois phases équilibrées', '4,5 A'], ['Température normale'], ['Thermique réglé', '4,8 A']],
+  cr: [
+    'Moteur neuf qui fume au démarrage.',
+    'Couplage triangle sur un 230/400 V, réseau 400 V.',
+    'Couplage étoile, thermique réglé à 4,8 A.',
+    'Lire la plaque avant de copier l’ancien câblage.'
+  ],
+  ret: 'La plus petite tension de la plaque est celle d’un enroulement. 230/400 sur réseau 400 : étoile. 400/690 sur réseau 400 : triangle.'
+}));
+
+// ─── src/45-animations/59v_film_nrj.js ───
+/** Interventions filmées : voiture électrique, solaire, réseau, courants faibles (voir 59m_film_moteur.js) */
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_ve_terre',
+  g: 'nrj',
+  n: 3,
+  t: 'La borne refuse de charger',
+  s: 'Une voiture qui vérifie la terre avant toi',
+  cl: 'Mme Garcia',
+  h: 'Mardi, 18 h 30',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20'],
+    ['ID3:F', 've:40']
+  ],
+  hy: ['La voiture', 'La borne', 'La terre n’arrive pas jusqu’à la borne'],
+  p: [
+    0,
+    arr('Mardi, 18 h 30. Madame Garcia a 12 % de batterie, et un trajet demain matin.'),
+    cli('Je branche, voyant *rouge*. « Défaut de terre ». Au travail, la voiture charge très bien.', 0, {
+      b: ['voit', 'Voyant rouge']
+    }),
+    1,
+    hyp('Elle charge ailleurs : je barre la voiture. Restent la borne et ce qui l’alimente.', 'x..'),
+    tab(
+      'Circuit dédié, disjoncteur 40 ampères pour une borne de 32, différentiel 30 milliampères à elle seule. Tout est levé.',
+      [],
+      { sur: 've' }
+    ),
+    gp(
+      'Avant d’autoriser la charge, la borne vérifie que *la carcasse de la voiture est bien reliée à la terre*. Sinon, elle refuse. Elle a raison.',
+      'borneve',
+      { a: { t: 'défaut terre' } }
+    ),
+    2,
+    ...sec('C40 borne', 1),
+    3,
+    gp('Borne ouverte. Continuité entre sa borne de terre et la barrette du tableau : *infini*.', 'borneve', {
+      a: { t: 'défaut terre' },
+      me: { t: 'C', a: 'T', v: 'OL', n: 'Terre de la borne vers le tableau', at: 'moins de 2 Ω', ok: false }
+    }),
+    hyp('La borne fait son travail à merveille : c’est *l’installation* qui est en faute.', 'xxo'),
+    1,
+    gp(
+      'Au tableau, un vert-jaune de 10 millimètres carrés est posé *à côté* de la barrette. Il n’a jamais été serré.',
+      'barre',
+      { a: { def: 3, lab: 'jamais raccordé' } }
+    ),
+    4,
+    gp(
+      'Je le raccorde, je serre au couple, et je tire dessus. Puis je contrôle *tous les autres*.',
+      'barre',
+      { a: { lab: 'serré, repéré' } }
+    ),
+    5,
+    gp('Continuité : *0,2 ohm*. Prise de terre : 41 ohms.', 'borneve', {
+      a: { t: 'prêt', ok: 1 },
+      me: { t: 'C', a: 'T', v: '0,2', n: 'Terre de la borne vers le tableau', at: 'moins de 2 Ω', ok: true }
+    }),
+    ess('Charge lancée, 32 ampères, une demi-heure de surveillance.', 4),
+    cr('Je laisse le rapport : une borne de cette puissance se pose par un électricien qualifié IRVE.')
+  ],
+  es: [
+    ['Terre de la borne', '0,2 Ω'],
+    ['Courant de charge', '32 A'],
+    ['Différentiel testé', '22 ms'],
+    ['Bornes froides après 30 min']
+  ],
+  cr: [
+    'Borne en défaut de terre, charge refusée.',
+    'Conducteur de terre jamais raccordé au tableau.',
+    'Raccordé et contrôlé : 0,2 Ω.',
+    'Une borne se pose par un qualifié IRVE au-dessus de 3,7 kW.'
+  ],
+  ret: 'Une borne qui affiche « défaut de terre » a presque toujours raison. On contrôle le vert-jaune du piquet jusqu’à la borne, sans jamais contourner la sécurité.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_ve_19h',
+  g: 'nrj',
+  n: 2,
+  t: 'La voiture éteint la maison',
+  s: 'Partager la puissance entre la borne et le reste',
+  cl: 'M. Legrand',
+  h: 'Jeudi, 19 h 20',
+  dec: 'nuit',
+  noir: 1,
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'ch:20'],
+    ['ID2:A', 'fo:20', 'pl:32', 'll:20'],
+    ['ID3:F', 've:40']
+  ],
+  hy: ['La borne est en défaut', 'La puissance souscrite est dépassée', 'Le différentiel de la borne'],
+  p: [
+    0,
+    arr('Jeudi, 19 h 20. Monsieur Legrand rentre, branche sa voiture, et tout s’éteint.'),
+    cli('La nuit, elle charge sans problème. C’est seulement *en rentrant du travail*.', 0, {
+      b: ['voit', 'À 19 h, noir']
+    }),
+    1,
+    tab('Aucun levier n’est tombé. C’est le compteur qui a coupé.', [], { sur: 'cpt', cpt: 'DÉPASS.' }),
+    hyp('Leviers en haut, message au compteur : je connais cette histoire.', 'xox'),
+    3,
+    gp('Borne : 7,4 kilowatts. Four et plaque : 4. Chauffage : 2. *13,4* pour un contrat de 9.', 'jauge', {
+      a: { min: 0, max: 16, v: 13.4, t: 'Puissance à 19 h 20', n: '13,4 kW', li: [[9, 'contrat 9 kVA']] }
+    }),
+    el('Passer à 15 kVA, c’est un abonnement plus cher toute l’année, pour deux heures par jour.', {
+      b: ['quest', 'Payer plus ?']
+    }),
+    cli('Et sinon ?', 0, { b: ['quest'] }),
+    el('On apprend à la borne à *se faire petite* quand la maison consomme.', {
+      b: ['oui', 'Elle s’adapte']
+    }),
+    2,
+    ...sec('C40 borne', 2),
+    4,
+    tab(
+      'Je pose un *module de délestage* qui lit la consommation au compteur, et je le relie à la borne. Maison gourmande : la borne baisse. Maison calme : elle remonte.',
+      [],
+      { sur: 've' }
+    ),
+    el('Et je programme la charge aux heures creuses, à partir de 22 h 30.', { b: ['temps', '22 h 30'] }),
+    5,
+    gp(
+      'Essai grandeur nature, four, plaque et voiture ensemble : la borne descend toute seule. Total *8,6*.',
+      'jauge',
+      {
+        a: {
+          min: 0,
+          max: 16,
+          v: 8.6,
+          t: 'Puissance, avec délestage',
+          n: '8,6 kW',
+          li: [[9, 'contrat 9 kVA']],
+          ok: 1
+        }
+      }
+    ),
+    ess('Dernier tour.', 3),
+    cr('L’économie d’abonnement paie le module en deux ou trois ans.')
+  ],
+  es: [['Four, plaque, voiture ensemble'], ['Charge programmée', '22 h 30'], ['Charge manuelle possible']],
+  cr: [
+    'Coupure générale au branchement de la voiture.',
+    'Dépassement : 13,4 kW pour 9 kVA.',
+    'Délestage de la borne, charge en heures creuses.',
+    'Contrat gardé à 9 kVA.'
+  ],
+  ret: 'Une borne de 7,4 kW, c’est une plaque de cuisson qui tourne des heures. Avant d’augmenter le contrat : heures creuses et délestage.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_onduleur',
+  g: 'nrj',
+  n: 4,
+  t: 'L’onduleur s’arrête au soleil',
+  s: 'Un câble trop fin fait monter la tension',
+  cl: 'M. Adam',
+  h: 'Mercredi, 13 h',
+  hy: ['Les panneaux', 'L’onduleur', 'Le câble entre l’onduleur et le tableau'],
+  p: [
+    0,
+    arr('Mercredi, 13 h. Plein soleil, et l’onduleur de monsieur Adam s’arrête.'),
+    cli('Le matin, il produit. *Dès que ça tape*, il se met en défaut. C’est un comble !', 0, {
+      b: ['sol', 'Il s’arrête au soleil']
+    }),
+    1,
+    gp(
+      'L’écran dit : *tension réseau trop haute*. Il s’est retiré tout seul, comme la norme le lui demande.',
+      'ondul',
+      { a: { l1: 'DÉFAUT', l2: 'U réseau haute' } }
+    ),
+    hyp(
+      'Les panneaux produisent, sinon il n’y aurait pas de défaut. Il faut regarder côté alternatif.',
+      'x..'
+    ),
+    3,
+    gp('Il redémarre. À pleine puissance, à ses bornes : *254 volts*. La limite est à 253.', 'ondul', {
+      a: { l1: '3 600 W', l2: 'injection', ok: 1 },
+      me: { t: 'V', a: 'L', b: 'N', v: '254', n: 'Bornes de l’onduleur', at: '253 V au plus', ok: false }
+    }),
+    gp(
+      'Au même moment, au tableau : *243 volts*. Le réseau est normal. Les 11 volts d’écart naissent *dans le câble*.',
+      'bornier',
+      {
+        a: {
+          t: 'Tableau, départ solaire',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ]
+        },
+        me: { t: 'V', a: 'L', b: 'N', v: '243', n: 'Au tableau', at: '253 V au plus', ok: true }
+      }
+    ),
+    hyp(
+      'Quand on injecte, la chute de tension marche à l’envers : l’onduleur doit *pousser plus haut* que le réseau.',
+      'xxo'
+    ),
+    gp(
+      'Le câble : 40 mètres en *2,5 millimètres carrés*, pour 16 ampères. Le calcul donne 11 volts. Tout colle.',
+      'disj',
+      { a: { c: 'C20', s: '2,5 mm²', lab: '40 m de câble' } }
+    ),
+    2,
+    ...sec('Départ solaire', 0),
+    4,
+    gp(
+      'Nouveau câble, en *6 millimètres carrés*. Avant d’ouvrir l’onduleur, je coupe aussi côté continu, à l’interrupteur prévu. *Jamais un connecteur solaire en charge.*',
+      'disj',
+      { a: { c: 'C20', s: '6 mm²', gros: 17, lab: 'câble neuf' } }
+    ),
+    5,
+    gp('Même soleil, même puissance, aux bornes de l’onduleur : *248 volts*. Il reste en route.', 'ondul', {
+      a: { l1: '3 600 W', l2: 'injection', ok: 1 },
+      me: { t: 'V', a: 'L', b: 'N', v: '248', n: 'Bornes de l’onduleur', at: '253 V au plus', ok: true }
+    }),
+    ess('Je reste jusqu’au pic de production.', 3),
+    cr('Je note le calcul : 1 % de chute, c’est ce qu’on vise en solaire.')
+  ],
+  es: [['Tension en pleine injection', '248 V'], ['Aucun arrêt à 13 h'], ['Production', '3 600 W']],
+  cr: [
+    'Onduleur en défaut aux heures ensoleillées.',
+    'Câble trop fin : 254 V à l’onduleur.',
+    '40 m remplacés en 6 mm² : 248 V.',
+    'Viser 1 % de chute côté alternatif.'
+  ],
+  ret: 'Un onduleur pousse le courant vers le réseau : sa tension est plus haute que celle du tableau. Câble long et fin, tension trop haute, et il s’arrête.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr }) => ({
+  id: 'f_mc4',
+  g: 'nrj',
+  n: 4,
+  t: 'La production a fondu',
+  s: 'Un connecteur solaire qui brûle sous le panneau',
+  cl: 'Mme Brun',
+  h: 'Lundi, 11 h',
+  hy: ['Les panneaux sont sales', 'Une chaîne de panneaux est coupée', 'L’onduleur'],
+  p: [
+    0,
+    arr('Lundi, 11 h. Ciel parfait, et la production de madame Brun a été divisée par deux.'),
+    cli('Sur l’application, c’est tombé *d’un coup*, mardi dernier.', 0, { b: ['sol', 'Moitié moins'] }),
+    1,
+    gp(
+      'L’onduleur a deux entrées, une par pan de toit. La première : *1 700 watts*. La seconde : *0*.',
+      'ondul',
+      { a: { l1: 'Entrée 1 : 1 700 W', l2: 'Entrée 2 : 0 W', ok: 1 } }
+    ),
+    hyp('Des panneaux sales baissent *petit à petit*. Une chute d’un coup, c’est une coupure.', 'x..'),
+    el(
+      'En continu, un arc ne s’éteint pas tout seul. Je coupe d’abord l’alternatif, puis le *sectionneur continu*. Et seulement après, je touche aux connecteurs.',
+      { b: ['coup', 'Dans cet ordre'] }
+    ),
+    3,
+    gp(
+      'Chaîne 2, à vide, multimètre en continu calibre 1 000 volts : *0 volt*. La chaîne 1, elle, donne 372.',
+      'mc4',
+      {
+        a: {},
+        me: { t: 'DC', a: 'p', b: 'n', v: '0', n: 'Chaîne 2, à vide', at: '370 V environ', ok: false }
+      }
+    ),
+    hyp('Un seul point ouvert suffit à couper toute la chaîne : les panneaux sont *en série*.', 'xox'),
+    gp(
+      'Sous le quatrième panneau, un connecteur a *fondu*. Le mâle et la femelle ne sont pas de la même marque : ils s’emboîtent, mais le contact est mauvais.',
+      'mc4',
+      { a: { brule: 1, lab: 'deux marques mélangées' } }
+    ),
+    2,
+    el('Harnais accroché, gants isolants. Même coupée, *une chaîne au soleil reste sous tension*.', {
+      b: ['eclair', 'Toujours vivante']
+    }),
+    4,
+    gp(
+      'Je refais les deux côtés avec *la même marque*, sertis à la pince prévue. Et je remplace les autres connexions mélangées avant qu’elles ne chauffent.',
+      'mc4',
+      { a: { lab: 'paire neuve, même marque' } }
+    ),
+    5,
+    gp('Chaîne 2, à vide : *371 volts*. Elle est revenue.', 'mc4', {
+      a: {},
+      me: { t: 'DC', a: 'p', b: 'n', v: '371', n: 'Chaîne 2, à vide', at: '370 V environ', ok: true }
+    }),
+    ess('Je referme le continu, puis l’alternatif. L’onduleur se synchronise.', 3),
+    cr('Je joins une photo du connecteur brûlé : c’est un départ de feu évité.')
+  ],
+  es: [['Chaîne 1', '1 720 W'], ['Chaîne 2', '1 690 W'], ['Connecteurs tous de même marque']],
+  cr: [
+    'Production divisée par deux d’un coup.',
+    'Connecteur brûlé sous un panneau, chaîne 2.',
+    'Connecteurs refaits, même marque partout.',
+    'Suivre la production sur l’application.'
+  ],
+  ret: 'Panneaux en série : un connecteur coupé, et toute la chaîne disparaît. On ne mélange jamais deux marques, et on ne débranche jamais en charge.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_sonnette',
+  g: 'nrj',
+  n: 1,
+  t: 'Personne n’ouvre',
+  s: 'Une sonnette en 8 volts, mesurée d’un bout à l’autre',
+  cl: 'M. Henry',
+  h: 'Vendredi, 17 h',
+  hy: ['Le transformateur', 'Le bouton', 'Le carillon'],
+  p: [
+    0,
+    arr('Vendredi, 17 h. Je sonne. Rien. Je frappe : c’est justement pour ça que je suis là.'),
+    cli('Je rate tous les colis. J’appuie, *pas un son*.', 0, { b: ['son', 'Muette'] }),
+    1,
+    hyp(
+      'Trois éléments en boucle : un transformateur au tableau, un bouton dehors, un carillon dedans.',
+      '...'
+    ),
+    3,
+    gp(
+      'Au tableau, entrée du transformateur : 230 volts. Sa sortie : *8,4 volts*. Il est bon, et sans danger de ce côté.',
+      'bornier',
+      {
+        a: {
+          t: 'Transformateur de sonnette',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['8 V', '#c9b273'],
+            ['0', '#c9b273']
+          ]
+        },
+        me: { t: 'V', a: '8 V', b: '0', v: '8,4', n: 'Sortie du transformateur', at: '8 V', ok: true }
+      }
+    ),
+    gp(
+      'Dehors, bouton ouvert. Entre ses deux fils : *8,4 volts*. La boucle arrive jusqu’ici, à travers le carillon.',
+      'bornier',
+      {
+        a: {
+          t: 'Bouton de la porte',
+          f: [
+            ['1', '#c9b273'],
+            ['2', '#c9b273']
+          ]
+        },
+        me: { t: 'V', a: '1', b: '2', v: '8,4', n: 'Aux bornes du bouton', at: '8 V', ok: true }
+      }
+    ),
+    hyp(
+      'Les 8 volts attendent au bouton. Le transformateur, les fils et le carillon *forment donc une boucle continue*.',
+      'x.x'
+    ),
+    el('Le test le plus simple : je touche les deux fils ensemble, une seconde. *Ding dong !*', {
+      b: ['son', 'Ding dong !']
+    }),
+    hyp('Le carillon chante. Il ne reste que le bouton.', 'xox'),
+    gp(
+      'Dix ans de pluie : les deux lames sont *vertes*. Elles se touchent, et le courant ne passe plus.',
+      'contact',
+      { a: { sale: 1, lab: 'contacts oxydés' } }
+    ),
+    2,
+    el(
+      '8 volts, c’est de la très basse tension : pas de risque ici. Mais *au tableau*, le transformateur est en 230 : là, je coupe.',
+      { b: ['coup', '230 au tableau'] }
+    ),
+    4,
+    gp(
+      'Bouton neuf, étanche, avec un joint de silicone *en haut et sur les côtés*, jamais en bas : l’eau doit pouvoir ressortir.',
+      'bornier',
+      {
+        a: {
+          t: 'Bouton de la porte',
+          f: [
+            ['1', '#c9b273'],
+            ['2', '#c9b273']
+          ],
+          lab: 'bouton étanche'
+        }
+      }
+    ),
+    5,
+    ess('Je ferme la porte, et c’est lui qui m’ouvre.', 3),
+    cr('Un quart d’heure. Et plus aucun colis manqué.')
+  ],
+  es: [['Cinq appuis, cinq sonneries'], ['Transformateur froid'], ['Bouton bien étanche']],
+  cr: [
+    'Sonnette muette.',
+    'Contacts du bouton oxydés par la pluie.',
+    'Bouton étanche posé.',
+    'Rien à prévoir.'
+  ],
+  ret: 'Tension aux bornes d’un bouton relâché : toute la boucle est bonne. Pont d’une seconde entre ses deux fils : si ça sonne, c’est le bouton.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr }) => ({
+  id: 'f_rj45',
+  g: 'nrj',
+  n: 2,
+  t: 'La fibre au ralenti',
+  s: 'Une paire manquante dans une prise réseau',
+  cl: 'M. Lucas',
+  h: 'Mardi, 14 h 30',
+  hy: ['La box ou le fournisseur', 'Une paire coupée dans la prise', 'L’ordinateur'],
+  p: [
+    0,
+    arr('Mardi, 14 h 30. Monsieur Lucas paie la fibre, et reçoit dix fois moins.'),
+    cli('Au salon, 900 mégas. Dans mon bureau, *94*, jamais plus.', 0, { b: ['net', '94 au bureau'] }),
+    el('94 ? Ce chiffre-là, je le connais. Ce n’est pas un hasard.', { b: ['quest', 'Pile 94…'] }),
+    1,
+    hyp('Même ordinateur, même box, une autre prise : 900. C’est *le lien vers le bureau*.', 'x.x'),
+    gp(
+      'Un réseau à 100 mégas utilise *deux paires*. Le gigabit a besoin *des quatre*. Une paire en moins, et tout retombe à 100.',
+      'plaque',
+      {
+        a: {
+          t: 'CÂBLE RÉSEAU',
+          l: [
+            ['Paires', '4'],
+            ['100 Mb/s', '2 paires'],
+            ['1 000 Mb/s', '4 paires', 1]
+          ],
+          lab: '94 mesurés = lien à 100'
+        }
+      }
+    ),
+    3,
+    gp('Testeur aux deux bouts. Fils 1, 2, 3, 4, 5, 6 : bons. *7 et 8 : ouverts*.', 'rj', {
+      a: { faux: 1 },
+      me: { t: 'RJ', a: 'p', v: '7-8 OUV', n: 'Du coffret au bureau', at: '8 fils sur 8', ok: false }
+    }),
+    hyp('La paire brune ne passe pas. Le câble est rarement en cause : je regarde *les connecteurs*.', 'xox'),
+    gp(
+      'Dans la prise du bureau, la paire marron n’est pas enfoncée au fond des contacts. Et les paires sont *détorsadées sur cinq centimètres*.',
+      'rj',
+      { a: { faux: 1, lab: 'paire marron mal insérée' } }
+    ),
+    4,
+    gp(
+      'Je recoupe, je suis le code *T568B* imprimé sur la prise, le même que de l’autre côté, et je garde les torsades *jusqu’au dernier centimètre*.',
+      'rj',
+      { a: { lab: 'T568B aux deux bouts' } }
+    ),
+    5,
+    gp('Huit fils sur huit, dans l’ordre.', 'rj', {
+      a: {},
+      me: { t: 'RJ', a: 'p', v: '8 / 8', n: 'Du coffret au bureau', at: '8 fils sur 8', ok: true }
+    }),
+    cli('*930* ! C’est le jour et la nuit.', 1, { b: ['net', '930 !'] }),
+    ess('J’en profite pour tester les autres prises du coffret.', 3),
+    cr('Je colle une étiquette à chaque bout de câble.')
+  ],
+  es: [['Débit au bureau', '930 Mb/s'], ['Autres prises testées'], ['Prises repérées au coffret']],
+  cr: [
+    'Bureau limité à 94 Mb/s.',
+    'Paire marron mal insérée dans la prise RJ45.',
+    'Prise refaite en T568B, 8 fils sur 8.',
+    'Rien à prévoir.'
+  ],
+  ret: 'Un débit collé à 94 ou 95 : le lien est tombé à 100 Mb/s, il manque une paire. On refait la prise avant de soupçonner le câble ou l’opérateur.'
+}));
+
+film(({ arr, cli, el, tab, gp, hyp, ess, cr, sec }) => ({
+  id: 'f_orage',
+  g: 'nrj',
+  n: 2,
+  t: 'Le lendemain de l’orage',
+  s: 'Un parafoudre qui s’est sacrifié',
+  cl: 'Mme Muller',
+  h: 'Dimanche, 9 h 30',
+  dec: 'pluie',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  hy: ['Le tableau a été touché', 'Le parafoudre est en fin de vie', 'La box est grillée'],
+  p: [
+    0,
+    arr('Dimanche, 9 h 30. L’orage de la nuit est tombé tout près de chez madame Muller.'),
+    cli('Tout remarche, sauf qu’il y a un *voyant rouge* dans le tableau. C’est grave ?', 0, {
+      b: ['eclair', 'Un voyant rouge']
+    }),
+    el('C’est plutôt une bonne nouvelle : quelqu’un s’est battu pour vous cette nuit.', {
+      b: ['oui', 'Il vous a protégée']
+    }),
+    1,
+    gp('Le voilà. Le *parafoudre* : fenêtre verte, il veille. Fenêtre rouge, *il ne protège plus*.', 'para', {
+      a: { hs: 1, lab: 'fin de vie' }
+    }),
+    hyp('Il a envoyé la surtension vers la terre, et il y a laissé sa cartouche.', '.o.'),
+    3,
+    tab('Je vérifie que le reste a tenu. Différentiels au bouton test : *ils coupent tous les deux*.', [
+      'ID1!',
+      'ID1+',
+      'ID2!',
+      'ID2+'
+    ]),
+    gp('Et la terre, sans laquelle un parafoudre ne sert à rien : *35 ohms*.', 'terre', {
+      a: { ouv: 1 },
+      me: { t: 'T', a: 'a', v: '35', n: 'Prise de terre, barrette ouverte', at: '100 Ω au plus', ok: true }
+    }),
+    2,
+    ...sec('Général', 1),
+    4,
+    gp('La cartouche se déboîte, une neuve prend sa place, *même référence*. La fenêtre est verte.', 'para', {
+      a: { lab: 'cartouche neuve' }
+    }),
+    el(
+      'Ses fils doivent rester *très courts*, moins de cinquante centimètres en tout, sinon la surtension passe quand même.',
+      { b: ['outil', 'Fils courts'] }
+    ),
+    5,
+    tab('Je remets tout en service, circuit par circuit.', ['gen-', 'gen+']),
+    cli('Et la prochaine fois ?', 0, { b: ['quest', 'Et après ?'] }),
+    el('Orage annoncé : vous débranchez la télé et la box. *Aucune protection n’arrête un coup direct.*', {
+      b: ['prise', 'On débranche']
+    }),
+    ess('Dernier tour.', 3),
+    cr('Photo de la cartouche pour l’assurance.')
+  ],
+  es: [['Parafoudre', 'vert'], ['Prise de terre', '35 Ω'], ['Différentiels testés']],
+  cr: [
+    'Voyant rouge au tableau après l’orage.',
+    'Parafoudre en fin de vie.',
+    'Cartouche remplacée, terre contrôlée.',
+    'Regarder le voyant après chaque gros orage.'
+  ],
+  ret: 'Un parafoudre s’use à la place de tes appareils. Vert, il veille. Rouge, on change la cartouche. Sans bonne terre, il ne sert à rien.'
+}));
+
+// ─── src/45-animations/59w_film_ins.js ───
+/** Interventions filmées : chantiers d'installation (voir 59m_film_moteur.js) */
+const FL_TBI = [
+  ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+  ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+];
+
+film(({ arr, cli, el, tab, gp, mur, ess, cr, sec }) => ({
+  id: 'c_prise',
+  g: 'ins',
+  n: 1,
+  t: 'Ajouter une prise',
+  s: 'De la visite à la mesure, une prise de plus dans le salon',
+  cl: 'Mme Vasseur',
+  h: 'Lundi, 9 h',
+  tb: FL_TBI,
+  mur: {
+    L: 3,
+    por: 2.05,
+    o: [
+      { t: 'prise', x: 0.6, h: 0.3 },
+      { t: 'prise', x: 1.6, h: 0.3, n: '30 cm' }
+    ],
+    ch: [[0.6, 0.3, 1.6, 0.3]]
+  },
+  p: [
+    0,
+    arr('Lundi, 9 h. Madame Vasseur veut une prise derrière son nouveau meuble télé.'),
+    cli('Vous pouvez la prendre *sur celle d’à côté* ?', 1, { b: ['prise', 'Une de plus ici'] }),
+    el('Peut-être. Il faut d’abord compter ce qu’il y a déjà sur ce circuit.', {
+      b: ['quest', 'Combien déjà ?']
+    }),
+    tab(
+      'Circuit 20 ampères, en 2,5 millimètres carrés : *12 prises au maximum*. J’en compte sept. Il reste de la place.',
+      [],
+      { sur: 'pr', pres: 1 }
+    ),
+    mur(
+      'Je trace. L’axe d’une prise doit être *à 5 centimètres du sol au moins*. Ici, je m’aligne sur les autres : 30 centimètres.',
+      'trace'
+    ),
+    1,
+    ...sec('C20 prises salon', 0),
+    2,
+    mur(
+      'Saignée droite, puis le trou de la boîte à la scie cloche. Je *vérifie au détecteur* avant de creuser : rien ne passe ici.',
+      'saignee'
+    ),
+    mur(
+      'Boîte d’encastrement et gaine : elle entre dans la boîte, et elle tient. *Pas de fil sans gaine* dans un mur.',
+      'gaine'
+    ),
+    mur(
+      'Je tire phase, neutre et terre en 2,5 millimètres carrés, la même section que le circuit. Quinze centimètres dépassent.',
+      'fils'
+    ),
+    mur('Je rebouche et je laisse sécher.', 'rebouche'),
+    3,
+    gp(
+      'Dénudage à la longueur gravée au dos de la prise. *Trop long, le cuivre dépasse. Trop court, la borne serre l’isolant.*',
+      'denude',
+      { a: { t: 'bon', cote: '11 mm', lab: 'la bonne longueur' } }
+    ),
+    gp('Bleu sur N, vert-jaune sur la terre, phase sur L. Je tire sur chaque fil.', 'borne', {
+      a: { lab: 'tirés un par un' }
+    }),
+    4,
+    gp('Avant de remettre le courant, la terre : *0,3 ohm* jusqu’au tableau.', 'borne', {
+      a: {},
+      me: { t: 'C', a: 'T', v: '0,3', n: 'Terre de la prise vers le tableau', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    gp('Courant remis : *231 volts* entre phase et neutre.', 'prise', {
+      a: {},
+      me: { t: 'V', a: 'L', b: 'N', v: '231', n: 'Phase et neutre', at: '230 V', ok: true }
+    }),
+    ess('Derniers contrôles.', 4),
+    cr('Je note le nouveau nombre de prises sur le schéma du tableau.')
+  ],
+  es: [['Terre', '0,3 Ω'], ['Tension', '231 V'], ['Bouton test : il coupe'], ['Prise droite, sans jeu']],
+  cr: [
+    'Une prise 16 A ajoutée sur le circuit salon.',
+    'Terre 0,3 Ω, tension 231 V, différentiel testé.',
+    'Schéma du tableau mis à jour : 8 prises.',
+    'Il reste 4 prises possibles sur ce circuit.'
+  ],
+  ret: '2,5 mm² et 20 A : 12 prises au plus. 1,5 mm² et 16 A : 8 prises. On compte avant d’ajouter, et on reprend la même section.'
+}));
+
+film(({ arr, el, tab, ban, gp, mur, ess, cr, sec, cli }) => ({
+  id: 'c_lampe',
+  g: 'ins',
+  n: 1,
+  t: 'Créer un point lumineux',
+  s: 'Un interrupteur, un DCL, et la phase au bon endroit',
+  cl: 'M. Gillet',
+  h: 'Mardi, 8 h 30',
+  lieu: 'chantier',
+  tb: FL_TBI,
+  m: { cir: 'sa', on: [], lab: { Q: 'C16 éclairage', S: 'Interrupteur', E: 'Chambre' } },
+  mur: {
+    L: 3,
+    por: 0.35,
+    o: [
+      { t: 'inter', x: 1.45, h: 1.1, n: '1,10 m' },
+      { t: 'plaf', x: 2.3, h: 2.5 }
+    ],
+    ch: [
+      [1.45, 1.1, 1.45, 2.5],
+      [1.45, 2.47, 2.3, 2.47]
+    ]
+  },
+  p: [
+    0,
+    arr('Mardi, 8 h 30. Une chambre neuve, des murs nus, et tout à faire.'),
+    mur(
+      'L’interrupteur se place *près de la porte, côté poignée*, entre 90 centimètres et 1 mètre 30 du sol. Je choisis 1 mètre 10.',
+      'trace'
+    ),
+    tab(
+      'Un circuit d’éclairage : 1,5 millimètre carré, 16 ampères au plus, et *8 points lumineux* au maximum. Celui-ci est le cinquième.',
+      [],
+      { sur: 'ec' }
+    ),
+    1,
+    ...sec('C16 éclairage', 1),
+    2,
+    mur(
+      'Boîte pour l’interrupteur, boîte au plafond, et les gaines entre les deux, sans coude serré.',
+      'gaine'
+    ),
+    mur(
+      'Fils tirés. Au plafond : phase commandée, neutre, *et la terre*, même si la lampe de demain n’en a pas besoin.',
+      'fils'
+    ),
+    3,
+    ban(
+      'Le principe : la phase va *d’abord à l’interrupteur*, puis repart en orange vers la lampe. Neutre et terre y vont directement.',
+      '',
+      { sans: 1, hl: 'S' }
+    ),
+    gp('Au plafond, un *socle DCL* : la lampe se branchera comme une prise, sans toucher aux fils.', 'dcl', {
+      a: {}
+    }),
+    4,
+    gp('Hors tension : continuité de la terre jusqu’au DCL, *0,4 ohm*.', 'dcl', {
+      a: {},
+      me: { t: 'C', a: 'T', v: '0,4', n: 'Terre du DCL vers le tableau', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    ban('Sous tension, interrupteur sur arrêt : *2 volts* à la lampe, autant dire rien.', '', {
+      acts: ['Q'],
+      me: { t: 'V', a: 'E.L', b: 'E.PE', n: 'Phase et terre, éteint', at: 'presque 0 V', ok: true }
+    }),
+    ban('Interrupteur sur marche : elle s’allume, avec *la tension du réseau* à ses bornes.', '', {
+      acts: ['S'],
+      me: { t: 'V', a: 'E.L', b: 'E.N', n: 'Phase et neutre, allumé', at: '230 V', ok: true }
+    }),
+    ess('Une ampoule de chantier sur le DCL, et je passe à la chambre suivante.', 3),
+    cr('Le peintre peut venir : les boîtes sont protégées.')
+  ],
+  es: [['Éteint : phase coupée'], ['Allumé', '228 V'], ['Terre au DCL', '0,4 Ω']],
+  cr: [
+    'Un point lumineux en plafond, un interrupteur.',
+    'Terre 0,4 Ω, phase coupée à l’arrêt.',
+    'Socle DCL avec sa fiche et sa douille.',
+    'Lampe à brancher sur la fiche DCL.'
+  ],
+  ret: 'Phase à l’interrupteur, retour à la lampe, neutre et terre en direct. Un DCL à chaque point lumineux, 8 points au plus par circuit.'
+}));
+
+film(({ arr, el, ban, gp, mur, ess, cr, sec, cli }) => ({
+  id: 'c_vv',
+  g: 'ins',
+  n: 2,
+  t: 'Monter un va-et-vient',
+  s: 'Deux navettes, deux communs, quatre essais',
+  cl: 'Mme Paris',
+  h: 'Mercredi, 8 h',
+  lieu: 'chantier',
+  m: { cir: 'vv', on: [], lab: { Q: 'C16 éclairage', S1: 'Bas', S2: 'Haut', E: 'Escalier' } },
+  mur: {
+    L: 3,
+    o: [
+      { t: 'inter', x: 0.4, h: 1.1, n: '1,10 m' },
+      { t: 'inter', x: 2.6, h: 1.1, n: '1,10 m' },
+      { t: 'plaf', x: 1.5, h: 2.5 }
+    ],
+    ch: [
+      [0.4, 1.1, 0.4, 2.5],
+      [2.6, 1.1, 2.6, 2.5],
+      [0.4, 2.47, 2.6, 2.47]
+    ]
+  },
+  p: [
+    0,
+    arr('Mercredi, 8 h. Un escalier : on allume en bas, on éteint en haut.'),
+    mur(
+      'Un bouton à chaque bout. Un escalier doit s’allumer *de chaque niveau* : ce n’est pas du confort, c’est pour ne pas tomber.',
+      'trace'
+    ),
+    el(
+      'Je compte mes fils avant de choisir la gaine. Entre les deux boutons : *deux navettes*. Plus ce qui va à la lampe.',
+      { b: ['outil', 'Compter les fils'] }
+    ),
+    1,
+    ...sec('C16 éclairage', 2),
+    2,
+    mur(
+      'Gaines posées. Les fils ne doivent remplir *qu’un tiers* de la gaine : sinon ils ne passent pas, et ils chauffent.',
+      'gaine'
+    ),
+    mur('Fils tirés. Je les repère *tout de suite* : phase, navette 1, navette 2, retour.', 'fils'),
+    3,
+    gp('Bouton du bas : la *phase au commun*, marqué L. Les deux navettes sur 1 et 2.', 'bornier', {
+      a: {
+        t: 'Va-et-vient du bas',
+        f: [
+          ['1', 'R'],
+          ['2', 'R'],
+          ['L', 'L']
+        ]
+      }
+    }),
+    gp(
+      'Bouton du haut : les navettes sur 1 et 2, dans l’ordre qu’on veut, et le *retour de lampe au commun*.',
+      'bornier',
+      {
+        a: {
+          t: 'Va-et-vient du haut',
+          f: [
+            ['1', 'R'],
+            ['2', 'R'],
+            ['L', '#f57c00']
+          ]
+        }
+      }
+    ),
+    4,
+    ban(
+      'Je suis la phase du doigt : elle entre au commun du bas, prend une navette, ressort au commun du haut, *et va à la lampe*.',
+      '',
+      { sans: 1 }
+    ),
+    5,
+    ban(
+      'Sous tension, je fais les quatre combinaisons. *Chaque* bouton change *toujours* l’état de la lampe.',
+      '',
+      { acts: ['Q', 'S1', 'S2', 'S1', 'S2'] }
+    ),
+    ess('Quatre essais, jamais trois.', 3),
+    cr('Je note la couleur des navettes sur le plan.')
+  ],
+  es: [['Quatre combinaisons'], ['Lampe éteinte : phase coupée'], ['Terre au DCL', '0,4 Ω']],
+  cr: [
+    'Va-et-vient d’escalier, deux commandes.',
+    'Quatre combinaisons, terre 0,4 Ω.',
+    'Plan avec le repérage des fils.',
+    'Rien à prévoir.'
+  ],
+  ret: 'Phase au commun du premier, retour de lampe au commun du second, deux navettes entre les deux. Et on essaie les quatre positions.'
+}));
+
+film(({ arr, el, tab, ban, gp, mur, ess, cr, sec, cli }) => ({
+  id: 'c_circuit',
+  g: 'ins',
+  n: 2,
+  t: 'Un circuit de prises neuf',
+  s: 'Du tableau à la dernière prise, en repiquage',
+  cl: 'M. Charles',
+  h: 'Jeudi, 8 h 15',
+  lieu: 'chantier',
+  tb: FL_TBI,
+  m: { cir: 'repiq', on: [], lab: { Q: 'C20 bureau', P1: 'Prise 1', P2: 'Prise 2', P3: 'Prise 3' } },
+  mur: {
+    L: 3,
+    o: [
+      { t: 'prise', x: 0.5, h: 0.3 },
+      { t: 'prise', x: 1.5, h: 0.3, n: '30 cm' },
+      { t: 'prise', x: 2.5, h: 0.3 }
+    ],
+    ch: [
+      [0.5, 0.3, 2.5, 0.3],
+      [0.5, 0.3, 0.5, 2.5]
+    ]
+  },
+  p: [
+    0,
+    arr('Jeudi, 8 h 15. Un garage devient un bureau : il lui faut son circuit.'),
+    el(
+      'Trois postes de travail, une imprimante. Je prévois *2,5 millimètres carrés et 20 ampères* : jusqu’à 12 prises.',
+      { b: ['prise', '2,5 mm² et 20 A'] }
+    ),
+    mur(
+      'Implantation au cordeau et au laser. Une descente depuis le plafond, puis une ligne droite.',
+      'trace'
+    ),
+    1,
+    ...sec('Général', 0),
+    2,
+    mur('Boîtes alignées, gaines clipsées. Je laisse un *tire-fil* dans chacune.', 'gaine'),
+    mur(
+      'Trois conducteurs, d’un seul tenant entre deux boîtes : *jamais de raccord dans une gaine*.',
+      'fils'
+    ),
+    3,
+    ban(
+      'Le repiquage : la première prise nourrit la deuxième, qui nourrit la troisième. *Chaque borne reçoit deux fils*, un qui arrive, un qui repart.',
+      '',
+      { sans: 1, hl: 'P1 P2 P3' }
+    ),
+    gp(
+      'Au tableau, phase et neutre sous le *même* disjoncteur, terre sur la barrette. Une étiquette, tout de suite.',
+      'disj',
+      { a: { c: 'C20', s: '2,5 mm²', lab: 'Prises bureau' } }
+    ),
+    4,
+    gp('Isolement, rien de branché : *plus de 500 mégohms* entre les conducteurs et la terre.', 'cable', {
+      a: { t: 'bon' },
+      me: {
+        t: 'M',
+        a: 'L',
+        b: 'T',
+        v: '> 500',
+        n: 'Conducteurs vers la terre',
+        at: 'plus de 0,5 MΩ',
+        ok: true
+      }
+    }),
+    gp(
+      'Terre mesurée à la prise *la plus éloignée* : 0,6 ohm. Si la dernière est bonne, le chemin est bon.',
+      'borne',
+      {
+        a: {},
+        me: { t: 'C', a: 'T', v: '0,6', n: 'Terre de la dernière prise', at: 'moins de 2 Ω', ok: true }
+      }
+    ),
+    5,
+    ban('Sous tension, je mesure à la dernière prise.', 'P2 P3', {
+      acts: ['Q'],
+      me: { t: 'V', a: 'P3.L', b: 'P3.N', n: 'Dernière prise', at: '230 V', ok: true }
+    }),
+    ess('Le différentiel se teste *depuis une prise*, pas seulement au bouton.', 4),
+    cr('Le schéma du tableau est complété.')
+  ],
+  es: [
+    ['Isolement', '> 500 MΩ'],
+    ['Terre, dernière prise', '0,6 Ω'],
+    ['Différentiel à 30 mA', '26 ms'],
+    ['Polarité de chaque prise']
+  ],
+  cr: [
+    'Circuit de 3 prises, 2,5 mm², C20.',
+    'Isolement, terre et différentiel mesurés.',
+    'Schéma et étiquettes à jour.',
+    'Neuf prises encore possibles.'
+  ],
+  ret: 'Un circuit neuf se contrôle dans l’ordre : continuité de la terre, isolement, puis tension. On mesure toujours au point le plus éloigné.'
+}));
+
+film(({ arr, cli, el, tab, gp, ess, cr, sec }) => ({
+  id: 'c_rangee',
+  g: 'ins',
+  n: 3,
+  t: 'Une rangée de plus au tableau',
+  s: 'Différentiel, disjoncteurs, peigne et repérage',
+  cl: 'Mme Bertrand',
+  h: 'Vendredi, 9 h',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'fo:20', 'pl:32', 'lv:20', 'll:20']
+  ],
+  tb0: ['gen-', 'ID2-', 'fo-', 'pl-', 'lv-', 'll-'],
+  p: [
+    0,
+    arr('Vendredi, 9 h. Une cuisine neuve arrive : four, plaque, lave-vaisselle, lave-linge.'),
+    el(
+      'Quatre gros appareils, donc *quatre circuits spécialisés*. Et la plaque avec le lave-linge veulent un différentiel *type A*.',
+      { b: ['outil', '4 circuits, type A'] }
+    ),
+    gp(
+      'Le calibre du différentiel : les calibres de cuisson et de prises comptent *pour moitié*. 32, 20, 20 et 20 font 92, la moitié 46. Un *63 ampères* est tranquille.',
+      'plaque',
+      {
+        a: {
+          t: 'CUISINE',
+          l: [
+            ['Plaque', '32 A'],
+            ['Four', '20 A'],
+            ['Lave-vaisselle', '20 A'],
+            ['Lave-linge', '20 A'],
+            ['Différentiel', '63 A type A', 1]
+          ]
+        }
+      }
+    ),
+    1,
+    ...sec('Général', 1),
+    el(
+      'L’arrivée du général reste *sous tension*, même général coupé. Écran, gants, et un cache isolant dessus.',
+      { b: ['eclair', 'L’amont reste vivant'] }
+    ),
+    2,
+    tab(
+      'Je clipse sur le rail : *le différentiel à gauche*, puis ses disjoncteurs. 32 ampères pour la plaque, 20 pour les autres.',
+      [],
+      { sur: 'ID2' }
+    ),
+    3,
+    gp(
+      'Le *peigne* relie le différentiel aux disjoncteurs, par le haut : phase et neutre en même temps, coupé à la bonne longueur, bouts protégés.',
+      'disj',
+      { a: { c: 'C20', s: '2,5 mm²', lab: 'peigne par le haut' } }
+    ),
+    gp(
+      'Les départs par le bas. Chaque vert-jaune sur *sa* vis de la barrette, serré au couple indiqué.',
+      'barre',
+      { a: { lab: 'une vis par conducteur' } }
+    ),
+    4,
+    tab('Hors tension, isolement de chaque départ. *Tous au-dessus de 200 mégohms.*', [], { rg: 1 }),
+    5,
+    tab('Remise sous tension dans l’ordre : général, différentiel, puis *un disjoncteur à la fois*.', [
+      'gen+',
+      'ID2+',
+      'fo+',
+      'pl+',
+      'lv+',
+      'll+'
+    ]),
+    tab('Bouton test : la rangée du bas tombe, *celle du haut reste*. C’est ce que je voulais voir.', [
+      'ID2!',
+      'ID2+'
+    ]),
+    ess('Je laisse de la place : *20 % de réserve* dans le coffret.', 4),
+    cr('Schéma et repérage collés dans la porte.')
+  ],
+  es: [
+    ['Isolement des 4 départs', '> 200 MΩ'],
+    ['Test 30 mA', '21 ms'],
+    ['Serrage au couple'],
+    ['Étiquettes lisibles']
+  ],
+  cr: [
+    'Rangée cuisine : ID 63 A type A, 4 circuits.',
+    'Isolement, différentiel, serrages.',
+    'Schéma et repérage dans la porte.',
+    'Resserrer les bornes dans un an.'
+  ],
+  ret: 'Différentiel d’abord, disjoncteurs ensuite, peigne en haut, départs en bas. Plaque et lave-linge sous un type A. Et 8 circuits au plus par différentiel.'
+}));
+
+film(({ arr, el, tab, ban, gp, ess, cr, sec, cli }) => ({
+  id: 'c_ballon',
+  g: 'ins',
+  n: 2,
+  t: 'Brancher un chauffe-eau',
+  s: 'Un circuit de puissance, un circuit de commande',
+  cl: 'M. Royer',
+  h: 'Lundi, 13 h 30',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'ce:20', 'cj'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: {
+    cir: 'ce',
+    on: [],
+    lab: { Q: 'C20 ballon', Q2: 'C2 commande', T: 'Compteur', K: 'Contacteur', CE: 'Ballon' }
+  },
+  p: [
+    0,
+    arr('Lundi, 13 h 30. Le plombier a posé un ballon de 200 litres. À moi de jouer.'),
+    gp(
+      'La plaque : *2 200 watts*. Divisés par 230, 9,6 ampères. Circuit dédié en 2,5 millimètres carrés, 20 ampères.',
+      'plaque',
+      {
+        a: {
+          t: 'CHAUFFE-EAU 200 L',
+          l: [
+            ['Tension', '230 V ~'],
+            ['Puissance', '2 200 W', 1],
+            ['Protection', 'IP24']
+          ],
+          lab: '2 200 ÷ 230 = 9,6 A'
+        }
+      }
+    ),
+    1,
+    ...sec('Général', 2),
+    2,
+    tab(
+      'Au tableau : un disjoncteur 20 ampères et un *contacteur jour/nuit* à côté. Il fermera le circuit pendant les heures creuses.',
+      [],
+      { sur: 'cj' }
+    ),
+    3,
+    ban('La puissance, en gros fil : disjoncteur, *contacts du contacteur*, ballon.', '', {
+      sans: 1,
+      hl: 'Q K CE'
+    }),
+    ban(
+      'La commande, en 1,5 : un disjoncteur de *2 ampères*, le contact du compteur, la bobine A1 et A2.',
+      '',
+      { sans: 1, hl: 'Q2 T K' }
+    ),
+    gp(
+      'Au ballon, une *sortie de câble* fixée au mur, et une gaine souple. Phase, neutre, terre sur le bornier.',
+      'ceau',
+      { a: {} }
+    ),
+    4,
+    gp(
+      'Résistance : *24 ohms*, conforme à la plaque. Isolement vers la cuve : plus de 100 mégohms.',
+      'ceau',
+      {
+        a: {},
+        me: { t: 'R', a: 'R1', b: 'R2', v: '24', n: 'Résistance du ballon', at: '24 Ω environ', ok: true }
+      }
+    ),
+    el(
+      'Le ballon est *plein* ? J’ouvre un robinet d’eau chaude : l’eau coule sans air. Alors oui, je peux mettre le courant.',
+      { b: ['eau', 'Plein, sans air'] }
+    ),
+    5,
+    ban('Heures creuses simulées : le contacteur colle, le ballon chauffe.', 'K CE T', {
+      acts: ['Q', 'Q2', 'T'],
+      me: { t: 'A', a: 'K.2~CE.L', v: '9,5', n: 'Courant du ballon', at: '9,6 A environ', ok: true }
+    }),
+    ess('Contacteur sur AUTO avant de partir.', 4),
+    cr('Je montre la marche forcée à monsieur Royer, et comment en sortir.')
+  ],
+  es: [['Courant en chauffe'], ['Terre du ballon', '0,3 Ω'], ['Positions 0, AUTO, I'], ['Remis sur AUTO']],
+  cr: [
+    'Circuit chauffe-eau 2,5 mm², C20, contacteur.',
+    'Résistance, isolement, terre, commande.',
+    'Mode d’emploi du contacteur au tableau.',
+    'Groupe de sécurité : une fois par mois.'
+  ],
+  ret: 'Puissance et commande sont deux circuits séparés, avec chacun son disjoncteur : 20 A et 2 A. Et jamais de courant avant l’eau.'
+}));
+
+film(({ arr, el, tab, gp, mur, ess, cr, sec, cli }) => ({
+  id: 'c_plaque',
+  g: 'ins',
+  n: 2,
+  t: 'Alimenter une plaque de cuisson',
+  s: '32 ampères, 6 mm², et une sortie de câble',
+  cl: 'Mme Klein',
+  h: 'Mardi, 9 h',
+  lieu: 'chantier',
+  tb: FL_TBI,
+  mur: {
+    L: 3,
+    dec: 'cuisine',
+    o: [
+      { t: 'prise', x: 0.6, h: 1.1 },
+      { t: 'prise', x: 1.5, h: 0.3 },
+      { t: 'prise', x: 2.4, h: 1.1 }
+    ],
+    ch: [[1.5, 0.3, 1.5, 2.5]]
+  },
+  p: [
+    0,
+    arr('Mardi, 9 h. Cuisine à nu : c’est le moment, avant les meubles.'),
+    mur(
+      'La sortie de câble se place *derrière le meuble de la plaque*, accessible. Les prises du plan de travail, elles, à 8 centimètres au moins au-dessus, *jamais au-dessus des feux*.',
+      'trace',
+      { cote: false }
+    ),
+    gp(
+      '7 200 watts, 31 ampères. Il faut du *6 millimètres carrés* et un disjoncteur 32. Aucune prise ordinaire n’accepte ça.',
+      'plaque',
+      {
+        a: {
+          t: 'TABLE INDUCTION',
+          l: [
+            ['Tension', '230 V ~'],
+            ['Puissance', '7 200 W', 1]
+          ],
+          lab: '6 mm² et 32 A'
+        }
+      }
+    ),
+    1,
+    ...sec('Général', 0),
+    2,
+    mur(
+      'Une gaine de 25, large : trois fils de 6 millimètres carrés, ça tient de la place et ça *se tire droit*.',
+      'gaine',
+      { cote: false }
+    ),
+    mur('Phase, neutre, terre. Une seule longueur du tableau à la sortie, *sans aucun raccord*.', 'fils', {
+      cote: false
+    }),
+    3,
+    gp(
+      'Sortie de câble 32 ampères : bornes propres, serrées *au tournevis dynamométrique*, câble bridé pour qu’il ne s’arrache pas.',
+      'bornier',
+      {
+        a: {
+          t: 'Sortie de câble 32 A',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ],
+          lab: 'serré au couple'
+        }
+      }
+    ),
+    tab(
+      'Au tableau, 32 ampères sous un différentiel *type A* : l’électronique d’une plaque peut aveugler un type AC.',
+      [],
+      { sur: 'pl' }
+    ),
+    4,
+    gp('Isolement avant de brancher la plaque : *plus de 500 mégohms*.', 'bornier', {
+      a: {
+        t: 'Sortie de câble 32 A',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'M', a: 'L', b: 'PE', v: '> 500', n: 'Phase vers la terre', at: 'plus de 0,5 MΩ', ok: true }
+    }),
+    5,
+    gp(
+      'Les quatre feux à fond : *30,8 ampères*. Après dix minutes, les bornes sont à peine tièdes.',
+      'bornier',
+      {
+        a: {
+          t: 'Sortie de câble 32 A',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ]
+        },
+        me: { t: 'A', a: 'L', v: '30,8', n: 'Quatre feux à fond', at: '32 A au plus', ok: true }
+      }
+    ),
+    ess('Dernier tour.', 3),
+    cr('Je note « 6 mm² » sur le schéma, à côté du 32 ampères.')
+  ],
+  es: [
+    ['Isolement', '> 500 MΩ'],
+    ['Terre', '0,2 Ω'],
+    ['Courant à fond', '30,8 A']
+  ],
+  cr: [
+    'Circuit cuisson 6 mm², C32, sortie de câble.',
+    'Isolement, terre, essai à pleine puissance.',
+    'Schéma complété.',
+    'Pas de prise au-dessus des feux.'
+  ],
+  ret: 'Cuisson : 32 A, 6 mm², trois conducteurs, sortie de câble 32 A, différentiel type A. Et un seul appareil dessus.'
+}));
+
+film(({ arr, el, gp, ess, cr, sec, cli }) => ({
+  id: 'c_les',
+  g: 'ins',
+  n: 3,
+  t: 'La liaison invisible de la salle de bains',
+  s: 'Équipotentielle supplémentaire : relier tout ce qui est métallique',
+  cl: 'M. Dumas',
+  h: 'Mercredi, 10 h',
+  lieu: 'chantier',
+  p: [
+    0,
+    arr('Mercredi, 10 h. Une salle de bains à refaire, et un travail que personne ne verra jamais.'),
+    cli('Tout ce câble vert-jaune, pour *des tuyaux* ?', 0, { b: ['quest', 'Des tuyaux ?'] }),
+    el(
+      'Un corps mouillé résiste très mal au courant. Ici, *tout ce qui est métallique doit rester au même potentiel*.',
+      { b: ['eau', 'Mouillé = fragile'] }
+    ),
+    gp(
+      'Je fais la liste : tuyaux métalliques d’eau, vidange métallique, huisserie de porte en acier, corps du sèche-serviettes.',
+      'plaque',
+      {
+        a: {
+          t: 'À RELIER',
+          l: [
+            ['Tuyaux en cuivre', 'oui', 1],
+            ['Huisserie acier', 'oui', 1],
+            ['Sèche-serviettes', 'oui', 1],
+            ['Tuyaux en PER', 'non'],
+            ['Robinet seul', 'non']
+          ]
+        }
+      }
+    ),
+    1,
+    ...sec('Général', 1),
+    2,
+    gp(
+      'Colliers sur les tuyaux, *au métal nu* : je gratte la peinture. Un collier sur de la peinture ne relie rien.',
+      'terre',
+      { a: { lab: 'contact métal sur métal' } }
+    ),
+    3,
+    gp(
+      'Conducteur vert-jaune en *2,5 millimètres carrés sous gaine*, ou 4 s’il est apparent. Tout revient à une petite barrette.',
+      'barre',
+      { a: { lab: 'barrette de la salle de bains' } }
+    ),
+    el(
+      'Et cette barrette rejoint *la terre des prises et de l’éclairage* de la pièce. C’est elle, la supplémentaire.',
+      { b: ['outil', 'Reliée à la terre'] }
+    ),
+    4,
+    gp('Entre le tuyau d’eau et l’huisserie : *0,1 ohm*. Électriquement, c’est le même objet.', 'barre', {
+      a: {},
+      me: { t: 'C', a: 'a', b: 'b', v: '0,1', n: 'Tuyau vers huisserie', at: 'presque 0 Ω', ok: true }
+    }),
+    gp('Chaque élément l’un après l’autre, sans en sauter. Le sèche-serviettes : 0,1 aussi.', 'barre', {
+      a: {},
+      me: {
+        t: 'C',
+        a: 'a',
+        b: 'b',
+        v: '0,1',
+        n: 'Sèche-serviettes vers barrette',
+        at: 'presque 0 Ω',
+        ok: true
+      }
+    }),
+    5,
+    ess('Je photographie avant la fermeture des cloisons.', 4),
+    cr('Je laisse les photos : la prochaine personne saura que c’est fait.')
+  ],
+  es: [
+    ['Tuyaux d’eau', '0,1 Ω'],
+    ['Huisserie', '0,1 Ω'],
+    ['Sèche-serviettes', '0,1 Ω'],
+    ['Photos avant fermeture']
+  ],
+  cr: [
+    'Liaison équipotentielle supplémentaire posée.',
+    'Continuité de chaque élément : 0,1 Ω.',
+    'Photos et schéma.',
+    'La refaire si un tuyau est remplacé.'
+  ],
+  ret: 'Dans une salle de bains, on relie entre eux tous les éléments métalliques et la terre : 2,5 mm² sous gaine, 4 mm² sinon. On gratte, on serre, on mesure.'
+}));
+
+film(({ arr, cli, el, tab, gp, mur, ess, cr, sec }) => ({
+  id: 'c_dehors',
+  g: 'ins',
+  n: 2,
+  t: 'Une prise sur la terrasse',
+  s: 'Eau, soleil et chocs : du matériel fait pour',
+  cl: 'Mme Joly',
+  h: 'Jeudi, 14 h',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'ex:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  mur: { L: 3, por: 0.3, o: [{ t: 'prise', x: 1.9, h: 1, n: '1 m' }], ch: [[1.9, 1, 1.9, 2.5]] },
+  p: [
+    0,
+    arr('Jeudi, 14 h. Barbecue électrique et guirlandes : madame Joly veut une prise dehors.'),
+    cli('Vous ne pouvez pas percer et prendre celle du salon, juste derrière ?', 0, {
+      b: ['prise', 'Celle du salon ?']
+    }),
+    el('Je préfère *un circuit à part*. S’il prend l’eau un jour, vous ne perdrez que lui, pas le salon.', {
+      b: ['non', 'Circuit séparé']
+    }),
+    mur('À un mètre du sol, sous l’avancée du toit : loin des éclaboussures et des ballons.', 'trace'),
+    1,
+    ...sec('Général', 2),
+    2,
+    mur('La gaine descend *à l’intérieur* du mur. Dehors, seule la prise dépasse.', 'gaine'),
+    mur('Le trou du mur est légèrement *en pente vers l’extérieur* : l’eau ne remonte pas.', 'fils'),
+    3,
+    gp(
+      'Matériel *IP44 au minimum*, IP55 en pleine pluie. Le câble entre *par le bas*, presse-étoupe serré, joint bien à plat.',
+      'boite',
+      { a: { lab: 'entrée par le bas' } }
+    ),
+    tab(
+      'Au tableau : 16 ampères, sous différentiel *30 milliampères*. Et un interrupteur à voyant dedans, pour couper la prise en votre absence.',
+      [],
+      { sur: 'ex' }
+    ),
+    4,
+    gp('Isolement : *400 mégohms*. Je note la valeur : dans cinq ans, on pourra comparer.', 'cable', {
+      a: { t: 'bon' },
+      me: { t: 'M', a: 'L', b: 'T', v: '400', n: 'Conducteurs vers la terre', at: 'plus de 0,5 MΩ', ok: true }
+    }),
+    5,
+    gp('Différentiel essayé *depuis cette prise* : 25 millisecondes.', 'prise', {
+      a: {},
+      me: { t: 'D', a: 'L', v: '25', n: 'Fuite de 30 mA', at: '300 ms au plus', ok: true }
+    }),
+    ess('Volet fermé, je passe le jet d’eau.', 3),
+    cr('Je lui conseille une rallonge prévue pour l’extérieur, pas celle du salon.')
+  ],
+  es: [['Isolement', '400 MΩ'], ['Différentiel', '25 ms'], ['Volet étanche, jet d’eau']],
+  cr: [
+    'Prise extérieure IP55 sur circuit dédié.',
+    'Isolement 400 MΩ, différentiel 25 ms.',
+    'Coupure depuis l’intérieur.',
+    'Rallonge extérieure H07RN-F.'
+  ],
+  ret: 'Dehors : circuit séparé, 30 mA, IP44 au moins, câble par le bas. Et on essaie le différentiel depuis la prise elle-même.'
+}));
+
+film(({ arr, el, tab, ban, gp, ess, cr, sec, cli }) => ({
+  id: 'c_vmc',
+  g: 'ins',
+  n: 2,
+  t: 'Poser une VMC',
+  s: 'Deux vitesses, un petit disjoncteur, jamais d’arrêt',
+  cl: 'M. Baron',
+  h: 'Vendredi, 8 h',
+  lieu: 'chantier',
+  tb: [
+    ['ID1:AC', 'ec:16', 'vm:2', 'pr:20:Prises salon'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20']
+  ],
+  m: { cir: 'vmc', on: [], lab: { Q: 'VMC', C: 'PV / GV', V: 'Caisson' } },
+  p: [
+    0,
+    arr('Vendredi, 8 h. Une maison bien isolée a besoin de respirer.'),
+    el(
+      'L’air entre par les chambres et le séjour, il sort par la cuisine, la salle de bains et les toilettes. *Toujours dans ce sens*.',
+      { b: ['mot', 'Du propre vers l’humide'] }
+    ),
+    tab(
+      'Son circuit à elle : 1,5 millimètre carré et *2 ampères*. Un si petit moteur mérite une protection à sa taille.',
+      [],
+      { sur: 'vm', pres: 1 }
+    ),
+    1,
+    ...sec('Général', 0),
+    2,
+    el(
+      'Caisson *suspendu*, pas posé sur les solives : sinon toute la maison l’entend. Gaines tendues, sans creux où l’eau s’arrêterait.',
+      { b: ['son', 'Suspendu'] }
+    ),
+    3,
+    ban(
+      'La commande en cuisine choisit *entre deux enroulements*, jamais les deux ensemble, et n’a *pas de position arrêt*.',
+      '',
+      { sans: 1, hl: 'C' }
+    ),
+    gp('Au caisson : neutre commun, petite vitesse, grande vitesse, terre.', 'bornier', {
+      a: {
+        t: 'Caisson VMC',
+        f: [
+          ['N', 'N'],
+          ['PV', '#1b2136'],
+          ['GV', 'L'],
+          ['PE', 'T']
+        ]
+      }
+    }),
+    4,
+    ban(
+      'Hors tension, l’enroulement de petite vitesse : environ *mille ohms*. L’autre en a moins, il est plus puissant.',
+      'C V',
+      {
+        sans: 1,
+        acts: ['C'],
+        me: { t: 'R', a: 'V.V1', b: 'V.N', n: 'Enroulement petite vitesse', at: '≈ 1 kΩ', ok: true }
+      }
+    ),
+    5,
+    ban('En route, petite vitesse. Elle tournera ainsi *jour et nuit*.', 'C V', {
+      acts: ['Q'],
+      me: { t: 'V', a: 'V.V1', b: 'V.N', n: 'Moteur, petite vitesse', at: '230 V', ok: true }
+    }),
+    ban('Grande vitesse pour la cuisson : l’autre enroulement prend le relais.', 'C V', {
+      acts: ['C'],
+      me: { t: 'V', a: 'V.V2', b: 'V.N', n: 'Moteur, grande vitesse', at: '230 V', ok: true }
+    }),
+    ess('Une feuille de papier devant chaque bouche.', 3),
+    cr('Les portes sont détalonnées d’un centimètre : sans ça, l’air ne circule pas.')
+  ],
+  es: [['Aspiration à chaque bouche'], ['Petite et grande vitesse'], ['Pas de vibration']],
+  cr: [
+    'VMC simple flux, circuit dédié 2 A.',
+    'Deux vitesses, aspiration à chaque bouche.',
+    'Notice et commande expliquées.',
+    'Bouches à nettoyer tous les trois mois.'
+  ],
+  ret: 'Une VMC ne s’arrête jamais : circuit dédié, 2 A, 1,5 mm², et une commande à deux vitesses sans arrêt.'
+}));
+
+film(({ arr, cli, el, tab, gp, ess, cr, sec }) => ({
+  id: 'c_borne',
+  g: 'ins',
+  n: 4,
+  t: 'Installer une borne de recharge',
+  s: '32 ampères pendant des heures : rien ne se fait à moitié',
+  cl: 'Mme Dupont',
+  h: 'Lundi, 8 h',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20'],
+    ['ID3:F', 've:40']
+  ],
+  p: [
+    0,
+    arr('Lundi, 8 h. Une borne de 7,4 kilowatts dans le garage de madame Dupont.'),
+    cli('Mon beau-frère dit qu’une prise renforcée suffit.', 0, { b: ['quest', 'Une prise ?'] }),
+    el(
+      'Pour 10 kilomètres par heure de charge, oui. Pour 40, non. Et au-dessus de 3,7 kilowatts, il faut un électricien *qualifié IRVE*.',
+      { b: ['voit', 'Qualifié IRVE'] }
+    ),
+    gp(
+      'Le contrat est de 9 kVA. Borne et chauffage ensemble : ça ne passe pas. Je prévois donc *le délestage* dès le départ.',
+      'jauge',
+      { a: { min: 0, max: 16, v: 12.5, t: 'Sans délestage', n: '12,5 kW', li: [[9, 'contrat 9 kVA']] } }
+    ),
+    1,
+    ...sec('Général', 1),
+    2,
+    gp(
+      'Quinze mètres jusqu’au garage, 32 ampères *pendant des heures* : je tire du 10 millimètres carrés. Moins de chute, moins de chaleur.',
+      'disj',
+      { a: { c: 'C40', s: '10 mm²', gros: 20, lab: '32 A en continu' } }
+    ),
+    tab(
+      'Un circuit *rien que pour elle* : disjoncteur 40 ampères, et un différentiel 30 milliampères du type demandé par la notice de la borne.',
+      [],
+      { sur: 'ID3' }
+    ),
+    3,
+    gp(
+      'À la borne : phase, neutre, terre, et la petite ligne de *délestage* qui vient du tableau.',
+      'bornier',
+      {
+        a: {
+          t: 'Bornier de la borne',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T'],
+            ['DEL', '#7a3fb0']
+          ]
+        }
+      }
+    ),
+    4,
+    gp('La terre d’abord : *28 ohms* à la barrette. La voiture la vérifiera à chaque charge.', 'terre', {
+      a: { ouv: 1 },
+      me: { t: 'T', a: 'a', v: '28', n: 'Prise de terre, barrette ouverte', at: '100 Ω au plus', ok: true }
+    }),
+    gp('Différentiel : *20 millisecondes* à 30 milliampères.', 'prise', {
+      a: {},
+      me: { t: 'D', a: 'L', v: '20', n: 'Fuite de 30 mA', at: '300 ms au plus', ok: true }
+    }),
+    5,
+    gp('Un simulateur de véhicule, puis la vraie voiture. Voyant vert, *32 ampères*.', 'borneve', {
+      a: { t: 'en charge', ok: 1 }
+    }),
+    gp('J’allume le four et la plaque : la borne baisse d’elle-même. Total *8,7*.', 'jauge', {
+      a: { min: 0, max: 16, v: 8.7, t: 'Avec délestage', n: '8,7 kW', li: [[9, 'contrat 9 kVA']], ok: 1 }
+    }),
+    ess('Une heure de charge, puis je touche chaque borne.', 4),
+    cr('Je remets l’attestation : elle sert pour les aides et pour l’assurance.')
+  ],
+  es: [
+    ['Prise de terre', '28 Ω'],
+    ['Différentiel', '20 ms'],
+    ['Courant de charge', '32 A'],
+    ['Délestage essayé']
+  ],
+  cr: [
+    'Borne 7,4 kW, 10 mm², C40, différentiel dédié.',
+    'Terre, différentiel, charge réelle, délestage.',
+    'Attestation et notice.',
+    'Charger en heures creuses.'
+  ],
+  ret: 'Une borne : son circuit, son disjoncteur, son différentiel, une bonne terre. Section large, car le courant dure des heures. Et le délestage plutôt qu’un plus gros contrat.'
+}));
+
+film(({ arr, el, gp, mur, ess, cr, cli }) => ({
+  id: 'c_reseau',
+  g: 'ins',
+  n: 2,
+  t: 'Câbler une prise réseau',
+  s: 'Du coffret de communication au bureau',
+  cl: 'M. Meyer',
+  h: 'Mardi, 13 h 30',
+  lieu: 'chantier',
+  mur: {
+    L: 3,
+    o: [
+      { t: 'tab', x: 0.4, h: 1.5 },
+      { t: 'rj', x: 2.3, h: 0.3, n: '30 cm' },
+      { t: 'prise', x: 2.62, h: 0.3 }
+    ],
+    ch: [
+      [0.4, 1.5, 0.4, 2.47],
+      [0.4, 2.47, 2.3, 2.47],
+      [2.3, 2.47, 2.3, 0.3]
+    ]
+  },
+  p: [
+    0,
+    arr('Mardi, 13 h 30. Une maison neuve : chaque chambre aura sa prise réseau.'),
+    mur(
+      'Tout part *en étoile* du coffret de communication : un câble par prise, jamais deux prises sur le même câble.',
+      'trace'
+    ),
+    el('Câble de grade 2 TV ou 3 TV, une gaine rien que pour lui. *Pas dans la gaine du 230 volts.*', {
+      b: ['net', 'Sa propre gaine']
+    }),
+    2,
+    mur(
+      'Je tire sans forcer et sans pli : un câble réseau écrasé a l’air intact, et il ralentit pour toujours.',
+      'fils'
+    ),
+    1,
+    el(
+      'Aucune tension dangereuse ici. Mais le *230 volts est à côté* : prise voisine coupée et vérifiée avant de travailler dans la boîte.',
+      { b: ['coup', 'Le voisin en 230 V'] }
+    ),
+    3,
+    gp(
+      'Quatre paires, huit fils, dans l’ordre *T568B* : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron.',
+      'rj',
+      { a: { lab: 'T568B' } }
+    ),
+    gp(
+      'Je détorsade *le moins possible*, un centimètre environ. Ce sont les torsades qui protègent des parasites. Et l’écran se relie au connecteur.',
+      'rj',
+      { a: { lab: 'torsades gardées' } }
+    ),
+    4,
+    gp('Testeur aux deux bouts : *8 sur 8*, dans l’ordre, écran compris.', 'rj', {
+      a: {},
+      me: { t: 'RJ', a: 'p', v: '8 / 8', n: 'Du coffret à la chambre', at: '8 fils sur 8', ok: true }
+    }),
+    mur('Prise posée, à côté de la prise de courant. L’ordinateur aura tout au même endroit.', 'pose'),
+    5,
+    cli('*940 mégas* ! Dans la chambre du fond !', 1, { b: ['net', '940 !'] }),
+    ess('Chaque prise est testée et *étiquetée*, au mur et au coffret.', 3),
+    cr('Le plan de repérage reste dans le coffret.')
+  ],
+  es: [['Huit fils, dans l’ordre'], ['Écran relié'], ['Débit mesuré', '940 Mb/s']],
+  cr: [
+    'Prise RJ45 grade 2 TV, câblage en étoile.',
+    'Test des 8 fils et de l’écran, débit.',
+    'Plan de repérage dans le coffret.',
+    'La même norme T568B partout.'
+  ],
+  ret: 'En étoile depuis le coffret, une gaine à part, T568B aux deux bouts, torsades gardées jusqu’au contact. Et un test de chaque câble.'
+}));
+
+film(({ arr, el, ban, gp, ess, cr, sec, cli }) => ({
+  id: 'c_moteur',
+  g: 'ins',
+  n: 4,
+  t: 'Mettre en route un moteur',
+  s: 'Puissance, commande, réglages, premier démarrage',
+  cl: 'Mme Bailly',
+  h: 'Mercredi, 7 h 30',
+  lieu: 'atelier',
+  m: {
+    cir: 'dd3c',
+    on: [],
+    lab: {
+      A: 'Réseau',
+      Q: 'Sectionneur',
+      S1: 'Arrêt',
+      S2: 'Marche',
+      K: 'Contacteur',
+      F: 'Thermique',
+      M: 'Moteur'
+    }
+  },
+  p: [
+    0,
+    arr('Mercredi, 7 h 30. Un moteur neuf, une armoire vide, et une journée devant moi.'),
+    gp(
+      'Tout part de la plaque : *230/400 volts*, 3,5 ampères en 400. J’en déduis le couplage, le fusible, le contacteur et le réglage.',
+      'plaque',
+      {
+        a: {
+          t: 'MOTEUR 3~',
+          l: [
+            ['Tension', '230/400 V', 1],
+            ['Courant', '6,1 / 3,5 A', 1],
+            ['Puissance', '1,5 kW'],
+            ['Vitesse', '1 420 tr/min']
+          ]
+        }
+      }
+    ),
+    1,
+    ...sec('Alimentation atelier', 0),
+    2,
+    gp('Réseau de 400, enroulements de 230 : *étoile*. Deux barrettes à l’horizontale.', 'moteur', {
+      a: { c: 'Y', lab: 'étoile' }
+    }),
+    gp(
+      'Fusibles *aM*, pour moteur : ils supportent le démarrage et coupent les courts-circuits. La surcharge, c’est le relais thermique.',
+      'fus',
+      { a: { c: '6 A aM' } }
+    ),
+    3,
+    ban('La puissance descend en trois couleurs : sectionneur, contacteur, thermique, moteur.', 'Q K F M', {
+      sans: 1
+    }),
+    ban(
+      'La commande : thermique, *arrêt, marche*, bobine. Et le contact 13-14 en parallèle du bouton Marche, pour la mémoire.',
+      'S1 S2 K F',
+      { sans: 1, hl: 'S1 S2' }
+    ),
+    gp('Relais thermique réglé *sur la plaque* : 3,5 ampères.', 'therm', {
+      a: { r: '3,5', an: 8, lab: 'courant de la plaque' }
+    }),
+    4,
+    gp('Avant le premier démarrage, isolement du moteur : *plus de 200 mégohms*.', 'moteur', {
+      a: { c: 'Y' },
+      me: {
+        t: 'M',
+        a: 'U',
+        b: 'T',
+        v: '> 200',
+        n: 'Bobinage vers la carcasse',
+        at: 'plus de 0,5 MΩ',
+        ok: true
+      }
+    }),
+    ban(
+      'J’essaie *la commande seule*, sectionneur de puissance ouvert quand l’armoire le permet. Ici, une impulsion : le contacteur colle et tient.',
+      '',
+      { acts: ['A', '+S2', '-S2'] }
+    ),
+    5,
+    ban('Il tourne, dans le bon sens. À la pince, chaque phase sous la valeur de la plaque.', 'F M', {
+      me: { t: 'A', a: 'F.2~M.U', n: 'Courant de la phase 1', at: '3,5 A, plaque', ok: true }
+    }),
+    ban('Et l’essai qui compte : *Arrêt*. Il s’arrête, et ne repart pas tout seul.', '', {
+      acts: ['+S1', '-S1']
+    }),
+    ess('Dernier tour, machine en charge.', 4),
+    cr('Schéma dans l’armoire, repères sur chaque fil.')
+  ],
+  es: [
+    ['Trois phases', '3,4 A'],
+    ['Sens de rotation'],
+    ['Arrêt et arrêt d’urgence'],
+    ['Bouton test du thermique']
+  ],
+  cr: [
+    'Départ moteur direct, 1,5 kW.',
+    'Isolement, courants, sens, arrêts.',
+    'Schémas de puissance et de commande.',
+    'Resserrage après un mois.'
+  ],
+  ret: 'La plaque décide de tout : couplage, fusibles aM, réglage du thermique. On essaie la commande avant la puissance, et l’arrêt avant de partir.'
+}));
+
+film(({ arr, el, tab, gp, ess, cr, cli }) => ({
+  id: 'c_final',
+  g: 'ins',
+  n: 3,
+  t: 'La mise en service complète',
+  s: 'Tous les contrôles, dans le bon ordre, avant de rendre les clés',
+  cl: 'M. et Mme Rey',
+  h: 'Vendredi, 9 h',
+  tb: [
+    ['ID1:AC', 'ec:16', 'pr:20:Prises salon', 'vo:16', 'ce:20'],
+    ['ID2:A', 'cu:20', 'pl:32', 'll:20', 'fo:20']
+  ],
+  tb0: ['gen-', 'ID1-', 'ID2-', 'ec-', 'pr-', 'vo-', 'ce-', 'cu-', 'pl-', 'll-', 'fo-'],
+  p: [
+    0,
+    arr('Vendredi, 9 h. La maison est finie. Il manque la dernière page : la preuve que tout est sûr.'),
+    el(
+      'L’ordre a un sens : *d’abord hors tension*, ensuite sous tension. On ne découvre pas un défaut avec 230 volts dessus.',
+      { b: ['outil', 'Hors tension d’abord'] }
+    ),
+    tab(
+      'Je commence par les yeux : sections, calibres, serrages, repères, aucun cuivre visible. *Un bon œil trouve la moitié des défauts.*',
+      []
+    ),
+    4,
+    gp(
+      '*Un.* Continuité de la terre, à chaque prise, chaque luminaire. La plus éloignée : 0,7 ohm.',
+      'borne',
+      { a: {}, me: { t: 'C', a: 'T', v: '0,7', n: 'Prise la plus éloignée', at: 'moins de 2 Ω', ok: true } }
+    ),
+    gp(
+      '*Deux.* Isolement de toute l’installation, sous 500 volts continus, appareils débranchés : *120 mégohms*.',
+      'cable',
+      {
+        a: { t: 'bon' },
+        me: { t: 'M', a: 'L', b: 'T', v: '120', n: 'Installation complète', at: 'plus de 0,5 MΩ', ok: true }
+      }
+    ),
+    gp('*Trois.* La prise de terre, barrette ouverte : *46 ohms*. Et je referme la barrette.', 'terre', {
+      a: { ouv: 1 },
+      me: { t: 'T', a: 'a', v: '46', n: 'Prise de terre', at: '100 Ω au plus', ok: true }
+    }),
+    5,
+    tab('Maintenant, le courant : le général, les différentiels, puis *chaque circuit, un par un*.', [
+      'gen+',
+      'ID1+',
+      'ID2+',
+      'ec+',
+      'pr+',
+      'vo+',
+      'ce+',
+      'cu+',
+      'pl+',
+      'll+',
+      'fo+'
+    ]),
+    gp('*Quatre.* Chaque différentiel, au contrôleur : 23 et 19 millisecondes.', 'prise', {
+      a: {},
+      me: { t: 'D', a: 'L', v: '23', n: 'Fuite de 30 mA', at: '300 ms au plus', ok: true }
+    }),
+    gp(
+      '*Cinq.* Polarité et tension, prise par prise. La phase est bien coupée par chaque interrupteur.',
+      'prise',
+      { a: {}, me: { t: 'V', a: 'L', b: 'N', v: '232', n: 'Phase et neutre', at: '230 V', ok: true } }
+    ),
+    el(
+      'Installation neuve : je remplis l’attestation pour le *Consuel*. Sans ce visa, le compteur n’est pas mis en service.',
+      { b: ['oui', 'Le Consuel'] }
+    ),
+    ess('Cinq mesures, une feuille, et ma signature en bas.', 5),
+    cr('Je fais le tour avec les clients : le bouton test, le général, et mon numéro.')
+  ],
+  es: [
+    ['Continuité des terres', '0,7 Ω'],
+    ['Isolement', '120 MΩ'],
+    ['Prise de terre', '46 Ω'],
+    ['Différentiels', '23 ms'],
+    ['Polarité partout']
+  ],
+  cr: [
+    'Installation complète d’un logement neuf.',
+    'Terre, isolement, différentiels, polarité.',
+    'Attestation, schémas, notices.',
+    'Bouton test à essayer régulièrement.'
+  ],
+  ret: 'Voir, continuité, isolement, terre, puis sous tension : différentiels et polarité. Toujours dans cet ordre, et toujours écrit.'
 }));
 
 // ─── src/70-expert/60_expert_banque.js ───

@@ -78,13 +78,14 @@ const FILM_GP = {
       b = `${flR(168, 74, 24, 14, 3, 'url(#gMe)', 'stroke="#6b7384"')}${flP(`M173 88h14v${fin - 100}l-7 14l-7 -14z`, 'url(#gMe)', 'stroke="#6b7384" stroke-width="1.5"')}${Array.from({ length: 10 }, (_, i) => flL(`M171 ${98 + i * 14}l18 6`, '#6b7384', 2)).join('')}${flEcl(180, a.t === 'vis' ? 222 : 208, 34)}`;
     } else if (a.t === 'ronge')
       b = `${flEcl(196, 206, 26)}<g transform="translate(268,164)">${flP('M-34 10q0 -26 34 -26q28 0 32 26z', '#7d7468', 'stroke="#4b443b" stroke-width="2"')}${flC(-28, -2, 9, '#a89d8d', 'stroke="#4b443b" stroke-width="1.5"')}${flC(-30, 6, 2.4, '#14204a')}${flP('M32 8q28 6 34 -14', 'none', 'stroke="#c99a90" stroke-width="4" stroke-linecap="round"')}</g>`;
+    else if (a.t === 'use') b = flEcl(196, 206, 26);
     else if (a.t === 'chaud') b = `${flSuie(180, 214, 62)}${flFume(166, 176)}`;
     return {
       pts: { L: [66, 196], N: [66, 220], T: [66, 244] },
       fond: `${flR(0, 0, 360, 400, 0, '#e4d6bf')}${flR(0, 92, 360, 262, 0, '#c9b594')}${Array.from({ length: 40 }, (_, i) => flC((i * 83) % 360, 98 + ((i * 47) % 250), 2 + (i % 3), '#b39f7d')).join('')}${flR(0, 88, 360, 6, 0, '#fff', 'opacity=".7"')}`,
       h: `${flR(-10, 172, 380, 96, 44, '#4a5262', 'opacity=".9"')}${Array.from({ length: 25 }, (_, i) => flL(`M${i * 16} 174v92`, '#5f6879', 3)).join('')}${flR(-10, 184, 380, 74, 34, '#2b3140')}${C.map(
         (c, i) => {
-          if (a.t === 'ronge' && i < 2)
+          if (/ronge|use/.test(a.t) && i < 2)
             return `${flFil(`M-10 ${y[i]}H150`, c, 14)}${flFil(`M250 ${y[i]}H370`, c, 14)}${flL(`M150 ${y[i]}q50 ${i ? -10 : 12} 100 0`, '#d98849', 6)}`;
           return flFil(`M-10 ${y[i]}H370`, c, 14);
         }
@@ -95,11 +96,12 @@ const FILM_GP = {
   },
   /** Boîte de dérivation ouverte. eau, sorti (fil échappé), chauffe */
   boite(a) {
-    const W = (x, y, c, n = 3) =>
-      `<g transform="translate(${x},${y})">${flR(-26, -16, 52, 34, 5, '#e9eff7', 'fill-opacity=".9" stroke="#8fa0b8" stroke-width="1.5"')}${[-16, 0, 16].map(q => flR(q - 6, -12, 12, 16, 2, 'url(#gWa)')).join('')}</g>`;
+    const CL = FLC[a.c || 'L'],
+      W = (x, y, c, n = 3) =>
+        `<g transform="translate(${x},${y})">${flR(-26, -16, 52, 34, 5, '#e9eff7', 'fill-opacity=".9" stroke="#8fa0b8" stroke-width="1.5"')}${[-16, 0, 16].map(q => flR(q - 6, -12, 12, 16, 2, 'url(#gWa)')).join('')}</g>`;
     return {
       pts: { L: [118, 132], N: [186, 200], T: [250, 146] },
-      h: `${flC(184, 188, 134, '#0a1230', 'opacity=".18"')}${flC(180, 180, 132, '#e6e9ef', 'stroke="#aab2c2" stroke-width="4"')}${flC(180, 180, 114, '#cfd5df')}${flFil('M10 120H70Q104 120 104 146', FLC.L, 11)}${a.sorti ? `${flFil('M350 96H290Q220 96 206 116', FLC.L, 11)}${flL('M206 116l-14 10', '#d98849', 6)}` : flFil('M350 96H240Q134 96 134 146', FLC.L, 11)}${flFil('M10 196H140Q170 196 170 214', FLC.N, 11)}${flFil('M350 190H230Q202 190 202 214', FLC.N, 11)}${flFil('M10 280H190Q238 280 238 170', 'T', 11)}${flFil('M350 262H300Q264 262 264 170', 'T', 11)}${W(118, 146)}${W(186, 214)}${W(250, 160)}${a.sorti ? `<circle cx="196" cy="124" r="26" fill="none" class="flm-ko"/>` : ''}${
+      h: `${flC(184, 188, 134, '#0a1230', 'opacity=".18"')}${flC(180, 180, 132, '#e6e9ef', 'stroke="#aab2c2" stroke-width="4"')}${flC(180, 180, 114, '#cfd5df')}${flFil('M10 120H70Q104 120 104 146', CL, 11)}${a.sorti ? `${flFil('M350 96H290Q220 96 206 116', CL, 11)}${flL('M206 116l-14 10', '#d98849', 6)}` : flFil('M350 96H240Q134 96 134 146', CL, 11)}${flFil('M10 196H140Q170 196 170 214', FLC.N, 11)}${flFil('M350 190H230Q202 190 202 214', FLC.N, 11)}${flFil('M10 280H190Q238 280 238 170', 'T', 11)}${flFil('M350 262H300Q264 262 264 170', 'T', 11)}${W(118, 146)}${W(186, 214)}${W(250, 160)}${a.sorti ? `<circle cx="196" cy="124" r="26" fill="none" class="flm-ko"/>` : ''}${
         a.eau
           ? `${flP('M70 236q50 -14 110 0t112 -2q-22 60 -110 62q-86 -2 -112 -60z', '#6fbdf0', 'opacity=".55"')}<g class="flm-gou">${[
               [96, 98],
