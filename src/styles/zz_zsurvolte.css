@@ -1014,3 +1014,39 @@
     max-width: 480px;
   }
 }
+
+/* vestiaire : la rangée de tenues, à faire défiler */
+.sv-pal {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  margin: 0 -16px;
+  padding: 5px 16px 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.sv-pal button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #ffffff55;
+  border-radius: 50%;
+  background: linear-gradient(var(--a) 36%, var(--b) 36% 68%, var(--d) 68%);
+}
+.sv-pal .no {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.sv-pal .on {
+  border: 4px solid #ffcf1a;
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sv-bosses h4 {
+  margin: 20px 0 9px;
+  font:
+    800 17px Nunito,
+    sans-serif;
+}

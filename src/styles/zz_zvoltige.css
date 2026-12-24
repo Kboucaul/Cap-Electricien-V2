@@ -300,3 +300,9 @@
     width: min(38%, 420px);
   }
 }
+.hv .jx-ex .rn-go {
+  margin-top: 16px;
+}
+.rn-qq {
+  text-wrap: pretty;
+}

@@ -796,3 +796,58 @@ html:has(.cj-g, .sv, .hv) body {
 .tool.cj-t span small {
   color: #ffffffd0;
 }
+
+/* jeux d'action : l'explication après une réponse */
+.jx-ex h3 {
+  margin: 0 0 8px;
+  color: var(--ok);
+}
+.jx-ex.ko h3 {
+  color: var(--ko);
+}
+.jx-ex .rn-qq {
+  margin: 0 0 10px;
+}
+.jx-bon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px !important;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: var(--okbg);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.jx-bon svg {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  color: var(--ok);
+}
+.jx-pris {
+  margin: 0 0 10px !important;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.jx-tx {
+  font-size: 17px;
+  line-height: 1.42;
+}
+.jx-op {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+#jxs button {
+  font-size: 14px;
+}

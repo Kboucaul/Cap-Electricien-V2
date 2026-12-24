@@ -98,7 +98,7 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 - `35f_sos.js` : SOS Dépannage, l'enquête libre. Même logement simulé que `23_sim.js` (`newSim`, `simEval`, `simActs`) ; questions au client dans `SOS_Q`. État : `S.sos`.
 - `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
 - `45a_jeux_son.js` : musiques (`sons/`) et bruitages des jeux.
-- `46a_survolte_monde.js` : personnages, obstacles, caméra de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` : les sept boss, un par étape de `STAGES` ; `46d_survolte_mondes.js` : les sept mondes (`RUN_MONDES`), dessinés par la carte graphique ; on en change après chaque boss. Réglages : `RUN_MODES`. État : `S.run`.
+- `46a_survolte_monde.js` : personnages, obstacles, caméra de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans ; `46c_survolte_boss.js` et `46f_survolte_boss2.js` : les 21 boss, trois par étape de `STAGES` (`th`) ; `46e_survolte_tenues.js` : le vestiaire (`RUN_TEN`) ; `45b_jeux_explication.js` : la carte d’explication après une réponse (`S.jxEx`) et les gestes du doigt (`gesteJeu`) ; `46d_survolte_mondes.js` : les sept mondes (`RUN_MONDES`), dessinés par la carte graphique ; on en change après chaque boss. Réglages : `RUN_MODES`. État : `S.run`.
 - `47_jeux_sans_fin.js` : Coupe-Jus (`S.cj`), Tout s'allume (`S.net`), Grosse section (`S.g2k`).
 
 ### Bac à sable

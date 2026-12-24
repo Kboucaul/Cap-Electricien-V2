@@ -328,7 +328,7 @@ function runGame(back) {
     return bag.pop();
   };
   const note = (it, d) => {
-    if (!G.miss.some(x => x.it === it)) G.miss.push({ it, d });
+    if (!G.vues.some(x => x.it === it && !x.ok)) G.vues.push({ it, d, ok: false });
   };
   const score = (it, ok) => {
     if (it.id && (ok || !S.items[it.id] || S.items[it.id].b < 2)) rec(it, ok);
@@ -405,7 +405,7 @@ function runGame(back) {
     fr: 0, // distance où commence le suivant
     ok: 0,
     serie: 0,
-    miss: [],
+    vues: [], // questions posées : { it, d, ok }
     cause: '',
     hints: [],
     dit: { z: 0, h: 0 },
@@ -444,7 +444,7 @@ function runGame(back) {
     if (G) vide();
     G = RUN = neuf();
     Object.assign(G, { tick, sim, stop, cfg, D, bouge, saute, glisse, boost, W });
-    G.mo = typeof defi === 'number' ? defi : 0;
+    G.mo = typeof defi === 'number' ? defi % RUN_MONDES.length : 0;
     W.reset(0, G.mo);
     if (sv.tuto) G.lieuA = 9;
     G.st = 'run';
@@ -575,12 +575,17 @@ function runGame(back) {
     }
     G.evAt = G.cur + v * cfg.qe * (0.85 + Math.random() * 0.3);
   };
-  /** Le prochain boss : dans l'ordre du programme, en commençant par ceux qu'on n'a pas encore battus. */
+  /** Le prochain boss : au hasard parmi les moins battus, jamais deux fois dans la même course, ni deux fois le même thème. */
   const prochain = () => {
-    const L = RUN_BOSS.map((_, i) => i).sort(
-      (a, b) => ((sv.boss || {})[a] || { n: 0 }).n - ((sv.boss || {})[b] || { n: 0 }).n || a - b
-    );
-    return L[G.bn % L.length];
+    const n = i => ((sv.boss || {})[i] || { n: 0 }).n,
+      F = G.vusB || (G.vusB = []),
+      th = F.length ? RUN_BOSS[F[F.length - 1]].th : -1;
+    let L = RUN_BOSS.map((_, i) => i).filter(i => !F.includes(i) && RUN_BOSS[i].th !== th);
+    if (!L.length) L = RUN_BOSS.map((_, i) => i);
+    const m = Math.min(...L.map(n)),
+      i = pick(L.filter(i => n(i) === m));
+    F.push(i);
+    return i;
   };
   /** Une question prête à afficher : { it, t, T, D: [{ t, ok }] }. */
   const poser = (it, k = 1) => {
@@ -850,13 +855,16 @@ function runGame(back) {
       jxFx('juste');
     } else {
       G.serie = 0;
-      note(p.q.it, i < 0 ? 'trop tard' : p.q.D[i].t);
       jxFx('faux');
       W.secoue(0.5);
       rouge();
     }
     // on laisse voir la bonne réponse, un peu plus longtemps après une erreur
-    p.fin = ok ? 0.5 : 1.5;
+    p.ok = ok;
+    p.pris = i < 0 ? '' : p.q.D[i].t;
+    p.lire = jxExplOn(ok);
+    p.fin = p.lire ? (ok ? 0.55 : 0.9) : ok ? 0.5 : 1.5;
+    G.vues.push({ it: p.q.it, d: p.pris || 'trop tard', ok });
     p.rep(i, ok, p.left / p.q.T);
   };
   const ferme = () => {
@@ -874,9 +882,25 @@ function runGame(back) {
       if (!p.bas && k < 0.32) ((p.bas = true), D.sq.classList.add('low'));
       if (p.left <= 0) choisir(-1);
     } else if ((p.fin -= d0) <= 0) {
-      const f = p.suite;
-      ferme();
-      if (f) f();
+      const f = p.suite,
+        suite = () => {
+          ferme();
+          if (f) f();
+        };
+      if (!p.lire) return suite();
+      G.st = 'lire';
+      G.play = false;
+      D.sq.hidden = D.sd.hidden = true;
+      jxMuffle(true);
+      jxExpl(ov, p.q.it, p.ok, p.q.D.find(x => x.ok).t, p.pris, () => {
+        ov('');
+        G.st = 'run';
+        G.play = true;
+        G.tsc = 0.12;
+        G.inv = Math.max(G.inv, 0.8);
+        jxMuffle(false);
+        suite();
+      });
     }
   };
 
@@ -904,7 +928,7 @@ function runGame(back) {
         jxMuffle(false);
         if (ok) return;
         const b = q.D.find(y => y.ok).t;
-        info(`<b>La bonne réponse : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.6);
+        if (!jxExplOn(false)) info(`<b>La bonne réponse : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.6);
         dit('z', pick(i < 0 ? RUN_DIT.tard : RUN_DIT.faux));
         G.q = null;
         if (cfg.dur) {
@@ -945,7 +969,8 @@ function runGame(back) {
         gagne(8 + Math.min(12, G.serie * 2));
         if (G.up.sh && G.sh < 3) G.sh++;
         pop(cadeau(), 'gold');
-        info(`<b>Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
+        if (!jxExplOn(true))
+          info(`<b>Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
         if (Math.random() < 0.4) dit('z', pick(RUN_DIT.juste));
         c.children[1].visible = c.children[2].visible = false;
         reprise(true);
@@ -1018,7 +1043,7 @@ function runGame(back) {
     D.sbb.style.setProperty('--bc', B.c);
     D.sbn.textContent = B.n;
     bpv();
-    D.sal.innerHTML = `<small>Boss · ${esc(STAGES[b.i][0])}</small><b>${esc(B.n)}</b><span>${esc(B.s)}</span>`;
+    D.sal.innerHTML = `<small>Boss · ${esc(STAGES[RUN_BOSS[b.i].th][0])}</small><b>${esc(B.n)}</b><span>${esc(B.s)}</span>`;
     D.sal.style.setProperty('--bc', B.c);
     D.sal.hidden = false;
     D.sif.hidden = true;
@@ -1030,7 +1055,7 @@ function runGame(back) {
   const bossQ = () => {
     const b = G.boss;
     if (!b.bag.length) {
-      const L = runPool(String(b.i));
+      const L = runPool(String(RUN_BOSS[b.i].th));
       b.bag = shuf(L.length >= 10 ? L : pool);
     }
     const it = b.bag.pop();
@@ -1155,7 +1180,8 @@ function runGame(back) {
         // il lance des objets, un par un
         const gap = 1.12 - dif() * 0.25;
         if (b.j < b.n && b.t > 0.4 + b.j * gap) {
-          const [k, L] = pick(JETS),
+          const A = JETS.filter(j => !B.jets || B.jets.includes(j[0])),
+            [k, L] = pick(A.length > 1 && Math.random() < 0.7 ? A : JETS),
             s = G.m + vit() * 1.75,
             P = bpos();
           L.forEach(l => {
@@ -1381,15 +1407,22 @@ function runGame(back) {
         if (ok) {
           k++;
           D.so.querySelectorAll('.rn-n i')[k - 1].className = 'on';
-          E('rfb').innerHTML = `<div class="fb ok"><b>Juste.</b> ${esc(cours1(it.x))}</div>`;
-          // on enchaîne tout seul, sans bouton
+          const lire = jxExplOn(true);
+          G.vues.push({ it, d: '', ok: true });
+          E('rfb').innerHTML = lire
+            ? `<div class="fb ok">${explainHTML(it, true, '')}</div><button class="btn y" id="rnx">${k >= N ? 'Repartir' : 'Question suivante'}</button>`
+            : `<div class="fb ok"><b>Juste.</b> ${esc(cours1(it.x))}</div>`;
+          // sans explication, on enchaîne tout seul
           const suite = () => {
             clearTimeout(tm);
             if (G.st !== 'quiz' || !D.so.isConnected) return;
             k >= N ? rearme() : etape();
           };
-          const tm = setTimeout(suite, 1500);
-          D.so.onclick = () => ((D.so.onclick = null), suite());
+          const tm = lire ? 0 : setTimeout(suite, 1500);
+          if (lire) {
+            E('rnx').onclick = suite;
+            E('rnx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          } else D.so.onclick = () => ((D.so.onclick = null), suite());
         } else {
           note(it, extra || 'trop tard');
           const pr = 100;
@@ -1483,7 +1516,7 @@ function runGame(back) {
  <div class="sv-st"><span><b>${G.ecl}</b>éclairs</span><span><b>${G.ok}</b>bonne${G.ok > 1 ? 's' : ''} réponse${G.ok > 1 ? 's' : ''}</span><span><b>${G.bn}</b>boss battu${G.bn > 1 ? 's' : ''}</span></div>
  ${misHTML()}
  <button class="btn y rn-go" id="rag">${G.defi != null ? `${ic('boss')} ${G.gagne != null ? 'Le reprendre' : 'Réessayer'}` : `${ic('run')} Recourir`}</button><button class="btn" id="rme">Menu</button>
- ${G.miss.length ? `<details class="sv-err"><summary>${G.miss.length} erreur${G.miss.length > 1 ? 's' : ''} à revoir</summary>${G.miss.map(({ it, d }) => `<article><p class="rn-qq">${esc(it.t)}</p><p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p><div class="fb ko">${explainHTML(it, false, '')}</div></article>`).join('')}</details>` : ''}</div>`);
+ ${jxRevoir(G.vues)}</div>`);
     E('rag').onclick = () => {
       runMis();
       partir(G.defi);
@@ -1531,18 +1564,28 @@ function runGame(back) {
       j = d.getDate();
     return m === 11 || (m === 0 && j < 7);
   };
-  /** Les sept boss : un par étape du programme, à défier directement. */
+  /** Les boss, trois par étape du programme, à défier directement. */
   const bosses = () => {
     const V = sv.boss || {};
     ov(
-      `<div class="rn-card sv-card sv-bosses"><h3>Les boss</h3><p>Un par grand thème du CAP. Ils surgissent pendant la course, ou tu vas les chercher.</p>${RUN_BOSS.map((b, i) => `<button data-bo="${i}" style="--bc:${b.c}"><img src="${runBossImg(i)}" alt=""><span><b>${esc(b.n)}</b><small>${esc(STAGES[i][0])}</small>${V[i] ? `<em>${ic('trophy')} battu ${V[i].n} fois${V[i].e ? '' : ', sans faute'}</em>` : '<em class="no">pas encore battu</em>'}</span></button>`).join('')}<button class="btn y" id="sfe">Fermer</button></div>`
+      `<div class="rn-card sv-card sv-bosses"><h3>Les boss</h3><p>Trois par grand thème du CAP. Ils surgissent pendant la course, ou tu vas les chercher.</p>${STAGES.map(
+        (g, q) =>
+          `<h4>${esc(g[0])}</h4>` +
+          RUN_BOSS.map((b, i) => [b, i])
+            .filter(z => z[0].th === q)
+            .map(
+              ([b, i]) =>
+                `<button data-bo="${i}" style="--bc:${b.c}"><img src="${runBossImg(i)}" alt=""><span><b>${esc(b.n)}</b><small>${esc(b.s)}</small>${V[i] ? `<em>${ic('trophy')} battu ${V[i].n} fois${V[i].e ? '' : ', sans faute'}</em>` : '<em class="no">pas encore battu</em>'}</span></button>`
+            )
+            .join('')
+      ).join('')}<button class="btn y" id="sfe">Fermer</button></div>`
     );
     E('sfe').onclick = menu;
     D.so.querySelectorAll('[data-bo]').forEach(b => (b.onclick = () => partir(+b.dataset.bo)));
   };
   const vestiaire = () => {
     G.vue = 1;
-    const L = RUN_TEN.filter(t => !t.noel || noel() || sv.own.includes('noel'));
+    const L = RUN_TEN.filter(t => !t.noel || noel() || sv.own.includes(t.id));
     let i = Math.max(
       0,
       L.findIndex(t => t.id === sv.ten)
@@ -1555,10 +1598,16 @@ function runGame(back) {
       D.sme.className = 'sv-menu vest';
       D.sme.innerHTML = `<header class="sv-t"><button class="sv-ib" id="vb" aria-label="Retour au menu">${ic('back')}</button><span class="sv-bourse">${dNum(sv.bourse)}${ic('bolt')}</span></header>
  <footer class="sv-f"><div class="sv-vest"><button class="sv-ib" id="vg" aria-label="Précédent">${ic('back')}</button><div><b>${t.n}</b><small>${a ? (sv.ten === t.id ? 'c’est ta tenue' : t.noel ? 'offert pour les fêtes' : 'dans ton vestiaire') : `${dNum(t.p)} éclairs`}</small></div><button class="sv-ib r" id="vd" aria-label="Suivant">${ic('back')}</button></div>
- <p class="sv-pts">${L.map((_, q) => `<i class="${q === i ? 'on' : ''}"></i>`).join('')}</p>
+ <div class="sv-pal" id="vp">${L.map((x, q) => `<button data-q="${q}" aria-label="${esc(x.n)}" class="${q === i ? 'on' : ''}${x.p === 0 || sv.own.includes(x.id) ? '' : ' no'}" style="--a:${x.c[0]};--b:${x.neon || x.c[1]};--d:${x.c[2]}"></button>`).join('')}</div>
  <button class="btn y rn-go" id="vo"${!a && sv.bourse < t.p ? ' disabled' : ''}>${a ? (sv.ten === t.id ? 'Garder' : 'Porter cette tenue') : sv.bourse < t.p ? `Il te manque ${dNum(t.p - sv.bourse)} éclairs` : `Acheter · ${dNum(t.p)} éclairs`}</button></footer>`;
       E('vg').onclick = () => ((i = (i + L.length - 1) % L.length), jxFx('tac'), dessine());
       E('vd').onclick = () => ((i = (i + 1) % L.length), jxFx('tac'), dessine());
+      const pal = E('vp'),
+        cur = pal.querySelector('.on');
+      pal.scrollLeft = cur.offsetLeft - pal.clientWidth / 2 + cur.offsetWidth / 2;
+      pal
+        .querySelectorAll('button')
+        .forEach(b => (b.onclick = () => ((i = +b.dataset.q), jxFx('tac'), dessine())));
       E('vb').onclick = () => (W.setHero(sv.ten), menu());
       E('vo').onclick = () => {
         if (!a) {
@@ -1582,7 +1631,7 @@ function runGame(back) {
       'À ma façon',
       `<div class="rn-cfg sv-cfg"><label>Temps pour répondre <b id="vt">${R1.t} s</b><input type="range" id="ct" min="4" max="30" value="${R1.t}"></label>
  <label>Vies au départ <b id="vv">${R1.vies}</b><input type="range" id="cv" min="1" max="6" value="${R1.vies}"></label>
- ${seg('vit', 'Vitesse', ['lente', 'normale', 'rapide'], c.vit || 2)}${seg('q', 'Questions', ['rares', 'normales', 'souvent'], c.q || 2)}
+ ${seg('cmd', 'Changer de couloir', ['en glissant', 'en touchant un côté'], c.cmd || 1)}${jxExplSeg()}${seg('vit', 'Vitesse', ['lente', 'normale', 'rapide'], c.vit || 2)}${seg('q', 'Questions', ['rares', 'normales', 'souvent'], c.q || 2)}
  <label>Sujets<select id="cs"><option value="tout">Tout le programme</option><option value="err">Mes erreurs d’abord</option>${STAGES.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></label>
  <label class="rn-chk"><input type="checkbox" id="cd"${c.dur ? ' checked' : ''}> Une mauvaise réponse au drone coûte une vie</label></div>`
     );
@@ -1592,7 +1641,8 @@ function runGame(back) {
     E('cs').value = c.src || 'tout';
     E('cs').onchange = e => set('src', e.target.value);
     E('cd').onchange = e => set('dur', e.target.checked);
-    D.so.querySelectorAll('.rn-seg').forEach(g =>
+    jxExplBind(D.so);
+    D.so.querySelectorAll('.rn-seg[data-k]').forEach(g =>
       g.querySelectorAll('button').forEach(
         b =>
           (b.onclick = () => {
@@ -1623,7 +1673,7 @@ function runGame(back) {
     D.sme.hidden = false;
     D.sme.innerHTML = `<header class="sv-t"><button class="sv-ib" id="mb" aria-label="Quitter">${ic('back')}</button><span class="sv-bourse">${dNum(sv.bourse)}${ic('bolt')}</span>${jxBtn('ms')}</header>
  <div class="sv-logo"><h1>SURVOLTÉ</h1><p>${sv.best ? `Record : ${dNum(sv.best)} m` : 'Cours, saute, sème la Surtension'}</p></div>
- <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mbo">${ic('boss')}Boss${Object.keys(sv.boss || {}).length ? `<em class="v">${Object.keys(sv.boss).length}/7</em>` : ''}</button><button id="mm">${ic('trophy')}Missions</button><button id="mr">${ic('regl')}Réglages</button></div>
+ <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mbo">${ic('boss')}Boss${Object.keys(sv.boss || {}).length ? `<em class="v">${Object.keys(sv.boss).length}/${RUN_BOSS.length}</em>` : ''}</button><button id="mm">${ic('trophy')}Missions</button><button id="mr">${ic('regl')}Réglages</button></div>
  <div class="sv-md" role="radiogroup" aria-label="Difficulté">${Object.entries(RUN_MODES)
    .map(
      ([k, m]) =>
@@ -2130,35 +2180,18 @@ function runGame(back) {
 
   // ============================================================ commandes
   const root = D.sv;
-  let p0 = null;
-  const libre = e => G && G.st === 'run' && !e.target.closest('button');
-  root.addEventListener('pointerdown', e => {
-    jxWake();
-    if (!libre(e)) return;
-    p0 = { x: e.clientX, y: e.clientY, t: performance.now(), g: false };
-  });
-  // le geste compte dès 18 pixels, sans attendre que le doigt se lève ; on peut enchaîner sans lever
-  root.addEventListener('pointermove', e => {
-    if (!p0 || !G || G.st !== 'run') return;
-    const dx = e.clientX - p0.x,
-      dy = e.clientY - p0.y,
-      ax = Math.abs(dx),
-      ay = Math.abs(dy),
-      sx = p0.g === 'h' ? 46 : 18,
-      sy = p0.g === 'v' ? 46 : 20;
-    if (ax > sx && ax > ay) {
-      bouge(dx > 0 ? 1 : -1);
-      p0 = { x: e.clientX, y: e.clientY, t: p0.t, g: 'h' };
-    } else if (ay > sy && ay > ax) {
-      dy < 0 ? saute() : glisse();
-      p0 = { x: e.clientX, y: e.clientY, t: p0.t, g: 'v' };
+  root.addEventListener('pointerdown', jxWake);
+  gesteJeu(root, {
+    libre: (e, suite) => G && G.st === 'run' && (suite || !e.target.closest('button')),
+    h: bouge,
+    v: s => (s < 0 ? saute() : glisse()),
+    tap: x => {
+      if (!D.sd.hidden) return;
+      // au choix : toucher un côté change de couloir, toucher le milieu fait sauter
+      if (sv.cfg.cmd === 2 && (x < 0.36 || x > 0.64)) return bouge(x < 0.5 ? -1 : 1);
+      saute();
     }
   });
-  root.addEventListener('pointerup', () => {
-    if (p0 && !p0.g && performance.now() - p0.t < 260 && !!D.sd.hidden) saute();
-    p0 = null;
-  });
-  root.addEventListener('pointercancel', () => (p0 = null));
   root.addEventListener('contextmenu', e => e.preventDefault());
   D.sb.addEventListener('pointerdown', e => {
     e.stopPropagation();
@@ -2215,7 +2248,7 @@ function runGame(back) {
     // la durée d'image est lissée : pas de tremblement quand le téléphone arrondit l'heure
     const d = Math.min(0.05, ms / 1000);
     dl += (d - dl) * (Math.abs(d - dl) > 0.012 ? 1 : 0.22);
-    if (G.st === 'pause' || (G.st === 'quiz' && G.gel > 40)) return;
+    if (G.st === 'pause' || G.st === 'lire' || (G.st === 'quiz' && G.gel > 40)) return;
     G.gel = G.st === 'quiz' ? (G.gel || 0) + 1 : 0;
     W.perf(ms);
     tick(dl);

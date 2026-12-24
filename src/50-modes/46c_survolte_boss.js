@@ -392,13 +392,20 @@ function runBossMk(i) {
     B = new T.Group(),
     A = [-1, 1].map(q => {
       const g = f(K => b.bras(K, q));
-      g.position.set(q * (i === 2 ? 2.05 : i === 6 ? 1.55 : 1.25), i === 4 ? 0.1 : 0.2, 0.1);
+      g.position.set(
+        q * (b.px || (i === 2 ? 2.05 : i === 6 ? 1.55 : 1.25)),
+        b.py != null ? b.py : i === 4 ? 0.1 : 0.2,
+        0.1
+      );
       B.add(g);
       return g;
     }),
     R = b.tour ? f(b.tour) : null;
   B.add(f(b.corps));
-  if (R) B.add(R);
+  if (R) {
+    R.position.y = b.ty || 0;
+    B.add(R);
+  }
   G.add(B);
   G.traverse(n => (n.frustumCulled = false));
   return { G, B, A, R, lit, lum, i };

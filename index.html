@@ -14671,6 +14671,61 @@ html:has(.cj-g, .sv, .hv) body {
   color: #ffffffd0;
 }
 
+/* jeux d'action : l'explication après une réponse */
+.jx-ex h3 {
+  margin: 0 0 8px;
+  color: var(--ok);
+}
+.jx-ex.ko h3 {
+  color: var(--ko);
+}
+.jx-ex .rn-qq {
+  margin: 0 0 10px;
+}
+.jx-bon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px !important;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: var(--okbg);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.jx-bon svg {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  color: var(--ok);
+}
+.jx-pris {
+  margin: 0 0 10px !important;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.jx-tx {
+  font-size: 17px;
+  line-height: 1.42;
+}
+.jx-op {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+#jxs button {
+  font-size: 14px;
+}
+
 /* ---------- SOS Dépannage ---------- */
 .sos-hero {
   margin: 10px 0 14px;
@@ -16459,6 +16514,42 @@ html:has(.cj-g, .sv, .hv) body {
   }
 }
 
+/* vestiaire : la rangée de tenues, à faire défiler */
+.sv-pal {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  margin: 0 -16px;
+  padding: 5px 16px 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.sv-pal button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #ffffff55;
+  border-radius: 50%;
+  background: linear-gradient(var(--a) 36%, var(--b) 36% 68%, var(--d) 68%);
+}
+.sv-pal .no {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.sv-pal .on {
+  border: 4px solid #ffcf1a;
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sv-bosses h4 {
+  margin: 20px 0 9px;
+  font:
+    800 17px Nunito,
+    sans-serif;
+}
+
 /* ---------- Haut Voltige ---------- */
 .hv {
   position: fixed;
@@ -16760,6 +16851,12 @@ html:has(.cj-g, .sv, .hv) body {
   .hv-r {
     width: min(38%, 420px);
   }
+}
+.hv .jx-ex .rn-go {
+  margin-top: 16px;
+}
+.rn-qq {
+  text-wrap: pretty;
 }
 
 </style>
@@ -63365,6 +63462,163 @@ document.addEventListener('visibilitychange', () => {
   else if (jxOn()) JXS.ac.resume();
 });
 
+// ─── src/50-modes/45b_jeux_explication.js ───
+/**
+ * Jeux d'action : l'explication après une réponse, juste ou fausse
+ *
+ * Le jeu s'arrête, on lit, on repart quand on veut. Réglage : S.jxEx = 'tout' (par défaut), 'faux' ou 'non'.
+ */
+const JX_EX = ['tout', 'faux', 'non'];
+const jxExplOn = ok => {
+  const m = S.jxEx || 'tout';
+  return m === 'tout' || (m === 'faux' && !ok);
+};
+/** Explication d'une question : la sienne, sinon la phrase du cours qui s'en approche le plus. */
+function jxExplTxt(it) {
+  const x = String(it.x || '').trim();
+  if (x && !/^(Cours|Tableau du cours|Vocabulaire) ?:/.test(x)) return x;
+  const c = courseFor(it) || courseFor(it, 3);
+  return c ? c.txt : x.replace(/^(Cours|Tableau du cours|Vocabulaire) ?: ?/, '');
+}
+/** Animation du cours liée à la question, s'il y en a une. */
+const jxExplAnim = it => {
+  const c = courseFor(it, 3);
+  return c ? anPour(c.m, c.h)[0] : null;
+};
+/** ov : affiche une carte par-dessus le jeu · bon : la bonne réponse · donne : la réponse choisie · suite : on repart */
+function jxExpl(ov, it, ok, bon, donne, suite) {
+  const an = jxExplAnim(it);
+  ov(`<div class="rn-card sv-card jx-ex ${ok ? 'ok' : 'ko'}"><h3>${ok ? pick(['Exact !', 'Bien vu !', 'C’est ça !']) : donne ? 'Pas cette fois' : 'Trop tard'}</h3>
+ <p class="rn-qq">${esc(it.t)}</p><p class="jx-bon">${ic('okc')}<span>${esc(bon)}</span></p>${!ok && donne ? `<p class="jx-pris">Tu avais pris : ${esc(donne)}</p>` : ''}
+ <p class="jx-tx">${esc(jxExplTxt(it))}</p>${an ? `<button class="an-voir" data-anv="${an.id}">${ic('lire')} ${esc(an.t)}</button>` : ''}
+ <button class="btn y rn-go" id="jxc" disabled>Continuer</button><button class="jx-op" id="jxo">${ok ? 'Ne plus m’arrêter quand j’ai juste' : 'Ne plus m’arrêter pour lire'}</button></div>`);
+  const b = document.getElementById('jxc'),
+    o = document.getElementById('jxo');
+  // on jouait à toute vitesse : le bouton attend un instant pour ne pas être touché par accident
+  setTimeout(() => (b.disabled = false), 420);
+  b.onclick = suite;
+  o.onclick = () => {
+    S.jxEx = ok ? 'faux' : 'non';
+    save();
+    toast('C’est noté. Tu peux changer d’avis dans les réglages du jeu.');
+    suite();
+  };
+}
+/** Fin de partie : toutes les questions posées, avec l'explication. L = [{ it, d, ok }] */
+function jxRevoir(L) {
+  if (!L.length) return '';
+  const f = L.filter(x => !x.ok).length,
+    art = ({ it, d, ok }) =>
+      `<article class="${ok ? 'ok' : ''}"><p class="rn-qq">${ok ? '✓ ' : ''}${esc(it.t)}</p>${ok ? '' : `<p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p>`}<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div></article>`;
+  return `<details class="sv-err"><summary>Revoir mes ${L.length > 1 ? `${L.length} questions` : 'questions'}${f ? ` · ${f} erreur${f > 1 ? 's' : ''}` : ''}</summary>${[
+    ...L
+  ]
+    .sort((a, b) => !!a.ok - !!b.ok)
+    .map(art)
+    .join('')}</details>`;
+}
+/** Trois boutons pour les réglages d'un jeu */
+const jxExplSeg = () =>
+  `<div class="rn-f">Explication après une réponse<div class="rn-seg" id="jxs" style="grid-template-columns:repeat(3,1fr)">${['toujours', 'si j’ai faux', 'jamais'].map((n, i) => `<button data-x="${JX_EX[i]}" aria-pressed="${(S.jxEx || 'tout') === JX_EX[i]}">${n}</button>`).join('')}</div></div>`;
+const jxExplBind = r => {
+  const g = r.querySelector('#jxs');
+  if (g)
+    g.querySelectorAll('button').forEach(
+      b =>
+        (b.onclick = () => {
+          S.jxEx = b.dataset.x;
+          save();
+          g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        })
+    );
+};
+/**
+ * Un geste du doigt = une seule action. gesteJeu(hôte, { libre(e), h(-1|1), v(-1|1), tap(x 0..1) }).
+ * Le sens est lu dès 16 px s'il est franc. Tant que le doigt continue, il ne se passe plus rien : pour recommencer,
+ * on lève le doigt, on marque un arrêt, ou on repart nettement dans un autre sens.
+ */
+function gesteJeu(root, o) {
+  let P = null;
+  const fait = (q, ax, s, x, y) => {
+    q.d = ax + s;
+    q.x0 = x;
+    q.y0 = y;
+    q.fait = true;
+    ax === 'h' ? o.h(s) : o.v(s);
+  };
+  root.addEventListener('pointerdown', e => {
+    if (!o.libre(e)) return;
+    P = {
+      id: e.pointerId,
+      x0: e.clientX,
+      y0: e.clientY,
+      x: e.clientX,
+      y: e.clientY,
+      t: e.timeStamp,
+      tm: e.timeStamp,
+      d: '',
+      fait: false
+    };
+  });
+  root.addEventListener('pointermove', e => {
+    const q = P;
+    if (!q || e.pointerId !== q.id || !o.libre(e, true)) return;
+    const x = e.clientX,
+      y = e.clientY,
+      t = e.timeStamp;
+    // le doigt s'est arrêté puis repart : c'est un nouveau geste
+    if (q.d && t - q.tm > 110) {
+      q.d = '';
+      q.x0 = q.x;
+      q.y0 = q.y;
+    }
+    const mx = Math.abs(x - q.x),
+      my = Math.abs(y - q.y);
+    if (mx + my > 1.5) q.tm = t;
+    q.x = x;
+    q.y = y;
+    const h = q.d[0] === 'h',
+      s = q.d ? +q.d.slice(1) : 0;
+    // le doigt poursuit sa course : le point de départ le suit, rien ne se déclenche
+    if (h && (x - q.x0) * s > 0) {
+      q.x0 = x;
+      if (mx >= my) q.y0 += (y - q.y0) * 0.6;
+    } else if (q.d && !h && (y - q.y0) * s > 0) {
+      q.y0 = y;
+      if (my >= mx) q.x0 += (x - q.x0) * 0.6;
+    }
+    const dx = x - q.x0,
+      dy = y - q.y0,
+      ax = Math.abs(dx),
+      ay = Math.abs(dy);
+    if (!q.d) {
+      const net = Math.max(ax, ay) > 34 ? 1 : 1.25;
+      if (ax >= 16 && ax >= ay * net) fait(q, 'h', Math.sign(dx), x, y);
+      else if (ay >= 20 && ay > ax * net) fait(q, 'v', Math.sign(dy), x, y);
+      return;
+    }
+    // après une première action : demi-tour, ou changement d'axe bien marqué
+    if (h ? ax >= 36 && ax > ay : ax >= 44 && ax > ay * 1.7) fait(q, 'h', Math.sign(dx), x, y);
+    else if (h ? ay >= 44 && ay > ax * 1.7 : ay >= 36 && ay > ax) fait(q, 'v', Math.sign(dy), x, y);
+  });
+  root.addEventListener('pointerup', e => {
+    const q = P;
+    if (!q || e.pointerId !== q.id) return;
+    P = null;
+    if (q.fait || !o.libre(e, true)) return;
+    const dx = e.clientX - q.x0,
+      dy = e.clientY - q.y0,
+      ax = Math.abs(dx),
+      ay = Math.abs(dy),
+      dt = e.timeStamp - q.t;
+    // petit coup de doigt trop court pour le seuil : c'était bien un geste, pas une touche
+    if (Math.max(ax, ay) >= 8) {
+      if (dt < 420) ax >= ay ? o.h(Math.sign(dx)) : o.v(Math.sign(dy));
+    } else if (dt < 280) o.tap((e.clientX - root.getBoundingClientRect().left) / root.clientWidth);
+  });
+  root.addEventListener('pointercancel', e => P && e.pointerId === P.id && (P = null));
+}
+
 // ─── src/50-modes/46a_survolte_monde.js ───
 /**
  * Survolté, le monde en 3D (three.js, chargé par l3Load)
@@ -63990,7 +64244,8 @@ function runWorld(host) {
       suit = new T.MeshLambertMaterial({ vertexColors: true }),
       lum = new T.MeshBasicMaterial({ vertexColors: true }),
       HM = { lit: suit, lum },
-      peau = ten.robot ? '#c9d2de' : '#c98d62',
+      peau = ten.robot ? '#c9d2de' : ten.peau || '#c98d62',
+      nu = ten.os || ten.nu,
       f = fn => {
         const K = runKit();
         fn(K);
@@ -64013,13 +64268,17 @@ function runWorld(host) {
       f(K => {
         K.cap(0.3, 0.42, gi, 0, 1.32, 0, { s: [1, 1, 0.72] });
         const re = ten.neon || (ten.noel ? '#ffffff' : '#f4f7ff');
-        [1.18, 1.42].forEach(y => K.cyl(0.312, 0.07, re, 0, y, 0, { n: 18, s: [1, 1, 0.74], l: 1 }));
-        K.cyl(0.3, 0.13, '#7a4a25', 0, 0.97, 0, { s: [1, 1, 0.78] });
-        K.box(0.14, 0.26, 0.1, '#7a4a25', 0.29, 0.86, 0.06);
-        K.box(0.05, 0.3, 0.05, '#e0382f', 0.29, 1.03, 0.08);
+        if (!ten.nu)
+          [1.18, 1.42].forEach(y => K.cyl(0.312, 0.07, re, 0, y, 0, { n: 18, s: [1, 1, 0.74], l: 1 }));
+        if (!ten.nu) {
+          K.cyl(0.3, 0.13, '#7a4a25', 0, 0.97, 0, { s: [1, 1, 0.78] });
+          K.box(0.14, 0.26, 0.1, '#7a4a25', 0.29, 0.86, 0.06);
+          K.box(0.05, 0.3, 0.05, '#e0382f', 0.29, 1.03, 0.08);
+        }
+        if (ten.dos) ten.dos(K);
         if (ten.robot) K.box(0.26, 0.2, 0.06, '#ff5a3c', 0, 1.36, -0.23, { l: 1 });
-        if (ten.noel) K.box(0.1, 0.1, 0.05, '#ffcf1a', 0, 0.97, -0.25);
-        if (!ten.os) {
+        if (ten.id === 'noel') K.box(0.1, 0.1, 0.05, '#ffcf1a', 0, 0.97, -0.25);
+        if (!nu) {
           K.tor(0.3, 0.055, co, -0.05, 1.32, 0.27, { r: [-0.1, 0, 0.3], l: ten.neon ? 1 : 0 });
           K.tor(0.25, 0.05, co, -0.05, 1.32, 0.32, { r: [-0.1, 0, 0.3], l: ten.neon ? 1 : 0 });
         }
@@ -64040,8 +64299,9 @@ function runWorld(host) {
           K.sph(0.3, '#fff3bf', 0, 0.2, 0, { l: 1, n: 20, m: 14 });
           K.cyl(0.15, 0.2, '#9aa4b5', 0, -0.08, 0, { r2: 0.19 });
         } else {
-          K.sph(0.2, peau, 0, 0, 0, { n: 16, m: 12 });
-          if (ten.noel) {
+          if (!ten.sv) K.sph(0.2, peau, 0, 0, 0, { n: 16, m: 12 });
+          if (ten.tete) ten.tete(K);
+          else if (ten.id === 'noel') {
             K.cyl(0.235, 0.1, '#ffffff', 0, 0.1, 0, { n: 18 });
             K.cyl(0.21, 0.34, cq, 0, 0.29, 0.02, { r2: 0.1, r: [0.15, 0, 0.1] });
             K.cyl(0.11, 0.26, cq, 0.08, 0.5, 0.1, { r2: 0.04, r: [0.6, 0, -0.7] });
@@ -64063,7 +64323,7 @@ function runWorld(host) {
         // le visage est devant (vers -z) : on le voit au menu
         if (ten.visiere) K.box(0.36, 0.2, 0.05, '#ffb300', 0, 0, -0.2, { l: 1 });
         else if (ten.robot) K.box(0.32, 0.1, 0.03, '#35e0ff', 0, 0.08, -0.205, { l: 1 });
-        else {
+        else if (!ten.sv) {
           const y = ten.ampoule ? 0.2 : 0,
             z = ten.ampoule ? -0.28 : -0.185;
           [-0.075, 0.075].forEach(
@@ -64106,11 +64366,11 @@ function runWorld(host) {
       return [a, b];
     };
     const shoe = (K, y) => (
-        K.box(0.18, 0.14, 0.32, '#181c28', 0, y, -0.06),
-        K.box(0.2, 0.05, 0.36, ten.neon || '#e9edf5', 0, y - 0.07, -0.06)
+        K.box(0.18, 0.14, 0.32, ten.ch || '#181c28', 0, y, -0.06),
+        K.box(0.2, 0.05, 0.36, ten.neon || (ten.ch ? '#20294d' : '#e9edf5'), 0, y - 0.07, -0.06)
       ),
-      glove = (K, y) => K.sph(0.1, ten.noel ? '#ffffff' : '#ffcf1a', 0, y, 0);
-    const bras = ten.noel || ten.robot || ten.neon || ten.os ? ma : peau;
+      glove = (K, y) => K.sph(0.1, ten.ga || (ten.noel ? '#ffffff' : '#ffcf1a'), 0, y, 0);
+    const bras = ten.mb || ten.noel || ten.robot || ten.neon || ten.os ? ma : peau;
     const J = [
       limb(0.125, 0.3, 0.32, pa, pa, shoe, -0.15, 0.93),
       limb(0.125, 0.3, 0.32, pa, pa, shoe, 0.15, 0.93),
@@ -65149,7 +65409,7 @@ function runGame(back) {
     return bag.pop();
   };
   const note = (it, d) => {
-    if (!G.miss.some(x => x.it === it)) G.miss.push({ it, d });
+    if (!G.vues.some(x => x.it === it && !x.ok)) G.vues.push({ it, d, ok: false });
   };
   const score = (it, ok) => {
     if (it.id && (ok || !S.items[it.id] || S.items[it.id].b < 2)) rec(it, ok);
@@ -65226,7 +65486,7 @@ function runGame(back) {
     fr: 0, // distance où commence le suivant
     ok: 0,
     serie: 0,
-    miss: [],
+    vues: [], // questions posées : { it, d, ok }
     cause: '',
     hints: [],
     dit: { z: 0, h: 0 },
@@ -65265,7 +65525,7 @@ function runGame(back) {
     if (G) vide();
     G = RUN = neuf();
     Object.assign(G, { tick, sim, stop, cfg, D, bouge, saute, glisse, boost, W });
-    G.mo = typeof defi === 'number' ? defi : 0;
+    G.mo = typeof defi === 'number' ? defi % RUN_MONDES.length : 0;
     W.reset(0, G.mo);
     if (sv.tuto) G.lieuA = 9;
     G.st = 'run';
@@ -65396,12 +65656,17 @@ function runGame(back) {
     }
     G.evAt = G.cur + v * cfg.qe * (0.85 + Math.random() * 0.3);
   };
-  /** Le prochain boss : dans l'ordre du programme, en commençant par ceux qu'on n'a pas encore battus. */
+  /** Le prochain boss : au hasard parmi les moins battus, jamais deux fois dans la même course, ni deux fois le même thème. */
   const prochain = () => {
-    const L = RUN_BOSS.map((_, i) => i).sort(
-      (a, b) => ((sv.boss || {})[a] || { n: 0 }).n - ((sv.boss || {})[b] || { n: 0 }).n || a - b
-    );
-    return L[G.bn % L.length];
+    const n = i => ((sv.boss || {})[i] || { n: 0 }).n,
+      F = G.vusB || (G.vusB = []),
+      th = F.length ? RUN_BOSS[F[F.length - 1]].th : -1;
+    let L = RUN_BOSS.map((_, i) => i).filter(i => !F.includes(i) && RUN_BOSS[i].th !== th);
+    if (!L.length) L = RUN_BOSS.map((_, i) => i);
+    const m = Math.min(...L.map(n)),
+      i = pick(L.filter(i => n(i) === m));
+    F.push(i);
+    return i;
   };
   /** Une question prête à afficher : { it, t, T, D: [{ t, ok }] }. */
   const poser = (it, k = 1) => {
@@ -65671,13 +65936,16 @@ function runGame(back) {
       jxFx('juste');
     } else {
       G.serie = 0;
-      note(p.q.it, i < 0 ? 'trop tard' : p.q.D[i].t);
       jxFx('faux');
       W.secoue(0.5);
       rouge();
     }
     // on laisse voir la bonne réponse, un peu plus longtemps après une erreur
-    p.fin = ok ? 0.5 : 1.5;
+    p.ok = ok;
+    p.pris = i < 0 ? '' : p.q.D[i].t;
+    p.lire = jxExplOn(ok);
+    p.fin = p.lire ? (ok ? 0.55 : 0.9) : ok ? 0.5 : 1.5;
+    G.vues.push({ it: p.q.it, d: p.pris || 'trop tard', ok });
     p.rep(i, ok, p.left / p.q.T);
   };
   const ferme = () => {
@@ -65695,9 +65963,25 @@ function runGame(back) {
       if (!p.bas && k < 0.32) ((p.bas = true), D.sq.classList.add('low'));
       if (p.left <= 0) choisir(-1);
     } else if ((p.fin -= d0) <= 0) {
-      const f = p.suite;
-      ferme();
-      if (f) f();
+      const f = p.suite,
+        suite = () => {
+          ferme();
+          if (f) f();
+        };
+      if (!p.lire) return suite();
+      G.st = 'lire';
+      G.play = false;
+      D.sq.hidden = D.sd.hidden = true;
+      jxMuffle(true);
+      jxExpl(ov, p.q.it, p.ok, p.q.D.find(x => x.ok).t, p.pris, () => {
+        ov('');
+        G.st = 'run';
+        G.play = true;
+        G.tsc = 0.12;
+        G.inv = Math.max(G.inv, 0.8);
+        jxMuffle(false);
+        suite();
+      });
     }
   };
 
@@ -65725,7 +66009,7 @@ function runGame(back) {
         jxMuffle(false);
         if (ok) return;
         const b = q.D.find(y => y.ok).t;
-        info(`<b>La bonne réponse : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.6);
+        if (!jxExplOn(false)) info(`<b>La bonne réponse : ${esc(b)}</b>${esc(cours1(q.it.x))}`, 'ko', 5.6);
         dit('z', pick(i < 0 ? RUN_DIT.tard : RUN_DIT.faux));
         G.q = null;
         if (cfg.dur) {
@@ -65766,7 +66050,8 @@ function runGame(back) {
         gagne(8 + Math.min(12, G.serie * 2));
         if (G.up.sh && G.sh < 3) G.sh++;
         pop(cadeau(), 'gold');
-        info(`<b>Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
+        if (!jxExplOn(true))
+          info(`<b>Exact${G.serie > 2 ? `, ${G.serie} de suite` : ''}</b>${esc(cours1(q.it.x))}`, 'ok', 3.8);
         if (Math.random() < 0.4) dit('z', pick(RUN_DIT.juste));
         c.children[1].visible = c.children[2].visible = false;
         reprise(true);
@@ -65839,7 +66124,7 @@ function runGame(back) {
     D.sbb.style.setProperty('--bc', B.c);
     D.sbn.textContent = B.n;
     bpv();
-    D.sal.innerHTML = `<small>Boss · ${esc(STAGES[b.i][0])}</small><b>${esc(B.n)}</b><span>${esc(B.s)}</span>`;
+    D.sal.innerHTML = `<small>Boss · ${esc(STAGES[RUN_BOSS[b.i].th][0])}</small><b>${esc(B.n)}</b><span>${esc(B.s)}</span>`;
     D.sal.style.setProperty('--bc', B.c);
     D.sal.hidden = false;
     D.sif.hidden = true;
@@ -65851,7 +66136,7 @@ function runGame(back) {
   const bossQ = () => {
     const b = G.boss;
     if (!b.bag.length) {
-      const L = runPool(String(b.i));
+      const L = runPool(String(RUN_BOSS[b.i].th));
       b.bag = shuf(L.length >= 10 ? L : pool);
     }
     const it = b.bag.pop();
@@ -65976,7 +66261,8 @@ function runGame(back) {
         // il lance des objets, un par un
         const gap = 1.12 - dif() * 0.25;
         if (b.j < b.n && b.t > 0.4 + b.j * gap) {
-          const [k, L] = pick(JETS),
+          const A = JETS.filter(j => !B.jets || B.jets.includes(j[0])),
+            [k, L] = pick(A.length > 1 && Math.random() < 0.7 ? A : JETS),
             s = G.m + vit() * 1.75,
             P = bpos();
           L.forEach(l => {
@@ -66202,15 +66488,22 @@ function runGame(back) {
         if (ok) {
           k++;
           D.so.querySelectorAll('.rn-n i')[k - 1].className = 'on';
-          E('rfb').innerHTML = `<div class="fb ok"><b>Juste.</b> ${esc(cours1(it.x))}</div>`;
-          // on enchaîne tout seul, sans bouton
+          const lire = jxExplOn(true);
+          G.vues.push({ it, d: '', ok: true });
+          E('rfb').innerHTML = lire
+            ? `<div class="fb ok">${explainHTML(it, true, '')}</div><button class="btn y" id="rnx">${k >= N ? 'Repartir' : 'Question suivante'}</button>`
+            : `<div class="fb ok"><b>Juste.</b> ${esc(cours1(it.x))}</div>`;
+          // sans explication, on enchaîne tout seul
           const suite = () => {
             clearTimeout(tm);
             if (G.st !== 'quiz' || !D.so.isConnected) return;
             k >= N ? rearme() : etape();
           };
-          const tm = setTimeout(suite, 1500);
-          D.so.onclick = () => ((D.so.onclick = null), suite());
+          const tm = lire ? 0 : setTimeout(suite, 1500);
+          if (lire) {
+            E('rnx').onclick = suite;
+            E('rnx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          } else D.so.onclick = () => ((D.so.onclick = null), suite());
         } else {
           note(it, extra || 'trop tard');
           const pr = 100;
@@ -66304,7 +66597,7 @@ function runGame(back) {
  <div class="sv-st"><span><b>${G.ecl}</b>éclairs</span><span><b>${G.ok}</b>bonne${G.ok > 1 ? 's' : ''} réponse${G.ok > 1 ? 's' : ''}</span><span><b>${G.bn}</b>boss battu${G.bn > 1 ? 's' : ''}</span></div>
  ${misHTML()}
  <button class="btn y rn-go" id="rag">${G.defi != null ? `${ic('boss')} ${G.gagne != null ? 'Le reprendre' : 'Réessayer'}` : `${ic('run')} Recourir`}</button><button class="btn" id="rme">Menu</button>
- ${G.miss.length ? `<details class="sv-err"><summary>${G.miss.length} erreur${G.miss.length > 1 ? 's' : ''} à revoir</summary>${G.miss.map(({ it, d }) => `<article><p class="rn-qq">${esc(it.t)}</p><p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p><div class="fb ko">${explainHTML(it, false, '')}</div></article>`).join('')}</details>` : ''}</div>`);
+ ${jxRevoir(G.vues)}</div>`);
     E('rag').onclick = () => {
       runMis();
       partir(G.defi);
@@ -66352,18 +66645,28 @@ function runGame(back) {
       j = d.getDate();
     return m === 11 || (m === 0 && j < 7);
   };
-  /** Les sept boss : un par étape du programme, à défier directement. */
+  /** Les boss, trois par étape du programme, à défier directement. */
   const bosses = () => {
     const V = sv.boss || {};
     ov(
-      `<div class="rn-card sv-card sv-bosses"><h3>Les boss</h3><p>Un par grand thème du CAP. Ils surgissent pendant la course, ou tu vas les chercher.</p>${RUN_BOSS.map((b, i) => `<button data-bo="${i}" style="--bc:${b.c}"><img src="${runBossImg(i)}" alt=""><span><b>${esc(b.n)}</b><small>${esc(STAGES[i][0])}</small>${V[i] ? `<em>${ic('trophy')} battu ${V[i].n} fois${V[i].e ? '' : ', sans faute'}</em>` : '<em class="no">pas encore battu</em>'}</span></button>`).join('')}<button class="btn y" id="sfe">Fermer</button></div>`
+      `<div class="rn-card sv-card sv-bosses"><h3>Les boss</h3><p>Trois par grand thème du CAP. Ils surgissent pendant la course, ou tu vas les chercher.</p>${STAGES.map(
+        (g, q) =>
+          `<h4>${esc(g[0])}</h4>` +
+          RUN_BOSS.map((b, i) => [b, i])
+            .filter(z => z[0].th === q)
+            .map(
+              ([b, i]) =>
+                `<button data-bo="${i}" style="--bc:${b.c}"><img src="${runBossImg(i)}" alt=""><span><b>${esc(b.n)}</b><small>${esc(b.s)}</small>${V[i] ? `<em>${ic('trophy')} battu ${V[i].n} fois${V[i].e ? '' : ', sans faute'}</em>` : '<em class="no">pas encore battu</em>'}</span></button>`
+            )
+            .join('')
+      ).join('')}<button class="btn y" id="sfe">Fermer</button></div>`
     );
     E('sfe').onclick = menu;
     D.so.querySelectorAll('[data-bo]').forEach(b => (b.onclick = () => partir(+b.dataset.bo)));
   };
   const vestiaire = () => {
     G.vue = 1;
-    const L = RUN_TEN.filter(t => !t.noel || noel() || sv.own.includes('noel'));
+    const L = RUN_TEN.filter(t => !t.noel || noel() || sv.own.includes(t.id));
     let i = Math.max(
       0,
       L.findIndex(t => t.id === sv.ten)
@@ -66376,10 +66679,16 @@ function runGame(back) {
       D.sme.className = 'sv-menu vest';
       D.sme.innerHTML = `<header class="sv-t"><button class="sv-ib" id="vb" aria-label="Retour au menu">${ic('back')}</button><span class="sv-bourse">${dNum(sv.bourse)}${ic('bolt')}</span></header>
  <footer class="sv-f"><div class="sv-vest"><button class="sv-ib" id="vg" aria-label="Précédent">${ic('back')}</button><div><b>${t.n}</b><small>${a ? (sv.ten === t.id ? 'c’est ta tenue' : t.noel ? 'offert pour les fêtes' : 'dans ton vestiaire') : `${dNum(t.p)} éclairs`}</small></div><button class="sv-ib r" id="vd" aria-label="Suivant">${ic('back')}</button></div>
- <p class="sv-pts">${L.map((_, q) => `<i class="${q === i ? 'on' : ''}"></i>`).join('')}</p>
+ <div class="sv-pal" id="vp">${L.map((x, q) => `<button data-q="${q}" aria-label="${esc(x.n)}" class="${q === i ? 'on' : ''}${x.p === 0 || sv.own.includes(x.id) ? '' : ' no'}" style="--a:${x.c[0]};--b:${x.neon || x.c[1]};--d:${x.c[2]}"></button>`).join('')}</div>
  <button class="btn y rn-go" id="vo"${!a && sv.bourse < t.p ? ' disabled' : ''}>${a ? (sv.ten === t.id ? 'Garder' : 'Porter cette tenue') : sv.bourse < t.p ? `Il te manque ${dNum(t.p - sv.bourse)} éclairs` : `Acheter · ${dNum(t.p)} éclairs`}</button></footer>`;
       E('vg').onclick = () => ((i = (i + L.length - 1) % L.length), jxFx('tac'), dessine());
       E('vd').onclick = () => ((i = (i + 1) % L.length), jxFx('tac'), dessine());
+      const pal = E('vp'),
+        cur = pal.querySelector('.on');
+      pal.scrollLeft = cur.offsetLeft - pal.clientWidth / 2 + cur.offsetWidth / 2;
+      pal
+        .querySelectorAll('button')
+        .forEach(b => (b.onclick = () => ((i = +b.dataset.q), jxFx('tac'), dessine())));
       E('vb').onclick = () => (W.setHero(sv.ten), menu());
       E('vo').onclick = () => {
         if (!a) {
@@ -66403,7 +66712,7 @@ function runGame(back) {
       'À ma façon',
       `<div class="rn-cfg sv-cfg"><label>Temps pour répondre <b id="vt">${R1.t} s</b><input type="range" id="ct" min="4" max="30" value="${R1.t}"></label>
  <label>Vies au départ <b id="vv">${R1.vies}</b><input type="range" id="cv" min="1" max="6" value="${R1.vies}"></label>
- ${seg('vit', 'Vitesse', ['lente', 'normale', 'rapide'], c.vit || 2)}${seg('q', 'Questions', ['rares', 'normales', 'souvent'], c.q || 2)}
+ ${seg('cmd', 'Changer de couloir', ['en glissant', 'en touchant un côté'], c.cmd || 1)}${jxExplSeg()}${seg('vit', 'Vitesse', ['lente', 'normale', 'rapide'], c.vit || 2)}${seg('q', 'Questions', ['rares', 'normales', 'souvent'], c.q || 2)}
  <label>Sujets<select id="cs"><option value="tout">Tout le programme</option><option value="err">Mes erreurs d’abord</option>${STAGES.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></label>
  <label class="rn-chk"><input type="checkbox" id="cd"${c.dur ? ' checked' : ''}> Une mauvaise réponse au drone coûte une vie</label></div>`
     );
@@ -66413,7 +66722,8 @@ function runGame(back) {
     E('cs').value = c.src || 'tout';
     E('cs').onchange = e => set('src', e.target.value);
     E('cd').onchange = e => set('dur', e.target.checked);
-    D.so.querySelectorAll('.rn-seg').forEach(g =>
+    jxExplBind(D.so);
+    D.so.querySelectorAll('.rn-seg[data-k]').forEach(g =>
       g.querySelectorAll('button').forEach(
         b =>
           (b.onclick = () => {
@@ -66444,7 +66754,7 @@ function runGame(back) {
     D.sme.hidden = false;
     D.sme.innerHTML = `<header class="sv-t"><button class="sv-ib" id="mb" aria-label="Quitter">${ic('back')}</button><span class="sv-bourse">${dNum(sv.bourse)}${ic('bolt')}</span>${jxBtn('ms')}</header>
  <div class="sv-logo"><h1>SURVOLTÉ</h1><p>${sv.best ? `Record : ${dNum(sv.best)} m` : 'Cours, saute, sème la Surtension'}</p></div>
- <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mbo">${ic('boss')}Boss${Object.keys(sv.boss || {}).length ? `<em class="v">${Object.keys(sv.boss).length}/7</em>` : ''}</button><button id="mm">${ic('trophy')}Missions</button><button id="mr">${ic('regl')}Réglages</button></div>
+ <footer class="sv-f"><div class="sv-bt"><button id="mv">${ic('veste')}Vestiaire</button><button id="mbo">${ic('boss')}Boss${Object.keys(sv.boss || {}).length ? `<em class="v">${Object.keys(sv.boss).length}/${RUN_BOSS.length}</em>` : ''}</button><button id="mm">${ic('trophy')}Missions</button><button id="mr">${ic('regl')}Réglages</button></div>
  <div class="sv-md" role="radiogroup" aria-label="Difficulté">${Object.entries(RUN_MODES)
    .map(
      ([k, m]) =>
@@ -66951,35 +67261,18 @@ function runGame(back) {
 
   // ============================================================ commandes
   const root = D.sv;
-  let p0 = null;
-  const libre = e => G && G.st === 'run' && !e.target.closest('button');
-  root.addEventListener('pointerdown', e => {
-    jxWake();
-    if (!libre(e)) return;
-    p0 = { x: e.clientX, y: e.clientY, t: performance.now(), g: false };
-  });
-  // le geste compte dès 18 pixels, sans attendre que le doigt se lève ; on peut enchaîner sans lever
-  root.addEventListener('pointermove', e => {
-    if (!p0 || !G || G.st !== 'run') return;
-    const dx = e.clientX - p0.x,
-      dy = e.clientY - p0.y,
-      ax = Math.abs(dx),
-      ay = Math.abs(dy),
-      sx = p0.g === 'h' ? 46 : 18,
-      sy = p0.g === 'v' ? 46 : 20;
-    if (ax > sx && ax > ay) {
-      bouge(dx > 0 ? 1 : -1);
-      p0 = { x: e.clientX, y: e.clientY, t: p0.t, g: 'h' };
-    } else if (ay > sy && ay > ax) {
-      dy < 0 ? saute() : glisse();
-      p0 = { x: e.clientX, y: e.clientY, t: p0.t, g: 'v' };
+  root.addEventListener('pointerdown', jxWake);
+  gesteJeu(root, {
+    libre: (e, suite) => G && G.st === 'run' && (suite || !e.target.closest('button')),
+    h: bouge,
+    v: s => (s < 0 ? saute() : glisse()),
+    tap: x => {
+      if (!D.sd.hidden) return;
+      // au choix : toucher un côté change de couloir, toucher le milieu fait sauter
+      if (sv.cfg.cmd === 2 && (x < 0.36 || x > 0.64)) return bouge(x < 0.5 ? -1 : 1);
+      saute();
     }
   });
-  root.addEventListener('pointerup', () => {
-    if (p0 && !p0.g && performance.now() - p0.t < 260 && !!D.sd.hidden) saute();
-    p0 = null;
-  });
-  root.addEventListener('pointercancel', () => (p0 = null));
   root.addEventListener('contextmenu', e => e.preventDefault());
   D.sb.addEventListener('pointerdown', e => {
     e.stopPropagation();
@@ -67036,7 +67329,7 @@ function runGame(back) {
     // la durée d'image est lissée : pas de tremblement quand le téléphone arrondit l'heure
     const d = Math.min(0.05, ms / 1000);
     dl += (d - dl) * (Math.abs(d - dl) > 0.012 ? 1 : 0.22);
-    if (G.st === 'pause' || (G.st === 'quiz' && G.gel > 40)) return;
+    if (G.st === 'pause' || G.st === 'lire' || (G.st === 'quiz' && G.gel > 40)) return;
     G.gel = G.st === 'quiz' ? (G.gel || 0) + 1 : 0;
     W.perf(ms);
     tick(dl);
@@ -67441,13 +67734,20 @@ function runBossMk(i) {
     B = new T.Group(),
     A = [-1, 1].map(q => {
       const g = f(K => b.bras(K, q));
-      g.position.set(q * (i === 2 ? 2.05 : i === 6 ? 1.55 : 1.25), i === 4 ? 0.1 : 0.2, 0.1);
+      g.position.set(
+        q * (b.px || (i === 2 ? 2.05 : i === 6 ? 1.55 : 1.25)),
+        b.py != null ? b.py : i === 4 ? 0.1 : 0.2,
+        0.1
+      );
       B.add(g);
       return g;
     }),
     R = b.tour ? f(b.tour) : null;
   B.add(f(b.corps));
-  if (R) B.add(R);
+  if (R) {
+    R.position.y = b.ty || 0;
+    B.add(R);
+  }
   G.add(B);
   G.traverse(n => (n.frustumCulled = false));
   return { G, B, A, R, lit, lum, i };
@@ -67950,6 +68250,1307 @@ const RUN_DECO = {
     K.box(5.5, 1.6, 0.1, '#0b0e22', 0, 4.6, -0.08);
   }
 };
+
+// ─── src/50-modes/46e_survolte_tenues.js ───
+/**
+ * Survolté, la suite du vestiaire
+ *
+ * Chaque tenue peut dessiner sa coiffe (tete, dans le repère de la tête) et des accessoires sur le corps (dos ; le dos
+ * est vers +z, c'est lui qu'on voit en courant). nu : ni bandes réfléchissantes ni rouleau de câble · mb : manches longues ·
+ * ch : semelles, bottes · ga : gants · sv : sans visage · cap : garde le casque.
+ */
+(() => {
+  /** Cape : un pan qui s'évase, du cou aux mollets */
+  const cape = (K, c, bord, b = 0.62) => {
+      for (let i = 0; i < 6; i++) {
+        const u = i / 5;
+        K.box(
+          0.44 + (b - 0.44) * u + 0.12 * u,
+          0.24,
+          0.045,
+          i === 5 ? bord : c,
+          0,
+          1.6 - u * 0.98,
+          0.25 + u * 0.24,
+          {
+            r: [-0.24, 0, 0]
+          }
+        );
+      }
+      K.box(0.5, 0.09, 0.42, bord, 0, 1.65, 0.05);
+    },
+    bosse = (K, c, y = 0.05, r = 0.255) =>
+      K.add(new THREE.SphereGeometry(r, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), c, 0, y, 0);
+  RUN_TEN.push(
+    {
+      id: 'renne',
+      n: 'Renne électrique',
+      p: 0,
+      noel: 1,
+      c: ['#8a5a32', '#8a5a32', '#6d4424', '#8a5a32', '#e0382f'],
+      nu: 1,
+      mb: 1,
+      ga: '#3a2412',
+      tete(K) {
+        bosse(K, '#8a5a32', 0.04);
+        [-1, 1].forEach(q => {
+          K.bar([q * 0.1, 0.24, 0], [q * 0.24, 0.52, 0.02], 0.028, '#5b3a1c');
+          K.bar([q * 0.24, 0.52, 0.02], [q * 0.18, 0.7, 0.02], 0.022, '#5b3a1c');
+          K.bar([q * 0.2, 0.44, 0.02], [q * 0.38, 0.56, 0.02], 0.022, '#5b3a1c');
+          K.sph(0.05, ['#58ff8a', '#ffe14a'][(q + 1) / 2], q * 0.38, 0.6, 0.02, { l: 1 });
+          K.sph(0.05, '#ff5a4a', q * 0.18, 0.74, 0.02, { l: 1 });
+          K.sph(0.07, '#8a5a32', q * 0.26, 0.12, 0.02, { s: [1.5, 0.7, 0.5] });
+        });
+        K.sph(0.06, '#ff3a2a', 0, -0.03, -0.24, { l: 1 });
+      },
+      dos(K) {
+        K.sph(0.11, '#f3e3cd', 0, 1.02, 0.27);
+        K.tor(0.25, 0.05, '#e0382f', 0, 1.66, 0, { r: [Math.PI / 2, 0, 0] });
+        [-0.14, 0, 0.14].forEach((x, i) =>
+          K.sph(0.045, ['#ffe14a', '#58ff8a', '#6fd3ff'][i], x, 1.62, 0.25, { l: 1 })
+        );
+      }
+    },
+    {
+      id: 'neige',
+      n: 'Bonhomme de neige',
+      p: 250,
+      noel: 1,
+      c: ['#1d2b4f', '#ffffff', '#ffffff', '#ffffff', '#e0382f'],
+      nu: 1,
+      mb: 1,
+      ga: '#7a4a25',
+      peau: '#ffffff',
+      tete(K) {
+        K.sph(0.24, '#ffffff', 0, 0, 0);
+        K.cyl(0.32, 0.04, '#1d2b4f', 0, 0.17, 0, { n: 20 });
+        K.cyl(0.2, 0.3, '#1d2b4f', 0, 0.33, 0, { n: 20 });
+        K.cyl(0.206, 0.07, '#e0382f', 0, 0.23, 0, { n: 20 });
+        K.cyl(0.05, 0.24, '#ff8a1f', 0, -0.02, -0.3, { r2: 0.005, r: [-Math.PI / 2, 0, 0], n: 8 });
+      },
+      dos(K) {
+        K.sph(0.42, '#ffffff', 0, 1.12, 0, { n: 18 });
+        K.tor(0.24, 0.07, '#e0382f', 0, 1.66, 0, { r: [Math.PI / 2, 0, 0] });
+        K.box(0.13, 0.42, 0.06, '#e0382f', 0.14, 1.44, 0.3, { r: [-0.1, 0, 0.14] });
+      }
+    },
+    {
+      id: 'bleu',
+      n: 'Bleu de travail',
+      p: 100,
+      c: ['#2b5fb0', '#2b5fb0', '#2b5fb0', '#f1f4fa', '#ffcf1a'],
+      tete(K) {
+        bosse(K, '#2b5fb0', 0.03, 0.225);
+        K.cyl(0.2, 0.03, '#1f4687', 0, 0.06, -0.12, { s: [1, 1, 1.15], n: 16 });
+      },
+      dos(K) {
+        [-1, 1].forEach(q => K.box(0.08, 0.5, 0.04, '#1f4687', q * 0.13, 1.42, 0.22, { r: [0, 0, q * 0.2] }));
+      }
+    },
+    {
+      id: 'cire',
+      n: 'Ciré de tempête',
+      p: 180,
+      c: ['#ffd21f', '#ffd21f', '#2a3a66', '#ffd21f', '#e0382f'],
+      nu: 1,
+      mb: 1,
+      ch: '#e0382f',
+      tete(K) {
+        K.sph(0.26, '#ffd21f', 0, 0.03, 0.05, { n: 18, m: 12 });
+        K.tor(0.2, 0.045, '#f0b400', 0, 0.02, -0.12, { n: 18 });
+      },
+      dos(K) {
+        K.cyl(0.34, 0.7, '#ffd21f', 0, 1.02, 0, { r2: 0.44, r: [Math.PI, 0, 0], s: [1, 1, 0.82] });
+        K.box(0.1, 0.6, 0.03, '#f4f7ff', 0, 1.22, 0.32, { l: 1 });
+        K.box(0.56, 0.08, 0.03, '#f4f7ff', 0, 1.3, 0.3, { l: 1 });
+      }
+    },
+    {
+      id: 'solaire',
+      n: 'Poseur solaire',
+      p: 250,
+      cap: 1,
+      nu: 1,
+      c: ['#ffffff', '#ff9a2e', '#26345f', '#ff9a2e', '#2f8fdc'],
+      dos(K) {
+        K.box(0.72, 0.9, 0.05, '#c9d4ee', 0, 1.36, 0.3, { r: [0.08, 0, 0] });
+        for (let i = 0; i < 3; i++)
+          for (let j = 0; j < 4; j++)
+            K.box(
+              0.2,
+              0.19,
+              0.02,
+              (i + j) % 2 ? '#1f4694' : '#24519f',
+              -0.22 + i * 0.22,
+              1.05 + j * 0.21,
+              0.31 + j * 0.017,
+              {
+                r: [0.08, 0, 0]
+              }
+            );
+      }
+    },
+    {
+      id: 'corde',
+      n: 'Cordiste',
+      p: 350,
+      cap: 1,
+      c: ['#e0382f', '#39435f', '#39435f', '#e0382f', '#39c26a'],
+      dos(K) {
+        [-1, 1].forEach(q => {
+          K.box(0.07, 0.66, 0.05, '#ffcf1a', q * 0.14, 1.36, 0.22, { r: [0, 0, q * 0.24] });
+          K.tor(0.14, 0.035, '#ffcf1a', q * 0.15, 0.82, 0, { r: [Math.PI / 2, 0, 0] });
+          K.tor(0.05, 0.014, '#e9edf5', q * 0.3, 0.95, 0.08, { n: 12 });
+        });
+      }
+    },
+    {
+      id: 'cuistot',
+      n: 'Chef de la plaque 32 A',
+      p: 400,
+      nu: 1,
+      mb: 1,
+      c: ['#ffffff', '#ffffff', '#2a2f42', '#ffffff', '#e0382f'],
+      tete(K) {
+        K.cyl(0.2, 0.2, '#ffffff', 0, 0.2, 0, { n: 20 });
+        [0, 1, 2, 3, 4, 5].forEach(i =>
+          K.sph(0.14, '#ffffff', Math.cos(i * 1.05) * 0.14, 0.38, Math.sin(i * 1.05) * 0.14)
+        );
+        K.sph(0.16, '#ffffff', 0, 0.44, 0);
+      },
+      dos(K) {
+        K.tor(0.22, 0.05, '#e0382f', 0, 1.65, 0, { r: [Math.PI / 2, 0, 0] });
+        K.box(0.09, 0.05, 0.05, '#ffffff', 0, 1.02, 0.27);
+        K.box(0.05, 0.34, 0.03, '#ffffff', -0.05, 0.86, 0.29, { r: [0, 0, 0.16] });
+        K.box(0.05, 0.3, 0.03, '#ffffff', 0.05, 0.88, 0.29, { r: [0, 0, -0.16] });
+        K.cyl(0.16, 0.05, '#20294d', 0.16, 1.36, 0.27, { r: [Math.PI / 2, 0, 0], n: 18 });
+        K.tor(0.1, 0.014, '#ff5a3c', 0.16, 1.36, 0.3, { l: 1 });
+        K.bar([0.16, 1.5, 0.27], [0.16, 1.8, 0.24], 0.024, '#20294d');
+      }
+    },
+    {
+      id: 'tri',
+      n: 'Triphasé',
+      p: 450,
+      cap: 1,
+      nu: 1,
+      c: ['#2f8fdc', '#8a4f2a', '#15161c', '#9aa0ad', '#2f8fdc'],
+      mb: 1,
+      dos(K) {
+        ['#8a4f2a', '#15161c', '#9aa0ad', '#2f8fdc', '#58b947'].forEach((c, i) =>
+          K.cyl(0.05, 0.66, c, -0.24 + i * 0.12, 1.34, 0.25)
+        );
+        [0, 1, 2].forEach(i => K.cyl(0.053, 0.08, '#ffe14a', 0.24, 1.14 + i * 0.2, 0.25));
+        K.cyl(0.33, 0.07, '#39435f', 0, 1.06, 0, { s: [1, 1, 0.9], n: 18 });
+        K.cyl(0.33, 0.07, '#39435f', 0, 1.6, 0, { s: [1, 1, 0.9], n: 18 });
+      }
+    },
+    {
+      id: 'detective',
+      n: 'Détective de la panne',
+      p: 550,
+      nu: 1,
+      mb: 1,
+      c: ['#a8814f', '#a8814f', '#4b3a26', '#a8814f', '#4b3a26'],
+      ga: '#4b3a26',
+      tete(K) {
+        K.cyl(0.36, 0.035, '#7d5c33', 0, 0.11, 0, { n: 22 });
+        K.cyl(0.21, 0.2, '#8d6a3d', 0, 0.21, 0, { n: 20, r2: 0.18 });
+        K.cyl(0.214, 0.055, '#2a1e10', 0, 0.15, 0, { n: 20 });
+      },
+      dos(K) {
+        K.cyl(0.33, 0.66, '#a8814f', 0, 0.98, 0, { r2: 0.42, r: [Math.PI, 0, 0], s: [1, 1, 0.82] });
+        K.cyl(0.345, 0.07, '#5d4526', 0, 1.06, 0, { n: 18, s: [1, 1, 0.84] });
+        K.box(0.46, 0.14, 0.2, '#8d6a3d', 0, 1.63, 0.1);
+        K.tor(0.11, 0.025, '#e9c15a', 0.36, 0.9, 0.1, { n: 18 });
+        K.bar([0.36, 0.78, 0.1], [0.36, 0.6, 0.1], 0.025, '#5d4526');
+      }
+    },
+    {
+      id: 'plongeur',
+      n: 'Scaphandrier de la Rance',
+      p: 600,
+      nu: 1,
+      mb: 1,
+      sv: 1,
+      ch: '#8d97a8',
+      c: ['#c9832f', '#d8c39a', '#d8c39a', '#d8c39a', '#c9832f'],
+      tete(K) {
+        K.sph(0.32, '#c9832f', 0, 0.06, 0, { n: 20, m: 14 });
+        K.cyl(0.3, 0.1, '#a5661d', 0, -0.2, 0, { n: 20 });
+        K.cyl(0.15, 0.1, '#8fe0ff', 0, 0.06, -0.29, { r: [Math.PI / 2, 0, 0], n: 18, l: 1 });
+        [-1, 1].forEach(q =>
+          K.cyl(0.1, 0.08, '#8fe0ff', q * 0.3, 0.08, 0, { r: [0, 0, Math.PI / 2], n: 16, l: 1 })
+        );
+        K.tor(0.16, 0.03, '#e9b35c', 0, 0.06, -0.31, { n: 20 });
+        K.cyl(0.06, 0.12, '#a5661d', 0, 0.38, 0.06);
+      },
+      dos(K) {
+        [-0.13, 0.13].forEach(
+          x => (K.cap(0.11, 0.42, '#e0a93a', x, 1.32, 0.32), K.cyl(0.05, 0.1, '#8d97a8', x, 1.68, 0.32))
+        );
+        K.box(0.4, 0.08, 0.08, '#6a4a2a', 0, 1.2, 0.36);
+      }
+    },
+    {
+      id: 'savant',
+      n: 'Savant survolté',
+      p: 650,
+      nu: 1,
+      mb: 1,
+      c: ['#ffffff', '#f4f7ff', '#39435f', '#f4f7ff', '#39435f'],
+      ga: '#58c6a8',
+      tete(K) {
+        for (let i = 0; i < 14; i++) {
+          const a = i * 2.4,
+            r = 0.17 + (i % 3) * 0.03;
+          K.cyl(
+            0.055,
+            0.26,
+            i % 2 ? '#ffffff' : '#dfe6f5',
+            Math.cos(a) * r,
+            0.17 + (i % 4) * 0.035,
+            Math.sin(a) * r * 0.9 + 0.04,
+            {
+              r2: 0.004,
+              n: 6,
+              r: [Math.sin(a) * 0.95, 0, -Math.cos(a) * 0.95]
+            }
+          );
+        }
+        [-0.085, 0.085].forEach(x => K.tor(0.066, 0.018, '#39435f', x, 0.015, -0.21, { n: 16 }));
+        K.box(0.44, 0.04, 0.02, '#39435f', 0, 0.02, 0.19);
+      },
+      dos(K) {
+        K.cyl(0.32, 0.74, '#f4f7ff', 0, 0.96, 0, { r2: 0.42, r: [Math.PI, 0, 0], s: [1, 1, 0.82] });
+        K.box(0.03, 0.4, 0.02, '#c3cde4', 0, 0.8, 0.35);
+        K.box(0.3, 0.06, 0.03, '#c3cde4', 0, 1.1, 0.3);
+      }
+    },
+    {
+      id: 'pilote',
+      n: 'As du drone',
+      p: 700,
+      nu: 1,
+      mb: 1,
+      c: ['#7a4a25', '#7a4a25', '#4b3a26', '#7a4a25', '#7a4a25'],
+      ga: '#4b2c14',
+      tete(K) {
+        K.sph(0.235, '#7a4a25', 0, 0.03, 0.03, { n: 18, m: 12 });
+        [-1, 1].forEach(q => {
+          K.cyl(0.08, 0.05, '#c9832f', q * 0.09, 0.13, -0.2, { r: [Math.PI / 2 - 0.4, 0, 0], n: 14 });
+          K.cyl(0.06, 0.055, '#8fe0ff', q * 0.09, 0.13, -0.205, {
+            r: [Math.PI / 2 - 0.4, 0, 0],
+            n: 14,
+            l: 1
+          });
+          K.sph(0.06, '#5d3617', q * 0.23, -0.02, 0);
+        });
+      },
+      dos(K) {
+        K.tor(0.23, 0.065, '#ffffff', 0, 1.65, 0, { r: [Math.PI / 2, 0, 0] });
+        [0, 1, 2, 3].forEach(i =>
+          K.box(
+            0.14,
+            0.17,
+            0.045,
+            i % 2 ? '#e9edf5' : '#ffffff',
+            0.13 + i * 0.05,
+            1.58 - i * 0.03,
+            0.32 + i * 0.13,
+            { r: [1.2, 0.3, 0] }
+          )
+        );
+        K.sph(0.36, '#6d4120', 0, 1.02, 0, { s: [1, 0.35, 0.82] });
+      }
+    },
+    {
+      id: 'ninja',
+      n: 'Ninja de la coupure',
+      p: 750,
+      nu: 1,
+      mb: 1,
+      c: ['#1a1d2b', '#1a1d2b', '#1a1d2b', '#1a1d2b', '#e0382f'],
+      ga: '#0f111b',
+      tete(K) {
+        K.sph(0.225, '#1a1d2b', 0, 0.02, 0.025, { n: 18, m: 12 });
+        K.cyl(0.232, 0.06, '#e0382f', 0, 0.12, 0.02, { n: 20 });
+        K.box(0.06, 0.05, 0.3, '#e0382f', 0.03, 0.1, 0.36, { r: [0.25, 0.25, 0] });
+        K.box(0.06, 0.05, 0.24, '#c22c24', -0.05, 0.06, 0.33, { r: [0.5, -0.2, 0] });
+        K.box(0.36, 0.13, 0.05, '#1a1d2b', 0, -0.1, -0.19);
+      },
+      dos(K) {
+        [-1, 1].forEach(q => {
+          K.box(0.045, 0.86, 0.035, '#39435f', q * 0.02, 1.36, 0.28, { r: [0, 0, q * 0.62] });
+          K.box(0.05, 0.22, 0.045, '#e0382f', q * 0.33, 1.77, 0.28, { r: [0, 0, -q * 0.62] });
+        });
+        K.cyl(0.32, 0.08, '#e0382f', 0, 1.02, 0, { n: 18, s: [1, 1, 0.78] });
+      }
+    },
+    {
+      id: 'pirate',
+      n: 'Capitaine Courant',
+      p: 800,
+      nu: 1,
+      mb: 1,
+      c: ['#1a1d2b', '#9c2740', '#2a2f42', '#9c2740', '#e9c15a'],
+      ch: '#e9c15a',
+      ga: '#1a1d2b',
+      tete(K) {
+        bosse(K, '#1a1d2b', 0.05, 0.235);
+        K.box(0.62, 0.22, 0.06, '#1a1d2b', 0, 0.24, -0.13, { r: [0.1, 0, 0] });
+        K.box(0.62, 0.22, 0.06, '#1a1d2b', 0, 0.24, 0.17, { r: [-0.1, 0, 0] });
+        [-0.13, 0.2].forEach(z => K.box(0.64, 0.035, 0.07, '#e9c15a', 0, 0.35, z));
+        K.bolt(0.24, '#ffe14a', 0, 0.26, 0.2, { l: 1 });
+        K.box(0.1, 0.08, 0.03, '#14182a', 0.08, 0.01, -0.21);
+      },
+      dos(K) {
+        K.cyl(0.33, 0.62, '#9c2740', 0, 1, 0, { r2: 0.43, r: [Math.PI, 0, 0], s: [1, 1, 0.84] });
+        K.cyl(0.345, 0.08, '#e9c15a', 0, 1.07, 0, { n: 18, s: [1, 1, 0.86] });
+        [-1, 1].forEach(q => K.cyl(0.1, 0.05, '#e9c15a', q * 0.33, 1.6, 0, { n: 14 }));
+        K.box(0.05, 0.75, 0.03, '#c9d4ee', -0.36, 0.86, 0.1, { r: [0.5, 0, 0.15] });
+      }
+    },
+    {
+      id: 'cosmo',
+      n: 'Câbleur spatial',
+      p: 900,
+      nu: 1,
+      mb: 1,
+      sv: 1,
+      c: ['#ffffff', '#f4f7ff', '#f4f7ff', '#f4f7ff', '#ff8a1f'],
+      ga: '#9aa4b5',
+      ch: '#9aa4b5',
+      tete(K) {
+        K.sph(0.31, '#ffffff', 0, 0.07, 0, { n: 22, m: 16 });
+        K.sph(0.25, '#ffb627', 0, 0.07, -0.11, { n: 20, m: 14, l: 1 });
+        [-1, 1].forEach(q =>
+          K.cyl(0.09, 0.08, '#ff8a1f', q * 0.31, 0.06, 0.02, { r: [0, 0, Math.PI / 2], n: 14 })
+        );
+      },
+      dos(K) {
+        K.box(0.56, 0.72, 0.26, '#dfe6f5', 0, 1.36, 0.32);
+        K.box(0.4, 0.08, 0.03, '#ff8a1f', 0, 1.58, 0.46);
+        [-0.16, 0.16].forEach(x => K.sph(0.05, x < 0 ? '#58ff8a' : '#6fd3ff', x, 1.4, 0.46, { l: 1 }));
+        [-0.17, 0.17].forEach(
+          x => (
+            K.cyl(0.08, 0.14, '#6a7487', x, 0.94, 0.34, { r2: 0.05 }),
+            K.sph(0.06, '#ff8a1f', x, 0.86, 0.34, { l: 1 })
+          )
+        );
+      }
+    },
+    {
+      id: 'braise',
+      n: 'Résistance chauffante',
+      p: 1000,
+      neon: '#ff7a2a',
+      c: ['#2a1512', '#2a1512', '#2a1512', '#2a1512', '#ff4a1a']
+    },
+    {
+      id: 'chevalier',
+      n: 'Chevalier de la Terre',
+      p: 1100,
+      nu: 1,
+      mb: 1,
+      sv: 1,
+      c: ['#b9c3d8', '#b9c3d8', '#8d97a8', '#b9c3d8', '#58b947'],
+      ga: '#8d97a8',
+      ch: '#6a7487',
+      tete(K) {
+        K.cyl(0.235, 0.38, '#b9c3d8', 0, 0.04, 0, { n: 20 });
+        K.sph(0.235, '#c9d4ee', 0, 0.22, 0, { s: [1, 0.55, 1], n: 20 });
+        K.box(0.34, 0.045, 0.08, '#14182a', 0, 0.09, -0.21);
+        K.box(0.05, 0.4, 0.06, '#8d97a8', 0, 0.02, -0.23);
+        for (let i = 0; i < 6; i++)
+          K.sph(0.085, i % 2 ? '#ffe14a' : '#3f9a3a', 0, 0.42 - i * 0.055, -0.06 + i * 0.085, {
+            s: [0.55, 1.1, 1]
+          });
+      },
+      dos(K) {
+        cape(K, '#3f9a3a', '#ffe14a');
+        [-1, 1].forEach(q => K.sph(0.17, '#c9d4ee', q * 0.36, 1.58, 0, { s: [1, 0.8, 1] }));
+      }
+    },
+    {
+      id: 'abeille',
+      n: 'Abeille vert-jaune',
+      p: 1200,
+      nu: 1,
+      mb: 1,
+      c: ['#ffe14a', '#ffe14a', '#2f7a34', '#ffe14a', '#3f9a3a'],
+      ga: '#2f7a34',
+      tete(K) {
+        K.sph(0.24, '#ffe14a', 0, 0.04, 0.04, { n: 18, m: 12 });
+        K.cyl(0.243, 0.07, '#3f9a3a', 0, 0.13, 0.04, { n: 20, s: [0.95, 1, 0.95] });
+        [-1, 1].forEach(
+          q => (
+            K.bar([q * 0.07, 0.24, -0.04], [q * 0.17, 0.46, -0.1], 0.016, '#1a1d2b'),
+            K.sph(0.045, '#ffe14a', q * 0.17, 0.48, -0.1, { l: 1 })
+          )
+        );
+      },
+      dos(K) {
+        K.sph(0.38, '#ffe14a', 0, 1.08, 0.12, { n: 18, s: [1, 1, 0.95] });
+        [0.92, 1.12, 1.32].forEach((y, i) =>
+          K.cyl([0.35, 0.385, 0.33][i], 0.09, '#3f9a3a', 0, y, 0.1, { n: 20, s: [1, 1, 0.95] })
+        );
+        K.cyl(0.05, 0.16, '#1a1d2b', 0, 0.98, 0.52, { r2: 0.003, r: [1.7, 0, 0], n: 8 });
+        [-1, 1].forEach(q => {
+          K.sph(0.3, '#d8f4ff', q * 0.36, 1.66, 0.3, { s: [1, 0.55, 0.1], r: [0, q * -0.4, q * 0.6], l: 1 });
+          K.sph(0.2, '#c3ebff', q * 0.34, 1.4, 0.34, { s: [1, 0.55, 0.1], r: [0, q * -0.4, q * -0.2], l: 1 });
+        });
+      }
+    },
+    {
+      id: 'drap',
+      n: 'Petit fantôme',
+      p: 1300,
+      nu: 1,
+      mb: 1,
+      sv: 1,
+      c: ['#d8efff', '#d8efff', '#a9cdea', '#d8efff', '#8fd0ff'],
+      ga: '#d8efff',
+      ch: '#8fb6d8',
+      tete(K) {
+        K.sph(0.3, '#e6f5ff', 0, 0.06, 0, { n: 20, m: 14 });
+        [-0.1, 0.1].forEach(x => K.sph(0.055, '#14305a', x, 0.1, -0.27, { s: [1, 1.5, 0.5] }));
+        K.sph(0.05, '#14305a', 0, -0.05, -0.29, { s: [1, 1.3, 0.5] });
+      },
+      dos(K) {
+        K.cyl(0.3, 0.95, '#d8efff', 0, 1.2, 0, { r2: 0.5, r: [Math.PI, 0, 0], n: 20 });
+        for (let i = 0; i < 9; i++) {
+          const a = (i / 9) * 6.283;
+          K.sph(
+            0.15,
+            i % 2 ? '#c6e4fb' : '#d8efff',
+            Math.cos(a) * 0.4,
+            0.72 - (i % 2) * 0.08,
+            Math.sin(a) * 0.4,
+            { n: 10, m: 8 }
+          );
+        }
+      }
+    },
+    {
+      id: 'dino',
+      n: 'Dino-Jus',
+      p: 1400,
+      nu: 1,
+      mb: 1,
+      c: ['#4fb75a', '#4fb75a', '#4fb75a', '#4fb75a', '#ff8a1f'],
+      ga: '#ffcf8a',
+      ch: '#ffcf8a',
+      tete(K) {
+        K.sph(0.28, '#4fb75a', 0, 0.09, 0.03, { n: 18, m: 12 });
+        K.sph(0.2, '#4fb75a', 0, 0.14, -0.22, { s: [1.1, 0.6, 1], n: 16 });
+        [-0.13, 0.13].forEach(
+          x => (K.sph(0.07, '#ffffff', x, 0.29, -0.1), K.sph(0.035, '#14182a', x, 0.3, -0.16))
+        );
+        for (let i = 0; i < 6; i++)
+          K.cyl(0.03, 0.06, '#ffffff', -0.14 + i * 0.056, 0.04, -0.36, {
+            r2: 0.003,
+            n: 5,
+            r: [Math.PI, 0, 0]
+          });
+        [0, 1, 2].forEach(i =>
+          K.cyl(0.09, 0.18, '#ff8a1f', 0, 0.38 - i * 0.12, 0.1 + i * 0.12, {
+            r2: 0.004,
+            n: 4,
+            r: [0.5 + i * 0.4, 0, 0]
+          })
+        );
+      },
+      dos(K) {
+        [0, 1, 2, 3].forEach(i =>
+          K.cyl(0.12, 0.24, '#ff8a1f', 0, 1.62 - i * 0.2, 0.28 + i * 0.02, {
+            r2: 0.004,
+            n: 4,
+            r: [1.45, 0, 0]
+          })
+        );
+        for (let i = 0; i < 6; i++)
+          K.sph(0.23 - i * 0.034, '#4fb75a', 0, 0.96 - i * 0.05, 0.26 + i * 0.17, { n: 12 });
+      }
+    },
+    {
+      id: 'mage',
+      n: 'Mage de l’induction',
+      p: 1500,
+      nu: 1,
+      mb: 1,
+      c: ['#4a2a9c', '#4a2a9c', '#35207a', '#4a2a9c', '#ffcf1a'],
+      ga: '#ffcf1a',
+      tete(K) {
+        K.cyl(0.4, 0.035, '#3a2080', 0, 0.12, 0, { n: 24 });
+        K.cyl(0.23, 0.36, '#4a2a9c', 0, 0.3, 0.01, { r2: 0.13, n: 20, r: [0.08, 0, 0] });
+        K.cyl(0.13, 0.3, '#4a2a9c', 0.02, 0.6, 0.08, { r2: 0.02, n: 16, r: [0.35, 0, -0.18] });
+        K.cyl(0.236, 0.06, '#ffcf1a', 0, 0.17, 0, { n: 20 });
+        K.bolt(0.26, '#ffe14a', 0, 0.36, 0.2, { l: 1, r: [-0.28, 0, 0] });
+        K.cyl(0.13, 0.42, '#ffffff', 0, -0.26, -0.14, { r2: 0.01, r: [Math.PI, 0, 0], n: 12 });
+      },
+      dos(K) {
+        K.cyl(0.32, 0.95, '#4a2a9c', 0, 0.94, 0, { r2: 0.5, r: [Math.PI, 0, 0], n: 20 });
+        K.cyl(0.505, 0.06, '#ffcf1a', 0, 0.48, 0, { n: 22 });
+        [
+          [-0.14, 1.3],
+          [0.12, 1.08],
+          [-0.06, 0.8],
+          [0.2, 0.68]
+        ].forEach(([x, y]) => K.sph(0.035, '#ffe14a', x, y, 0.33 + (1.3 - y) * 0.2, { l: 1 }));
+      }
+    },
+    {
+      id: 'samourai',
+      n: 'Samouraï du tableau',
+      p: 1700,
+      nu: 1,
+      mb: 1,
+      c: ['#a3202a', '#a3202a', '#20232f', '#a3202a', '#e9c15a'],
+      ga: '#20232f',
+      tete(K) {
+        bosse(K, '#20232f', 0.05, 0.26);
+        [0, 1, 2].forEach(i =>
+          K.cyl(0.27 + i * 0.05, 0.05, i % 2 ? '#a3202a' : '#20232f', 0, 0.05 - i * 0.05, 0.06, {
+            n: 20,
+            r2: 0.25 + i * 0.05
+          })
+        );
+        [-1, 1].forEach(
+          q => (
+            K.bar([q * 0.05, 0.22, -0.22], [q * 0.22, 0.5, -0.2], 0.026, '#e9c15a'),
+            K.bar([q * 0.22, 0.5, -0.2], [q * 0.17, 0.66, -0.18], 0.016, '#e9c15a')
+          )
+        );
+        K.box(0.3, 0.11, 0.05, '#a3202a', 0, -0.12, -0.18);
+      },
+      dos(K) {
+        [0, 1, 2, 3].forEach(i =>
+          K.cyl(0.33 + i * 0.03, 0.1, i % 2 ? '#20232f' : '#a3202a', 0, 1.16 - i * 0.11, 0, {
+            n: 18,
+            s: [1, 1, 0.8]
+          })
+        );
+        [-1, 1].forEach(q =>
+          [0, 1, 2].forEach(i =>
+            K.box(0.26, 0.09, 0.32, i % 2 ? '#20232f' : '#a3202a', q * (0.4 + i * 0.03), 1.62 - i * 0.1, 0, {
+              r: [0, 0, q * -0.35]
+            })
+          )
+        );
+        K.box(0.03, 1.1, 0.05, '#20232f', 0, 1.3, 0.3, { r: [0, 0, 0.75] });
+        K.box(0.04, 0.26, 0.06, '#e9c15a', -0.44, 1.76, 0.3, { r: [0, 0, 0.75] });
+      }
+    },
+    {
+      id: 'licorne',
+      n: 'Licorne triphasée',
+      p: 1900,
+      nu: 1,
+      mb: 1,
+      c: ['#ffffff', '#ffffff', '#f3f0ff', '#ffffff', '#d58bff'],
+      ga: '#c8b8ff',
+      ch: '#c8b8ff',
+      tete(K) {
+        K.sph(0.26, '#ffffff', 0, 0.06, 0.02, { n: 18, m: 12 });
+        K.sph(0.15, '#ffe3f1', 0, -0.03, -0.2, { s: [1.05, 0.8, 0.9] });
+        [-0.13, 0.13].forEach(
+          x => (K.sph(0.055, '#ffffff', x, 0.13, -0.19), K.sph(0.032, '#4a2a9c', x, 0.13, -0.235))
+        );
+        K.cyl(0.055, 0.42, '#ffe14a', 0, 0.46, -0.12, { r2: 0.004, r: [-0.3, 0, 0], n: 10, l: 1 });
+        [-1, 1].forEach(q =>
+          K.cyl(0.07, 0.2, '#ffffff', q * 0.17, 0.33, 0.02, { r2: 0.006, r: [0, 0, q * -0.25], n: 8 })
+        );
+        ['#8a4f2a', '#15161c', '#9aa0ad', '#8a4f2a', '#15161c', '#9aa0ad'].forEach((c, i) =>
+          K.sph(0.1, c, 0, 0.32 - i * 0.09, 0.14 + Math.sin(i * 0.6) * 0.14, { s: [0.6, 1, 1] })
+        );
+      },
+      dos(K) {
+        ['#8a4f2a', '#15161c', '#9aa0ad'].forEach((c, i) => {
+          for (let k = 0; k < 5; k++)
+            K.sph(0.075, c, (i - 1) * 0.09, 1.0 - k * 0.1, 0.3 + Math.sin(k * 0.7) * 0.16, {
+              s: [0.8, 1.2, 1]
+            });
+        });
+      }
+    },
+    {
+      id: 'holo',
+      n: 'Hologramme',
+      p: 2000,
+      neon: '#5dff9a',
+      c: ['#0d2a1c', '#0d2a1c', '#0d2a1c', '#0d2a1c', '#5dff9a'],
+      dos(K) {
+        for (let i = 0; i < 7; i++)
+          K.box(
+            0.03,
+            0.12 + (i % 3) * 0.12,
+            0.02,
+            '#5dff9a',
+            -0.21 + i * 0.07,
+            1.1 + ((i * 5) % 4) * 0.1,
+            0.24,
+            { l: 1 }
+          );
+      }
+    },
+    {
+      id: 'plasma',
+      n: 'Boule plasma',
+      p: 2300,
+      neon: '#d06bff',
+      sv: 1,
+      c: ['#1b1030', '#1b1030', '#1b1030', '#1b1030', '#d06bff'],
+      tete(K) {
+        K.cyl(0.17, 0.14, '#1b1030', 0, -0.1, 0, { r2: 0.21, n: 16 });
+        K.sph(0.09, '#ffffff', 0, 0.17, 0, { l: 1 });
+        for (let i = 0; i < 11; i++) {
+          const a = i * 2.399,
+            y = 1 - (i / 10) * 1.7,
+            r = Math.sqrt(Math.max(0, 1 - y * y)),
+            u = [Math.cos(a) * r, y, Math.sin(a) * r],
+            m = [
+              u[0] * 0.17 + 0.03 * Math.sin(i * 7),
+              0.17 + u[1] * 0.17,
+              u[2] * 0.17 + 0.03 * Math.cos(i * 5)
+            ];
+          K.bar([0, 0.17, 0], m, 0.014, '#ff8bf0', { l: 1 });
+          K.bar(m, [u[0] * 0.32, 0.17 + u[1] * 0.32, u[2] * 0.32], 0.01, '#b98bff', { l: 1 });
+          K.sph(0.026, '#ffffff', u[0] * 0.32, 0.17 + u[1] * 0.32, u[2] * 0.32, { l: 1, n: 6, m: 5 });
+        }
+        K.tor(0.33, 0.012, '#d06bff', 0, 0.17, 0, { l: 1, n: 30 });
+        K.tor(0.33, 0.012, '#d06bff', 0, 0.17, 0, { l: 1, n: 30, r: [0, Math.PI / 2, 0] });
+      }
+    },
+    {
+      id: 'roi',
+      n: 'Roi du courant',
+      p: 3500,
+      nu: 1,
+      mb: 1,
+      c: ['#ffd23d', '#a3202a', '#f4f7ff', '#a3202a', '#ffd23d'],
+      ga: '#ffffff',
+      ch: '#ffd23d',
+      tete(K) {
+        K.sph(0.215, '#6b4322', 0, 0.02, 0.04, { n: 16, m: 12 });
+        K.cyl(0.23, 0.14, '#ffd23d', 0, 0.18, 0, { n: 20, r2: 0.25 });
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * 6.283;
+          K.cyl(0.06, 0.18, '#ffd23d', Math.cos(a) * 0.23, 0.32, Math.sin(a) * 0.23, { r2: 0.004, n: 4 });
+          K.sph(0.032, i % 2 ? '#ff5a4a' : '#6fd3ff', Math.cos(a) * 0.255, 0.19, Math.sin(a) * 0.255, {
+            l: 1,
+            n: 8,
+            m: 6
+          });
+        }
+        K.cyl(0.12, 0.2, '#6b4322', 0, -0.17, -0.11, { r2: 0.03, r: [Math.PI, 0, 0], n: 12 });
+      },
+      dos(K) {
+        cape(K, '#c22c3a', '#ffffff', 0.72);
+        [-0.18, 0.02, 0.2].forEach((x, i) =>
+          K.bolt(0.17, '#ffe14a', x, 1.3 - i * 0.2, 0.36 + i * 0.045, { l: 1 })
+        );
+      }
+    }
+  );
+  RUN_TEN.sort((a, b) => !!b.noel - !!a.noel || a.p - b.p);
+  const i = RUN_TEN.findIndex(t => t.id === 'base');
+  RUN_TEN.unshift(...RUN_TEN.splice(i, 1));
+})();
+
+// ─── src/50-modes/46f_survolte_boss2.js ───
+/**
+ * Survolté, deux boss de plus par thème du programme
+ *
+ * Mêmes règles que 46c_survolte_boss.js. th : étape du programme (STAGES) dont viennent ses questions ·
+ * px, py : épaules · jets : ce qu'il préfère lancer (genres de JETS, 46b_survolte_jeu.js).
+ */
+RUN_BOSS.forEach((b, i) => (b.th = i));
+(() => {
+  const X = [Math.PI / 2, 0, 0],
+    Z = [0, 0, Math.PI / 2],
+    rond = (n, r, f, d = 0) => {
+      for (let i = 0; i < n; i++)
+        f(Math.cos((i / n) * 6.283 + d) * r, Math.sin((i / n) * 6.283 + d) * r, (i / n) * 6.283 + d, i);
+    },
+    bras = (K, q, c, r, P, bout) => runCable(K, q, c, P, r, bout),
+    ARC = [
+      [0, 0, 0],
+      [0.75, 0.55, 0.2],
+      [1.35, 0.35, 0.5],
+      [1.65, -0.35, 0.8]
+    ],
+    LEVE = [
+      [0, 0, 0],
+      [0.75, 0.2, 0.2],
+      [1.3, 0.75, 0.5],
+      [1.45, 1.45, 0.7]
+    ];
+  RUN_BOSS.push(
+    // ---------------------------------------------------------------- les bases
+    {
+      n: 'Dame Résistance',
+      s: 'Plus tu pousses, plus elle chauffe.',
+      th: 0,
+      c: '#ff7a5a',
+      px: 1.9,
+      jets: ['bobinage', 'roule'],
+      dit: ['Tu ne passeras pas… ou très peu.', 'R égale U sur I, mon chou.', 'Ça chauffe entre nous !'],
+      aie: ['Mes anneaux !', 'Je rougis !', 'Quelle puissance dissipée !'],
+      fin: 'Zéro ohm… je laisse… passer…',
+      corps(K) {
+        K.cyl(1.05, 3, '#e8c48f', 0, 0.1, 0, { r: Z, n: 26 });
+        [-1.5, 1.5].forEach(x => K.sph(1.22, '#e8c48f', x, 0.1, 0, { s: [0.62, 1, 1], n: 24, m: 14 }));
+        [
+          ['#8a4f2a', -0.95],
+          ['#15161c', -0.45],
+          ['#e0382f', 0.45],
+          ['#e9c15a', 1]
+        ].forEach(([c, x]) => K.cyl(1.075, 0.26, c, x, 0.1, 0, { r: Z, n: 26 }));
+        [-1, 1].forEach(q => K.cyl(0.1, 0.9, '#c9d4ee', q * 2.5, 0.1, 0, { r: Z }));
+        runFace(K, 0.42, 0.98, { m: 1.15, p: '#ff5a2a', s: '#5d2a12' });
+        [-0.95, 0, 0.95].forEach((x, i) =>
+          K.cyl(0.26, 0.6, i % 2 ? '#ffb347' : '#ff7a2a', x, 1.42, 0, { r2: 0.01, l: 1 })
+        );
+      },
+      bras(K, q) {
+        bras(K, q, '#c9d4ee', 0.11, ARC, (x, y, z) => {
+          K.tor(0.34, 0.06, '#ff7a2a', x, y - 0.3, z, { l: 1 });
+          K.tor(0.2, 0.05, '#ffcf6a', x, y - 0.3, z, { l: 1 });
+        });
+      }
+    },
+    {
+      n: 'Le Transfo Grognon',
+      s: 'Il bourdonne à 50 hertz et ne supporte pas le continu.',
+      th: 0,
+      c: '#6fd3c0',
+      px: 1.7,
+      jets: ['bobinage', 'disj'],
+      dit: ['Hmmmmmm… Hmmmmmm…', 'Je t’abaisse quand je veux !', 'Du continu ? Jamais avec moi !'],
+      aie: ['Mon secondaire !', 'Mes spires !', 'Hmmm… aïe !'],
+      fin: 'Rapport de… transformation… nul…',
+      corps(K) {
+        K.box(3.5, 0.62, 1.1, '#5d6880', 0, 1.62, 0);
+        K.box(3.5, 0.62, 1.1, '#5d6880', 0, -1.35, 0);
+        [-1.42, 1.42].forEach(x => K.box(0.66, 2.6, 1.1, '#5d6880', x, 0.1, 0));
+        for (let i = 0; i < 5; i++)
+          [1.92, -1.66].forEach(y =>
+            K.box(3.52, 0.03, 1.12, '#39435f', 0, y - i * 0.14 + (y > 0 ? 0 : 0.56), 0)
+          );
+        for (let i = 0; i < 7; i++) {
+          K.tor(0.62, 0.115, '#d98a3a', -1.42, -0.72 + i * 0.27, 0, { r: X, n: 22 });
+          if (i < 5) K.tor(0.66, 0.16, '#e0a35a', 1.42, -0.66 + i * 0.37, 0, { r: X, n: 22 });
+        }
+        K.box(1.9, 2.2, 0.7, '#2f8a7c', 0, 0.12, 0.1);
+        runFace(K, 0.52, 0.52, { m: 1.2, e: 0.46, r: 0.33, p: '#1f9a86' });
+      },
+      bras(K, q) {
+        bras(K, q, q > 0 ? '#15161c' : '#2f8fdc', 0.13, LEVE, (x, y, z) => {
+          K.sph(0.3, '#ffcf8a', x, y + 0.1, z);
+          K.bolt(0.8, '#ffe14a', x, y + 0.75, z, { l: 1 });
+        });
+      }
+    },
+    // ---------------------------------------------------------------- sécurité et protections
+    {
+      n: 'Fusible Furax',
+      s: 'Il ne sert qu’une fois. Ça le met en rage.',
+      th: 1,
+      c: '#ffb13a',
+      jets: ['disj', 'roule'],
+      dit: ['Je fonds sur toi !', 'aM, gG… et toi, tu es quoi ?', 'On ne me réarme pas, moi !'],
+      aie: ['Mon fil !', 'Mon sable !', 'Je vais fondre !'],
+      fin: 'Fondu… à remplacer… à l’identique…',
+      corps(K) {
+        K.cyl(1.15, 2.4, '#f6efe0', 0, 0, 0, { n: 28 });
+        [-1, 1].forEach(q => {
+          K.cyl(1.22, 0.72, '#b9c3d8', 0, q * 1.5, 0, { n: 28 });
+          K.cyl(1.24, 0.1, '#8d97a8', 0, q * 1.2, 0, { n: 28 });
+          K.cyl(0.95, 0.12, '#dfe6f5', 0, q * 1.9, 0, { n: 28 });
+        });
+        rond(7, 0.62, (x, z, a, i) =>
+          K.cyl(0.26, 0.85 + (i % 3) * 0.35, i % 2 ? '#ff8a1f' : '#ffd23d', x, 2.35, z, {
+            r2: 0.01,
+            l: 1,
+            n: 8
+          })
+        );
+        K.box(1.5, 0.3, 0.06, '#e0382f', 0, -0.98, 1.14);
+        runFace(K, 0.42, 1.06, { m: 1.25, p: '#ff8a1f' });
+      },
+      bras(K, q) {
+        bras(K, q, '#8d97a8', 0.14, ARC, (x, y, z) => {
+          K.cyl(0.26, 0.8, '#f6efe0', x, y - 0.35, z);
+          K.cyl(0.28, 0.2, '#b9c3d8', x, y - 0.7, z);
+          K.cyl(0.28, 0.2, '#b9c3d8', x, y, z);
+        });
+      }
+    },
+    {
+      n: 'Docteur Arc',
+      s: 'Plusieurs milliers de degrés, et aucune délicatesse.',
+      th: 1,
+      c: '#9fd0ff',
+      px: 1.5,
+      jets: ['disj', 'cable'],
+      dit: ['Tu as mis ton écran facial ?', 'Approche, n’aie pas peur…', 'Une clé qui tombe, et me voilà !'],
+      aie: ['Ma chambre de coupure !', 'On m’étouffe !', 'Qui a consigné ?!'],
+      fin: 'Consigné… cadenassé… éteint…',
+      corps(K) {
+        K.box(2.5, 2.9, 0.9, '#39435f', 0, 0, -0.25);
+        K.box(2.7, 0.24, 1.1, '#20294d', 0, 1.55, -0.25);
+        K.box(2.7, 0.24, 1.1, '#20294d', 0, -1.55, -0.25);
+        K.sph(1.02, '#dff1ff', 0, 0.05, 0.2, { l: 1, s: [1, 1, 0.55], n: 22 });
+        rond(12, 1.2, (x, y, a, i) =>
+          K.bar(
+            [x * 0.8, y * 0.8, 0.3],
+            [x * (1.1 + (i % 3) * 0.24), y * (1.1 + (i % 3) * 0.24), 0.35],
+            0.055,
+            i % 2 ? '#8fc6ff' : '#ffffff',
+            { l: 1 }
+          )
+        );
+        [-0.55, 0, 0.55].forEach((x, i) =>
+          K.box(0.22, 0.7, 0.24, ['#8a4f2a', '#15161c', '#9aa0ad'][i], x, 1.95, -0.2)
+        );
+        runFace(K, 0.36, 0.72, { m: 1.1, e: 0.42, r: 0.3, p: '#2f6fe0' });
+      },
+      bras(K, q) {
+        for (let i = 0; i < 4; i++)
+          K.bar(
+            [q * i * 0.45, i % 2 ? 0.45 : 0, i * 0.2],
+            [q * (i + 1) * 0.45, i % 2 ? 0 : 0.45, (i + 1) * 0.2],
+            0.09,
+            i % 2 ? '#8fc6ff' : '#ffffff',
+            { l: 1 }
+          );
+        K.sph(0.3, '#ffffff', q * 1.85, 0.1, 0.85, { l: 1 });
+      }
+    },
+    // ---------------------------------------------------------------- le logement
+    {
+      n: 'Le Lustrogre',
+      s: 'Six ampoules, un seul cerveau. Grillé.',
+      th: 2,
+      c: '#ffd86a',
+      px: 1.1,
+      py: 0.6,
+      jets: ['domino', 'gaine'],
+      dit: ['Je vais t’éblouir !', 'Va-et-vient, va-et-vient…', 'Tu as pensé au DCL ?'],
+      aie: ['Mes pampilles !', 'Mon culot !', 'Une ampoule en moins !'],
+      fin: 'Extinction… des… feux…',
+      corps(K) {
+        K.cyl(0.07, 1.4, '#e9c15a', 0, 2.3, 0);
+        K.cyl(0.55, 0.24, '#e9c15a', 0, 1.7, 0, { r2: 0.3, n: 22 });
+        K.sph(1.05, '#c98f12', 0, 0.35, 0, { n: 24, m: 16 });
+        K.tor(1.06, 0.1, '#ffe9a8', 0, 0.35, 0, { r: X, n: 30 });
+        rond(
+          6,
+          1.95,
+          (x, z, a, i) => {
+            K.bar([x * 0.45, -0.1, z * 0.45], [x, -0.55, z], 0.08, '#e9c15a');
+            K.cyl(0.2, 0.24, '#e9c15a', x, -0.35, z);
+            K.sph(0.3, i % 2 ? '#fff3bf' : '#ffe27a', x, 0.02, z, { l: 1, s: [1, 1.25, 1] });
+          },
+          0.52
+        );
+        rond(9, 0.8, (x, z) =>
+          K.cyl(0.11, 0.4, '#bfe8ff', x, -0.95, z, { r2: 0.01, r: [Math.PI, 0, 0], n: 5, l: 1 })
+        );
+        K.cyl(0.2, 0.7, '#bfe8ff', 0, -1.35, 0, { r2: 0.01, r: [Math.PI, 0, 0], n: 6, l: 1 });
+        runFace(K, 0.62, 0.98, { m: 1.05, e: 0.42, r: 0.3, p: '#c96a12' });
+      },
+      bras(K, q) {
+        bras(K, q, '#e9c15a', 0.1, LEVE, (x, y, z) => {
+          K.cyl(0.24, 0.3, '#8d97a8', x, y + 0.1, z);
+          K.sph(0.4, '#fff3bf', x, y + 0.55, z, { l: 1 });
+        });
+      }
+    },
+    {
+      n: 'Ballon Bouillant',
+      s: 'Deux cents litres de mauvaise humeur, surtout la nuit.',
+      th: 2,
+      c: '#ff8fa0',
+      jets: ['roule', 'bobinage'],
+      dit: [
+        'Je ne chauffe qu’en heures creuses !',
+        'Contacteur sur Auto, compris ?',
+        'Une petite douche… brûlante ?'
+      ],
+      aie: ['Mon anode !', 'Mon groupe de sécurité !', 'Je goutte, je goutte !'],
+      fin: 'Eau… tiède… désolé…',
+      corps(K) {
+        K.cyl(1.2, 2.5, '#f7f9ff', 0, 0, 0, { n: 28 });
+        K.sph(1.2, '#f7f9ff', 0, 1.25, 0, { s: [1, 0.42, 1], n: 28 });
+        K.sph(1.2, '#dfe6f5', 0, -1.25, 0, { s: [1, 0.42, 1], n: 28 });
+        K.box(0.9, 0.5, 0.2, '#39435f', 0, -1, 1.08);
+        K.cyl(0.13, 0.12, '#ff5a4a', 0.22, -1, 1.2, { r: X, l: 1 });
+        K.cyl(0.13, 0.7, '#2f8fdc', -0.45, -2, 0);
+        K.cyl(0.13, 0.7, '#e0382f', 0.45, -2, 0);
+        [-0.6, 0.05, 0.65].forEach((x, i) =>
+          [0, 1, 2].forEach(k =>
+            K.sph(0.2 + k * 0.07, '#e6f3ff', x + (k % 2) * 0.12, 1.95 + k * 0.32 + (i % 2) * 0.15, 0, {
+              l: 1,
+              n: 10,
+              m: 8
+            })
+          )
+        );
+        runFace(K, 0.5, 1.1, { m: 1.3, p: '#ff5a6a' });
+      },
+      bras(K, q) {
+        bras(K, q, q > 0 ? '#e0382f' : '#2f8fdc', 0.17, ARC, (x, y, z) => {
+          K.cyl(0.24, 0.5, '#c9d4ee', x, y - 0.25, z);
+          K.tor(0.24, 0.06, '#e0382f', x + q * 0.36, y - 0.15, z, { r: [0, Math.PI / 2, 0], n: 14 });
+          [0, 1].forEach(i =>
+            K.sph(0.13 - i * 0.03, '#8fdcff', x, y - 0.68 - i * 0.28, z, { l: 1, n: 8, m: 6 })
+          );
+        });
+      }
+    },
+    // ---------------------------------------------------------------- moteurs, industrie, réseaux
+    {
+      n: 'Contacteur Claqueur',
+      s: 'KM1 pour les intimes. Clac. Clac. Clac.',
+      th: 3,
+      c: '#ff9d5a',
+      px: 1.6,
+      jets: ['disj', 'domino'],
+      dit: ['Clac ! Clac ! Clac !', 'A1, A2, à table !', 'Auto-maintenu, je ne lâche rien !'],
+      aie: ['Ma bobine !', 'Mes pôles collent !', 'Qui a ouvert le 21-22 ?'],
+      fin: 'Plus de… 24 volts… clac…',
+      corps(K) {
+        K.box(2.9, 2.9, 1.2, '#39435f', 0, 0, -0.2);
+        K.box(2.4, 1.5, 0.5, '#20294d', 0, 0.62, 0.42);
+        K.box(3, 0.34, 1.3, '#e9edf5', 0, 1.6, -0.2);
+        K.box(3, 0.34, 1.3, '#e9edf5', 0, -1.6, -0.2);
+        [1.6, -1.6].forEach(y =>
+          [-1.05, -0.35, 0.35, 1.05].forEach(
+            x => (
+              K.cyl(0.2, 0.12, '#c98f12', x, y, 0.48, { r: X, n: 16 }),
+              K.box(0.28, 0.05, 0.05, '#5d3f08', x, y, 0.56)
+            )
+          )
+        );
+        K.box(1, 0.4, 0.1, '#ff8a1f', 0, -0.98, 0.45);
+        runFace(K, 0.72, 0.72, { m: 1.6, r: 0.34, p: '#ff7a1f' });
+      },
+      bras(K, q) {
+        bras(K, q, ['#15161c', '#e0382f'][(q + 1) / 2], 0.14, ARC, (x, y, z) => {
+          K.box(0.9, 0.24, 0.4, '#e9c15a', x, y - 0.12, z);
+          K.box(0.9, 0.24, 0.4, '#e9c15a', x, y - 0.66, z);
+          [-0.3, 0.3].forEach(
+            d => (
+              K.sph(0.12, '#ffffff', x + d, y - 0.27, z, { l: 1 }),
+              K.sph(0.12, '#ffffff', x + d, y - 0.52, z, { l: 1 })
+            )
+          );
+        });
+      }
+    },
+    {
+      n: 'La Baie Barbare',
+      s: 'Quarante-huit ports, et pas une seule étiquette.',
+      th: 3,
+      c: '#5affc0',
+      px: 1.55,
+      jets: ['cable', 'gaine', 'domino'],
+      dit: ['Paire bleue, paire orange… ou l’inverse ?', 'Ping ! Ping ! Ping !', 'Je te brasse !'],
+      aie: ['Mes connecteurs !', 'Perte de paquets !', 'T568B, t568B !'],
+      fin: 'Lien… rompu…',
+      corps(K) {
+        K.box(2.8, 3.9, 1.1, '#1a2036', 0, 0.1, -0.2);
+        K.box(2.5, 3.6, 0.1, '#0c1020', 0, 0.1, 0.38);
+        [1.45, -0.95, -1.38].forEach((y, r) => {
+          K.box(2.4, 0.36, 0.16, '#5d6880', 0, y, 0.42);
+          for (let i = 0; i < 8; i++) {
+            K.box(0.2, 0.18, 0.06, '#0c1020', -1.02 + i * 0.29, y - 0.03, 0.51);
+            K.box(
+              0.06,
+              0.04,
+              0.05,
+              (i * 3 + r) % 4 ? '#5affc0' : '#ffb13a',
+              -1.02 + i * 0.29,
+              y + 0.12,
+              0.52,
+              { l: 1 }
+            );
+          }
+        });
+        runFace(K, 0.62, 0.52, { m: 1.4, p: '#1fb583' });
+      },
+      bras(K, q) {
+        ['#ff8a1f', '#2f8fdc', '#3aa65a'].forEach((c, i) =>
+          bras(
+            K,
+            q,
+            c,
+            0.09,
+            [
+              [0, 0.3 - i * 0.35, 0],
+              [0.8, 0.8 - i * 0.6, 0.2],
+              [1.35, 0.5 - i * 0.65, 0.5],
+              [1.65, -0.05 - i * 0.6, 0.8]
+            ],
+            (x, y, z) => {
+              K.box(0.24, 0.36, 0.2, '#d8f4ff', x, y - 0.18, z);
+              K.box(0.18, 0.08, 0.06, '#e9c15a', x, y - 0.33, z + 0.1, { l: 1 });
+            }
+          )
+        );
+      }
+    },
+    // ---------------------------------------------------------------- contrôler et dépanner
+    {
+      n: 'Le Grignoteur',
+      s: 'Il adore la gaine PVC. Surtout la tienne.',
+      th: 4,
+      c: '#e0a0c0',
+      px: 1.15,
+      jets: ['cable', 'gaine'],
+      dit: [
+        'Scrunch… scrunch…',
+        'Un petit 3G2,5 bien tendre !',
+        'Défaut d’isolement, avec les compliments du chef.'
+      ],
+      aie: ['Hé, mon goûter !', 'Couic !', 'Cinq cents volts dans les moustaches !'],
+      fin: 'Même plus… faim…',
+      corps(K) {
+        K.sph(1.4, '#8a8496', 0, -0.35, 0, { s: [1, 1.05, 0.9], n: 24, m: 16 });
+        K.sph(0.95, '#d8cfdd', 0, -0.65, 0.5, { s: [1, 1.05, 0.9], n: 20 });
+        K.sph(1.05, '#9a94a6', 0, 0.95, 0.15, { n: 22, m: 14 });
+        [-1, 1].forEach(q => {
+          K.sph(0.62, '#9a94a6', q * 0.95, 1.8, -0.1, { s: [1, 1, 0.3], n: 20 });
+          K.sph(0.42, '#f0b0cc', q * 0.95, 1.8, 0.08, { s: [1, 1, 0.25], n: 18 });
+          K.sph(0.24, '#ffffff', q * 0.38, 1.2, 1.02, { l: 1 });
+          K.sph(0.12, '#c22c5a', q * 0.34, 1.18, 1.22, { l: 1 });
+          K.box(0.6, 0.12, 0.2, '#4b4658', q * 0.4, 1.48, 1.02, { r: [0, 0, q * 0.4] });
+          [0, 1, 2].forEach(i =>
+            K.bar([q * 0.35, 0.72, 1.25], [q * 1.3, 0.92 - i * 0.24, 1.15], 0.02, '#efeaf5')
+          );
+          K.box(0.2, 0.42, 0.12, '#ffffff', q * 0.115, 0.32, 1.2, { l: 1 });
+        });
+        K.sph(0.5, '#b8b0c4', 0, 0.72, 0.98, { s: [1.1, 0.75, 0.8] });
+        K.sph(0.16, '#ff7aa8', 0, 0.92, 1.42);
+        K.bar([-1.3, 0.12, 1.2], [1.3, 0.12, 1.2], 0.13, '#f1f4fa');
+        [-1, 1].forEach(q =>
+          ['#8a4f2a', '#2f8fdc', '#58b947'].forEach((c, i) =>
+            K.bar([q * 1.3, 0.12, 1.2], [q * 1.62, 0.3 - i * 0.18, 1.25], 0.05, c)
+          )
+        );
+        for (let i = 0; i < 9; i++)
+          K.sph(0.14 - i * 0.009, '#f0b0cc', 0.9 + i * 0.2, -1.4 + Math.sin(i * 0.75) * 0.35, -0.6, {
+            n: 8,
+            m: 6
+          });
+      },
+      bras(K, q) {
+        bras(
+          K,
+          q,
+          '#8a8496',
+          0.22,
+          [
+            [0, 0, 0],
+            [0.55, -0.1, 0.4],
+            [0.75, 0.15, 0.95]
+          ],
+          (x, y, z) => {
+            K.sph(0.28, '#f0b0cc', x, y, z);
+            [-0.14, 0, 0.14].forEach(d =>
+              K.cyl(0.05, 0.26, '#ffffff', x + d, y + 0.12, z + 0.24, { r2: 0.005, r: [1.2, 0, 0], n: 6 })
+            );
+          }
+        );
+      }
+    },
+    {
+      n: 'Multimètre Menteur',
+      s: 'Calibre au hasard, piles usées. Vérifie toujours.',
+      th: 4,
+      c: '#ffe14a',
+      px: 1.35,
+      jets: ['domino', 'disj'],
+      dit: [
+        '230 volts… ou zéro. Je ne sais plus.',
+        'OL ! OL ! OL !',
+        'Tu m’as mis sur ohms ? Sous tension ?!'
+      ],
+      aie: ['Mon fusible !', 'Hors gamme !', 'Test, mesure, re-test… il connaît !'],
+      fin: 'Zéro… virgule… zéro…',
+      corps(K) {
+        K.box(2.5, 3.8, 0.9, '#ffcf1a', 0, 0.05, 0);
+        K.box(2.72, 4, 0.6, '#2a2f42', 0, 0.05, -0.1);
+        K.box(2.1, 0.85, 0.1, '#b9d8a0', 0, 1.38, 0.46, { l: 1 });
+        K.tor(0.18, 0.05, '#1a2412', -0.35, 1.38, 0.54, { s: [0.8, 1.35, 1], n: 18 });
+        K.box(0.09, 0.5, 0.05, '#1a2412', 0.18, 1.38, 0.54);
+        K.box(0.3, 0.09, 0.05, '#1a2412', 0.32, 1.17, 0.54);
+        K.cyl(0.52, 0.2, '#2a2f42', 0, -1.2, 0.5, { r: X, n: 24 });
+        K.box(0.12, 0.8, 0.12, '#ffffff', 0, -1.2, 0.64, { r: [0, 0, -0.6] });
+        rond(9, 0.76, (x, y, a, i) =>
+          K.sph(0.06, i % 3 ? '#ffffff' : '#e0382f', x, -1.2 + y, 0.47, { n: 8, m: 6 })
+        );
+        runFace(K, 0.42, 0.46, { m: 1.3, e: 0.5, r: 0.32, p: '#c96a12' });
+      },
+      bras(K, q) {
+        const c = q > 0 ? '#e0382f' : '#15161c';
+        bras(K, q, c, 0.1, ARC, (x, y, z) => {
+          K.cyl(0.16, 0.9, c, x, y - 0.4, z);
+          K.cyl(0.22, 0.1, c, x, y - 0.75, z);
+          K.cyl(0.06, 0.5, '#e9edf5', x, y - 1.05, z, { r2: 0.01, r: [Math.PI, 0, 0], l: 1 });
+        });
+      }
+    },
+    // ---------------------------------------------------------------- énergies nouvelles
+    {
+      n: 'La Borne Goulue',
+      s: 'Elle avale 32 ampères sans même mâcher.',
+      th: 5,
+      c: '#6affb0',
+      px: 1.25,
+      jets: ['gaine', 'cable'],
+      dit: [
+        'Encore un kilowattheure !',
+        'Type 2, ma prise préférée !',
+        'Et le différentiel, il est de type B ?'
+      ],
+      aie: ['Mon câble !', 'Charge interrompue !', 'Le délestage ? Non !'],
+      fin: 'Batterie… pleine… burp…',
+      corps(K) {
+        K.box(2.2, 3.7, 1.1, '#f1f4fa', 0, 0.15, -0.1);
+        K.cyl(1.1, 1.1, '#f1f4fa', 0, 2, -0.1, { r: X, n: 26 });
+        K.box(2.6, 0.3, 1.5, '#39435f', 0, -1.85, -0.1);
+        K.box(1.75, 2.9, 0.08, '#16314a', 0, 0.55, 0.47);
+        K.bolt(0.8, '#6affb0', 0, 1.88, 0.5, { l: 1 });
+        K.cyl(0.5, 0.2, '#20294d', 0, -1.25, 0.5, { r: X, n: 22 });
+        rond(5, 0.24, (x, y) => K.sph(0.07, '#6affb0', x, -1.25 + y, 0.62, { l: 1, n: 8, m: 6 }));
+        runFace(K, 0.95, 0.56, { m: 1.4, r: 0.35, p: '#1fa860' });
+        for (let i = 0; i < 8; i++)
+          K.sph(0.17, '#ff6a8a', Math.sin(i * 0.7) * 0.22, 0.1 - i * 0.13, 0.75 + i * 0.12, { n: 10, m: 8 });
+      },
+      bras(K, q) {
+        bras(K, q, '#20294d', 0.16, ARC, (x, y, z) => {
+          K.cyl(0.32, 0.55, '#2a2f42', x, y - 0.3, z, { n: 20 });
+          K.cyl(0.26, 0.2, '#6affb0', x, y - 0.62, z, { l: 1, n: 20 });
+        });
+      }
+    },
+    {
+      n: 'L’Éolienne Folle',
+      s: 'Trois pales, zéro frein.',
+      th: 5,
+      c: '#bfe6ff',
+      px: 0.9,
+      py: -0.3,
+      jets: ['bobinage', 'roule'],
+      dit: ['Ça décoiffe, hein ?', 'Vent de force 10 !', 'Je tourne donc je suis !'],
+      aie: ['Mes pales !', 'Ma nacelle !', 'Qui a serré le frein ?'],
+      fin: 'Plus un… souffle…',
+      corps(K) {
+        K.cyl(0.42, 3, '#e9edf5', 0, -1.55, -0.9, { r2: 0.62, r: [Math.PI, 0, 0], n: 20 });
+        K.box(1.3, 1.2, 2, '#dfe6f5', 0, 0.45, -0.9);
+        K.sph(1.12, '#ffffff', 0, 0.45, 0.35, { n: 24, m: 16 });
+        K.sph(0.09, '#ff3a2a', 0, 1.15, -1.5, { l: 1 });
+        runFace(K, 0.62, 1.2, { m: 1.15, e: 0.44, r: 0.31, p: '#2f8fdc' });
+      },
+      bras(K, q) {
+        bras(K, q, '#c9d4ee', 0.14, ARC, (x, y, z) => {
+          [0, 1, 2].forEach(i =>
+            K.tor(0.24 + i * 0.13, 0.045, '#d8f4ff', x, y - 0.1 - i * 0.24, z, { r: X, l: 1, n: 20 })
+          );
+        });
+      },
+      tour(K) {
+        [0, 1, 2].forEach(i => {
+          const a = i * 2.094 + 0.5;
+          K.box(0.46, 2.3, 0.1, '#ffffff', Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0.1, {
+            r: [0.28, 0, a - Math.PI / 2]
+          });
+          K.box(0.4, 0.4, 0.11, '#e0382f', Math.cos(a) * 2.52, Math.sin(a) * 2.52, 0.1, {
+            r: [0.28, 0, a - Math.PI / 2]
+          });
+        });
+      },
+      ty: 0.45
+    },
+    // ---------------------------------------------------------------- matières générales
+    {
+      n: 'Compas Cinglé',
+      s: 'Il tourne en rond, mais très précisément.',
+      th: 6,
+      c: '#c0a0ff',
+      px: 0.75,
+      py: 0.9,
+      jets: ['roule', 'bobinage'],
+      dit: ['Racine de trois, vite !', 'Pythagore, c’est mon cousin.', 'Je vais te faire un angle droit !'],
+      aie: ['Ma pointe !', 'Mon hypoténuse !', 'Je perds mon rayon !'],
+      fin: 'Le compte… est bon…',
+      corps(K) {
+        K.cyl(0.3, 0.8, '#c9d4ee', 0, 2.25, 0);
+        K.sph(1.02, '#8a5ae0', 0, 1.1, 0, { n: 24, m: 16 });
+        K.tor(1.04, 0.09, '#e9c15a', 0, 1.1, 0, { r: X, n: 28 });
+        [-1, 1].forEach(q => {
+          K.bar([q * 0.45, 0.4, 0], [q * 1.35, -1.55, 0], 0.17, '#c9d4ee');
+          K.sph(0.24, '#e9c15a', q * 0.95, -0.7, 0);
+        });
+        K.cyl(0.11, 0.7, '#8d97a8', -1.5, -1.9, 0, { r2: 0.005, r: [Math.PI, 0, -0.42] });
+        K.cyl(0.18, 0.75, '#e0382f', 1.48, -1.85, 0, { r: [0, 0, 0.42] });
+        K.cyl(0.17, 0.3, '#20294d', 1.68, -2.28, 0, { r2: 0.01, r: [Math.PI, 0, 0.42] });
+        runFace(K, 1.28, 0.9, { m: 1.05, e: 0.42, r: 0.3, p: '#8a35e0' });
+      },
+      bras(K, q) {
+        bras(K, q, '#8a5ae0', 0.13, LEVE, (x, y, z) => {
+          if (q > 0) {
+            K.bar([x - 0.6, y, z], [x + 0.6, y, z], 0.07, '#ffe14a');
+            K.bar([x - 0.6, y, z], [x - 0.6, y + 0.95, z], 0.07, '#ffe14a');
+            K.bar([x - 0.6, y + 0.95, z], [x + 0.6, y, z], 0.07, '#ffe14a');
+          } else {
+            K.tor(0.55, 0.09, '#6fd3ff', x, y + 0.5, z, { a: Math.PI, n: 18 });
+            K.bar([x - 0.55, y + 0.5, z], [x + 0.55, y + 0.5, z], 0.08, '#6fd3ff');
+          }
+        });
+      }
+    },
+    {
+      n: 'Capitaine Mousse',
+      s: 'Contrôlé une fois par an, énervé tous les jours.',
+      th: 6,
+      c: '#ff6a6a',
+      px: 1.05,
+      jets: ['domino', 'disj'],
+      dit: ['Sur un feu électrique ? Du CO₂ !', 'Goupille retirée !', 'Protéger, alerter, secourir !'],
+      aie: ['Ma goupille !', 'Je perds la pression !', 'Pschhh… aïe !'],
+      fin: 'Pschhh… vide…',
+      corps(K) {
+        K.cyl(1.05, 2.5, '#d8232f', 0, -0.2, 0, { n: 26 });
+        K.sph(1.05, '#d8232f', 0, 1.05, 0, { s: [1, 0.72, 1], n: 26 });
+        K.cyl(0.35, 0.5, '#20294d', 0, 1.9, 0);
+        K.box(1.3, 0.2, 0.3, '#20294d', 0.4, 2.2, 0, { r: [0, 0, 0.16] });
+        K.box(1.2, 0.16, 0.3, '#39435f', 0.4, 1.98, 0);
+        K.tor(0.18, 0.045, '#ffe14a', -0.42, 2.05, 0.1, { l: 1, n: 16 });
+        K.cyl(0.22, 0.12, '#ffffff', 0, 1.85, 0.36, { r: X, n: 18 });
+        K.box(0.04, 0.16, 0.04, '#3aa65a', 0.03, 1.9, 0.44, { r: [0, 0, -0.5] });
+        K.cyl(1.07, 0.6, '#ffffff', 0, -0.95, 0, { n: 26 });
+        K.cyl(1.08, 0.14, '#ffcf1a', 0, -0.95, 0, { n: 26 });
+        runFace(K, 0.6, 0.92, { m: 1.1, e: 0.46, r: 0.33, p: '#ffb13a' });
+      },
+      bras(K, q) {
+        bras(K, q, '#20294d', 0.13, ARC, (x, y, z) => {
+          K.cyl(0.1, 0.7, '#20294d', x, y - 0.35, z, { r2: 0.36, r: [Math.PI, 0, 0], n: 18 });
+          [0, 1, 2, 3].forEach(i =>
+            K.sph(0.24 - (i % 2) * 0.05, '#ffffff', x + Math.sin(i * 2) * 0.22, y - 0.95 - i * 0.16, z, {
+              l: 1,
+              n: 10,
+              m: 8
+            })
+          );
+        });
+      }
+    }
+  );
+})();
 
 // ─── src/50-modes/47_jeux_sans_fin.js ───
 /**
@@ -69876,7 +71477,7 @@ function hvScene(root, cv, m, back, mode) {
     b: m ? 0 : Math.floor(Math.random() * HV_B.length),
     b0: 0,
     bk: 1,
-    miss: [],
+    vues: [], // questions posées : { it, d, ok }
     rel: 0,
     fig: 0
   };
@@ -70012,17 +71613,33 @@ function hvScene(root, cv, m, back, mode) {
           texte('+1 vie', HX + 30, yc - 60, '#8dffae');
           vies();
         }
-        info(`<b>Exact !</b>${esc(ex)}`, 'ok', 3.4);
+        if (!jxExplOn(true)) info(`<b>Exact !</b>${esc(ex)}`, 'ok', 3.4);
         G.turbo = 1.1;
       } else {
         G.combo = 0;
-        G.miss.push({ it: q.it, d: d.t });
         const b = q.D.find(z => z.ok);
-        info(`<b>C’était : ${esc(b.t)}</b>${esc(ex)}`, 'ko', 5.4);
+        if (!jxExplOn(false)) info(`<b>C’était : ${esc(b.t)}</b>${esc(ex)}`, 'ko', 5.4);
         feu(HX, yc, '#ff5a4a', 50, 380);
         aie(true);
       }
       if (G.ok && d.ok && G.ok % 2 === 0) ambiance();
+      G.vues.push({ it: q.it, d: d.t, ok: d.ok });
+      if (jxExplOn(d.ok))
+        setTimeout(
+          () => {
+            if (!root.isConnected || G.st !== 'vol') return;
+            G.st = 'lire';
+            jxMuffle(true);
+            jxExpl(ov, q.it, d.ok, q.D.find(z => z.ok).t, d.t, () => {
+              ov('');
+              jxMuffle(false);
+              G.st = 'vol';
+              G.vy = -260;
+              G.inv = Math.max(G.inv, 1);
+            });
+          },
+          d.ok ? 480 : 750
+        );
     };
   const ambiance = () => {
     G.b0 = G.b;
@@ -70149,7 +71766,7 @@ function hvScene(root, cv, m, back, mode) {
         R[it.k](it, E('hex'), ok => {
           rec(it, ok);
           jxFx(ok ? 'juste' : 'faux');
-          if (!ok) G.miss.push({ it, d: 'question de secours' });
+          G.vues.push({ it, d: 'question de secours', ok });
           E('hfb').innerHTML =
             `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div><button class="btn y" id="h1">${!ok ? 'Voir mon résultat' : k + 1 >= N ? 'Redécoller' : 'Suivante'}</button>`;
           E('h1').onclick = () => (!ok ? fin() : ++k >= N ? relance() : pas());
@@ -70190,7 +71807,7 @@ function hvScene(root, cv, m, back, mode) {
     ov(`<div class="rn-card sv-card sv-fin"><small>${m.n}</small><b class="sv-dist">${dNum(G.sc)}</b><p class="${r0 ? 'rec' : ''}">${r0 ? 'Nouveau record !' : r1 ? 'Record dans cette difficulté !' : `Record : ${dNum(sv.best)}`}</p>
  <div class="sv-st"><span><b>${G.ok}</b>bon${G.ok > 1 ? 's' : ''} portail${G.ok > 1 ? 's' : ''}</span><span><b>${G.passe || 0}</b>obstacles</span><span><b>${G.ecl || 0}</b>éclairs</span></div>
  <button class="btn y rn-go" id="h1">${ic('lire')} Revoler</button><button class="btn" id="h2">Menu</button>
- ${G.miss.length ? `<details class="sv-err"><summary>${G.miss.length} erreur${G.miss.length > 1 ? 's' : ''} à revoir</summary>${G.miss.map(({ it, d }) => `<article><p class="rn-qq">${esc(it.t)}</p><p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p><div class="fb ko">${explainHTML(it, false, '')}</div></article>`).join('')}</details>` : ''}</div>`);
+ ${jxRevoir(G.vues)}</div>`);
     E('h1').onclick = () => go(() => hvGame(back));
     E('h2').onclick = () => go(() => hvHome(back));
     if (r0 && G.sc > 5) {
@@ -70223,7 +71840,7 @@ function hvScene(root, cv, m, back, mode) {
     G.shake = Math.max(0, G.shake - d * 2.6);
     G.flash = Math.max(0, G.flash - d * 1.6);
     G.aile = Math.max(0, G.aile - d * 3.4);
-    if (G.st === 'pause') return;
+    if (G.st === 'pause' || G.st === 'lire') return;
     const menu = G.st === 'menu' || G.st === 'pret';
     for (const k of ['inv', 'turbo', 'aim']) if (G[k] > 0) G[k] = Math.max(0, G[k] - d);
     const vv = G.st === 'mort' ? 0 : (G.v + Math.min(70, G.sc * 0.22)) * (G.turbo > 0 ? 1.7 : 1);

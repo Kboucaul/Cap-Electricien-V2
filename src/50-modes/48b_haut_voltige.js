@@ -328,7 +328,7 @@ function hvScene(root, cv, m, back, mode) {
     b: m ? 0 : Math.floor(Math.random() * HV_B.length),
     b0: 0,
     bk: 1,
-    miss: [],
+    vues: [], // questions posées : { it, d, ok }
     rel: 0,
     fig: 0
   };
@@ -464,17 +464,33 @@ function hvScene(root, cv, m, back, mode) {
           texte('+1 vie', HX + 30, yc - 60, '#8dffae');
           vies();
         }
-        info(`<b>Exact !</b>${esc(ex)}`, 'ok', 3.4);
+        if (!jxExplOn(true)) info(`<b>Exact !</b>${esc(ex)}`, 'ok', 3.4);
         G.turbo = 1.1;
       } else {
         G.combo = 0;
-        G.miss.push({ it: q.it, d: d.t });
         const b = q.D.find(z => z.ok);
-        info(`<b>C’était : ${esc(b.t)}</b>${esc(ex)}`, 'ko', 5.4);
+        if (!jxExplOn(false)) info(`<b>C’était : ${esc(b.t)}</b>${esc(ex)}`, 'ko', 5.4);
         feu(HX, yc, '#ff5a4a', 50, 380);
         aie(true);
       }
       if (G.ok && d.ok && G.ok % 2 === 0) ambiance();
+      G.vues.push({ it: q.it, d: d.t, ok: d.ok });
+      if (jxExplOn(d.ok))
+        setTimeout(
+          () => {
+            if (!root.isConnected || G.st !== 'vol') return;
+            G.st = 'lire';
+            jxMuffle(true);
+            jxExpl(ov, q.it, d.ok, q.D.find(z => z.ok).t, d.t, () => {
+              ov('');
+              jxMuffle(false);
+              G.st = 'vol';
+              G.vy = -260;
+              G.inv = Math.max(G.inv, 1);
+            });
+          },
+          d.ok ? 480 : 750
+        );
     };
   const ambiance = () => {
     G.b0 = G.b;
@@ -601,7 +617,7 @@ function hvScene(root, cv, m, back, mode) {
         R[it.k](it, E('hex'), ok => {
           rec(it, ok);
           jxFx(ok ? 'juste' : 'faux');
-          if (!ok) G.miss.push({ it, d: 'question de secours' });
+          G.vues.push({ it, d: 'question de secours', ok });
           E('hfb').innerHTML =
             `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div><button class="btn y" id="h1">${!ok ? 'Voir mon résultat' : k + 1 >= N ? 'Redécoller' : 'Suivante'}</button>`;
           E('h1').onclick = () => (!ok ? fin() : ++k >= N ? relance() : pas());
@@ -642,7 +658,7 @@ function hvScene(root, cv, m, back, mode) {
     ov(`<div class="rn-card sv-card sv-fin"><small>${m.n}</small><b class="sv-dist">${dNum(G.sc)}</b><p class="${r0 ? 'rec' : ''}">${r0 ? 'Nouveau record !' : r1 ? 'Record dans cette difficulté !' : `Record : ${dNum(sv.best)}`}</p>
  <div class="sv-st"><span><b>${G.ok}</b>bon${G.ok > 1 ? 's' : ''} portail${G.ok > 1 ? 's' : ''}</span><span><b>${G.passe || 0}</b>obstacles</span><span><b>${G.ecl || 0}</b>éclairs</span></div>
  <button class="btn y rn-go" id="h1">${ic('lire')} Revoler</button><button class="btn" id="h2">Menu</button>
- ${G.miss.length ? `<details class="sv-err"><summary>${G.miss.length} erreur${G.miss.length > 1 ? 's' : ''} à revoir</summary>${G.miss.map(({ it, d }) => `<article><p class="rn-qq">${esc(it.t)}</p><p class="rn-given">Tu avais pris : <b>${esc(d)}</b></p><div class="fb ko">${explainHTML(it, false, '')}</div></article>`).join('')}</details>` : ''}</div>`);
+ ${jxRevoir(G.vues)}</div>`);
     E('h1').onclick = () => go(() => hvGame(back));
     E('h2').onclick = () => go(() => hvHome(back));
     if (r0 && G.sc > 5) {
@@ -675,7 +691,7 @@ function hvScene(root, cv, m, back, mode) {
     G.shake = Math.max(0, G.shake - d * 2.6);
     G.flash = Math.max(0, G.flash - d * 1.6);
     G.aile = Math.max(0, G.aile - d * 3.4);
-    if (G.st === 'pause') return;
+    if (G.st === 'pause' || G.st === 'lire') return;
     const menu = G.st === 'menu' || G.st === 'pret';
     for (const k of ['inv', 'turbo', 'aim']) if (G[k] > 0) G[k] = Math.max(0, G[k] - d);
     const vv = G.st === 'mort' ? 0 : (G.v + Math.min(70, G.sc * 0.22)) * (G.turbo > 0 ? 1.7 : 1);

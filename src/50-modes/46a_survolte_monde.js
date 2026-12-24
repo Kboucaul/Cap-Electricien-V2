@@ -622,7 +622,8 @@ function runWorld(host) {
       suit = new T.MeshLambertMaterial({ vertexColors: true }),
       lum = new T.MeshBasicMaterial({ vertexColors: true }),
       HM = { lit: suit, lum },
-      peau = ten.robot ? '#c9d2de' : '#c98d62',
+      peau = ten.robot ? '#c9d2de' : ten.peau || '#c98d62',
+      nu = ten.os || ten.nu,
       f = fn => {
         const K = runKit();
         fn(K);
@@ -645,13 +646,17 @@ function runWorld(host) {
       f(K => {
         K.cap(0.3, 0.42, gi, 0, 1.32, 0, { s: [1, 1, 0.72] });
         const re = ten.neon || (ten.noel ? '#ffffff' : '#f4f7ff');
-        [1.18, 1.42].forEach(y => K.cyl(0.312, 0.07, re, 0, y, 0, { n: 18, s: [1, 1, 0.74], l: 1 }));
-        K.cyl(0.3, 0.13, '#7a4a25', 0, 0.97, 0, { s: [1, 1, 0.78] });
-        K.box(0.14, 0.26, 0.1, '#7a4a25', 0.29, 0.86, 0.06);
-        K.box(0.05, 0.3, 0.05, '#e0382f', 0.29, 1.03, 0.08);
+        if (!ten.nu)
+          [1.18, 1.42].forEach(y => K.cyl(0.312, 0.07, re, 0, y, 0, { n: 18, s: [1, 1, 0.74], l: 1 }));
+        if (!ten.nu) {
+          K.cyl(0.3, 0.13, '#7a4a25', 0, 0.97, 0, { s: [1, 1, 0.78] });
+          K.box(0.14, 0.26, 0.1, '#7a4a25', 0.29, 0.86, 0.06);
+          K.box(0.05, 0.3, 0.05, '#e0382f', 0.29, 1.03, 0.08);
+        }
+        if (ten.dos) ten.dos(K);
         if (ten.robot) K.box(0.26, 0.2, 0.06, '#ff5a3c', 0, 1.36, -0.23, { l: 1 });
-        if (ten.noel) K.box(0.1, 0.1, 0.05, '#ffcf1a', 0, 0.97, -0.25);
-        if (!ten.os) {
+        if (ten.id === 'noel') K.box(0.1, 0.1, 0.05, '#ffcf1a', 0, 0.97, -0.25);
+        if (!nu) {
           K.tor(0.3, 0.055, co, -0.05, 1.32, 0.27, { r: [-0.1, 0, 0.3], l: ten.neon ? 1 : 0 });
           K.tor(0.25, 0.05, co, -0.05, 1.32, 0.32, { r: [-0.1, 0, 0.3], l: ten.neon ? 1 : 0 });
         }
@@ -672,8 +677,9 @@ function runWorld(host) {
           K.sph(0.3, '#fff3bf', 0, 0.2, 0, { l: 1, n: 20, m: 14 });
           K.cyl(0.15, 0.2, '#9aa4b5', 0, -0.08, 0, { r2: 0.19 });
         } else {
-          K.sph(0.2, peau, 0, 0, 0, { n: 16, m: 12 });
-          if (ten.noel) {
+          if (!ten.sv) K.sph(0.2, peau, 0, 0, 0, { n: 16, m: 12 });
+          if (ten.tete) ten.tete(K);
+          else if (ten.id === 'noel') {
             K.cyl(0.235, 0.1, '#ffffff', 0, 0.1, 0, { n: 18 });
             K.cyl(0.21, 0.34, cq, 0, 0.29, 0.02, { r2: 0.1, r: [0.15, 0, 0.1] });
             K.cyl(0.11, 0.26, cq, 0.08, 0.5, 0.1, { r2: 0.04, r: [0.6, 0, -0.7] });
@@ -695,7 +701,7 @@ function runWorld(host) {
         // le visage est devant (vers -z) : on le voit au menu
         if (ten.visiere) K.box(0.36, 0.2, 0.05, '#ffb300', 0, 0, -0.2, { l: 1 });
         else if (ten.robot) K.box(0.32, 0.1, 0.03, '#35e0ff', 0, 0.08, -0.205, { l: 1 });
-        else {
+        else if (!ten.sv) {
           const y = ten.ampoule ? 0.2 : 0,
             z = ten.ampoule ? -0.28 : -0.185;
           [-0.075, 0.075].forEach(
@@ -738,11 +744,11 @@ function runWorld(host) {
       return [a, b];
     };
     const shoe = (K, y) => (
-        K.box(0.18, 0.14, 0.32, '#181c28', 0, y, -0.06),
-        K.box(0.2, 0.05, 0.36, ten.neon || '#e9edf5', 0, y - 0.07, -0.06)
+        K.box(0.18, 0.14, 0.32, ten.ch || '#181c28', 0, y, -0.06),
+        K.box(0.2, 0.05, 0.36, ten.neon || (ten.ch ? '#20294d' : '#e9edf5'), 0, y - 0.07, -0.06)
       ),
-      glove = (K, y) => K.sph(0.1, ten.noel ? '#ffffff' : '#ffcf1a', 0, y, 0);
-    const bras = ten.noel || ten.robot || ten.neon || ten.os ? ma : peau;
+      glove = (K, y) => K.sph(0.1, ten.ga || (ten.noel ? '#ffffff' : '#ffcf1a'), 0, y, 0);
+    const bras = ten.mb || ten.noel || ten.robot || ten.neon || ten.os ? ma : peau;
     const J = [
       limb(0.125, 0.3, 0.32, pa, pa, shoe, -0.15, 0.93),
       limb(0.125, 0.3, 0.32, pa, pa, shoe, 0.15, 0.93),
