@@ -1,7 +1,7 @@
 /**
  * École du dépannage : la méthode, une étape à la fois
  *
- * ECOLE : 8 leçons { id, n, d, i, cours: [[titre, dessin, texte]], ex(hôte, fini), an: [animations] }.
+ * ECOLE : 14 leçons { id, n, d, i, cours: [[titre, dessin, texte]], ex(hôte, fini), an: [animations] }.
  * Un exercice est fabriqué à chaque fois ; il appelle fini(juste, explication). État : S.ecole = { id: étoiles }.
  * Les situations viennent du simulateur (23_sim.js), des appels du Diagnostic express, ou d'un calcul fait ici.
  */
@@ -1537,7 +1537,7 @@ function ecLecon(i, back) {
     const [t, v, x] = l.cours[p];
     cadre(
       (p / (l.cours.length + EC_NB)) * 100,
-      `<h2 class="ec-n">${t}</h2>${v()}<p class="ec-tx">${x}</p>${p === l.cours.length - 1 ? anRow(ANIMS.filter(a => l.an.includes(a.id))) : ''}<button class="btn y rn-go" id="sui">${p === l.cours.length - 1 ? 'À toi' : 'Suite'}</button>`
+      `<h2 class="ec-n">${t}</h2>${v()}<p class="ec-tx">${x}</p>${p === l.cours.length - 1 ? anRow(ANIMS.filter(a => l.an.includes(a.id))) + flRow(FILM_ECOLE[l.id]) : ''}<button class="btn y rn-go" id="sui">${p === l.cours.length - 1 ? 'À toi' : 'Suite'}</button>`
     );
     $('#sui').onclick = () => (++p < l.cours.length ? cours() : exo());
   };

@@ -496,3 +496,7 @@
 .an-c .su svg {
   transform: scaleX(-1);
 }
+.fl-l > svg {
+  padding: 10px;
+  fill: none;
+}

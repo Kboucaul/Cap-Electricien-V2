@@ -1550,7 +1550,7 @@ function sosRun(st, back) {
    .map(x => `<li>${esc(x)}</li>`)
    .join(
      ''
-   )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}
+   )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}${FILM_DE[F.k] ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
  ${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.<button class="btn" id="b3">Une panne du même genre, seul</button></p>` : ''}
  <div class="acts"><button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button></div></div>`;
     scrollTo(0, 0);

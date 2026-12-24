@@ -99,6 +99,19 @@ const TOOLS = {
     k: 'schéma développé lire trait par trait phase neutre auto-maintien verrouillage étoile triangle heures creuses panne',
     run: () => go(() => suHome(home))
   },
+  't-chf': {
+    t: 'prat',
+    g: 'Câbler',
+    i: 'camera',
+    n: 'Chantiers filmés',
+    d: () => {
+      const L = FILMS.filter(f => f.c === 'c'),
+        n = L.filter(f => flS().vu[f.id]).length;
+      return `${L.length} travaux en vidéo, du premier trait au procès-verbal${n ? ` · ${n} vu${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'film vidéo installation prise va-et-vient tableau chauffe-eau plaque borne moteur réseau vmc travaux',
+    run: () => go(() => filmHome(home, null, 'c'))
+  },
   't-pf': {
     t: 'prat',
     g: 'Câbler',
