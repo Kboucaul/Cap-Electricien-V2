@@ -1,3 +1,4 @@
 # Ne jamais publier les codes de déblocage en clair
 codes*.csv
 *.csv
+__pycache__/
