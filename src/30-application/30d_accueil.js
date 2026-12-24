@@ -64,9 +64,10 @@ function homeModCard(m) {
 const HG_C = ['#c2561b', '#6a3fb8', '#c2352b', '#23784a'];
 const homeGroups = tab =>
   toolGroups(tab)
-    .map(
-      ([g, ids], i) =>
-        `<h2 class="sec">${g}</h2><div class="tools" style="--gc:${HG_C[i % HG_C.length]}">${ids.map(toolBtn).join('')}</div>`
+    .map(([g, ids], i) =>
+      ids[0] === 't-bo'
+        ? boCarte()
+        : `<h2 class="sec">${g}</h2><div class="tools" style="--gc:${HG_C[i % HG_C.length]}">${ids.map(toolBtn).join('')}</div>`
     )
     .join('');
 const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
@@ -132,6 +133,7 @@ function homeAcc() {
        `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
    )
    .join('')}</div></section>
+ ${boCarte()}
  <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
  <h2 class="sec">Où trouver quoi ?</h2>
  <div class="doors">${TABS.slice(1)

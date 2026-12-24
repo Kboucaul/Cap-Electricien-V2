@@ -34,6 +34,18 @@ const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
 /** id → { t onglet, g groupe, i icône, n nom, d description (texte ou fonction), k mots-clés, c classe, run } */
 const TOOLS = {
+  't-bo': {
+    t: 'prat',
+    g: 'Ta carrière',
+    i: 'house',
+    n: 'Ma boîte, le grand jeu',
+    d: () =>
+      S.bo
+        ? `${BO_CHAP[S.bo.ch][0]} · ${boDate().toLowerCase()} · ${boE(S.bo.ch ? S.bo.eur : S.bo.perso)}`
+        : 'de jeune salarié à patron : dépannages, chantiers complets, devis, salariés',
+    k: 'jeu entreprise patron salarié devis chantier argent carrière rôle recruter installation facture',
+    run: () => go(() => boiteHome(home))
+  },
   // ---------- Cours ----------
   't-anim': {
     t: 'cours',
@@ -484,7 +496,7 @@ function toolOpen(id) {
   T.run();
 }
 const toolBind = (root = document) =>
-  root.querySelectorAll('.tool[id]').forEach(b => {
+  root.querySelectorAll('.tool[id], .bo-car').forEach(b => {
     if (TOOLS[b.id]) b.onclick = () => toolOpen(b.id);
   });
 // outils trouvés par la recherche

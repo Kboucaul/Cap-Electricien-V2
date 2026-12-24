@@ -41,6 +41,7 @@ const PRO_TOOLS = {
   't-tab': "l'atelier tableau",
   't-sim': 'le simulateur de dépannage',
   't-sos': 'SOS Dépannage',
+  't-bo': 'le grand jeu Ma boîte',
   't-norme': "l'atelier NF C 15-100 en 3D",
   't-cons': "l'atelier consignation",
   't-devis': "l'atelier devis"
@@ -173,6 +174,7 @@ if (VENTE) {
   gate('examIntro', "l'examen blanc");
   gate('tabHome', "l'atelier tableau");
   gate('bacHome', 'le bac à sable');
+  gate('boiteHome', 'le grand jeu Ma boîte');
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
   gate('labHome', 'le labo 3D');

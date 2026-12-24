@@ -103,6 +103,8 @@ function bump(ok, xp) {
   S.days[d] = (S.days[d] || 0) + 1;
   const t0 = level()[3];
   S.xp += xp != null ? xp : ok ? 10 : 2;
+  // un atelier ouvert depuis « Ma boîte » (69c) : on y retient la réussite
+  if (BO_EX) ((BO_EX.n += ok ? 0 : 1), ok && (xp || 10) >= 8 && ((BO_EX.ok = true), (BO_EX.xp += xp || 10)));
   save();
   topbar();
   const t1 = level()[3];
