@@ -1,21 +1,3 @@
-/* ---------- Survolté : la course ---------- */
-.rn-hero {
-  margin: 8px 0 14px;
-  padding: 20px 18px;
-  border-radius: 20px;
-  color: #fff;
-  background: linear-gradient(#0f1a40, #45386f 62%, #e8834c);
-}
-.rn-hero h2 {
-  margin: 0;
-  font-size: 46px;
-  line-height: 1;
-  color: #ffcf1a;
-}
-.rn-hero p {
-  margin: 6px 0 8px;
-  font-weight: 700;
-}
 .rn-modes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -131,158 +113,6 @@
   display: grid;
   gap: 8px;
 }
-.rn-game {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  overflow: hidden;
-  background: #101a3c;
-  color: #fff;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.rn-3d,
-.rn-3d canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.rn-3d .l3-load {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  padding: 24px;
-}
-.rn-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: calc(10px + env(safe-area-inset-top)) 12px 0;
-}
-.rn-hud {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-}
-.rn-hud > b {
-  font:
-    800 27px/1 Nunito,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 8px #000a;
-}
-.rn-v {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-/* une vie = une cartouche fusible */
-.rn-v i {
-  width: 13px;
-  height: 25px;
-  border-radius: 4px;
-  border: 2px solid #ffffff90;
-  background: linear-gradient(#fff6 0 22%, #0004 22% 78%, #fff6 78%);
-}
-.rn-v i.on {
-  border-color: #fff;
-  background: linear-gradient(#d9dee8 0 22%, #ffcf1a 22% 78%, #d9dee8 78%);
-}
-.rn-v em {
-  margin-left: 4px;
-  padding: 3px 7px;
-  border-radius: 8px;
-  background: #35a9e8;
-  color: #04243a;
-  font:
-    800 12px Nunito,
-    sans-serif;
-}
-.rn-b {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.rn-b button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  border: 0;
-  background: #0b1433b8;
-  color: #fff;
-  font-size: 18px;
-}
-.rn-b svg {
-  width: 22px;
-  height: 22px;
-}
-.rn-jus {
-  position: relative;
-  height: 17px;
-  margin: 8px 0;
-  border-radius: 9px;
-  overflow: hidden;
-  background: #0b1433a8;
-}
-.rn-jus i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0;
-  border-radius: 9px;
-  background: #ffcf1a;
-  transition: width 0.35s;
-}
-.rn-jus span {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  font:
-    800 11.5px/17px Nunito,
-    sans-serif;
-  color: #fff;
-  text-shadow:
-    0 0 4px #0b1433,
-    0 0 4px #0b1433;
-}
-.rn-q {
-  padding: 10px 14px 12px;
-  border-radius: 18px;
-  background: #fffdf5;
-  color: #1d2b4f;
-  box-shadow: 0 8px 26px #0006;
-  animation: rnq 0.22s ease-out;
-}
-.rn-q[hidden] {
-  display: none;
-}
-@keyframes rnq {
-  from {
-    transform: translateY(-16px);
-    opacity: 0;
-  }
-}
-.rn-q p {
-  margin: 8px 0 0;
-  font:
-    800 19px/1.28 Nunito,
-    sans-serif;
-  text-align: center;
-  text-wrap: balance;
-}
-.rn-q p.long {
-  font-size: 16.5px;
-}
-.rn-q.bonus {
-  background: #ffcf1a;
-}
 .rn-tm {
   display: block;
   height: 8px;
@@ -296,58 +126,6 @@
   width: 100%;
   border-radius: 5px;
   background: #2e9e5b;
-}
-.rn-q.low .rn-tm i {
-  background: #e0382f;
-}
-.rn-q.sprint .rn-tm i {
-  background: #2f7dff;
-}
-.rn-doors {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 720px;
-  margin: 0 auto;
-  display: grid;
-  gap: 8px;
-  padding: 0 8px calc(12px + env(safe-area-inset-bottom));
-}
-.rn-doors[hidden] {
-  display: none;
-}
-.rn-doors.n2 {
-  grid-template-columns: 1fr 1fr;
-}
-.rn-doors.n3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.rn-doors button {
-  display: grid;
-  place-items: center;
-  min-height: 104px;
-  padding: 8px 6px;
-  border-radius: 18px;
-  border: 3px solid var(--dc);
-  border-bottom-width: 9px;
-  background: #0f1838e8;
-  color: #fff;
-  font:
-    800 16px/1.2 Nunito,
-    sans-serif;
-  transition:
-    transform 0.12s,
-    background 0.12s;
-}
-.rn-doors button.on {
-  background: #fff;
-  color: #14204a;
-  transform: translateY(-8px);
-}
-.rn-doors span {
-  overflow-wrap: anywhere;
-  hyphens: auto;
 }
 .rn-pop {
   position: absolute;
@@ -398,31 +176,6 @@
   100% {
     transform: translateY(-34px);
     opacity: 0;
-  }
-}
-.rn-cmb {
-  position: absolute;
-  right: 14px;
-  top: 52%;
-  font:
-    800 34px Nunito,
-    sans-serif;
-  color: #ffcf1a;
-  text-shadow: 0 2px 10px #000b;
-}
-.rn-flash {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(transparent 35%, #ff3b2fcc);
-  opacity: 0;
-  pointer-events: none;
-}
-.rn-flash.on {
-  animation: rnf 0.7s;
-}
-@keyframes rnf {
-  0% {
-    opacity: 1;
   }
 }
 .rn-ov {
@@ -480,69 +233,6 @@
 .rn-n i.on {
   background: var(--ok);
 }
-.rn-end {
-  margin: 20px 0;
-  padding: 22px 18px;
-  border-radius: 22px;
-  text-align: center;
-  color: #fff;
-  background: linear-gradient(#0f1a40, #45386f 62%, #e8834c);
-}
-.rn-end h2 {
-  margin: 0;
-  font:
-    800 60px/1.05 Nunito,
-    sans-serif;
-  color: #ffcf1a;
-}
-.rn-end p {
-  margin: 2px 0 14px;
-  font-weight: 800;
-}
-.rn-end .btn {
-  width: 100%;
-  margin-top: 10px;
-  color: #1d2b4f;
-}
-.rn-end .btn:not(.y) {
-  background: #fff;
-}
-.rn-st {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.rn-st span {
-  padding: 10px 4px;
-  border-radius: 14px;
-  background: #0b143380;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.rn-st b {
-  display: block;
-  font-size: 26px;
-}
-.rn-er {
-  margin-bottom: 8px;
-  padding: 0 14px;
-  border-radius: 14px;
-  border: 2px solid var(--line2);
-  background: var(--paper2);
-}
-.rn-er summary {
-  padding: 12px 0;
-  font-weight: 800;
-  cursor: pointer;
-}
-.rn-er[open] {
-  padding-bottom: 14px;
-}
-.rn-perf {
-  font-weight: 800;
-  text-align: center;
-}
 .tool.run-t {
   color: #fff;
   background: linear-gradient(100deg, #0f1a40, #5a3f72 70%, #e8834c);
@@ -550,9 +240,6 @@
 }
 .tool.run-t span small {
   color: #ffffffe0;
-}
-.rn-doors.n2 button {
-  font-size: 23px;
 }
 .csheet {
   z-index: 95;

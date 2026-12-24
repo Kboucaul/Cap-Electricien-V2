@@ -319,7 +319,7 @@ const TOOLS = {
     i: 'run',
     n: 'Survolté',
     d: () =>
-      `cours, choisis la bonne porte, sème la surtension${(S.run || {}).best ? ` · record ${dNum(S.run.best)} m` : ''}`,
+      `cours, saute, glisse, choisis la bonne porte${(S.run || {}).best ? ` · record ${dNum(S.run.best)} m` : ''}`,
     c: 'run-t',
     k: 'course infinie coureur jeu runner',
     run: () => go(() => runHome(home))

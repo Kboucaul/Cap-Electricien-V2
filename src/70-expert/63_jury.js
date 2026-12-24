@@ -717,13 +717,8 @@ const jS = () => {
 const jOk = L => L.filter(x => (jS()[x.id] || 0) >= 0.75).length;
 
 /** Lit un texte à voix haute si l'appareil le permet. */
-function jSay(t) {
-  if (!window.speechSynthesis) return toast('Lecture vocale indisponible sur cet appareil.');
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t.replace(/\(client\)/, ''));
-  u.lang = 'fr-FR';
-  u.rate = 0.98;
-  speechSynthesis.speak(u);
+function jSay(t, bouton) {
+  voix(t, { bouton, debit: 0.98 });
 }
 
 function juryHome(back = examTab) {
@@ -773,7 +768,7 @@ function juryOral(L, back, done) {
     iv = null;
   const quit = f => {
     clearInterval(iv);
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    voixStop();
     f();
   };
   const step = () => {
@@ -805,7 +800,7 @@ function juryOral(L, back, done) {
  <div class="jbox"><small>${/\(client\)|Je suis le client/.test(x.q) ? 'Le client' : 'Le jury'}</small><p>${esc(x.q.replace(' (client)', ''))}</p><button class="btn ghost" id="js">🔈 Écouter</button></div>
  <div id="jz"><p class="l3-note">Réponds <b>à voix haute</b>, comme devant le jury. Rien n’est enregistré.</p><div class="l3-row" style="margin-top:10px"><button class="btn y" id="jr">Je réponds</button><button class="btn" id="jv">Voir la réponse</button></div></div></div></div>`;
     $('#bk').onclick = () => quit(() => go(back));
-    $('#js').onclick = () => jSay(x.q);
+    $('#js').onclick = () => jSay(x.q, $('#js'));
     const show = () => {
       clearInterval(iv);
       const ck = new Set();

@@ -90,7 +90,8 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 
 ### Jeux de l'espace Détente
 
-- `46_survolte.js` : la course infinie en 3D (questions en portes, bonus, bouclier, vies à regagner). Réglages : `RUN_MODES`. Records : `S.run`.
+- `45a_jeux_son.js` : musiques et bruitages synthétisés (`jxMus`, `jxFx`).
+- `46a_survolte_monde.js` : décor, personnages, obstacles de la course 3D ; `46b_survolte_jeu.js` : règles, commandes, écrans. Réglages : `RUN_MODES`. État : `S.run`.
 - `47_jeux_sans_fin.js` : Coupe-Jus (`S.cj`), Tout s'allume (`S.net`), Grosse section (`S.g2k`).
 
 ### Bac à sable

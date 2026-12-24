@@ -686,3 +686,29 @@ button.fun,
   margin: 0 !important;
   font-size: 20px;
 }
+
+/* bouton « Écouter » pendant la lecture */
+.vx {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+.vx i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  animation: vx 0.7s infinite alternate ease-in-out;
+}
+.vx i:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.vx i:nth-child(3) {
+  animation-delay: -0.55s;
+}
+@keyframes vx {
+  from {
+    transform: scaleY(0.25);
+  }
+}
