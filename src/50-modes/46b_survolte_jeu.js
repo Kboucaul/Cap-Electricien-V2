@@ -1438,7 +1438,7 @@ function runGame(back) {
                   m,
                   sv.best || 0,
                   ' m',
-                  extra
+                  extra === 'trop tard'
                     ? 'Trop tard : la course s’arrête ici.'
                     : 'Mauvaise réponse : la course s’arrête ici.',
                   bt
