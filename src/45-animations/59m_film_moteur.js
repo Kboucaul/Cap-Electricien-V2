@@ -264,23 +264,28 @@ function filmJoue(id, back) {
     CH = FILM_CH[F.c],
     L = FILMS.filter(f => f.c === F.c),
     nx = L[(L.indexOf(F) + 1) % L.length];
-  app.innerHTML = `<div class="wrap an flm" style="--c:#2457c5;--on:#fff"><div class="an-h"><button class="back" id="fk">${ic('back')} Retour</button><button class="an-son" id="fv" aria-pressed="${va.voix}">${ic(va.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
- <h2 class="an-t">${esc(F.t)}</h2>
- <div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg><button class="an-big" id="fb" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
- <p class="flm-ch"><b id="fc"></b><span id="fn"></span></p>
- <div id="fx" class="an-x" aria-live="polite"></div>
- <div class="an-c"><button id="f1" aria-label="Étape précédente">${ic('back')}</button><button id="f2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="f3" aria-label="Étape suivante" class="su">${ic('back')}</button></div>
- ${F.st.some(e => e.k === 'hyp') ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>${F.c === 'c' ? 'Me laisser choisir avant de voir la solution' : 'Me laisser deviner la cause avant de la montrer'}</span></label>` : ''}</div>`;
+  app.innerHTML = lecCadre({
+    c: 'an flm',
+    st: '--c:#2457c5;--on:#fff',
+    t: F.t,
+    x: 'fk',
+    v: 'fv',
+    voix: va.voix,
+    p: `<div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>`,
+    i: `<div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg></div>`,
+    tx: '<p class="flm-ch"><b id="fc"></b><span id="fn"></span></p><div id="fx" class="an-x" aria-live="polite"></div>',
+    b: ['f1', 'f3', 'f2']
+  });
   let k = -1,
     Z = null,
     fait = 0,
     te = 0,
     dur = 5,
     joue = true,
+    auto = lecAuto(),
     attend = false,
     fini = false,
-    pose = false, // question en cours
+    pose = false, // question en cours : 1 posée, 2 répondue
     last = 0,
     cam = null,
     kind = '',
@@ -331,11 +336,21 @@ function filmJoue(id, back) {
     return sc;
   };
   let sc = null;
-  const icone = () => {
-    $('#f2').innerHTML = ic(joue ? 'pause2' : 'lire');
-    $('#f2').setAttribute('aria-label', joue ? 'Pause' : 'Lire');
-    $('#fb').hidden = joue || fini || pose;
-  };
+  const icone = () =>
+    lecBoutons($, ['f1', 'f3', 'f2'], {
+      auto,
+      debut: !k && !pose,
+      doux: pose === 1,
+      mot: fini
+        ? lecSortie(false, F.c === 'c' ? 'Chantier suivant' : 'Panne suivante')
+        : pose === 1
+          ? 'Je ne sais pas'
+          : pose
+            ? 'Voir pourquoi'
+            : k + 1 === N
+              ? 'Terminer'
+              : 'Suite'
+    });
   const entre = i => {
     k = i;
     te = 0;
@@ -343,6 +358,8 @@ function filmJoue(id, back) {
     Z = filmEtat(F, i);
     fait = 0;
     const e = F.st[i];
+    app.firstElementChild.classList.remove('lec-fin', 'lec-q');
+    $('.lec-t').scrollTop = 0;
     $('#fx').classList.toggle('cli', !!e.qui);
     $('#fx').innerHTML =
       (e.k === 'cli' ? `<small>${e.qui ? esc(F.cl) : 'L’électricien'}</small>` : '') +
@@ -368,17 +385,22 @@ function filmJoue(id, back) {
     if (va.voix && joue && audioDit(filmTx(e), () => (attend = false))) attend = true;
     icone();
   };
+  let repond = null,
+    suivre = null;
   // « devine » : juste avant l'étape qui désigne le coupable
   const question = i => {
     const e = F.st[i];
     const hy = e.hy || F.hy;
-    if (!hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
-    pose = true;
+    if (!hy || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
+    pose = 1;
     seen = i + 1;
     audioStop();
     $('#fx').classList.remove('cli');
+    app.firstElementChild.classList.add('lec-q');
+    $('.lec-t').scrollTop = 0;
+    $('#fc').textContent = 'À toi';
     $('#fx').innerHTML =
-      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'À ton avis, d’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
+      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'D’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div>`;
     const go1 = j => {
       const ok = e.m[j] === 'o';
       $$('[data-h]').forEach(b => {
@@ -390,10 +412,12 @@ function filmJoue(id, back) {
         fxSound(ok ? 'ok' : 'ko');
         if (ok) bump(true, 5);
       }
-      setTimeout(() => pose && cvOk() && (entre(i), icone()), j < 0 ? 0 : 1300);
+      pose = 2;
+      icone();
     };
+    repond = () => go1(-1);
+    suivre = () => entre(i);
     $$('[data-h]').forEach(b => (b.onclick = () => go1(+b.dataset.h)));
-    $('#fz').onclick = () => go1(-1);
     icone();
     return true;
   };
@@ -406,12 +430,16 @@ function filmJoue(id, back) {
       save();
       bump(true, 10);
     }
-    const b = $('#fx');
+    const b = $('#fx'),
+      eh = F.st.find(e => e.k === 'hyp' && e.m.includes('o')),
+      cause = eh && (eh.hy || F.hy) ? (eh.hy || F.hy)[eh.m.indexOf('o')] : F.s;
     b.classList.remove('cli');
-    b.innerHTML = `<div class="flm-e"><b>À retenir</b><p>${filmNb(F.ret)}</p></div><div class="flm-b"><button class="btn y pa-nx" id="fnx">${F.c === 'c' ? 'Chantier suivant' : 'Panne suivante'} : ${esc(nx.t)}</button>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir</button></div>`;
-    $('#fnx').onclick = () => (audioStop(), go(() => filmJoue(nx.id, back)));
+    app.firstElementChild.classList.add('lec-fin');
+    $('#fc').textContent = $('#fn').textContent = '';
+    b.innerHTML = `<div class="lec-f"><p class="lec-ok">✓ Vu</p><dl><dt>${F.c === 'c' ? 'Le chantier' : 'Le problème'}</dt><dd>${esc(F.t)}</dd><dt>${F.c === 'c' ? 'Le bon choix' : 'La cause'}</dt><dd>${esc(cause)}</dd><dt>À retenir</dt><dd>${filmNb(F.ret)}</dd></dl>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir le film</button></div>`;
     $('#fre').onclick = () => ((joue = true), (seen = 0), entre(0));
     if (F.sim) $('#fsi').onclick = () => (audioStop(), filmSim(F.sim, () => filmJoue(id, back)));
+    fxSound('ok');
     joue = false;
     icone();
   };
@@ -420,36 +448,30 @@ function filmJoue(id, back) {
     if (!question(i)) entre(i);
   };
   $('#fk').onclick = () => (audioStop(), go(back));
-  $('#f1').onclick = () => ((joue = true), entre(pose ? k : te > 2 || !k ? k : k - 1));
+  $('#f1').onclick = () => ((joue = true), entre(fini ? N - 1 : pose ? k : Math.max(0, k - 1)));
   $('#f3').onclick = () => {
+    if (fini) {
+      if (paOn()) return paSortie();
+      audioStop();
+      return go(() => filmJoue(nx.id, back));
+    }
     joue = true;
-    if (pose) return entre(k + 1);
-    if (fini) return;
+    if (pose === 1) return repond();
+    if (pose) return suivre();
     va1(k + 1);
+  };
+  $('#f2').onclick = () => {
+    auto = lecAuto(!auto);
     icone();
   };
-  const bascule = () => {
-    if (pose) return;
-    if (fini) return ((joue = true), (seen = 0), entre(0));
-    joue = !joue;
-    if (joue) entre(k);
-    else audioStop();
-    icone();
-  };
-  $('#f2').onclick = $('#fb').onclick = svg.onclick = bascule;
   $$('#fp button').forEach(b => (b.onclick = () => ((joue = true), entre(+b.dataset.e))));
   $('#fv').onclick = () => {
     va.voix = !va.voix;
     save();
-    $('#fv').innerHTML = ic(va.voix ? 'son' : 'muet') + '<span>Voix</span>';
+    $('#fv').innerHTML = ic(va.voix ? 'son' : 'muet');
     $('#fv').setAttribute('aria-pressed', va.voix);
     if (!pose && !fini) entre(k);
   };
-  if ($('#fd'))
-    $('#fd').onchange = e => {
-      s.devine = e.target.checked;
-      save();
-    };
   let img = 0;
   const loop = now => {
     if (!cvOk()) return audioStop();
@@ -475,7 +497,7 @@ function filmJoue(id, back) {
       if (chg || ++img % 5 === 0) sc = scene();
       const b = $$('#fp button')[k];
       if (b) b.firstChild.style.width = Math.min(100, (te / dur) * 100) + '%';
-      if (te > dur && !attend) return va1(k + 1);
+      if (auto && te > dur && !attend) return va1(k + 1);
     }
     // caméra et pointes de touche glissent vers leur but
     const c = filmCam(sc.cam, e.me),

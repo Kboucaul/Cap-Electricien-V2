@@ -33,6 +33,8 @@ const paMot = n => (n >= 0.9 ? 'Parfait' : n >= 0.6 ? 'Réussi' : 'À reprendre'
 const paEt = n => (n >= 0.9 ? 3 : n >= 0.75 ? 2 : n >= 0.5 ? 1 : 0);
 /** La barre du bas : l'activité est finie, on peut continuer. */
 function paBarre() {
+  // le lecteur d'animations et de films a déjà son propre bouton
+  if (document.querySelector('#app .lec')) return;
   let b = document.getElementById('pabar');
   if (!b) {
     b = document.createElement('div');

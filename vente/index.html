@@ -28176,6 +28176,219 @@ body.pa-on .an-f {
   justify-content: center;
 }
 
+/* Le lecteur : animations et films, sur un seul écran */
+.lec {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 0 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.lec::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+}
+.lec-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 5px;
+}
+.lec-h h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.lec-r {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper2);
+  color: var(--ink);
+}
+.lec-r svg {
+  width: 23px;
+  height: 23px;
+}
+.lec-r[aria-pressed='true'] {
+  background: light-dark(#14204a, #ffcf1a);
+  color: light-dark(#fff, #14204a);
+}
+.lec-r:disabled {
+  opacity: 0.3;
+}
+.lec .an-p,
+.lec .flm-p {
+  flex: none;
+  margin: 0;
+  padding: 0 14px;
+}
+.lec-c {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lec .an-s,
+.lec .flm-s {
+  flex: none;
+  margin: 0 14px;
+  border-radius: 20px;
+}
+.lec .an-s {
+  align-self: center;
+  width: min(calc(100% - 28px), 46dvh * 360 / 280);
+  max-height: none;
+}
+.lec .flm-s {
+  align-self: center;
+  aspect-ratio: 360 / 400;
+  width: auto;
+  height: min(49dvh, 100dvh - 356px, (100vw - 28px) * 400 / 360);
+  max-height: none;
+  transition: height 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.lec [hidden] {
+  display: none !important;
+}
+.lec-t {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 11px 18px 6px;
+}
+.lec .an-x {
+  min-height: 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.42;
+}
+.lec .flm-ch {
+  margin: 0 0 5px;
+}
+.lec .flm-ch b {
+  font-size: 15px;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.lec .flm-ch b:empty {
+  display: none;
+}
+.lec .an-x small {
+  font-size: 14.5px;
+}
+.lec .an-r {
+  margin: 12px 0 0;
+}
+.lec-b {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.lec-b .btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  margin: 0;
+  font-size: 19px;
+}
+.lec-b .lec-r {
+  width: 52px;
+  height: 52px;
+}
+.lec-b .btn + .lec-r {
+  width: 66px;
+  border-radius: 26px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.lec .flm-q {
+  font-size: 20px;
+}
+.lec .flm-r button {
+  min-height: 52px;
+  font-size: 17px;
+}
+.lec-q .flm-s {
+  height: 27dvh;
+}
+.lec-fin .flm-s {
+  display: none;
+}
+.lec-f h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.lec-f > p {
+  margin: 0 0 16px;
+}
+.lec-f > .btn {
+  width: 100%;
+  margin: 0 0 9px;
+}
+.lec-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 16px;
+  background: #1d8449;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.lec-ok svg {
+  width: 19px;
+  height: 19px;
+}
+.lec-f dl {
+  margin: 0 0 18px;
+}
+.lec-f dt {
+  margin-top: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.lec-f dd {
+  margin: 1px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.an-ov .lec {
+  z-index: 1;
+}
+@media (max-height: 620px) {
+  .lec .an-x {
+    font-size: 18px;
+  }
+  .lec .flm-s {
+    height: 40dvh;
+  }
+}
+
 /* Visite guidée */
 .vg {
   position: fixed;
@@ -114303,13 +114516,18 @@ function animJoue(host, id, back, over) {
     sv = L[(L.indexOf(a) + 1) % L.length];
   const $ = q => host.querySelector(q),
     $$ = q => [...host.querySelectorAll(q)];
-  host.innerHTML = `<div class="wrap an${over ? ' an-o' : ''}" style="--c:${m.col};--on:${onC(m.col)}"><div class="an-h"><button class="back" id="abk">${ic('back')} ${over ? 'Fermer' : 'Retour'}</button><button class="an-son" id="av" aria-pressed="${s.voix}">${ic(s.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
- <h2 class="an-t">${esc(a.t)}</h2>
- <div class="an-s"><canvas id="ac"></canvas><button class="an-big" id="ab" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="an-p">${a.et.map((_, i) => `<button data-e="${i}" aria-label="Étape ${i + 1}"><i></i></button>`).join('')}</div>
- <p class="an-x" id="ax" aria-live="polite"></p><div class="an-r" id="ar" hidden></div>
- <div class="an-c"><button id="a1" aria-label="Étape précédente">${ic('back')}</button><button id="a2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="a3" aria-label="Étape suivante">${ic('back')}</button></div>
- ${over ? '' : `<div class="an-f"><button class="btn y" id="asv">Suite : ${esc(sv.t)}</button><button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M'entraîner</button></div>`}${anLiens(id)}</div>`;
+  host.innerHTML = lecCadre({
+    c: 'an' + (over ? ' an-o' : ''),
+    st: `--c:${m.col};--on:${onC(m.col)}`,
+    t: a.t,
+    x: 'abk',
+    v: 'av',
+    voix: s.voix,
+    p: `<div class="an-p">${a.et.map((_, i) => `<button data-e="${i}" aria-label="Étape ${i + 1}"><i></i></button>`).join('')}</div>`,
+    i: '<div class="an-s"><canvas id="ac"></canvas></div>',
+    tx: '<p class="an-x" id="ax" aria-live="polite"></p><div class="an-r" id="ar" hidden></div><div id="af" hidden></div>',
+    b: ['a1', 'a3', 'a2']
+  });
   const cv = $('#ac'),
     x = cv.getContext('2d'),
     K = aKit(x),
@@ -114319,6 +114537,7 @@ function animJoue(host, id, back, over) {
     te = 0, // temps passé dans l'étape
     dur = 5,
     joue = true,
+    auto = lecAuto(),
     attend = false, // la voix décide de la fin de l'étape
     fini = false,
     r = 1,
@@ -114333,11 +114552,12 @@ function animJoue(host, id, back, over) {
   const ro = new ResizeObserver(size);
   ro.observe(cv.parentElement);
   size();
-  const icone = () => {
-    $('#a2').innerHTML = ic(joue ? 'pause2' : 'lire');
-    $('#a2').setAttribute('aria-label', joue ? 'Pause' : 'Lire');
-    $('#ab').hidden = joue || fini === 2;
-  };
+  const icone = () =>
+    lecBoutons($, ['a1', 'a3', 'a2'], {
+      auto,
+      debut: !k,
+      mot: fini === 2 ? lecSortie(over, 'Animation suivante') : k + 1 === N ? 'Terminer' : 'Suite'
+    });
   const etape = (i, dit = true) => {
     k = i;
     te = 0;
@@ -114369,11 +114589,30 @@ function animJoue(host, id, back, over) {
     attend = false;
     audioStop();
     if (dit && s.voix && joue && audioDit(anTxt(e.x), () => (attend = false))) attend = true;
+    $('#ax').hidden = $('.an-s').hidden = false;
+    $('#af').hidden = true;
+    $('.lec-t').scrollTop = 0;
+    icone();
   };
   const suite = () => {
     if (k + 1 < N) return etape(k + 1);
     fini = 2;
+    joue = false;
+    audioStop();
     marque();
+    // la fin : ce qui va avec, et rien d'autre à l'écran
+    $('.an-s').hidden = $('#ax').hidden = $('#ar').hidden = true;
+    const f = $('#af');
+    f.hidden = false;
+    f.innerHTML = `<div class="lec-f"><p class="lec-ok">✓ Vu</p><h2>${esc(a.t)}</h2><p>${typo(esc(anTxt(a.et[a.et.length - 1].x)))}</p>${over || paOn() ? '' : `<p>Ensuite : <b>${esc(sv.t)}</b></p>`}<button class="btn" id="are">Revoir</button>${over || paOn() ? '' : `<button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M’entraîner</button>`}${paOn() && !over ? '' : anLiens(id)}</div>`;
+    $('#are').onclick = () => ((joue = true), etape(0));
+    if ($('#acr')) {
+      $('#acr').onclick = () => (audioStop(), go(() => modView(a.m, 'cours', a.h || null)));
+      $('#aex').onclick = () => (audioStop(), go(() => modView(a.m, 'jeux')));
+    }
+    liens();
+    icone();
+    fxSound('ok');
   };
   // vue dès que la dernière étape est à l'écran : inutile d'attendre la dernière seconde
   let note = false;
@@ -114389,38 +114628,36 @@ function animJoue(host, id, back, over) {
     }
   };
   $('#abk').onclick = () => (audioStop(), over ? back() : go(back));
-  $('#a1').onclick = () => etape(te > 2 || !k ? k : k - 1);
-  $('#a3').onclick = () => (k + 1 < N ? etape(k + 1) : etape(0));
-  const bascule = () => {
-    if (fini === 2) return ((joue = true), icone(), etape(0));
-    joue = !joue;
-    if (!joue) audioStop();
-    else etape(k);
+  $('#a1').onclick = () => ((joue = true), etape(fini === 2 ? N - 1 : Math.max(0, k - 1)));
+  $('#a3').onclick = () => {
+    if (fini !== 2) return suite();
+    if (over) return back();
+    if (paOn()) return paSortie();
+    audioStop();
+    go(() => animView(sv.id, back));
+  };
+  $('#a2').onclick = () => {
+    auto = lecAuto(!auto);
     icone();
   };
-  $('#a2').onclick = $('#ab').onclick = cv.onclick = bascule;
-  $$('.an-p button').forEach(b => (b.onclick = () => ((joue = true), icone(), etape(+b.dataset.e))));
+  $$('.an-p button').forEach(b => (b.onclick = () => ((joue = true), etape(+b.dataset.e))));
   $('#av').onclick = () => {
     s.voix = !s.voix;
     save();
-    $('#av').innerHTML = ic(s.voix ? 'son' : 'muet') + '<span>Voix</span>';
+    $('#av').innerHTML = ic(s.voix ? 'son' : 'muet');
     $('#av').setAttribute('aria-pressed', s.voix);
-    etape(k);
+    if (fini !== 2) etape(k);
   };
-  $$('[data-ali]').forEach(
-    b =>
-      (b.onclick = () => {
-        audioStop();
-        if (over) return (animJoue(host, b.dataset.ali, back, true), host.scrollTo(0, 0));
-        go(() => animView(b.dataset.ali, back));
-      })
-  );
+  const liens = () =>
+    $$('[data-ali]').forEach(
+      b =>
+        (b.onclick = () => {
+          audioStop();
+          if (over) return animJoue(host, b.dataset.ali, back, true);
+          go(() => animView(b.dataset.ali, back));
+        })
+    );
   if (over) $('#abk').focus({ preventScroll: true });
-  else {
-    $('#acr').onclick = () => (audioStop(), go(() => modView(a.m, 'cours', a.h || null)));
-    $('#aex').onclick = () => (audioStop(), go(() => modView(a.m, 'jeux')));
-    $('#asv').onclick = () => (audioStop(), go(() => animView(sv.id, back)));
-  }
   const loop = now => {
     if (!cv.isConnected) {
       ro.disconnect();
@@ -114440,13 +114677,12 @@ function animJoue(host, id, back, over) {
       const b = $$('.an-p button')[k];
       if (b) b.firstChild.style.width = Math.min(100, (te / dur) * 100) + '%';
       if (k === N - 1 && te > 2) marque();
-      if (te > dur && !attend && !fini && !(a.et[k].r && k + 1 === N && te < dur + 60)) suite();
+      if (auto && te > dur && !attend && !fini && !(a.et[k].r && k + 1 === N && te < dur + 60)) suite();
     }
     x.setTransform(r, 0, 0, r, 0, 0);
     anFond(x);
     a.d(K, p, k);
   };
-  icone();
   etape(0);
   requestAnimationFrame(loop);
 }
@@ -114496,6 +114732,35 @@ document.addEventListener('click', e => {
   e.stopPropagation();
   animOver(b.dataset.anv);
 });
+
+// ─── src/45-animations/58a_lecteur.js ───
+/**
+ * Le cadre commun des animations et des films
+ *
+ * Tout tient dans l'écran, sans faire défiler : titre, avancement, image, texte, et un seul gros bouton, « Suite ».
+ * On avance à son rythme. Le bouton « Auto » enchaîne tout seul (gardé dans S.an.auto).
+ */
+const lecCadre = o =>
+  `<div class="lec ${o.c}" style="${o.st}"><header class="lec-h"><button class="lec-r" id="${o.x}" aria-label="Fermer">${ic('x')}</button><h2>${esc(o.t)}</h2><button class="lec-r" id="${o.v}" aria-label="Lire le texte à voix haute" aria-pressed="${!!o.voix}">${ic(o.voix ? 'son' : 'muet')}</button></header>${o.p}<div class="lec-c">${o.i}<div class="lec-t">${o.tx}</div></div><footer class="lec-b"><button class="lec-r" id="${o.b[0]}" aria-label="Étape précédente">${ic('back')}</button><button class="btn y" id="${o.b[1]}">Suite</button><button class="lec-r" id="${o.b[2]}" aria-label="Enchaîner tout seul">Auto</button></footer></div>`;
+/** Enchaîner tout seul ? Sans argument : le choix gardé, sinon non. */
+function lecAuto(v) {
+  const s = anS();
+  if (v !== undefined) {
+    s.auto = v;
+    save();
+  }
+  return !!s.auto;
+}
+function lecBoutons($, [pre, sui, aut], o) {
+  $('#' + pre).disabled = !!o.debut;
+  $('#' + sui).textContent = o.mot;
+  $('#' + sui).classList.toggle('y', !o.doux);
+  const a = $('#' + aut);
+  a.setAttribute('aria-pressed', !!o.auto);
+  a.setAttribute('aria-label', o.auto ? 'Avancer moi-même' : 'Enchaîner tout seul');
+}
+/** Le mot du gros bouton, une fois la fin atteinte. */
+const lecSortie = (over, t) => (over ? 'Revenir' : paOn() ? 'Continuer' : t);
 
 // ─── src/45-animations/58b_anim_themes.js ───
 /**
@@ -130697,23 +130962,28 @@ function filmJoue(id, back) {
     CH = FILM_CH[F.c],
     L = FILMS.filter(f => f.c === F.c),
     nx = L[(L.indexOf(F) + 1) % L.length];
-  app.innerHTML = `<div class="wrap an flm" style="--c:#2457c5;--on:#fff"><div class="an-h"><button class="back" id="fk">${ic('back')} Retour</button><button class="an-son" id="fv" aria-pressed="${va.voix}">${ic(va.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
- <h2 class="an-t">${esc(F.t)}</h2>
- <div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg><button class="an-big" id="fb" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
- <p class="flm-ch"><b id="fc"></b><span id="fn"></span></p>
- <div id="fx" class="an-x" aria-live="polite"></div>
- <div class="an-c"><button id="f1" aria-label="Étape précédente">${ic('back')}</button><button id="f2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="f3" aria-label="Étape suivante" class="su">${ic('back')}</button></div>
- ${F.st.some(e => e.k === 'hyp') ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>${F.c === 'c' ? 'Me laisser choisir avant de voir la solution' : 'Me laisser deviner la cause avant de la montrer'}</span></label>` : ''}</div>`;
+  app.innerHTML = lecCadre({
+    c: 'an flm',
+    st: '--c:#2457c5;--on:#fff',
+    t: F.t,
+    x: 'fk',
+    v: 'fv',
+    voix: va.voix,
+    p: `<div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>`,
+    i: `<div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg></div>`,
+    tx: '<p class="flm-ch"><b id="fc"></b><span id="fn"></span></p><div id="fx" class="an-x" aria-live="polite"></div>',
+    b: ['f1', 'f3', 'f2']
+  });
   let k = -1,
     Z = null,
     fait = 0,
     te = 0,
     dur = 5,
     joue = true,
+    auto = lecAuto(),
     attend = false,
     fini = false,
-    pose = false, // question en cours
+    pose = false, // question en cours : 1 posée, 2 répondue
     last = 0,
     cam = null,
     kind = '',
@@ -130764,11 +131034,21 @@ function filmJoue(id, back) {
     return sc;
   };
   let sc = null;
-  const icone = () => {
-    $('#f2').innerHTML = ic(joue ? 'pause2' : 'lire');
-    $('#f2').setAttribute('aria-label', joue ? 'Pause' : 'Lire');
-    $('#fb').hidden = joue || fini || pose;
-  };
+  const icone = () =>
+    lecBoutons($, ['f1', 'f3', 'f2'], {
+      auto,
+      debut: !k && !pose,
+      doux: pose === 1,
+      mot: fini
+        ? lecSortie(false, F.c === 'c' ? 'Chantier suivant' : 'Panne suivante')
+        : pose === 1
+          ? 'Je ne sais pas'
+          : pose
+            ? 'Voir pourquoi'
+            : k + 1 === N
+              ? 'Terminer'
+              : 'Suite'
+    });
   const entre = i => {
     k = i;
     te = 0;
@@ -130776,6 +131056,8 @@ function filmJoue(id, back) {
     Z = filmEtat(F, i);
     fait = 0;
     const e = F.st[i];
+    app.firstElementChild.classList.remove('lec-fin', 'lec-q');
+    $('.lec-t').scrollTop = 0;
     $('#fx').classList.toggle('cli', !!e.qui);
     $('#fx').innerHTML =
       (e.k === 'cli' ? `<small>${e.qui ? esc(F.cl) : 'L’électricien'}</small>` : '') +
@@ -130801,17 +131083,22 @@ function filmJoue(id, back) {
     if (va.voix && joue && audioDit(filmTx(e), () => (attend = false))) attend = true;
     icone();
   };
+  let repond = null,
+    suivre = null;
   // « devine » : juste avant l'étape qui désigne le coupable
   const question = i => {
     const e = F.st[i];
     const hy = e.hy || F.hy;
-    if (!hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
-    pose = true;
+    if (!hy || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
+    pose = 1;
     seen = i + 1;
     audioStop();
     $('#fx').classList.remove('cli');
+    app.firstElementChild.classList.add('lec-q');
+    $('.lec-t').scrollTop = 0;
+    $('#fc').textContent = 'À toi';
     $('#fx').innerHTML =
-      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'À ton avis, d’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
+      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'D’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div>`;
     const go1 = j => {
       const ok = e.m[j] === 'o';
       $$('[data-h]').forEach(b => {
@@ -130823,10 +131110,12 @@ function filmJoue(id, back) {
         fxSound(ok ? 'ok' : 'ko');
         if (ok) bump(true, 5);
       }
-      setTimeout(() => pose && cvOk() && (entre(i), icone()), j < 0 ? 0 : 1300);
+      pose = 2;
+      icone();
     };
+    repond = () => go1(-1);
+    suivre = () => entre(i);
     $$('[data-h]').forEach(b => (b.onclick = () => go1(+b.dataset.h)));
-    $('#fz').onclick = () => go1(-1);
     icone();
     return true;
   };
@@ -130839,12 +131128,16 @@ function filmJoue(id, back) {
       save();
       bump(true, 10);
     }
-    const b = $('#fx');
+    const b = $('#fx'),
+      eh = F.st.find(e => e.k === 'hyp' && e.m.includes('o')),
+      cause = eh && (eh.hy || F.hy) ? (eh.hy || F.hy)[eh.m.indexOf('o')] : F.s;
     b.classList.remove('cli');
-    b.innerHTML = `<div class="flm-e"><b>À retenir</b><p>${filmNb(F.ret)}</p></div><div class="flm-b"><button class="btn y pa-nx" id="fnx">${F.c === 'c' ? 'Chantier suivant' : 'Panne suivante'} : ${esc(nx.t)}</button>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir</button></div>`;
-    $('#fnx').onclick = () => (audioStop(), go(() => filmJoue(nx.id, back)));
+    app.firstElementChild.classList.add('lec-fin');
+    $('#fc').textContent = $('#fn').textContent = '';
+    b.innerHTML = `<div class="lec-f"><p class="lec-ok">✓ Vu</p><dl><dt>${F.c === 'c' ? 'Le chantier' : 'Le problème'}</dt><dd>${esc(F.t)}</dd><dt>${F.c === 'c' ? 'Le bon choix' : 'La cause'}</dt><dd>${esc(cause)}</dd><dt>À retenir</dt><dd>${filmNb(F.ret)}</dd></dl>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir le film</button></div>`;
     $('#fre').onclick = () => ((joue = true), (seen = 0), entre(0));
     if (F.sim) $('#fsi').onclick = () => (audioStop(), filmSim(F.sim, () => filmJoue(id, back)));
+    fxSound('ok');
     joue = false;
     icone();
   };
@@ -130853,36 +131146,30 @@ function filmJoue(id, back) {
     if (!question(i)) entre(i);
   };
   $('#fk').onclick = () => (audioStop(), go(back));
-  $('#f1').onclick = () => ((joue = true), entre(pose ? k : te > 2 || !k ? k : k - 1));
+  $('#f1').onclick = () => ((joue = true), entre(fini ? N - 1 : pose ? k : Math.max(0, k - 1)));
   $('#f3').onclick = () => {
+    if (fini) {
+      if (paOn()) return paSortie();
+      audioStop();
+      return go(() => filmJoue(nx.id, back));
+    }
     joue = true;
-    if (pose) return entre(k + 1);
-    if (fini) return;
+    if (pose === 1) return repond();
+    if (pose) return suivre();
     va1(k + 1);
+  };
+  $('#f2').onclick = () => {
+    auto = lecAuto(!auto);
     icone();
   };
-  const bascule = () => {
-    if (pose) return;
-    if (fini) return ((joue = true), (seen = 0), entre(0));
-    joue = !joue;
-    if (joue) entre(k);
-    else audioStop();
-    icone();
-  };
-  $('#f2').onclick = $('#fb').onclick = svg.onclick = bascule;
   $$('#fp button').forEach(b => (b.onclick = () => ((joue = true), entre(+b.dataset.e))));
   $('#fv').onclick = () => {
     va.voix = !va.voix;
     save();
-    $('#fv').innerHTML = ic(va.voix ? 'son' : 'muet') + '<span>Voix</span>';
+    $('#fv').innerHTML = ic(va.voix ? 'son' : 'muet');
     $('#fv').setAttribute('aria-pressed', va.voix);
     if (!pose && !fini) entre(k);
   };
-  if ($('#fd'))
-    $('#fd').onchange = e => {
-      s.devine = e.target.checked;
-      save();
-    };
   let img = 0;
   const loop = now => {
     if (!cvOk()) return audioStop();
@@ -130908,7 +131195,7 @@ function filmJoue(id, back) {
       if (chg || ++img % 5 === 0) sc = scene();
       const b = $$('#fp button')[k];
       if (b) b.firstChild.style.width = Math.min(100, (te / dur) * 100) + '%';
-      if (te > dur && !attend) return va1(k + 1);
+      if (auto && te > dur && !attend) return va1(k + 1);
     }
     // caméra et pointes de touche glissent vers leur but
     const c = filmCam(sc.cam, e.me),
@@ -160017,6 +160304,8 @@ const paMot = n => (n >= 0.9 ? 'Parfait' : n >= 0.6 ? 'Réussi' : 'À reprendre'
 const paEt = n => (n >= 0.9 ? 3 : n >= 0.75 ? 2 : n >= 0.5 ? 1 : 0);
 /** La barre du bas : l'activité est finie, on peut continuer. */
 function paBarre() {
+  // le lecteur d'animations et de films a déjà son propre bouton
+  if (document.querySelector('#app .lec')) return;
   let b = document.getElementById('pabar');
   if (!b) {
     b = document.createElement('div');
@@ -171088,7 +171377,7 @@ const EMPLOI = [
   [
     'lire',
     'Les animations et les films',
-    'Pause en touchant l’image. Les petites barres sautent d’une étape à l’autre. Le bouton Voix lit le texte. Un film de chantier peut te laisser deviner la panne avant de la montrer.',
+    '« Suite » passe à l’étape d’après : tu avances à ton rythme. « Auto » enchaîne tout seul. Le haut-parleur lit le texte. Les petites barres sautent d’une étape à l’autre. Dans un film, tu cherches la panne avant de la voir.',
     'Tout comprendre en images',
     () => TOOLS['t-anim'].run()
   ],

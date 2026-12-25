@@ -253,7 +253,7 @@ const EMPLOI = [
   [
     'lire',
     'Les animations et les films',
-    'Pause en touchant l’image. Les petites barres sautent d’une étape à l’autre. Le bouton Voix lit le texte. Un film de chantier peut te laisser deviner la panne avant de la montrer.',
+    '« Suite » passe à l’étape d’après : tu avances à ton rythme. « Auto » enchaîne tout seul. Le haut-parleur lit le texte. Les petites barres sautent d’une étape à l’autre. Dans un film, tu cherches la panne avant de la voir.',
     'Tout comprendre en images',
     () => TOOLS['t-anim'].run()
   ],

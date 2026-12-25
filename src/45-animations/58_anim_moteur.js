@@ -640,13 +640,18 @@ function animJoue(host, id, back, over) {
     sv = L[(L.indexOf(a) + 1) % L.length];
   const $ = q => host.querySelector(q),
     $$ = q => [...host.querySelectorAll(q)];
-  host.innerHTML = `<div class="wrap an${over ? ' an-o' : ''}" style="--c:${m.col};--on:${onC(m.col)}"><div class="an-h"><button class="back" id="abk">${ic('back')} ${over ? 'Fermer' : 'Retour'}</button><button class="an-son" id="av" aria-pressed="${s.voix}">${ic(s.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
- <h2 class="an-t">${esc(a.t)}</h2>
- <div class="an-s"><canvas id="ac"></canvas><button class="an-big" id="ab" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="an-p">${a.et.map((_, i) => `<button data-e="${i}" aria-label="Étape ${i + 1}"><i></i></button>`).join('')}</div>
- <p class="an-x" id="ax" aria-live="polite"></p><div class="an-r" id="ar" hidden></div>
- <div class="an-c"><button id="a1" aria-label="Étape précédente">${ic('back')}</button><button id="a2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="a3" aria-label="Étape suivante">${ic('back')}</button></div>
- ${over ? '' : `<div class="an-f"><button class="btn y" id="asv">Suite : ${esc(sv.t)}</button><button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M'entraîner</button></div>`}${anLiens(id)}</div>`;
+  host.innerHTML = lecCadre({
+    c: 'an' + (over ? ' an-o' : ''),
+    st: `--c:${m.col};--on:${onC(m.col)}`,
+    t: a.t,
+    x: 'abk',
+    v: 'av',
+    voix: s.voix,
+    p: `<div class="an-p">${a.et.map((_, i) => `<button data-e="${i}" aria-label="Étape ${i + 1}"><i></i></button>`).join('')}</div>`,
+    i: '<div class="an-s"><canvas id="ac"></canvas></div>',
+    tx: '<p class="an-x" id="ax" aria-live="polite"></p><div class="an-r" id="ar" hidden></div><div id="af" hidden></div>',
+    b: ['a1', 'a3', 'a2']
+  });
   const cv = $('#ac'),
     x = cv.getContext('2d'),
     K = aKit(x),
@@ -656,6 +661,7 @@ function animJoue(host, id, back, over) {
     te = 0, // temps passé dans l'étape
     dur = 5,
     joue = true,
+    auto = lecAuto(),
     attend = false, // la voix décide de la fin de l'étape
     fini = false,
     r = 1,
@@ -670,11 +676,12 @@ function animJoue(host, id, back, over) {
   const ro = new ResizeObserver(size);
   ro.observe(cv.parentElement);
   size();
-  const icone = () => {
-    $('#a2').innerHTML = ic(joue ? 'pause2' : 'lire');
-    $('#a2').setAttribute('aria-label', joue ? 'Pause' : 'Lire');
-    $('#ab').hidden = joue || fini === 2;
-  };
+  const icone = () =>
+    lecBoutons($, ['a1', 'a3', 'a2'], {
+      auto,
+      debut: !k,
+      mot: fini === 2 ? lecSortie(over, 'Animation suivante') : k + 1 === N ? 'Terminer' : 'Suite'
+    });
   const etape = (i, dit = true) => {
     k = i;
     te = 0;
@@ -706,11 +713,30 @@ function animJoue(host, id, back, over) {
     attend = false;
     audioStop();
     if (dit && s.voix && joue && audioDit(anTxt(e.x), () => (attend = false))) attend = true;
+    $('#ax').hidden = $('.an-s').hidden = false;
+    $('#af').hidden = true;
+    $('.lec-t').scrollTop = 0;
+    icone();
   };
   const suite = () => {
     if (k + 1 < N) return etape(k + 1);
     fini = 2;
+    joue = false;
+    audioStop();
     marque();
+    // la fin : ce qui va avec, et rien d'autre à l'écran
+    $('.an-s').hidden = $('#ax').hidden = $('#ar').hidden = true;
+    const f = $('#af');
+    f.hidden = false;
+    f.innerHTML = `<div class="lec-f"><p class="lec-ok">✓ Vu</p><h2>${esc(a.t)}</h2><p>${typo(esc(anTxt(a.et[a.et.length - 1].x)))}</p>${over || paOn() ? '' : `<p>Ensuite : <b>${esc(sv.t)}</b></p>`}<button class="btn" id="are">Revoir</button>${over || paOn() ? '' : `<button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M’entraîner</button>`}${paOn() && !over ? '' : anLiens(id)}</div>`;
+    $('#are').onclick = () => ((joue = true), etape(0));
+    if ($('#acr')) {
+      $('#acr').onclick = () => (audioStop(), go(() => modView(a.m, 'cours', a.h || null)));
+      $('#aex').onclick = () => (audioStop(), go(() => modView(a.m, 'jeux')));
+    }
+    liens();
+    icone();
+    fxSound('ok');
   };
   // vue dès que la dernière étape est à l'écran : inutile d'attendre la dernière seconde
   let note = false;
@@ -726,38 +752,36 @@ function animJoue(host, id, back, over) {
     }
   };
   $('#abk').onclick = () => (audioStop(), over ? back() : go(back));
-  $('#a1').onclick = () => etape(te > 2 || !k ? k : k - 1);
-  $('#a3').onclick = () => (k + 1 < N ? etape(k + 1) : etape(0));
-  const bascule = () => {
-    if (fini === 2) return ((joue = true), icone(), etape(0));
-    joue = !joue;
-    if (!joue) audioStop();
-    else etape(k);
+  $('#a1').onclick = () => ((joue = true), etape(fini === 2 ? N - 1 : Math.max(0, k - 1)));
+  $('#a3').onclick = () => {
+    if (fini !== 2) return suite();
+    if (over) return back();
+    if (paOn()) return paSortie();
+    audioStop();
+    go(() => animView(sv.id, back));
+  };
+  $('#a2').onclick = () => {
+    auto = lecAuto(!auto);
     icone();
   };
-  $('#a2').onclick = $('#ab').onclick = cv.onclick = bascule;
-  $$('.an-p button').forEach(b => (b.onclick = () => ((joue = true), icone(), etape(+b.dataset.e))));
+  $$('.an-p button').forEach(b => (b.onclick = () => ((joue = true), etape(+b.dataset.e))));
   $('#av').onclick = () => {
     s.voix = !s.voix;
     save();
-    $('#av').innerHTML = ic(s.voix ? 'son' : 'muet') + '<span>Voix</span>';
+    $('#av').innerHTML = ic(s.voix ? 'son' : 'muet');
     $('#av').setAttribute('aria-pressed', s.voix);
-    etape(k);
+    if (fini !== 2) etape(k);
   };
-  $$('[data-ali]').forEach(
-    b =>
-      (b.onclick = () => {
-        audioStop();
-        if (over) return (animJoue(host, b.dataset.ali, back, true), host.scrollTo(0, 0));
-        go(() => animView(b.dataset.ali, back));
-      })
-  );
+  const liens = () =>
+    $$('[data-ali]').forEach(
+      b =>
+        (b.onclick = () => {
+          audioStop();
+          if (over) return animJoue(host, b.dataset.ali, back, true);
+          go(() => animView(b.dataset.ali, back));
+        })
+    );
   if (over) $('#abk').focus({ preventScroll: true });
-  else {
-    $('#acr').onclick = () => (audioStop(), go(() => modView(a.m, 'cours', a.h || null)));
-    $('#aex').onclick = () => (audioStop(), go(() => modView(a.m, 'jeux')));
-    $('#asv').onclick = () => (audioStop(), go(() => animView(sv.id, back)));
-  }
   const loop = now => {
     if (!cv.isConnected) {
       ro.disconnect();
@@ -777,13 +801,12 @@ function animJoue(host, id, back, over) {
       const b = $$('.an-p button')[k];
       if (b) b.firstChild.style.width = Math.min(100, (te / dur) * 100) + '%';
       if (k === N - 1 && te > 2) marque();
-      if (te > dur && !attend && !fini && !(a.et[k].r && k + 1 === N && te < dur + 60)) suite();
+      if (auto && te > dur && !attend && !fini && !(a.et[k].r && k + 1 === N && te < dur + 60)) suite();
     }
     x.setTransform(r, 0, 0, r, 0, 0);
     anFond(x);
     a.d(K, p, k);
   };
-  icone();
   etape(0);
   requestAnimationFrame(loop);
 }

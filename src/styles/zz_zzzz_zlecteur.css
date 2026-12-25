@@ -1,0 +1,212 @@
+/* Le lecteur : animations et films, sur un seul écran */
+.lec {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 0 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.lec::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+}
+.lec-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 5px;
+}
+.lec-h h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.lec-r {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper2);
+  color: var(--ink);
+}
+.lec-r svg {
+  width: 23px;
+  height: 23px;
+}
+.lec-r[aria-pressed='true'] {
+  background: light-dark(#14204a, #ffcf1a);
+  color: light-dark(#fff, #14204a);
+}
+.lec-r:disabled {
+  opacity: 0.3;
+}
+.lec .an-p,
+.lec .flm-p {
+  flex: none;
+  margin: 0;
+  padding: 0 14px;
+}
+.lec-c {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lec .an-s,
+.lec .flm-s {
+  flex: none;
+  margin: 0 14px;
+  border-radius: 20px;
+}
+.lec .an-s {
+  align-self: center;
+  width: min(calc(100% - 28px), 46dvh * 360 / 280);
+  max-height: none;
+}
+.lec .flm-s {
+  align-self: center;
+  aspect-ratio: 360 / 400;
+  width: auto;
+  height: min(49dvh, 100dvh - 356px, (100vw - 28px) * 400 / 360);
+  max-height: none;
+  transition: height 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.lec [hidden] {
+  display: none !important;
+}
+.lec-t {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 11px 18px 6px;
+}
+.lec .an-x {
+  min-height: 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.42;
+}
+.lec .flm-ch {
+  margin: 0 0 5px;
+}
+.lec .flm-ch b {
+  font-size: 15px;
+  color: light-dark(#2457c5, #8fb0ff);
+}
+.lec .flm-ch b:empty {
+  display: none;
+}
+.lec .an-x small {
+  font-size: 14.5px;
+}
+.lec .an-r {
+  margin: 12px 0 0;
+}
+.lec-b {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.lec-b .btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  margin: 0;
+  font-size: 19px;
+}
+.lec-b .lec-r {
+  width: 52px;
+  height: 52px;
+}
+.lec-b .btn + .lec-r {
+  width: 66px;
+  border-radius: 26px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.lec .flm-q {
+  font-size: 20px;
+}
+.lec .flm-r button {
+  min-height: 52px;
+  font-size: 17px;
+}
+.lec-q .flm-s {
+  height: 27dvh;
+}
+.lec-fin .flm-s {
+  display: none;
+}
+.lec-f h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.lec-f > p {
+  margin: 0 0 16px;
+}
+.lec-f > .btn {
+  width: 100%;
+  margin: 0 0 9px;
+}
+.lec-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 16px;
+  background: #1d8449;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.lec-ok svg {
+  width: 19px;
+  height: 19px;
+}
+.lec-f dl {
+  margin: 0 0 18px;
+}
+.lec-f dt {
+  margin-top: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.lec-f dd {
+  margin: 1px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.an-ov .lec {
+  z-index: 1;
+}
+@media (max-height: 620px) {
+  .lec .an-x {
+    font-size: 18px;
+  }
+  .lec .flm-s {
+    height: 40dvh;
+  }
+}
