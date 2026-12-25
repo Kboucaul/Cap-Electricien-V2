@@ -22,6 +22,11 @@ const fs = require('fs'),
               : 'cours';
         if (!V.has(t) || v === 'cours') V.set(t, v);
       });
+    // les tutos des appareils : consigne, ce qu'on voit, question, explication
+    AP.forEach(a => {
+      V.set(anTxt(a.ret), 'cours');
+      a.et.forEach(e => [e.x, e.s, e.ok, e.q, e.e].forEach(t => t && V.set(anTxt(t), 'cours')));
+    });
     // l'histoire de « Ma boîte » : chaque personnage a sa voix, le joueur (« moi ») n'en a pas
     const dit = (q, t) => {
       const k = anTxt(t);

@@ -1,0 +1,305 @@
+/* Labo d'expertise */
+.xe-l {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+.xe-l button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-l .xe-m {
+  pointer-events: none;
+}
+.xe-l b {
+  display: block;
+  margin-top: 7px;
+  font-size: 16.5px;
+  line-height: 1.18;
+}
+.xe-l small {
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.xe-l em {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: #14204a;
+  color: #fff;
+  font:
+    800 14px Nunito,
+    sans-serif;
+}
+.xe-l em.ok {
+  background: #1f7a43;
+}
+.xe-m {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+.xe-m [data-i] {
+  cursor: pointer;
+}
+.xe-m text {
+  font-family: Nunito, system-ui, sans-serif;
+  pointer-events: none;
+}
+.xe-n {
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+.xe-d {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: d;
+}
+.xe-d li {
+  position: relative;
+  padding: 10px 0 10px 50px;
+  counter-increment: d;
+  border-bottom: 1px solid var(--line);
+}
+.xe-d li::before {
+  content: counter(d);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #7a3e0a;
+  color: #fff;
+  font:
+    800 18px/36px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.xe-d b {
+  display: block;
+  font-size: 17px;
+}
+.xe-d span {
+  color: var(--ink2);
+}
+.xe-cl {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: end;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+.xe-cl svg {
+  width: 104px;
+  height: auto;
+}
+.xe-cl p {
+  align-self: center;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--paper2);
+  font-size: 17px;
+  line-height: 1.38;
+}
+.xe-cl p b,
+.xe-cl p small {
+  display: block;
+}
+.xe-cl p small {
+  margin-top: 5px;
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-cl .gros {
+  font-size: 20px;
+  font-weight: 800;
+}
+.xe-p button,
+.xe-t button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-p i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.xe-p b,
+.xe-t b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.2;
+}
+.xe-p small,
+.xe-t small {
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-t i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--line);
+  font:
+    800 18px/34px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.xe-t .on i {
+  background: #1f9d55;
+  color: #fff;
+}
+.xe-ou {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.xe-ou + .an-t {
+  margin-top: 0;
+}
+.xe-o {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.xe-o button {
+  min-height: 78px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-o button:disabled {
+  opacity: 0.4;
+}
+.xe-o b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.15;
+}
+.xe-o small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 1.22;
+}
+.xe-i {
+  max-width: min(420px, 50vh);
+}
+.xe-r {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.xe-r small {
+  display: block;
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-v {
+  display: grid;
+  gap: 8px;
+}
+.xe-v button {
+  min-height: 62px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--g);
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.xe-v b {
+  display: block;
+  font-size: 19px;
+}
+.xe-v small {
+  font-size: 14.5px;
+}
+.xe .fb {
+  margin: 0 0 12px;
+}
+.xe-f {
+  margin: 8px 0 18px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: #8f2f1f;
+  color: #fff;
+  text-align: center;
+}
+.xe-f.ok {
+  background: #14703d;
+}
+.xe-f b {
+  display: block;
+  font-size: 66px;
+  line-height: 1;
+}
+.xe-f b span {
+  font-size: 26px;
+}
+.xe-f p {
+  margin: 10px 0 0;
+  font-size: 17px;
+}
+.xe-b {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+.xe-b i {
+  display: block;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+.xe-b u {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #ffcf1a;
+}
+.xe-q p {
+  margin: 4px 0 0;
+}

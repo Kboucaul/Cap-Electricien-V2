@@ -1,0 +1,144 @@
+/* Les appareils, un par un */
+.ap-l {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+.ap-l button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.ap-l svg:not(.ic) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 400;
+  margin-bottom: 7px;
+  border-radius: 16px;
+}
+.ap-l b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.18;
+}
+.ap-l small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.ap-s {
+  overflow: hidden;
+  max-width: 420px;
+  margin: 0 auto 12px;
+  border-radius: 22px;
+}
+.ap-s svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+.ap-s text {
+  font-family: Nunito, system-ui, sans-serif;
+}
+.apj .ap-s {
+  max-width: min(420px, 46vh);
+}
+.ap-ici {
+  fill: #ffcf1a22;
+  stroke: #ffcf1a;
+  stroke-width: 5;
+  animation: ap-ici 1.1s infinite alternate ease-in-out;
+}
+@keyframes ap-ici {
+  from {
+    stroke-opacity: 0.35;
+    fill-opacity: 0.2;
+  }
+}
+.ap-p {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+.ap-p i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line2);
+}
+.ap-p i.on {
+  background: #ffcf1a;
+}
+.ap-p i.ok {
+  background: #1f9d55;
+}
+.ap-x {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.38;
+}
+.ap-x b,
+.ap-ok b {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.ap-m {
+  margin: 0 0 8px;
+  color: var(--ink2);
+  font-size: 15px;
+}
+.ap-ok {
+  margin: 10px 0 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: var(--paper2);
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+.ap-no {
+  margin: 8px 0;
+  color: #c62828;
+  font-weight: 800;
+}
+:root[data-theme='dark'] .ap-no {
+  color: #ff9a86;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ap-no {
+    color: #ff9a86;
+  }
+}
+.ap-q {
+  font-size: 18px;
+  line-height: 1.42;
+}
+.ap-off {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-ici {
+    animation: none;
+  }
+}
+#ae .btn,
+.apj .flm-b .btn {
+  width: 100%;
+  margin-top: 0;
+}
+#ae .fb {
+  margin: 12px 0;
+}
+#ae .fb p {
+  margin: 0;
+}

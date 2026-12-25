@@ -13539,6 +13539,457 @@ button.fun,
   margin: 0;
 }
 
+/* Les appareils, un par un */
+.ap-l {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+.ap-l button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.ap-l svg:not(.ic) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 400;
+  margin-bottom: 7px;
+  border-radius: 16px;
+}
+.ap-l b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.18;
+}
+.ap-l small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.ap-s {
+  overflow: hidden;
+  max-width: 420px;
+  margin: 0 auto 12px;
+  border-radius: 22px;
+}
+.ap-s svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+.ap-s text {
+  font-family: Nunito, system-ui, sans-serif;
+}
+.apj .ap-s {
+  max-width: min(420px, 46vh);
+}
+.ap-ici {
+  fill: #ffcf1a22;
+  stroke: #ffcf1a;
+  stroke-width: 5;
+  animation: ap-ici 1.1s infinite alternate ease-in-out;
+}
+@keyframes ap-ici {
+  from {
+    stroke-opacity: 0.35;
+    fill-opacity: 0.2;
+  }
+}
+.ap-p {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+.ap-p i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line2);
+}
+.ap-p i.on {
+  background: #ffcf1a;
+}
+.ap-p i.ok {
+  background: #1f9d55;
+}
+.ap-x {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.38;
+}
+.ap-x b,
+.ap-ok b {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #ffcf1a;
+  color: #14204a;
+}
+.ap-m {
+  margin: 0 0 8px;
+  color: var(--ink2);
+  font-size: 15px;
+}
+.ap-ok {
+  margin: 10px 0 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: var(--paper2);
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+.ap-no {
+  margin: 8px 0;
+  color: #c62828;
+  font-weight: 800;
+}
+:root[data-theme='dark'] .ap-no {
+  color: #ff9a86;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ap-no {
+    color: #ff9a86;
+  }
+}
+.ap-q {
+  font-size: 18px;
+  line-height: 1.42;
+}
+.ap-off {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-ici {
+    animation: none;
+  }
+}
+#ae .btn,
+.apj .flm-b .btn {
+  width: 100%;
+  margin-top: 0;
+}
+#ae .fb {
+  margin: 12px 0;
+}
+#ae .fb p {
+  margin: 0;
+}
+
+/* Labo d'expertise */
+.xe-l {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+.xe-l button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-l .xe-m {
+  pointer-events: none;
+}
+.xe-l b {
+  display: block;
+  margin-top: 7px;
+  font-size: 16.5px;
+  line-height: 1.18;
+}
+.xe-l small {
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.xe-l em {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: #14204a;
+  color: #fff;
+  font:
+    800 14px Nunito,
+    sans-serif;
+}
+.xe-l em.ok {
+  background: #1f7a43;
+}
+.xe-m {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+.xe-m [data-i] {
+  cursor: pointer;
+}
+.xe-m text {
+  font-family: Nunito, system-ui, sans-serif;
+  pointer-events: none;
+}
+.xe-n {
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+.xe-d {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: d;
+}
+.xe-d li {
+  position: relative;
+  padding: 10px 0 10px 50px;
+  counter-increment: d;
+  border-bottom: 1px solid var(--line);
+}
+.xe-d li::before {
+  content: counter(d);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #7a3e0a;
+  color: #fff;
+  font:
+    800 18px/36px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.xe-d b {
+  display: block;
+  font-size: 17px;
+}
+.xe-d span {
+  color: var(--ink2);
+}
+.xe-cl {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: end;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+.xe-cl svg {
+  width: 104px;
+  height: auto;
+}
+.xe-cl p {
+  align-self: center;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--paper2);
+  font-size: 17px;
+  line-height: 1.38;
+}
+.xe-cl p b,
+.xe-cl p small {
+  display: block;
+}
+.xe-cl p small {
+  margin-top: 5px;
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-cl .gros {
+  font-size: 20px;
+  font-weight: 800;
+}
+.xe-p button,
+.xe-t button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-p i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.xe-p b,
+.xe-t b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.2;
+}
+.xe-p small,
+.xe-t small {
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-t i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--line);
+  font:
+    800 18px/34px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.xe-t .on i {
+  background: #1f9d55;
+  color: #fff;
+}
+.xe-ou {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.xe-ou + .an-t {
+  margin-top: 0;
+}
+.xe-o {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.xe-o button {
+  min-height: 78px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.xe-o button:disabled {
+  opacity: 0.4;
+}
+.xe-o b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.15;
+}
+.xe-o small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 1.22;
+}
+.xe-i {
+  max-width: min(420px, 50vh);
+}
+.xe-r {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.xe-r small {
+  display: block;
+  color: var(--ink2);
+  font-size: 14.5px;
+}
+.xe-v {
+  display: grid;
+  gap: 8px;
+}
+.xe-v button {
+  min-height: 62px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--g);
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.xe-v b {
+  display: block;
+  font-size: 19px;
+}
+.xe-v small {
+  font-size: 14.5px;
+}
+.xe .fb {
+  margin: 0 0 12px;
+}
+.xe-f {
+  margin: 8px 0 18px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: #8f2f1f;
+  color: #fff;
+  text-align: center;
+}
+.xe-f.ok {
+  background: #14703d;
+}
+.xe-f b {
+  display: block;
+  font-size: 66px;
+  line-height: 1;
+}
+.xe-f b span {
+  font-size: 26px;
+}
+.xe-f p {
+  margin: 10px 0 0;
+  font-size: 17px;
+}
+.xe-b {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+.xe-b i {
+  display: block;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+.xe-b u {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #ffcf1a;
+}
+.xe-q p {
+  margin: 4px 0 0;
+}
+
 .rn-modes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -46431,7 +46882,7 @@ const TABS = [
 const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
 const TAB_TXT = {
   cours: 'Apprendre : les 25 chapitres, les notions en animation, les fiches mémo',
-  prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
+  prat: 'Faire : câbler, mesurer, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
   relax: 'Jouer et souffler : Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
@@ -46573,6 +47024,40 @@ const TOOLS = {
     k: 'norme logement cuisine',
     run: () => go(normeHome)
   },
+  't-app': {
+    t: 'prat',
+    g: 'Mesurer',
+    i: 'meter',
+    n: 'Les appareils, un par un',
+    d: () => {
+      const n = AP.filter(a => (S.app || {})[a.id]).length;
+      return `${AP.length} tutos où tu fais les gestes : VAT, pince, contrôleur, caméra thermique…${n ? ` · ${n} faits` : ''}`;
+    },
+    k: 'tuto apprendre utiliser appareil VAT multimètre pince contrôleur isolement terre piquet différentiel boucle thermique testeur RJ45 luxmètre détecteur dynamométrique',
+    run: () => go(() => apHome(home))
+  },
+  't-mm': {
+    t: 'prat',
+    g: 'Mesurer',
+    i: 'meter',
+    n: 'Labo multimètre',
+    d: () => `${MM_M.length} missions avec un appareil qui réagit comme un vrai`,
+    k: 'multimètre voltmètre ohmmètre ampèremètre continuité mesure pointe fusible',
+    run: () => go(() => mmHome(home))
+  },
+  't-exp': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'search',
+    n: 'Labo d’expertise',
+    d: () => {
+      const n = Object.keys((S.exp || {}).best || {}).length;
+      return `une installation à juger de la cave au grenier, puis le rapport au client${n ? ` · ${n} dossiers` : ''}`;
+    },
+    c: 'exp-t',
+    k: 'expertise diagnostic contrôle installation sécurité rapport client métier anomalie danger valise appareils consuel vente location',
+    run: () => go(() => xeHome(home))
+  },
   't-film': {
     t: 'prat',
     g: 'Dépanner',
@@ -46597,15 +47082,6 @@ const TOOLS = {
     },
     k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
     run: () => go(() => ecoleHome(home))
-  },
-  't-mm': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'meter',
-    n: 'Labo multimètre',
-    d: () => `${MM_M.length} missions avec un appareil qui réagit comme un vrai`,
-    k: 'multimètre voltmètre ohmmètre ampèremètre continuité mesure pointe fusible',
-    run: () => go(() => mmHome(home))
   },
   't-sos': {
     t: 'prat',
@@ -46982,7 +47458,7 @@ const PRAT = {
   bases: ['t-bac', 't-calc'],
   puissance: ['t-calc', 't-devis'],
   alternatif: ['t-lab', 't-calc'],
-  mesures: ['t-mm', 't-lab'],
+  mesures: ['t-app', 't-mm'],
   reseau: ['t-lab', 't-tab'],
   securite: ['t-cons', 't-lab'],
   protections: ['t-lab', 't-tab'],
@@ -46996,7 +47472,7 @@ const PRAT = {
   industriel: ['t-lab', 't-sim'],
   comm: ['t-rj', 't-gest'],
   gtb: ['t-wire', 't-diag'],
-  maintenance: ['t-lab', 't-pass'],
+  maintenance: ['t-app', 't-lab'],
   depannage: ['t-ecole', 't-sos', 't-diag'],
   energie: ['t-calc', 't-diag'],
   pv: ['t-calc', 't-xp'],
@@ -77554,6 +78030,1383 @@ function ecLecon(i, back) {
   cours();
 }
 
+// ─── src/40-ateliers/39k_appareils.js ───
+/**
+ * Les appareils, un par un : apprendre à s'en servir en faisant les gestes.
+ *
+ * AP : liste des appareils. et : étapes, dans l'ordre.
+ *   geste : { x consigne guidée, s consigne courte (seul), z zone à toucher, p état après, f état une fois posé, ok ce qu'on voit }
+ *   question : { q, o choix, b bonne réponse, e explication }
+ * Deux façons : guidé (l'endroit à toucher clignote), puis seul (il ne clignote qu'après deux erreurs).
+ * État enregistré : S.app = { [id]: 1 guidé, 2 seul avec des erreurs, 3 seul sans faute }.
+ */
+const AP = [
+  {
+    id: 'vat',
+    n: 'Le VAT',
+    s: 'Prouver qu’il n’y a plus de tension',
+    g: 'Avant de toucher',
+    quoi: 'Le vérificateur d’absence de tension, le seul appareil admis pour dire qu’un circuit est mort. On le tient avec des gants isolants, et un écran sur le visage.',
+    ret: 'Tester, vérifier entre tous les conducteurs, retester. Un VAT muet ne prouve rien si on ne l’a pas vu répondre juste avant et juste après.',
+    an: ['vat', 'consigne'],
+    fi: ['f_bleucoupe'],
+    s0: { x1: 160, y1: 202, a1: -6, x2: 202, y2: 202, a2: 6, v: 0, on: 0 },
+    fin: { x1: 206, y1: 82, a1: 14, x2: 252, y2: 82, a2: 4 },
+    z: { prise: [22, 32, 122, 120], bornes: [168, 40, 172, 100] },
+    et: [
+      {
+        x: 'D’abord, une question bête : *est-ce qu’il marche* ? Pose-le sur une prise que tu sais vivante.',
+        s: 'Commence par le bon endroit.',
+        z: 'prise',
+        p: { x1: 96.6, y1: 92, a1: -20, x2: 67.4, y2: 92, a2: -8, v: 230 },
+        f: { on: 1 },
+        ok: 'Les témoins montent jusqu’à 230 volts. *Il marche*.'
+      },
+      {
+        x: 'Maintenant, le circuit coupé : entre la *phase* et le *neutre*.',
+        s: 'Vérifie le circuit coupé.',
+        z: 'bornes',
+        p: { x1: 206, y1: 82, a1: 14, x2: 252, y2: 82, a2: 4, on: 0, v: 0 },
+        ok: 'Rien ne s’allume. Mais une seule mesure ne suffit pas.'
+      },
+      {
+        x: 'Entre la *phase* et la *terre*.',
+        s: 'Continue.',
+        z: 'bornes',
+        p: { x2: 298, a2: -4 },
+        ok: 'Rien non plus. Encore une.'
+      },
+      {
+        x: 'Et entre le *neutre* et la *terre* : un neutre mal repéré peut être vivant.',
+        s: 'Il en manque une.',
+        z: 'bornes',
+        p: { x1: 252, a1: 8 },
+        ok: 'Trois mesures, trois fois rien.'
+      },
+      {
+        x: 'Dernier geste, celui qu’on oublie : *retourne sur la prise vivante*.',
+        s: 'Et pour finir ?',
+        z: 'prise',
+        p: { x1: 96.6, y1: 92, a1: -20, x2: 67.4, y2: 92, a2: -8, v: 230 },
+        f: { on: 1 },
+        ok: 'Il répond encore. Il n’est donc pas tombé en panne entre-temps : *le circuit est bien mort*.'
+      },
+      {
+        q: 'Au dernier test, sur la prise vivante, il reste muet. Que conclus-tu ?',
+        o: [
+          'Le circuit est mort, c’est ce que je voulais',
+          'Je n’ai rien prouvé : je recommence avec un autre VAT',
+          'La prise vivante est en panne'
+        ],
+        b: 1,
+        e: 'Un VAT en panne ne s’allume jamais, même sur 230 volts. Tout est à refaire.'
+      }
+    ]
+  },
+  {
+    id: 'multi',
+    n: 'Le multimètre',
+    s: 'Tension d’abord, résistance ensuite',
+    g: 'Tous les jours',
+    quoi: 'Il mesure une tension sous tension, et une résistance hors tension. Il ne remplace pas un VAT : il ne prouve pas l’absence de tension.',
+    ret: 'Regarder les cordons, puis le bouton, puis seulement toucher. En ohmmètre, toujours hors tension et composant débranché.',
+    an: ['mesurer', 'continuite', 'ohm'],
+    fi: ['f_faux230', 'f_resistance'],
+    to: ['t-mm'],
+    s0: { x1: 292, y1: 168, a1: 6, x2: 60, y2: 168, a2: -6, jx: 232, sel: -70, t: '', u: '', dj: 'on' },
+    fin: { c1: 1, c2: 1, x1: 197, y1: 88, a1: -10, x2: 163, y2: 88, a2: 10, sel: -24, t: '231', u: 'V~' },
+    z: {
+      com: [158, 368, 44, 50],
+      vo: [210, 368, 44, 50],
+      sel: [128, 276, 104, 78],
+      prise: [112, 26, 136, 120],
+      dj: [282, 34, 60, 104],
+      res: [90, 34, 180, 100]
+    },
+    et: [
+      {
+        x: 'Les cordons d’abord. Le *noir* va toujours sur *COM*.',
+        s: 'Branche les cordons.',
+        z: 'com',
+        p: { c2: 1 },
+        ok: 'Noir sur COM : c’est la référence.'
+      },
+      {
+        x: 'Le *rouge* sur *VΩ*. Jamais sur 10A pour une tension.',
+        s: 'L’autre cordon.',
+        z: 'vo',
+        p: { c1: 1 },
+        ok: 'Prêt pour les volts et les ohms.'
+      },
+      {
+        x: 'Tourne le bouton sur *V~*, la tension alternative du secteur.',
+        s: 'Choisis la fonction.',
+        z: 'sel',
+        p: { sel: -24 },
+        f: { t: '0,0', u: 'V~' },
+        ok: 'V avec une vague : alternatif. V avec un trait : continu, pour une pile ou un panneau solaire.'
+      },
+      {
+        x: 'Touche les deux trous de la prise.',
+        s: 'Mesure la prise.',
+        z: 'prise',
+        p: { x1: 197, y1: 88, a1: -10, x2: 163, y2: 88, a2: 10 },
+        f: { t: '231', u: 'V~' },
+        ok: '231 volts. Entre *207 et 253*, tout va bien.'
+      },
+      {
+        x: 'On veut maintenant des ohms. *Coupe le circuit*.',
+        s: 'Prochaine mesure : des ohms. Que fais-tu d’abord ?',
+        z: 'dj',
+        p: { dj: 'off', t: '0,0', x1: 292, y1: 168, a1: 6, x2: 60, y2: 168, a2: -6 },
+        ok: 'Coupé. Sous tension, un ohmmètre donne n’importe quoi, et il peut griller.'
+      },
+      {
+        x: 'La résistance du chauffe-eau est débranchée, seule. Tourne sur *Ω*.',
+        s: 'Change de fonction.',
+        z: 'sel',
+        a: { res: 1, dj: '' },
+        p: { sel: 70 },
+        f: { t: 'OL', u: 'Ω' },
+        ok: 'OL veut dire « circuit ouvert » : les pointes ne touchent rien.'
+      },
+      {
+        x: 'Une pointe à chaque bout.',
+        s: 'Mesure-la.',
+        z: 'res',
+        p: { x1: 248, y1: 82, a1: -8, x2: 112, y2: 82, a2: 8 },
+        f: { t: '22,0', u: 'Ω' },
+        ok: '2 400 watts sous 230 volts, ça fait 22 ohms. *Elle est bonne*.'
+      },
+      {
+        q: 'Le cordon rouge est resté sur 10A, et tu mesures une prise. Que se passe-t-il ?',
+        o: [
+          'Il affiche zéro, sans danger',
+          'Un court-circuit, à travers l’appareil',
+          'Il mesure la tension quand même'
+        ],
+        b: 1,
+        e: 'Sur 10A, l’appareil est presque un simple fil. Entre phase et neutre, c’est un court-circuit : au mieux son fusible saute.'
+      }
+    ]
+  },
+  {
+    id: 'pince',
+    n: 'La pince ampèremétrique',
+    s: 'Lire un courant sans rien couper',
+    g: 'Tous les jours',
+    quoi: 'Elle lit le champ magnétique autour d’un fil. Rien à débrancher, rien à dénuder.',
+    ret: 'Un seul conducteur dans la mâchoire. Autour du câble entier, l’aller et le retour s’annulent : zéro.',
+    an: ['ampere', 'noeud'],
+    fi: ['f_surcharge', 'f_onduleur'],
+    s0: { x: 180, y: 128, g: 0, sel: -50, t: '', u: '' },
+    fin: { x: 110, y: 46, sel: 50, t: '8,7', u: 'A' },
+    z: { sel: [140, 288, 80, 70], phase: [0, 34, 176, 44], cable: [232, 84, 128, 52] },
+    et: [
+      {
+        x: 'Tourne le bouton sur *A~*.',
+        s: 'Prépare la pince.',
+        z: 'sel',
+        p: { sel: 50 },
+        f: { t: '0,0', u: 'A' },
+        ok: 'Elle affiche zéro à vide. Sinon, on remet à zéro avant de mesurer.'
+      },
+      {
+        x: 'Ouvre la mâchoire autour du *fil de phase, tout seul*.',
+        s: 'Mesure le courant du radiateur.',
+        z: 'phase',
+        o: 1,
+        p: { x: 110, y: 46 },
+        f: { t: '8,7' },
+        ok: '8,7 ampères sous 230 volts : un radiateur de *2 000 watts*.'
+      },
+      {
+        x: 'Par curiosité : autour du *câble entier* ?',
+        s: 'Et autour du câble entier ?',
+        z: 'cable',
+        o: 1,
+        p: { x: 300, y: 100 },
+        f: { t: '0,0' },
+        ok: 'Zéro ! Le courant part par la phase et revient par le neutre : *les deux champs s’annulent*.'
+      },
+      {
+        q: 'Tu cherches un courant tout petit, à peine visible. Quelle astuce ?',
+        o: [
+          'Faire 10 tours de fil dans la pince, et diviser par 10',
+          'Serrer la mâchoire plus fort',
+          'Pincer la phase et le neutre ensemble'
+        ],
+        b: 0,
+        e: 'Chaque passage dans la mâchoire compte une fois. Dix tours : dix fois plus à lire.'
+      },
+      {
+        q: 'La pince lit 24 ampères sur un circuit de prises en 2,5 mm², protégé par un 20 A. Que dis-tu au client ?',
+        o: [
+          'Tout va bien, rien n’a sauté',
+          'C’est une surcharge : il y a trop d’appareils sur ce circuit',
+          'Il faut un disjoncteur de 32 A'
+        ],
+        b: 1,
+        e: 'Un 20 A peut tenir 24 A un bon moment avant de couper. Le fil chauffe : on répartit les appareils, on ne grossit pas le disjoncteur.'
+      }
+    ]
+  },
+  {
+    id: 'fuite',
+    n: 'La pince de fuite',
+    s: 'Trouver ce qui s’échappe, en milliampères',
+    g: 'Contrôler une installation',
+    dessin: 'pince',
+    quoi: 'Une pince bien plus sensible. Elle sert quand un différentiel saute sans raison visible.',
+    ret: 'Phase et neutre ensemble dans la pince, sans la terre : ce qui reste, c’est la fuite.',
+    an: ['noeud', 'differentiel', 'fuite'],
+    fi: ['f_cumul', 'f_rongeurs'],
+    s0: { x: 180, y: 118, g: 0, sel: -50, t: '', u: '', fu: 1 },
+    fin: { x: 130, y: 56, sel: 50, t: '4,2', u: 'mA', fu: 1 },
+    z: { sel: [140, 278, 80, 70], ln: [0, 36, 360, 62] },
+    et: [
+      {
+        x: 'Elle compte en *milliampères*. Tourne le bouton.',
+        s: 'Mets-la en route.',
+        z: 'sel',
+        p: { sel: 50 },
+        f: { t: '0,0', u: 'mA' },
+        ok: 'Mille fois plus fin qu’une pince ordinaire.'
+      },
+      {
+        x: 'Prends la *phase et le neutre ensemble*.',
+        s: 'Mesure la fuite du circuit.',
+        z: 'ln',
+        o: 1,
+        p: { x: 130, y: 56 },
+        f: { t: '4,2' },
+        ok: 'L’aller et le retour s’annulent, sauf *4,2 milliampères* : ceux-là sont partis par la terre.'
+      },
+      {
+        q: 'Faut-il aussi mettre le fil de terre dans la pince ?',
+        o: [
+          'Oui, il faut tout mesurer',
+          'Non : la fuite revient justement par lui, et tu lirais zéro',
+          'Seulement s’il est vert et jaune'
+        ],
+        b: 1,
+        e: 'Avec la terre dans la mâchoire, le courant de fuite est compté à l’aller et au retour : il disparaît de l’écran.'
+      },
+      {
+        q: 'Derrière un 30 mA, les petites fuites normales font déjà 22 mA. Que dis-tu ?',
+        o: [
+          'Il va sauter sans vraie panne : il faut répartir les circuits',
+          'C’est parfait, on est sous 30',
+          'Il faut un 300 mA à la place'
+        ],
+        b: 0,
+        e: 'Un 30 mA a le droit de couper dès 15 mA. Trop d’appareils derrière lui, et il tombe pour rien. On partage sur deux différentiels.'
+      }
+    ]
+  },
+  {
+    id: 'conti',
+    n: 'Contrôleur : la continuité',
+    s: 'La terre arrive-t-elle vraiment ?',
+    g: 'Contrôler une installation',
+    quoi: 'Le contrôleur d’installation envoie 200 milliampères dans le fil de terre et mesure sa résistance. Hors tension.',
+    ret: 'On retire les cordons du calcul, puis on mesure de la broche à la barrette. Deux ohms au plus.',
+    an: ['continuite', 'essais', 'terre'],
+    fi: ['f_picote', 'c_tissu'],
+    s0: { x1: 150, y1: 156, a1: -4, x2: 206, y2: 156, a2: 4, sel: 0, t: '', u: '', on: 0 },
+    fin: { x1: 82, y1: 66, a1: -10, x2: 266, y2: 84, a2: 10, sel: -62, t: '0,42', u: 'Ω', p: 'terre' },
+    z: {
+      sel: [222, 252, 104, 92],
+      test: [220, 346, 106, 62],
+      prise: [22, 30, 122, 118],
+      barre: [212, 54, 136, 62]
+    },
+    et: [
+      {
+        x: 'Le circuit est coupé, et vérifié. Tourne sur *RΩ* : c’est la continuité.',
+        s: 'Circuit coupé et vérifié. Choisis la fonction.',
+        z: 'sel',
+        p: { sel: -62 },
+        f: { t: '- -', u: 'Ω' },
+        ok: 'L’appareil envoie 200 milliampères : assez pour révéler un mauvais contact, ce qu’un petit multimètre ne voit pas.'
+      },
+      {
+        x: 'Les cordons aussi ont une résistance. Appuie sur *TEST*, pointes l’une contre l’autre, pour la retirer.',
+        s: 'Et les cordons ?',
+        z: 'test',
+        p: { x1: 176, a1: -12, x2: 182, a2: 12, on: 1 },
+        f: { t: '0,00', p: 'cordons retirés', on: 0 },
+        ok: 'Zéro. Maintenant, tout ce qu’on lira viendra de l’installation.'
+      },
+      {
+        x: 'Une pointe sur la *broche de terre* de la prise.',
+        s: 'Mesure la terre de cette prise.',
+        z: 'prise',
+        p: { x1: 82, y1: 66, a1: -10, x2: 206, a2: 4 },
+        f: { t: '- -', p: '' },
+        ok: 'Un bout du chemin.'
+      },
+      {
+        x: 'L’autre sur la *barrette*, au tableau.',
+        s: 'L’autre bout ?',
+        z: 'barre',
+        p: { x2: 266, y2: 84, a2: 10 },
+        f: { t: '0,42', p: 'terre' },
+        ok: '*0,42 ohm*. Il faut 2 ohms au plus : c’est bon.'
+      },
+      {
+        q: 'Sur une autre prise, tu lis 180 Ω. Que penses-tu ?',
+        o: [
+          'C’est bon, il y a un chiffre',
+          'Le fil de terre est abîmé ou mal serré quelque part',
+          'La prise de terre dans le sol est mauvaise'
+        ],
+        b: 1,
+        e: 'On mesure seulement le fil, de la prise au tableau. 180 ohms : un contact est mauvais, à chercher boîte par boîte.'
+      }
+    ]
+  },
+  {
+    id: 'isol',
+    n: 'Contrôleur : l’isolement',
+    s: '500 volts pour trouver un fil blessé',
+    g: 'Contrôler une installation',
+    quoi: 'Il pousse 500 volts continus entre les conducteurs et la terre, circuit coupé. Une gaine percée ou de l’eau se voit tout de suite.',
+    ret: 'Couper, débrancher les appareils, réunir phase et neutre, tester vers la terre. Au moins 0,5 mégohm, et bien plus dans le neuf.',
+    an: ['isolement', 'essais'],
+    fi: ['c_gaine', 'f_perce', 'f_pluie'],
+    s0: {
+      dj: 1,
+      app: 1,
+      c: 0,
+      x1: 150,
+      y1: 170,
+      a1: -4,
+      x2: 210,
+      y2: 170,
+      a2: 4,
+      sel: -62,
+      t: '',
+      u: '',
+      on: 0
+    },
+    fin: {
+      dj: 0,
+      c: 1,
+      pont: 1,
+      x1: 134,
+      y1: 82,
+      a1: 10,
+      x2: 226,
+      y2: 82,
+      a2: -6,
+      sel: -20,
+      t: '>200',
+      u: 'MΩ',
+      p: '500 V'
+    },
+    z: {
+      dj: [10, 34, 64, 112],
+      tele: [280, 38, 76, 90],
+      sel: [222, 252, 104, 92],
+      ln: [112, 40, 88, 60],
+      bornes: [98, 42, 164, 80],
+      test: [220, 346, 106, 62]
+    },
+    et: [
+      {
+        x: '*Coupe* le circuit, et vérifie l’absence de tension.',
+        s: 'Par quoi commences-tu ?',
+        z: 'dj',
+        p: { dj: 0 },
+        ok: 'Coupé, condamné, vérifié.'
+      },
+      {
+        x: '*Débranche* la télé. 500 volts dans son électronique, et elle est morte.',
+        s: 'Quelque chose risque de souffrir…',
+        z: 'tele',
+        p: { app: 0 },
+        ok: 'Plus rien n’est branché : ni appareil, ni ampoule LED, ni variateur.'
+      },
+      {
+        x: 'Tourne sur *MΩ*.',
+        s: 'Choisis la fonction.',
+        z: 'sel',
+        p: { sel: -20 },
+        f: { t: '500', u: 'V', p: 'tension d’essai' },
+        ok: '500 volts continus, pour une installation en 230 volts.'
+      },
+      {
+        x: 'Réunis la *phase et le neutre*. On les testera ensemble, vers la terre.',
+        s: 'Prépare les conducteurs.',
+        z: 'ln',
+        p: { pont: 1 },
+        ok: 'Réunis : aucune tension ne peut apparaître entre les deux.'
+      },
+      {
+        x: 'Rouge sur phase et neutre, vert sur la *terre*.',
+        s: 'Pose les pointes.',
+        z: 'bornes',
+        p: { c: 1, x1: 134, y1: 82, a1: 10, x2: 226, y2: 82, a2: -6 },
+        ok: 'En place. Personne ne touche les fils pendant l’essai.'
+      },
+      {
+        x: 'Appuie sur *TEST*, et garde le doigt dessus.',
+        s: 'Lance l’essai.',
+        z: 'test',
+        p: { on: 1 },
+        f: { t: '>200', u: 'MΩ', p: '500 V', on: 0 },
+        ok: 'Plus de *200 mégohms*. Il en faut au moins 0,5 : ce câble est intact.'
+      },
+      {
+        q: 'Il affiche 0,02 MΩ. Que fais-tu ?',
+        o: [
+          'Je remets le courant pour voir',
+          'Je ne remets rien, et je sépare le circuit en deux pour chercher',
+          'Je mets un disjoncteur plus gros'
+        ],
+        b: 1,
+        e: 'Un fil touche presque la terre. On ouvre une boîte au milieu, on teste chaque moitié, et on recommence du mauvais côté.'
+      }
+    ]
+  },
+  {
+    id: 'diff',
+    n: 'Contrôleur : le différentiel',
+    s: 'Coupe-t-il assez vite ?',
+    g: 'Contrôler une installation',
+    quoi: 'Il crée une vraie petite fuite, calibrée, et chronomètre la coupure. Le bouton T du différentiel ne donne pas ce temps.',
+    ret: 'À la moitié, il tient. À 30 milliampères, il coupe, en 300 millisecondes au plus. Sinon, on le remplace.',
+    an: ['differentiel', 'typesdiff'],
+    fi: ['f_idhs', 'c_volumes'],
+    s0: { dj: 1, c: 0, sel: -20, t: '', u: '', on: 0, b2: '×½' },
+    fin: { dj: 0, c: 1, sel: 22, t: '24', u: 'ms', p: '30 mA', b2: '×½' },
+    z: {
+      prise: [30, 30, 126, 122],
+      sel: [222, 252, 104, 92],
+      demi: [166, 354, 56, 52],
+      test: [224, 346, 102, 62],
+      dj: [286, 40, 48, 98]
+    },
+    et: [
+      {
+        x: 'Préviens la famille : tout va s’éteindre. Puis branche l’appareil dans une *prise* derrière le différentiel.',
+        s: 'Branche-toi.',
+        z: 'prise',
+        p: { c: 1 },
+        f: { t: '232', u: 'V', p: 'L N PE' },
+        ok: 'Il vérifie tout seul : phase, neutre et terre sont là.'
+      },
+      {
+        x: 'Tourne sur *IΔn*, et règle 30 milliampères.',
+        s: 'Choisis l’essai.',
+        z: 'sel',
+        p: { sel: 22 },
+        f: { t: '30', u: 'mA', p: 'type A' },
+        ok: 'Le calibre se lit sur le différentiel, avec son type.'
+      },
+      {
+        x: 'D’abord la *moitié* : 15 milliampères. Il ne doit pas bouger.',
+        s: 'Vérifie d’abord qu’il n’est pas trop sensible.',
+        z: 'demi',
+        f: { t: '>300', u: 'ms', p: '15 mA' },
+        ok: 'Il tient. Un différentiel qui saute à 15 milliampères coupera pour rien.'
+      },
+      {
+        x: 'Maintenant *30 milliampères*.',
+        s: 'L’essai pour de bon.',
+        z: 'test',
+        p: { on: 1 },
+        f: { t: '24', u: 'ms', p: '30 mA', dj: 0, on: 0 },
+        ok: '*24 millisecondes*. Le maximum est 300 : il protège.'
+      },
+      {
+        x: 'Ne pars pas comme ça : *réarme*.',
+        s: 'Et après ?',
+        z: 'dj',
+        p: { dj: 1 },
+        ok: 'La maison revit, et on note le temps sur la fiche.'
+      },
+      {
+        q: 'Un autre différentiel ne coupe ni à 30 mA, ni au bouton T. Que fais-tu ?',
+        o: [
+          'Je le remplace : il ne protège plus personne',
+          'Je le laisse, les disjoncteurs suffisent',
+          'Je recommence dans six mois'
+        ],
+        b: 0,
+        e: 'Un disjoncteur ne voit pas 30 milliampères. Sans ce différentiel, plus rien n’arrête un courant qui passe dans un corps.'
+      }
+    ]
+  },
+  {
+    id: 'boucle',
+    n: 'Contrôleur : la boucle',
+    s: 'La terre, sans planter un seul piquet',
+    g: 'Contrôler une installation',
+    quoi: 'En ville, impossible de planter des piquets dans le trottoir. L’appareil fait passer un courant dans toute la boucle, jusqu’au transformateur du quartier.',
+    ret: 'La mesure est toujours un peu trop grande : elle compte aussi la terre du transformateur. Si elle est bonne, la terre l’est aussi.',
+    an: ['terre', 'defauttt', 'regimes'],
+    fi: ['f_ve_terre', 'f_terre'],
+    s0: { c: 0, sel: -20, t: '', u: '', on: 0, bou: 0 },
+    fin: { c: 1, sel: 66, t: '48', u: 'Ω', p: 'boucle', bou: 1 },
+    z: { prise: [26, 26, 116, 116], sel: [222, 252, 104, 92], test: [220, 346, 106, 62] },
+    et: [
+      {
+        x: 'Branche-toi dans une *prise*, sous tension.',
+        s: 'Branche-toi.',
+        z: 'prise',
+        p: { c: 1 },
+        f: { t: '232', u: 'V', p: 'L N PE' },
+        ok: 'Cette mesure-là se fait sous tension.'
+      },
+      {
+        x: 'Tourne sur *RE*.',
+        s: 'Choisis l’essai.',
+        z: 'sel',
+        p: { sel: 66 },
+        f: { t: '- -', u: 'Ω', p: 'boucle' },
+        ok: 'Mode sans coupure : un courant assez petit pour ne pas faire tomber le 30 milliampères.'
+      },
+      {
+        x: 'Lance le *TEST*.',
+        s: 'Mesure.',
+        z: 'test',
+        p: { on: 1, bou: 1 },
+        f: { t: '48', on: 0 },
+        ok: '*48 ohms* pour toute la boucle : ta terre, le sol, et la terre du transformateur.'
+      },
+      {
+        q: 'Le disjoncteur de branchement est un 500 mA. Quelle résistance au maximum ?',
+        o: ['100 Ω', '500 Ω', '1 667 Ω'],
+        b: 0,
+        e: 'On ne veut jamais plus de 50 volts sur une carcasse : 50 V ÷ 0,5 A = 100 Ω.'
+      },
+      {
+        q: 'La boucle donne 118 Ω. La terre est-elle forcément mauvaise ?',
+        o: [
+          'Oui, il faut tout refaire',
+          'Pas forcément : je confirme avec deux piquets, si je peux',
+          'Non, plus c’est grand, mieux c’est'
+        ],
+        b: 1,
+        e: 'La boucle compte trop. À la limite, seule la mesure avec deux piquets donne la vraie valeur.'
+      }
+    ]
+  },
+  {
+    id: 'terre',
+    n: 'Le mesureur de terre',
+    s: 'Deux piquets, et la règle des 62 %',
+    g: 'Contrôler une installation',
+    quoi: 'Il mesure la prise de terre toute seule. Un piquet injecte le courant, l’autre lit la tension entre les deux.',
+    ret: 'Installation coupée, barrette ouverte, H loin, S à 62 %, trois mesures proches, et surtout : refermer la barrette.',
+    an: ['terre'],
+    fi: ['f_terre', 'c_piquet'],
+    s0: { ouv: 0, h: 0, s: 0, e: 0, d: 15.5, t: '', u: '', on: 0 },
+    fin: { ouv: 1, h: 1, s: 1, e: 1, d: 15.5, t: '42,0', u: 'Ω' },
+    z: {
+      barr: [14, 20, 70, 76],
+      doue: [44, 350, 46, 46],
+      loin: [292, 62, 66, 110],
+      mil: [190, 62, 62, 110],
+      test: [210, 348, 106, 58]
+    },
+    et: [
+      {
+        x: 'L’installation est coupée au disjoncteur de branchement. *Ouvre la barrette* : sinon, tu mesures aussi les tuyaux et la charpente.',
+        s: 'Installation coupée. Isole la prise de terre.',
+        z: 'barr',
+        p: { ouv: 1 },
+        ok: 'La prise de terre est seule. Et la maison n’a plus de terre : on ne remet surtout pas le courant.'
+      },
+      {
+        x: 'Le cordon vert, de la borne *E* vers la prise de terre.',
+        s: 'Raccorde l’appareil à la prise de terre.',
+        z: 'doue',
+        p: { e: 1 },
+        ok: 'E, pour « earth », la terre.'
+      },
+      {
+        x: 'Plante le piquet *H* loin, à 25 mètres.',
+        s: 'Plante le piquet de courant.',
+        z: 'loin',
+        p: { h: 1 },
+        ok: 'Loin, pour que les deux prises de terre ne se gênent pas.'
+      },
+      {
+        x: 'Le piquet *S*, entre les deux : à *62 %* de la distance, soit 15,5 mètres.',
+        s: 'Plante le piquet de tension.',
+        z: 'mil',
+        p: { s: 1 },
+        ok: '62 % de 25 mètres : 15,5 mètres. Les trois points bien alignés.'
+      },
+      {
+        x: 'Lance le *TEST*.',
+        s: 'Mesure.',
+        z: 'test',
+        p: { on: 1 },
+        f: { t: '42,0', u: 'Ω', on: 0 },
+        ok: '*42 ohms*. Mais une seule mesure ne prouve rien.'
+      },
+      {
+        x: 'Avance *S* de 2,50 mètres, et recommence.',
+        s: 'Comment t’assurer que c’est juste ?',
+        z: 'mil',
+        p: { d: 18, t: '' },
+        f: { t: '42,8' },
+        ok: '42,8 : presque pareil. On fait la même chose en reculant. Trois valeurs proches, la mesure est bonne.'
+      },
+      {
+        x: 'Le geste qui sauve : *referme la barrette*.',
+        s: 'Avant de remettre le courant ?',
+        z: 'barr',
+        p: { ouv: 0, h: 0, s: 0, e: 0 },
+        ok: 'Refermée, serrée. La maison a retrouvé sa terre.'
+      },
+      {
+        q: 'En déplaçant S, tu lis 42, 55 puis 71 Ω. Pourquoi ?',
+        o: [
+          'Les piquets sont trop proches : il faut éloigner H',
+          'La terre change très vite',
+          'L’appareil est en panne'
+        ],
+        b: 0,
+        e: 'Quand les mesures ne se ressemblent pas, les zones d’influence se mélangent. On recommence avec H plus loin.'
+      }
+    ]
+  },
+  {
+    id: 'phases',
+    n: 'L’indicateur d’ordre des phases',
+    s: 'Dans quel sens va tourner le moteur ?',
+    g: 'Dans l’industrie',
+    quoi: 'Avant de raccorder une pompe, un ventilateur ou une scie, il dit si les trois phases se suivent dans le bon ordre.',
+    ret: 'Trois pointes, trois phases. Ordre inverse : on échange deux phases, hors tension.',
+    an: ['triphase', 'champ', 'inversion'],
+    fi: ['f_envers', 'f_troisphases'],
+    s0: { n: 0, inv: 1 },
+    fin: { n: 3, inv: 0 },
+    z: { l1: [80, 38, 62, 96], l2: [148, 38, 62, 96], l3: [216, 38, 62, 96] },
+    et: [
+      {
+        x: 'Première pointe sur *L1*.',
+        s: 'Raccorde l’appareil.',
+        z: 'l1',
+        p: { n: 1 },
+        ok: 'La première phase.'
+      },
+      { x: 'La deuxième sur *L2*.', s: 'La suite.', z: 'l2', p: { n: 2 }, ok: 'La deuxième.' },
+      {
+        x: 'La troisième sur *L3*.',
+        s: 'La suite.',
+        z: 'l3',
+        p: { n: 3 },
+        ok: 'Les trois phases sont là, mais le témoin rouge s’allume : *ordre inverse*. La pompe tournerait à l’envers.'
+      },
+      {
+        q: 'Que fais-tu ?',
+        o: [
+          'J’échange deux phases, hors tension',
+          'Je tourne le moteur d’un demi-tour',
+          'J’échange les trois phases'
+        ],
+        b: 0,
+        e: 'Deux phases échangées, et le champ tourne dans l’autre sens. En décalant les trois, l’ordre reste le même.'
+      },
+      {
+        x: 'Coupé, vérifié : *échange L1 et L2*, puis remets sous tension.',
+        s: 'Corrige.',
+        z: 'l2',
+        p: { inv: 0 },
+        ok: 'Témoin vert : *ordre direct*. Et on contrôle quand même le sens par un démarrage bref.'
+      }
+    ]
+  },
+  {
+    id: 'therm',
+    n: 'La caméra thermique',
+    s: 'Voir un contact qui chauffe',
+    g: 'Dans l’industrie',
+    quoi: 'Elle montre les températures sans rien toucher, tableau sous tension. Une borne desserrée se voit de loin.',
+    ret: 'Installation en charge, on compare des éléments identiques, et on se méfie du métal brillant.',
+    an: ['joule', 'contactmauvais'],
+    fi: ['f_fume', 'f_domino', 'c_ilot'],
+    s0: { ch: 0, vis: 0, cx: 83, t: '', eps: '0,95' },
+    fin: { ch: 1, vis: 1, cx: 179, t: '78 °C', eps: '0,95' },
+    z: { charge: [40, 164, 280, 34], on: [262, 218, 56, 60], im: [150, 306, 58, 86] },
+    et: [
+      {
+        x: 'Un fil au repos ne chauffe pas. Mets *la plaque en route*, et attends.',
+        s: 'Prépare la mesure.',
+        z: 'charge',
+        p: { ch: 1 },
+        ok: 'Vingt minutes en charge : les défauts ont eu le temps de chauffer.'
+      },
+      {
+        x: 'Allume la *caméra*.',
+        s: 'À toi.',
+        z: 'on',
+        p: { vis: 1 },
+        f: { t: '31 °C' },
+        ok: 'ε vaut 0,95 : c’est le réglage pour le plastique et la peinture mate.'
+      },
+      {
+        x: 'Un point brille plus que les autres. *Vise-le*.',
+        s: 'Où regardes-tu ?',
+        z: 'im',
+        p: { cx: 179 },
+        f: { t: '78 °C' },
+        ok: '*78 degrés*, contre 31 sur la borne d’à côté. Ce n’est pas la charge, c’est *un mauvais serrage*.'
+      },
+      {
+        q: 'Que fais-tu de cette borne ?',
+        o: [
+          'Je coupe, je refais la connexion, je serre au couple, et je contrôle de nouveau',
+          'Je la resserre sous tension, vite fait',
+          'Je mets un disjoncteur plus gros'
+        ],
+        b: 0,
+        e: 'Un cuivre qui a chauffé est abîmé : on recoupe jusqu’au cuivre propre avant de resserrer. Et jamais sous tension.'
+      },
+      {
+        q: 'Une barre de cuivre brillante, en pleine charge, affiche 24 °C. Tu la crois ?',
+        o: [
+          'Oui, le cuivre reste froid',
+          'Non : le métal brillant reflète. Je colle un ruban mat dessus et je vise le ruban',
+          'Oui, si la caméra est neuve'
+        ],
+        b: 1,
+        e: 'La caméra lit ce que la surface émet. Un métal poli se comporte comme un miroir : elle voit surtout la pièce.'
+      }
+    ]
+  },
+  {
+    id: 'rj',
+    n: 'Le testeur de réseau',
+    s: 'Huit fils, dans l’ordre, aux deux bouts',
+    g: 'Réseaux et finitions',
+    quoi: 'Deux boîtiers, un à chaque bout du câble. Chaque fil allume son numéro de l’autre côté.',
+    ret: 'De 1 à 8 dans l’ordre, aux deux bouts. Deux numéros échangés : c’est une prise à recâbler, pas le câble à changer.',
+    an: ['rj45', 'paires', 'etoile'],
+    fi: ['f_rj45', 'c_reseau'],
+    to: ['t-rj'],
+    s0: { a: 0, b: 0, on: 0, i: 0, pan: 1 },
+    fin: { a: 1, b: 1, on: 1, i: 9, pan: 0 },
+    z: { cof: [18, 38, 100, 100], bur: [242, 38, 100, 100], em: [20, 222, 136, 196] },
+    et: [
+      {
+        x: 'L’*émetteur* dans la prise du coffret.',
+        s: 'Installe-toi.',
+        z: 'cof',
+        p: { a: 1 },
+        ok: 'Au départ du câble.'
+      },
+      {
+        x: 'Le *récepteur* dans la prise du bureau.',
+        s: 'L’autre bout.',
+        z: 'bur',
+        p: { b: 1 },
+        ok: 'À l’arrivée.'
+      },
+      {
+        x: 'Lance l’essai sur l’*émetteur*, et lis les numéros de l’autre côté.',
+        s: 'Lance l’essai.',
+        z: 'em',
+        p: { on: 1, i: 9 },
+        ok: '1, 2, *6*, 4, 5, *3*, 7, 8. Le 3 et le 6 sont échangés.'
+      },
+      {
+        q: 'Où est l’erreur ?',
+        o: ['Le câble est coupé', 'Deux fils sont inversés dans une des deux prises', 'La box est en panne'],
+        b: 1,
+        e: 'Tous les numéros arrivent : aucun fil n’est coupé. Ils arrivent dans le désordre : c’est le câblage d’une prise.'
+      },
+      {
+        x: 'Recâble la prise du *bureau*, et recommence.',
+        s: 'Répare.',
+        z: 'bur',
+        a: { i: 0 },
+        p: { pan: 0, i: 9 },
+        ok: 'De *1 à 8*, dans l’ordre. Et on note la prise sur l’étiquette du coffret.'
+      }
+    ]
+  },
+  {
+    id: 'mural',
+    n: 'Le détecteur de câbles',
+    s: 'Avant de percer un mur',
+    g: 'Réseaux et finitions',
+    quoi: 'Il signale les câbles et les tuyaux dans un mur. C’est une aide, pas une garantie.',
+    ret: 'Calibrer, passer lentement, dans les deux sens, marquer les deux bords. Et même s’il se tait, réfléchir avant de percer.',
+    an: ['hauteurs'],
+    fi: ['f_cadre', 'f_perce'],
+    s0: { x: 84, y: 180, b: 0, cal: 0 },
+    fin: { x: 260, y: 200, b: 1, cal: 1, t1: 1, t2: 1, vu: 1 },
+    z: {
+      cal: [50, 240, 70, 52],
+      mur: [170, 60, 110, 260],
+      mur2: [286, 60, 70, 260],
+      retour: [196, 60, 80, 260]
+    },
+    et: [
+      {
+        x: 'Loin de toute prise, appuie sur *CAL*.',
+        s: 'Prépare-le.',
+        z: 'cal',
+        p: { cal: 1 },
+        ok: 'Il connaît maintenant ce mur vide. Un calibrage fait au-dessus d’un câble fausse tout.'
+      },
+      {
+        x: 'Fais-le *glisser lentement* vers la droite.',
+        s: 'Cherche.',
+        z: 'mur',
+        p: { x: 212 },
+        f: { b: 1, t1: 1 },
+        ok: 'Il sonne. *Un trait de crayon* : c’est le premier bord.'
+      },
+      {
+        x: 'Dépasse le câble, et va *plus loin*.',
+        s: 'Continue.',
+        z: 'mur2',
+        p: { x: 306 },
+        f: { b: 0 },
+        ok: 'Il se tait : tu es de l’autre côté.'
+      },
+      {
+        x: 'Reviens *dans l’autre sens*.',
+        s: 'Il manque un bord.',
+        z: 'retour',
+        p: { x: 260 },
+        f: { b: 1, t2: 1, vu: 1 },
+        ok: 'Deuxième trait. Le câble est *entre les deux*.'
+      },
+      {
+        q: 'Ailleurs, il ne sonne pas du tout. Tu perces ?',
+        o: [
+          'Oui, il n’y a rien',
+          'Pas tout de suite : câble hors tension, gaine profonde, il peut se tromper',
+          'Oui, mais doucement'
+        ],
+        b: 1,
+        e: 'Un câble coupé ou trop profond lui échappe. On regarde le plan et les prises autour, et on coupe le courant avant de percer.'
+      },
+      {
+        q: 'Où un câble passe-t-il presque toujours ?',
+        o: [
+          'En diagonale, au plus court',
+          'Droit au-dessus ou au-dessous d’une prise ou d’un interrupteur',
+          'Au milieu du mur'
+        ],
+        b: 1,
+        e: 'Les gaines montent et descendent à la verticale des boîtes. On ne perce jamais à l’aplomb d’une prise.'
+      }
+    ]
+  },
+  {
+    id: 'lux',
+    n: 'Le luxmètre',
+    s: 'Assez de lumière sur le bureau ?',
+    g: 'Réseaux et finitions',
+    quoi: 'Il mesure la lumière qui arrive là où l’on travaille, en lux. Pas celle qui sort de la lampe.',
+    ret: 'À plat sur le plan de travail, loin de son ombre, en plusieurs points, et on fait la moyenne.',
+    an: ['lumens', 'combienlux'],
+    fi: ['c_spots'],
+    s0: { x: 180, y: 262, p: 0, om: 0, t: '' },
+    fin: { x: 180, y: 222, p: 3, t: '548' },
+    z: { p1: [34, 176, 74, 66], p2: [144, 176, 74, 66], p3: [252, 176, 78, 66], om: [146, 44, 130, 126] },
+    et: [
+      {
+        x: 'La cellule *à plat sur le bureau*, à gauche.',
+        s: 'Commence tes mesures.',
+        z: 'p1',
+        p: { x: 70, y: 222 },
+        f: { t: '612', p: 1 },
+        ok: '612 lux.'
+      },
+      {
+        x: 'Au *milieu*.',
+        s: 'Un autre point.',
+        z: 'p2',
+        p: { x: 180, om: 1 },
+        f: { t: '318' },
+        ok: '318 ? C’est louche. *Tu es penché au-dessus* : ton ombre tombe sur la cellule.'
+      },
+      {
+        x: '*Recule-toi*, bras tendu.',
+        s: 'Corrige.',
+        z: 'om',
+        p: { om: 0 },
+        f: { t: '548', p: 2 },
+        ok: '548 lux. Voilà la vraie valeur.'
+      },
+      {
+        x: 'Et à *droite*.',
+        s: 'Il en manque un.',
+        z: 'p3',
+        p: { x: 290 },
+        f: { t: '486', p: 3 },
+        ok: '486 lux. Trois points, on peut conclure.'
+      },
+      {
+        q: 'Quelle est la moyenne ?',
+        o: ['486 lux, on garde la plus faible', '549 lux', '612 lux, on garde la meilleure'],
+        b: 1,
+        e: '(612 + 548 + 486) ÷ 3 = 549 lux.'
+      },
+      {
+        q: 'Pour écrire et lire à un bureau, on vise 500 lux. Alors ?',
+        o: ['C’est bon', 'Il faut deux fois plus de lampes', 'On ne peut pas savoir'],
+        b: 0,
+        e: '549 lux en moyenne : au-dessus des 500 demandés. Les lampes perdent un peu avec le temps, cette marge servira.'
+      }
+    ]
+  },
+  {
+    id: 'dyna',
+    n: 'Le tournevis dynamométrique',
+    s: 'Serrer juste, ni trop ni trop peu',
+    g: 'Réseaux et finitions',
+    quoi: 'Il clique quand le bon couple est atteint. Une borne mal serrée chauffe ; trop serrée, elle écrase le cuivre ou casse.',
+    ret: 'Le couple est écrit sur l’appareil. On règle, on serre jusqu’au déclic, et on tire sur chaque fil.',
+    an: ['connexion', 'contactmauvais'],
+    fi: ['f_fume', 'f_mc4'],
+    s0: { x: 60, y: 164, n: 1, r: 0, lu: 0, clic: 0 },
+    fin: { x: 150, y: 118, n: 2, r: 90, lu: 1 },
+    z: {
+      cou: [130, 50, 100, 32],
+      plus: [262, 318, 76, 60],
+      v1: [130, 98, 40, 42],
+      v2: [190, 98, 40, 42],
+      man: [112, 190, 76, 190],
+      fils: [120, 128, 120, 70]
+    },
+    et: [
+      {
+        x: 'Trouve le couple demandé : il est *écrit sur l’appareil*.',
+        s: 'Quel couple ? Cherche-le.',
+        z: 'cou',
+        p: { lu: 1 },
+        ok: '*2 newton-mètres* pour ce disjoncteur. Un autre modèle demandera autre chose.'
+      },
+      { x: 'Règle le tournevis avec *+*.', s: 'Règle.', z: 'plus', p: { n: 2 }, ok: 'Réglé sur 2,0.' },
+      {
+        x: 'Place-toi sur la *première vis*.',
+        s: 'À gauche d’abord.',
+        z: 'v1',
+        p: { x: 150, y: 118 },
+        ok: 'Bien en face de la vis.'
+      },
+      {
+        x: 'Tourne le *manche*, sans forcer.',
+        s: 'Serre.',
+        z: 'man',
+        p: { r: 90 },
+        f: { clic: 1 },
+        ok: '*Clic*. On s’arrête là, même si on pourrait tourner encore.'
+      },
+      {
+        x: 'La *deuxième vis*.',
+        s: 'La suite.',
+        z: 'v2',
+        a: { clic: 0 },
+        p: { x: 210, r: 180 },
+        f: { clic: 1 },
+        ok: 'Clic aussi.'
+      },
+      {
+        x: 'Tire sur *chaque fil*.',
+        s: 'Dernier contrôle ?',
+        z: 'fils',
+        a: { clic: 0 },
+        p: { x: 60, y: 164 },
+        ok: 'Rien ne bouge. La borne tient le cuivre, pas l’isolant.'
+      },
+      {
+        q: 'Serrer plus fort que prévu, est-ce plus sûr ?',
+        o: [
+          'Oui, ça ne peut pas se desserrer',
+          'Non : le cuivre s’écrase, la borne peut casser',
+          'Oui, pour les gros fils'
+        ],
+        b: 1,
+        e: 'Un cuivre écrasé fait moins de contact, et il finit par chauffer. Le bon couple est celui du fabricant.'
+      }
+    ]
+  }
+];
+const AP_G = [
+  'Avant de toucher',
+  'Tous les jours',
+  'Contrôler une installation',
+  'Dans l’industrie',
+  'Réseaux et finitions'
+];
+const apGet = id => AP.find(a => a.id === id);
+const apS = () => S.app || (S.app = {});
+const apSvg = (a, s) => AP_D[a.dessin || a.id](s);
+
+/** Les cartes des appareils (page du thème « Mesurer », page de l'outil). */
+const apRange = () =>
+  `<div class="ap-l">${AP.map(a => `<button data-ap="${a.id}"><svg viewBox="0 0 360 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${apSvg(a, { ...a.s0, ...a.fin })}</svg><b>${esc(a.n)}</b><small>${esc(a.s)}</small>${apS()[a.id] ? starsH(apS()[a.id]) : ''}</button>`).join('')}</div>`;
+const apBind = (root, back) =>
+  root.querySelectorAll('[data-ap]').forEach(b => (b.onclick = () => go(() => apFiche(b.dataset.ap, back))));
+
+function apHome(back = home) {
+  const n = AP.filter(a => apS()[a.id]).length;
+  app.innerHTML = `<div class="wrap ap" style="--c:#0f766e;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="ht"><h1>Les appareils, un par un</h1><p>Tu fais les gestes toi-même : les cordons, le bouton, les pointes, la lecture. ${n ? `${n} sur ${AP.length} commencés.` : 'Commence par le VAT.'}</p></header>
+ ${AP_G.map(
+   g =>
+     `<section><h2 class="sec">${g}</h2><div class="ap-l">${AP.filter(a => a.g === g)
+       .map(
+         a =>
+           `<button data-ap="${a.id}"><svg viewBox="0 0 360 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${apSvg(a, { ...a.s0, ...a.fin })}</svg><b>${esc(a.n)}</b><small>${esc(a.s)}</small>${apS()[a.id] ? starsH(apS()[a.id]) : ''}</button>`
+       )
+       .join('')}</div></section>`
+ ).join('')}
+ <p class="note">Quand tu sais tous t’en servir, passe au <b>Labo d’expertise</b> : une vraie installation à contrôler, et c’est toi qui choisis l’appareil.</p><div class="tools">${TOOLS['t-exp'] ? toolBtn('t-exp') : ''}${toolBtn('t-mm')}</div></div>`;
+  $('#bk').onclick = () => go(back);
+  apBind(app, () => apHome(back));
+  toolBind(app);
+}
+
+function apFiche(id, back) {
+  const a = apGet(id),
+    e = apS()[id] || 0;
+  app.innerHTML = `<div class="wrap ap" style="--c:#0f766e;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <h2 class="an-t">${esc(a.n)}</h2><div class="ap-s"><svg viewBox="0 0 360 430" aria-hidden="true">${apSvg(a, { ...a.s0, ...a.fin })}</svg></div>
+ <p class="ap-q">${esc(a.quoi)}</p>
+ <button class="btn y rn-go" id="g1">${ic('lire')} Apprendre, guidé</button>
+ <button class="btn${e ? '' : ' ap-off'}" id="g2">${ic('user')} Le refaire seul ${e > 1 ? starsH(e) : ''}</button>
+ <p class="muted" style="text-align:center">${e ? 'Seul : rien ne clignote, c’est à toi de savoir où aller.' : 'Fais-le d’abord une fois guidé.'}</p>
+ <div class="an-li"><b>Comprendre</b>${a.an.map(i => `<button data-anv="${i}">${esc(anGet(i).t)}</button>`).join('')}</div>
+ ${a.fi ? `<div class="an-li"><b>En vrai, en film</b>${flRow(a.fi)}</div>` : ''}${a.to ? `<div class="an-li"><b>S’entraîner encore</b></div><div class="tools">${a.to.map(toolBtn).join('')}</div>` : ''}</div>`;
+  $('#bk').onclick = () => go(back);
+  $('#g1').onclick = () => go(() => apJoue(id, back, false));
+  $('#g2').onclick = () => (e ? go(() => apJoue(id, back, true)) : toast('Commence par la version guidée.'));
+  toolBind(app);
+}
+
+function apJoue(id, back, seul) {
+  const a = apGet(id),
+    N = a.et.length,
+    va = anS(),
+    nb = x => filmNb(x).replace(/\*(.+?)\*/g, '<b>$1</b>');
+  let k = 0,
+    st = { ...a.s0 },
+    err = 0,
+    ko = 0,
+    occ = false;
+  app.innerHTML = `<div class="wrap ap apj" style="--c:#0f766e;--on:#fff"><div class="an-h"><button class="back" id="bk">${ic('back')} Arrêter</button><button class="an-son" id="av" aria-pressed="${va.voix}">${ic(va.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
+ <h2 class="an-t">${esc(a.n)}</h2><div class="ap-s"><svg id="as" viewBox="0 0 360 430" role="img" aria-label="${esc(a.n)}"><g id="ad"></g><g id="az"></g></svg></div>
+ <div class="ap-p">${a.et.map(() => '<i></i>').join('')}</div><div id="ax" aria-live="polite"></div></div>`;
+  const D = $('#ad'),
+    Z = $('#az');
+  const dit = t => va.voix && audioDit(anTxt(t));
+  const dessine = s => (D.innerHTML = apSvg(a, s));
+  /** Passe d'un état à l'autre : les nombres glissent, le reste change tout de suite. */
+  const vers = (b, ouvre, fin) => {
+    const de = st,
+      t0 = performance.now(),
+      calme = matchMedia('(prefers-reduced-motion: reduce)').matches,
+      d = calme ? 1 : Object.keys(b).some(c => typeof b[c] === 'number' && b[c] !== de[c]) ? 620 : 120;
+    st = { ...de, ...b };
+    const pas = now => {
+      if (!D.isConnected) return;
+      const u = Math.min(1, (now - t0) / d),
+        e = u * u * (3 - 2 * u),
+        s = { ...st };
+      for (const c in b)
+        if (typeof b[c] === 'number' && typeof de[c] === 'number') s[c] = de[c] + (b[c] - de[c]) * e;
+      if (ouvre) s.g = Math.sin(Math.PI * u);
+      dessine(s);
+      if (u < 1) requestAnimationFrame(pas);
+      else fin();
+    };
+    requestAnimationFrame(pas);
+  };
+  const point = () => {
+    const e = a.et[k];
+    if (e.q) return (Z.innerHTML = '');
+    const vu = !seul || ko >= 2,
+      [x, y, w, h] = a.z[e.z];
+    Z.innerHTML = `${Object.entries(a.z)
+      .map(
+        ([n, r]) =>
+          `<rect data-z="${n}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="14" fill="#fff" fill-opacity="0"/>`
+      )
+      .join(
+        ''
+      )}${vu ? `<rect class="ap-ici" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/><rect data-z="${e.z}" x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity="0"/>` : ''}`;
+  };
+  const avant = () => {
+    const e = a.et[k];
+    ko = 0;
+    occ = false;
+    app.querySelectorAll('.ap-p i').forEach((i, j) => (i.className = j < k ? 'ok' : j === k ? 'on' : ''));
+    if (e.a) ((st = { ...st, ...e.a }), dessine(st));
+    if (e.q) {
+      const O = e.o.map((t, i) => [t, i]).sort(() => Math.random() - 0.5);
+      $('#ax').innerHTML =
+        `<p class="ap-x">${nb(e.q)}</p><div class="flm-r">${O.map(([t, i]) => `<button data-o="${i}">${nb(t)}</button>`).join('')}</div><div id="ae"></div>`;
+      dit(e.q);
+      app.querySelectorAll('[data-o]').forEach(
+        b =>
+          (b.onclick = () => {
+            const ok = +b.dataset.o === e.b;
+            if (!ok) err++;
+            fxSound(ok ? 'ok' : 'ko');
+            if (ok) bump(true, 4);
+            app.querySelectorAll('[data-o]').forEach(q => {
+              q.disabled = true;
+              if (+q.dataset.o === e.b) q.classList.add('ok');
+              else if (q === b) q.classList.add('ko');
+            });
+            dit(e.e);
+            suite(`<div class="fb ${ok ? 'ok' : 'ko'}"><p>${nb(e.e)}</p></div>`);
+          })
+      );
+    } else {
+      $('#ax').innerHTML =
+        `<p class="ap-x">${nb(seul ? e.s : e.x)}</p><p class="ap-m">${seul ? 'Touche le bon endroit sur l’image.' : 'Touche l’endroit qui clignote.'}</p><div id="ae"></div>`;
+      dit(seul ? e.s : e.x);
+    }
+    point();
+  };
+  const suite = h => {
+    $('#ae').innerHTML = `${h}<button class="btn y" id="an1">${k + 1 < N ? 'Suite' : 'Terminer'}</button>`;
+    $('#an1').onclick = () => (audioStop(), ++k < N ? avant() : fin());
+    $('#an1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  $('#as').addEventListener('click', ev => {
+    const e = a.et[k];
+    if (!e || e.q || occ) return;
+    const r = $('#as').getBoundingClientRect(),
+      x = ((ev.clientX - r.left) / r.width) * 360,
+      y = ((ev.clientY - r.top) / r.height) * 430,
+      dans = z => x >= z[0] - 6 && x <= z[0] + z[2] + 6 && y >= z[1] - 6 && y <= z[1] + z[3] + 6;
+    if (dans(a.z[e.z])) {
+      occ = true;
+      Z.innerHTML = '';
+      audioStop();
+      fxSound('ok');
+      fxBuzz(12);
+      vers(e.p || {}, e.o, () => {
+        const pose = () => {
+          if (!D.isConnected) return;
+          const m = app.querySelector('.ap-m');
+          if (m) m.remove();
+          dit(e.ok);
+          suite(`<p class="ap-ok">${nb(e.ok)}</p>`);
+        };
+        if (e.f) setTimeout(() => D.isConnected && vers(e.f, 0, pose), 260);
+        else pose();
+      });
+    } else if (seul || Object.values(a.z).some(dans)) {
+      ko++;
+      if (seul) err++;
+      fxSound('ko');
+      $('#ae').innerHTML =
+        `<p class="ap-no">${ko >= 2 ? 'Regarde : c’est l’endroit qui clignote.' : seul ? 'Pas ici. Quel est l’ordre des gestes ?' : 'Presque : touche l’endroit qui clignote.'}</p>`;
+      if (ko >= 2) point();
+    }
+  });
+  const fin = () => {
+    const n = seul ? (err ? 2 : 3) : 1,
+      i = AP.indexOf(a),
+      nx = AP[(i + 1) % AP.length];
+    if (n > (apS()[id] || 0)) S.app[id] = n;
+    save();
+    bump(true, seul ? 15 : 8);
+    fxSound('ok');
+    Z.innerHTML = '';
+    app.querySelectorAll('.ap-p i').forEach(q => (q.className = 'ok'));
+    $('#ax').innerHTML =
+      `<div class="flm-e"><b>${seul ? (err ? `Fini, avec ${err} erreur${err > 1 ? 's' : ''}` : 'Sans une seule erreur') : 'À retenir'}</b><p>${nb(a.ret)}</p></div><div class="flm-b">${seul ? `<button class="btn y" id="e1">Appareil suivant : ${esc(nx.n)}</button><button class="btn" id="e2">Recommencer</button>` : `<button class="btn y" id="e2">Le refaire, seul cette fois</button><button class="btn" id="e1">Appareil suivant : ${esc(nx.n)}</button>`}<button class="btn" id="e3">La fiche</button></div>`;
+    dit(a.ret);
+    if (seul && !err) fxConfetti($('#ax'), 40);
+    $('#e1').onclick = () => (audioStop(), go(() => apFiche(nx.id, back)));
+    $('#e2').onclick = () => (audioStop(), go(() => apJoue(id, back, true)));
+    $('#e3').onclick = () => (audioStop(), go(() => apFiche(id, back)));
+  };
+  $('#bk').onclick = () => (audioStop(), go(() => apFiche(id, back)));
+  $('#av').onclick = () => {
+    va.voix = !va.voix;
+    save();
+    if (!va.voix) audioStop();
+    $('#av').innerHTML = ic(va.voix ? 'son' : 'muet') + '<span>Voix</span>';
+    $('#av').setAttribute('aria-pressed', va.voix);
+  };
+  dessine(st);
+  avant();
+}
+
+// ─── src/40-ateliers/39ka_appareils_dessins.js ───
+/**
+ * Les appareils, un par un : les dessins.
+ *
+ * AP_D[id](s) dessine toute la scène (360 × 430) dans l'état s. Les nombres de s sont interpolés pendant les gestes
+ * (pointes qui avancent, bouton qui tourne) ; les textes changent d'un coup.
+ */
+const apFond = (c = '#cbd8e4') =>
+  `${flR(0, 0, 360, 430, 0, c)}${Array.from({ length: 11 }, (_, i) => flL(`M0 ${i * 40}H360`, '#ffffff', 1, 'opacity=".28"')).join('')}`;
+/** Pointe de touche : bout en (x, y), cordon jusqu'en (fx, fy). a : inclinaison. */
+const apPointe = (x, y, c, fx, fy, a = 0) => {
+  const r = (a * Math.PI) / 180,
+    bx = x - Math.sin(r) * 74,
+    by = y + Math.cos(r) * 74,
+    f = n => n.toFixed(1);
+  return `${flL(`M${f(bx)} ${f(by)}C${f(bx)} ${f(by + 44)} ${f(fx)} ${f(fy - 46)} ${f(fx)} ${f(fy)}`, c, 5)}<g transform="translate(${f(x)},${f(y)}) rotate(${a})">${flL('M0 0V20', '#8d97ab', 4)}${flR(-4, 16, 8, 10, 2, '#e8ecf4')}${flR(-9, 25, 18, 8, 4, c)}${flR(-6.5, 31, 13, 44, 6, c)}${flR(-3.5, 38, 3, 28, 1.5, '#ffffff', 'opacity=".35"')}</g>`;
+};
+const apEcran = (x, y, w, h, t, u = '', p = '', c = '#d5e2c0') =>
+  `${flR(x, y, w, h, 8, c, 'stroke="#0a1230" stroke-width="2"')}${t ? `<text x="${x + w - (u ? 44 : 10)}" y="${y + h * 0.7}" font-size="${String(t).length > 6 ? h * 0.42 : h * 0.6}" font-weight="900" fill="#18230f" text-anchor="end" class="flm-dig">${esc(t)}</text>${u ? flT(x + w - 8, y + h * 0.68, u, 16, { a: 'end', c: '#18230f' }) : ''}` : ''}${p ? flT(x + 9, y + 15, p, 11, { a: 'start', c: '#3c4a2c' }) : ''}`;
+/** Sélecteur rotatif : L = [[angle, texte]], a : angle en cours. */
+const apSel = (x, y, r, L, a) =>
+  `${flC(x, y, r + 3, '#0a1230', 'opacity=".25"')}${L.map(([b, t, c]) => {
+    const q = (b * Math.PI) / 180;
+    return flT(x + Math.sin(q) * (r + 17), y - Math.cos(q) * (r + 15) + 5, t, 13, { c: c || '#fff' });
+  }).join(
+    ''
+  )}${flC(x, y, r, '#39425e', 'stroke="#0a1230" stroke-width="2"')}<g transform="rotate(${a.toFixed(1)} ${x} ${y})">${flR(x - 7, y - r + 1, 14, r * 2 - 2, 7, '#56628a')}${flP(`M${x - 5} ${y - r + 13}L${x} ${y - r + 3}L${x + 5} ${y - r + 13}z`, '#ffcf1a')}</g>`;
+const apBout = (x, y, w, h, t, on, c = '#ffcf1a') =>
+  `${flR(x, y + 4, w, h, 11, '#0a1230', 'opacity=".45"')}${flR(x, y + (on ? 3 : 0), w, h, 11, c, 'stroke="#0a1230" stroke-width="2"')}${flT(x + w / 2, y + h / 2 + 6 + (on ? 3 : 0), t, 16, { c: c === '#ffcf1a' ? '#14204a' : '#fff' })}`;
+/** Douille de l'appareil. */
+const apDou = (x, y, t, c) =>
+  `${flC(x, y, 12, '#0a1230')}${flC(x, y, 9, c)}${flC(x, y, 4, '#0a1230')}${t ? flT(x, y - 17, t, 11, { c: '#fff' }) : ''}`;
+/** Prise murale : la phase à droite, le neutre à gauche, la broche de terre en haut. */
+const apPrise = (x, y, k = 1, t = '') =>
+  `<g transform="translate(${x},${y}) scale(${k})">${flR(-58, -58, 116, 122, 20, '#0a1230', 'opacity=".16"')}${flR(-58, -60, 116, 116, 20, '#ffffff', 'stroke="#c2cad8" stroke-width="2"')}${flC(0, -2, 42, '#e3e8f1', 'stroke="#b6c0d2" stroke-width="2"')}${flC(-17, 0, 6.5, '#1b2136')}${flC(17, 0, 6.5, '#1b2136')}${flR(-4, -32, 8, 16, 4, '#d9a72a', 'stroke="#8a6414" stroke-width="1.5"')}${t ? flT(0, 80, t, 13) : ''}</g>`;
+/** Bornier de travail : trois bornes, L N PE. */
+const apBornes = (x, y, dx = 46) =>
+  `${flR(x - dx - 34, y - 34, dx * 2 + 68, 70, 12, '#dfe5ef', 'stroke="#9aa6bb" stroke-width="2"')}${[
+    ['L', '#8b4513'],
+    ['N', '#1e88e5'],
+    ['PE', 'T']
+  ]
+    .map(([t, c], i) => {
+      const X = x + (i - 1) * dx;
+      return `${flFil(`M${X} ${y + 76}V${y + 14}`, c, 11)}${flVis(X, y, 12)}${flT(X, y - 18, t, 14)}`;
+    })
+    .join('')}`;
+/** Boîtier du contrôleur d'installation. f : position du sélecteur, s.t : lecture. */
+const apCont = (s, y = 236) =>
+  `${flR(20, y, 320, 186, 24, '#0a1230', 'opacity=".25" transform="translate(3,7)"')}${flR(20, y, 320, 186, 24, '#e8a413', 'stroke="#7a5200" stroke-width="2"')}${flR(31, y + 10, 298, 166, 16, '#232b42')}${apEcran(44, y + 22, 176, 66, s.t, s.u, s.p)}${s.led ? flC(206, y + 37, 6, s.led) : ''}${apSel(
+    272,
+    y + 66,
+    27,
+    [
+      [-62, 'RΩ', s.sel < -40 ? '#ffcf1a' : '#fff'],
+      [-20, 'MΩ', s.sel > -40 && s.sel < 0 ? '#ffcf1a' : '#fff'],
+      [22, 'IΔn', s.sel > 0 && s.sel < 40 ? '#ffcf1a' : '#fff'],
+      [66, 'RE', s.sel > 40 ? '#ffcf1a' : '#fff']
+    ],
+    s.sel
+  )}${apBout(226, y + 118, 94, 44, 'TEST', s.on, '#e53935')}${apDou(66, y + 142, 'L', '#d32f2f')}${apDou(108, y + 142, 'N', '#1e88e5')}${apDou(150, y + 142, 'PE', '#2e9d57')}${s.b2 ? apBout(172, y + 126, 44, 34, s.b2, 0, '#56628a') : ''}`;
+
+const AP_D = {
+  vat(s) {
+    const V = [12, 50, 120, 230, 400, 690];
+    return `${apFond()}${apPrise(82, 92, 0.86, 'prise vivante')}${apBornes(252, 82)}${flT(252, 190, 'où je vais travailler', 13)}
+ ${apPointe(s.x1, s.y1, '#d32f2f', 142, 262, s.a1)}${apPointe(s.x2, s.y2, '#1b2136', 218, 262, s.a2)}
+ ${flR(110, 250, 140, 172, 26, '#0a1230', 'opacity=".22" transform="translate(3,7)"')}${flR(110, 250, 140, 172, 26, '#3f5fa8', 'stroke="#14204a" stroke-width="2"')}${flR(121, 262, 118, 128, 14, '#1b2440')}${V.map((v, i) => `${flC(142, 278 + i * 20, 7, s.on && v <= s.v * 1.08 ? '#ff4b3a' : '#46527a')}${flT(166, 283 + i * 20, v + ' V', 13, { a: 'start', c: '#e3eaff' })}`).join('')}${flT(180, 411, 'VAT', 15, { c: '#fff' })}`;
+  },
+  multi(s) {
+    return `${apFond()}${s.res ? `${flR(96, 40, 168, 84, 14, '#dfe5ef', 'stroke="#9aa6bb" stroke-width="2"')}${flL('M112 82H140M220 82H248', '#8d97ab', 5)}${flL('M140 82l7 -15l13 30l13 -30l13 30l13 -30l13 30l7 -15', '#c2500b', 5)}${flC(112, 82, 7, '#d9a72a', 'stroke="#8a6414" stroke-width="2"')}${flC(248, 82, 7, '#d9a72a', 'stroke="#8a6414" stroke-width="2"')}${flT(180, 28, 'résistance débranchée', 13)}` : `${apPrise(180, 88, 1.02)}${s.dj ? `${flR(290, 40, 44, 92, 7, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="2"')}${flT(312, 58, 'C20', 13)}${flR(303, s.dj === 'on' ? 66 : 92, 18, 26, 4, s.dj === 'on' ? '#1f9d55' : '#e53935')}${flT(312, 150, s.dj === 'on' ? 'levé' : 'baissé', 12)}` : ''}`}
+ ${s.c1 ? apPointe(s.x1, s.y1, '#d32f2f', s.jx, 384, s.a1) : ''}${s.c2 ? apPointe(s.x2, s.y2, '#1b2136', 180, 384, s.a2) : ''}
+ ${flR(84, 200, 192, 222, 26, '#0a1230', 'opacity=".22" transform="translate(3,7)"')}${flR(84, 200, 192, 222, 26, '#f2b705', 'stroke="#7a5200" stroke-width="2"')}${flR(95, 211, 170, 200, 16, '#232b42')}${apEcran(106, 221, 148, 48, s.t, s.u)}${apSel(
+   180,
+   322,
+   24,
+   [
+     [-70, 'OFF'],
+     [-24, 'V~', s.sel > -40 && s.sel < 0 ? '#ffcf1a' : '#fff'],
+     [24, 'V=', '#fff'],
+     [70, 'Ω', s.sel > 50 ? '#ffcf1a' : '#fff']
+   ],
+   s.sel
+ )}${apDou(128, 392, '10A', '#e8a413')}${apDou(180, 392, 'COM', '#1b2136')}${apDou(232, 392, 'VΩ', '#d32f2f')}
+ ${s.c1 ? `${flR(s.jx - 8, 378, 16, 22, 5, '#d32f2f')}` : ''}${s.c2 ? flR(172, 378, 16, 22, 5, '#1b2136', 'stroke="#56628a" stroke-width="1.5"') : ''}`;
+  },
+  pince(s) {
+    // à gauche les trois fils séparés, à droite le câble entier ; avec fu : phase et neutre côte à côte
+    const F = s.fu
+        ? ['M-10 58H370', 'M-10 78H370', 'M-10 168H370']
+        : ['M-10 56H176Q214 56 226 100H370', 'M-10 110H370', 'M-10 164H176Q214 164 226 120H370'],
+      cables = `${F.map((d, i) => flFil(d, ['#8b4513', '#1e88e5', 'T'][i], 13)).join('')}${s.fu ? '' : `${flR(232, 88, 140, 44, 12, '#5c6a8c', 'stroke="#2c3757" stroke-width="2"')}${flT(300, 78, 'câble entier', 13)}`}`;
+    const g = s.g;
+    return `${apFond()}${cables}${flT(14, 34, 'phase', 13, { a: 'start' })}
+ <g transform="translate(${s.x.toFixed(1)},${s.y.toFixed(1)})">${flR(-45, 60, 90, 250, 24, '#0a1230', 'opacity=".22" transform="translate(4,8)"')}<g transform="rotate(${(-g * 24).toFixed(1)} -18 56)">${flP('M-20 62A${R} ${R} 0 0 1 0 -44L0 -26A33 33 0 0 0 -13 44z'.replace(/\$\{R\}/g, '56'), '#d8452e', 'stroke="#5e160c" stroke-width="2"')}</g><g transform="rotate(${(g * 24).toFixed(1)} 18 56)">${flP('M20 62A56 56 0 0 0 0 -44L0 -26A33 33 0 0 1 13 44z', '#d8452e', 'stroke="#5e160c" stroke-width="2"')}</g>${flR(-45, 52, 90, 250, 24, '#d8452e', 'stroke="#5e160c" stroke-width="2"')}${flR(-56, 72, 16, 56, 7, '#8f2415', 'stroke="#5e160c" stroke-width="2"')}${flR(-34, 74, 68, 212, 14, '#232b42')}${apEcran(-30, 84, 60, 42, s.t)}${flT(0, 141, s.u, 13, { c: '#fff' })}${apSel(
+   0,
+   196,
+   20,
+   [
+     [-50, 'OFF'],
+     [50, s.fu ? 'mA' : 'A~', s.sel > 0 ? '#ffcf1a' : '#fff']
+   ],
+   s.sel
+ )}${apBout(-24, 236, 48, 34, 'HOLD', 0, '#56628a')}</g>`;
+  },
+  conti(s) {
+    return `${apFond()}${apPrise(82, 88, 0.9)}${flR(218, 58, 122, 56, 9, '#dfe5ef', 'stroke="#9aa6bb" stroke-width="2"')}${[238, 266, 294, 322].map(x => flVis(x, 84, 9)).join('')}${[238, 266, 294, 322].map(x => flFil(`M${x} 96V150`, 'T', 8)).join('')}${flT(279, 48, 'barrette de terre', 13)}
+ ${apPointe(s.x1, s.y1, '#d32f2f', 66, 378, s.a1)}${apPointe(s.x2, s.y2, '#2e9d57', 150, 378, s.a2)}${apCont(s)}`;
+  },
+  isol(s) {
+    return `${apFond()}${apBornes(180, 82)}${flR(16, 40, 52, 100, 8, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="2"')}${flT(42, 60, 'C20', 14)}${flR(32, s.dj ? 70 : 98, 20, 28, 4, s.dj ? '#1f9d55' : '#e53935')}${flT(42, 158, s.dj ? 'levé' : 'baissé', 13)}${s.pont ? flL('M134 82Q157 50 180 82', '#c2500b', 7) : ''}${s.app ? `${flR(286, 46, 60, 74, 9, '#fff', 'stroke="#9aa6bb" stroke-width="2"')}${flR(294, 54, 44, 34, 4, '#1b2136')}${flT(316, 108, 'télé', 13)}${flL('M286 84H262', '#1b2136', 6)}` : `${flR(292, 160, 54, 54, 9, '#fff', 'opacity=".75" stroke="#9aa6bb" stroke-width="2"')}${flT(319, 192, 'télé', 13)}`}
+ ${s.c ? `${apPointe(s.x1, s.y1, '#d32f2f', 66, 378, s.a1)}${apPointe(s.x2, s.y2, '#2e9d57', 150, 378, s.a2)}` : ''}${apCont(s)}`;
+  },
+  diff(s) {
+    return `${apFond()}${apPrise(92, 90, 0.95)}${flR(206, 34, 128, 118, 10, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="2"')}${flT(248, 58, '40 A', 14)}${flT(248, 78, '30 mA', 14, { c: '#c62828' })}${flR(296, s.dj ? 54 : 90, 24, 34, 5, s.dj ? '#1f9d55' : '#e53935')}${flR(230, 96, 36, 26, 5, '#ffcf1a', 'stroke="#8a6414" stroke-width="2"')}${flT(248, 114, 'T', 15)}${flT(270, 172, s.dj ? 'différentiel levé' : 'il a sauté', 13, { c: s.dj ? '#14204a' : '#c62828' })}
+ ${s.c ? `${flL('M92 140C92 190 108 210 108 240M92 140', '#1b2136', 13)}${flR(56, 52, 72, 76, 20, '#1b2136')}${flT(92, 95, 'fiche', 14, { c: '#fff' })}` : ''}${apCont(s)}${s.p2 ? flT(132, 318, s.p2, 13, { c: '#3c4a2c' }) : ''}`;
+  },
+  boucle(s) {
+    return `${apFond('#cfe3f1')}${flR(0, 150, 360, 280, 0, '#8d6440')}${flR(0, 146, 360, 8, 0, '#5f9a45')}${apPrise(82, 82, 0.86)}${flFil('M106 128V214', 'T', 8)}${flL('M106 208V228', '#b0733a', 9)}${flL('M250 228V208', '#b0733a', 9)}${flFil('M250 214V128', 'T', 8)}${flR(206, 28, 118, 100, 10, '#aab6c8', 'stroke="#6d7a90" stroke-width="2"')}${flT(265, 62, 'transfo', 14)}${flT(265, 82, 'du quartier', 14)}${s.bou ? `<g class="flm-gou">${flL('M106 212C140 238 210 238 250 212', '#ffe14a', 5, 'stroke-dasharray="9 8"')}</g>` : ''}
+ ${s.c ? `${flL('M82 122C82 180 108 190 108 240', '#1b2136', 13)}${flR(48, 44, 68, 74, 20, '#1b2136')}${flT(82, 86, 'fiche', 14, { c: '#fff' })}` : ''}${apCont(s)}`;
+  },
+  terre(s) {
+    const X = v => 46 + v * 11.2;
+    return `${apFond('#cfe3f1')}${flR(0, 118, 360, 320, 0, '#8d6440')}${flR(0, 114, 360, 8, 0, '#5f9a45')}${flGrain(0, 126, 360, 100, '#6f4c2c', 60)}
+ ${flR(24, 28, 44, 62, 6, '#e6eaf2', 'stroke="#8d97ab" stroke-width="2"')}${flVis(46, 42, 8)}${flVis(46, 76, 8)}${s.ouv ? flL('M46 76L66 56', '#c98d4b', 7) : flL('M46 42V76', '#c98d4b', 7)}${flFil('M46 28V0', 'T', 8)}${flL('M46 84V196', '#b0733a', 7)}${flT(76, 24, s.ouv ? 'barrette ouverte' : 'barrette fermée', 12.5, { a: 'start' })}
+ ${s.h ? `${flL(`M${X(25)} 88V160`, '#9aa6bb', 6)}${flR(X(25) - 7, 82, 14, 8, 2, '#6d7a90')}${flL(`M${X(25)} 86C${X(25)} 60 300 214 150 366`, '#1e88e5', 4)}${flT(X(25), 72, 'H', 15)}` : ''}${s.s ? `${flL(`M${X(s.d)} 88V160`, '#9aa6bb', 6)}${flR(X(s.d) - 7, 82, 14, 8, 2, '#6d7a90')}${flL(`M${X(s.d)} 86C${X(s.d)} 40 ${X(s.d) - 40} 220 108 366`, '#d32f2f', 4)}${flT(X(s.d), 72, 'S', 15)}` : ''}${s.e ? flL('M46 80C96 90 40 220 66 366', '#2e9d57', 4) : ''}
+ ${s.h ? `${flCote(46, 214, X(25), 214, '25 m', '#23407c')}` : ''}${s.s ? flCote(46, 186, X(s.d), 186, `${fr(Math.round(s.d * 10) / 10)} m`, '#c62828') : ''}
+ ${flR(20, 250, 320, 172, 24, '#0a1230', 'opacity=".25" transform="translate(3,7)"')}${flR(20, 250, 320, 172, 24, '#2f8a5b', 'stroke="#0e3f27" stroke-width="2"')}${flR(31, 260, 298, 152, 16, '#1d2a2a')}${apEcran(176, 272, 140, 62, s.t, s.u)}${apDou(66, 372, 'E', '#2e9d57')}${apDou(108, 372, 'S', '#d32f2f')}${apDou(150, 372, 'H', '#1e88e5')}${apBout(216, 356, 94, 44, 'TEST', s.on, '#e53935')}${flT(46, 296, 'mesureur', 13, { a: 'start', c: '#cfe8d9' })}${flT(46, 313, 'de terre', 13, { a: 'start', c: '#cfe8d9' })}`;
+  },
+  phases(s) {
+    const C = ['#8b4513', '#1b2136', '#8a8f99'],
+      o = s.inv ? [1, 0, 2] : [0, 1, 2];
+    return `${apFond()}${flR(66, 30, 228, 76, 12, '#dfe5ef', 'stroke="#9aa6bb" stroke-width="2"')}${o.map((k, i) => `${flFil(`M${112 + i * 68} 0V48`, C[k], 11)}${flVis(112 + i * 68, 70, 12)}${flT(86 + i * 68, 76, 'L' + (i + 1), 15)}`).join('')}
+ ${s.n > 0 ? apPointe(112, 82, '#8b4513', 140, 262, -4) : ''}${s.n > 1 ? apPointe(180, 82, '#1b2136', 180, 262, 0) : ''}${s.n > 2 ? apPointe(248, 82, '#8a8f99', 220, 262, 4) : ''}
+ ${flR(92, 250, 176, 172, 26, '#0a1230', 'opacity=".22" transform="translate(3,7)"')}${flR(92, 250, 176, 172, 26, '#d8452e', 'stroke="#5e160c" stroke-width="2"')}${flR(103, 261, 154, 150, 16, '#232b42')}${[0, 1, 2].map(i => `${flC(140 + i * 40, 284, 8, s.n > 2 ? '#8dffae' : '#46527a')}${flT(140 + i * 40, 308, 'L' + (i + 1), 12, { c: '#fff' })}`).join('')}${flC(148, 352, 26, s.n > 2 && !s.inv ? '#1f9d55' : '#39425e')}${flL('M136 356a13 13 0 1 1 6 8M136 356l-5 -7M136 356l8 -3', '#fff', 3.4)}${flC(212, 352, 26, s.n > 2 && s.inv ? '#e53935' : '#39425e')}${flL('M224 356a13 13 0 1 0 -6 8M224 356l5 -7M224 356l-8 -3', '#fff', 3.4)}${flT(148, 396, 'direct', 13, { c: '#fff' })}${flT(212, 396, 'inverse', 13, { c: '#fff' })}`;
+  },
+  therm(s) {
+    const T = [31, 33, s.ch ? 78 : 26, 32],
+      col = t => (t > 60 ? '#fff3a0' : t > 40 ? '#ff7a2f' : t > 30 ? '#8a2f8c' : '#3a2a7a');
+    return `${apFond()}${flR(26, 24, 308, 140, 12, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="2"')}${[0, 1, 2, 3].map(i => `${flR(42 + i * 72, 40, 60, 108, 6, '#fff', 'stroke="#aab2c2" stroke-width="2"')}${flT(72 + i * 72, 66, ['C16', 'C20', 'C32', 'C16'][i], 15)}${flR(60 + i * 72, 78, 24, 34, 4, '#1f9d55')}${flVis(72 + i * 72, 130, 8)}`).join('')}${flT(180, 184, s.ch || s.pl ? 'plaque allumée depuis 20 minutes' : 'rien n’est allumé', 13)}
+ ${flR(36, 204, 288, 206, 26, '#0a1230', 'opacity=".25" transform="translate(3,7)"')}${flR(36, 204, 288, 206, 26, '#2b3247', 'stroke="#0a1230" stroke-width="2"')}${flR(50, 218, 206, 178, 10, '#1a1440')}${s.vis ? `${[0, 1, 2, 3].map(i => `${flR(64 + i * 48, 240, 38, 92, 5, '#33246a')}${flC(83 + i * 48, 350, 21, col(T[i]), 'opacity=".95"')}${T[i] > 60 ? flC(83 + i * 48, 350, 32, '#ff7a2f', 'opacity=".45"') : ''}`).join('')}${flL(`M${(s.cx - 14).toFixed(1)} 350h28M${s.cx.toFixed(1)} 336v28`, '#fff', 2.5)}${flR(56, 222, 84, 28, 8, '#000', 'opacity=".55"')}${flT(98, 242, s.t, 17, { c: '#fff' })}` : flT(153, 312, 'éteinte', 15, { c: '#8a94c0' })}${flT(153, 388, '', 11)}${apBout(268, 226, 44, 44, 'ON', s.vis, '#1f9d55')}${apBout(268, 290, 44, 44, 'ε', 0, '#56628a')}${flT(290, 354, s.eps, 13, { c: '#fff' })}`;
+  },
+  rj(s) {
+    const P = s.pan ? [1, 2, 6, 4, 5, 3, 7, 8] : [1, 2, 3, 4, 5, 6, 7, 8],
+      col = ['#ff9d3c', '#ff7a00', '#7fd08e', '#2f7bff', '#9cc4ff', '#2f9d4f', '#c79a72', '#8b4513'];
+    const bo = (x, t, L, n) =>
+      `${flR(x, 222, 136, 196, 22, '#0a1230', 'opacity=".22" transform="translate(3,7)"')}${flR(x, 222, 136, 196, 22, '#6a4fb0', 'stroke="#2b1b5c" stroke-width="2"')}${flT(x + 68, 246, t, 14, { c: '#fff' })}${flR(x + 14, 256, 108, 148, 12, '#231b3c')}${L.map((k, i) => `${flC(x + 40, 272 + i * 17, 6, s.on && s.i >= i + 0.5 ? '#8dffae' : '#4a4270')}${flT(x + 60, 277 + i * 17, s.on && s.i >= i + 0.5 ? k : n ? i + 1 : '·', 14, { c: '#fff' })}`).join('')}`;
+    return `${apFond()}${flR(24, 44, 88, 88, 14, '#fff', 'stroke="#c2cad8" stroke-width="2"')}${flR(50, 72, 36, 30, 4, '#1b2136')}${flT(68, 150, 'coffret', 13)}${flR(248, 44, 88, 88, 14, '#fff', 'stroke="#c2cad8" stroke-width="2"')}${flR(274, 72, 36, 30, 4, '#1b2136')}${flT(292, 150, 'bureau', 13)}${col.map((c, i) => flL(`M112 ${64 + i * 7}C160 ${64 + i * 7} 200 ${64 + P.indexOf(i + 1) * 7} 248 ${64 + P.indexOf(i + 1) * 7}`, c, 4)).join('')}
+ ${s.a ? flL('M68 88V222', '#4a5262', 9) : ''}${s.b ? flL('M292 88V222', '#4a5262', 9) : ''}${bo(20, 'émetteur', [1, 2, 3, 4, 5, 6, 7, 8], 1)}${bo(204, 'récepteur', P, 0)}`;
+  },
+  mural(s) {
+    return `${flR(0, 0, 360, 430, 0, '#ead9bb')}${flGrain(0, 0, 360, 430, '#dbc7a3', 60)}${s.vu ? `${flL('M236 0V430', '#4a5262', 20, 'opacity=".35"')}${flL('M236 0V430', '#f57c00', 7, 'opacity=".55"')}` : ''}${s.t1 ? `${flL('M212 40V300', '#23407c', 3, 'stroke-dasharray="7 6"')}` : ''}${s.t2 ? `${flL('M260 40V300', '#23407c', 3, 'stroke-dasharray="7 6"')}${flL('M236 60V280', '#c62828', 4)}${flT(236, 50, 'le câble', 14, { c: '#c62828' })}` : ''}
+ <g transform="translate(${s.x.toFixed(1)},${s.y.toFixed(1)})">${flR(-52, -78, 104, 196, 30, '#0a1230', 'opacity=".25" transform="translate(4,8)"')}${flR(-52, -78, 104, 196, 30, '#1f8f8a', 'stroke="#073f3c" stroke-width="2"')}${flC(0, -34, 32, '#0a1230')}${flC(0, -34, 24, s.b ? '#ff4b3a' : s.cal ? '#2fae63' : '#46527a')}${flC(0, -34, 9, '#0a1230')}${flR(-38, 12, 76, 40, 7, '#d5e2c0', 'stroke="#0a1230" stroke-width="2"')}${flT(0, 38, s.b ? 'courant' : s.cal ? 'prêt' : '- -', 15, { c: '#18230f' })}${apBout(-26, 66, 52, 36, 'CAL', 0, '#ffcf1a')}</g>`;
+  },
+  lux(s) {
+    return `${flR(0, 0, 360, 430, 0, '#e9e2d4')}${flR(0, 330, 360, 100, 0, '#c9b594')}${flR(110, 0, 140, 16, 4, '#8d97ab')}${flP('M120 16h120l70 214H50z', '#fff3b0', 'opacity=".55"')}${flR(22, 222, 316, 16, 4, '#b98b63', 'stroke="#7a5534" stroke-width="2"')}${flR(40, 238, 12, 110, 0, '#7a5534')}${flR(308, 238, 12, 110, 0, '#7a5534')}${s.om ? flP('M150 60q60 -30 92 20l20 142h-130z', '#23407c', 'opacity=".5"') : ''}${[70, 180, 290].map((x, i) => (s.p > i ? `${flC(x, 214, 5, '#1f9d55')}${flT(x, 202, [612, 548, 486][i], 14, { c: '#14703d' })}` : '')).join('')}
+ ${flC(s.x, s.y, 19, '#1b2136')}${flC(s.x, s.y - 2, 14, '#fff', 'stroke="#b6c0d2" stroke-width="2"')}${flL(`M${s.x.toFixed(1)} ${(s.y + 18).toFixed(1)}C${s.x.toFixed(1)} 290 180 260 180 300`, '#1b2136', 5)}
+ ${flR(110, 290, 140, 132, 22, '#0a1230', 'opacity=".22" transform="translate(3,7)"')}${flR(110, 290, 140, 132, 22, '#e8a413', 'stroke="#7a5200" stroke-width="2"')}${flR(120, 300, 120, 112, 14, '#232b42')}${apEcran(128, 308, 104, 46, s.t, 'lx')}${apBout(146, 366, 68, 34, 'HOLD', 0, '#56628a')}`;
+  },
+  dyna(s) {
+    return `${apFond()}${flR(110, 20, 140, 128, 10, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="2"')}${flT(180, 46, 'C20', 18)}${flT(180, 72, '2 N·m', 17, { c: s.lu ? '#c62828' : '#14204a' })}${s.lu ? flR(142, 54, 76, 24, 8, 'none', 'stroke="#c62828" stroke-width="3"') : ''}${flFil('M150 210V128', '#8b4513', 12)}${flFil('M210 210V128', '#1e88e5', 12)}${flVis(150, 116, 14)}${flVis(210, 116, 14)}
+ <g transform="translate(${s.x.toFixed(1)},${s.y.toFixed(1)})">${flR(-4, 0, 8, 74, 2, '#aab6c8', 'stroke="#6d7a90" stroke-width="1.5"')}<g transform="rotate(0)">${flR(-26, 72, 52, 176, 22, '#0a1230', 'opacity=".25" transform="translate(4,8)"')}${flR(-26, 72, 52, 176, 22, '#d8452e', 'stroke="#5e160c" stroke-width="2"')}${[-14, -4, 6].map(x => flR(x + Math.sin(s.r / 16) * 3, 84, 7, 152, 3, '#a8301d')).join('')}${flR(-24, 128, 48, 48, 6, '#fff', 'stroke="#5e160c" stroke-width="2"')}${flT(0, 160, fr(Math.round(s.n * 10) / 10), 20)}</g></g>${flT(300, 318, 'réglage', 13)}${apBout(268, 326, 64, 44, '+', 0, '#56628a')}${s.clic ? `${flEcl(s.x + 44, s.y + 60, 24)}${flT(s.x + 90, s.y + 40, 'clic !', 20, { c: '#c62828' })}` : ''}`;
+  }
+};
+
 // ─── src/40-ateliers/39m_multimetre.js ───
 /**
  * Labo multimètre : prendre l'appareil en main pour de vrai
@@ -81084,6 +82937,1349 @@ function suHome(back = home) {
   $('#bk').onclick = () => go(back);
   $('#go').onclick = () => va(nx < 0 ? ri(0, SU_N.length - 1) : nx);
   $$('[data-l]').forEach(b => (b.onclick = () => va(+b.dataset.l)));
+}
+
+// ─── src/40-ateliers/39x_expertise_points.js ───
+/**
+ * Labo d'expertise : ce qu'on contrôle dans une installation, et ce qu'on peut y trouver.
+ *
+ * XE_P[id] : { n quoi, ou pièce, d domaine (1 à 6, 0 : au-delà), q ce qu'on cherche, ap bon outil, alt outils admis, pq pourquoi cet outil,
+ *   v: [ { g gravité, a:[dessin, réglages], me mesure (comme dans les films), r ce qu'on lit, x explication, t travaux } ] }
+ * Gravité : 0 bon · 1 à refaire · 2 danger, on coupe.
+ */
+const XE_D = [
+  ['Au-delà des six points', 'Isolement, fuites, tension : ce qu’un bon électricien regarde en plus.'],
+  ['Coupure générale', 'Un seul geste pour tout couper, facile à atteindre.'],
+  ['Différentiel et terre', 'Un différentiel adapté, et une vraie prise de terre.'],
+  ['Surintensités', 'Chaque fil protégé par le bon calibre.'],
+  ['Salle de bains', 'Les volumes et la liaison équipotentielle.'],
+  ['Contacts directs', 'Rien de nu à portée de main.'],
+  ['Matériel vétuste ou inadapté', 'Ce qui n’a plus sa place dans un logement.']
+];
+/** La valise : id → [nom, ce que l'outil dit]. Les ids sont ceux des tutos quand il y en a un. */
+const XE_O = {
+  oeil: ['Mes yeux', 'regarde, sans rien mesurer'],
+  metre: ['Mètre ruban', 'donne une distance ou une hauteur'],
+  vat: ['VAT', 'dit s’il reste de la tension'],
+  multi: ['Multimètre', 'lit une tension, ou une résistance hors tension'],
+  pince: ['Pince', 'lit le courant qui passe dans un fil'],
+  fuite: ['Pince de fuite', 'lit ce qui s’échappe vers la terre'],
+  conti: ['Contrôleur : continuité', 'vérifie un fil de terre, d’un bout à l’autre'],
+  isol: ['Contrôleur : isolement', 'cherche un isolant blessé, sous 500 volts'],
+  diff: ['Contrôleur : différentiel', 'chronomètre la coupure à 30 milliampères'],
+  boucle: ['Contrôleur : terre', 'mesure la prise de terre, sans piquet'],
+  therm: ['Caméra thermique', 'montre ce qui chauffe'],
+  mural: ['Détecteur de câbles', 'cherche un câble dans un mur']
+};
+
+const XE_P = {
+  // ---------- 1. coupure générale
+  acces: {
+    n: 'La coupure générale',
+    ou: 'ent',
+    d: 1,
+    q: 'En cas de problème, peut-on tout couper vite, sans escabeau ?',
+    ap: 'metre',
+    alt: ['oeil'],
+    pq: 'Une manette de coupure doit s’atteindre : entre 0,90 m et 1,80 m du sol, sans rien déplacer.',
+    v: [
+      {
+        g: 0,
+        a: ['xagcp', { h: '1,30 m', lab: 'dégagé, dans l’entrée' }],
+        r: '1,30 m du sol, rien devant.',
+        x: 'À portée de main, dans l’entrée : même un enfant à qui on l’a montré peut tout couper.'
+      },
+      {
+        g: 1,
+        a: ['xagcp', { ob: 1, h: '2,05 m', lab: 'derrière une armoire' }],
+        r: '2,05 m du sol, derrière une armoire.',
+        x: 'Le jour où il faut couper, il faudra d’abord vider une armoire. On dégage l’accès, ou on déplace la coupure.',
+        t: 'Rendre la coupure générale accessible'
+      }
+    ]
+  },
+  coupe: {
+    n: 'Coupe-t-elle vraiment tout ?',
+    ou: 'gar',
+    d: 1,
+    q: 'Général baissé, reste-t-il de la tension quelque part ?',
+    ap: 'vat',
+    pq: 'Seul un VAT, testé avant et après, prouve l’absence de tension.',
+    v: [
+      {
+        g: 0,
+        a: [
+          'bornier',
+          {
+            t: 'Circuit du garage',
+            f: [
+              ['L', 'L'],
+              ['N', 'N'],
+              ['PE', 'T']
+            ]
+          }
+        ],
+        me: { t: 'VAT', a: 'L', b: 'N', v: '0', n: 'Général baissé', at: '0 V', ok: true },
+        r: 'Rien sur aucun conducteur.',
+        x: 'Tout est mort, partout. La coupure générale fait son travail.'
+      },
+      {
+        g: 2,
+        a: [
+          'bornier',
+          {
+            t: 'Circuit du garage',
+            f: [
+              ['L', 'L'],
+              ['N', 'N'],
+              ['PE', 'T']
+            ]
+          }
+        ],
+        me: { t: 'VAT', a: 'L', b: 'N', v: '230', n: 'Général baissé', at: '0 V', ok: false },
+        r: '230 volts, alors que tout est baissé !',
+        x: 'Quelqu’un a branché ce circuit avant la coupure générale. Le prochain qui se croira en sécurité touchera du 230 volts.',
+        t: 'Reprendre ce circuit en aval de la coupure générale'
+      }
+    ]
+  },
+  // ---------- 2. différentiel et terre
+  ddr: {
+    n: 'Le différentiel des prises',
+    ou: 'ent',
+    d: 2,
+    q: 'Quelle sensibilité protège les prises ?',
+    ap: 'oeil',
+    pq: 'C’est écrit dessus : il suffit de lire la face avant.',
+    v: [
+      {
+        g: 0,
+        a: ['xddr', { s: '30 mA', t: 'A', sur: 'prises et lave-linge' }],
+        r: '30 milliampères, type A.',
+        x: '30 milliampères : la sensibilité qui protège une personne. Le type A convient aux circuits du lave-linge et de la plaque.'
+      },
+      {
+        g: 1,
+        a: ['xddr', { s: '300 mA', t: 'AC', ko: 1, sur: 'seul différentiel du tableau' }],
+        r: '300 milliampères, et aucun 30.',
+        x: '300 milliampères limitent le risque d’incendie, mais ne protègent pas quelqu’un qui touche un fil. Il faut du 30 mA devant tous les circuits.',
+        t: 'Poser des différentiels 30 mA'
+      }
+    ]
+  },
+  essai: {
+    n: 'Le différentiel coupe-t-il ?',
+    ou: 'sej',
+    d: 2,
+    q: 'À 30 milliampères, en combien de temps coupe-t-il ?',
+    ap: 'diff',
+    pq: 'Le bouton T dit seulement que le mécanisme bouge. Le contrôleur crée la vraie fuite et mesure le temps.',
+    v: [
+      {
+        g: 0,
+        a: ['prise', {}],
+        me: {
+          t: 'D',
+          a: 'L',
+          b: 'T',
+          v: '26',
+          n: 'Temps de coupure à 30 mA',
+          at: 'moins de 300 ms',
+          ok: true
+        },
+        r: 'Il coupe en 26 millisecondes.',
+        x: 'Bien en dessous des 300 millisecondes permises.'
+      },
+      {
+        g: 2,
+        a: ['prise', {}],
+        me: {
+          t: 'D',
+          a: 'L',
+          b: 'T',
+          v: '>300',
+          n: 'Temps de coupure à 30 mA',
+          at: 'moins de 300 ms',
+          ok: false
+        },
+        r: 'Il ne coupe pas.',
+        x: 'Le voyant est vert, la manette est en haut, et il ne protège personne. C’est pire que rien : tout le monde lui fait confiance.',
+        t: 'Remplacer le différentiel aujourd’hui'
+      }
+    ]
+  },
+  terre: {
+    n: 'La prise de terre',
+    ou: 'ext',
+    d: 2,
+    q: 'Est-elle assez bonne pour le différentiel de branchement, un 500 mA ?',
+    ap: 'boucle',
+    pq: 'On cherche la résistance avec le sol. La continuité ne dit que l’état du fil.',
+    v: [
+      {
+        g: 0,
+        a: ['terre', {}],
+        me: { t: 'T', a: 'a', v: '48', n: 'Boucle de terre', at: 'moins de 100 Ω', ok: true },
+        r: '48 ohms.',
+        x: '50 volts ÷ 0,5 ampère : 100 ohms au plus. À 48, on a de la marge, même en été.'
+      },
+      {
+        g: 1,
+        a: ['terre', {}],
+        me: { t: 'T', a: 'a', v: '340', n: 'Boucle de terre', at: 'moins de 100 Ω', ok: false },
+        r: '340 ohms.',
+        x: 'Avec 500 mA, une carcasse pourrait monter à 170 volts avant que ça coupe. Il faut améliorer la terre, et du 30 mA partout en attendant.',
+        t: 'Refaire ou améliorer la prise de terre'
+      }
+    ]
+  },
+  prise: {
+    n: 'La terre d’une prise',
+    ou: 'chb',
+    d: 2,
+    q: 'La broche est là. Est-elle reliée à quelque chose ?',
+    ap: 'conti',
+    pq: 'Une broche ne prouve rien. On mesure le fil, de la prise jusqu’à la barrette.',
+    v: [
+      {
+        g: 0,
+        a: ['borne', {}],
+        me: {
+          t: 'C',
+          a: 'T',
+          v: '0,4',
+          n: 'Terre de la prise vers le tableau',
+          at: 'moins de 2 Ω',
+          ok: true
+        },
+        r: '0,4 ohm.',
+        x: 'Le fil de terre arrive, et il est bien serré.'
+      },
+      {
+        g: 1,
+        a: ['tissu', { terre: 0, lab: 'rien derrière la broche' }],
+        me: null,
+        r: 'Pas de continuité : aucun fil n’arrive.',
+        x: 'Une prise avec une broche qui ne sert à rien. Celui qui branche un appareil en métal se croit protégé. On tire une terre, ou une ligne neuve.',
+        t: 'Relier la terre des prises'
+      }
+    ]
+  },
+  linge: {
+    n: 'La terre du lave-linge',
+    ou: 'gar',
+    d: 2,
+    q: 'Sa carcasse est en métal, et le sol est humide.',
+    ap: 'conti',
+    pq: 'On vérifie que la carcasse est reliée à la terre, d’un bout à l’autre.',
+    v: [
+      {
+        g: 0,
+        a: ['borne', {}],
+        me: { t: 'C', a: 'T', v: '0,5', n: 'Carcasse vers la barrette', at: 'moins de 2 Ω', ok: true },
+        r: '0,5 ohm.',
+        x: 'S’il y a un défaut dans la machine, il partira par la terre et le différentiel coupera.'
+      },
+      {
+        g: 2,
+        a: ['borne', {}],
+        me: { t: 'C', a: 'T', v: '>999', n: 'Carcasse vers la barrette', at: 'moins de 2 Ω', ok: false },
+        r: 'Aucune continuité.',
+        x: 'Une machine en métal, de l’eau, et pas de terre : au premier défaut, c’est la personne qui servira de fil de terre. On débranche tout de suite.',
+        t: 'Rétablir la terre du lave-linge'
+      }
+    ]
+  },
+  eau: {
+    n: 'Les tuyaux à la terre',
+    ou: 'gar',
+    d: 2,
+    q: 'Eau et gaz en métal : sont-ils reliés à la terre de la maison ?',
+    ap: 'conti',
+    pq: 'La liaison équipotentielle principale relie tout ce qui entre en métal dans la maison.',
+    v: [
+      {
+        g: 0,
+        a: ['barre', {}],
+        r: '0,3 ohm entre le tuyau et la barrette.',
+        x: 'Tout ce qui est en métal est au même potentiel : aucune tension ne peut apparaître entre deux tuyaux.'
+      },
+      {
+        g: 1,
+        a: ['terre', { ouv: 1, lab: 'le tuyau n’est relié à rien' }],
+        r: 'Aucune liaison.',
+        x: 'Un défaut sur la chaudière pourrait mettre les tuyaux sous tension par rapport au reste. On relie, à l’entrée de la maison.',
+        t: 'Créer la liaison équipotentielle principale'
+      }
+    ]
+  },
+  borne: {
+    n: 'Le différentiel de la borne',
+    ou: 'gar',
+    d: 2,
+    q: 'Une voiture électrique charge ici. Le bon type ?',
+    ap: 'oeil',
+    pq: 'Le type est écrit sur l’appareil, à côté d’un petit dessin.',
+    v: [
+      {
+        g: 0,
+        a: ['xddr', { s: '30 mA', t: 'F', sur: 'borne de recharge' }],
+        r: '30 mA, type F, pour elle seule.',
+        x: 'Une ligne et un différentiel dédiés, d’un type accepté par la notice de la borne.'
+      },
+      {
+        g: 1,
+        a: ['xddr', { s: '30 mA', t: 'AC', kt: 1, sur: 'borne de recharge' }],
+        r: '30 mA, mais type AC.',
+        x: 'Une voiture en charge peut créer des courants de défaut avec du continu. Un type AC ne les voit pas, et peut même se bloquer. La notice de la borne donne le type à poser : A, F ou B.',
+        t: 'Remplacer par un différentiel du type demandé'
+      }
+    ]
+  },
+  // ---------- 3. surintensités
+  calibre: {
+    n: 'Calibre et section',
+    ou: 'ent',
+    d: 3,
+    q: 'Le disjoncteur va-t-il avec la grosseur des fils ?',
+    ap: 'oeil',
+    pq: 'On lit le calibre sur l’appareil, et on regarde la section des fils qui en partent.',
+    v: [
+      {
+        g: 0,
+        a: ['disj', { c: 'C16', lab: 'fils de 1,5 mm²' }],
+        r: '16 ampères sur du 1,5 mm².',
+        x: 'C’est la limite pour du 1,5 mm². Le fil est protégé.'
+      },
+      {
+        g: 2,
+        a: ['disj', { c: 'C32', lab: 'fils de 1,5 mm²' }],
+        r: '32 ampères sur du 1,5 mm² !',
+        x: 'Le fil peut porter deux fois trop de courant sans que rien ne coupe. Il chauffera dans le mur. On remet un 16 ampères avant de partir.',
+        t: 'Remplacer le 32 A par un 16 A'
+      }
+    ]
+  },
+  charge: {
+    n: 'Le circuit de la cuisine',
+    ou: 'cui',
+    d: 3,
+    q: 'Le midi, combien d’ampères passent dans ce circuit de 20 A ?',
+    ap: 'pince',
+    pq: 'La pince lit le courant sans rien couper, avec les appareils en marche.',
+    v: [
+      {
+        g: 0,
+        a: ['cable', { t: 'bon' }],
+        me: { t: 'A', a: 'L', v: '12,6', n: 'Four, bouilloire et hotte', at: 'moins de 20 A', ok: true },
+        r: '12,6 ampères.',
+        x: 'Loin des 20 ampères. Les appareils sont bien répartis.'
+      },
+      {
+        g: 1,
+        a: ['cable', { t: 'chaud' }],
+        me: { t: 'A', a: 'L', v: '24,8', n: 'Four, bouilloire, friteuse', at: 'moins de 20 A', ok: false },
+        r: '24,8 ampères.',
+        x: 'Il ne saute pas encore, mais le câble chauffe tous les midis. Le four doit avoir son propre circuit.',
+        t: 'Créer un circuit dédié pour le four'
+      }
+    ]
+  },
+  serrage: {
+    n: 'Les bornes du tableau',
+    ou: 'ent',
+    d: 3,
+    q: 'Plaque allumée depuis vingt minutes : quelque chose chauffe-t-il ?',
+    ap: 'therm',
+    pq: 'Une borne desserrée ne se voit pas à l’œil. Elle chauffe, et la caméra la montre sans rien toucher.',
+    v: [
+      {
+        g: 0,
+        a: ['xtherm', { ch: 0 }],
+        r: 'Toutes les bornes vers 31 °C.',
+        x: 'Des éléments identiques, des températures identiques : rien à signaler.'
+      },
+      {
+        g: 2,
+        a: ['xtherm', { ch: 1 }],
+        r: '78 °C sur une borne, 31 sur les autres.',
+        x: 'Un mauvais serrage. C’est comme ça que commencent les feux de tableau. On coupe, on recoupe le fil, on resserre au couple.',
+        t: 'Refaire la connexion et serrer au couple'
+      }
+    ]
+  },
+  fusible: {
+    n: 'Les protections du vieux tableau',
+    ou: 'ent',
+    d: 3,
+    q: 'Qu’y a-t-il derrière ce petit couvercle ?',
+    ap: 'oeil',
+    pq: 'On coupe, on ouvre, on regarde.',
+    v: [
+      {
+        g: 0,
+        a: ['xfus', { e: 'disj', lab: 'un disjoncteur divisionnaire' }],
+        r: 'Un disjoncteur récent.',
+        x: 'Il protège, et il se réarme sans rien bricoler.'
+      },
+      {
+        g: 1,
+        a: ['xfus', { e: 'fil', lab: 'un simple fil tendu' }],
+        r: 'Un porte-fusible à fil, à recharger soi-même.',
+        x: 'On y tend le fil qu’on a sous la main, souvent trop gros. Plus personne ne sait à combien il coupe. On remplace par des disjoncteurs.',
+        t: 'Remplacer les porte-fusibles à fil'
+      }
+    ]
+  },
+  // ---------- 4. salle de bains
+  volume: {
+    n: 'La prise près de la douche',
+    ou: 'sdb',
+    d: 4,
+    q: 'Est-elle assez loin ?',
+    ap: 'metre',
+    pq: 'Les volumes se mesurent. À l’œil, on se trompe toujours de quelques centimètres.',
+    v: [
+      {
+        g: 0,
+        a: ['volumes', { x: 82, lab: 'hors volume' }],
+        r: '82 centimètres du bord.',
+        x: 'Au-delà de 60 centimètres : elle est hors volume. Il faut quand même un 30 mA devant.'
+      },
+      {
+        g: 1,
+        a: ['volumes', { x: 42, lab: 'dans le volume 2' }],
+        r: '42 centimètres du bord.',
+        x: 'Volume 2 : aucune prise ordinaire n’y est admise. On la recule à plus de 60 centimètres.',
+        t: 'Déplacer la prise hors volume'
+      }
+    ]
+  },
+  les: {
+    n: 'La liaison cachée',
+    ou: 'sdb',
+    d: 4,
+    q: 'Tuyaux, bac en métal, chauffage : sont-ils tous reliés entre eux ?',
+    ap: 'conti',
+    pq: 'La liaison équipotentielle est souvent derrière un carreau. On la prouve en la mesurant.',
+    v: [
+      {
+        g: 0,
+        a: ['borne', {}],
+        me: { t: 'C', a: 'T', v: '0,2', n: 'Tuyau et terre de la pièce', at: 'moins de 2 Ω', ok: true },
+        r: '0,2 ohm partout.',
+        x: 'Mouillé, pieds nus, on peut toucher deux choses à la fois : elles sont au même potentiel.'
+      },
+      {
+        g: 1,
+        a: ['borne', {}],
+        me: { t: 'C', a: 'T', v: '>999', n: 'Tuyau et terre de la pièce', at: 'moins de 2 Ω', ok: false },
+        r: 'Le chauffage n’est relié à rien.',
+        x: 'Entre le chauffage et le robinet, une tension peut apparaître. Là où la peau est mouillée, c’est le pire endroit. On crée la liaison.',
+        t: 'Créer la liaison équipotentielle de la salle de bains'
+      }
+    ]
+  },
+  bain: {
+    n: 'La lampe de la baignoire',
+    ou: 'sdb',
+    d: 4,
+    q: 'Peut-elle être là ?',
+    ap: 'oeil',
+    alt: ['metre'],
+    pq: 'On regarde ce que c’est, et ce qui est écrit dessus : l’indice de protection et la classe.',
+    v: [
+      {
+        g: 0,
+        a: ['xlum', { lab: 'au-dessus de 2,25 m, IPX5' }],
+        r: 'Un spot IPX5, classe II, à 2,40 m.',
+        x: 'Hors de portée, étanche, à double isolation. Rien à redire.'
+      },
+      {
+        g: 2,
+        a: ['xlum', { ko: 1, lab: 'une ampoule nue, à portée de main' }],
+        r: 'Une ampoule sur un fil, à 1,70 m.',
+        x: 'Debout dans la baignoire, mouillé, on la touche. On coupe ce circuit et on la dépose tout de suite.',
+        t: 'Déposer l’ampoule, poser un luminaire adapté'
+      }
+    ]
+  },
+  // ---------- 5. contacts directs
+  capot: {
+    n: 'La façade du tableau',
+    ou: 'ent',
+    d: 5,
+    q: 'Peut-on toucher du cuivre sans outil ?',
+    ap: 'oeil',
+    pq: 'On regarde. Et on garde ses doigts pour soi.',
+    v: [
+      {
+        g: 0,
+        a: ['xcapot', { lab: 'les places vides sont bouchées' }],
+        r: 'Capot en place, obturateurs posés.',
+        x: 'Aucun doigt ne peut passer, même un petit.'
+      },
+      {
+        g: 2,
+        a: ['xcapot', { ko: 1, lab: 'du cuivre sous tension' }],
+        r: 'Deux obturateurs manquent : on voit les barres.',
+        x: 'Un enfant y passe la main. Deux obturateurs à quelques euros, et on les pose avant de partir.',
+        t: 'Poser les obturateurs manquants'
+      }
+    ]
+  },
+  casse: {
+    n: 'La prise derrière le canapé',
+    ou: 'sej',
+    d: 5,
+    q: 'Dans quel état est-elle ?',
+    ap: 'oeil',
+    pq: 'Il faut déplacer le canapé, et regarder.',
+    v: [
+      {
+        g: 0,
+        a: ['xprise', { lab: 'intacte' }],
+        r: 'Entière, bien fixée.',
+        x: 'Rien ne bouge, rien n’est noirci.'
+      },
+      {
+        g: 2,
+        a: ['xprise', { ko: 1, lab: 'les bornes sont à nu' }],
+        r: 'La façade est cassée, on voit les fils.',
+        x: 'Une borne sous tension à portée d’enfant. On coupe le circuit et on remplace la prise aujourd’hui.',
+        t: 'Remplacer la prise cassée'
+      }
+    ]
+  },
+  plafond: {
+    n: 'Le plafond de la chambre',
+    ou: 'chb',
+    d: 5,
+    q: 'Il n’y a pas de lampe. Qu’y a-t-il ?',
+    ap: 'oeil',
+    pq: 'On lève la tête.',
+    v: [
+      {
+        g: 0,
+        a: ['dcl', {}],
+        r: 'Une boîte DCL avec son couvercle.',
+        x: 'Prête pour une lampe, et rien de nu en attendant.'
+      },
+      {
+        g: 2,
+        a: ['xnu', { lab: 'du cuivre nu, sous tension' }],
+        r: 'Deux fils nus qui pendent.',
+        x: 'Il suffit d’appuyer sur l’interrupteur pour qu’ils soient sous 230 volts. On isole tout de suite, puis on pose une boîte DCL.',
+        t: 'Poser une boîte DCL au plafond'
+      }
+    ]
+  },
+  // ---------- 6. vétuste, inadapté
+  tissu: {
+    n: 'Les fils derrière une prise',
+    ou: 'chb',
+    d: 6,
+    q: 'Circuit coupé, prise ouverte. En quoi sont-ils ?',
+    ap: 'oeil',
+    pq: 'La gaine d’un fil raconte son âge.',
+    v: [
+      {
+        g: 0,
+        a: ['borne', { lab: 'cuivre rigide, gaine souple' }],
+        r: 'Des fils en plastique, aux bonnes couleurs.',
+        x: 'Isolant sain, couleurs respectées.'
+      },
+      {
+        g: 1,
+        a: ['tissu', { terre: 0, lab: 'gainés de tissu' }],
+        r: 'Des fils gainés de tissu, qui s’effritent.',
+        x: 'L’isolant tombe en poussière dès qu’on le plie. Une ligne neuve, sans attendre dix ans de plus.',
+        t: 'Remplacer les conducteurs anciens'
+      }
+    ]
+  },
+  domino: {
+    n: 'Les combles',
+    ou: 'com',
+    d: 6,
+    q: 'Comment sont faites les connexions ?',
+    ap: 'oeil',
+    pq: 'On soulève la laine, on suit les câbles.',
+    v: [
+      {
+        g: 0,
+        a: ['comble', { e: 'boite', lab: 'boîte fermée et accessible' }],
+        r: 'Une boîte fixée à la charpente, étiquetée.',
+        x: 'Accessible, fermée, repérée.'
+      },
+      {
+        g: 2,
+        a: ['comble', { e: 'cache', lab: 'dominos brunis, sous la laine' }],
+        r: 'Des dominos noircis, noyés dans la laine.',
+        x: 'Ça a déjà chauffé, au milieu d’un isolant, là où personne ne va. On coupe ce circuit, et on refait la connexion dans une boîte.',
+        t: 'Refaire les connexions dans une boîte'
+      }
+    ]
+  },
+  apparent: {
+    n: 'Les fils du séjour',
+    ou: 'sej',
+    d: 6,
+    q: 'Quelqu’un a ajouté une prise. Comment passe la ligne ?',
+    ap: 'oeil',
+    pq: 'On suit la ligne des yeux, d’un bout à l’autre.',
+    v: [
+      {
+        g: 0,
+        a: ['moulure', { lab: 'sous moulure, bien fermée' }],
+        r: 'Trois conducteurs dans une moulure.',
+        x: 'Protégés des chocs sur toute la longueur.'
+      },
+      {
+        g: 1,
+        a: ['xfil', { lab: 'des fils agrafés à la plinthe' }],
+        r: 'Des conducteurs agrafés, sans gaine ni terre.',
+        x: 'Un conducteur isolé ne se pose jamais seul le long d’un mur : il lui faut un conduit, une moulure ou une goulotte.',
+        t: 'Remettre la ligne sous moulure, avec une terre'
+      }
+    ]
+  },
+  multip: {
+    n: 'Le bureau',
+    ou: 'chb',
+    d: 6,
+    q: 'Un ordinateur, une imprimante, un chauffage d’appoint. Comment sont-ils branchés ?',
+    ap: 'oeil',
+    pq: 'On regarde sous le bureau.',
+    v: [
+      {
+        g: 0,
+        a: ['xprise', { lab: 'une prise par appareil' }],
+        r: 'Assez de prises murales.',
+        x: 'Chacun sa prise, rien à dire.'
+      },
+      {
+        g: 1,
+        a: ['xmulti', { lab: 'trois multiprises en chaîne' }],
+        r: 'Trois multiprises l’une dans l’autre.',
+        x: 'Tout le courant passe par la première. Avec un chauffage au bout, elle fond. Il manque des prises : on en ajoute.',
+        t: 'Ajouter des prises au bureau'
+      }
+    ]
+  },
+  couleur: {
+    n: 'L’interrupteur de l’entrée',
+    ou: 'ent',
+    d: 6,
+    q: 'Circuit coupé, on l’ouvre. Les couleurs disent-elles vrai ?',
+    ap: 'oeil',
+    pq: 'La couleur d’un fil est une promesse faite à celui qui viendra après.',
+    v: [
+      {
+        g: 0,
+        a: ['xcoul', { lab: 'phase marron, retour orange' }],
+        r: 'Phase marron, retour orange.',
+        x: 'Chacun sait à quoi il a affaire.'
+      },
+      {
+        g: 2,
+        a: ['xcoul', { ko: 1, lab: 'la phase en vert et jaune !' }],
+        r: 'La phase passe dans le fil vert et jaune.',
+        x: 'Le vert et jaune, c’est la terre, et rien d’autre. Le prochain qui le prendra à pleine main croira toucher du sûr. On remplace ce fil.',
+        t: 'Remplacer le conducteur vert et jaune utilisé en phase'
+      }
+    ]
+  },
+  // ---------- au-delà
+  isole: {
+    n: 'Le câble de la cave',
+    ou: 'gar',
+    d: 0,
+    q: 'L’eau est montée ici l’hiver dernier. Le câble a-t-il souffert ?',
+    ap: 'isol',
+    pq: 'À l’ohmmètre, un isolant mouillé semble bon. Il faut 500 volts pour qu’il avoue.',
+    v: [
+      {
+        g: 0,
+        a: ['borne', {}],
+        me: { t: 'M', a: 'L', b: 'T', v: '>200', n: 'Isolement sous 500 V', at: 'au moins 0,5 MΩ', ok: true },
+        r: 'Plus de 200 mégohms.',
+        x: 'L’eau est passée, l’isolant a tenu.'
+      },
+      {
+        g: 2,
+        a: ['borne', {}],
+        me: {
+          t: 'M',
+          a: 'L',
+          b: 'T',
+          v: '0,06',
+          n: 'Isolement sous 500 V',
+          at: 'au moins 0,5 MΩ',
+          ok: false
+        },
+        r: '0,06 mégohm.',
+        x: 'Presque dix fois trop peu : l’humidité est dans le câble. On ne remet pas ce circuit sous tension.',
+        t: 'Remplacer le câble de la cave'
+      }
+    ]
+  },
+  perdu: {
+    n: 'Les petites fuites',
+    ou: 'cui',
+    d: 0,
+    q: 'Le 30 mA saute une fois par semaine, sans raison. Combien s’échappe en permanence ?',
+    ap: 'fuite',
+    pq: 'Phase et neutre ensemble dans la pince : ce qui reste, c’est la fuite.',
+    v: [
+      {
+        g: 0,
+        a: ['cable', { t: 'bon' }],
+        me: { t: 'F', a: 'L', v: '3,8', n: 'Phase et neutre ensemble', at: 'moins de 10 mA', ok: true },
+        r: '3,8 milliampères.',
+        x: 'Normal : chaque appareil électronique en laisse passer un peu.'
+      },
+      {
+        g: 1,
+        a: ['cable', { t: 'bon' }],
+        me: { t: 'F', a: 'L', v: '21,5', n: 'Phase et neutre ensemble', at: 'moins de 10 mA', ok: false },
+        r: '21,5 milliampères.',
+        x: 'Trop d’appareils derrière le même 30 mA, qui a le droit de couper dès 15. On répartit les circuits sur deux différentiels.',
+        t: 'Répartir les circuits sur un différentiel de plus'
+      }
+    ]
+  },
+  chute: {
+    n: 'La prise du fond du jardin',
+    ou: 'ext',
+    d: 0,
+    q: 'La tondeuse peine. Combien de volts arrivent, en charge ?',
+    ap: 'multi',
+    pq: 'On mesure la tension à la prise, avec un appareil en marche.',
+    v: [
+      {
+        g: 0,
+        a: ['prise', {}],
+        me: { t: 'V', a: 'L', b: 'N', v: '225', n: 'En charge', at: '207 à 253 V', ok: true },
+        r: '225 volts.',
+        x: 'Cinq volts perdus en route : la section est bonne.'
+      },
+      {
+        g: 1,
+        a: ['prise', {}],
+        me: { t: 'V', a: 'L', b: 'N', v: '201', n: 'En charge', at: '207 à 253 V', ok: false },
+        r: '201 volts.',
+        x: 'Trop de longueur pour des fils trop fins. Le moteur force et chauffe. On grossit la section.',
+        t: 'Refaire la ligne en plus grosse section'
+      }
+    ]
+  },
+  bassin: {
+    n: 'Le transformateur de la piscine',
+    ou: 'ext',
+    d: 0,
+    q: 'À quelle distance de l’eau est-il ?',
+    ap: 'metre',
+    pq: 'Autour d’un bassin, tout se joue en mètres.',
+    v: [
+      {
+        g: 0,
+        a: ['piscine', { x: 5, gros: 1, lab: 'dans le local' }],
+        r: '5 mètres, dans le local technique.',
+        x: 'Hors des volumes : seul le 12 volts va vers l’eau.'
+      },
+      {
+        g: 2,
+        a: ['piscine', { x: 1, lab: 'sous la margelle' }],
+        r: '1 mètre, sous la margelle.',
+        x: 'Du 230 volts dans le volume 1, au bord de l’eau. On coupe, et personne ne se baigne avant qu’il soit déplacé.',
+        t: 'Déplacer le transformateur hors des volumes'
+      }
+    ]
+  }
+};
+
+// ─── src/40-ateliers/39y_expertise.js ───
+/**
+ * Labo d'expertise : on t'appelle pour dire ce que vaut une installation.
+ *
+ * Une maison en coupe, des points à contrôler. Pour chacun : choisir l'outil, lire, décider (bon, à refaire, danger).
+ * Puis le rapport : l'ordre des travaux, et les mots pour le dire au client.
+ * XE_L : dossiers écrits, [point, variante]. « Dossier surprise » : tirage au sort.
+ * État enregistré : S.exp = { n dossiers faits, best: { id: note } }.
+ */
+const XE_L = [
+  {
+    id: 'studio',
+    t: 'Le studio à louer',
+    cl: 'M. Tessier',
+    an: 1978,
+    h: 'Il veut louer son studio en septembre. « Tout marche, je veux juste être sûr. »',
+    p: [
+      ['acces', 0],
+      ['ddr', 1],
+      ['volume', 1],
+      ['prise', 0],
+      ['casse', 1]
+    ]
+  },
+  {
+    id: 'chef',
+    t: 'Vieux, mais sain',
+    cl: 'Mme Aubert',
+    an: 1984,
+    h: 'Son neveu lui a dit que tout était à refaire. Le devis fait 14 000 euros. Elle veut un deuxième avis.',
+    p: [
+      ['acces', 0],
+      ['ddr', 0],
+      ['essai', 0],
+      ['terre', 0],
+      ['calibre', 0],
+      ['capot', 1],
+      ['serrage', 0],
+      ['les', 0]
+    ]
+  },
+  {
+    id: 'grandmere',
+    t: 'La maison de la grand-mère',
+    cl: 'M. Nogaret',
+    an: 1955,
+    h: 'Il hérite de la maison, et y emménage dans deux mois avec ses enfants.',
+    p: [
+      ['acces', 1],
+      ['fusible', 1],
+      ['tissu', 1],
+      ['terre', 1],
+      ['domino', 1],
+      ['plafond', 1],
+      ['bain', 0],
+      ['eau', 1]
+    ]
+  },
+  {
+    id: 'beaufrere',
+    t: 'Refait par le beau-frère',
+    cl: 'Mme Pereira',
+    an: 2019,
+    h: 'Elle achète. Tout est neuf, tout est blanc. « Le vendeur a tout refait lui-même, avec son beau-frère. »',
+    p: [
+      ['ddr', 0],
+      ['calibre', 1],
+      ['couleur', 1],
+      ['prise', 1],
+      ['essai', 0],
+      ['volume', 1],
+      ['apparent', 0],
+      ['capot', 0],
+      ['coupe', 1]
+    ]
+  },
+  {
+    id: 'coloc',
+    t: 'La colocation à cinq',
+    cl: 'M. Ferry',
+    an: 1996,
+    h: 'Cinq étudiants, une cuisine. Le tableau sent le chaud le midi.',
+    p: [
+      ['serrage', 1],
+      ['charge', 1],
+      ['multip', 1],
+      ['essai', 0],
+      ['perdu', 1],
+      ['casse', 0],
+      ['ddr', 0]
+    ]
+  },
+  {
+    id: 'cave',
+    t: 'Après l’inondation',
+    cl: 'M. Le Goff',
+    an: 1989,
+    h: 'La rivière est montée dans la cave. Il voudrait remettre le courant ce soir.',
+    p: [
+      ['isole', 1],
+      ['linge', 1],
+      ['essai', 1],
+      ['terre', 0],
+      ['eau', 0],
+      ['serrage', 0]
+    ]
+  },
+  {
+    id: 'gite',
+    t: 'Le gîte et sa piscine',
+    cl: 'Mme Santoni',
+    an: 2004,
+    h: 'Les premiers vacanciers arrivent samedi. L’assurance demande un contrôle.',
+    p: [
+      ['bassin', 1],
+      ['terre', 0],
+      ['chute', 1],
+      ['essai', 0],
+      ['les', 1],
+      ['bain', 0],
+      ['acces', 0],
+      ['casse', 0]
+    ]
+  },
+  {
+    id: 'voiture',
+    t: 'La voiture dans le garage',
+    cl: 'M. Osman',
+    an: 2011,
+    h: 'Il a fait poser une borne il y a un an, pas cher. Sa voiture refuse parfois de charger.',
+    p: [
+      ['borne', 1],
+      ['terre', 1],
+      ['serrage', 1],
+      ['calibre', 0],
+      ['ddr', 0],
+      ['coupe', 0],
+      ['perdu', 0]
+    ]
+  },
+  {
+    id: 'bebe',
+    t: 'Une chambre pour bientôt',
+    cl: 'Mme Kessler',
+    an: 1991,
+    h: 'Le bébé arrive dans trois mois. Elle veut que rien ne puisse lui arriver.',
+    p: [
+      ['plafond', 1],
+      ['casse', 1],
+      ['capot', 1],
+      ['multip', 0],
+      ['tissu', 0],
+      ['prise', 1],
+      ['essai', 0],
+      ['ddr', 1]
+    ]
+  },
+  {
+    id: 'neuf',
+    t: 'Réception d’une maison neuve',
+    cl: 'M. et Mme Diallo',
+    an: 2026,
+    h: 'Ils reçoivent les clés demain. Ils veulent un œil de plus avant de signer.',
+    p: [
+      ['acces', 0],
+      ['ddr', 0],
+      ['essai', 0],
+      ['terre', 0],
+      ['les', 1],
+      ['volume', 0],
+      ['serrage', 0],
+      ['isole', 0],
+      ['prise', 0],
+      ['bain', 0]
+    ]
+  }
+];
+/** Ce qu'on dit au client. b : la bonne réponse. */
+const XE_C = [
+  {
+    si: g => g[2],
+    q: '« Je peux dormir ici ce soir ? »',
+    o: [
+      'Oui : j’ai coupé ce qui est dangereux, le reste marche. Voici ce qui reste éteint, et pourquoi',
+      'Oui, ne vous inquiétez pas',
+      'Partez tout de suite, tout est dangereux'
+    ],
+    e: 'On dit la vérité, sans minimiser ni affoler, et on laisse par écrit ce qui est coupé.'
+  },
+  {
+    si: g => !g[2] && g[1],
+    q: '« Alors, c’est dangereux ? »',
+    o: [
+      'Rien ne presse aujourd’hui, mais voici ce qu’il faut refaire, et dans quel ordre',
+      'Oui, il faut tout casser',
+      'Non, laissez comme ça'
+    ],
+    e: 'Aucun danger immédiat, mais des défauts réels : on les écrit, avec un ordre et un prix.'
+  },
+  {
+    si: () => true,
+    q: '« Si je répare moi-même, vous me signez le papier ? »',
+    o: [
+      'Non : je signe ce que j’ai fait ou contrôlé, pas ce que je n’ai pas vu',
+      'Oui, si vous me montrez une photo',
+      'Oui, entre nous'
+    ],
+    e: 'Une signature engage la responsabilité de celui qui signe. On peut revenir contrôler, et signer ce contrôle.'
+  },
+  {
+    si: (g, d) => d.an < 2000,
+    q: '« C’est vieux, donc il faut tout refaire ? »',
+    o: [
+      'Non : je refais ce qui est défectueux. L’âge seul n’est pas un défaut',
+      'Oui, plus c’est neuf, mieux c’est',
+      'Non, on ne touche jamais à une vieille installation'
+    ],
+    e: 'Une installation ancienne peut être saine. On juge ce qu’on a mesuré, pas la couleur des interrupteurs.'
+  },
+  {
+    si: () => true,
+    q: '« Ce rapport, il me suffit pour vendre ? »',
+    o: [
+      'Non : pour une vente, il faut l’état officiel, fait par un diagnostiqueur certifié',
+      'Oui, il suffit de le photocopier',
+      'Oui, s’il a moins de dix ans'
+    ],
+    e: 'Pour vendre un logement dont l’installation a plus de 15 ans, il faut l’état de l’installation intérieure d’électricité. Il est valable 3 ans pour une vente, 6 ans pour une location.'
+  },
+  {
+    si: g => g[2] + g[1] > 2,
+    q: '« Je n’ai pas l’argent pour tout. Par quoi on commence ? »',
+    o: [
+      'D’abord ce qui peut blesser ou mettre le feu, le reste ensuite, étape par étape',
+      'Par ce qui se voit le plus',
+      'Tout ou rien'
+    ],
+    e: 'La sécurité des personnes, puis l’incendie, puis le confort. Un devis en plusieurs étapes aide le client à se lancer.'
+  }
+];
+const xeS = () => S.exp || (S.exp = { n: 0, best: {} });
+const XE_G = [
+  ['Bon', '#1f9d55', 'Conforme, rien à faire'],
+  ['À refaire', '#d97706', 'Un défaut réel, à prévoir'],
+  ['Danger', '#d32f2f', 'Je coupe, ou je répare avant de partir']
+];
+/** Où sont les pièces sur la maison en coupe. */
+const XE_M = {
+  com: [180, 62],
+  sdb: [98, 128],
+  chb: [250, 128],
+  sej: [84, 208],
+  ent: [180, 208],
+  cui: [276, 208],
+  gar: [180, 284],
+  ext: [330, 262]
+};
+const XE_R = {
+  com: 'Combles',
+  sdb: 'Salle de bains',
+  chb: 'Chambre',
+  sej: 'Séjour',
+  ent: 'Entrée',
+  cui: 'Cuisine',
+  gar: 'Garage et cave',
+  ext: 'Dehors'
+};
+
+function xeMaison(d, F, cur) {
+  const par = {};
+  d.p.forEach(([k], i) => (par[XE_P[k].ou] || (par[XE_P[k].ou] = [])).push(i));
+  const R = (x, y, w, h, c) => flR(x, y, w, h, 0, c, 'stroke="#4a4038" stroke-width="3"');
+  const nuit = d.an < 1970 ? '#e8dcc4' : '#eef1f6';
+  let h = `<defs><linearGradient id="xeci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#dff2fc"/></linearGradient></defs>${flR(0, 0, 360, 330, 0, 'url(#xeci)')}${flR(0, 246, 360, 84, 0, '#8d6440')}${flR(0, 242, 360, 7, 0, '#5f9a45')}
+ ${flP('M14 92L180 14L346 92z', '#b4533a', 'stroke="#6e2c1c" stroke-width="3"')}${flP('M66 88L180 34L294 88z', '#5b4632')}
+ ${R(36, 90, 124, 76, '#d3e8f2')}${R(160, 90, 164, 76, nuit)}${R(36, 166, 100, 80, nuit)}${R(136, 166, 82, 80, '#e6ddcf')}${R(218, 166, 106, 80, '#f3ecd8')}${R(60, 246, 240, 72, '#b9bec9')}
+ ${flR(48, 146, 60, 16, 8, '#fff', 'stroke="#9aa6bb" stroke-width="2"')}${flR(272, 146, 44, 14, 4, '#7d8fc0')}${flR(48, 226, 52, 16, 6, '#c2693f')}${flR(236, 214, 80, 28, 3, '#fff', 'stroke="#b7a98c" stroke-width="2"')}${flR(196, 178, 16, 26, 2, '#fff', 'stroke="#8d97ab" stroke-width="2"')}${flR(238, 286, 42, 28, 4, '#fff', 'stroke="#8d97ab" stroke-width="2"')}${flC(259, 301, 9, '#a9d8f2', 'stroke="#8d97ab" stroke-width="2"')}`;
+  for (const [ou, L] of Object.entries(par)) {
+    const [x, y] = XE_M[ou];
+    L.forEach((i, j) => {
+      const f = F[i],
+        m = L.length > 3 ? Math.ceil(L.length / 2) : L.length, // plus de trois : deux rangées
+        l = Math.floor(j / m),
+        nb = Math.min(m, L.length - l * m),
+        X = Math.min(x, 341 - ((nb - 1) / 2) * 34) + ((j % m) - (nb - 1) / 2) * 34,
+        Y = L.length > 3 ? y - 17 + l * 34 : y,
+        c = f ? XE_G[f.dit][1] : i === cur ? '#ffcf1a' : '#23407c';
+      h += `<g data-i="${i}" role="button" tabindex="0" aria-label="${esc(XE_P[d.p[i][0]].n)}"><circle cx="${X}" cy="${Y}" r="22" fill="#fff" fill-opacity="0"/>${flC(X, Y, 15, c, 'stroke="#fff" stroke-width="3"')}${f ? (f.dit === 0 ? flL(`M${X - 6} ${Y}l4 5l8 -9`, '#fff', 3.5) : flT(X, Y + 6, f.dit === 1 ? '!' : '×', 18, { c: '#fff' })) : flT(X, Y + 5.5, '?', 16, { c: '#fff' })}</g>`;
+    });
+  }
+  return `<svg class="xe-m" viewBox="0 0 360 330" role="group" aria-label="La maison, vue en coupe">${h}</svg>`;
+}
+
+function xeHome(back = home) {
+  const s = xeS(),
+    n = XE_L.filter(d => s.best[d.id] != null).length;
+  app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="ht"><h1>Labo d’expertise</h1><p>On t’appelle pour savoir ce que vaut une installation. Tu fais le tour, tu choisis tes appareils, tu juges, et tu l’expliques au client.</p></header>
+ <button class="btn y rn-go" id="xs">${ic('dice')} Dossier surprise</button>
+ <h2 class="sec">Les dossiers ${n ? `<small>${n} sur ${XE_L.length}</small>` : ''}</h2><div class="xe-l">${XE_L.map(
+   d =>
+     `<button data-d="${d.id}">${xeMaison(d, [], -1)}<b>${esc(d.t)}</b><small>${d.an}, ${d.p.length} points à contrôler</small>${s.best[d.id] != null ? `<em class="${s.best[d.id] >= 14 ? 'ok' : ''}">${fr(s.best[d.id])}/20</em>` : ''}</button>`
+ ).join('')}</div>
+ <h2 class="sec">Ce que tu vas contrôler</h2><ol class="xe-d">${XE_D.slice(1)
+   .map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`)
+   .join('')}</ol>
+ <p class="note">Ces six points sont ceux de l’état officiel demandé pour vendre ou louer un logement quand l’installation a plus de 15 ans. Ce document-là est fait par un <b>diagnostiqueur certifié</b>. Toi, tu fais le même tour en électricien : pour dire quoi réparer, et dans quel ordre.</p>
+ <div class="tools">${toolBtn('t-app')}</div></div>`;
+  $('#bk').onclick = () => go(back);
+  $('#xs').onclick = () => go(() => xeDossier(xeSurprise(), back));
+  $$('[data-d]').forEach(
+    b =>
+      (b.onclick = () =>
+        go(() =>
+          xeDossier(
+            XE_L.find(d => d.id === b.dataset.d),
+            back
+          )
+        ))
+  );
+  toolBind(app);
+}
+/** Un dossier tiré au sort : 8 points, avec toujours au moins un danger et deux points sains. */
+function xeSurprise() {
+  const an = pick([1958, 1967, 1973, 1981, 1988, 1994, 2002, 2009, 2017]),
+    K = Object.keys(XE_P)
+      .filter(k => (an > 1975 || k !== 'borne') && (an < 1985 || !['tissu', 'fusible'].includes(k)))
+      .sort(() => Math.random() - 0.5),
+    dg = K.find(k => XE_P[k].v[1].g === 2),
+    L = [dg, ...K.filter(k => k !== dg)].slice(0, 8),
+    max = an < 1980 ? 5 : 3;
+  let m = 1;
+  const p = L.map((k, i) => [k, i === 0 ? 1 : m < max && Math.random() < 0.55 ? (m++, 1) : 0]).sort(
+    () => Math.random() - 0.5
+  );
+  const [cl, t, h] = pick([
+    ['M. Garrec', 'La maison du bout de la rue', 'Il hésite à l’acheter. L’agence attend sa réponse demain.'],
+    ['Mme Ziani', 'L’appartement du troisième', 'Elle a senti des picotements une fois, sans savoir où.'],
+    ['M. Pons', 'Le pavillon à rénover', 'Il commence les travaux lundi, et veut savoir ce qui se garde.'],
+    ['Mme Halimi', 'La maison de famille', 'Trois frères et sœurs, trois avis. Ils en veulent un quatrième.'],
+    [
+      'M. Weber',
+      'La location entre deux locataires',
+      'Le dernier est parti hier, le prochain arrive vendredi.'
+    ]
+  ]);
+  return { id: '', t, cl, an, h, p };
+}
+
+function xeDossier(d, back) {
+  const F = d.p.map(() => null), // { dit, outil: erreurs d'outil }
+    vrai = i => XE_P[d.p[i][0]].v[d.p[i][1]].g;
+  const accueil = () => {
+    app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><button class="back" id="bk">${ic('back')} Les dossiers</button>
+ <h2 class="an-t">${esc(d.t)}</h2><div class="xe-cl">${flPnj(pnjSvg(d.cl, 0), 0, 0, 160, 0)}<p><b>${esc(d.cl)}</b>${esc(d.h)}<small>Installation de ${d.an}</small></p></div>${xeMaison(d, [], -1)}<button class="btn y rn-go" id="go">${ic('lire')} Commencer le tour</button></div>`;
+    $('#bk').onclick = () => go(() => xeHome(back));
+    $('#go').onclick = () => go(tour);
+  };
+  const tour = () => {
+    const n = F.filter(Boolean).length,
+      tous = n === F.length;
+    app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><button class="back" id="bk">${ic('back')} Quitter</button>
+ <h2 class="an-t">${esc(d.t)}</h2>${xeMaison(d, F, -1)}<p class="xe-n">${tous ? 'Le tour est fini.' : `${n} point${n > 1 ? 's' : ''} sur ${F.length}. Touche un point d’interrogation.`}</p>
+ ${tous ? `<button class="btn y rn-go" id="ra">Écrire le rapport</button>` : ''}
+ <div class="xe-p">${d.p
+   .map(([k], i) => {
+     const P = XE_P[k],
+       f = F[i];
+     return `<button data-i="${i}" ${f ? 'disabled' : ''}><i style="background:${f ? XE_G[f.dit][1] : 'var(--line2)'}"></i><span><b>${esc(P.n)}</b><small>${XE_R[P.ou]}${f ? ` : ${XE_G[f.dit][0].toLowerCase()}` : ''}</small></span></button>`;
+   })
+   .join('')}</div></div>`;
+    $('#bk').onclick = () => go(() => xeHome(back));
+    app.querySelectorAll('[data-i]').forEach(b => {
+      if (!F[+b.dataset.i]) b.onclick = () => go(() => point(+b.dataset.i));
+    });
+    if (tous) $('#ra').onclick = () => go(rapport);
+  };
+  /** L'image du point. Avant l'avis (dit = 0), rien n'y trahit la réponse : ni étiquette, ni coche, ni valeur attendue. */
+  const image = (V, dit) => {
+    const e = {
+      k: 'gp',
+      x: '',
+      art: V.a[0],
+      a: dit ? V.a[1] : { ...V.a[1], lab: '', ko: V.a[0] === 'xddr' ? 0 : V.a[1].ko, kt: 0 },
+      v: V.r
+    };
+    if (V.me) e.me = dit ? V.me : { ...V.me, ok: null, at: '' };
+    return filmImage({ id: 'xe', cl: d.cl, h: '', st: [e] }, 0);
+  };
+  const point = i => {
+    const [k, vi] = d.p[i],
+      P = XE_P[k],
+      V = P.v[vi];
+    let err = 0;
+    const O = Object.keys(XE_O);
+    app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><button class="back" id="bk">${ic('back')} La maison</button>
+ <small class="xe-ou">${XE_R[P.ou]}, ${XE_D[P.d][0].toLowerCase()}</small><h2 class="an-t">${esc(P.n)}</h2><div id="xi"></div><p class="ap-x">${esc(P.q)}</p><div id="xx"></div></div>`;
+    $('#bk').onclick = () => go(tour);
+    $('#xx').innerHTML =
+      `<p class="ap-m">Que sors-tu de la valise ?</p><div class="xe-o">${O.map(o => `<button data-o="${o}"><b>${XE_O[o][0]}</b><small>${XE_O[o][1]}</small></button>`).join('')}</div><div id="xe"></div>`;
+    app.querySelectorAll('[data-o]').forEach(
+      b =>
+        (b.onclick = () => {
+          const o = b.dataset.o,
+            ok = o === P.ap || (P.alt || []).includes(o);
+          if (!ok) {
+            err++;
+            b.disabled = true;
+            fxSound('ko');
+            $('#xe').innerHTML =
+              `<p class="ap-no">${esc(XE_O[o][0])} ${esc(XE_O[o][1])}. Ce n’est pas ce qu’on cherche ici.</p>`;
+            return;
+          }
+          fxSound('ok');
+          fxBuzz(12);
+          lecture(err, o);
+        })
+    );
+    const lecture = (err, o) => {
+      $('#xi').innerHTML = `<div class="ap-s xe-i">${image(V, 0)}</div>`;
+      $('#xx').innerHTML =
+        `<p class="xe-r"><small>${esc(XE_O[o][0])}</small>${esc(V.r)}</p><p class="ap-m">Ton avis ?</p><div class="xe-v">${XE_G.map((g, j) => `<button data-g="${j}" style="--g:${g[1]}"><b>${g[0]}</b><small>${g[2]}</small></button>`).join('')}</div>`;
+      scrollTo({ top: 0, behavior: 'smooth' });
+      app.querySelectorAll('[data-g]').forEach(
+        b =>
+          (b.onclick = () => {
+            const j = +b.dataset.g,
+              ok = j === V.g;
+            F[i] = { dit: j, outil: err };
+            fxSound(ok ? 'ok' : 'ko');
+            if (ok) bump(true, 4);
+            const reste = F.some(f => !f);
+            $('#xi .xe-i').innerHTML = image(V, 1);
+            $('#xx').innerHTML =
+              `<p class="xe-r"><small>${esc(XE_O[o][0])}</small>${esc(V.r)}</p><div class="fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'C’est ça : ' : j === 0 ? 'Attention : ' : V.g === 0 ? 'Tu t’inquiètes pour rien : ' : 'Plutôt : '}${XE_G[V.g][0].toLowerCase()}.</b> ${esc(V.x)}</div>${err ? `<p class="ap-m">Pour l’outil : ${esc(P.pq)}</p>` : ''}<button class="btn y" id="xn" style="width:100%">${reste ? 'Point suivant' : 'Le tour est fini'}</button><button class="btn" id="xm" style="width:100%">Voir la maison</button>`;
+            $('#xn').onclick = () => {
+              const q = F.findIndex((f, z) => !f && z > i),
+                z = q >= 0 ? q : F.findIndex(f => !f);
+              go(z >= 0 ? () => point(z) : tour);
+            };
+            $('#xm').onclick = () => go(tour);
+            $('#xn').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          })
+      );
+    };
+  };
+  // ---------- le rapport ----------
+  const rapport = () => {
+    // les défauts réels, y compris ceux qu'on n'a pas vus : le chef les rajoute
+    const T = d.p.map((_, i) => i).filter(i => vrai(i) > 0),
+      G = [0, 1, 2].map(g => d.p.filter((_, i) => vrai(i) === g).length),
+      C = XE_C.filter(c => c.si(G, d))
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 2);
+    let ord = [],
+      fo = 0, // fautes d'ordre
+      fc = 0;
+    const L = T.slice().sort(() => Math.random() - 0.5);
+    const ordre = () => {
+      const maxi = Math.max(0, ...L.filter(i => !ord.includes(i)).map(vrai));
+      app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><h2 class="an-t">Le rapport</h2><p class="ap-x">Dans quel ordre fais-tu les travaux ? <b>Le plus urgent d’abord.</b></p><div class="xe-t">${L.map(
+        i => {
+          const V = XE_P[d.p[i][0]].v[d.p[i][1]],
+            n = ord.indexOf(i);
+          return `<button data-t="${i}" class="${n >= 0 ? 'on' : ''}" ${n >= 0 ? 'disabled' : ''}><i>${n >= 0 ? n + 1 : ''}</i><span><b>${esc(V.t)}</b><small>${esc(V.r)}</small></span></button>`;
+        }
+      ).join('')}</div><div id="xe"></div></div>`;
+      app.querySelectorAll('[data-t]').forEach(
+        b =>
+          (b.onclick = () => {
+            const i = +b.dataset.t;
+            if (vrai(i) < maxi) {
+              fo++;
+              fxSound('ko');
+              $('#xe').innerHTML =
+                `<p class="ap-no">Quelque chose est plus urgent : cherche ce qui peut blesser ou mettre le feu dès aujourd’hui.</p>`;
+              return;
+            }
+            fxSound('ok');
+            ord.push(i);
+            if (ord.length < L.length) ordre();
+            else {
+              ordre();
+              $('#xe').innerHTML =
+                `<button class="btn y" id="xn" style="width:100%">Parler au client</button>`;
+              $('#xn').onclick = () => go(() => client(0));
+              $('#xn').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          })
+      );
+    };
+    const client = q => {
+      if (q >= C.length) return note();
+      const c = C[q],
+        O = c.o.map((t, i) => [t, i]).sort(() => Math.random() - 0.5);
+      app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><h2 class="an-t">${esc(d.cl)} te demande</h2><div class="xe-cl">${flPnj(pnjSvg(d.cl, 0), 0, 0, 160, 1)}<p class="gros">${esc(c.q)}</p></div><div class="flm-r">${O.map(([t, i]) => `<button data-c="${i}">${esc(t)}</button>`).join('')}</div><div id="xe"></div></div>`;
+      app.querySelectorAll('[data-c]').forEach(
+        b =>
+          (b.onclick = () => {
+            const ok = b.dataset.c === '0';
+            if (!ok) fc++;
+            fxSound(ok ? 'ok' : 'ko');
+            if (ok) bump(true, 4);
+            app.querySelectorAll('[data-c]').forEach(z => {
+              z.disabled = true;
+              if (z.dataset.c === '0') z.classList.add('ok');
+              else if (z === b) z.classList.add('ko');
+            });
+            $('#xe').innerHTML =
+              `<div class="fb ${ok ? 'ok' : 'ko'}" style="margin:12px 0">${esc(c.e)}</div><button class="btn y" id="xn" style="width:100%">${q + 1 < C.length ? 'Suite' : 'Rendre le rapport'}</button>`;
+            $('#xn').onclick = () => go(() => client(q + 1));
+            $('#xn').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          })
+      );
+    };
+    const note = () => {
+      const N = F.length,
+        outil = F.filter(f => !f.outil).length / N,
+        // confondre « à refaire » et « danger » compte à moitié
+        avis = F.reduce((a, f, i) => a + (f.dit === vrai(i) ? 1 : f.dit && vrai(i) ? 0.5 : 0), 0) / N,
+        rate = F.filter((f, i) => vrai(i) === 2 && f.dit === 0).length,
+        rap = Math.max(0, 1 - fo * 0.25 - fc * 0.3);
+      let sur = Math.round((outil * 5 + avis * 10 + rap * 5) * 2) / 2;
+      if (rate) sur = Math.min(sur, 9);
+      const s = xeS(),
+        av = s.best[d.id],
+        rec1 = d.id && (av == null || sur > av);
+      if (rec1) s.best[d.id] = sur;
+      s.n++;
+      save();
+      bump(true, Math.round(sur));
+      const bar = (t, v) =>
+          `<div class="xe-b"><span>${t}</span><i><u style="width:${Math.round(v * 100)}%"></u></i></div>`,
+        faux = F.map((f, i) => i).filter(i => F[i].dit !== vrai(i)),
+        // les tutos des outils qu'on n'a pas trouvés du premier coup
+        revoir = AP.filter(a => F.some((f, i) => f.outil && XE_P[d.p[i][0]].ap === a.id));
+      app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><div class="xe-f ${sur >= 14 ? 'ok' : ''}"><small>${esc(d.t)}</small><b>${fr(sur)}<span>/20</span></b><p>${rate ? `Tu as laissé ${rate > 1 ? `${rate} dangers` : 'un danger'} derrière toi. Dans ce métier, c’est la seule faute qui ne pardonne pas.` : sur >= 17 ? 'Un rapport d’expert. Le client sait où il en est.' : sur >= 14 ? 'Du bon travail. Encore un peu de précision et c’est parfait.' : sur >= 10 ? 'L’essentiel y est. Regarde ce qui t’a trompé.' : 'On refait le tour ensemble ?'}</p>${av != null && d.id ? `<p>${rec1 ? `Ta meilleure note sur ce dossier. Avant : ${fr(av)}.` : `Ta meilleure note : ${fr(s.best[d.id])}.`}</p>` : ''}</div>
+ ${bar('Le bon outil', outil)}${bar('Le bon jugement', avis)}${bar('Le rapport', rap)}
+ ${
+   faux.length
+     ? `<h2 class="sec">Ce qui t’a trompé</h2>${faux
+         .map(i => {
+           const P = XE_P[d.p[i][0]],
+             V = P.v[d.p[i][1]];
+           return `<div class="fb ko xe-q"><b>${esc(P.n)}</b><p>${esc(V.r)} Tu as dit « ${XE_G[F[i].dit][0].toLowerCase()} », c’était « ${XE_G[V.g][0].toLowerCase()} ». ${esc(V.x)}</p></div>`;
+         })
+         .join('')}`
+     : ''
+ }
+ ${revoir.length ? `<h2 class="sec">À revoir</h2><div class="ap-l">${revoir.map(a => `<button data-ap="${a.id}"><svg viewBox="0 0 360 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${apSvg(a, { ...a.s0, ...a.fin })}</svg><b>${esc(a.n)}</b><small>le tuto</small></button>`).join('')}</div>` : ''}
+ <button class="btn y rn-go" id="x1">Un autre dossier</button><button class="btn" id="x2" style="width:100%">Refaire celui-ci</button></div>`;
+      if (sur >= 14 && !rate) fxConfetti(app.querySelector('.xe-f b'), 50);
+      apBind(app, () => xeHome(back));
+      $('#x1').onclick = () => go(() => xeHome(back));
+      $('#x2').onclick = () => go(() => xeDossier(d, back));
+    };
+    L.length ? ordre() : client(0);
+  };
+  accueil();
+}
+/** Contrôle : tous les points existent, toutes les images se dessinent. */
+function xeVerif() {
+  const e = [];
+  for (const d of XE_L) for (const [k, v] of d.p) if (!XE_P[k] || !XE_P[k].v[v]) e.push(d.id + ' ' + k);
+  for (const k in XE_P) {
+    const P = XE_P[k];
+    if (!XE_O[P.ap] || !XE_M[P.ou]) e.push('point ' + k);
+    P.v.forEach((V, i) => {
+      if (V.g && !V.t) e.push('travaux ' + k);
+      try {
+        const h = filmImage(
+          { id: 'xe', cl: '', st: [{ k: 'gp', x: '', art: V.a[0], a: V.a[1], me: V.me || undefined }] },
+          0
+        );
+        if (/undefined|NaN/.test(h)) e.push('image ' + k + i);
+      } catch (x) {
+        e.push(k + i + ' ' + x.message);
+      }
+    });
+  }
+  return e;
 }
 
 // ─── src/50-modes/40_lecteur.js ───
@@ -120957,6 +124153,111 @@ Object.assign(FILM_GP, {
       fond: `${flR(0, 0, 360, 400, 0, '#f6ead6')}${flR(0, 0, 360, 82, 0, '#5b4632')}`,
       pts: { T: [180, 146] },
       h: `${flR(128, 0, 104, 74, 2, '#b98b5a', 'stroke="#7a5534" stroke-width="2"')}${flL('M136 18q44 -8 88 0M136 40q44 -8 88 0M136 58q44 -8 88 0', '#9c7040', 2)}${flR(0, 74, 360, 14, 0, '#fff', 'stroke="#c9bfab" stroke-width="1.5"')}${s ? `${flL('M160 20V98M200 20V98', 'url(#gMe)', 7)}${flR(142, 88, 76, 11, 3, 'url(#gMe)', 'stroke="#6b7384" stroke-width="1.5"')}` : `${flR(150, 72, 60, 24, 6, '#39435c')}${flEcl(212, 90, 18)}${flL('M150 82l-20 -10M210 82l22 -12', '#c9bfab', 2.5)}`}<g transform="rotate(${an} 180 98)">${flL('M180 98V160', '#8a6b22', 7)}${flC(180, 146, 12, 'url(#gBb)', 'stroke="#6d5320" stroke-width="2"')}${flP('M160 166h40l-8 78q-12 16 -24 0z', 'url(#gBb)', 'stroke="#6d5320" stroke-width="2.5"')}${[-1, 1].map(d => `${flL(`M${180 + d * 8} 226q${d * 62} 44 ${d * 88} -22`, '#b98f2e', 9)}${flL(`M${180 + d * 6} 210q${d * 34} 26 ${d * 50} -14`, '#b98f2e', 7)}${flP(`M${180 + d * 88 - 15} 206h30l-6 12h-18z`, 'url(#gBb)')}${flR(180 + d * 88 - 5, 172, 10, 34, 3, '#fff6dc')}${flP(`M${180 + d * 88} 152q9 12 0 20q-9 -8 0 -20z`, '#ffcf1a')}${flR(180 + d * 50 - 4, 166, 8, 28, 3, '#fff6dc')}`).join('')}${flC(180, 262, 10, '#cfe7f5', 'stroke="#8fb0c9" stroke-width="2"')}</g>${flR(264, 262, 78, 38, 10, '#14204a')}${flT(303, 287, '32 kg', 18, { c: '#ffcf1a' })}${a.lab ? flLab(180, 348, a.lab, null) : ''}`
+    };
+  }
+});
+
+// ─── src/45-animations/59ob_film_expertise.js ───
+/** Gros plans propres au labo d'expertise (40-ateliers/39x), même convention que FILM_GP */
+// ---------- dessins propres au labo (même convention que FILM_GP) ----------
+Object.assign(FILM_GP, {
+  /** Coupure générale sur un mur. h : hauteur écrite, ob : derrière un meuble */
+  xagcp(a) {
+    const y = a.ob ? 66 : 150;
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#ece2cf')}${flR(0, 344, 360, 56, 0, '#b98b63')}${flR(0, 336, 360, 9, 0, '#fff')}`,
+      pts: {},
+      h: `${flR(150, y, 74, 92, 8, '#f3f6fa', 'stroke="#9aa6bb" stroke-width="3"')}${flR(160, y + 10, 54, 20, 3, '#14204a')}${flT(187, y + 25, '45 A', 13, { c: '#fff' })}${flR(174, y + 40, 26, 38, 5, '#1f9d55')}${a.ob ? `${flR(120, 128, 136, 212, 6, '#8a5a34', 'stroke="#5c3a1e" stroke-width="3"')}${flL('M188 132V336', '#5c3a1e', 3)}${flC(178, 232, 5, '#ffcf1a')}${flC(198, 232, 5, '#ffcf1a')}` : ''}${flCote(296, 338, 296, y + 46, a.h, a.ob ? '#c62828' : '#1f7a43')}${a.lab ? flLab(130, 376, a.lab, null) : ''}`
+    };
+  },
+  /** Différentiel, face avant. s : sensibilité, t : type */
+  xddr(a) {
+    return {
+      pts: {},
+      h: `${flR(0, 168, 360, 24, 0, 'url(#gMe)')}${flR(92, 60, 176, 240, 12, '#0a1230', 'opacity=".18" transform="translate(4,7)"')}${flR(92, 60, 176, 240, 12, '#f7f9fc', 'stroke="#aab2c2" stroke-width="2.5"')}${flT(180, 100, '40 A', 26)}${flT(180, 134, a.s, 26, { c: a.ko ? '#c62828' : '#14703d' })}${flR(112, 154, 60, 66, 6, '#1b2440')}${flR(128, 162, 28, 32, 4, '#1f9d55')}${flR(188, 160, 58, 34, 6, '#ffcf1a', 'stroke="#8a6414" stroke-width="2"')}${flT(217, 183, 'T', 19)}${flT(180, 254, 'type ' + a.t, 21, { c: a.kt ? '#c62828' : '#14204a' })}${flT(180, 282, a.sur || '', 14, { c: '#4b5a78' })}${a.lab ? flLab(180, 340, a.lab, null) : ''}`
+    };
+  },
+  /** Tableau vu à la caméra thermique. ch : une borne chaude */
+  xtherm(a) {
+    return {
+      fond: apFond(),
+      pts: {},
+      h: `<g transform="translate(0,-14)">${AP_D.therm({ ch: a.ch, pl: 1, vis: 1, cx: a.ch ? 179 : 131, t: a.ch ? '78 °C' : '31 °C', eps: '0,95' })}</g>`
+    };
+  },
+  /** Porte-fusible. e : fil (fil à recharger), cart (cartouche) */
+  xfus(a) {
+    return {
+      pts: {},
+      h:
+        a.e === 'fil'
+          ? `${flR(70, 70, 220, 220, 14, '#e9e3d6', 'stroke="#a59a84" stroke-width="3"')}${flR(96, 96, 168, 168, 10, '#d8cfbc')}${flVis(130, 130, 13)}${flVis(230, 230, 13)}${flL('M130 130Q190 140 176 184T230 230', '#d9853f', 5)}${flP('M150 170q30 -26 56 6q10 40 -24 44q-40 -6 -32 -50z', '#3a2a20', 'opacity=".42"')}${a.lab ? flLab(180, 330, a.lab, 180, 186) : ''}`
+          : `${flR(100, 70, 160, 220, 14, '#f7f9fc', 'stroke="#aab2c2" stroke-width="3"')}${flT(180, 104, 'C16', 26)}${flR(146, 124, 68, 92, 8, '#1b2440')}${flR(158, 134, 44, 42, 6, '#1f9d55')}${flT(180, 256, '4 500 A', 16, { c: '#4b5a78' })}${a.lab ? flLab(180, 330, a.lab, null) : ''}`
+    };
+  },
+  /** Luminaire au-dessus de la baignoire. ko : ampoule nue */
+  xlum(a) {
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#dfeaf3')}${Array.from({ length: 9 }, (_, i) => flL(`M0 ${i * 44}H360M${i * 44} 0V400`, '#cbdae6', 1.5)).join('')}`,
+      pts: {},
+      h: `${flP('M40 290h280v34q0 40 -44 40H84q-44 0 -44 -40z', '#fff', 'stroke="#aab6c8" stroke-width="3"')}${flR(28, 276, 304, 20, 10, '#fff', 'stroke="#aab6c8" stroke-width="3"')}${flL('M300 276V190q0 -20 -26 -20', '#9aa6bb', 7)}${a.ko ? `${flL('M180 0V92', '#4a5262', 5)}${flR(166, 88, 28, 26, 5, '#1b2136')}${flC(180, 138, 27, '#ffe066', 'stroke="#a8842a" stroke-width="2.5"')}` : `${flR(116, 0, 128, 34, 10, '#f7f9fc', 'stroke="#9aa6bb" stroke-width="3"')}${flP('M126 34h108l-14 20h-80z', '#fff3b0')}${flT(180, 24, 'IPX5', 15)}${flR(252, 6, 22, 22, 3, 'none', 'stroke="#14204a" stroke-width="2.5"')}${flR(257, 11, 12, 12, 2, 'none', 'stroke="#14204a" stroke-width="2.5"')}`}${flCote(70, 276, 70, a.ko ? 166 : 54, a.ko ? '1,70 m' : '2,40 m', a.ko ? '#c62828' : '#1f7a43')}${a.lab ? flLab(180, 250, a.lab, null) : ''}`
+    };
+  },
+  /** Tableau : capot et obturateurs. ko : barres visibles */
+  xcapot(a) {
+    return {
+      pts: {},
+      h: `${flR(24, 66, 312, 220, 14, '#0a1230', 'opacity=".18" transform="translate(4,7)"')}${flR(24, 66, 312, 220, 14, '#f3f6fa', 'stroke="#b7c0d0" stroke-width="3"')}${[0, 1, 2, 3, 4].map(i => (a.ko && i > 2 ? `${flR(42 + i * 56, 102, 52, 148, 0, '#2a3148')}${flR(50 + i * 56, 110, 12, 132, 1, '#d9853f')}${flR(72 + i * 56, 110, 12, 132, 1, '#d9853f')}${flFil(`M${58 + i * 56} 242Q${66 + i * 56} 230 ${64 + i * 56} 214`, '#8b4513', 7)}` : i > 2 ? flR(42 + i * 56, 102, 52, 148, 3, '#dfe5ef', 'stroke="#b7c0d0" stroke-width="2"') : `${flR(42 + i * 56, 102, 52, 148, 4, '#fff', 'stroke="#aeb0ae" stroke-width="2"')}${flT(68 + i * 56, 130, ['C16', 'C20', 'C20'][i], 17)}${flR(56 + i * 56, 146, 24, 44, 5, '#1f9d55')}`)).join('')}${a.ko ? flEcl(238, 176, 26) : ''}${a.lab ? flLab(180, 334, a.lab, a.ko ? 238 : null, 176) : ''}`
+    };
+  },
+  /** Prise. ko : enveloppe cassée */
+  xprise(a) {
+    return {
+      fond: flPlatre(),
+      pts: {},
+      h: `${a.ko ? `${flC(180, 176, 84, '#2a2c33')}${flFil('M120 250Q130 200 158 182', '#8b4513', 9)}${flFil('M240 250Q232 206 206 184', FLC.N, 9)}${flR(150, 148, 62, 58, 8, '#d3d7de')}${flC(168, 176, 7, '#1b2136')}${flC(196, 176, 7, '#1b2136')}${flP('M92 88h176v60l-34 14l-20 -26l-30 12l-22 -10l-30 22l-40 -8z', '#fff', 'stroke="#b6c0d2" stroke-width="3"')}` : `<g transform="translate(180,176) scale(1.55)">${flR(-58, -60, 116, 116, 20, '#fff', 'stroke="#c2cad8" stroke-width="2"')}${flC(0, -2, 42, '#e3e8f1', 'stroke="#b6c0d2" stroke-width="2"')}${flC(-17, 0, 6.5, '#1b2136')}${flC(17, 0, 6.5, '#1b2136')}${flR(-4, -32, 8, 16, 4, '#d9a72a')}</g>`}${a.lab ? flLab(180, 340, a.lab, a.ko ? 158 : null, 184) : ''}`
+    };
+  },
+  /** Plafond. Deux fils nus qui pendent */
+  xnu(a) {
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#f6ead6')}${flR(0, 0, 360, 74, 0, '#fff')}`,
+      pts: {},
+      h: `${flC(180, 74, 30, '#2a2c33')}${flFil('M168 74Q150 130 146 176', '#8b4513', 10)}${flFil('M192 74Q214 126 216 172', FLC.N, 10)}${flL('M146 178L142 210', '#d98849', 6)}${flL('M216 174L222 206', '#d98849', 6)}${flEcl(142, 214, 20)}${a.lab ? flLab(180, 320, a.lab, 222, 206) : ''}`
+    };
+  },
+  /** Conducteurs posés sans protection le long d'une plinthe */
+  xfil(a) {
+    return {
+      fond: flPlatre(300),
+      pts: {},
+      h: `${flFil('M-10 250Q60 236 120 252T250 246T370 254', '#8b4513', 9)}${flFil('M-10 268Q60 254 120 270T250 264T370 272', FLC.N, 9)}${[60, 170, 290].map(x => `${flL(`M${x - 12} 276q12 -46 24 0`, '#8d97ab', 5)}`).join('')}${a.lab ? flLab(180, 160, a.lab, 170, 252) : ''}`
+    };
+  },
+  /** Multiprises branchées l'une dans l'autre */
+  xmulti(a) {
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#ece2cf')}${flR(0, 260, 360, 140, 0, '#c9a878')}`,
+      pts: {},
+      h: `${[
+        [40, 120],
+        [130, 196],
+        [40, 272]
+      ]
+        .map(
+          ([x, y], i) =>
+            `${flR(x, y, 190, 52, 14, '#0a1230', 'opacity=".2" transform="translate(3,6)"')}${flR(x, y, 190, 52, 14, i === 1 ? '#2b3247' : '#fff', 'stroke="#8d97ab" stroke-width="2.5"')}${[0, 1, 2, 3].map(k => flC(x + 30 + k * 43, y + 26, 16, i === 1 ? '#4a5262' : '#dfe5ef')).join('')}`
+        )
+        .join(
+          ''
+        )}${flL('M202 146C300 150 330 200 316 222', '#1b2136', 9)}${flL('M160 222C70 230 20 260 58 298', '#1b2136', 9)}${flL('M40 146H-10', '#1b2136', 9)}${[245, 288].map(x => flR(x - 13, 208, 26, 28, 5, '#1b2136')).join('')}${a.lab ? flLab(180, 78, a.lab, null) : ''}`
+    };
+  },
+  /** Bornes d'un interrupteur. ko : le vert et jaune sert de phase */
+  xcoul(a) {
+    return {
+      pts: {},
+      h: `${flR(86, 70, 188, 150, 16, '#dfe5ef', 'stroke="#9aa6bb" stroke-width="3"')}${[0, 1].map(i => `${flFil(`M${136 + i * 88} 400V150`, i ? '#f57c00' : a.ko ? 'T' : '#8b4513', 15)}${flVis(136 + i * 88, 134, 17)}${flT(136 + i * 88, 104, ['L', 'retour'][i], 16)}`).join('')}${a.lab ? flLab(180, 300, a.lab, 136, 230) : ''}`
     };
   }
 });

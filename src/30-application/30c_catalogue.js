@@ -27,7 +27,7 @@ const TABS = [
 const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
 const TAB_TXT = {
   cours: 'Apprendre : les 25 chapitres, les notions en animation, les fiches mémo',
-  prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
+  prat: 'Faire : câbler, mesurer, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
   relax: 'Jouer et souffler : Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
@@ -169,6 +169,40 @@ const TOOLS = {
     k: 'norme logement cuisine',
     run: () => go(normeHome)
   },
+  't-app': {
+    t: 'prat',
+    g: 'Mesurer',
+    i: 'meter',
+    n: 'Les appareils, un par un',
+    d: () => {
+      const n = AP.filter(a => (S.app || {})[a.id]).length;
+      return `${AP.length} tutos où tu fais les gestes : VAT, pince, contrôleur, caméra thermique…${n ? ` · ${n} faits` : ''}`;
+    },
+    k: 'tuto apprendre utiliser appareil VAT multimètre pince contrôleur isolement terre piquet différentiel boucle thermique testeur RJ45 luxmètre détecteur dynamométrique',
+    run: () => go(() => apHome(home))
+  },
+  't-mm': {
+    t: 'prat',
+    g: 'Mesurer',
+    i: 'meter',
+    n: 'Labo multimètre',
+    d: () => `${MM_M.length} missions avec un appareil qui réagit comme un vrai`,
+    k: 'multimètre voltmètre ohmmètre ampèremètre continuité mesure pointe fusible',
+    run: () => go(() => mmHome(home))
+  },
+  't-exp': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'search',
+    n: 'Labo d’expertise',
+    d: () => {
+      const n = Object.keys((S.exp || {}).best || {}).length;
+      return `une installation à juger de la cave au grenier, puis le rapport au client${n ? ` · ${n} dossiers` : ''}`;
+    },
+    c: 'exp-t',
+    k: 'expertise diagnostic contrôle installation sécurité rapport client métier anomalie danger valise appareils consuel vente location',
+    run: () => go(() => xeHome(home))
+  },
   't-film': {
     t: 'prat',
     g: 'Dépanner',
@@ -193,15 +227,6 @@ const TOOLS = {
     },
     k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
     run: () => go(() => ecoleHome(home))
-  },
-  't-mm': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'meter',
-    n: 'Labo multimètre',
-    d: () => `${MM_M.length} missions avec un appareil qui réagit comme un vrai`,
-    k: 'multimètre voltmètre ohmmètre ampèremètre continuité mesure pointe fusible',
-    run: () => go(() => mmHome(home))
   },
   't-sos': {
     t: 'prat',
@@ -578,7 +603,7 @@ const PRAT = {
   bases: ['t-bac', 't-calc'],
   puissance: ['t-calc', 't-devis'],
   alternatif: ['t-lab', 't-calc'],
-  mesures: ['t-mm', 't-lab'],
+  mesures: ['t-app', 't-mm'],
   reseau: ['t-lab', 't-tab'],
   securite: ['t-cons', 't-lab'],
   protections: ['t-lab', 't-tab'],
@@ -592,7 +617,7 @@ const PRAT = {
   industriel: ['t-lab', 't-sim'],
   comm: ['t-rj', 't-gest'],
   gtb: ['t-wire', 't-diag'],
-  maintenance: ['t-lab', 't-pass'],
+  maintenance: ['t-app', 't-lab'],
   depannage: ['t-ecole', 't-sos', 't-diag'],
   energie: ['t-calc', 't-diag'],
   pv: ['t-calc', 't-xp'],
