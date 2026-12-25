@@ -39,8 +39,20 @@ function titresOpen() {
 }
 
 // passage à un nouveau titre : la petite cérémonie
+let TI_W = 0;
 function titreUp(T) {
   if (RUN && RUN.st && RUN.st !== 'menu' && RUN.st !== 'fin') return void (RUN_T = T);
+  // en pleine partie, la cérémonie attend qu'on quitte le jeu
+  const jeu = '.cj-g, .hv-v';
+  if (document.querySelector(jeu)) {
+    clearInterval(TI_W);
+    TI_W = setInterval(() => {
+      if (document.querySelector(jeu)) return;
+      clearInterval(TI_W);
+      titreUp(T);
+    }, 1200);
+    return;
+  }
   if (document.querySelector('.ti-up')) return;
   const box = document.createElement('div');
   box.className = 'ti-up';

@@ -1,7 +1,7 @@
 /**
  * Son des jeux de l'espace Détente
  *
- * jxMus('survolte' | 'boss' | 'cables' | 'vol' | 'etincelles' | null) : musique enregistrée, en boucle, chargée à la demande ;
+ * jxMus('survolte' | 'boss' | 'cables' | 'vol' | 'etincelles' | 'hertz' | null) : musique enregistrée, en boucle, chargée à la demande ;
  * jxFx(nom, n) : bruitages synthétisés (Web Audio). Réglage commun aux jeux : S.jxSon (activé par défaut, bouton dans chaque jeu).
  */
 
@@ -73,7 +73,8 @@ const JX_MUS = {
   boss: [32, 152, 0.62],
   cables: [32, 98, 0.62],
   vol: [40, 112, 0.6],
-  etincelles: [32, 88, 0.55]
+  etincelles: [32, 88, 0.55],
+  hertz: [40, 120, 0.62]
 };
 const JX_BUF = {}; // morceaux décodés
 let JX_SRC = null; // { s: source, g: volume, k: nom }
@@ -125,7 +126,7 @@ function jxMus(k) {
       JXS.mus.gain.cancelScheduledValues(t);
       JXS.mus.gain.setValueAtTime(1, t);
       s.start(t, 0.12);
-      JX_SRC = { s, g, k };
+      JX_SRC = { s, g, k, t0: t };
       for (const q in JX_BUF)
         if (q !== k && !(k === 'survolte' && q === 'boss') && !(k === 'boss' && q === 'survolte'))
           delete JX_BUF[q];
@@ -205,6 +206,11 @@ function jxFx(k, n = 0) {
       const f = jxHz(48 + JX_G[n % 7] + 12 * Math.floor(n / 7));
       jxTone(f, t, 0.32, { w: 'sine', v: 0.13 });
       jxTone(f * 2.76, t, 0.12, { w: 'sine', v: 0.04 });
+    } else if (k === 'perle') {
+      const f = jxHz(48 + [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31, 34, 36, 39][Math.min(16, n)]);
+      jxTone(f, t, 0.16, { w: 'triangle', v: 0.09 });
+    } else if (k === 'hop') {
+      jxTone(300, t, 0.09, { w: 'sine', to: 760, v: 0.11 });
     } else if (k === 'cree') {
       jxTone(jxHz(43), t, 0.16, { w: 'triangle', to: jxHz(60), v: 0.15 });
       jxTone(jxHz(67), t + 0.1, 0.3, { w: 'sine', v: 0.09 });

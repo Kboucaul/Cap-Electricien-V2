@@ -657,7 +657,72 @@ def etincelles():
     finir('etincelles', mix, 1.15)
 
 
+# ================================================================ HERTZ : synthwave, la mineur, pour surfer la sinusoïde
+def hertz():
+    M = Morceau(120, 40, graine=17)
+    Am, F, C, G, Dm, E = (['A3', 'C4', 'E4'], 'A1'), (['A3', 'C4', 'F4'], 'F1'), (['G3', 'C4', 'E4'], 'C2'), (['G3', 'B3', 'D4'], 'G1'), (['A3', 'D4', 'F4'], 'D2'), (['G#3', 'B3', 'E4'], 'E2')
+    A, B, P = [Am, F, C, G], [F, G, Am, C, F, G, E, E], [Dm, Am, F, C, Dm, Am, E, E]
+    SEQ = A * 2 + A * 2 + B + P + B
+    plein = lambda b: 8 <= b < 24 or b >= 32
+    for b, (ch, ba) in enumerate(SEQ):
+        r, c = nt(ba), [nt(n) for n in ch]
+        calme = 24 <= b < 32
+        for s in range(0, 16, 2):
+            M.note('bas', b, s, 1.5, r + (12 if s % 4 == 2 else 0), 100 if s % 4 == 0 else 84, 0.001)
+        arp = [c[0], c[1], c[2], c[0] + 12, c[2], c[1], c[2], c[0] + 12]
+        for s in range(16):
+            M.note('arp', b, s, 0.9, arp[s % 8] + 12, (84 if s % 4 == 0 else 60) - (18 if calme else 0), 0.001)
+        M.note('pad', b, 0, 15.8, [x + 12 for x in c], 72 if plein(b) else 60)
+        if plein(b):
+            for s in (0, 3, 6, 10):
+                M.note('acc', b, s, 1.6, [x + 12 for x in c], 78 if s else 92, 0.002)
+        if calme:
+            M.note('clo', b, 0, 6, c[0] + 24, 74)
+            M.note('clo', b, 6, 4, c[1] + 24, 60)
+            M.note('clo', b, 10, 5, c[2] + 24, 66)
+    T = [[(0, 3, 'E5'), (3, 3, 'A5'), (6, 2, 'B5'), (8, 6, 'C6'), (14, 2, 'B5')], [(0, 3, 'A5'), (3, 3, 'C6'), (6, 2, 'A5'), (8, 8, 'F5')], [(0, 3, 'G5'), (3, 3, 'E5'), (6, 2, 'G5'), (8, 6, 'C6'), (14, 2, 'D6')], [(0, 6, 'B5'), (6, 2, 'A5'), (8, 8, 'G5')],
+         [(0, 3, 'E5'), (3, 3, 'A5'), (6, 2, 'B5'), (8, 3, 'C6'), (11, 5, 'E6')], [(0, 3, 'D6'), (3, 3, 'C6'), (6, 2, 'A5'), (8, 8, 'F5')], [(0, 3, 'E5'), (3, 3, 'G5'), (6, 2, 'C6'), (8, 8, 'B5')], [(0, 12, 'D5')]]
+    U = [[(0, 6, 'C6'), (6, 2, 'D6'), (8, 8, 'E6')], [(0, 6, 'D6'), (6, 2, 'C6'), (8, 8, 'B5')], [(0, 6, 'A5'), (6, 2, 'C6'), (8, 4, 'E6'), (12, 4, 'D6')], [(0, 12, 'C6'), (12, 4, 'B5')],
+         [(0, 6, 'A5'), (6, 2, 'C6'), (8, 8, 'F6')], [(0, 6, 'E6'), (6, 2, 'D6'), (8, 8, 'B5')], [(0, 3, 'G#5'), (3, 3, 'B5'), (6, 2, 'E6'), (8, 8, 'D6')], [(0, 12, 'B5')]]
+    for i in range(8):
+        M.ligne('lead', 8 + i, T[i], 96)
+        M.ligne('lead', 16 + i, U[i], 100)
+        M.ligne('lead', 32 + i, U[i], 104)
+        M.ligne('lea2', 32 + i, U[i], 88, -12)
+    K, SN = [], []
+    for b in range(40):
+        calme = 24 <= b < 32
+        K += [(M.t(b, s), 1) for s in ((0, 4, 8, 12) if not calme else (0,))]
+        if b >= 4 and not calme:
+            SN += [(M.t(b, s), 1) for s in (4, 12)]
+        if b in (7, 23, 31):
+            SN += [(M.t(b, s), 0.35 + s / 26) for s in (8, 10, 12, 13, 14, 15)]
+        for s in range(16):
+            if b >= 4 and not calme:
+                M.note('kit', b, s, 0.5, 46 if s % 4 == 2 else 42, 80 if s % 4 == 2 else 46, 0.001)
+            elif calme and s % 2 == 0:
+                M.note('kit', b, s, 0.5, 42, 36, 0.002)
+        if b in (8, 16, 32):
+            M.note('kit', b, 0, 8, 49, 100)
+        if b in (15, 23, 39):
+            for i, n in enumerate((50, 48, 47, 45)):
+                M.note('kit', b, 12 + i, 1, n, 100)
+    M.kicks = K
+    g = pompe(M, 0.6, 0.22)
+    lead = M.synth('lead', supersaw(0.01, 5600, d=0.5, s=0.55, r=0.14)) * 0.42
+    lea2 = M.synth('lea2', supersaw(0.014, 3600, d=0.5, s=0.5)) * 0.22
+    arp = pan(M.synth('arp', pluck(3600, 0.12)), 0.3) * 0.5
+    acc = pan(M.synth('acc', supersaw(0.013, 3000, d=0.2, s=0.25)), -0.3) * 0.2
+    pad = M.synth('pad', supersaw(0.015, 1900, a=0.12, d=1.5, s=0.85, r=0.3, sub=0)) * 0.2
+    clo = M.sf('clo', 9) * 1.2
+    sn = M.pose(SN, snare(0.16, 180)) * 0.7 + M.pose(SN, clap()) * 0.4
+    mix = (arp + acc + pad) * g + lead + lea2 + clo + M.synth('bas', basse(1100, 0.18)) * 0.62 * pompe(M, 0.65, 0.16)
+    mix += (reverb(lead * 0.4 + clo * 0.7 + sn * 0.5 + pad * 0.4 + arp * 0.25, 2.1, 6200) * 0.75 + echo(lead * 0.5 + clo * 0.5 + arp * 0.25, 3 * M.pas * 2) * 0.5) * (0.45 + 0.55 * g)
+    mix += M.pose(K, kick(47, 180, 0.17)) * 0.84 + sn + M.sf('kit', 24, True) * 0.7 + M.pose([(M.t(6, 0), 1), (M.t(30, 0), 1)], montee(2 * 16 * M.pas)) * 0.5
+    finir('hertz', mix, 1.35)
+
+
 if __name__ == '__main__':
-    T = {'survolte': survolte, 'boss': boss, 'cables': cables, 'vol': vol, 'etincelles': etincelles}
+    T = {'survolte': survolte, 'boss': boss, 'cables': cables, 'vol': vol, 'etincelles': etincelles, 'hertz': hertz}
     for k in sys.argv[1:] or T:
         T[k]()
