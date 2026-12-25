@@ -9,7 +9,6 @@
 const ANIMS = [];
 IC.lire = '<path d="M7 4.5v15a.8.8 0 0 0 1.2.7l12-7.5a.8.8 0 0 0 0-1.4l-12-7.5A.8.8 0 0 0 7 4.5z"/>';
 const anim = o => ANIMS.push(o);
-const AN_NEUF = 58; // à partir de ce rang, « nouveau » tant que l'animation n'a pas été vue
 const aC = {
   L: '#e8935a', // phase
   N: '#4fb0ff', // neutre
@@ -621,7 +620,9 @@ function animJoue(host, id, back, over) {
     m = MODS.find(q => q.id === a.m),
     s = anS(),
     N = a.et.length,
-    L = ANIMS.filter(q => isPro() || ORDER.slice(0, FREE.modules).includes(q.m)),
+    L = anOrdre()
+      .map(anGet)
+      .filter(q => q === a || anLibre(q)),
     sv = L[(L.indexOf(a) + 1) % L.length];
   const $ = q => host.querySelector(q),
     $$ = q => [...host.querySelectorAll(q)];
@@ -631,7 +632,7 @@ function animJoue(host, id, back, over) {
  <div class="an-p">${a.et.map((_, i) => `<button data-e="${i}" aria-label="Étape ${i + 1}"><i></i></button>`).join('')}</div>
  <p class="an-x" id="ax" aria-live="polite"></p><div class="an-r" id="ar" hidden></div>
  <div class="an-c"><button id="a1" aria-label="Étape précédente">${ic('back')}</button><button id="a2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="a3" aria-label="Étape suivante">${ic('back')}</button></div>
- ${over ? '' : `<div class="an-f"><button class="btn y" id="asv">Suite : ${esc(sv.t)}</button><button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M'entraîner</button></div>`}</div>`;
+ ${over ? '' : `<div class="an-f"><button class="btn y" id="asv">Suite : ${esc(sv.t)}</button><button class="btn" id="acr">${ic('book')} Lire le cours</button><button class="btn" id="aex">${ic('bolt')} M'entraîner</button></div>`}${anLiens(id)}</div>`;
   const cv = $('#ac'),
     x = cv.getContext('2d'),
     K = aKit(x),
@@ -720,6 +721,14 @@ function animJoue(host, id, back, over) {
     $('#av').setAttribute('aria-pressed', s.voix);
     etape(k);
   };
+  $$('[data-ali]').forEach(
+    b =>
+      (b.onclick = () => {
+        audioStop();
+        if (over) return (animJoue(host, b.dataset.ali, back, true), host.scrollTo(0, 0));
+        go(() => animView(b.dataset.ali, back));
+      })
+  );
   if (over) $('#abk').focus({ preventScroll: true });
   else {
     $('#acr').onclick = () => (audioStop(), go(() => modView(a.m, 'cours', a.h || null)));
@@ -790,69 +799,3 @@ document.addEventListener('click', e => {
   e.stopPropagation();
   animOver(b.dataset.anv);
 });
-
-// ---------- la bibliothèque ----------
-function animHome(back = home, but = null) {
-  const s = anS(),
-    n = ANIMS.filter(a => s.vu[a.id]).length;
-  app.innerHTML = `<div class="wrap an" style="--c:#2457c5;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="ht"><h1>Tout comprendre</h1><p>Chaque notion du CAP en une animation d'une minute, expliquée étape par étape. ${n ? `${n} vue${n > 1 ? 's' : ''} sur ${ANIMS.length}.` : `${ANIMS.length} animations.`}</p></header>
- <div class="cn-search">${ic('search')}<input type="search" id="anq" placeholder="Chercher : fusible, neutre, fibre…" aria-label="Chercher une animation" autocomplete="off"></div>
- <div class="an-nav">${STAGES.map(([t], i) => `<button data-st="${i}">${esc(t)}</button>`).join('')}</div>
- ${STAGES.map(
-   ([t, ids], i) =>
-     `<section id="as${i}"><h2 class="sec">${esc(t)}</h2><div class="an-g">${ids
-       .flatMap(anMod)
-       .map(
-         a =>
-           `<button class="an-k${s.vu[a.id] ? ' vu' : ''}" data-an="${a.id}" data-m="${a.m}"><canvas width="360" height="280" data-c="${a.id}"></canvas><b>${esc(a.t)}${ANIMS.indexOf(a) >= AN_NEUF && !s.vu[a.id] ? ' <em>nouveau</em>' : ''}</b><small>${esc(a.s)}</small></button>`
-       )
-       .join('')}</div></section>`
- ).join('')}<p class="muted" id="anv" hidden>Aucune animation avec ces mots.</p></div>`;
-  $('#bk').onclick = () => go(back);
-  $$('[data-st]').forEach(
-    b => (b.onclick = () => $('#as' + b.dataset.st).scrollIntoView({ block: 'start', behavior: 'smooth' }))
-  );
-  $$('[data-an]').forEach(b => {
-    b.onclick = () => go(() => animView(b.dataset.an, () => animHome(back, b.dataset.an)));
-  });
-  if (!isPro())
-    $$('[data-an]').forEach(
-      b => !ORDER.slice(0, FREE.modules).includes(b.dataset.m) && lockBtn(b, 'cette animation')
-    );
-  // les vignettes ne sont dessinées qu'en arrivant à l'écran
-  const io = new IntersectionObserver(
-    L =>
-      L.forEach(e => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        const a = anGet(e.target.dataset.c);
-        anImage(e.target, a, a.v == null ? Math.min(1, a.et.length - 1) : a.v);
-      }),
-    { rootMargin: '300px' }
-  );
-  $$('canvas[data-c]').forEach(c => io.observe(c));
-  // recherche : titre, accroche et textes, sans tenir compte des accents
-  const net = t =>
-      t
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase(),
-    TX = Object.fromEntries(
-      ANIMS.map(a => [a.id, net([a.t, a.s, a.h || '', ...a.et.map(e => anTxt(e.x))].join(' '))])
-    );
-  $('#anq').oninput = e => {
-    const M = net(e.target.value).split(/\s+/).filter(Boolean);
-    $$('[data-an]').forEach(b => (b.hidden = !M.every(m => TX[b.dataset.an].includes(m))));
-    let vide = true;
-    $$('.an section').forEach(
-      x => (x.hidden = !x.querySelector('[data-an]:not([hidden])')) || (vide = false)
-    );
-    $('.an-nav').hidden = !!M.length;
-    $('#anv').hidden = !vide;
-  };
-  if (but) {
-    const b = document.querySelector(`[data-an="${but}"]`);
-    if (b) b.scrollIntoView({ block: 'center' });
-  }
-}

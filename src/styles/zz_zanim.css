@@ -374,3 +374,153 @@
   font-weight: 800;
   vertical-align: 2px;
 }
+
+/* thèmes */
+.ath-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr));
+  gap: 12px;
+}
+.ath-g button {
+  display: flex;
+  flex-direction: column;
+  min-height: 208px;
+  padding: 7px 7px 13px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--c);
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.ath-g canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 250;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.ath-g b {
+  margin: 9px 7px 3px;
+  font-size: 17.5px;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.ath-g small {
+  margin: auto 7px 7px;
+  font-size: 14px;
+  opacity: 0.86;
+}
+.ath-g i {
+  display: block;
+  height: 6px;
+  margin: 0 7px;
+  border-radius: 3px;
+  background: #ffffff3d;
+}
+.ath-g u {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #ffcf1a;
+}
+.ath-s {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 8px;
+  border: 0;
+  border-radius: 20px;
+  background: #ffcf1a;
+  color: #14204a;
+  text-align: left;
+  font: inherit;
+}
+.ath-s canvas {
+  flex: none;
+  width: 118px;
+  height: auto;
+  border-radius: 14px;
+}
+.ath-s b {
+  display: block;
+  margin: 1px 0 2px;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.ath-s small {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.ath-h {
+  margin: 0 0 8px;
+  padding: 18px 18px 16px;
+  border-radius: 24px;
+  background: var(--c);
+  color: #fff;
+}
+.ath-h h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ath-h p {
+  margin: 8px 0 14px;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.ath-h small {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ath-j {
+  height: 8px;
+  border-radius: 4px;
+  background: #ffffff3d;
+}
+.ath-j i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #ffcf1a;
+}
+.ath-n {
+  margin-top: 24px;
+}
+.an-li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.an-li > b {
+  flex: 1 0 100%;
+  font-size: 15.5px;
+  color: var(--ink2);
+}
+.an-li > button {
+  min-height: 44px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 15.5px/1.15 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.an-li > button.vu::after {
+  content: ' ✓';
+  color: #1f9d55;
+}
+.an-li .an-row {
+  flex: 1 0 100%;
+  margin: 0;
+}
