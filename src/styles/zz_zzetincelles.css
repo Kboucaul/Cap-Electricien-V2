@@ -962,3 +962,11 @@
 .tool.vl-t {
   background: linear-gradient(100deg, #14204a, #2457c5 70%, #ffcf1a 190%);
 }
+
+/* Tout s'allume, Grosse section : leurs couleurs dans la liste des jeux */
+.tool.nt-t {
+  background: linear-gradient(100deg, #452004, #b35a06 78%, #ffc21a 165%);
+}
+.tool.gs-t {
+  background: linear-gradient(100deg, #48091c, #bd2740 78%, #ff9a6a 170%);
+}

@@ -334,6 +334,8 @@ button.fun:active {
   color: var(--ink2);
 }
 .hm .tool.run-t,
+.hm .tool.nt-t,
+.hm .tool.gs-t,
 .hm .tool.vl-t,
 .hm .tool.hz-t,
 .hm .tool.et-t,
@@ -351,6 +353,8 @@ button.fun:active {
   margin: 8px;
 }
 .hm .tool.run-t::before,
+.hm .tool.nt-t::before,
+.hm .tool.gs-t::before,
 .hm .tool.vl-t::before,
 .hm .tool.hz-t::before,
 .hm .tool.et-t::before,
@@ -359,6 +363,8 @@ button.fun:active {
   display: none;
 }
 .hm .tool.run-t::after,
+.hm .tool.nt-t::after,
+.hm .tool.gs-t::after,
 .hm .tool.vl-t::after,
 .hm .tool.hz-t::after,
 .hm .tool.et-t::after,
@@ -368,6 +374,8 @@ button.fun:active {
   border-color: #fff;
 }
 .hm .tool.run-t > svg.ic,
+.hm .tool.nt-t > svg.ic,
+.hm .tool.gs-t > svg.ic,
 .hm .tool.vl-t > svg.ic,
 .hm .tool.hz-t > svg.ic,
 .hm .tool.et-t > svg.ic,
@@ -775,6 +783,8 @@ button.fun {
 }
 
 .hm .tool.run-t,
+.hm .tool.nt-t,
+.hm .tool.gs-t,
 .hm .tool.vl-t,
 .hm .tool.hz-t,
 .hm .tool.et-t,
@@ -783,6 +793,8 @@ button.fun {
   color: #fff;
 }
 .hm .tool.run-t small,
+.hm .tool.nt-t small,
+.hm .tool.gs-t small,
 .hm .tool.vl-t small,
 .hm .tool.hz-t small,
 .hm .tool.et-t small,

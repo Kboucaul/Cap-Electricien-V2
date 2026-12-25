@@ -5,6 +5,9 @@
  * « Reprendre », « Surprends-moi » et les liens cours → pratique la lisent toutes.
  */
 
+// une case du jeu Tout s'allume : le fil tourne
+IC.coude =
+  '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 4v4a4 4 0 0 0 4 4h4M4 12h2.5M12 20v-2.5"/>';
 IC.dali2 =
   '<path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/><path d="M19 17v4M17 19h4"/>';
 IC.wave = '<path d="M2 12c2.5-8 5-8 7.5 0s5 8 7.5 0 3.5-6 5-5"/>';
@@ -543,10 +546,11 @@ const TOOLS = {
   't-net': {
     t: 'relax',
     g: 'Jeux sans fin',
-    i: 'net',
+    i: 'coude',
     n: 'Tout s’allume',
     d: () =>
       `tourne les fils jusqu’à la dernière lampe${(S.net || {}).lv > 1 ? ` · niveau ${S.net.lv}` : ''}`,
+    c: 'nt-t',
     k: 'réseau fils puzzle jeu calme',
     run: () => go(() => netView(home))
   },
@@ -557,6 +561,7 @@ const TOOLS = {
     n: 'Grosse section',
     d: () =>
       `fusionne les fils, de 1,5 à 300 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
+    c: 'gs-t',
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
