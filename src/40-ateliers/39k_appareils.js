@@ -465,7 +465,7 @@ const AP = [
         ok: 'Il vérifie tout seul : phase, neutre et terre sont là.'
       },
       {
-        x: 'Tourne sur *IΔn*, et règle 30 milliampères.',
+        x: 'Tourne sur *IΔn*, et règle-le sur 30 milliampères.',
         s: 'Choisis l’essai.',
         z: 'sel',
         p: { sel: 22 },
@@ -954,7 +954,7 @@ const AP = [
         s: 'Quel couple ? Cherche-le.',
         z: 'cou',
         p: { lu: 1 },
-        ok: '*2 newton-mètres* pour ce disjoncteur. Un autre modèle demandera autre chose.'
+        ok: 'Il faut *2 newtons-mètres* pour ce disjoncteur. Un autre modèle demandera autre chose.'
       },
       { x: 'Règle le tournevis avec *+*.', s: 'Règle.', z: 'plus', p: { n: 2 }, ok: 'Réglé sur 2,0.' },
       {
@@ -966,7 +966,7 @@ const AP = [
       },
       {
         x: 'Tourne le *manche*, sans forcer.',
-        s: 'Serre.',
+        s: 'Serre cette vis.',
         z: 'man',
         p: { r: 90 },
         f: { clic: 1 },

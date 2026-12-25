@@ -688,7 +688,7 @@ function hzGame(mode, back) {
       (G.slow > 0 ? 0.68 : 1) *
       (G.st === 'mort' ? 0.25 : 1);
     G.rate += (but - G.rate) * Math.min(1, dt * 3);
-    jxVite(G.rate);
+    if (Math.abs(G.rate - (G.rv || 1)) > 0.004) jxVite((G.rv = G.rate));
     let db = (dt * HZ_BPM * G.rate) / 60;
     // on se cale doucement sur le battement de la musique
     if (JX_SRC && JX_SRC.k === 'hertz' && JX_SRC.t0 != null) {

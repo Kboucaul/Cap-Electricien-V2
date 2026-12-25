@@ -47,6 +47,7 @@ def dire(t, epelle=False):
     t = re.sub(r'\bEPI\b', 'équipements de protection', t)
     t = re.sub(r'NF C 15-100', 'N F C quinze cent', t)
     t = re.sub(r'\b(\d)G(\d)', r'\1 gé \2', t)
+    t = t.replace('IΔn', 'i delta aine').replace('newtons-mètres', 'newtons mètres')
     t = re.sub(r'\bRJ45\b', 'erre ji quarante-cinq', t)
     t = re.sub(r'\b[Tt]ype (A|B|F|C|D)\b', lambda m: f'type {m[1]}', t)
 
