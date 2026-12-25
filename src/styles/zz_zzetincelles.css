@@ -741,3 +741,224 @@
 .tool.hz-t {
   background: linear-gradient(100deg, #1a1450, #ff5fa8 140%);
 }
+
+/* Branche la ville */
+.jx-hero.vl {
+  background: linear-gradient(#26336e, #141d44);
+}
+.vl-g {
+  display: block;
+  padding: 0;
+  background: #141d44;
+}
+.vl-g > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vl-top {
+  position: absolute;
+  top: calc(9px + env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+.vl-top button {
+  pointer-events: auto;
+  background: #14204ae0;
+}
+.vl-j {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 16px 4px 5px;
+  border-radius: 26px;
+  background: #14204ae0;
+  color: #fff;
+  line-height: 1.05;
+}
+.vl-j canvas {
+  width: 42px;
+  height: 42px;
+}
+.vl-j b {
+  display: block;
+  font-size: 19px;
+}
+.vl-j small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #d3dcf7;
+  font-variant-numeric: tabular-nums;
+}
+.vl-pl {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.vl-pl i {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #14204ae0;
+  color: #ffffff50;
+}
+.vl-pl i.ko {
+  background: #e53935;
+  color: #fff;
+}
+.vl-pl svg {
+  width: 18px;
+  height: 18px;
+}
+.vl-bas {
+  position: absolute;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr 78px;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.vl-st,
+.vl-bas button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: #14204ae8;
+  color: #fff;
+  font: inherit;
+  line-height: 1.05;
+}
+.vl-bas button {
+  flex-direction: column;
+  gap: 1px;
+  background: #ffcf1a;
+  color: #14204a;
+  pointer-events: auto;
+}
+.vl-bas button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.vl-st svg {
+  width: 24px;
+  height: 24px;
+  color: #ffcf1a;
+}
+.vl-bas b {
+  display: block;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.vl-bas small {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.vl-tip {
+  position: absolute;
+  top: calc(74px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 2;
+  width: calc(100% - 20px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.vl-sel {
+  position: absolute;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 20px);
+  max-width: 460px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 20px;
+  background: #fff;
+  color: #14204a;
+  transform: translateX(-50%);
+}
+.vl-sel p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.2;
+}
+.vl-sel p b {
+  display: block;
+  font-size: 17.5px;
+}
+.vl-sel p small {
+  font-size: 14px;
+  color: #47557a;
+}
+.vl-sel .btn {
+  flex: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 15.5px;
+}
+.vl-sel .btn:not(.y) {
+  background: #e4e9f5;
+  color: #14204a;
+}
+.vl-sel em {
+  color: #1f7a43;
+  font-style: normal;
+  font-weight: 800;
+}
+.vl-ca button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 14px 11px 11px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--line);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.vl-ca button:active {
+  transform: scale(0.98);
+}
+.vl-ca canvas {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+.vl-ca b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.vl-ca span small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--ink2);
+}
+.tool.vl-t {
+  background: linear-gradient(100deg, #14204a, #2457c5 70%, #ffcf1a 190%);
+}

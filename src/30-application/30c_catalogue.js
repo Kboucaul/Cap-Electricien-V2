@@ -31,7 +31,8 @@ const TAB_TXT = {
   prat: 'Faire : câbler, mesurer, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax: 'Jouer et souffler : Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
+  relax:
+    'Jouer et souffler : la ville à brancher, Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -492,6 +493,19 @@ const TOOLS = {
     c: 'hz-t',
     k: 'sinusoïde triphasé rythme musique réflexe jeu surf phase onde',
     run: () => go(() => hzHome(home))
+  },
+  't-vl': {
+    t: 'relax',
+    g: 'Jeux sans fin',
+    i: 'net',
+    n: 'Branche la ville',
+    d: () =>
+      (S.vl || {}).g
+        ? `ta ville t’attend, jour ${S.vl.g.j}`
+        : `tire les câbles, la ville grandit${(S.vl || {}).jours ? ` · record ${S.vl.jours} jours` : ''}`,
+    c: 'vl-t',
+    k: 'ville réseau câbles stratégie construire poste transformation solaire éolienne batterie jeu gestion',
+    run: () => go(() => vlHome(home))
   },
   't-run': {
     t: 'relax',
