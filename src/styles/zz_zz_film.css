@@ -500,3 +500,54 @@
   padding: 10px;
   fill: none;
 }
+
+/* Chantiers à imprévu : le segment, l'étiquette et les raccourcis */
+.flm-p button.c6::after {
+  box-shadow: inset 0 0 0 2px #e8590c;
+}
+.flm-p button.c6 i,
+:root[data-theme='dark'] .flm-p button.c6 i {
+  background: #ff7a2f;
+}
+.flm-ch b.imp {
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: #e8590c;
+  color: #fff;
+}
+.flm-im {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: #e8590c;
+  color: #fff;
+  font:
+    800 12.5px Nunito,
+    sans-serif;
+  font-style: normal;
+}
+.flm-ga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.flm-ga button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 14.5px Nunito,
+    sans-serif;
+}
+.flm-ga em {
+  margin-left: 3px;
+  font-style: normal;
+  opacity: 0.6;
+}

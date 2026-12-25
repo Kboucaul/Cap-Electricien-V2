@@ -422,8 +422,9 @@ const FILM_SC = {
     const pr = [...F.st]
         .slice(0, F.st.indexOf(e))
         .reverse()
-        .find(q => q.k === 'hyp'),
-      n = F.hy.length,
+        .find(q => q.k === 'hyp' && q.hy === e.hy),
+      hy = e.hy || F.hy,
+      n = hy.length,
       hh = Math.min(74, 268 / n);
     return {
       sig: F.id,
@@ -433,12 +434,12 @@ const FILM_SC = {
       w: [
         [
           'p',
-          `<g transform="rotate(-1.5 180 200)">${flR(24, 34, 312, 340, 6, '#0a1230', 'opacity=".22" transform="translate(4,7)"')}${flR(24, 34, 312, 340, 6, '#fffdf4')}${flR(24, 34, 312, 52, 6, '#ffcf1a')}${flT(44, 67, 'Qui peut être coupable ?', 19, { a: 'start', w: 800 })}${flR(150, 24, 60, 20, 5, '#5b6780')}${flC(180, 28, 5, '#fffdf4')}</g>`.replace(
+          `<g transform="rotate(-1.5 180 200)">${flR(24, 34, 312, 340, 6, '#0a1230', 'opacity=".22" transform="translate(4,7)"')}${flR(24, 34, 312, 340, 6, '#fffdf4')}${flR(24, 34, 312, 52, 6, '#ffcf1a')}${flT(44, 67, e.hy ? 'Que faire ?' : 'Qui peut être coupable ?', 19, { a: 'start', w: 800 })}${flR(150, 24, 60, 20, 5, '#5b6780')}${flC(180, 28, 5, '#fffdf4')}</g>`.replace(
             '-1.5',
             '-1.5'
           )
         ],
-        ...F.hy.map((h, i) => {
+        ...hy.map((h, i) => {
           const m = e.m[i],
             y = 112 + i * hh,
             neuf = !pr || pr.m[i] !== m,
@@ -587,7 +588,7 @@ const flDoigt = (x, y) =>
 /** Ce qu'il y a dans la bulle : quelques mots et un dessin, le texte complet est sous l'image. */
 function flBulle(e, F, cx) {
   const [p, t] = e.b || ['pt', ''],
-    L = t ? flLi(t, 17) : [];
+    L = t ? flLi(t.replace(/ ([:;!?»…])/g, '\u00a0$1'), 17) : [];
   return `<g transform="translate(${cx},${L.length ? 92 : 111}) scale(${L.length ? 1.9 : 2.6})">${FL_BU[p] || FL_BU.pt}</g>${L.map((l, i) => flT(cx, 135 + i * 17 - (L.length - 1) * 5, l, 15)).join('')}`;
 }
 const flTr = (d, c = '#14204a', w = 2) => flL(d, c, w);
@@ -612,6 +613,10 @@ const FL_BU = {
   oui: `${flC(0, 0, 11, '#1f9d55')}${flTr('M-5 0l4 4l7 -8', '#fff', 3)}`,
   non: `${flC(0, 0, 11, '#e53935')}${flTr('M-4 -4l8 8M4 -4l-8 8', '#fff', 3)}`,
   quest: `${flT(0, 9, '?', 27)}`,
+  oeil: `${flP('M-13 0q13 -15 26 0q-13 15 -26 0z', '#fff', 'stroke="#14204a" stroke-width="1.8"')}${flC(0, 0, 5, '#2f7de1')}${flC(0, 0, 2.3, '#14204a')}`,
+  pelle: `${flTr('M7 -12L-1 1', '#8a5a2b', 3)}${flTr('M4 -13l6 3', '#8a5a2b', 3)}${flP('M-5 -1l8 5q0 9 -10 9q-4 -7 2 -14z', '#8a94a8', 'stroke="#14204a" stroke-width="1.5"')}`,
+  bois: `${flR(-13, -5, 26, 10, 1.5, '#c99a62', 'stroke="#6b4522" stroke-width="1.5"')}${flTr('M-9 -1q6 2 11 0M-4 2q7 1 13 -1', '#8f6636', 1.2)}`,
+  doigt: `${flP('M-3 -10a3 3 0 0 1 6 0v9l7 2q2 1 1 4l-2 8h-11l-6 -9q1 -3 5 0z', '#f2c9a5', 'stroke="#14204a" stroke-width="1.5" stroke-linejoin="round"')}`,
   picote: `${flP('M-9 6q-2 -8 4 -8v-6q4 -3 4 1v5q4 -2 5 1q5 0 4 5q0 6 -5 7h-7z', '#f2c9a5', 'stroke="#14204a" stroke-width="1.5"')}${flTr('M9 -11l-3 4h5l-3 4', '#e53935')}`,
   coup: `${flR(-9, -11, 18, 22, 2, '#fff', 'stroke="#14204a" stroke-width="1.5"')}${flTr('M-5 -5h10M-5 0h10M-5 5h6')}`
 };

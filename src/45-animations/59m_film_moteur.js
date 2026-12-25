@@ -7,16 +7,18 @@
  *  - cl : nom du client, dec : décor ('jour', 'nuit', 'pluie', 'neige'), lieu ('maison', 'immeuble', 'atelier', 'chantier')
  *  - tb : tableau, rangées [['ID1:A', 'll:20', 'pr:20:Prises salon'], …] ; tb0 : état de départ ['ID1!', 'll-']
  *  - m : montage du bac à sable { cir | d, w, open, dev, plug } ; les mesures sont calculées par le moteur
- *  - hy : hypothèses, es : essais [[texte, valeur]], cr : fiche [constat, cause, travaux, conseil], ret : à retenir
+ *  - hy : hypothèses (une étape hyp peut avoir les siennes, et sa question q), es : essais [[texte, valeur]], cr : fiche [constat, cause, travaux, conseil], ret : à retenir
  *  - sim : panne du simulateur à rejouer « en vrai »
  *  - p : la suite des étapes ; un nombre change de chapitre (FILM_CH)
+ *  - imp: 1 sur une étape : bandeau « Imprévu » ; les films qui en ont portent l'étiquette dans la liste
  * Étapes (outils) : arr, cli, el, tab, ban, gp, hyp, cons, ess, cr, mur. Les décors sont dans 59n et 59o.
  * Voix : comme les cours animés (audio/<empreinte>.mp3), le client a la sienne.
  */
 const FILMS = [];
 const FILM_CH = {
   d: ['Écouter', 'Observer', 'Se protéger', 'Mesurer', 'Réparer', 'Contrôler'],
-  c: ['Préparer', 'Se protéger', 'Poser', 'Câbler', 'Contrôler', 'Mettre en service']
+  // 6 : ce qu'on découvre en route et qui n'était pas prévu
+  c: ['Préparer', 'Se protéger', 'Poser', 'Câbler', 'Contrôler', 'Mettre en service', 'Imprévu !']
 };
 const FILM_G = [
   ['dif', 'Le différentiel saute', 'd'],
@@ -26,7 +28,10 @@ const FILM_G = [
   ['eau', 'Eau chaude et chauffage', 'd'],
   ['mot', 'Moteurs et commandes', 'd'],
   ['nrj', 'Voiture, solaire, réseau', 'd'],
-  ['ins', 'Chantiers d’installation', 'c']
+  ['ins', 'Les chantiers de base', 'c'],
+  ['mur', 'Imprévus : murs et plafonds', 'c'],
+  ['env', 'Imprévus : ce que veut le client', 'c'],
+  ['deh', 'Imprévus : dehors, sous-sol, atelier', 'c']
 ];
 /** Les outils d'écriture : chacun fabrique une étape. */
 const FILM_O = {
@@ -82,6 +87,21 @@ const filmNb = t =>
   esc(t)
     .replace(/ ([:;!?»])/g, '\u00a0$1')
     .replace(/(\d) (?=[\dA-ZΩm%°µ])/g, '$1\u00a0');
+/** Un chantier où tout ne se passe pas comme prévu. */
+const filmImp = F => F.st.some(e => e.imp);
+/** Le dessin d'une étape, avec son bandeau d'imprévu. */
+function filmScene(F, e, Z, te) {
+  const sc = FILM_SC[e.k](F, e, Z, te);
+  if (e.imp)
+    sc.o = [
+      ...(sc.o || []),
+      [
+        'imp',
+        `<g class="flm-pop">${flR(0, 0, 360, 36, 0, '#e8590c')}${Array.from({ length: 10 }, (_, i) => flP(`M${i * 40 - 8} 36l14 -6h16l-14 6z`, '#14204a')).join('')}${flT(180, 24, 'Imprévu !', 18, { c: '#fff' })}</g>`
+      ]
+    ];
+  return sc;
+}
 const filmGet = id => FILMS.find(f => f.id === id);
 const filmTx = e => anTxt(e.x);
 const filmFem = n => /^Mme|^Mlle/.test(n || '');
@@ -219,7 +239,7 @@ function filmImage(F, i) {
   const e = F.st[i],
     Z = filmEtat(F, i);
   filmFait(F, Z, e);
-  const sc = FILM_SC[e.k](F, e, Z, 99),
+  const sc = filmScene(F, e, Z, 99),
     c = filmCam(sc.cam, e.me);
   return `<svg class="flm-v" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.fond}<g transform="${filmTf(c)}">${sc.w.map(([, h, t]) => `<g${t ? ` transform="${t}"` : ''}>${h}</g>`).join('')}</g>${(sc.o || []).map(([, h]) => h).join('')}${e.me ? filmMesure(F, e, Z, sc, c, 1) : ''}</svg>`;
 }
@@ -247,11 +267,11 @@ function filmJoue(id, back) {
   app.innerHTML = `<div class="wrap an flm" style="--c:#2457c5;--on:#fff"><div class="an-h"><button class="back" id="fk">${ic('back')} Retour</button><button class="an-son" id="fv" aria-pressed="${va.voix}">${ic(va.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
  <h2 class="an-t">${esc(F.t)}</h2>
  <div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg><button class="an-big" id="fb" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
+ <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
  <p class="flm-ch"><b id="fc"></b><span id="fn"></span></p>
  <div id="fx" class="an-x" aria-live="polite"></div>
  <div class="an-c"><button id="f1" aria-label="Étape précédente">${ic('back')}</button><button id="f2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="f3" aria-label="Étape suivante" class="su">${ic('back')}</button></div>
- ${F.hy ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>Me laisser deviner la cause avant de la montrer</span></label>` : ''}</div>`;
+ ${F.st.some(e => e.k === 'hyp') ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>${F.c === 'c' ? 'Me laisser choisir avant de voir la solution' : 'Me laisser deviner la cause avant de la montrer'}</span></label>` : ''}</div>`;
   let k = -1,
     Z = null,
     fait = 0,
@@ -291,7 +311,7 @@ function filmJoue(id, back) {
   };
   const scene = () => {
     const e = F.st[k],
-      sc = FILM_SC[e.k](F, e, Z, te),
+      sc = filmScene(F, e, Z, te),
       sig = e.k + '|' + (sc.sig || '');
     if (sig !== kind) {
       // nouveau plan : fondu enchaîné
@@ -328,6 +348,7 @@ function filmJoue(id, back) {
       (e.k === 'cli' ? `<small>${e.qui ? esc(F.cl) : 'L’électricien'}</small>` : '') +
       filmNb(e.x).replace(/\*(.+?)\*/g, '<b>$1</b>');
     $('#fc').textContent = CH[e.ch];
+    $('#fc').classList.toggle('imp', e.ch === 6);
     $('#fn').textContent = `${i + 1} / ${N}`;
     dur = Math.max(3.6, filmTx(e).length / 14.5, e.me ? filmT0(e) + 2.6 : 0) + (e.w || 0);
     $$('#fp button').forEach((b, j) => {
@@ -344,13 +365,14 @@ function filmJoue(id, back) {
   // « devine » : juste avant l'étape qui désigne le coupable
   const question = i => {
     const e = F.st[i];
-    if (!F.hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
+    const hy = e.hy || F.hy;
+    if (!hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
     pose = true;
     seen = i + 1;
     audioStop();
     $('#fx').classList.remove('cli');
     $('#fx').innerHTML =
-      `<p class="flm-q">À ton avis, d’où vient la panne ?</p><div class="flm-r">${F.hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
+      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'À ton avis, d’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
     const go1 = j => {
       const ok = e.m[j] === 'o';
       $$('[data-h]').forEach(b => {
@@ -496,22 +518,35 @@ function filmHome(back = home, but = null, onglet = null) {
     q = c === 'd';
   s.ong = c;
   const carte = f =>
-    `<button class="flm-k${s.vu[f.id] ? ' vu' : ''}" data-f="${f.id}"><span class="flm-i" data-i="${f.id}"></span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`;
+    `<button class="flm-k${s.vu[f.id] ? ' vu' : ''}" data-f="${f.id}"><span class="flm-i" data-i="${f.id}"></span>${filmImp(f) ? '<em class="flm-im">Imprévu</em>' : ''}<b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`;
   app.innerHTML = `<div class="wrap an flm-h" style="--c:#2457c5;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="ht"><h1>Interventions filmées</h1><p>${q ? 'Tu suis un électricien chez le client : il écoute, il élimine, il mesure, il répare, il contrôle.' : 'Un chantier du début à la fin : préparer, poser, câbler, contrôler, mettre en service.'}</p></header>
+ <header class="ht"><h1>Interventions filmées</h1><p>${q ? 'Tu suis un électricien chez le client : il écoute, il élimine, il mesure, il répare, il contrôle.' : 'Un chantier du début à la fin. Dans les chantiers à imprévu, on découvre quelque chose en route, et c’est à toi de choisir.'}</p></header>
  ${FILMS.some(f => f.c === 'c') ? `<div class="flm-t" role="tablist"><button role="tab" data-c="d" aria-selected="${q}">Dépannages <em>${FILMS.filter(f => f.c === 'd').length}</em></button><button role="tab" data-c="c" aria-selected="${!q}">Chantiers <em>${FILMS.filter(f => f.c === 'c').length}</em></button></div>` : ''}
  <button class="flm-n" data-f="${nx.id}"><span class="flm-i" data-i="${nx.id}"></span><span class="flm-nt"><small>${n ? (n === A.length ? 'Tout est vu, à revoir' : `${n} sur ${A.length} vus. Le suivant`) : 'Commence par celui-ci'}</small><b>${esc(nx.t)}</b></span>${ic('lire')}</button>
  ${q ? `<div class="cn-search">${ic('search')}<input type="search" id="fq" placeholder="Chercher : chauffe-eau, neutre, moteur…" aria-label="Chercher un film" autocomplete="off"></div>` : ''}
+ ${
+   q
+     ? ''
+     : `<div class="flm-ga">${FILM_G.filter(g => g[2] === c)
+         .map(
+           ([g, t]) =>
+             `<button data-g="${g}">${esc(t.replace('Imprévus : ', '').replace(/^./, z => z.toUpperCase()))} <em>${A.filter(f => f.g === g).length}</em></button>`
+         )
+         .join('')}</div>`
+ }
  ${FILM_G.filter(g => g[2] === c)
    .map(
      ([g, t]) =>
-       `<section><h2 class="sec">${esc(t)}</h2><div class="flm-g">${A.filter(f => f.g === g)
+       `<section id="fg-${g}"><h2 class="sec">${esc(t)}</h2><div class="flm-g">${A.filter(f => f.g === g)
          .map(carte)
          .join('')}</div></section>`
    )
    .join('')}<p class="muted" id="f0" hidden>Aucun film avec ces mots.</p></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-c]').forEach(b => (b.onclick = () => filmHome(back, null, b.dataset.c)));
+  $$('[data-g]').forEach(
+    b => (b.onclick = () => $('#fg-' + b.dataset.g).scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  );
   $$('[data-f]').forEach(
     b => (b.onclick = () => go(() => filmJoue(b.dataset.f, () => filmHome(back, b.dataset.f))))
   );
@@ -552,7 +587,8 @@ function filmHome(back = home, but = null, onglet = null) {
 }
 /** Affiche d'un film : son gros plan, sinon la première mesure. */
 const filmAffiche = f => {
-  const i = f.st.findIndex(e => e.k === 'gp');
+  const z = f.st.findIndex(e => e.imp && e.k === 'gp'),
+    i = z >= 0 ? z : f.st.findIndex(e => e.k === 'gp');
   return i >= 0
     ? i
     : Math.max(

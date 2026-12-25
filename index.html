@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cahier de l'apprentissage · Électricien</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Cahier élec">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19710,6 +19710,57 @@ html:has(.cj-g, .sv, .hv) body {
   fill: none;
 }
 
+/* Chantiers à imprévu : le segment, l'étiquette et les raccourcis */
+.flm-p button.c6::after {
+  box-shadow: inset 0 0 0 2px #e8590c;
+}
+.flm-p button.c6 i,
+:root[data-theme='dark'] .flm-p button.c6 i {
+  background: #ff7a2f;
+}
+.flm-ch b.imp {
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: #e8590c;
+  color: #fff;
+}
+.flm-im {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: #e8590c;
+  color: #fff;
+  font:
+    800 12.5px Nunito,
+    sans-serif;
+  font-style: normal;
+}
+.flm-ga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.flm-ga button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--paper2);
+  color: var(--ink);
+  font:
+    800 14.5px Nunito,
+    sans-serif;
+}
+.flm-ga em {
+  margin-left: 3px;
+  font-style: normal;
+  opacity: 0.6;
+}
+
 /* ---------- Labo multimètre ---------- */
 .mm-hero {
   background: linear-gradient(150deg, #b87400, #5d2a12 85%);
@@ -24754,7 +24805,7 @@ button.fun {
 <div class="bk-p" style="--d:1"><div class="f"><div class="bk-lines"></div><em>Mes révisions</em><svg viewBox="0 0 120 60"><path d="M10 48c20-30 40 10 60-18s30-8 40-14" fill="none" stroke="#1f8a4c" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
 <div class="bk-c"><div class="f"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Cahier de l'apprentissage</b><i>Électricien</i></div><div class="b"></div></div>
 </div></div></div>
-<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1d2f6b"/><path d="M126 214v90M256 134v90M386 54v90" stroke="#e08d49" stroke-width="42" stroke-linecap="round"/><path d="M74 318q0-34 34-34h36q34 0 34 34v200H74z" fill="#b0602f"/><path d="M204 238q0-34 34-34h36q34 0 34 34v280H204z" fill="#3a90ff"/><path d="M334 158q0-34 34-34h36q34 0 34 34v360H334z" fill="#2bb052"/><path d="M334 236l104-49v52l-104 49zM334 340l104-49v52l-104 49zM334 444l104-49v52l-104 49z" fill="#ffd62e"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
+<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f63ea"/><stop offset="1" stop-color="#152a86"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf52"/><stop offset="1" stop-color="#ffb400"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgA)"/><path d="M256 380V560" stroke="#0c1a52" stroke-width="58"/><path d="M256 380V560" stroke="#ffd23a" stroke-width="40"/><rect x="166" y="60" width="44" height="130" rx="22" fill="#e8edf8"/><rect x="302" y="60" width="44" height="130" rx="22" fill="#e8edf8"/><rect x="166" y="60" width="16" height="130" rx="8" fill="#fff"/><rect x="302" y="60" width="16" height="130" rx="8" fill="#fff"/><path d="M104 176H408V268C408 352 340 404 256 404S104 352 104 268Z" fill="url(#lgB)"/><rect x="90" y="164" width="332" height="46" rx="23" fill="#fff"/><path d="M276 222L198 316H248L236 386L316 286H264Z" fill="#152a86"/></svg></b><span class="lt1">Cahier de l'apprentissage</span><span class="lt2">Cahier élec</span></button><div class="stats" id="stats"></div></div></header>
 <main id="app"><div class="wrap"><p style="margin-top:40px;font-weight:800">Chargement du cahier…</p></div></main>
 <script>
 // Version de l'app : false = complète, true = découverte + code de déblocage
@@ -80931,7 +80982,7 @@ function proScreen(back = home, what = '') {
   <li>Les ${nDiag} pannes du Diagnostic express, du niveau Facile à Expert</li>
   <li>Les 400 niveaux de Bulles de mots</li>
   <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
-  <li>« Ma boîte », la carrière complète de salarié à patron, et 74 interventions filmées</li>
+  <li>« Ma boîte », la carrière complète de salarié à patron, et ${FILMS.length} interventions filmées</li>
   <li>L'espace Examen : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
   <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
@@ -114243,16 +114294,18 @@ anim({
  *  - cl : nom du client, dec : décor ('jour', 'nuit', 'pluie', 'neige'), lieu ('maison', 'immeuble', 'atelier', 'chantier')
  *  - tb : tableau, rangées [['ID1:A', 'll:20', 'pr:20:Prises salon'], …] ; tb0 : état de départ ['ID1!', 'll-']
  *  - m : montage du bac à sable { cir | d, w, open, dev, plug } ; les mesures sont calculées par le moteur
- *  - hy : hypothèses, es : essais [[texte, valeur]], cr : fiche [constat, cause, travaux, conseil], ret : à retenir
+ *  - hy : hypothèses (une étape hyp peut avoir les siennes, et sa question q), es : essais [[texte, valeur]], cr : fiche [constat, cause, travaux, conseil], ret : à retenir
  *  - sim : panne du simulateur à rejouer « en vrai »
  *  - p : la suite des étapes ; un nombre change de chapitre (FILM_CH)
+ *  - imp: 1 sur une étape : bandeau « Imprévu » ; les films qui en ont portent l'étiquette dans la liste
  * Étapes (outils) : arr, cli, el, tab, ban, gp, hyp, cons, ess, cr, mur. Les décors sont dans 59n et 59o.
  * Voix : comme les cours animés (audio/<empreinte>.mp3), le client a la sienne.
  */
 const FILMS = [];
 const FILM_CH = {
   d: ['Écouter', 'Observer', 'Se protéger', 'Mesurer', 'Réparer', 'Contrôler'],
-  c: ['Préparer', 'Se protéger', 'Poser', 'Câbler', 'Contrôler', 'Mettre en service']
+  // 6 : ce qu'on découvre en route et qui n'était pas prévu
+  c: ['Préparer', 'Se protéger', 'Poser', 'Câbler', 'Contrôler', 'Mettre en service', 'Imprévu !']
 };
 const FILM_G = [
   ['dif', 'Le différentiel saute', 'd'],
@@ -114262,7 +114315,10 @@ const FILM_G = [
   ['eau', 'Eau chaude et chauffage', 'd'],
   ['mot', 'Moteurs et commandes', 'd'],
   ['nrj', 'Voiture, solaire, réseau', 'd'],
-  ['ins', 'Chantiers d’installation', 'c']
+  ['ins', 'Les chantiers de base', 'c'],
+  ['mur', 'Imprévus : murs et plafonds', 'c'],
+  ['env', 'Imprévus : ce que veut le client', 'c'],
+  ['deh', 'Imprévus : dehors, sous-sol, atelier', 'c']
 ];
 /** Les outils d'écriture : chacun fabrique une étape. */
 const FILM_O = {
@@ -114318,6 +114374,21 @@ const filmNb = t =>
   esc(t)
     .replace(/ ([:;!?»])/g, '\u00a0$1')
     .replace(/(\d) (?=[\dA-ZΩm%°µ])/g, '$1\u00a0');
+/** Un chantier où tout ne se passe pas comme prévu. */
+const filmImp = F => F.st.some(e => e.imp);
+/** Le dessin d'une étape, avec son bandeau d'imprévu. */
+function filmScene(F, e, Z, te) {
+  const sc = FILM_SC[e.k](F, e, Z, te);
+  if (e.imp)
+    sc.o = [
+      ...(sc.o || []),
+      [
+        'imp',
+        `<g class="flm-pop">${flR(0, 0, 360, 36, 0, '#e8590c')}${Array.from({ length: 10 }, (_, i) => flP(`M${i * 40 - 8} 36l14 -6h16l-14 6z`, '#14204a')).join('')}${flT(180, 24, 'Imprévu !', 18, { c: '#fff' })}</g>`
+      ]
+    ];
+  return sc;
+}
 const filmGet = id => FILMS.find(f => f.id === id);
 const filmTx = e => anTxt(e.x);
 const filmFem = n => /^Mme|^Mlle/.test(n || '');
@@ -114455,7 +114526,7 @@ function filmImage(F, i) {
   const e = F.st[i],
     Z = filmEtat(F, i);
   filmFait(F, Z, e);
-  const sc = FILM_SC[e.k](F, e, Z, 99),
+  const sc = filmScene(F, e, Z, 99),
     c = filmCam(sc.cam, e.me);
   return `<svg class="flm-v" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.fond}<g transform="${filmTf(c)}">${sc.w.map(([, h, t]) => `<g${t ? ` transform="${t}"` : ''}>${h}</g>`).join('')}</g>${(sc.o || []).map(([, h]) => h).join('')}${e.me ? filmMesure(F, e, Z, sc, c, 1) : ''}</svg>`;
 }
@@ -114483,11 +114554,11 @@ function filmJoue(id, back) {
   app.innerHTML = `<div class="wrap an flm" style="--c:#2457c5;--on:#fff"><div class="an-h"><button class="back" id="fk">${ic('back')} Retour</button><button class="an-son" id="fv" aria-pressed="${va.voix}">${ic(va.voix ? 'son' : 'muet')}<span>Voix</span></button></div>
  <h2 class="an-t">${esc(F.t)}</h2>
  <div class="flm-s"><svg id="fs" viewBox="0 0 360 400" role="img" aria-label="${esc(F.t)}"><g id="fw"></g><g id="fm"></g></svg><button class="an-big" id="fb" hidden aria-label="Lire">${ic('lire')}</button></div>
- <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
+ <div class="flm-p" id="fp">${F.st.map((e, i) => `<button data-e="${i}" class="c${e.ch === 6 ? 6 : e.ch % 2}${i && F.st[i - 1].ch !== e.ch ? ' n' : ''}" aria-label="Étape ${i + 1}, ${CH[e.ch]}"><i></i></button>`).join('')}</div>
  <p class="flm-ch"><b id="fc"></b><span id="fn"></span></p>
  <div id="fx" class="an-x" aria-live="polite"></div>
  <div class="an-c"><button id="f1" aria-label="Étape précédente">${ic('back')}</button><button id="f2" class="pl" aria-label="Pause">${ic('pause2')}</button><button id="f3" aria-label="Étape suivante" class="su">${ic('back')}</button></div>
- ${F.hy ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>Me laisser deviner la cause avant de la montrer</span></label>` : ''}</div>`;
+ ${F.st.some(e => e.k === 'hyp') ? `<label class="flm-d"><input type="checkbox" id="fd"${s.devine ? ' checked' : ''}><span>${F.c === 'c' ? 'Me laisser choisir avant de voir la solution' : 'Me laisser deviner la cause avant de la montrer'}</span></label>` : ''}</div>`;
   let k = -1,
     Z = null,
     fait = 0,
@@ -114527,7 +114598,7 @@ function filmJoue(id, back) {
   };
   const scene = () => {
     const e = F.st[k],
-      sc = FILM_SC[e.k](F, e, Z, te),
+      sc = filmScene(F, e, Z, te),
       sig = e.k + '|' + (sc.sig || '');
     if (sig !== kind) {
       // nouveau plan : fondu enchaîné
@@ -114564,6 +114635,7 @@ function filmJoue(id, back) {
       (e.k === 'cli' ? `<small>${e.qui ? esc(F.cl) : 'L’électricien'}</small>` : '') +
       filmNb(e.x).replace(/\*(.+?)\*/g, '<b>$1</b>');
     $('#fc').textContent = CH[e.ch];
+    $('#fc').classList.toggle('imp', e.ch === 6);
     $('#fn').textContent = `${i + 1} / ${N}`;
     dur = Math.max(3.6, filmTx(e).length / 14.5, e.me ? filmT0(e) + 2.6 : 0) + (e.w || 0);
     $$('#fp button').forEach((b, j) => {
@@ -114580,13 +114652,14 @@ function filmJoue(id, back) {
   // « devine » : juste avant l'étape qui désigne le coupable
   const question = i => {
     const e = F.st[i];
-    if (!F.hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
+    const hy = e.hy || F.hy;
+    if (!hy || !s.devine || e.k !== 'hyp' || !e.m.includes('o') || seen > i) return false;
     pose = true;
     seen = i + 1;
     audioStop();
     $('#fx').classList.remove('cli');
     $('#fx').innerHTML =
-      `<p class="flm-q">À ton avis, d’où vient la panne ?</p><div class="flm-r">${F.hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
+      `<p class="flm-q">${esc(e.q || (F.c === 'c' ? 'À sa place, que fais-tu ?' : 'À ton avis, d’où vient la panne ?'))}</p><div class="flm-r">${hy.map((h, j) => `<button data-h="${j}">${esc(h)}</button>`).join('')}</div><button class="flm-z" id="fz">Voir la réponse</button>`;
     const go1 = j => {
       const ok = e.m[j] === 'o';
       $$('[data-h]').forEach(b => {
@@ -114732,22 +114805,35 @@ function filmHome(back = home, but = null, onglet = null) {
     q = c === 'd';
   s.ong = c;
   const carte = f =>
-    `<button class="flm-k${s.vu[f.id] ? ' vu' : ''}" data-f="${f.id}"><span class="flm-i" data-i="${f.id}"></span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`;
+    `<button class="flm-k${s.vu[f.id] ? ' vu' : ''}" data-f="${f.id}"><span class="flm-i" data-i="${f.id}"></span>${filmImp(f) ? '<em class="flm-im">Imprévu</em>' : ''}<b>${esc(f.t)}</b><small>${esc(f.s)}</small></button>`;
   app.innerHTML = `<div class="wrap an flm-h" style="--c:#2457c5;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="ht"><h1>Interventions filmées</h1><p>${q ? 'Tu suis un électricien chez le client : il écoute, il élimine, il mesure, il répare, il contrôle.' : 'Un chantier du début à la fin : préparer, poser, câbler, contrôler, mettre en service.'}</p></header>
+ <header class="ht"><h1>Interventions filmées</h1><p>${q ? 'Tu suis un électricien chez le client : il écoute, il élimine, il mesure, il répare, il contrôle.' : 'Un chantier du début à la fin. Dans les chantiers à imprévu, on découvre quelque chose en route, et c’est à toi de choisir.'}</p></header>
  ${FILMS.some(f => f.c === 'c') ? `<div class="flm-t" role="tablist"><button role="tab" data-c="d" aria-selected="${q}">Dépannages <em>${FILMS.filter(f => f.c === 'd').length}</em></button><button role="tab" data-c="c" aria-selected="${!q}">Chantiers <em>${FILMS.filter(f => f.c === 'c').length}</em></button></div>` : ''}
  <button class="flm-n" data-f="${nx.id}"><span class="flm-i" data-i="${nx.id}"></span><span class="flm-nt"><small>${n ? (n === A.length ? 'Tout est vu, à revoir' : `${n} sur ${A.length} vus. Le suivant`) : 'Commence par celui-ci'}</small><b>${esc(nx.t)}</b></span>${ic('lire')}</button>
  ${q ? `<div class="cn-search">${ic('search')}<input type="search" id="fq" placeholder="Chercher : chauffe-eau, neutre, moteur…" aria-label="Chercher un film" autocomplete="off"></div>` : ''}
+ ${
+   q
+     ? ''
+     : `<div class="flm-ga">${FILM_G.filter(g => g[2] === c)
+         .map(
+           ([g, t]) =>
+             `<button data-g="${g}">${esc(t.replace('Imprévus : ', '').replace(/^./, z => z.toUpperCase()))} <em>${A.filter(f => f.g === g).length}</em></button>`
+         )
+         .join('')}</div>`
+ }
  ${FILM_G.filter(g => g[2] === c)
    .map(
      ([g, t]) =>
-       `<section><h2 class="sec">${esc(t)}</h2><div class="flm-g">${A.filter(f => f.g === g)
+       `<section id="fg-${g}"><h2 class="sec">${esc(t)}</h2><div class="flm-g">${A.filter(f => f.g === g)
          .map(carte)
          .join('')}</div></section>`
    )
    .join('')}<p class="muted" id="f0" hidden>Aucun film avec ces mots.</p></div>`;
   $('#bk').onclick = () => go(back);
   $$('[data-c]').forEach(b => (b.onclick = () => filmHome(back, null, b.dataset.c)));
+  $$('[data-g]').forEach(
+    b => (b.onclick = () => $('#fg-' + b.dataset.g).scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  );
   $$('[data-f]').forEach(
     b => (b.onclick = () => go(() => filmJoue(b.dataset.f, () => filmHome(back, b.dataset.f))))
   );
@@ -114788,7 +114874,8 @@ function filmHome(back = home, but = null, onglet = null) {
 }
 /** Affiche d'un film : son gros plan, sinon la première mesure. */
 const filmAffiche = f => {
-  const i = f.st.findIndex(e => e.k === 'gp');
+  const z = f.st.findIndex(e => e.imp && e.k === 'gp'),
+    i = z >= 0 ? z : f.st.findIndex(e => e.k === 'gp');
   return i >= 0
     ? i
     : Math.max(
@@ -115222,8 +115309,9 @@ const FILM_SC = {
     const pr = [...F.st]
         .slice(0, F.st.indexOf(e))
         .reverse()
-        .find(q => q.k === 'hyp'),
-      n = F.hy.length,
+        .find(q => q.k === 'hyp' && q.hy === e.hy),
+      hy = e.hy || F.hy,
+      n = hy.length,
       hh = Math.min(74, 268 / n);
     return {
       sig: F.id,
@@ -115233,12 +115321,12 @@ const FILM_SC = {
       w: [
         [
           'p',
-          `<g transform="rotate(-1.5 180 200)">${flR(24, 34, 312, 340, 6, '#0a1230', 'opacity=".22" transform="translate(4,7)"')}${flR(24, 34, 312, 340, 6, '#fffdf4')}${flR(24, 34, 312, 52, 6, '#ffcf1a')}${flT(44, 67, 'Qui peut être coupable ?', 19, { a: 'start', w: 800 })}${flR(150, 24, 60, 20, 5, '#5b6780')}${flC(180, 28, 5, '#fffdf4')}</g>`.replace(
+          `<g transform="rotate(-1.5 180 200)">${flR(24, 34, 312, 340, 6, '#0a1230', 'opacity=".22" transform="translate(4,7)"')}${flR(24, 34, 312, 340, 6, '#fffdf4')}${flR(24, 34, 312, 52, 6, '#ffcf1a')}${flT(44, 67, e.hy ? 'Que faire ?' : 'Qui peut être coupable ?', 19, { a: 'start', w: 800 })}${flR(150, 24, 60, 20, 5, '#5b6780')}${flC(180, 28, 5, '#fffdf4')}</g>`.replace(
             '-1.5',
             '-1.5'
           )
         ],
-        ...F.hy.map((h, i) => {
+        ...hy.map((h, i) => {
           const m = e.m[i],
             y = 112 + i * hh,
             neuf = !pr || pr.m[i] !== m,
@@ -115387,7 +115475,7 @@ const flDoigt = (x, y) =>
 /** Ce qu'il y a dans la bulle : quelques mots et un dessin, le texte complet est sous l'image. */
 function flBulle(e, F, cx) {
   const [p, t] = e.b || ['pt', ''],
-    L = t ? flLi(t, 17) : [];
+    L = t ? flLi(t.replace(/ ([:;!?»…])/g, '\u00a0$1'), 17) : [];
   return `<g transform="translate(${cx},${L.length ? 92 : 111}) scale(${L.length ? 1.9 : 2.6})">${FL_BU[p] || FL_BU.pt}</g>${L.map((l, i) => flT(cx, 135 + i * 17 - (L.length - 1) * 5, l, 15)).join('')}`;
 }
 const flTr = (d, c = '#14204a', w = 2) => flL(d, c, w);
@@ -115412,6 +115500,10 @@ const FL_BU = {
   oui: `${flC(0, 0, 11, '#1f9d55')}${flTr('M-5 0l4 4l7 -8', '#fff', 3)}`,
   non: `${flC(0, 0, 11, '#e53935')}${flTr('M-4 -4l8 8M4 -4l-8 8', '#fff', 3)}`,
   quest: `${flT(0, 9, '?', 27)}`,
+  oeil: `${flP('M-13 0q13 -15 26 0q-13 15 -26 0z', '#fff', 'stroke="#14204a" stroke-width="1.8"')}${flC(0, 0, 5, '#2f7de1')}${flC(0, 0, 2.3, '#14204a')}`,
+  pelle: `${flTr('M7 -12L-1 1', '#8a5a2b', 3)}${flTr('M4 -13l6 3', '#8a5a2b', 3)}${flP('M-5 -1l8 5q0 9 -10 9q-4 -7 2 -14z', '#8a94a8', 'stroke="#14204a" stroke-width="1.5"')}`,
+  bois: `${flR(-13, -5, 26, 10, 1.5, '#c99a62', 'stroke="#6b4522" stroke-width="1.5"')}${flTr('M-9 -1q6 2 11 0M-4 2q7 1 13 -1', '#8f6636', 1.2)}`,
+  doigt: `${flP('M-3 -10a3 3 0 0 1 6 0v9l7 2q2 1 1 4l-2 8h-11l-6 -9q1 -3 5 0z', '#f2c9a5', 'stroke="#14204a" stroke-width="1.5" stroke-linejoin="round"')}`,
   picote: `${flP('M-9 6q-2 -8 4 -8v-6q4 -3 4 1v5q4 -2 5 1q5 0 4 5q0 6 -5 7h-7z', '#f2c9a5', 'stroke="#14204a" stroke-width="1.5"')}${flTr('M9 -11l-3 4h5l-3 4', '#e53935')}`,
   coup: `${flR(-9, -11, 18, 22, 2, '#fff', 'stroke="#14204a" stroke-width="1.5"')}${flTr('M-5 -5h10M-5 0h10M-5 5h6')}`
 };
@@ -115975,6 +116067,313 @@ FILM_SC.mur = (F, e, Z, te) => {
     o: e.note ? [['nt', flNote(e.note)]] : []
   };
 };
+
+// ─── src/45-animations/59oa_film_imprevus.js ───
+/**
+ * Interventions filmées : les gros plans des chantiers à imprévu
+ *
+ * Mêmes conventions que FILM_GP (59o) : nom(réglages, temps, film) → { h, pts, fond }.
+ */
+const flPlatre = (y = 0) =>
+  `${flR(0, 0, 360, 400, 0, '#e9dfcd')}${y ? flR(0, y, 360, 400 - y, 0, '#d5c6ab') : ''}`;
+/** Grain d'un matériau vu en coupe. */
+const flGrain = (x, y, w, h, c, n = 60, r = 2) =>
+  Array.from({ length: n }, (_, i) =>
+    flC(x + ((i * 83.7) % w), y + ((i * 47.3) % h), r + (i % 3) * 0.7, c)
+  ).join('');
+/** Cote horizontale ou verticale avec sa valeur. */
+const flCote = (x1, y1, x2, y2, t, c = '#c62828') => {
+  const v = Math.abs(x1 - x2) < 1,
+    mx = (x1 + x2) / 2,
+    my = (y1 + y2) / 2,
+    w = t.length * 8 + 14;
+  return `${flL(`M${x1} ${y1}L${x2} ${y2}${v ? `M${x1 - 7} ${y1}h14M${x1 - 7} ${y2}h14` : `M${x1} ${y1 - 7}v14M${x2} ${y1 - 7}v14`}`, c, 2.5)}${flR(mx - w / 2, my - 12, w, 24, 7, c)}${flT(mx, my + 5, t, 14, { c: '#fff' })}`;
+};
+/** Laine isolante : des bourrelets. */
+const flLaine = (x, y, w, h, c = '#f3dd8e') =>
+  `${flR(x, y + 8, w, h - 8, 6, c)}${Array.from({ length: Math.ceil(w / 22) }, (_, i) => flC(x + 11 + i * 22, y + 10 + (i % 2) * 4, 13, c)).join('')}${Array.from({ length: Math.ceil((w * h) / 520) }, (_, i) => flL(`M${x + 8 + ((i * 53) % Math.max(1, w - 24))} ${y + 14 + ((i * 31) % Math.max(1, h - 22))}q6 -6 12 0`, '#cda94a', 2)).join('')}`;
+const flStop = (x, y, r = 24) =>
+  `<g class="flm-pop">${flP(`M${x - r * 0.42} ${y - r}h${r * 0.84}l${r * 0.58} ${r * 0.58}v${r * 0.84}l${-r * 0.58} ${r * 0.58}h${-r * 0.84}l${-r * 0.58} ${-r * 0.58}v${-r * 0.84}z`, '#e53935', 'stroke="#fff" stroke-width="3"')}${flT(x, y + r * 0.24, 'STOP', r * 0.62, { c: '#fff' })}</g>`;
+
+Object.assign(FILM_GP, {
+  /** Boîte ancienne : deux fils gainés de tissu, sans terre. neuf : la ligne neuve arrive à côté */
+  tissu(a) {
+    const tresse = (x, c, y2) =>
+      `${flL(`M${x} 400V${y2}`, '#0a1230', 19, 'opacity=".35"')}${flL(`M${x} 400V${y2}`, c, 16)}${flL(`M${x} 400V${y2}`, '#0a1230', 16, 'stroke-dasharray="3 7" opacity=".28"')}${flL(`M${x - 5} 400V${y2}`, '#fff', 2.4, 'stroke-dasharray="5 6" opacity=".5"')}`;
+    return {
+      fond: flPlatre(),
+      pts: { L: [136, 128], N: [224, 128] },
+      h: `${flC(180, 176, 122, '#0a1230', 'opacity=".18" transform="translate(4,7)"')}${flC(180, 176, 122, '#6d5a44')}${flC(180, 176, 106, '#4d3f30')}${tresse(136, '#8a5a34', 190)}${tresse(224, '#77694f', 200)}${flL('M136 192V142', '#c8773a', 8)}${flL('M224 202V142', '#c8773a', 8)}${[
+        [128, 214, 20],
+        [142, 246, -30],
+        [232, 226, 40],
+        [216, 262, -15]
+      ]
+        .map(([x, y, r]) => flR(x, y, 9, 5, 1, '#b8956a', `transform="rotate(${r} ${x} ${y})"`))
+        .join(
+          ''
+        )}${flGrain(112, 268, 140, 22, '#a5835a', 26, 1.6)}${a.terre === 0 ? `${flC(180, 96, 17, 'none', 'stroke="#ffcf1a" stroke-width="3.5" stroke-dasharray="6 5"')}${flT(180, 102, '?', 18, { c: '#ffcf1a' })}` : ''}${a.lab ? flLab(180, 332, a.lab, a.lx || 136, a.ly || 232) : ''}`
+    };
+  },
+  /** Moulure en applique, du plafond à la prise, vue de face et en coupe */
+  moulure(a) {
+    return {
+      fond: flPlatre(330),
+      pts: {},
+      h: `${flR(0, 322, 360, 12, 0, '#fff')}${flR(60, 0, 26, 246, 3, '#fff', 'stroke="#b9bfcc" stroke-width="2"')}${flL('M73 0v244', '#dfe4ec', 3)}${flR(38, 240, 70, 70, 10, 'url(#gPl)', 'stroke="#b9bfcc" stroke-width="2"')}${flC(73, 275, 24, '#e6eaf2', 'stroke="#c3c9d6"')}${flC(64, 278, 3.4, '#1b2233')}${flC(82, 278, 3.4, '#1b2233')}${flC(73, 264, 3.4, 'url(#gMe)')}${flC(238, 160, 96, '#0a1230', 'opacity=".16" transform="translate(4,6)"')}${flC(238, 160, 96, '#f6f8fb', 'stroke="#14204a" stroke-width="3"')}${flL('M100 120L158 132', '#14204a', 2.5, 'stroke-dasharray="5 5"')}${flP('M172 212V132q0 -14 14 -14h104q14 0 14 14v80z', '#fff', 'stroke="#8b93a3" stroke-width="5"')}${flR(160, 212, 156, 12, 2, '#c9b594')}${[
+        [206, FLC.L],
+        [238, FLC.N],
+        [270, 'T']
+      ]
+        .map(
+          ([x, c]) =>
+            `${flC(x, 176, 14, c === 'T' ? '#2e9d57' : c, 'stroke="#0a1230" stroke-opacity=".4" stroke-width="2"')}${c === 'T' ? flL(`M${x - 9} 168l18 16`, '#ffe14d', 6) : ''}${flC(x, 176, 5.5, '#d98849')}`
+        )
+        .join(
+          ''
+        )}${flT(238, 108, 'en coupe', 13, { c: '#4b5a78' })}${a.lab ? flLab(200, 354, a.lab, null) : ''}`
+    };
+  },
+  /** Gaine dans la cloison. e : bloque, ouvre, passe. L'aiguille arrive de la gauche */
+  gaine(a, te = 9) {
+    const u = a.e === 'passe' ? aClamp((te - 0.6) / 1.6) : 1,
+      bout = a.e === 'passe' ? 30 + u * 350 : 196,
+      ouv = a.e !== 'bloque';
+    return {
+      fond: `${flPlatre()}${flGrain(0, 40, 360, 320, '#d7c7aa', 90)}`,
+      pts: { p: [196, 186] },
+      h: `${ouv ? `${flR(148, 116, 120, 140, 8, '#a98f68')}${flR(156, 124, 104, 124, 4, '#8a744f')}` : ''}${flL(`M-10 186H150Q176 186 ${ouv ? '190 186' : '186 194'}`, '#4a5262', 34)}${flL(`M${ouv ? 190 : 210} ${ouv ? 186 : 194}Q226 186 250 186H370`, '#4a5262', 34)}${flL('M-10 186H150M250 186H370', '#7d879b', 34, 'stroke-dasharray="3 6" opacity=".6"')}${ouv ? `${flL('M156 186H252', '#4a5262', 34)}${flL('M156 186H252', '#8e98ab', 34, 'stroke-dasharray="3 6" opacity=".6"')}${[158, 250].map(x => flR(x - 13, 164, 26, 44, 5, '#39435c', 'stroke="#0a1230" stroke-width="1.5"')).join('')}` : `${flP('M170 172q28 30 56 0l-6 44q-22 -20 -44 0z', '#39435c')}${!a.vis ? '' : `${flR(188, 96, 20, 10, 2, 'url(#gMe)', 'stroke="#6b7384"')}${flP('M193 106h10v74l-5 12l-5 -12z', 'url(#gMe)', 'stroke="#6b7384" stroke-width="1.5"')}${Array.from({ length: 7 }, (_, i) => flL(`M191 ${114 + i * 9}l14 5`, '#6b7384', 1.8)).join('')}`}`}${flL(`M-10 186H${bout - 10}`, '#ffcf1a', 7)}${flR(bout - 12, 180, 20, 12, 5, '#c98b1a')}${a.e === 'bloque' ? flEcl(210, 210, 24) : ''}${a.cote ? flCote(8, 268, 196, 268, a.cote) : ''}${a.lab ? flLab(180, 330, a.lab, a.cote ? null : 198, 210) : ''}`
+    };
+  },
+  /** Mur porteur en béton armé, entamé */
+  beton(a) {
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#ece6da')}`,
+      pts: {},
+      h: `${flP('M58 92l26 -14l64 10l70 -12l56 14l24 30l-6 66l10 54l-34 26l-78 -6l-70 10l-58 -22l-8 -58l10 -48z', '#8e959f', 'stroke="#6d747e" stroke-width="3"')}${flGrain(78, 100, 210, 146, '#a9b0b9', 60, 2.6)}${flGrain(80, 106, 206, 136, '#757c86', 40, 2)}${[128, 206].map(y => `${flL(`M66 ${y}H292`, '#5a3b26', 15)}${flL(`M66 ${y}H292`, '#a8653a', 11)}${flL(`M66 ${y}H292`, '#6e3f22', 11, 'stroke-dasharray="3 9"')}`).join('')}${flL('M180 88V256', '#5a3b26', 13)}${flL('M180 88V256', '#a8653a', 9)}${flL('M180 88V256', '#6e3f22', 9, 'stroke-dasharray="3 9"')}${a.stop ? flStop(300, 82, 32) : flEcl(180, 128, 30)}${a.lab ? flLab(180, 322, a.lab, 236, 212) : ''}`
+    };
+  },
+  /** Plinthe électrique ouverte : deux compartiments séparés */
+  plinthe(a) {
+    return {
+      fond: flPlatre(300),
+      pts: {},
+      h: `${flR(-10, 118, 380, 150, 8, '#0a1230', 'opacity=".16" transform="translate(0,7)"')}${flR(-10, 118, 380, 150, 6, '#f7f9fc', 'stroke="#aab2c2" stroke-width="3"')}${flR(-10, 184, 380, 10, 0, '#aab2c2')}${[138, 154, 170].map((y, i) => (i < 2 ? flFil(`M-10 ${y}H370`, [FLC.L, FLC.N][i], 11) : flFil(`M-10 ${y}H370`, 'T', 11))).join('')}${flL('M-10 228H370', '#0a1230', 17, 'opacity=".3"')}${flL('M-10 228H370', '#dfe4ec', 14)}${flL('M-10 224H370', '#fff', 3)}${flT(76, 252, 'réseau, télé', 13, { c: '#4b5a78' })}${flT(70, 110, 'courant fort', 13, { c: '#4b5a78' })}${flR(0, 290, 360, 12, 0, '#a98a63')}${a.lab ? flLab(196, 338, a.lab, 250, 190) : ''}`
+    };
+  },
+  /** Plaques grises d'un vieux plafond ; labo : l'échantillon étiqueté */
+  amiante(a) {
+    if (a.labo)
+      return {
+        fond: `${flR(0, 0, 360, 400, 0, '#dfe6ef')}${flR(0, 286, 360, 114, 0, '#b7c2d0')}`,
+        pts: {},
+        h: `${flR(92, 60, 176, 220, 10, '#0a1230', 'opacity=".16" transform="translate(4,7)"')}${flR(92, 60, 176, 220, 10, '#ffffff', 'fill-opacity=".72" stroke="#8fa0b8" stroke-width="3"')}${flR(92, 60, 176, 26, 8, '#8fa0b8')}${flP('M126 226l22 -34l40 -8l34 20l-8 30l-44 10z', '#8e959f', 'stroke="#5f6670" stroke-width="2.5"')}${flL('M140 214l30 -12M158 226l34 -14M176 206l28 10', '#c3c9d1', 2.4)}${flR(108, 102, 144, 62, 5, '#fffef4', 'stroke="#c4a83a" stroke-width="2"')}${flT(180, 124, 'Prélèvement 1', 14)}${flT(180, 146, a.res || 'en analyse', 16, { c: a.res ? '#c62828' : '#4b5a78' })}${a.lab ? flLab(180, 336, a.lab, null) : ''}`
+      };
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#c9ced6')}`,
+      pts: {},
+      h: `${[0, 1].map(j => [0, 1].map(i => `${flR(8 + i * 176, 30 + j * 128, 168, 120, 3, i + j === 1 ? '#a4aab2' : '#9aa1aa', 'stroke="#7b828c" stroke-width="2.5"')}${Array.from({ length: 26 }, (_, k) => flL(`M${18 + i * 176 + ((k * 43) % 140)} ${42 + j * 128 + ((k * 29) % 98)}l${6 + (k % 4) * 3} ${(k % 3) * 3 - 3}`, k % 2 ? '#c3c8cf' : '#858c96', 1.8)).join('')}${flC(18 + i * 176, 40 + j * 128, 3.5, '#5f6670')}${flC(166 + i * 176, 40 + j * 128, 3.5, '#5f6670')}`).join('')).join('')}${flP('M176 164l34 30l-8 22l26 24l-30 14l-28 -30l10 -26z', '#6d747e', 'stroke="#555c66" stroke-width="2"')}${Array.from({ length: 12 }, (_, k) => flL(`M${188 + ((k * 7) % 26)} ${196 + ((k * 11) % 40)}l${10 + (k % 3) * 4} ${8 - (k % 4) * 5}`, '#dfe3e8', 1.6)).join('')}${flT(92, 24, 'garage, 1972', 13, { c: '#39435c' })}${a.stop ? flStop(300, 96, 34) : ''}${a.lab ? flLab(180, 338, a.lab, 210, 226) : ''}`
+    };
+  },
+  /** Salle de bains vue de dessus : la douche, les volumes, la prise. x : distance de la prise à la douche, en cm */
+  volumes(a) {
+    const E = 1.62, // points par centimètre
+      x0 = 122,
+      px = x0 + a.x * E;
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#e8eef5')}${Array.from({ length: 9 }, (_, i) => flL(`M${i * 45} 60V330M0 ${60 + i * 34}H360`, '#d3dce8', 1.5)).join('')}`,
+      pts: {},
+      h: `${flR(0, 46, 360, 16, 0, '#8b93a3')}${flR(0, 62, 16, 270, 0, '#8b93a3')}${flR(x0, 62, 60 * E, 220, 0, '#ff9d3c', 'opacity=".42"')}${flL(`M${x0 + 60 * E} 62V282`, '#e8590c', 3, 'stroke-dasharray="8 6"')}${flR(16, 62, x0 - 16, 190, 4, '#ffffff', 'stroke="#8fa0b8" stroke-width="3"')}${flR(24, 70, x0 - 32, 174, 4, '#5aa7e8', 'opacity=".35"')}${flC(68, 158, 9, '#8fa0b8')}${flC(68, 158, 4, '#5b6780')}${flC(68, 88, 13, '#c3ccd9', 'stroke="#8fa0b8" stroke-width="2"')}${flT(68, 214, 'douche', 14, { c: '#23407c' })}${flT(68, 232, 'volume 1', 12, { c: '#23407c' })}${flT(x0 + 30 * E, 232, 'volume 2', 14, { c: '#8a3b06' })}${flT(306, 232, 'hors', 14, { c: '#1f7a43' })}${flT(306, 249, 'volume', 14, { c: '#1f7a43' })}${flR(px - 15, 44, 30, 30, 5, a.x < 60 ? '#e53935' : '#1f9d55', 'stroke="#fff" stroke-width="3"')}${flC(px - 5, 60, 2.6, '#fff')}${flC(px + 5, 60, 2.6, '#fff')}${flCote(x0, 116, px, 116, a.x + ' cm', a.x < 60 ? '#c62828' : '#1f7a43')}${flL(`M${px} 76V108`, a.x < 60 ? '#c62828' : '#1f7a43', 2, 'stroke-dasharray="4 4"')}${a.lab ? flLab(180, 322, a.lab, null) : ''}`
+    };
+  },
+  /** Spot encastré en coupe. e : nu (la laine touche), capot */
+  spot(a) {
+    const cap = a.e === 'capot';
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#3b3630')}${flR(0, 236, 360, 164, 0, '#fbf3e2')}`,
+      pts: {},
+      h: `${flLaine(-6, 70, 372, 152)}${cap ? `${flP('M104 224V130q0 -36 76 -36t76 36v94z', '#fbf3e2')}${flP('M104 224V132q0 -34 76 -34t76 34v92z', '#d9dee6', 'stroke="#6b7384" stroke-width="5"')}${flT(180, 128, 'capot', 14, { c: '#39435c' })}` : `${flC(180, 176, 74, '#ff5a1f', 'opacity=".28"')}${flC(180, 176, 50, '#ff3b1f', 'opacity=".38"')}${flFume(168, 112)}`}${flR(-6, 220, 142, 20, 0, '#efe7d6', 'stroke="#b9ad95" stroke-width="1.5"')}${flR(224, 220, 142, 20, 0, '#efe7d6', 'stroke="#b9ad95" stroke-width="1.5"')}${flP('M146 222V170q0 -14 14 -14h40q14 0 14 14v52z', 'url(#gMe)', 'stroke="#6b7384" stroke-width="2"')}${[168, 178, 188].map(y => flL(`M148 ${y}h64`, '#6b7384', 2)).join('')}${flR(126, 236, 108, 12, 5, '#fff', 'stroke="#b9bfcc" stroke-width="2"')}${flP('M150 248h60l54 92h-168z', '#ffe27a', 'opacity=".45"')}${flFil(cap ? 'M200 156Q214 140 236 138H370' : 'M200 156Q220 130 260 128H370', FLC.L, 9)}${a.lab ? flLab(180, 366, a.lab, null) : ''}`
+    };
+  },
+  /** Tranchée vue en coupe. p : profondeur (cm), jaune : grillage de gaz découvert, plein : câble, sable et grillage rouge */
+  tranchee(a) {
+    const E = 2.7,
+      y0 = 76,
+      fd = y0 + a.p * E;
+    return {
+      fond: `${flR(0, 0, 360, y0, 0, '#bfe3f7')}${flR(0, y0, 360, 400 - y0, 0, '#8f6845')}${flGrain(0, y0 + 14, 360, 300, '#7a5636', 90, 2.6)}${flGrain(6, y0 + 20, 350, 300, '#a98058', 60, 2.2)}${flP(`M0 ${y0 - 6}h360v14h-360z`, '#6ea84f')}`,
+      pts: {},
+      h: `${flP(`M108 ${y0 - 7}h146l-10 ${fd - y0 + 7}h-126z`, '#5d4128')}${flP(`M108 ${y0 - 7}h146l-10 ${fd - y0 + 7}h-126z`, '#0a1230', 'opacity=".18"')}${
+        a.plein
+          ? `${flP(`M121 ${fd - 58}h118l-3 58h-112z`, '#e3cb90')}${flGrain(124, fd - 54, 108, 48, '#c9ae6d', 34, 1.6)}${flL(`M112 ${y0 + (a.p - 20) * E}h134`, '#e53935', 8, 'stroke-dasharray="12 6"')}${flC(181, fd - 24, 19, '#b3261e')}${flC(181, fd - 24, 14, '#e8ecf3')}${[
+              [175, -28, FLC.L],
+              [187, -28, FLC.N],
+              [181, -18, '#2e9d57']
+            ]
+              .map(([x, d, c]) => flC(x, fd + d, 4.6, c))
+              .join('')}`
+          : ''
+      }${a.jaune ? `${flL(`M96 ${fd - 6}q46 -9 86 0t88 -2`, '#ffd21f', 12)}${flL(`M96 ${fd - 6}q46 -9 86 0t88 -2`, '#c79400', 12, 'stroke-dasharray="3 9" opacity=".6"')}${flR(160, fd - 62, 9, 56, 3, '#b98b63', 'transform="rotate(16 164 ' + (fd - 10) + ')"')}${flEcl(206, fd - 16, 20)}` : ''}${flCote(64, y0, 64, fd, a.p + ' cm', a.jaune ? '#c62828' : '#1f7a43')}${a.plein ? flCote(304, y0 + (a.p - 20) * E, 304, fd - 24 + 0, '20 cm', '#23407c') : ''}${a.stop ? flStop(312, 120, 30) : ''}${a.lab ? flLab(180, 360, a.lab, null) : ''}`
+    };
+  },
+  /** Chute de tension dans un long câble. L : longueur, v : volts à l'arrivée, s : section */
+  long(a) {
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#cfe6f4')}${flR(0, 232, 360, 168, 0, '#8bb86d')}`,
+      pts: {},
+      h: `${flR(14, 146, 78, 88, 3, '#f4e8d2')}${flP('M4 150l49 -40l49 40z', '#b8523a')}${flR(38, 184, 28, 50, 2, '#2f6a4f')}${flR(286, 180, 58, 54, 2, '#a5744a')}${flP('M278 184l37 -26l37 26z', '#6a4a30')}${flL('M92 250H300', '#0a1230', a.s * 3 + 7, 'opacity=".25" transform="translate(0,4)"')}${flL('M92 250H300', a.ok ? '#1f9d55' : '#e8590c', a.s * 3 + 4)}${flCote(92, 290, 300, 290, a.L, '#23407c')}${flR(18, 70, 84, 34, 10, '#fff')}${flT(60, 93, '230 V', 17)}${flR(262, 112, 88, 34, 10, a.ok ? '#d9f2e1' : '#fde0d8')}${flT(306, 135, a.v, 17, { c: a.ok ? '#1f7a43' : '#c62828' })}${flR(134, 178, 120, 34, 10, '#14204a')}${flT(194, 201, a.t, 16, { c: '#fff' })}${a.lab ? flLab(180, 350, a.lab, null) : ''}`
+    };
+  },
+  /** Une rangée sans étiquettes. n : nombre de circuits déjà identifiés, faux : numéro du disjoncteur trop fort */
+  muet(a) {
+    const N = ['Cuisine', 'Séjour', 'Four', 'Lave-l.', 'Lumière', 'Chambre'],
+      C = ['20', '20', '20', '20', a.corr ? '16' : '32', '20'];
+    return {
+      pts: { d: [246, 176] },
+      h: `${flR(8, 78, 344, 206, 10, '#0a1230', 'opacity=".16" transform="translate(3,6)"')}${flR(8, 78, 344, 206, 10, '#f3f6fa', 'stroke="#b7c0d0" stroke-width="2"')}${flR(8, 160, 344, 26, 0, 'url(#gMe)')}${N.map(
+        (n, i) => {
+          const x = 19 + i * 54,
+            ok = i < a.n,
+            f = a.faux === i;
+          return `${flR(x, 100, 50, 118, 4, 'url(#gGr)', `stroke="${f ? '#e53935' : '#aeb0ae'}" stroke-width="${f ? 4 : 1.2}"`)}${flT(x + 25, 128, 'C' + C[i], 17, { c: f && !a.corr ? '#c62828' : '#14204a' })}${flR(x + 14, 140, 22, 46, 4, 'url(#gDk)')}${flR(x + 16, a.off === i ? 164 : 143, 18, 20, 3, 'url(#gLv)')}${flR(x, 228, 50, 34, 4, ok ? '#fff' : '#ffe9b0', `stroke="${ok ? '#1f9d55' : '#d69a35'}" stroke-width="2"`)}${flT(x + 25, 250, ok ? n : '?', ok ? 11.5 : 18, { c: ok ? '#14204a' : '#8a5a06' })}`;
+        }
+      ).join('')}${a.lab ? flLab(180, 334, a.lab, a.lx || null, 226) : ''}`
+    };
+  },
+  /** Boîte d'interrupteur et module connecté. e : sans (pas de neutre), plafond (module au point lumineux) */
+  module(a) {
+    const pla = a.e === 'plafond';
+    return {
+      fond: pla ? `${flR(0, 0, 360, 400, 0, '#f1e2c9')}${flR(0, 0, 360, 54, 0, '#fff')}` : flPlatre(),
+      pts: { L: [104, 126], N: [256, 126], S: [180, 126] },
+      h: `${flC(180, 184, 140, '#0a1230', 'opacity=".16" transform="translate(4,6)"')}${flC(180, 184, 140, '#39435c')}${flC(180, 184, 126, '#4d5876')}${flFil(pla ? 'M104 0V120' : 'M104 400V240Q104 200 104 150', FLC.L, 12)}${pla ? flFil('M256 0V120', FLC.N, 12) : ''}${flFil(pla ? 'M180 400V262' : 'M250 400V300Q250 246 214 232Q180 220 180 150', FLC.R, 12)}${flR(86, 100, 188, 120, 14, '#ffffff', 'stroke="#b9c2d2" stroke-width="2.5"')}${[
+        ['L', 104],
+        ['S', 180],
+        ['N', 256]
+      ]
+        .map(([t, x]) => `${flVis(x, 126, 12)}${flT(x, 156, t, 14)}`)
+        .join(
+          ''
+        )}${flL('M168 196q12 -12 24 0M160 188q20 -20 40 0', '#2457c5', 4)}${flC(180, 203, 3.6, '#2457c5')}${pla ? '' : `${flC(256, 126, 23, 'none', 'class="flm-ko"')}${flT(256, 250, 'rien', 15, { c: '#ffcf1a' })}`}${a.lab ? flLab(180, 350, a.lab, null) : ''}`
+    };
+  },
+  /** Deux volets. e : para (l'un renvoie du courant à l'autre), relais */
+  volets(a, te = 9) {
+    const r = a.e === 'relais',
+      b = Math.sin(te * 5) * 4,
+      V = (x, n, d) =>
+        `${flR(x, 58, 112, 124, 4, '#fff')}${flR(x + 7, 65, 98, 110, 2, '#a9d8f2')}${Array.from({ length: n }, (_, i) => flR(x + 7, 65 + d + i * 11, 98, 10, 1.5, '#dfe4ec', 'stroke="#aab2c2" stroke-width="1"')).join('')}${flR(x - 4, 44, 120, 22, 6, 'url(#gMe)', 'stroke="#7c869a" stroke-width="2"')}${flT(x + 56, 60, 'M', 14)}`;
+    return {
+      fond: flR(0, 0, 360, 400, 0, '#f1e2c9'),
+      pts: {},
+      h: `${V(32, 9, 0)}${V(216, r ? 9 : 4, r ? 0 : b)}${flFil('M88 182V214Q88 226 110 226H164', FLC.R, 9)}${flFil('M272 182V214Q272 226 250 226H196', FLC.R, 9)}${
+        r
+          ? `${[88, 272].map(x => `${flR(x - 32, 196, 64, 42, 6, '#23407c', 'stroke="#14204a" stroke-width="2"')}${flT(x, 222, 'relais', 14, { c: '#fff' })}`).join('')}`
+          : `<g class="flm-gou">${flL('M92 206H268', '#e53935', 6, 'stroke-dasharray="11 8"')}${flP('M268 196l18 10l-18 10z', '#e53935')}</g>`
+      }${flR(150, 226, 60, 78, 8, '#fff', 'stroke="#b9bfcc" stroke-width="2.5"')}${flP('M180 238l12 17h-24z', '#14204a')}${flP('M180 292l12 -17h-24z', '#14204a')}${a.lab ? flLab(180, 350, a.lab, null) : ''}`
+    };
+  },
+  /** Le sol vu à la caméra thermique. ok : l'emplacement choisi */
+  thermo(a) {
+    const T = [56, 104, 152, 200, 248, 296];
+    return {
+      fond: '#1a2036',
+      pts: {},
+      h: `${flR(14, 34, 332, 280, 26, '#0a1230', 'opacity=".3" transform="translate(4,8)"')}${flR(14, 34, 332, 280, 26, '#2b3247', 'stroke="#0a1230" stroke-width="3"')}${flR(28, 48, 304, 220, 8, '#3a1d6e')}<g clip-path="url(#flthc)"><clipPath id="flthc"><rect x="28" y="48" width="304" height="220" rx="8"/></clipPath>${[
+        ['#7a2a8c', 40],
+        ['#c93b6a', 27],
+        ['#ff7a2f', 15],
+        ['#ffe27a', 6]
+      ]
+        .map(([c, w]) =>
+          flL(
+            `M${T.map((x, i) => (i % 2 ? `${x} 300L${x} 90` : `${x} 90L${x} 300`)).join('L')}`,
+            c,
+            w,
+            'stroke-linejoin="round"'
+          )
+        )
+        .join(
+          ''
+        )}</g>${a.ok ? `${flC(176, 170, 14, 'none', 'stroke="#fff" stroke-width="4"')}${flL('M176 146v14M176 180v14M152 170h14M186 170h14', '#fff', 4)}` : ''}${flT(60, 296, '21 °C', 14, { c: '#b9a6ff' })}${flT(300, 296, '34 °C', 14, { c: '#ffe27a' })}${flR(100, 284, 160, 14, 7, 'url(#flthg)')}<defs><linearGradient id="flthg"><stop offset="0" stop-color="#3a1d6e"/><stop offset=".5" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>${a.lab ? flLab(180, 356, a.lab, null) : ''}`
+    };
+  },
+  /** Traversée d'un mur coupe-feu, en coupe. e : trou, bouche */
+  coupefeu(a) {
+    const o = a.e === 'trou';
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#cfd6e0')}${flR(0, 320, 360, 80, 0, '#8c98a8')}`,
+      pts: {},
+      h: `${flR(116, 20, 128, 304, 0, '#9aa3b0')}${flGrain(122, 26, 116, 292, '#b3bbc6', 70, 2.6)}${flGrain(122, 30, 116, 286, '#7f8895', 40, 2)}${flR(116, 142, 128, 72, 0, o ? '#39435c' : '#c2503f')}${o ? '' : flGrain(120, 146, 120, 64, '#d9776a', 40, 2.4)}${o ? `<g class="flm-fum">${flL('M58 116q30 40 62 58t120 4t74 -56', '#5b6472', 15, 'opacity=".5"')}${flL('M50 156q40 34 80 28t110 -4t84 -40', '#7d8694', 11, 'opacity=".5"')}</g>${flP('M30 196q-16 -30 6 -52q0 18 10 22q4 -26 -4 -44q36 20 32 60q8 -4 8 -16q16 30 -6 52q-24 14 -46 -22z', '#ff7a2f')}${flP('M44 204q-8 -18 8 -32q2 16 10 20q8 14 -4 22q-10 4 -14 -10z', '#ffe27a')}` : ''}${flL('M-10 178H370', '#0a1230', 26, 'opacity=".3" transform="translate(0,5)"')}${flL('M-10 178H370', '#1b2136', 24)}${flL('M-10 172H370', '#5b6780', 4)}${flR(130, 44, 100, 48, 5, '#fff', 'stroke="#c62828" stroke-width="3"')}${flT(180, 64, 'MUR', 13, { c: '#c62828' })}${flT(180, 82, 'coupe-feu 2 h', 13, { c: '#c62828' })}${o ? '' : `${flR(132, 226, 96, 46, 4, '#fffef4', 'stroke="#c4a83a" stroke-width="2"')}${flT(180, 245, 'Rebouché', 12)}${flT(180, 262, 'produit, date', 12, { c: '#4b5a78' })}`}${a.lab ? flLab(180, 354, a.lab, null) : ''}`
+    };
+  },
+  /** Combles. e : cache (dominos sous la laine), boite (boîte fixée, accessible) */
+  comble(a) {
+    const b = a.e === 'boite';
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#4a3c30')}${flP('M0 0h360v40L180 -60L0 40z', '#6a5442')}${Array.from({ length: 5 }, (_, i) => flL(`M${180 + (i - 2) * 86} 0L${180 + (i - 2) * 132} 130`, '#8a6a4c', 15)).join('')}`,
+      pts: {},
+      h: `${flLaine(-8, 196, 376, 140)}${b ? '' : `${flP('M96 232q84 -44 168 0q24 40 -10 66q-74 26 -150 0q-30 -28 -8 -66z', '#8a6a4c')}${flP('M104 236q76 -36 152 0q20 34 -8 56q-68 20 -136 0q-26 -24 -8 -56z', '#5b4632')}`}${flR(-10, 118, 380, 32, 2, '#a97c50', 'stroke="#6d4c2c" stroke-width="2"')}${flL('M0 128h360M0 140h360', '#93683f', 1.6)}${
+        b
+          ? `${flFil('M-10 172H70Q104 172 116 150', FLC.L, 9)}${flFil('M370 172H290Q256 172 244 150', FLC.L, 9)}${flR(110, 84, 140, 92, 12, '#0a1230', 'opacity=".2" transform="translate(3,5)"')}${flR(110, 84, 140, 92, 12, '#e6e9ef', 'stroke="#8b93a3" stroke-width="3"')}${[126, 234].map(x => [98, 162].map(y => flC(x, y, 5, 'url(#gMe)')).join('')).join('')}${flR(134, 112, 92, 36, 4, '#fffef4', 'stroke="#c4a83a" stroke-width="2"')}${flT(180, 135, 'Éclairage', 15)}`
+          : `${flFil('M-10 262H96Q130 262 140 264', FLC.L, 10)}${flFil('M370 254H266Q232 254 222 262', FLC.L, 10)}${flFil('M-10 282H100Q130 284 142 282', FLC.N, 10)}${flFil('M370 278H262Q236 280 220 282', FLC.N, 10)}${flR(138, 250, 86, 46, 6, '#e9e2cf', 'stroke="#8a7c5a" stroke-width="2"')}${flSuie(168, 262, 30)}${flL('M146 246q34 -12 70 6M142 300q40 10 82 -6', '#2b2f3a', 11, 'opacity=".85"')}`
+      }${a.lab ? flLab(180, 366, a.lab, null) : ''}`
+    };
+  },
+  /** Transformateur de commande 400 / 24 V */
+  trafo(a) {
+    return {
+      pts: { p1: [104, 84], p2: [180, 84], a: [220, 252], b: [276, 252] },
+      h: `${flFil('M104 0V84', '#3a2b22', 11)}${flFil('M180 0V84', '#8a8f99', 11)}${flFil('M220 400V252', '#d32f2f', 9)}${flFil('M276 400V252', '#1b2136', 9)}${flR(52, 62, 256, 212, 14, '#0a1230', 'opacity=".18" transform="translate(4,7)"')}${flR(52, 62, 256, 212, 14, 'url(#gDk)', 'stroke="#0a1230" stroke-width="2"')}${flVis(104, 84, 12)}${flVis(180, 84, 12)}${flVis(220, 252, 12)}${flVis(276, 252, 12)}${flR(76, 110, 208, 116, 8, '#c8773a')}${Array.from({ length: 11 }, (_, i) => flL(`M${86 + i * 19} 112V224`, '#9c5422', 5)).join('')}${flR(112, 144, 136, 48, 6, '#fff')}${flT(180, 164, '400 V / 24 V', 16)}${flT(180, 183, a.p || '63 VA', 13, { c: '#4b5a78' })}${a.lab ? flLab(180, 334, a.lab, null) : ''}`
+    };
+  },
+  /** Le bord d'une piscine en coupe. x : distance du transformateur au bassin, en m */
+  piscine(a) {
+    const E = 46,
+      b = 96,
+      px = b + a.x * E;
+    return {
+      fond: `${flR(0, 0, 360, 230, 0, '#bfe3f7')}${flR(0, 230, 360, 170, 0, '#c9b28a')}${flGrain(0, 250, 360, 140, '#b59d74', 60, 2.4)}`,
+      pts: {},
+      h: `${flR(b, 116, 2 * E, 114, 0, '#ff7a2f', 'opacity=".36"')}${flR(b + 2 * E, 116, 1.5 * E, 114, 0, '#ffcf1a', 'opacity=".42"')}${flT(b + E, 138, 'volume 1', 13, { c: '#8a3b06' })}${flT(b + 2.75 * E, 138, 'vol. 2', 13, { c: '#6b5204' })}${flP(`M0 240h${b}v112H0z`, '#3aa0e6')}${flL(`M0 248q12 -8 24 0t24 0t24 0t${b - 72} 0`, '#d8f1ff', 4)}${flR(b, 226, 360 - b, 12, 0, '#efe3cb', 'stroke="#a98f68" stroke-width="1.5"')}${flC(b - 8, 300, 17, 'url(#gMe)', 'stroke="#6b7384" stroke-width="2"')}${flC(b - 8, 300, 10, '#fff6c9')}${flP(`M${b - 16} 290L0 262v78l${b - 16} -28z`, '#fff6c9', 'opacity=".5"')}${flL(`M${b + 8} 300Q${b + 30} 300 ${b + 30} 274Q${b + 30} 258 ${b + 50} 258H${px - 8}Q${px} 258 ${px} 230`, '#1b2136', a.gros ? 9 : 5)}${flR(px - 25, 178, 50, 50, 6, a.x >= 3.5 ? '#1f9d55' : '#e53935', 'stroke="#fff" stroke-width="3"')}${flT(px, 199, '230', 13, { c: '#fff' })}${flT(px, 216, '12 V', 13, { c: '#fff' })}${flCote(b, 84, px, 84, fr(a.x, a.x % 1 ? 1 : 0) + ' m', a.x >= 3.5 ? '#1f7a43' : '#c62828')}${a.lab ? flLab(180, 374, a.lab, null) : ''}`
+    };
+  },
+  /** Le sol et la prise de terre. e : roche (le piquet bute), boucle (cuivre nu en tranchée) */
+  sol(a) {
+    const r = a.e === 'roche';
+    return {
+      fond: `${flR(0, 0, 360, 118, 0, '#cfe6f4')}${flR(0, 118, 360, 282, 0, '#8f6845')}${flGrain(0, 132, 360, 90, '#7a5636', 60, 2.6)}${flP('M0 232l50 -18l66 14l58 -20l70 18l56 -14l60 20v170h-360z', '#8b93a0')}${Array.from({ length: 9 }, (_, i) => flL(`M${20 + i * 40} ${258 + ((i * 37) % 90)}l26 10l10 20`, '#6d747e', 3)).join('')}${flP('M0 112h360v13h-360z', '#6ea84f')}`,
+      pts: { a: [292, 92], b: [292, 60] },
+      h: `${
+        r
+          ? `${flR(172, 64, 15, 150, 4, 'url(#gCu)', 'stroke="#6e3a14" stroke-width="2"')}${flP('M172 212h15l-3 10h-9z', '#6e3a14')}${flEcl(180, 214, 26)}${flP('M128 28h58v30h-58z', '#5b6780', 'stroke="#2f3b52" stroke-width="2"')}${flR(186, 37, 66, 12, 5, '#b98b63')}${flCote(120, 118, 120, 214, '40 cm')}`
+          : `${flL('M28 200H262Q292 200 292 170V104', '#4a2c14', 13, 'opacity=".5" transform="translate(0,3)"')}${flL('M28 200H262Q292 200 292 170V104', '#d98849', 10)}${flL('M28 200H262Q292 200 292 170V104', '#a85f27', 10, 'stroke-dasharray="3 6"')}${flR(264, 46, 56, 62, 7, '#e6e9ef', 'stroke="#8b93a3" stroke-width="2.5"')}${flVis(292, 60, 9)}${flVis(292, 92, 9)}${flR(286, 58, 12, 36, 3, 'url(#gCu)')}${flCote(28, 160, 262, 160, a.L || '15 m', '#23407c')}`
+      }${a.lab ? flLab(180, 356, a.lab, null) : ''}`
+    };
+  },
+  /** L'entrée d'une pièce vue de dessus. inv : la porte s'ouvre dans l'autre sens ; bon : l'interrupteur est déplacé */
+  porte(a, te = 9) {
+    const u = aClamp((te - 0.5) / 1.4),
+      an = a.inv ? 88 * u : -88 * u,
+      gx = a.inv ? 226 : 116,
+      ix = a.bon ? 78 : 264;
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#ece2cf')}${Array.from({ length: 8 }, (_, i) => flL(`M0 ${90 + i * 40}H360`, '#dccfb6', 2)).join('')}`,
+      pts: {},
+      h: `${flR(0, 62, 114, 26, 0, '#8b93a3')}${flR(228, 62, 132, 26, 0, '#8b93a3')}${flL('M116 75H226', '#c9b594', 4, 'stroke-dasharray="7 6"')}<g transform="rotate(${-an} ${gx} 84)">${flR(a.inv ? gx - 110 : gx, 78, 110, 12, 3, '#b98b63', 'stroke="#7a5534" stroke-width="2"')}${flC(a.inv ? gx - 98 : gx + 98, 96, 5, '#ffcf1a', 'stroke="#7a5534"')}</g>${flC(gx, 84, 6, '#5b6780')}${flR(ix - 15, 84, 30, 13, 3, a.bon || !a.inv ? '#1f9d55' : '#e53935', 'stroke="#fff" stroke-width="2.5"')}${flL(`M${ix} 98v22`, a.bon || !a.inv ? '#1f7a43' : '#c62828', 3)}${flT(a.inv && !a.bon ? ix + 44 : ix, 138, 'interrupteur', 13, { c: a.bon || !a.inv ? '#1f7a43' : '#c62828' })}<g transform="translate(171,236)">${flC(0, 0, 25, '#23407c')}${flC(0, 0, 14, '#e0a57a')}${flP('M-13 -4a13 13 0 0 1 26 0z', '#4a3022')}${flL('M-20 -10L-26 -34M20 -10L26 -34', '#23407c', 10)}</g>${a.lab ? flLab(180, 330, a.lab, null) : ''}`
+    };
+  },
+  /** Un lustre lourd. e : dcl (pendu au crochet de la boîte), solive (fixé au bois) */
+  lustre(a, te = 9) {
+    const s = a.e === 'solive',
+      an = s ? 0 : Math.sin(te * 2.2) * 2.2;
+    return {
+      fond: `${flR(0, 0, 360, 400, 0, '#f6ead6')}${flR(0, 0, 360, 82, 0, '#5b4632')}`,
+      pts: { T: [180, 146] },
+      h: `${flR(128, 0, 104, 74, 2, '#b98b5a', 'stroke="#7a5534" stroke-width="2"')}${flL('M136 18q44 -8 88 0M136 40q44 -8 88 0M136 58q44 -8 88 0', '#9c7040', 2)}${flR(0, 74, 360, 14, 0, '#fff', 'stroke="#c9bfab" stroke-width="1.5"')}${s ? `${flL('M160 20V98M200 20V98', 'url(#gMe)', 7)}${flR(142, 88, 76, 11, 3, 'url(#gMe)', 'stroke="#6b7384" stroke-width="1.5"')}` : `${flR(150, 72, 60, 24, 6, '#39435c')}${flEcl(212, 90, 18)}${flL('M150 82l-20 -10M210 82l22 -12', '#c9bfab', 2.5)}`}<g transform="rotate(${an} 180 98)">${flL('M180 98V160', '#8a6b22', 7)}${flC(180, 146, 12, 'url(#gBb)', 'stroke="#6d5320" stroke-width="2"')}${flP('M160 166h40l-8 78q-12 16 -24 0z', 'url(#gBb)', 'stroke="#6d5320" stroke-width="2.5"')}${[-1, 1].map(d => `${flL(`M${180 + d * 8} 226q${d * 62} 44 ${d * 88} -22`, '#b98f2e', 9)}${flL(`M${180 + d * 6} 210q${d * 34} 26 ${d * 50} -14`, '#b98f2e', 7)}${flP(`M${180 + d * 88 - 15} 206h30l-6 12h-18z`, 'url(#gBb)')}${flR(180 + d * 88 - 5, 172, 10, 34, 3, '#fff6dc')}${flP(`M${180 + d * 88} 152q9 12 0 20q-9 -8 0 -20z`, '#ffcf1a')}${flR(180 + d * 50 - 4, 166, 8, 28, 3, '#fff6dc')}`).join('')}${flC(180, 262, 10, '#cfe7f5', 'stroke="#8fb0c9" stroke-width="2"')}</g>${flR(264, 262, 78, 38, 10, '#14204a')}${flT(303, 287, '32 kg', 18, { c: '#ffcf1a' })}${a.lab ? flLab(180, 348, a.lab, null) : ''}`
+    };
+  }
+});
 
 // ─── src/45-animations/59p_film_dif.js ───
 /** Interventions filmées : le différentiel saute (voir 59m_film_moteur.js) */
@@ -122386,6 +122785,1797 @@ film(({ arr, el, tab, gp, ess, cr, cli }) => ({
   ret: 'Voir, continuité, isolement, terre, puis sous tension : différentiels et polarité. Toujours dans cet ordre, et toujours écrit.'
 }));
 
+// ─── src/45-animations/59wa_film_murs.js ───
+/** Interventions filmées : chantiers à imprévu, derrière les murs et les plafonds (voir 59m_film_moteur.js) */
+film(({ arr, cli, el, gp, hyp, ess, cr, tab, sec }) => ({
+  id: 'c_tissu',
+  g: 'mur',
+  n: 2,
+  t: 'Des fils en tissu dans le mur',
+  s: 'Une prise à changer, une maison de 1955, et pas de terre',
+  cl: 'Mme Bonnet',
+  h: 'Mardi, 9 h',
+  tb: FL_TBI,
+  p: [
+    0,
+    arr(
+      'Mardi, 9 h. Une maison de 1955. Madame Bonnet veut changer une prise cassée. Dix minutes, en principe.'
+    ),
+    cli('Juste celle-là. Le reste *marche très bien*, ça n’a jamais bougé.', 2, {
+      b: ['prise', 'Juste celle-là']
+    }),
+    1,
+    ...sec('C20 prises séjour', 0),
+    6,
+    gp(
+      'Derrière la prise, deux fils *gainés de tissu*. L’isolant tombe en miettes sous le doigt. Et il n’y a *pas de fil de terre*.',
+      'tissu',
+      {
+        a: { terre: 0, lab: 'aucun fil de terre' },
+        imp: 1
+      }
+    ),
+    el(
+      'Une prise neuve a une broche de terre. Si rien n’est branché dessus, elle promet une sécurité qui n’existe pas.',
+      {
+        b: ['quest', 'Et la terre ?']
+      }
+    ),
+    hyp(
+      'Une broche vide trompe tout le monde. Reliée au neutre, elle met *la carcasse des appareils sous tension* le jour où le neutre se coupe. Il faut une ligne neuve.',
+      'xxo',
+      {
+        hy: [
+          'Poser la prise, terre non raccordée',
+          'Relier la broche de terre au neutre',
+          'Tirer une ligne neuve, avec sa terre'
+        ]
+      }
+    ),
+    cli('Vous n’allez pas casser mes murs ? J’ai refait *le papier peint* l’an dernier.', 0, {
+      b: ['non', 'Pas mes murs !']
+    }),
+    2,
+    gp(
+      'Aucun mur ouvert : la ligne passe *en moulure*, du tableau à la prise. Trois conducteurs de 2,5 millimètres carrés, et un couvercle qui ne s’enlève qu’avec un outil.',
+      'moulure',
+      {
+        a: { lab: 'une ligne neuve, sans rien casser' }
+      }
+    ),
+    tab(
+      'Au tableau, la ligne part d’un disjoncteur de *20 ampères*, sous un différentiel de *30 milliampères*.',
+      [],
+      {
+        sur: 'pr',
+        pres: 1
+      }
+    ),
+    3,
+    gp(
+      'Les vieux fils sont débranchés *aux deux bouts* et isolés. Personne ne pourra les remettre en service par erreur.',
+      'tissu',
+      {
+        a: { lab: 'hors service, aux deux bouts' }
+      }
+    ),
+    gp('Prise en saillie : phase, neutre, et cette fois *une vraie terre*.', 'borne', {
+      a: { lab: 'terre raccordée' }
+    }),
+    4,
+    gp(
+      'Hors tension, je suis la terre jusqu’au tableau : *0,4 ohm*. Elle existe, et elle est bonne.',
+      'borne',
+      {
+        a: {},
+        me: { t: 'C', a: 'T', v: '0,4', n: 'Terre de la prise vers le tableau', at: 'moins de 2 Ω', ok: true }
+      }
+    ),
+    5,
+    gp('Sous tension : *230 volts* entre phase et terre. La broche sert enfin à quelque chose.', 'prise', {
+      a: {},
+      me: { t: 'V', a: 'L', b: 'T', v: '230', n: 'Phase et terre', at: '230 V', ok: true }
+    }),
+    ess('Derniers essais.', 4),
+    cr('Le reste de la maison a les mêmes fils. *Je l’écris*, et je lui en parle avant de partir.')
+  ],
+  es: [['Terre', '0,4 Ω'], ['Phase et terre', '230 V'], ['Bouton test : il coupe'], ['Anciens fils isolés']],
+  cr: [
+    'Ligne neuve en moulure, prise avec terre.',
+    'Terre 0,4 Ω, 230 V, différentiel testé.',
+    'Schéma du tableau mis à jour.',
+    'Fils en tissu ailleurs : rénovation à prévoir, écrite et signalée.'
+  ],
+  ret: 'Fils sans terre : on ne pose jamais une prise à broche de terre vide, et jamais de pont entre terre et neutre. On tire une ligne neuve.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, mur }) => ({
+  id: 'c_gaine',
+  g: 'mur',
+  n: 2,
+  t: 'L’aiguille ne passe pas',
+  s: 'Une gaine écrasée quelque part dans la cloison',
+  cl: 'M. Roux',
+  lieu: 'chantier',
+  h: 'Jeudi, 10 h',
+  mur: {
+    L: 3.2,
+    o: [
+      { t: 'tab', x: 0.35, h: 1.4 },
+      { t: 'prise', x: 2.8, h: 0.3 }
+    ],
+    ch: [
+      [0.35, 1.4, 0.35, 2.4],
+      [0.35, 2.4, 2.8, 2.4],
+      [2.8, 2.4, 2.8, 0.3]
+    ]
+  },
+  p: [
+    0,
+    arr('Jeudi, 10 h. Les plaques sont posées, les joints sont secs. Il ne reste qu’à tirer les fils.'),
+    mur(
+      'Du tableau à la prise télé, la gaine monte, traverse et redescend. Sept mètres. J’envoie *l’aiguille*.',
+      'boite',
+      {
+        cote: false
+      }
+    ),
+    6,
+    gp(
+      'Elle avance… et elle bute. À *2 mètres 40*. J’essaie depuis l’autre bout : elle bute aussi.',
+      'gaine',
+      {
+        a: { e: 'bloque', cote: '2,40 m' },
+        imp: 1
+      }
+    ),
+    cli('Forcez un peu ! *Le peintre arrive demain*.', 0, { b: ['temps', 'Le peintre demain !'] }),
+    hyp(
+      'Forcer casse l’aiguille dans la gaine, et là, tout est perdu. Je reporte *2 mètres 40* sur la plaque, je passe le détecteur, et j’ouvre un petit carré, au bon endroit.',
+      'xox',
+      {
+        hy: [
+          'Pousser plus fort, avec du gel',
+          'Mesurer où ça bloque, et ouvrir là',
+          'Passer dans la gaine d’un autre circuit, déjà pleine'
+        ]
+      }
+    ),
+    gp(
+      'Voilà. *Une vis de la plaque* a traversé la gaine. Par chance, il n’y avait pas encore de fils dedans.',
+      'gaine',
+      {
+        a: { e: 'bloque', vis: 1, lab: 'une vis de la plaque' }
+      }
+    ),
+    2,
+    gp(
+      'Je retire la vis, je coupe le morceau abîmé, et je le remplace avec *deux manchons*. La gaine redevient continue.',
+      'gaine',
+      {
+        a: { e: 'ouvre', lab: 'un manchon de chaque côté' }
+      }
+    ),
+    gp(
+      'L’aiguille passe d’un trait. J’y accroche les fils, tête bien lisse, et *on tire doucement, sans à-coups*.',
+      'gaine',
+      {
+        a: { e: 'passe', lab: 'plus rien ne bloque' }
+      }
+    ),
+    3,
+    mur(
+      'Fils tirés jusqu’à la prise. Une gaine se remplit *au tiers*, pas davantage : on pourra encore y passer quelque chose.',
+      'fils',
+      {
+        cote: false
+      }
+    ),
+    4,
+    gp(
+      'Le tirage a pu blesser un fil. Je mesure l’isolement sous 500 volts, circuit coupé et rien de branché : *plus de 200 mégohms*. Intact.',
+      'borne',
+      {
+        a: {},
+        me: {
+          t: 'M',
+          a: 'L',
+          b: 'T',
+          v: '>200',
+          n: 'Isolement entre phase et terre',
+          at: 'au moins 0,5 MΩ',
+          ok: true
+        }
+      }
+    ),
+    5,
+    ess('Trappe rebouchée, prise posée.', 3),
+    cr('Je note l’endroit de la réparation *sur le plan*, avec une photo prise avant de reboucher.')
+  ],
+  es: [['Isolement', '>200 MΩ'], ['Terre', '0,3 Ω'], ['Photo avant rebouchage']],
+  cr: [
+    'Gaine réparée par deux manchons, fils tirés.',
+    'Isolement sous 500 V, terre 0,3 Ω.',
+    'Photo et emplacement notés sur le plan.',
+    'Passer les aiguilles avant de fermer les cloisons.'
+  ],
+  ret: 'Une aiguille qui bute ne se force pas. On mesure la longueur entrée, on ouvre au bon endroit, on répare. Le mieux : tester les gaines avant la fermeture.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, mur, sec }) => ({
+  id: 'c_beton',
+  g: 'mur',
+  n: 2,
+  t: 'Le mur qu’on n’ouvre pas',
+  s: 'Du béton armé sous le papier peint',
+  cl: 'Mme Faure',
+  lieu: 'immeuble',
+  h: 'Lundi, 8 h',
+  mur: {
+    L: 3.4,
+    o: [
+      { t: 'prise', x: 0.5, h: 0.3 },
+      { t: 'prise', x: 2.4, h: 0.3 },
+      { t: 'rj', x: 2.75, h: 0.3 }
+    ],
+    ch: [[0.5, 0.3, 2.75, 0.3]]
+  },
+  p: [
+    0,
+    arr(
+      'Lundi, 8 h. Résidence de 1974, troisième étage. Madame Faure veut une prise et le réseau derrière sa télé.'
+    ),
+    cli('Vous faites *une petite tranchée* dans le mur, et on n’en parle plus.', 1, {
+      b: ['prise', 'Encastré, s’il vous plaît']
+    }),
+    mur(
+      'Deux mètres de saignée à l’horizontale, à 30 centimètres du sol. Je trace, et je coupe le circuit.',
+      'trace'
+    ),
+    1,
+    ...sec('C20 prises séjour', 1),
+    6,
+    gp(
+      'Sous l’enduit, la rainureuse mord dans du *gris*, puis dans du *fer*. J’arrête tout de suite.',
+      'beton',
+      {
+        a: { stop: 1, lab: 'une armature' },
+        imp: 1
+      }
+    ),
+    el(
+      'Ce n’est pas une cloison. C’est un mur *porteur en béton armé*. Ces fers tiennent les étages du dessus.',
+      {
+        b: ['non', 'On n’y touche pas']
+      }
+    ),
+    hyp(
+      'On n’entaille pas un porteur en béton armé, même peu profond : couper ou découvrir ses fers affaiblit *tout l’immeuble*. On passe devant.',
+      'xxo',
+      {
+        hy: [
+          'Couper le fer, il est fin',
+          'Continuer, mais moins profond',
+          'Ne plus creuser, et passer en plinthe'
+        ]
+      }
+    ),
+    cli('Une plinthe ? Ça va se voir, non ?', 0, { b: ['oeil', 'Ça va se voir ?'] }),
+    2,
+    gp(
+      'Une plinthe électrique remplace celle en bois. Deux compartiments : la puissance en haut, *le réseau en bas, séparé par une cloison*.',
+      'plinthe',
+      {
+        a: { lab: 'une cloison entre les deux' }
+      }
+    ),
+    el(
+      'Le petit trait de rainureuse est rebouché au mortier, et *signalé au syndic*. On ne cache pas ce qu’on a touché.',
+      {
+        b: ['oui', 'Signalé']
+      }
+    ),
+    3,
+    gp(
+      'Prises clipsées sur la plinthe. Phase, neutre, terre en 2,5 millimètres carrés, et la prise réseau dans son compartiment.',
+      'borne',
+      {
+        a: { lab: 'tirés un par un' }
+      }
+    ),
+    4,
+    gp('Terre : *0,3 ohm*. C’est continu jusqu’au tableau.', 'borne', {
+      a: {},
+      me: { t: 'C', a: 'T', v: '0,3', n: 'Terre de la prise vers le tableau', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    gp('Et *229 volts* à la prise.', 'prise', {
+      a: {},
+      me: { t: 'V', a: 'L', b: 'N', v: '229', n: 'Phase et neutre', at: '230 V', ok: true }
+    }),
+    ess('Derniers essais.', 4),
+    cr('Pas de poussière dans le séjour, et le mur est resté entier.')
+  ],
+  es: [['Terre', '0,3 Ω'], ['Tension', '229 V'], ['Réseau séparé du 230 V'], ['Syndic prévenu']],
+  cr: [
+    'Prise et réseau en plinthe électrique.',
+    'Terre 0,3 Ω, 229 V, réseau testé.',
+    'Trait de rainureuse rebouché, syndic prévenu.',
+    'Mur porteur : ne rien y encastrer.'
+  ],
+  ret: 'Avant de creuser, on sait ce qu’est le mur. Porteur en béton armé : pas de saignée. Plinthe, moulure ou faux plafond.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr }) => ({
+  id: 'c_amiante',
+  g: 'mur',
+  n: 3,
+  t: 'Stop, on ne perce pas',
+  s: 'Un plafond gris et fibreux dans un garage de 1972',
+  cl: 'M. Perez',
+  h: 'Mercredi, 14 h',
+  p: [
+    0,
+    arr('Mercredi, 14 h. Monsieur Perez veut deux tubes LED au plafond de son garage.'),
+    cli('Le garage est *de 1972*. C’est du solide, vous pouvez percer partout.', 2, {
+      b: ['lampe', 'Deux tubes au plafond']
+    }),
+    6,
+    gp(
+      'Le plafond est en plaques grises. Là où une plaque est cassée, on voit *des fibres*. Je pose la perceuse.',
+      'amiante',
+      {
+        a: { stop: 1, lab: 'des fibres dans la cassure' },
+        imp: 1
+      }
+    ),
+    el(
+      'Avant 1997, on mettait de l’amiante dans ces plaques. Intactes, elles dorment. *Percées, elles libèrent des fibres* qu’on respire pour toujours.',
+      {
+        b: ['non', 'Je ne perce pas']
+      }
+    ),
+    hyp(
+      'On arrête, et on demande un *repérage avant travaux* : un diagnostiqueur prélève, un laboratoire répond. C’est au client de le commander, et à moi de l’exiger.',
+      'xox',
+      {
+        hy: [
+          'Percer en mouillant, avec un masque en papier',
+          'Arrêter, et demander un repérage amiante',
+          'Percer vite, porte du garage ouverte'
+        ]
+      }
+    ),
+    cli('Et si on ne le dit à personne ?', 0, { b: ['quest', 'Personne ne le saura…'] }),
+    el('Vos poumons le sauront. Les miens aussi.', { b: ['non', 'Non'] }),
+    gp(
+      'Dix jours plus tard, le rapport tombe. Plaques de plafond : *amiante*. Murs en parpaing : rien.',
+      'amiante',
+      {
+        a: { labo: 1, res: 'amiante', lab: 'le rapport du laboratoire' }
+      }
+    ),
+    2,
+    el(
+      'Alors on change l’idée, pas la règle : les deux tubes se fixent *sur les murs*. On ne touche à aucune plaque.',
+      {
+        b: ['lampe', 'Sur les murs']
+      }
+    ),
+    gp(
+      'Le câble passe en tube, sur le parpaing. Ampoules protégées de la poussière et des chocs : c’est un garage.',
+      'boite',
+      {
+        a: { lab: 'boîte étanche, sur le mur' }
+      }
+    ),
+    3,
+    gp('Phase commandée, neutre et terre au luminaire.', 'bornier', {
+      a: {
+        t: 'TUBE LED',
+        f: [
+          ['L', 'R'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ],
+        lab: 'trois fils, trois bornes'
+      }
+    }),
+    4,
+    gp('Terre : *0,5 ohm*.', 'bornier', {
+      a: {
+        t: 'TUBE LED',
+        f: [
+          ['L', 'R'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'C', a: 'PE', v: '0,5', n: 'Terre du luminaire vers le tableau', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    ess('On allume.', 4),
+    cr('Je joins le rapport amiante à la fiche. *Le prochain artisan doit le savoir*.')
+  ],
+  es: [
+    ['Terre', '0,5 Ω'],
+    ['Les deux tubes allument'],
+    ['Aucune plaque percée'],
+    ['Rapport joint à la fiche']
+  ],
+  cr: [
+    'Deux tubes LED fixés sur les murs.',
+    'Terre 0,5 Ω, commande testée.',
+    'Rapport de repérage amiante.',
+    'Plafond amianté : ne pas percer, ne pas casser. Retrait par une entreprise certifiée.'
+  ],
+  ret: 'Bâtiment d’avant 1997 et matériau suspect : on ne perce pas, on demande le repérage avant travaux. Ensuite, on contourne ou on fait retirer par des spécialistes.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_dominos',
+  g: 'mur',
+  n: 2,
+  t: 'Des dominos sous la laine',
+  s: 'Une connexion cachée, noircie, dans les combles',
+  cl: 'Mme Petit',
+  h: 'Vendredi, 9 h',
+  p: [
+    0,
+    arr('Vendredi, 9 h. Madame Petit veut une lampe dans ses combles. J’ai pris un masque et une planche.'),
+    el(
+      'Dans des combles, on marche *sur les solives*, jamais entre deux. Le plafond du dessous n’est que du plâtre.',
+      {
+        b: ['bois', 'Sur les solives']
+      }
+    ),
+    6,
+    gp(
+      'En écartant la laine pour suivre un câble, je tombe sur ça : des *dominos*, du scotch, et une trace noire.',
+      'comble',
+      {
+        a: { e: 'cache', lab: 'des dominos, sous 30 cm de laine' },
+        imp: 1
+      }
+    ),
+    cli('Ah oui, c’est *mon beau-frère* qui avait rallongé. Il y a… douze ans ?', 1, {
+      b: ['temps', 'Douze ans']
+    }),
+    hyp(
+      'Du scotch et de la laine : la chaleur ne sort pas, et personne ne voit rien. Toute connexion va *dans une boîte*, qui reste *accessible*. Et on ne coupe pas un fil sans savoir ce qu’il alimente.',
+      'xox',
+      {
+        hy: [
+          'Refaire le scotch et remettre la laine',
+          'Tout reprendre dans une boîte accessible',
+          'Couper ce fil, il ne sert sûrement à rien'
+        ]
+      }
+    ),
+    1,
+    ...sec('C16 éclairage étage', 2),
+    2,
+    gp(
+      'Une boîte étanche, vissée *sur la charpente, au-dessus de la laine*. On pourra l’ouvrir sans rien démonter.',
+      'comble',
+      {
+        a: { e: 'boite', lab: 'visible, et étiquetée' }
+      }
+    ),
+    3,
+    gp(
+      'Cuivre recoupé jusqu’au beau métal, puis des connecteurs neufs. *Le noir ne se resserre pas*, il se coupe.',
+      'boite',
+      {
+        a: { lab: 'connecteurs neufs' }
+      }
+    ),
+    el('Et la lampe demandée part de cette même boîte. Un hublot fermé, loin de la laine.', {
+      b: ['lampe', 'Et la lampe !']
+    }),
+    4,
+    gp('Isolement sous 500 volts : *plus de 200 mégohms*. Les vieux fils ont tenu.', 'borne', {
+      a: {},
+      me: {
+        t: 'M',
+        a: 'L',
+        b: 'T',
+        v: '>200',
+        n: 'Isolement entre phase et terre',
+        at: 'au moins 0,5 MΩ',
+        ok: true
+      }
+    }),
+    5,
+    gp(
+      'Tout l’étage allumé, je serre la pince sur la phase : *1,3 ampère*. La boîte reste froide.',
+      'cable',
+      {
+        a: { t: 'bon' },
+        me: {
+          t: 'A',
+          a: 'L',
+          v: '1,30',
+          n: 'Tout l’éclairage de l’étage',
+          at: 'bien moins que 16 A',
+          ok: true
+        }
+      }
+    ),
+    ess('Derniers essais.', 4),
+    cr('Je montre la photo à madame Petit. Elle l’envoie à son beau-frère.')
+  ],
+  es: [
+    ['Isolement', '>200 MΩ'],
+    ['Courant', '1,3 A'],
+    ['Boîte accessible, étiquetée'],
+    ['Lampe des combles']
+  ],
+  cr: [
+    'Dominos remplacés par une boîte, lampe ajoutée.',
+    'Isolement bon, 1,3 A sur le circuit.',
+    'Photos avant et après.',
+    'Vérifier les autres câbles si la laine est refaite.'
+  ],
+  ret: 'Une connexion se fait dans une boîte, et la boîte reste accessible. Sous la laine, un contact desserré chauffe sans que personne le voie.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_spots',
+  g: 'mur',
+  n: 2,
+  t: 'Des spots sous la laine',
+  s: 'Encastrer sans faire chauffer l’isolant',
+  cl: 'M. Colin',
+  h: 'Mardi, 13 h 30',
+  p: [
+    0,
+    arr('Mardi, 13 h 30. Monsieur Colin veut six spots dans son salon. Au-dessus, les combles sont isolés.'),
+    cli('Ce sont *des LED*. Ça ne chauffe pas, les LED, non ?', 1, { b: ['lampe', 'Six spots LED'] }),
+    1,
+    ...sec('C16 éclairage', 0),
+    2,
+    el(
+      'Avant de percer, je monte voir ce qu’il y a au-dessus. *Un trou ne se rebouche pas aussi vite qu’il se fait*.',
+      {
+        b: ['oeil', 'D’abord, au-dessus']
+      }
+    ),
+    6,
+    gp(
+      'Trente centimètres de laine soufflée, partout. Posé tel quel, le spot serait *noyé dedans*.',
+      'spot',
+      {
+        a: { e: 'nu', lab: 'la laine garde toute la chaleur' },
+        imp: 1
+      }
+    ),
+    hyp(
+      'Même une LED chauffe, par l’arrière. Et la laine soufflée retombe toujours. Les règles d’isolation demandent *un capot sur chaque spot*, LED ou halogène, avant de remettre l’isolant.',
+      'xxo',
+      {
+        hy: [
+          'Écarter la laine à la main',
+          'Rien : ce sont des LED',
+          'Un capot sur chaque spot, puis la laine'
+        ]
+      }
+    ),
+    gp('Un capot fixé par le dessus : de l’air autour du spot, et *la laine ne touche plus rien*.', 'spot', {
+      a: { e: 'capot', lab: 'un capot par spot' }
+    }),
+    3,
+    gp(
+      'L’alimentation des spots reste, elle aussi, hors de la laine, et *on peut l’atteindre par le trou du spot*.',
+      'driver',
+      {
+        a: { p: '30 W', lab: 'accessible, et à l’air' }
+      }
+    ),
+    gp('Ses bornes : 230 volts à l’entrée, 12 volts à la sortie. *Inversées, elles la tuent*.', 'driver', {
+      a: { p: '30 W' },
+      me: { t: 'DC', a: 'p', b: 'n', v: '12', n: 'Sortie vers les spots', at: '12 V', ok: true }
+    }),
+    4,
+    el('Deux heures allumés. Je remonte, je touche les capots : *tièdes, pas plus*.', {
+      b: ['temps', 'Deux heures après']
+    }),
+    5,
+    ess('Derniers essais.', 4),
+    cr('La laine est remise en place, à la même épaisseur. L’isolation n’a rien perdu.')
+  ],
+  es: [['Six spots allumés'], ['Sortie', '12 V'], ['Un capot par spot'], ['Laine remise partout']],
+  cr: [
+    'Six spots LED encastrés, avec capots.',
+    '12 V en sortie, essai de deux heures.',
+    'Notice des spots et des capots.',
+    'Ne jamais poser d’isolant sans capot.'
+  ],
+  ret: 'Avant d’encastrer un spot, on regarde ce qu’il y a au-dessus. Sous un isolant : un capot par spot, LED ou pas.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_lustre',
+  g: 'mur',
+  n: 2,
+  t: 'Un lustre de 32 kilos',
+  s: 'Trop lourd pour sa boîte, et sans terre',
+  cl: 'Mme Royer',
+  h: 'Samedi, 10 h',
+  p: [
+    0,
+    arr('Samedi, 10 h. Madame Royer a hérité d’un lustre. Il attend dans une caisse, au milieu du salon.'),
+    cli('Il était *chez ma grand-mère*. Il ne me reste qu’à l’accrocher, non ?', 2, {
+      b: ['lampe', 'Celui de Mamie']
+    }),
+    el('Avant tout, *je le pèse*. Balance, moi sans le lustre, puis moi avec. Trente-deux kilos.', {
+      b: ['quest', 'Combien pèse-t-il ?']
+    }),
+    1,
+    ...sec('C16 éclairage', 1),
+    6,
+    gp(
+      'Une boîte de plafond DCL est faite pour porter *25 kilos*, si elle est fixée à la structure. Ici, il y en a 32.',
+      'lustre',
+      {
+        a: { e: 'dcl', lab: 'la boîte porte 25 kg au plus' },
+        imp: 1
+      }
+    ),
+    hyp(
+      'Le crochet n’est pas prévu pour ce poids, et des chevilles dans le plâtre encore moins. On porte le lustre *par le bois*, et la boîte ne sert plus qu’au courant.',
+      'xxo',
+      {
+        hy: [
+          'Le pendre au crochet, avec précaution',
+          'Ajouter deux chevilles dans le plâtre',
+          'Le visser dans la solive'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Je sonde le plafond : la solive passe juste au-dessus. Deux tirefonds dans le bois, une platine, et *je m’y suspends avant le lustre*.',
+      'lustre',
+      {
+        a: { e: 'solive', lab: 'deux tirefonds dans la solive' }
+      }
+    ),
+    6,
+    gp(
+      'Deuxième surprise, dans le lustre : ses fils d’origine sont en tissu, et *la carcasse en laiton n’a pas de terre*.',
+      'tissu',
+      {
+        a: { terre: 0, lab: 'les fils d’origine du lustre' },
+        imp: 1
+      }
+    ),
+    3,
+    el(
+      'Tout métal qu’on peut toucher se relie à la terre. Je *recâble le lustre*, avec un fil vert et jaune vissé sur le corps.',
+      {
+        b: ['outil', 'Recâblé']
+      }
+    ),
+    4,
+    gp(
+      'De la carcasse du lustre à la terre : *0,6 ohm*. S’il y a un défaut, le différentiel coupera.',
+      'lustre',
+      {
+        a: { e: 'solive' },
+        me: { t: 'C', a: 'T', v: '0,6', n: 'Carcasse du lustre vers la terre', at: 'moins de 2 Ω', ok: true }
+      }
+    ),
+    5,
+    ess('Et on allume.', 4),
+    cr('Madame Royer reste un moment à le regarder. *Il éclaire comme avant*, sans le danger d’avant.')
+  ],
+  es: [
+    ['Terre du lustre', '0,6 Ω'],
+    ['Fixé dans la solive'],
+    ['Huit lampes allumées'],
+    ['Fiche DCL verrouillée']
+  ],
+  cr: [
+    'Lustre de 32 kg fixé à la solive, recâblé.',
+    'Terre 0,6 Ω, essai de charge avant pose.',
+    'Le lustre, avec ses anciens fils à part.',
+    'Ampoules : ne pas dépasser la puissance marquée.'
+  ],
+  ret: 'Au-delà de 25 kilos, un luminaire se fixe à la structure, pas à la boîte DCL. Et un vieux luminaire en métal se recâble, avec une terre.'
+}));
+
+// ─── src/45-animations/59wb_film_envies.js ───
+/** Interventions filmées : chantiers à imprévu, ce que le client veut et ce qui est possible (voir 59m_film_moteur.js) */
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_volumes',
+  g: 'env',
+  n: 2,
+  t: 'La prise trop près de la douche',
+  s: 'Un mètre ruban, et tout change',
+  cl: 'Mme Lopes',
+  h: 'Mercredi, 9 h',
+  p: [
+    0,
+    arr('Mercredi, 9 h. Salle de bains refaite. Le carreleur a déjà laissé un trou pour la prise.'),
+    cli('Là, entre la douche et le lavabo, *pour le sèche-cheveux*. C’est parfait, non ?', 2, {
+      b: ['prise', 'Ici, c’est parfait']
+    }),
+    6,
+    gp('Je sors le mètre. Du bord de la douche au trou : *45 centimètres*.', 'volumes', {
+      a: { x: 45, lab: 'dans le volume 2' },
+      imp: 1
+    }),
+    hyp(
+      'Jusqu’à *60 centimètres* de la douche, on est dans le volume 2. Aucune prise ordinaire n’y est admise, même avec un clapet. Une seule solution : reculer.',
+      'xox',
+      {
+        hy: [
+          'La poser quand même, avec un clapet étanche',
+          'La déplacer à plus de 60 cm',
+          'La poser sans la terre, on ne risque rien'
+        ]
+      }
+    ),
+    cli('Mais le trou est *déjà fait* dans la faïence !', 0, { b: ['non', 'Le trou est fait !'] }),
+    el('Un cache blanc sur le trou, ou un porte-serviettes. *Le trou se cache, l’électrocution non*.', {
+      b: ['oui', 'Ça se cache']
+    }),
+    1,
+    ...sec('Prise salle de bains', 0),
+    2,
+    gp(
+      'La prise recule à *75 centimètres*, hors volume, avec un différentiel de 30 milliampères devant.',
+      'volumes',
+      {
+        a: { x: 75, lab: 'hors volume : c’est permis' }
+      }
+    ),
+    3,
+    gp(
+      'Trois bornes, serrées, tirées. La terre rejoint aussi la *liaison équipotentielle* de la pièce.',
+      'borne',
+      {
+        a: { lab: 'tirés un par un' }
+      }
+    ),
+    4,
+    gp('De la prise à la barrette d’équipotentialité : *0,2 ohm*.', 'borne', {
+      a: {},
+      me: { t: 'C', a: 'T', v: '0,2', n: 'Terre et liaison équipotentielle', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    gp(
+      'Dans une salle de bains, je mesure toujours le différentiel : il coupe en *24 millisecondes*.',
+      'prise',
+      {
+        a: {},
+        me: {
+          t: 'D',
+          a: 'L',
+          b: 'T',
+          v: '24',
+          n: 'Temps de coupure à 30 mA',
+          at: 'moins de 300 ms',
+          ok: true
+        }
+      }
+    ),
+    ess('Derniers essais.', 4),
+    cr('Je dessine les volumes sur la fiche. Elle comprendra pourquoi, même dans cinq ans.')
+  ],
+  es: [['Distance', '75 cm'], ['Terre', '0,2 Ω'], ['Différentiel', '24 ms'], ['Ancien trou caché']],
+  cr: [
+    'Prise posée hors volume, à 75 cm.',
+    'Terre 0,2 Ω, différentiel 24 ms.',
+    'Croquis des volumes de la salle de bains.',
+    'Pas de rallonge près de la douche.'
+  ],
+  ret: 'Autour d’une douche ou d’une baignoire, 60 centimètres sans prise. On mesure depuis le bord, avant de percer.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, mur }) => ({
+  id: 'c_porte',
+  g: 'env',
+  n: 1,
+  t: 'La porte s’ouvre de l’autre côté',
+  s: 'Le plan dit une chose, le chantier une autre',
+  cl: 'M. Garnier',
+  lieu: 'chantier',
+  h: 'Lundi, 8 h',
+  mur: {
+    L: 3,
+    por: 1.3,
+    o: [{ t: 'inter', x: 0.95, h: 1.1, n: '1,10 m' }],
+    ch: [[0.95, 1.1, 0.95, 2.5]]
+  },
+  p: [
+    0,
+    arr(
+      'Lundi, 8 h. Une maison neuve. Le plan est clair : une chambre, une porte, un interrupteur à droite.'
+    ),
+    gp(
+      'Sur le plan, la porte s’ouvre vers la gauche. *La main trouve l’interrupteur en entrant*. Parfait.',
+      'porte',
+      {
+        a: { lab: 'ce que dit le plan' }
+      }
+    ),
+    6,
+    gp(
+      'Sauf que le menuisier a posé la porte *dans l’autre sens*. Ouverte, elle cache l’interrupteur.',
+      'porte',
+      {
+        a: { inv: 1, lab: 'ce qu’il y a vraiment' },
+        imp: 1
+      }
+    ),
+    el('Tous les soirs, il faudra entrer dans le noir, refermer la porte, et chercher derrière.', {
+      b: ['noir', 'Tous les soirs…']
+    }),
+    hyp(
+      'Le plan ne vit pas dans la maison, les gens si. Aujourd’hui, déplacer la boîte prend *vingt minutes*. Après le plâtre et la peinture, une journée. Mais je demande *un accord écrit* avant.',
+      'xox',
+      {
+        hy: [
+          'Suivre le plan : c’est lui qui commande',
+          'Prévenir, puis déplacer la boîte avant le plâtre',
+          'Poser un interrupteur sans fil, plus tard'
+        ]
+      }
+    ),
+    cli('Vous êtes le seul à me l’avoir dit. *Allez-y*, je vous confirme par message.', 2, {
+      b: ['oui', 'Je confirme']
+    }),
+    2,
+    gp('La boîte passe de l’autre côté, *près de la poignée*.', 'porte', {
+      a: { inv: 1, bon: 1, lab: 'du côté de la poignée' }
+    }),
+    mur(
+      'À 1 mètre 10 du sol : entre 90 centimètres et 1 mètre 30, tout le monde l’atteint, même assis.',
+      'trace'
+    ),
+    mur('La gaine suit, *à la verticale* : on saura toujours où elle passe.', 'gaine'),
+    3,
+    mur('Fils tirés avant la fermeture des cloisons.', 'fils'),
+    4,
+    gp('Un essai de continuité sur chaque fil avant que le plaquiste ne ferme : *tout passe*.', 'borne', {
+      a: {},
+      me: { t: 'C', a: 'L', v: '0,2', n: 'Un fil, d’un bout à l’autre', at: 'presque 0 Ω', ok: true }
+    }),
+    5,
+    ess('Je fais le tour des autres pièces.', 3),
+    cr('Deux autres portes étaient inversées. *Le plan est corrigé*, daté, et renvoyé à tout le monde.')
+  ],
+  es: [['Hauteur', '1,10 m'], ['Côté poignée'], ['Autres portes vérifiées']],
+  cr: [
+    'Trois interrupteurs déplacés avant plâtre.',
+    'Continuité de chaque fil, hauteur 1,10 m.',
+    'Plan corrigé et daté.',
+    'Vérifier le sens des portes avant de percer.'
+  ],
+  ret: 'Un interrupteur se place à l’entrée, côté poignée, entre 90 centimètres et 1 mètre 30. Et on vérifie la porte réelle, pas seulement le plan.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_module',
+  g: 'env',
+  n: 2,
+  t: 'Il manque un fil',
+  s: 'Un interrupteur connecté, et pas de neutre dans la boîte',
+  cl: 'M. Blanc',
+  h: 'Jeudi, 18 h',
+  dec: 'nuit',
+  p: [
+    0,
+    arr(
+      'Jeudi, 18 h. Monsieur Blanc a acheté un module connecté. Il veut allumer son salon avec son téléphone.'
+    ),
+    cli('Sur la vidéo, *ça prenait trois minutes*.', 2, { b: ['temps', 'Trois minutes !'] }),
+    1,
+    ...sec('C16 éclairage', 2),
+    6,
+    gp(
+      'Le module demande une phase, un neutre, et une sortie vers la lampe. Dans la boîte : la phase, le retour… et *aucun neutre*.',
+      'module',
+      {
+        a: { e: 'sans', lab: 'pas de neutre ici' },
+        imp: 1
+      }
+    ),
+    el(
+      'C’est normal. Un interrupteur ne coupe que la phase : le neutre va *tout droit à la lampe*, sans passer par ici.',
+      {
+        b: ['quest', 'Où est le neutre ?']
+      }
+    ),
+    hyp(
+      'Le neutre de la prise vient d’un *autre circuit* : une fois ce circuit-là coupé, il pourrait encore blesser. Et la terre n’est jamais un neutre. Le neutre du bon circuit est au plafond : on y va.',
+      'xxo',
+      {
+        hy: [
+          'Prendre le neutre de la prise d’à côté',
+          'Utiliser le fil de terre comme neutre',
+          'Mettre le module au plafond, près de la lampe'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Dans la boîte du plafond, tout est là : phase, neutre, et la lampe. Le module s’y loge, *avec de l’air autour*.',
+      'module',
+      {
+        a: { e: 'plafond', lab: 'ici, il a tout' }
+      }
+    ),
+    3,
+    el(
+      'En bas, l’interrupteur devient *un bouton-poussoir*. Il ne porte plus la lampe : il donne un ordre au module.',
+      {
+        b: ['doigt', 'Un appui, un ordre']
+      }
+    ),
+    4,
+    gp('Je vérifie que ce neutre est le bon : phase et neutre du même circuit, *230 volts*.', 'module', {
+      a: { e: 'plafond' },
+      me: { t: 'V', a: 'L', b: 'N', v: '230', n: 'Phase et neutre au plafond', at: '230 V', ok: true }
+    }),
+    5,
+    el(
+      'Le téléphone allume, le bouton allume, et *si Internet tombe, le bouton marche toujours*. C’est ce qu’il faut vérifier en premier.',
+      {
+        b: ['oui', 'Même sans Internet']
+      }
+    ),
+    ess('Derniers essais.', 4),
+    cr('Je laisse le nom du module et son emplacement *dans le tableau*. Le prochain dépanneur le cherchera.')
+  ],
+  es: [
+    ['Téléphone : il allume'],
+    ['Bouton, sans Internet'],
+    ['Tension', '230 V'],
+    ['Module noté au tableau']
+  ],
+  cr: [
+    'Module connecté posé au point lumineux.',
+    '230 V sur le bon circuit, bouton testé.',
+    'Notice et emplacement du module.',
+    'Prévoir un neutre aux interrupteurs dans le neuf.'
+  ],
+  ret: 'Pas de neutre dans la boîte d’interrupteur : on n’emprunte ni celui d’un autre circuit, ni la terre. Le module va au point lumineux.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_volets2',
+  g: 'env',
+  n: 3,
+  t: 'Deux volets, un seul bouton',
+  s: 'Le premier arrive, et il repart tout seul',
+  cl: 'Mme Girard',
+  h: 'Mardi, 15 h',
+  p: [
+    0,
+    arr('Mardi, 15 h. Deux volets motorisés, une seule baie. Madame Girard ne veut qu’un bouton.'),
+    cli('Un seul pour les deux. *C’est plus joli*.', 1, { b: ['volet', 'Un seul bouton'] }),
+    2,
+    el(
+      'Les moteurs sont posés, les fins de course réglées. Pour essayer, je relie *les deux au même bouton*.',
+      {
+        b: ['outil', 'Un essai']
+      }
+    ),
+    6,
+    gp(
+      'Le premier volet arrive en haut et s’arrête. Puis il *redescend un peu, remonte, redescend*… pendant que l’autre finit sa course.',
+      'volets',
+      {
+        a: { e: 'para', lab: 'un moteur renvoie du courant à l’autre' },
+        imp: 1
+      }
+    ),
+    el(
+      'Chaque moteur a deux bobinages et un condensateur. Celui qui tourne encore *réinjecte une tension* dans celui qui vient de s’arrêter.',
+      {
+        b: ['eclair', 'Il le réveille']
+      }
+    ),
+    hyp(
+      'Le réglage n’y est pour rien. Tant que les moteurs se touchent, ils se dérangent, et finissent par griller. Il faut *les séparer* : un relais par moteur.',
+      'xox',
+      {
+        hy: [
+          'Régler les fins de course un peu plus haut',
+          'Mettre un relais par moteur',
+          'Changer le bouton, il est défectueux'
+        ]
+      }
+    ),
+    1,
+    ...sec('C16 volets', 1),
+    3,
+    gp('Un seul bouton commande deux relais. Chaque relais alimente *son moteur, et lui seul*.', 'volets', {
+      a: { e: 'relais', lab: 'un relais, un moteur' }
+    }),
+    el(
+      'Et la montée et la descente ne peuvent *jamais être alimentées ensemble* : le bouton a un verrouillage.',
+      {
+        b: ['non', 'Jamais les deux']
+      }
+    ),
+    4,
+    gp('Je mesure ce que consomme un moteur en montée : *0,8 ampère*. Conforme à sa plaque.', 'cable', {
+      a: { t: 'bon' },
+      me: { t: 'A', a: 'L', v: '0,80', n: 'Un moteur, en montée', at: '0,8 A', ok: true }
+    }),
+    5,
+    el('Montée, descente, arrêt au milieu. Dix fois de suite. *Chacun s’arrête, et personne ne repart*.', {
+      b: ['oui', 'Dix fois']
+    }),
+    ess('Derniers essais.', 4),
+    cr('Un seul bouton, comme elle voulait. Le reste est caché, et étiqueté.')
+  ],
+  es: [['Montée et descente'], ['Arrêt franc en haut'], ['Un moteur', '0,8 A'], ['Relais étiquetés']],
+  cr: [
+    'Deux volets commandés ensemble, par relais.',
+    'Fins de course, courant, dix cycles d’essai.',
+    'Notices des moteurs et schéma.',
+    'Laisser refroidir après plusieurs montées.'
+  ],
+  ret: 'Deux moteurs de volet ne se branchent jamais en parallèle sur le même inverseur. Un relais par moteur, ou une commande groupée prévue pour ça.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_ilot',
+  g: 'env',
+  n: 3,
+  t: 'L’îlot et le chauffage au sol',
+  s: 'Percer une dalle sans toucher un seul tuyau',
+  cl: 'M. Da Silva',
+  h: 'Lundi, 7 h 30',
+  dec: 'neige',
+  p: [
+    0,
+    arr(
+      'Lundi, 7 h 30. La cuisine est finie, carrelage compris. Monsieur Da Silva vient d’ajouter… un îlot.'
+    ),
+    cli('Avec la plaque dessus. *Au milieu de la pièce*. C’est possible ?', 2, {
+      b: ['chaud', 'Une plaque au milieu']
+    }),
+    el(
+      'La plaque demande une ligne à elle : 32 ampères, 6 millimètres carrés. Il faut donc *traverser le sol*. Dessous, il y a un vide sanitaire.',
+      {
+        b: ['quest', 'Par en dessous ?']
+      }
+    ),
+    6,
+    el('Et là, je remarque qu’il fait bon, pieds nus, en plein hiver. *Il y a un chauffage au sol*.', {
+      b: ['chaud', 'Le sol est tiède'],
+      imp: 1
+    }),
+    hyp(
+      'Des tuyaux d’eau courent dans la chape, tous les 15 centimètres environ. On ne devine pas, *on les fait apparaître* : chauffage en marche, puis caméra thermique.',
+      'xox',
+      {
+        hy: [
+          'Percer au milieu, les tuyaux sont sur les bords',
+          'Chauffer le sol, et regarder à la caméra thermique',
+          'Faire passer un câble sous un tapis'
+        ]
+      }
+    ),
+    gp(
+      'Les tuyaux dessinent des épingles. Je marque au sol un point *entre deux boucles*, je vérifie le plan du chauffagiste, et je mesure deux fois.',
+      'thermo',
+      {
+        a: { ok: 1, lab: 'à égale distance de deux tuyaux' }
+      }
+    ),
+    2,
+    el('Un seul trou, au foret fin d’abord, *avec une butée de profondeur*. Rien ne coule. J’élargis.', {
+      b: ['outil', 'Doucement']
+    }),
+    el('Le chauffagiste contrôle la pression : *elle n’a pas bougé*. On le note, tous les deux.', {
+      b: ['eau', 'Pression stable']
+    }),
+    1,
+    ...sec('C32 plaque', 0),
+    3,
+    gp('Le câble monte sous fourreau, jusqu’à une sortie de câble de 32 ampères *dans l’îlot*.', 'bornier', {
+      a: {
+        t: 'Sortie de câble 32 A',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ],
+        lab: '6 mm², serrés au couple'
+      }
+    }),
+    4,
+    gp('Isolement sous 500 volts : *plus de 200 mégohms*. La traversée n’a rien blessé.', 'bornier', {
+      a: {
+        t: 'Sortie de câble 32 A',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: {
+        t: 'M',
+        a: 'L',
+        b: 'PE',
+        v: '>200',
+        n: 'Isolement entre phase et terre',
+        at: 'au moins 0,5 MΩ',
+        ok: true
+      }
+    }),
+    5,
+    gp('Tous les foyers à fond : *31 ampères*, et *227 volts* à la sortie de câble.', 'bornier', {
+      a: {
+        t: 'Sortie de câble 32 A',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: {
+        t: 'V',
+        a: 'L',
+        b: 'N',
+        v: '227',
+        n: 'Phase et neutre, plaque à fond',
+        at: '207 à 253 V',
+        ok: true
+      }
+    }),
+    ess('Derniers essais.', 4),
+    cr('La photo thermique, avec le trou marqué, va *dans le dossier de la maison*.')
+  ],
+  es: [
+    ['Pression du sol stable'],
+    ['Isolement', '>200 MΩ'],
+    ['En charge', '227 V'],
+    ['Photo thermique jointe']
+  ],
+  cr: [
+    'Ligne 32 A pour l’îlot, par le vide sanitaire.',
+    'Isolement, tension en charge, pression du sol.',
+    'Photo thermique avec le perçage.',
+    'Ne jamais percer ce sol sans cette photo.'
+  ],
+  ret: 'Un sol chauffant ne se perce pas au hasard. On fait chauffer, on regarde à la caméra thermique, on marque, et on contrôle la pression après.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr }) => ({
+  id: 'c_muet',
+  g: 'env',
+  n: 2,
+  t: 'Le tableau sans étiquettes',
+  s: 'Retrouver chaque circuit, et une mauvaise surprise',
+  cl: 'M. Renaud',
+  h: 'Samedi, 9 h',
+  p: [
+    0,
+    arr('Samedi, 9 h. Monsieur Renaud vient d’acheter. Il veut une prise pour son lave-vaisselle.'),
+    cli('L’ancien propriétaire m’a dit : *vous verrez, c’est logique*.', 1, {
+      b: ['quest', 'C’est logique…']
+    }),
+    6,
+    gp('Rien. Pas une étiquette, pas un schéma. *Impossible de savoir ce que je coupe*.', 'muet', {
+      a: { n: 0, lab: 'aucun repère' },
+      imp: 1
+    }),
+    hyp(
+      'On fait l’inventaire, avant d’ajouter quoi que ce soit : *un circuit à la fois*, une lampe témoin dans chaque pièce, et on écrit tout de suite. La couleur des fils ne dit rien de la pièce.',
+      'xox',
+      {
+        hy: [
+          'Couper au hasard, jusqu’à ce que ça s’éteigne',
+          'Suivre les circuits un par un, et tout noter',
+          'Deviner d’après la couleur des fils'
+        ]
+      }
+    ),
+    el(
+      'Lui se promène avec une lampe de chevet, moi je suis au tableau. *« Et là ? — Éteint ! »* Vingt minutes, et on a tout.',
+      {
+        b: ['lampe', 'Et là ? Éteint !']
+      }
+    ),
+    gp('Quatre circuits trouvés. Je les note *au fur et à mesure*, sinon on recommence.', 'muet', {
+      a: { n: 4, off: 3, lab: 'un par un' }
+    }),
+    6,
+    gp(
+      'Et la deuxième surprise : l’éclairage est protégé par un *32 ampères*. Ses fils font 1,5 millimètre carré.',
+      'muet',
+      {
+        a: { n: 6, faux: 4, lab: '32 A sur des fils de 1,5' },
+        imp: 1
+      }
+    ),
+    hyp(
+      'Un disjoncteur protège *le fil*. En 1,5 millimètre carré, c’est 16 ampères au plus. Avec 32, le fil peut chauffer sans que rien ne coupe. On le remplace aujourd’hui.',
+      'oxx',
+      {
+        hy: [
+          'Remettre 16 A, tout de suite',
+          'Laisser : il ne saute jamais, c’est bon signe',
+          'Mettre des ampoules moins fortes'
+        ],
+        q: 'Que faire de ce 32 A ?'
+      }
+    ),
+    1,
+    el('Je coupe *au disjoncteur général*, je condamne, et je vérifie l’absence de tension sur le rail.', {
+      b: ['oui', 'Coupé et vérifié']
+    }),
+    2,
+    gp(
+      'Un *16 ampères* à sa place, et le nouveau circuit du lave-vaisselle à côté : 20 ampères, 2,5 millimètres carrés, pour lui seul.',
+      'disj',
+      {
+        a: { c: 'C16', lab: '1,5 mm² : 16 A au plus' }
+      }
+    ),
+    3,
+    gp('Chaque disjoncteur a son nom. *Écrit pour quelqu’un qui n’est jamais venu ici*.', 'muet', {
+      a: { n: 6, faux: 4, corr: 1, lab: 'tout le monde s’y retrouve' }
+    }),
+    4,
+    gp('Je mesure à la sortie du nouveau disjoncteur : *231 volts*.', 'disj', {
+      a: { c: 'C16' },
+      me: { t: 'V', a: 'L', b: 'N', v: '231', n: 'Sortie du disjoncteur', at: '230 V', ok: true }
+    }),
+    5,
+    ess('Je relis chaque étiquette, disjoncteur baissé.', 4),
+    cr('Un schéma plastifié *dans la porte du tableau*. Voilà, maintenant c’est logique.')
+  ],
+  es: [['Tension', '231 V'], ['Éclairage en C16'], ['Six circuits nommés'], ['Schéma dans la porte']],
+  cr: [
+    'Tableau repéré, 32 A remplacé, circuit ajouté.',
+    'Chaque circuit vérifié un par un.',
+    'Schéma et liste des circuits.',
+    'Tenir la liste à jour à chaque ajout.'
+  ],
+  ret: 'Avant d’ajouter, on identifie. Un circuit à la fois, noté tout de suite. Et on compare toujours le calibre à la section des fils.'
+}));
+
+// ─── src/45-animations/59wc_film_dehors.js ───
+/** Interventions filmées : chantiers à imprévu, dehors, au sous-sol et à l'atelier (voir 59m_film_moteur.js) */
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_tranchee',
+  g: 'deh',
+  n: 3,
+  t: 'Le grillage jaune',
+  s: 'Alimenter un abri à 45 mètres, et tomber sur le gaz',
+  cl: 'Mme Adam',
+  h: 'Lundi, 8 h',
+  p: [
+    0,
+    arr('Lundi, 8 h. Un abri au fond du jardin, à 45 mètres. Madame Adam y veut une lampe et deux prises.'),
+    cli('Du *2,5*, comme dans la maison, ça suffira bien ?', 1, { b: ['quest', 'Du 2,5 ?'] }),
+    gp(
+      'Quarante-cinq mètres, 16 ampères. En 2,5 millimètres carrés, on perd *13 volts* en route : près de 6 pour cent. C’est trop, la limite est à 5.',
+      'long',
+      {
+        a: { L: '45 m', v: '217 V', s: 2.5, t: '2,5 mm²', lab: '6 % de perte : trop' }
+      }
+    ),
+    gp(
+      'En *4 millimètres carrés*, on ne perd plus que 8 volts. C’est la longueur qui décide, pas l’habitude.',
+      'long',
+      {
+        a: { L: '45 m', v: '222 V', s: 4, ok: 1, t: '4 mm²', lab: '3,5 % : c’est bon' }
+      }
+    ),
+    2,
+    el('On creuse à *50 centimètres au moins*. Sous une allée où passent des voitures, ce serait 85.', {
+      b: ['pelle', '50 cm au moins']
+    }),
+    6,
+    gp(
+      'À 42 centimètres, la pelle accroche du *grillage jaune*. Je lève la main : tout le monde s’arrête.',
+      'tranchee',
+      {
+        a: { p: 42, jaune: 1, stop: 1, lab: 'jaune : une conduite de gaz' },
+        imp: 1
+      }
+    ),
+    el(
+      'Le rouge, c’est l’électricité. Le bleu, l’eau. Le vert, les télécoms. *Le jaune, c’est le gaz*. Et il est juste dessous.',
+      {
+        b: ['non', 'On ne creuse plus']
+      }
+    ),
+    hyp(
+      'On ne coupe jamais un grillage avertisseur, et on ne creuse pas dessous à la machine. On arrête, *on prévient l’exploitant*, et le tracé se décale. Entre deux réseaux : 20 centimètres au moins.',
+      'xxo',
+      {
+        hy: [
+          'Passer dessous, à la pelle mécanique',
+          'Couper le grillage, et finir à la main',
+          'Arrêter, faire identifier, et décaler la tranchée'
+        ]
+      }
+    ),
+    cli('Personne ne m’avait dit qu’il y avait *du gaz* là !', 0, { b: ['quest', 'Du gaz, ici ?'] }),
+    2,
+    gp(
+      'Nouveau tracé. Le câble dans un *fourreau rouge*, sur du sable, et un grillage rouge 20 centimètres au-dessus : celui qui creusera après nous sera prévenu.',
+      'tranchee',
+      {
+        a: { p: 55, plein: 1, lab: 'fourreau, sable, grillage rouge' }
+      }
+    ),
+    1,
+    ...sec('Départ abri de jardin', 1),
+    3,
+    gp(
+      'Dans l’abri, tout est étanche. Au départ, dans la maison, un différentiel de *30 milliampères*.',
+      'boite',
+      {
+        a: { lab: 'presse-étoupe serrés' }
+      }
+    ),
+    4,
+    gp(
+      'Isolement du câble enterré, sous 500 volts : *plus de 200 mégohms*. Je mesure *avant* de reboucher.',
+      'borne',
+      {
+        a: {},
+        me: {
+          t: 'M',
+          a: 'L',
+          b: 'T',
+          v: '>200',
+          n: 'Câble enterré : phase et terre',
+          at: 'au moins 0,5 MΩ',
+          ok: true
+        }
+      }
+    ),
+    5,
+    gp('Un radiateur branché dans l’abri, et je mesure : *224 volts*. La lampe ne faiblit pas.', 'prise', {
+      a: {},
+      me: { t: 'V', a: 'L', b: 'N', v: '224', n: 'Au fond du jardin, en charge', at: '207 à 253 V', ok: true }
+    }),
+    ess('Derniers essais.', 4),
+    cr('Un plan coté du tracé, *avec le gaz dessus*. Le jardin ne garde plus de secrets.')
+  ],
+  es: [['Isolement', '>200 MΩ'], ['En charge', '224 V'], ['Grillage rouge posé'], ['Tracé reporté sur plan']],
+  cr: [
+    'Ligne enterrée de 45 m en 4 mm², abri équipé.',
+    'Isolement avant rebouchage, 224 V en charge.',
+    'Plan coté du câble et du gaz.',
+    'Avant de creuser, faire repérer les réseaux.'
+  ],
+  ret: 'Avant de creuser, on se renseigne sur les réseaux. Grillage jaune : gaz, on arrête tout. Et sur une grande longueur, on calcule la section.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr }) => ({
+  id: 'c_piquet',
+  g: 'deh',
+  n: 2,
+  t: 'Le piquet ne rentre pas',
+  s: 'Faire une prise de terre sur de la roche',
+  cl: 'M. Olive',
+  h: 'Mercredi, 8 h 30',
+  p: [
+    0,
+    arr(
+      'Mercredi, 8 h 30. Une vieille ferme sur la colline. Pas de prise de terre, ou alors personne ne l’a trouvée.'
+    ),
+    gp(
+      'Je mesure ce qui existe : *380 ohms*. Un différentiel de 500 milliampères demande moins de 100. Il faut une vraie terre.',
+      'terre',
+      {
+        a: { ouv: 1 },
+        me: {
+          t: 'T',
+          a: 'a',
+          v: '380',
+          n: 'Résistance de la prise de terre',
+          at: 'moins de 100 Ω',
+          ok: false
+        }
+      }
+    ),
+    cli('Un piquet, un coup de masse, et *c’est réglé*.', 2, { b: ['outil', 'Un coup de masse !'] }),
+    6,
+    gp(
+      'Quarante centimètres, et le piquet *rebondit*. Un mètre plus loin, pareil. Sous l’herbe, c’est de la roche.',
+      'sol',
+      {
+        a: { e: 'roche', lab: 'la roche, à 40 cm' },
+        imp: 1
+      }
+    ),
+    hyp(
+      'Un piquet coupé ne touche presque pas la terre. Et un tuyau d’eau *n’est jamais une prise de terre* : un jour, on le remplace par du plastique. Quand on ne peut pas descendre, on s’étale.',
+      'xxo',
+      {
+        hy: [
+          'Couper le piquet, il est bien assez long',
+          'Se relier au tuyau d’eau',
+          'Enterrer un câble de cuivre nu, à l’horizontale'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Une tranchée de *15 mètres*, là où la terre est la plus profonde et la plus humide. Au fond, du cuivre nu de 25 millimètres carrés.',
+      'sol',
+      {
+        a: { e: 'boucle', L: '15 m', lab: 'du cuivre nu, sur toute la longueur' }
+      }
+    ),
+    el(
+      'On rebouche avec *la terre fine d’abord*, bien tassée. Des cailloux autour du cuivre, c’est de l’air, et l’air ne conduit pas.',
+      {
+        b: ['pelle', 'La terre fine d’abord']
+      }
+    ),
+    3,
+    gp(
+      'Le câble remonte jusqu’à la *barrette de coupure*. On pourra l’ouvrir pour mesurer, sans rien arracher.',
+      'terre',
+      {
+        a: { lab: 'la barrette de mesure' }
+      }
+    ),
+    4,
+    gp('Barrette ouverte, je mesure la nouvelle terre, seule : *62 ohms*.', 'terre', {
+      a: { ouv: 1 },
+      me: { t: 'T', a: 'a', v: '62', n: 'Nouvelle prise de terre', at: 'moins de 100 Ω', ok: true }
+    }),
+    el('Et je le note avec *la date et la saison*. En août, une terre sèche mesure toujours plus.', {
+      b: ['sol', 'Et en été ?']
+    }),
+    5,
+    gp('Barrette refermée. Toutes les masses de la ferme sont enfin reliées à *quelque chose*.', 'barre', {
+      a: { lab: 'la barrette principale' }
+    }),
+    ess('Derniers essais.', 4),
+    cr('La prochaine étape : amener cette terre *à chaque prise*. Le devis est dans la boîte.')
+  ],
+  es: [
+    ['Prise de terre', '62 Ω'],
+    ['Barrette refermée, serrée'],
+    ['Différentiel testé'],
+    ['Tracé sur le plan']
+  ],
+  cr: [
+    'Prise de terre neuve : 15 m de cuivre enterré.',
+    '62 Ω, contre 380 Ω avant.',
+    'Plan du tracé, valeur et date.',
+    'À remesurer en été, sol sec.'
+  ],
+  ret: 'Quand un piquet bute, on enterre du cuivre nu à l’horizontale, dans la terre la plus humide. Jamais de tuyau d’eau. Et on mesure.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_piscine',
+  g: 'deh',
+  n: 3,
+  t: 'Le projecteur de la piscine',
+  s: '12 volts, 20 mètres de câble, et trois volumes',
+  cl: 'Mme Moreau',
+  h: 'Mardi, 10 h',
+  p: [
+    0,
+    arr('Mardi, 10 h. Le projecteur de la piscine ne s’allume plus. Madame Moreau en a acheté un neuf.'),
+    cli('Le transformateur peut aller *sous la margelle* ? On ne le verrait plus.', 1, {
+      b: ['eau', 'Caché sous le bord']
+    }),
+    gp(
+      'Autour d’un bassin, il y a *deux volumes* : 2 mètres, puis encore 1 mètre 50. Le 230 volts reste au-delà : *à 3 mètres 50 au moins*.',
+      'piscine',
+      {
+        a: { x: 1, lab: 'à 1 m : interdit' }
+      }
+    ),
+    1,
+    ...sec('Départ piscine', 0),
+    6,
+    gp(
+      'J’ouvre la vieille boîte. Le câble de 12 volts est cuit : l’ancien projecteur tirait *25 ampères*, dans du fil trop fin.',
+      'cable',
+      {
+        a: { t: 'chaud', lab: '300 W en 12 V : 25 A' },
+        imp: 1
+      }
+    ),
+    el(
+      'Trois cents watts sous 230 volts, c’est un peu plus d’un ampère. *Sous 12 volts, c’est vingt-cinq*. Moins de volts, plus d’ampères.',
+      {
+        b: ['quest', '25 ampères !']
+      }
+    ),
+    hyp(
+      'Le transformateur reste au sec, *dans le local, à 5 mètres*. Le neuf est en LED : 35 watts, 3 ampères. Et sur 20 mètres, je passe en 4 millimètres carrés, sinon il n’arrive que 10 volts.',
+      'xox',
+      {
+        hy: [
+          'Le transformateur sous la margelle, dans une boîte',
+          'Le transformateur au local, et un câble plus gros',
+          'Alimenter le projecteur en 230 V, avec un 30 mA'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Transformateur au local technique, *hors des volumes*. Seul le 12 volts part vers le bassin.',
+      'piscine',
+      {
+        a: { x: 5, gros: 1, lab: 'à 5 m, dans le local' }
+      }
+    ),
+    3,
+    gp(
+      'Primaire côté 230 volts, secondaire côté bassin. *Ces deux côtés ne se croisent jamais*, et le 12 volts ne se relie pas à la terre.',
+      'bornier',
+      {
+        a: {
+          t: '12 V VERS LE BASSIN',
+          f: [
+            ['1', '#3a4256'],
+            ['2', '#3a4256']
+          ],
+          lab: '4 mm², sur 20 m'
+        }
+      }
+    ),
+    4,
+    gp('Au projecteur, allumé : *11,4 volts*. Avec l’ancien câble, il en resterait à peine 10.', 'bornier', {
+      a: {
+        t: 'AU PROJECTEUR',
+        f: [
+          ['1', '#3a4256'],
+          ['2', '#3a4256']
+        ]
+      },
+      me: { t: 'V', a: '1', b: '2', v: '11,4', n: 'Au projecteur, allumé', at: 'environ 12 V', ok: true }
+    }),
+    5,
+    ess('Derniers essais, à la nuit tombée.', 4),
+    cr('L’eau s’éclaire d’un coup. *Et personne ne risque rien à y plonger la main*.')
+  ],
+  es: [
+    ['Au projecteur', '11,4 V'],
+    ['Transformateur', 'à 5 m'],
+    ['Différentiel testé'],
+    ['Boîte étanche refermée']
+  ],
+  cr: [
+    'Projecteur LED 35 W, transformateur au local.',
+    '11,4 V au projecteur, différentiel testé.',
+    'Schéma des volumes et notice.',
+    'Ne jamais rapprocher le transformateur du bassin.'
+  ],
+  ret: 'Près d’un bassin : du 12 volts, et le transformateur à plus de 3 mètres 50. En 12 volts, le courant est fort : on grossit le câble.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_feu',
+  g: 'deh',
+  n: 3,
+  t: 'Le mur coupe-feu du parking',
+  s: 'Une borne de recharge, 40 mètres, et un mur pas comme les autres',
+  cl: 'M. Lefort',
+  lieu: 'immeuble',
+  h: 'Jeudi, 9 h',
+  p: [
+    0,
+    arr('Jeudi, 9 h. Troisième sous-sol. Monsieur Lefort veut recharger sa voiture sur sa place.'),
+    cli('Le compteur est là-bas, ma place est ici. *Quarante mètres*, à peu près.', 1, {
+      b: ['quest', '40 mètres']
+    }),
+    gp(
+      'Trente-deux ampères sur 40 mètres. À cette puissance, il faut d’ailleurs *un installateur qualifié pour les bornes*. En 6 millimètres carrés : presque *10 volts* perdus. Et une voiture charge pendant des heures.',
+      'long',
+      {
+        a: { L: '40 m', v: '220 V', s: 6, t: '6 mm²', lab: '4 % : c’est permis, mais ça chauffe' }
+      }
+    ),
+    gp(
+      'Je prends du *10 millimètres carrés*. Moins de 6 volts perdus, et un câble qui reste froid toute la nuit.',
+      'long',
+      {
+        a: { L: '40 m', v: '224 V', s: 8, ok: 1, t: '10 mm²', lab: '2,5 %' }
+      }
+    ),
+    6,
+    gp(
+      'Entre le local et le parking, une plaque sur le mur : *coupe-feu 2 heures*. Un simple trou, et la fumée passe.',
+      'coupefeu',
+      {
+        a: { e: 'trou', lab: 'le feu et la fumée passeraient ici' },
+        imp: 1
+      }
+    ),
+    hyp(
+      'On a le droit de traverser, avec l’accord de la copropriété. Mais le trou doit *retrouver la même résistance au feu*, avec un produit certifié pour ça. La mousse ordinaire, elle, brûle.',
+      'xox',
+      {
+        hy: [
+          'Percer, et reboucher à la mousse expansive',
+          'Percer, et reboucher avec un produit coupe-feu',
+          'Laisser le passage ouvert, ça ventile'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Trou au plus juste, câble centré, mortier coupe-feu *des deux côtés*. Et une étiquette : produit, date, nom.',
+      'coupefeu',
+      {
+        a: { e: 'bouche', lab: 'aussi résistant que le mur' }
+      }
+    ),
+    el('Puis je photographie, avant et après. Bien rebouché, *ce mur protège de nouveau tout l’immeuble*.', {
+      b: ['oui', 'Photo, avant et après']
+    }),
+    1,
+    ...sec('Départ borne', 2),
+    3,
+    gp(
+      'La borne a sa ligne, son disjoncteur et *son différentiel*, du type demandé par sa notice.',
+      'bornier',
+      {
+        a: {
+          t: 'Bornier de la borne',
+          f: [
+            ['L', 'L'],
+            ['N', 'N'],
+            ['PE', 'T']
+          ],
+          lab: 'serrés au couple'
+        }
+      }
+    ),
+    4,
+    gp('La terre, jusqu’à la borne : *0,5 ohm*. Sans une bonne terre, elle refusera de charger.', 'bornier', {
+      a: {
+        t: 'Bornier de la borne',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'C', a: 'PE', v: '0,5', n: 'Terre, sur 40 mètres', at: 'moins de 2 Ω', ok: true }
+    }),
+    5,
+    gp('Une voiture en charge, 32 ampères : *225 volts* au bornier. Le câble est à peine tiède.', 'bornier', {
+      a: {
+        t: 'Bornier de la borne',
+        f: [
+          ['L', 'L'],
+          ['N', 'N'],
+          ['PE', 'T']
+        ]
+      },
+      me: { t: 'V', a: 'L', b: 'N', v: '225', n: 'En pleine charge', at: '207 à 253 V', ok: true }
+    }),
+    ess('Derniers essais.', 4),
+    cr('Un exemplaire pour lui, un pour le syndic, *avec les photos du mur*.')
+  ],
+  es: [['Terre', '0,5 Ω'], ['En charge', '225 V'], ['Différentiel testé'], ['Mur rebouché, étiqueté']],
+  cr: [
+    'Borne sur ligne de 40 m en 10 mm².',
+    'Terre, tension en charge, différentiel.',
+    'Fiche du rebouchage coupe-feu et photos.',
+    'Resserrage des bornes à vérifier chaque année.'
+  ],
+  ret: 'Un mur coupe-feu se traverse, mais se rebouche avec un produit certifié, des deux côtés, et on le note. Jamais de mousse ordinaire.'
+}));
+
+film(({ arr, cli, el, gp, hyp, ess, cr, sec }) => ({
+  id: 'c_sansneutre',
+  g: 'deh',
+  n: 3,
+  t: 'Trois phases, et pas de neutre',
+  s: 'La commande d’une scie dans une vieille menuiserie',
+  cl: 'M. Weiss',
+  lieu: 'atelier',
+  h: 'Lundi, 7 h',
+  p: [
+    0,
+    arr('Lundi, 7 h. Monsieur Weiss a acheté une scie d’occasion. Moteur triphasé, coffret à refaire.'),
+    cli('Marche, arrêt, et qu’elle *ne reparte pas toute seule* après une coupure.', 0, {
+      b: ['mot', 'Marche, arrêt']
+    }),
+    el('Donc un contacteur, avec automaintien. Sa bobine est marquée *230 volts*.', {
+      b: ['quest', 'Bobine 230 V']
+    }),
+    1,
+    ...sec('Q1 départ scie', 1),
+    6,
+    gp(
+      'J’ouvre la boîte d’arrivée. *Trois phases, une terre*. Et pas de neutre. Or 230 volts, c’est entre une phase et le neutre.',
+      'bornier',
+      {
+        a: {
+          t: 'ARRIVÉE',
+          f: [
+            ['L1', '#8b4513'],
+            ['L2', '#2b2f3a'],
+            ['L3', '#8a8f99'],
+            ['PE', 'T']
+          ],
+          lab: 'pas de neutre'
+        },
+        imp: 1
+      }
+    ),
+    hyp(
+      'Entre phase et terre, le courant de la bobine passerait dans la terre : le différentiel saute, ou la carcasse devient dangereuse. Un neutre pris ailleurs vient d’un autre circuit. On *fabrique* sa tension de commande.',
+      'xxo',
+      {
+        hy: [
+          'Prendre 230 V entre une phase et la terre',
+          'Ramener un neutre depuis l’éclairage',
+          'Poser un petit transformateur 400 / 24 V'
+        ]
+      }
+    ),
+    2,
+    gp(
+      'Un transformateur : *400 volts entre deux phases à l’entrée, 24 volts à la sortie*. Et la bobine du contacteur est changée pour une 24 volts.',
+      'trafo',
+      {
+        a: { p: '63 VA', lab: 'protégé avant, et après' }
+      }
+    ),
+    el(
+      '24 volts pour les boutons, c’est aussi *plus sûr pour les mains*. Dans la sciure et les vibrations, un câble finit toujours par s’user.',
+      {
+        b: ['oui', '24 V aux boutons']
+      }
+    ),
+    3,
+    gp(
+      'Bouton Marche, bouton Arrêt, et le contact du contacteur en parallèle de Marche. Après une coupure, *il faut rappuyer*.',
+      'contact',
+      {
+        a: { ferme: 1, lab: 'le contact d’automaintien', lx: 112, ly: 160 }
+      }
+    ),
+    4,
+    gp('À vide, moteur débranché, je contrôle la commande : *24 volts*.', 'trafo', {
+      a: { p: '63 VA' },
+      me: { t: 'V', a: 'a', b: 'b', v: '24,6', n: 'Sortie du transformateur', at: '24 V', ok: true }
+    }),
+    5,
+    el(
+      'Le moteur branché, une impulsion : la lame tourne *dans le bon sens*. Sinon, on échange deux phases.',
+      {
+        b: ['mot', 'Le bon sens ?']
+      }
+    ),
+    el(
+      'Je coupe le général, scie en marche. Je le remets. *Elle reste à l’arrêt*. C’est exactement ce qu’il voulait.',
+      {
+        b: ['oui', 'Elle ne repart pas']
+      }
+    ),
+    ess('Derniers essais.', 4),
+    cr('Le schéma est dans le coffret. Avec, en gros : *commande en 24 volts*.')
+  ],
+  es: [['Commande', '24,6 V'], ['Bon sens de rotation'], ['Pas de redémarrage seul'], ['Arrêt d’urgence']],
+  cr: [
+    'Coffret refait, commande en 24 V.',
+    'Sens, automaintien, arrêt d’urgence.',
+    'Schéma du coffret, bobine 24 V notée.',
+    'Bobine de rechange : 24 V, pas 230.'
+  ],
+  ret: 'Pas de neutre à la machine : ni phase et terre, ni neutre emprunté. Un transformateur entre deux phases donne la tension de commande.'
+}));
+
 // ─── src/45-animations/59x_film_liens.js ───
 /**
  * Les films, là où ils servent : à la fin d'un dépannage, dans une leçon, dans un chapitre du cours.
@@ -122426,23 +124616,23 @@ const FILM_DE = {
     alternatif: ['f_neutretri', 'f_troisphases'],
     mesures: ['f_faux230', 'f_perce', 'f_inter'],
     reseau: ['f_enedis', 'f_linky'],
-    securite: ['f_picote', 'f_bleucoupe'],
+    securite: ['f_picote', 'f_bleucoupe', 'c_amiante'],
     protections: ['f_idhs', 'f_neutres', 'f_trente2'],
-    cables: ['f_trente2', 'f_domino', 'c_circuit'],
-    eclairage: ['c_lampe', 'c_vv', 'f_teleru', 'f_luit'],
+    cables: ['f_trente2', 'f_domino', 'c_circuit', 'c_gaine', 'c_tranchee'],
+    eclairage: ['c_lampe', 'c_vv', 'f_teleru', 'f_luit', 'c_spots', 'c_module'],
     schemas: ['f_vv', 'f_maintien'],
-    logement: ['c_prise', 'c_circuit'],
-    pieces: ['c_plaque', 'c_les', 'c_dehors'],
-    tableau: ['c_rangee', 'f_neutres', 'f_cumul'],
-    moteurs: ['c_moteur', 'f_ronfle', 'f_couplage'],
+    logement: ['c_prise', 'c_circuit', 'c_tissu', 'c_porte', 'c_beton'],
+    pieces: ['c_plaque', 'c_les', 'c_dehors', 'c_volumes', 'c_lustre', 'c_piscine'],
+    tableau: ['c_rangee', 'f_neutres', 'f_cumul', 'c_muet'],
+    moteurs: ['c_moteur', 'f_ronfle', 'f_couplage', 'c_sansneutre'],
     industriel: ['f_thermique', 'f_bobine', 'f_arret'],
     comm: ['c_reseau', 'f_rj45'],
-    gtb: ['f_detecteur', 'f_variateur'],
-    maintenance: ['c_final', 'f_terre'],
+    gtb: ['f_detecteur', 'f_variateur', 'c_volets2', 'c_module'],
+    maintenance: ['c_final', 'f_terre', 'c_piquet', 'c_dominos'],
     depannage: ['f_lavelinge', 'f_deuxprises', 'f_rongeurs'],
-    energie: ['f_enplein', 'f_pilote', 'c_ballon'],
+    energie: ['f_enplein', 'f_pilote', 'c_ballon', 'c_ilot'],
     pv: ['f_onduleur', 'f_mc4'],
-    irve: ['c_borne', 'f_ve_terre', 'f_ve_19h']
+    irve: ['c_borne', 'f_ve_terre', 'f_ve_19h', 'c_feu']
   },
   FILM_ECOLE = {
     lire: ['f_linky', 'f_enedis'],
