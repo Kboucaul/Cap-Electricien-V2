@@ -30,12 +30,11 @@ const TABS = [
 ];
 const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
 const TAB_TXT = {
-  cours: 'Apprendre : les 25 chapitres, les notions en animation, les fiches mémo',
-  prat: 'Faire : câbler, mesurer, dépanner, travailler comme un pro',
-  exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
-  exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax:
-    'Jouer et souffler : la ville à brancher, Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
+  cours: 'les 25 chapitres, les animations, le dictionnaire',
+  prat: 'câbler, mesurer, dépanner, refaire un tableau',
+  exo: 'questions du jour, tests, mots croisés, calculs, erreurs à revoir',
+  exam: 'sujets blancs EP1, EP2, EP3, écrits, questions du jury',
+  relax: 'des jeux, des anecdotes, des vidéos'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -686,14 +685,15 @@ function toolGroups(tab) {
   return Object.entries(G);
 }
 /** Ouvre un outil et le retient pour « Reprendre ». */
-function toolOpen(id) {
+function toolOpen(id, direct) {
   const T = TOOLS[id];
   if (!T) return;
   if (T.t !== 'exo' || T.g !== 'Chaque jour') {
     S.resume = { k: 't', id, n: T.n };
     save();
   }
-  T.run();
+  if (direct) return T.run();
+  presente(id, T.run);
 }
 const toolBind = (root = document) =>
   root.querySelectorAll('.tool[id], .bo-car, .prf-a').forEach(b => {

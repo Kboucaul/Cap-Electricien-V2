@@ -201,9 +201,12 @@ function examTabHtml() {
 }
 function examTabBind(on) {
   on('#x-rep', () => go(epCopie));
-  on('#x-full', () => go(capBlanc));
-  Object.keys(EPD).forEach(k => on('#x-' + k, () => go(() => epSujet(k))));
-  on('#t-jury', () => go(() => juryHome()));
-  on('#x-pro', () => go(examIntro));
-  Object.keys(EXW).forEach(k => on('#x-w-' + k, () => go(() => ecrit(k))));
+  const pre = (id, n, f) => on('#' + id, () => presente(id, () => go(f), home, { n }));
+  pre('x-full', 'CAP blanc complet', capBlanc);
+  pre('x-ep1', 'Épreuve EP1 : réaliser une installation', () => epSujet('ep1'));
+  pre('x-ep2', 'Épreuve EP2 : mettre en service', () => epSujet('ep2'));
+  pre('x-ep3', 'Épreuve EP3 : maintenance', () => epSujet('ep3'));
+  pre('t-jury', 'Les questions du jury', () => juryHome());
+  pre('x-pro', 'Tout le programme pro', examIntro);
+  Object.keys(EXW).forEach(k => pre('x-w-' + k, EXW[k][0], () => ecrit(k)));
 }

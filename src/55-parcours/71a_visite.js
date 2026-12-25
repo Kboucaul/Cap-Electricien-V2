@@ -9,57 +9,81 @@ const VISITE = [
   {
     o: 'acc',
     q: '.htabs',
-    t: 'Six rubriques, toujours visibles',
-    x: 'Cours pour comprendre. Pratique pour faire. Exercices pour retenir. Examen pour le jour J. Détente pour souffler. L’accueil rassemble ta journée.'
+    t: 'Le menu',
+    x: 'Tout est rangé dans six onglets. L’accueil te dit quoi faire aujourd’hui. Les autres, on va les ouvrir ensemble.'
   },
   {
     o: 'acc',
     q: '.pa-ac',
-    t: 'Choisis ce que tu veux développer',
-    x: 'Dépannage, installation, tableaux… Douze compétences, de débutant à expert. Touche une carte : l’appli prépare ta séance, reprend tes erreurs et garde ta place.'
+    t: 'Par quoi veux-tu commencer ?',
+    x: 'Choisis un domaine : dépannage, installation, tableaux… L’appli te prépare des séances à ton niveau et se souvient de l’endroit où tu t’es arrêté.'
   },
   {
     o: 'acc',
     q: '.now-c.calme',
-    t: 'Ou suis le cours, dans l’ordre',
-    x: 'Ce bouton ouvre toujours la bonne étape. Tu n’as pas à te demander où tu en étais.'
+    t: 'Reprendre le cours',
+    x: 'Ce bouton rouvre le cours à la bonne page. C’est le plus simple quand tu ne sais pas quoi faire.'
   },
   {
     o: 'acc',
     q: '.jour',
-    t: 'Trois petites choses par jour',
-    x: 'Un peu de lecture, quelques exercices, une question rapide. Un quart d’heure tous les jours vaut mieux qu’un dimanche entier.'
+    t: 'Ton programme du jour',
+    x: 'Un peu de cours, quelques exercices et une question. Ça prend un quart d’heure, et c’est en revenant tous les jours qu’on retient.'
   },
   {
     o: 'acc',
     q: 'header.top',
-    t: 'À portée de main, partout',
-    x: 'La flamme compte tes jours de suite, l’éclair tes points. Le carnet ouvre le cours et tes notes sans quitter ton exercice. La calculette connaît les formules du métier.'
+    t: 'Toujours en haut de l’écran',
+    x: 'La flamme compte les jours d’affilée, l’éclair compte tes points. À droite, le carnet (le cours et tes notes) et la calculette. Tu peux les ouvrir au milieu d’un exercice.'
   },
   {
     o: 'cours',
     q: '#t-anim',
-    t: 'Une notion te bloque ? Regarde-la bouger',
+    t: 'Cours : regarde les animations',
     x: () =>
-      `${ANIMS.length} animations, avec la voix si tu veux. Ce que tu as déjà vu porte une coche verte.`
+      `Il y en a ${ANIMS.length}. On y voit le courant circuler pendant qu’une voix explique. Celles que tu as déjà regardées sont marquées « vu ».`
+  },
+  {
+    o: 'cours',
+    q: '#t-mots',
+    t: 'Cours : le dictionnaire',
+    x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
   },
   {
     o: 'prat',
     q: '.hm-prat .ht + *',
-    t: 'Pratique : tu fais, sans risque',
-    x: 'Multimètre, câblage, 3D, pannes chez un client, refonte de tableaux. Tu peux te tromper autant que tu veux : on t’explique, et tu recommences.'
+    t: 'Pratique : les ateliers',
+    x: 'Câbler, mesurer, dépanner, refaire un tableau. Tu peux te tromper, il ne peut rien t’arriver. Avant chaque atelier, une page te montre à quoi il ressemble et ce que tu vas y apprendre.'
+  },
+  {
+    o: 'exo',
+    q: '#daily',
+    t: 'Exercices : les questions',
+    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, des tests chronométrés, des mots croisés, les symboles et les calculs.'
+  },
+  {
+    o: 'exam',
+    q: '#x-ep1',
+    t: 'Examen : les sujets blancs',
+    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
+  },
+  {
+    o: 'relax',
+    q: '#t-vl',
+    t: 'Détente : les jeux',
+    x: 'Des jeux, des anecdotes et des vidéos. Certains posent des questions du cours, d’autres servent juste à souffler. C’est écrit avant de jouer.'
   },
   {
     o: 'acc',
     q: '#hfind',
-    t: 'Cherche n’importe quoi',
-    x: 'Un mot, une valeur, un atelier : « volume 1 », « 30 mA », « étoile triangle »…'
+    t: 'Tu cherches quelque chose ?',
+    x: 'Tape un mot, une valeur ou le nom d’un atelier. Par exemple : « volume 1 », « 30 mA » ou « étoile-triangle ».'
   },
   {
     o: 'acc',
     q: '#bkbox',
-    t: 'Mets ta progression à l’abri',
-    x: 'Elle est gardée dans ce téléphone. Crée un compte ou enregistre un fichier ici : si tu changes d’appareil, tu ne perds rien.'
+    t: 'Pense à ta sauvegarde',
+    x: 'Ta progression est enregistrée dans ce téléphone, et nulle part ailleurs. Crée un compte ou garde un fichier de sauvegarde : si tu changes de téléphone, tu retrouveras tout.'
   }
 ];
 
@@ -87,9 +111,9 @@ function visiteBienvenue(nouveau) {
   const deja = S.xp > 0;
   el.innerHTML = `<div class="vg-p">${vgLogo()}<h2>${deja ? 'On fait le tour ?' : 'Bienvenue dans ton cahier'}</h2><p>${
     deja
-      ? 'Ton cahier a beaucoup grandi. En une minute, je te montre où tout se trouve.'
-      : 'Tout pour apprendre le métier d’électricien, du premier fil à la refonte d’un tableau. Je te montre où tout se trouve, en une minute.'
-  }</p>${S.nom ? '' : '<label class="vg-n">Ton prénom, si tu veux<input id="vgn" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="done"></label>'}<button class="btn y" id="vg1">Faire la visite</button><button class="vg-l" id="vg0">${nouveau ? 'Plus tard, je préfère explorer' : 'Fermer'}</button></div>`;
+      ? 'Il y a beaucoup de choses dans ce cahier. Je te montre où elles sont, ça prend une minute.'
+      : 'Ici, tu apprends le métier d’électricien en regardant, en câblant et en cherchant des pannes. Je te montre où tout se trouve, ça prend une minute.'
+  }</p>${S.nom ? '' : '<label class="vg-n">Ton prénom, si tu veux<input id="vgn" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="done"></label>'}<button class="btn y" id="vg1">Faire la visite</button><button class="vg-l" id="vg0">${nouveau ? 'Plus tard' : 'Fermer'}</button></div>`;
   document.body.append(el);
   document.documentElement.classList.add('an-lock');
   VG = { i: -1, el, place: () => {}, touche: e => e.key === 'Escape' && fin() };
@@ -239,70 +263,63 @@ const EMPLOI = [
   [
     'flame',
     'Les parcours',
-    'Douze compétences, cinq niveaux chacune. Un niveau mélange animations, leçons, labos et pannes. Une étape faite prend une coche. Pour passer au niveau suivant : une épreuve de dix questions, huit bonnes réponses. Au bout : la grande épreuve, sans aide.',
-    'Voir mes parcours',
+    'C’est la meilleure façon d’avancer. Tu choisis une compétence, et le parcours te fait passer par les animations, les leçons, les labos et les pannes dans le bon ordre. À la fin de chaque niveau, dix questions : avec huit bonnes réponses, tu passes au suivant.',
+    'Voir les parcours',
     () => parcoursHome(emploiHome)
   ],
   [
     'clock',
-    'Ma séance',
-    'Choisis 10, 20 ou 40 minutes. La séance reprend d’abord tes erreurs, consolide ce que tu sais, puis te fait découvrir la suite. Tu peux t’arrêter au milieu : elle t’attend.',
+    'Les séances',
+    'Tu dis combien de temps tu as : 10, 20 ou 40 minutes. La séance commence par ce que tu as raté la dernière fois, puis t’apprend quelque chose de nouveau. Si tu t’arrêtes en route, tu la retrouves plus tard au même endroit.',
     '',
     null
   ],
   [
     'lire',
     'Les animations et les films',
-    '« Suite » passe à l’étape d’après : tu avances à ton rythme. « Auto » enchaîne tout seul. Le haut-parleur lit le texte. Les petites barres sautent d’une étape à l’autre. Dans un film, tu cherches la panne avant de la voir.',
-    'Tout comprendre en images',
-    () => TOOLS['t-anim'].run()
+    'Touche « Suite » pour avancer. Si tu préfères regarder sans rien toucher, mets « Auto ». Le haut-parleur lit le texte à voix haute. Dans un film de dépannage, on te demande d’où vient la panne avant de te la montrer.',
+    'Voir les animations',
+    () => animHome(emploiHome)
   ],
   [
-    'sand',
-    'Les labos',
-    'Labo théorique : tu règles, tu mesures, tu trouves la loi. Labo multimètre : tu poses les pointes toi-même. Bac à sable : tu câbles ce que tu veux. Labo 3D : tu démontes les appareils.',
-    'Ouvrir le labo théorique',
-    () => tpHome(emploiHome)
+    'book',
+    'Les mots soulignés',
+    'Un mot souligné en pointillé s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
+    'Ouvrir le dictionnaire',
+    () => dicoHome(emploiHome)
   ],
   [
     'bolt',
-    'Les exercices et les étoiles',
-    'Chaque réponse est corrigée et expliquée. Une question ratée revient plus tard, jusqu’à ce qu’elle soit sue. Trois étoiles : tu maîtrises. Rien n’est jamais perdu, tu peux tout refaire.',
+    'Les étoiles et les erreurs',
+    'Chaque réponse est corrigée et expliquée. Une question ratée revient quelques jours plus tard, jusqu’à ce que tu la réussisses. Tu peux tout refaire autant de fois que tu veux : seul ton meilleur score compte.',
     '',
     null
   ],
   [
-    'book',
+    'calc',
     'Le carnet et la calculette',
-    'En haut à droite, sur toutes les pages. Le carnet ouvre le cours qui correspond à ton exercice et garde tes notes. La calculette fait les calculs du métier : puissance, section, chute de tension.',
+    'Ils sont en haut à droite, sur toutes les pages. Le carnet ouvre le bon chapitre du cours et garde tes notes. La calculette fait les calculs du métier : puissance, section de câble, chute de tension.',
     'Ouvrir le carnet',
     () => carnetOpen()
   ],
   [
-    'exam',
-    'L’examen',
-    'Tout est dans la rubrique Examen : épreuves écrites, oral, sujets pratiques. Les copies sont notées sur 20, avec un corrigé.',
-    'Aller à l’examen',
-    () => ((S.htab = 'exam'), home())
-  ],
-  [
     'gest',
     'Le carnet d’atelier',
-    'La liste des gestes à faire de tes mains, sur du vrai matériel, hors tension, avec ton formateur ou ton tuteur. C’est ce que l’appli ne peut pas t’apprendre.',
-    'Ouvrir mon carnet d’atelier',
+    'Une appli ne remplace pas un tournevis. Le carnet d’atelier liste les gestes à faire en vrai, hors tension, avec ton formateur ou ton tuteur. Tu coches quand c’est fait.',
+    'Ouvrir le carnet d’atelier',
     () => vrHome(emploiHome)
   ],
   [
     'phone',
-    'L’installer sur ton téléphone',
-    'iPhone : dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Android : menu du navigateur, puis « Installer » ou « Ajouter à l’écran d’accueil ». Sur iPhone, l’icône et Safari ne partagent pas toujours la même progression : crée d’abord ta sauvegarde.',
+    'Installer l’appli',
+    'Sur iPhone : ouvre la page dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Sur Android : ouvre le menu du navigateur, puis « Installer » ou « Ajouter à l’écran d’accueil ». Attention sur iPhone : l’icône et Safari ne partagent pas toujours la même progression. Fais une sauvegarde avant.',
     '',
     null
   ],
   [
     'save',
     'Garder ta progression',
-    'Elle est enregistrée dans l’appareil. Avec un compte, tu la retrouves ailleurs. Sinon, enregistre un fichier ou copie ton code de temps en temps.',
+    'Elle est enregistrée dans ton téléphone. Avec un compte, tu la retrouves sur un autre appareil. Sans compte, enregistre un fichier de temps en temps.',
     'Mon compte et ma sauvegarde',
     () => {
       S.htab = 'acc';
@@ -313,16 +330,53 @@ const EMPLOI = [
   ],
   [
     'shield',
-    'Ce qu’il faut savoir',
-    'Les règles viennent de la norme NF C 15-100 et du référentiel du CAP. En cas de doute sur un chantier, la norme et ton formateur ont le dernier mot. Et on ne travaille jamais sous tension parce qu’une appli l’a montré.',
+    'Avant de le faire en vrai',
+    'Les règles données ici viennent de la norme NF C 15-100 et du programme du CAP. Sur un chantier, c’est la norme et ton formateur qui décident. Et on ne travaille jamais sous tension sous prétexte qu’on l’a vu dans une appli.',
     '',
     null
   ]
 ];
+/** Tout ce que contient l'application, onglet par onglet, avec la même description que la page de présentation. */
+function emploiListe() {
+  const ex = [
+      ['x-full', 'CAP blanc complet'],
+      ['x-ep1', 'Épreuve EP1'],
+      ['x-ep2', 'Épreuve EP2'],
+      ['x-ep3', 'Épreuve EP3'],
+      ['t-jury', 'Les questions du jury'],
+      ['x-pro', 'Tout le programme pro'],
+      ...Object.keys(EXW).map(k => ['x-w-' + k, EXW[k][0]])
+    ],
+    li = (id, n, P, x) =>
+      `<li><button data-ou="${id}"><b>${esc(n)}</b><span>${esc(P ? P.x : x)}</span>${P ? `<small>${P.w ? 'Fait travailler : ' + esc(P.w.join(', ')) : 'Juste pour se détendre'}</small>` : ''}</button></li>`;
+  return TABS.slice(1)
+    .map(([t, i, n]) => {
+      const L =
+        t === 'exam'
+          ? ex.map(([id, nom]) => li(id, nom, PRES[id]))
+          : toolGroups(t).flatMap(([g, T]) => [
+              `<li class="em-g">${esc(g)}</li>`,
+              ...T.filter(id => id !== 't-tuto').map(id => li(id, TOOLS[id].n, PRES[id], toolD(TOOLS[id])))
+            ]);
+      return `<details class="em-t"><summary>${ic(i)}<b>${esc(n)}</b><em>${L.filter(x => !x.includes('em-g')).length}</em></summary><ul>${L.join('')}</ul></details>`;
+    })
+    .join('');
+}
 function emploiHome(back = home) {
-  app.innerHTML = `<div class="wrap pa-b vr-h em"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mode d’emploi</h1><p>Comment tirer le meilleur de ton cahier.</p><button class="btn y" id="emv">${ic('lire')} Refaire la visite guidée</button><div class="em-l">${EMPLOI.map(([i, t, x, b], k) => `<details${k ? '' : ' open'}><summary>${ic(i)}<b>${esc(t)}</b></summary><p>${esc(x)}</p>${b ? `<button class="btn" data-em="${k}">${esc(b)}</button>` : ''}</details>`).join('')}</div></div>`;
+  app.innerHTML = `<div class="wrap pa-b vr-h em"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mode d’emploi</h1><button class="btn y" id="emv">${ic('lire')} Refaire la visite guidée</button><h2>Comment ça marche</h2><div class="em-l">${EMPLOI.map(([i, t, x, b], k) => `<details${k ? '' : ' open'}><summary>${ic(i)}<b>${esc(t)}</b></summary><p>${esc(x)}</p>${b ? `<button class="btn" data-em="${k}">${esc(b)}</button>` : ''}</details>`).join('')}</div><h2>Tout ce qu’il y a dedans</h2><div class="em-l">${emploiListe()}</div></div>`;
   scrollTo(0, 0);
   $('#bk').onclick = () => go(typeof back === 'function' ? back : home);
   $('#emv').onclick = () => visiteGuidee();
   $$('[data-em]').forEach(b => (b.onclick = () => EMPLOI[+b.dataset.em][4]()));
+  $$('[data-ou]').forEach(
+    b =>
+      (b.onclick = () => {
+        const id = b.dataset.ou;
+        if (TOOLS[id]) return toolOpen(id);
+        S.htab = 'exam';
+        go(home);
+        const x = document.getElementById(id);
+        if (x) x.click();
+      })
+  );
 }

@@ -28981,6 +28981,181 @@ body.pa-on .an-f {
   margin-bottom: 14px;
 }
 
+/* Présentation d'un atelier, d'un exercice ou d'un jeu */
+.pre {
+  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+.pre h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.pre-m {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.pre-m svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.pre-i {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pre-i.un {
+  grid-template-columns: minmax(0, 230px);
+}
+.pre-i img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper2);
+}
+.pre-x {
+  margin: 16px 0 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.pre h2 {
+  margin: 24px 0 8px;
+  font-size: 22px;
+}
+.pre ol {
+  margin: 0;
+  padding: 0 0 0 26px;
+}
+.pre ol li {
+  margin: 0 0 9px;
+  padding-left: 4px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.pre ol li::marker {
+  font-weight: 800;
+}
+.pre-w {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pre-w li {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.pre-w svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  color: light-dark(#1d8449, #6fdc95);
+}
+.pre-0 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+}
+.pre-0 svg {
+  flex: none;
+  width: 25px;
+  height: 25px;
+}
+.pre-c {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  margin-top: 18px;
+  font-size: 16.5px;
+  color: var(--ink2);
+}
+.pre-c input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.pre-b {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--paper) 72%, transparent);
+}
+.pre-b .btn {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.em > h2 {
+  margin: 26px 0 8px;
+  font-size: 24px;
+}
+.em-t summary em {
+  margin-left: auto;
+  font:
+    700 15px Nunito,
+    sans-serif;
+  color: var(--ink2);
+}
+.em-t ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.em-t .em-g {
+  margin: 14px 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.em-t button[data-ou] {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.em-t button[data-ou] b {
+  display: block;
+  font-size: 18px;
+}
+.em-t button[data-ou] span {
+  display: block;
+  margin-top: 2px;
+  font-size: 16.5px;
+  line-height: 1.42;
+}
+.em-t button[data-ou] small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink2);
+}
+.em-t[open] ul {
+  padding: 0 16px 10px;
+}
+
 /* Branche la ville, deuxième version : argent, boutique, villes à réussir */
 .vl-g .vl-j {
   position: relative;
@@ -50192,12 +50367,11 @@ const TABS = [
 ];
 const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
 const TAB_TXT = {
-  cours: 'Apprendre : les 25 chapitres, les notions en animation, les fiches mémo',
-  prat: 'Faire : câbler, mesurer, dépanner, travailler comme un pro',
-  exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
-  exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax:
-    'Jouer et souffler : la ville à brancher, Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
+  cours: 'les 25 chapitres, les animations, le dictionnaire',
+  prat: 'câbler, mesurer, dépanner, refaire un tableau',
+  exo: 'questions du jour, tests, mots croisés, calculs, erreurs à revoir',
+  exam: 'sujets blancs EP1, EP2, EP3, écrits, questions du jury',
+  relax: 'des jeux, des anecdotes, des vidéos'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -50848,14 +51022,15 @@ function toolGroups(tab) {
   return Object.entries(G);
 }
 /** Ouvre un outil et le retient pour « Reprendre ». */
-function toolOpen(id) {
+function toolOpen(id, direct) {
   const T = TOOLS[id];
   if (!T) return;
   if (T.t !== 'exo' || T.g !== 'Chaque jour') {
     S.resume = { k: 't', id, n: T.n };
     save();
   }
-  T.run();
+  if (direct) return T.run();
+  presente(id, T.run);
 }
 const toolBind = (root = document) =>
   root.querySelectorAll('.tool[id], .bo-car, .prf-a').forEach(b => {
@@ -51159,7 +51334,7 @@ function homeCours() {
     cur = (nextStep().m || {}).id;
   return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
  <div class="tools">${toolBtn('t-anim')}</div>
- <div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
+ <div class="tools">${toolBtn('t-mots')}</div><div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
  <div class="stages">${STAGES.map(([t, ids], i) => {
    const L = ids.map(id => MODS.find(m => m.id === id)),
      p = L.reduce((s, m) => s + modPct(m), 0) / L.length;
@@ -51306,7 +51481,7 @@ function homeAccBind(on) {
   on('#resume', () => {
     const L = S.resume;
     if (L.k === 'm') return go(() => modView(L.id));
-    if (TOOLS[L.id]) return toolOpen(L.id);
+    if (TOOLS[L.id]) return toolOpen(L.id, true);
     S.htab = 'exam';
     home();
     const b = document.getElementById(L.id);
@@ -51455,13 +51630,20 @@ function modView(id, tab = 'cours', sec = null) {
         ([k, n, s, i, big]) =>
           `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}">${countsPct(k, stats[k]) ? '<span class="gpct" title="Compte dans la jauge du chapitre" aria-label="Compte dans la jauge du chapitre">%</span>' : ''}<span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
       ).join('')}</div>`;
-      $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
+      const joue = k => {
+        const g = GL.find(q => q[0] === k),
+          f = () => go(() => startGame(m, k));
+        // présenté une seule fois : ensuite, l'exercice s'ouvre directement
+        if (PRES_G[k]) return presente(PRES_G[k], f, () => modView(m.id, 'jeux'));
+        presente('g-' + k, f, () => modView(m.id, 'jeux'), { n: g[1], une: 1 });
+      };
+      $$('[data-g]').forEach(b => (b.onclick = () => joue(b.dataset.g)));
       const gw = $('#gwork');
       if (gw)
         gw.onclick = () =>
           playWork(m.ex, { title: m.t + ' · mes erreurs', c: m.col, back: () => modView(m.id, 'jeux') });
       const gn = $('#gnext');
-      if (gn) gn.onclick = () => go(() => startGame(m, next[0]));
+      if (gn) gn.onclick = () => joue(next[0]);
     }
     if (t === 'mots')
       tb.innerHTML = `<div class="cours">${m.gloss.map(([a, b]) => `<p><b>${esc(a)}</b> : ${esc(b)}</p>`).join('')}</div>`;
@@ -148438,11 +148620,14 @@ function examTabHtml() {
 }
 function examTabBind(on) {
   on('#x-rep', () => go(epCopie));
-  on('#x-full', () => go(capBlanc));
-  Object.keys(EPD).forEach(k => on('#x-' + k, () => go(() => epSujet(k))));
-  on('#t-jury', () => go(() => juryHome()));
-  on('#x-pro', () => go(examIntro));
-  Object.keys(EXW).forEach(k => on('#x-w-' + k, () => go(() => ecrit(k))));
+  const pre = (id, n, f) => on('#' + id, () => presente(id, () => go(f), home, { n }));
+  pre('x-full', 'CAP blanc complet', capBlanc);
+  pre('x-ep1', 'Épreuve EP1 : réaliser une installation', () => epSujet('ep1'));
+  pre('x-ep2', 'Épreuve EP2 : mettre en service', () => epSujet('ep2'));
+  pre('x-ep3', 'Épreuve EP3 : maintenance', () => epSujet('ep3'));
+  pre('t-jury', 'Les questions du jury', () => juryHome());
+  pre('x-pro', 'Tout le programme pro', examIntro);
+  Object.keys(EXW).forEach(k => pre('x-w-' + k, EXW[k][0], () => ecrit(k)));
 }
 
 // ─── src/50-modes/69a_boite_regles.js ───
@@ -172354,57 +172539,81 @@ const VISITE = [
   {
     o: 'acc',
     q: '.htabs',
-    t: 'Six rubriques, toujours visibles',
-    x: 'Cours pour comprendre. Pratique pour faire. Exercices pour retenir. Examen pour le jour J. Détente pour souffler. L’accueil rassemble ta journée.'
+    t: 'Le menu',
+    x: 'Tout est rangé dans six onglets. L’accueil te dit quoi faire aujourd’hui. Les autres, on va les ouvrir ensemble.'
   },
   {
     o: 'acc',
     q: '.pa-ac',
-    t: 'Choisis ce que tu veux développer',
-    x: 'Dépannage, installation, tableaux… Douze compétences, de débutant à expert. Touche une carte : l’appli prépare ta séance, reprend tes erreurs et garde ta place.'
+    t: 'Par quoi veux-tu commencer ?',
+    x: 'Choisis un domaine : dépannage, installation, tableaux… L’appli te prépare des séances à ton niveau et se souvient de l’endroit où tu t’es arrêté.'
   },
   {
     o: 'acc',
     q: '.now-c.calme',
-    t: 'Ou suis le cours, dans l’ordre',
-    x: 'Ce bouton ouvre toujours la bonne étape. Tu n’as pas à te demander où tu en étais.'
+    t: 'Reprendre le cours',
+    x: 'Ce bouton rouvre le cours à la bonne page. C’est le plus simple quand tu ne sais pas quoi faire.'
   },
   {
     o: 'acc',
     q: '.jour',
-    t: 'Trois petites choses par jour',
-    x: 'Un peu de lecture, quelques exercices, une question rapide. Un quart d’heure tous les jours vaut mieux qu’un dimanche entier.'
+    t: 'Ton programme du jour',
+    x: 'Un peu de cours, quelques exercices et une question. Ça prend un quart d’heure, et c’est en revenant tous les jours qu’on retient.'
   },
   {
     o: 'acc',
     q: 'header.top',
-    t: 'À portée de main, partout',
-    x: 'La flamme compte tes jours de suite, l’éclair tes points. Le carnet ouvre le cours et tes notes sans quitter ton exercice. La calculette connaît les formules du métier.'
+    t: 'Toujours en haut de l’écran',
+    x: 'La flamme compte les jours d’affilée, l’éclair compte tes points. À droite, le carnet (le cours et tes notes) et la calculette. Tu peux les ouvrir au milieu d’un exercice.'
   },
   {
     o: 'cours',
     q: '#t-anim',
-    t: 'Une notion te bloque ? Regarde-la bouger',
+    t: 'Cours : regarde les animations',
     x: () =>
-      `${ANIMS.length} animations, avec la voix si tu veux. Ce que tu as déjà vu porte une coche verte.`
+      `Il y en a ${ANIMS.length}. On y voit le courant circuler pendant qu’une voix explique. Celles que tu as déjà regardées sont marquées « vu ».`
+  },
+  {
+    o: 'cours',
+    q: '#t-mots',
+    t: 'Cours : le dictionnaire',
+    x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
   },
   {
     o: 'prat',
     q: '.hm-prat .ht + *',
-    t: 'Pratique : tu fais, sans risque',
-    x: 'Multimètre, câblage, 3D, pannes chez un client, refonte de tableaux. Tu peux te tromper autant que tu veux : on t’explique, et tu recommences.'
+    t: 'Pratique : les ateliers',
+    x: 'Câbler, mesurer, dépanner, refaire un tableau. Tu peux te tromper, il ne peut rien t’arriver. Avant chaque atelier, une page te montre à quoi il ressemble et ce que tu vas y apprendre.'
+  },
+  {
+    o: 'exo',
+    q: '#daily',
+    t: 'Exercices : les questions',
+    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, des tests chronométrés, des mots croisés, les symboles et les calculs.'
+  },
+  {
+    o: 'exam',
+    q: '#x-ep1',
+    t: 'Examen : les sujets blancs',
+    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
+  },
+  {
+    o: 'relax',
+    q: '#t-vl',
+    t: 'Détente : les jeux',
+    x: 'Des jeux, des anecdotes et des vidéos. Certains posent des questions du cours, d’autres servent juste à souffler. C’est écrit avant de jouer.'
   },
   {
     o: 'acc',
     q: '#hfind',
-    t: 'Cherche n’importe quoi',
-    x: 'Un mot, une valeur, un atelier : « volume 1 », « 30 mA », « étoile triangle »…'
+    t: 'Tu cherches quelque chose ?',
+    x: 'Tape un mot, une valeur ou le nom d’un atelier. Par exemple : « volume 1 », « 30 mA » ou « étoile-triangle ».'
   },
   {
     o: 'acc',
     q: '#bkbox',
-    t: 'Mets ta progression à l’abri',
-    x: 'Elle est gardée dans ce téléphone. Crée un compte ou enregistre un fichier ici : si tu changes d’appareil, tu ne perds rien.'
+    t: 'Pense à ta sauvegarde',
+    x: 'Ta progression est enregistrée dans ce téléphone, et nulle part ailleurs. Crée un compte ou garde un fichier de sauvegarde : si tu changes de téléphone, tu retrouveras tout.'
   }
 ];
 
@@ -172432,9 +172641,9 @@ function visiteBienvenue(nouveau) {
   const deja = S.xp > 0;
   el.innerHTML = `<div class="vg-p">${vgLogo()}<h2>${deja ? 'On fait le tour ?' : 'Bienvenue dans ton cahier'}</h2><p>${
     deja
-      ? 'Ton cahier a beaucoup grandi. En une minute, je te montre où tout se trouve.'
-      : 'Tout pour apprendre le métier d’électricien, du premier fil à la refonte d’un tableau. Je te montre où tout se trouve, en une minute.'
-  }</p>${S.nom ? '' : '<label class="vg-n">Ton prénom, si tu veux<input id="vgn" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="done"></label>'}<button class="btn y" id="vg1">Faire la visite</button><button class="vg-l" id="vg0">${nouveau ? 'Plus tard, je préfère explorer' : 'Fermer'}</button></div>`;
+      ? 'Il y a beaucoup de choses dans ce cahier. Je te montre où elles sont, ça prend une minute.'
+      : 'Ici, tu apprends le métier d’électricien en regardant, en câblant et en cherchant des pannes. Je te montre où tout se trouve, ça prend une minute.'
+  }</p>${S.nom ? '' : '<label class="vg-n">Ton prénom, si tu veux<input id="vgn" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="done"></label>'}<button class="btn y" id="vg1">Faire la visite</button><button class="vg-l" id="vg0">${nouveau ? 'Plus tard' : 'Fermer'}</button></div>`;
   document.body.append(el);
   document.documentElement.classList.add('an-lock');
   VG = { i: -1, el, place: () => {}, touche: e => e.key === 'Escape' && fin() };
@@ -172584,70 +172793,63 @@ const EMPLOI = [
   [
     'flame',
     'Les parcours',
-    'Douze compétences, cinq niveaux chacune. Un niveau mélange animations, leçons, labos et pannes. Une étape faite prend une coche. Pour passer au niveau suivant : une épreuve de dix questions, huit bonnes réponses. Au bout : la grande épreuve, sans aide.',
-    'Voir mes parcours',
+    'C’est la meilleure façon d’avancer. Tu choisis une compétence, et le parcours te fait passer par les animations, les leçons, les labos et les pannes dans le bon ordre. À la fin de chaque niveau, dix questions : avec huit bonnes réponses, tu passes au suivant.',
+    'Voir les parcours',
     () => parcoursHome(emploiHome)
   ],
   [
     'clock',
-    'Ma séance',
-    'Choisis 10, 20 ou 40 minutes. La séance reprend d’abord tes erreurs, consolide ce que tu sais, puis te fait découvrir la suite. Tu peux t’arrêter au milieu : elle t’attend.',
+    'Les séances',
+    'Tu dis combien de temps tu as : 10, 20 ou 40 minutes. La séance commence par ce que tu as raté la dernière fois, puis t’apprend quelque chose de nouveau. Si tu t’arrêtes en route, tu la retrouves plus tard au même endroit.',
     '',
     null
   ],
   [
     'lire',
     'Les animations et les films',
-    '« Suite » passe à l’étape d’après : tu avances à ton rythme. « Auto » enchaîne tout seul. Le haut-parleur lit le texte. Les petites barres sautent d’une étape à l’autre. Dans un film, tu cherches la panne avant de la voir.',
-    'Tout comprendre en images',
-    () => TOOLS['t-anim'].run()
+    'Touche « Suite » pour avancer. Si tu préfères regarder sans rien toucher, mets « Auto ». Le haut-parleur lit le texte à voix haute. Dans un film de dépannage, on te demande d’où vient la panne avant de te la montrer.',
+    'Voir les animations',
+    () => animHome(emploiHome)
   ],
   [
-    'sand',
-    'Les labos',
-    'Labo théorique : tu règles, tu mesures, tu trouves la loi. Labo multimètre : tu poses les pointes toi-même. Bac à sable : tu câbles ce que tu veux. Labo 3D : tu démontes les appareils.',
-    'Ouvrir le labo théorique',
-    () => tpHome(emploiHome)
+    'book',
+    'Les mots soulignés',
+    'Un mot souligné en pointillé s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
+    'Ouvrir le dictionnaire',
+    () => dicoHome(emploiHome)
   ],
   [
     'bolt',
-    'Les exercices et les étoiles',
-    'Chaque réponse est corrigée et expliquée. Une question ratée revient plus tard, jusqu’à ce qu’elle soit sue. Trois étoiles : tu maîtrises. Rien n’est jamais perdu, tu peux tout refaire.',
+    'Les étoiles et les erreurs',
+    'Chaque réponse est corrigée et expliquée. Une question ratée revient quelques jours plus tard, jusqu’à ce que tu la réussisses. Tu peux tout refaire autant de fois que tu veux : seul ton meilleur score compte.',
     '',
     null
   ],
   [
-    'book',
+    'calc',
     'Le carnet et la calculette',
-    'En haut à droite, sur toutes les pages. Le carnet ouvre le cours qui correspond à ton exercice et garde tes notes. La calculette fait les calculs du métier : puissance, section, chute de tension.',
+    'Ils sont en haut à droite, sur toutes les pages. Le carnet ouvre le bon chapitre du cours et garde tes notes. La calculette fait les calculs du métier : puissance, section de câble, chute de tension.',
     'Ouvrir le carnet',
     () => carnetOpen()
   ],
   [
-    'exam',
-    'L’examen',
-    'Tout est dans la rubrique Examen : épreuves écrites, oral, sujets pratiques. Les copies sont notées sur 20, avec un corrigé.',
-    'Aller à l’examen',
-    () => ((S.htab = 'exam'), home())
-  ],
-  [
     'gest',
     'Le carnet d’atelier',
-    'La liste des gestes à faire de tes mains, sur du vrai matériel, hors tension, avec ton formateur ou ton tuteur. C’est ce que l’appli ne peut pas t’apprendre.',
-    'Ouvrir mon carnet d’atelier',
+    'Une appli ne remplace pas un tournevis. Le carnet d’atelier liste les gestes à faire en vrai, hors tension, avec ton formateur ou ton tuteur. Tu coches quand c’est fait.',
+    'Ouvrir le carnet d’atelier',
     () => vrHome(emploiHome)
   ],
   [
     'phone',
-    'L’installer sur ton téléphone',
-    'iPhone : dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Android : menu du navigateur, puis « Installer » ou « Ajouter à l’écran d’accueil ». Sur iPhone, l’icône et Safari ne partagent pas toujours la même progression : crée d’abord ta sauvegarde.',
+    'Installer l’appli',
+    'Sur iPhone : ouvre la page dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Sur Android : ouvre le menu du navigateur, puis « Installer » ou « Ajouter à l’écran d’accueil ». Attention sur iPhone : l’icône et Safari ne partagent pas toujours la même progression. Fais une sauvegarde avant.',
     '',
     null
   ],
   [
     'save',
     'Garder ta progression',
-    'Elle est enregistrée dans l’appareil. Avec un compte, tu la retrouves ailleurs. Sinon, enregistre un fichier ou copie ton code de temps en temps.',
+    'Elle est enregistrée dans ton téléphone. Avec un compte, tu la retrouves sur un autre appareil. Sans compte, enregistre un fichier de temps en temps.',
     'Mon compte et ma sauvegarde',
     () => {
       S.htab = 'acc';
@@ -172658,19 +172860,763 @@ const EMPLOI = [
   ],
   [
     'shield',
-    'Ce qu’il faut savoir',
-    'Les règles viennent de la norme NF C 15-100 et du référentiel du CAP. En cas de doute sur un chantier, la norme et ton formateur ont le dernier mot. Et on ne travaille jamais sous tension parce qu’une appli l’a montré.',
+    'Avant de le faire en vrai',
+    'Les règles données ici viennent de la norme NF C 15-100 et du programme du CAP. Sur un chantier, c’est la norme et ton formateur qui décident. Et on ne travaille jamais sous tension sous prétexte qu’on l’a vu dans une appli.',
     '',
     null
   ]
 ];
+/** Tout ce que contient l'application, onglet par onglet, avec la même description que la page de présentation. */
+function emploiListe() {
+  const ex = [
+      ['x-full', 'CAP blanc complet'],
+      ['x-ep1', 'Épreuve EP1'],
+      ['x-ep2', 'Épreuve EP2'],
+      ['x-ep3', 'Épreuve EP3'],
+      ['t-jury', 'Les questions du jury'],
+      ['x-pro', 'Tout le programme pro'],
+      ...Object.keys(EXW).map(k => ['x-w-' + k, EXW[k][0]])
+    ],
+    li = (id, n, P, x) =>
+      `<li><button data-ou="${id}"><b>${esc(n)}</b><span>${esc(P ? P.x : x)}</span>${P ? `<small>${P.w ? 'Fait travailler : ' + esc(P.w.join(', ')) : 'Juste pour se détendre'}</small>` : ''}</button></li>`;
+  return TABS.slice(1)
+    .map(([t, i, n]) => {
+      const L =
+        t === 'exam'
+          ? ex.map(([id, nom]) => li(id, nom, PRES[id]))
+          : toolGroups(t).flatMap(([g, T]) => [
+              `<li class="em-g">${esc(g)}</li>`,
+              ...T.filter(id => id !== 't-tuto').map(id => li(id, TOOLS[id].n, PRES[id], toolD(TOOLS[id])))
+            ]);
+      return `<details class="em-t"><summary>${ic(i)}<b>${esc(n)}</b><em>${L.filter(x => !x.includes('em-g')).length}</em></summary><ul>${L.join('')}</ul></details>`;
+    })
+    .join('');
+}
 function emploiHome(back = home) {
-  app.innerHTML = `<div class="wrap pa-b vr-h em"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mode d’emploi</h1><p>Comment tirer le meilleur de ton cahier.</p><button class="btn y" id="emv">${ic('lire')} Refaire la visite guidée</button><div class="em-l">${EMPLOI.map(([i, t, x, b], k) => `<details${k ? '' : ' open'}><summary>${ic(i)}<b>${esc(t)}</b></summary><p>${esc(x)}</p>${b ? `<button class="btn" data-em="${k}">${esc(b)}</button>` : ''}</details>`).join('')}</div></div>`;
+  app.innerHTML = `<div class="wrap pa-b vr-h em"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mode d’emploi</h1><button class="btn y" id="emv">${ic('lire')} Refaire la visite guidée</button><h2>Comment ça marche</h2><div class="em-l">${EMPLOI.map(([i, t, x, b], k) => `<details${k ? '' : ' open'}><summary>${ic(i)}<b>${esc(t)}</b></summary><p>${esc(x)}</p>${b ? `<button class="btn" data-em="${k}">${esc(b)}</button>` : ''}</details>`).join('')}</div><h2>Tout ce qu’il y a dedans</h2><div class="em-l">${emploiListe()}</div></div>`;
   scrollTo(0, 0);
   $('#bk').onclick = () => go(typeof back === 'function' ? back : home);
   $('#emv').onclick = () => visiteGuidee();
   $$('[data-em]').forEach(b => (b.onclick = () => EMPLOI[+b.dataset.em][4]()));
+  $$('[data-ou]').forEach(
+    b =>
+      (b.onclick = () => {
+        const id = b.dataset.ou;
+        if (TOOLS[id]) return toolOpen(id);
+        S.htab = 'exam';
+        go(home);
+        const x = document.getElementById(id);
+        if (x) x.click();
+      })
+  );
 }
+
+// ─── src/55-parcours/71b_presentations.js ───
+/**
+ * Présentations : un écran avant chaque atelier, exercice, épreuve ou jeu lancé seul.
+ *
+ * À quoi ça ressemble (captures), comment ça se passe, ce que ça fait travailler. Jamais dans un parcours : on y entre directement.
+ * « Ne plus me montrer cette page » se garde dans S.pr[id]. Les exercices d'un chapitre ne se présentent qu'une fois.
+ */
+const preS = () => S.pr || (S.pr = {});
+const prImg = (id, n) => `${VENTE ? '../' : ''}img/pres/${id}_${n}.webp`;
+/** Présente id, puis lance fn. retour : la page d'où l'on vient. o : { n nom, i icône, une : une seule fois }. */
+function presente(id, fn, retour, o = {}) {
+  const P = PRES[id];
+  if (!P || preS()[id] || paOn()) return fn();
+  if (o.une) {
+    preS()[id] = 1;
+    save();
+  }
+  const T = TOOLS[id] || {},
+    nom = o.n || T.n || '',
+    L = Array.from({ length: P.i || 0 }, (_, k) => k + 1);
+  app.innerHTML = `<div class="wrap pre"><button class="back" id="bk">${ic('back')} Retour</button>
+ <h1>${esc(nom)}</h1><p class="pre-m">${ic('clock')} ${esc(P.m)}</p>
+ ${L.length ? `<div class="pre-i${L.length > 1 ? '' : ' un'}">${L.map(k => `<img src="${prImg(id, k)}" alt="Capture d’écran : ${esc(nom)}" width="468" height="816" loading="eager" onerror="this.remove()">`).join('')}</div>` : ''}
+ <p class="pre-x">${esc(P.x)}</p>
+ <h2>Comment ça se passe</h2><ol>${P.j.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+ <h2>Ce que ça travaille</h2>${P.w ? `<ul class="pre-w">${P.w.map(x => `<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>` : `<p class="pre-0">${ic('coffee')} Rien du tout : c’est juste pour souffler.</p>`}
+ ${o.une ? '' : `<label class="pre-c"><input type="checkbox" id="prc"> Ouvrir directement la prochaine fois</label>`}
+ <div class="pre-b"><button class="btn y rn-go" id="prg">C’est parti</button></div></div>`;
+  $('#bk').onclick = () => go(retour || home);
+  $('#prg').onclick = () => {
+    const c = $('#prc');
+    if (c && c.checked) {
+      preS()[id] = 1;
+      save();
+    }
+    fn();
+  };
+}
+
+// ─── src/55-parcours/71c_presentations_textes.js ───
+/**
+ * Présentations : les textes
+ *
+ * PRES[id] = { m: durée, x: de quoi il s'agit, j: [comment ça se passe], w: [ce que ça fait travailler] ou rien pour un jeu, i: nombre de captures }
+ * id : celui de l'outil (30c), de l'épreuve (68) ou « g-type » pour un exercice de chapitre. Captures : img/pres/<id>_<n>.webp.
+ */
+const PRES = {
+  // ---------- pratique ----------
+  't-bo': {
+    m: 'une journée de jeu : 10 min',
+    x: 'Un jeu de rôle. Tu commences salarié dans une petite entreprise, tu choisis tes missions, tu apprends, et un jour tu montes ta propre boîte.',
+    j: [
+      'Chaque matin, une carte de la ville et des clients qui appellent.',
+      'Sur place, tu fais vraiment le travail : tracer, tirer les fils, raccorder, chercher la panne.',
+      'Tu es payé, noté par le client, et ta réputation monte ou descend.'
+    ],
+    w: ['installation', 'dépannage', 'devis et prix', 'relation avec le client'],
+    i: 2
+  },
+  't-wire': {
+    m: '5 à 15 min par montage',
+    x: 'Tu as les appareils posés sur un plan de travail et tu tires les fils toi-même, du simple allumage au démarrage étoile-triangle.',
+    j: [
+      'Relie les bornes avec le doigt.',
+      'Mets sous tension : si tu t’es trompé, ça disjoncte ou la lampe reste éteinte.',
+      'Quand tout marche, demande la vérification.'
+    ],
+    w: ['câbler les montages du CAP', 'lire un schéma', 'essayer avant de livrer'],
+    i: 2
+  },
+  't-su': {
+    m: '3 à 5 min par schéma',
+    x: 'Un schéma, et toi qui suis le courant avec le doigt, de la phase jusqu’au neutre. Ensuite, une panne à retrouver sur le même schéma.',
+    j: [
+      'Touche les traits dans l’ordre où passe le courant.',
+      'Si tu bloques, demande le trait suivant.',
+      'À la fin, cherche la coupure.'
+    ],
+    w: ['lire un schéma développé', 'comprendre va-et-vient, télérupteur, contacteur'],
+    i: 2
+  },
+  't-chf': {
+    m: '3 min par film',
+    x: 'De petits films animés sur de vrais chantiers : ajouter une prise, suspendre un lustre de 32 kilos, percer un mur porteur…',
+    j: [
+      'Tu avances étape par étape.',
+      'Quand un imprévu arrive, le film s’arrête et te demande ce que tu ferais.'
+    ],
+    w: ['déroulé d’un chantier', 'réagir à un imprévu', 'règles de pose'],
+    i: 2
+  },
+  't-film': {
+    m: '3 min par film',
+    x: 'Des pannes racontées du premier appel à la réparation. Tu regardes un électricien chercher, et tu essaies de trouver avant lui.',
+    j: [
+      'Écoute le client, regarde les mesures.',
+      'Au milieu du film, on te demande d’où vient la panne.',
+      'La fin explique la cause et ce qu’il faut retenir.'
+    ],
+    w: ['méthode de dépannage', 'interpréter une mesure'],
+    i: 2
+  },
+  't-pf': {
+    m: '3 à 5 min par plan',
+    x: 'Un plan de pièce avec ses gaines. À toi de dire quels fils passent dans chacune, et quel diamètre de gaine il faut.',
+    j: [
+      'Choisis une gaine sur le plan.',
+      'Coche les fils qui y passent : phase, neutre, terre, retour, navettes.',
+      'Vérifie : on t’explique chaque erreur.'
+    ],
+    w: ['passer du plan aux fils', 'choisir une gaine'],
+    i: 2
+  },
+  't-tab': {
+    m: '5 à 15 min',
+    x: 'Tout ce qu’on peut faire avec un tableau : le composer, trouver ce qui n’est pas aux normes, équilibrer les phases, dimensionner l’arrivée.',
+    j: [
+      'Un logement est tiré au hasard, avec ses équipements.',
+      'Tu choisis les différentiels, les disjoncteurs et le coffret.',
+      'La correction te dit ce que la norme demande.'
+    ],
+    w: ['composer un tableau', 'calibres et sections', 'repérer une non-conformité'],
+    i: 2
+  },
+  't-tp': {
+    m: '5 min par expérience',
+    x: 'Soixante expériences où tu bouges un réglage et où tu regardes ce qui change. Tu trouves la règle toi-même au lieu de l’apprendre par cœur.',
+    j: [
+      'Tu dis d’abord ce que tu penses qu’il va se passer. Ce n’est pas noté.',
+      'Tu manipules pour vérifier.',
+      'Tu termines par quelques questions.'
+    ],
+    w: ['comprendre pourquoi une règle existe', 'courant, chute de tension, terre, moteurs…'],
+    i: 2
+  },
+  't-vr': {
+    m: 'à garder pendant ta formation',
+    x: 'La liste des gestes à faire en vrai, avec tes mains et du matériel hors tension. L’appli t’apprend à comprendre ; ici, tu notes ce que tu as vraiment fait.',
+    j: [
+      'Fais le geste à l’atelier ou sur un chantier.',
+      'Coche « Fait », puis « Vérifié » quand ton tuteur l’a contrôlé.'
+    ],
+    w: ['les gestes, pour de vrai'],
+    i: 1
+  },
+  't-rf': {
+    m: '15 min par tableau',
+    x: 'Un vieux tableau chez un client, et tu le refais de A à Z : regarder, repérer, choisir, monter, contrôler.',
+    j: [
+      'Tu relèves ce qui est à garder, à remplacer, ou à couper tout de suite.',
+      'Tu cherches quel fil va où.',
+      'Tu montes le nouveau tableau et tu fais les essais.'
+    ],
+    w: ['rénover un tableau', 'repérer des circuits inconnus', 'essais de fin de chantier'],
+    i: 2
+  },
+  't-bac': {
+    m: 'autant que tu veux',
+    x: 'Un établi où tu poses le matériel que tu veux, tu câbles, tu mets sous tension et tu mesures. Tu peux tout faire sauter, c’est fait pour.',
+    j: [
+      'Suis une expérience guidée, relève un défi, ou pars d’un plan vide.',
+      'Le courant est calculé pour de vrai : une erreur a les mêmes effets qu’en réalité.'
+    ],
+    w: ['câblage', 'mesures', 'comprendre une protection en la faisant déclencher'],
+    i: 2
+  },
+  't-rj': {
+    m: '5 min',
+    x: 'Huit petits fils à ranger dans le bon ordre pour faire une prise réseau, puis le testeur pour vérifier.',
+    j: [
+      'Choisis un fil, puis sa place dans le connecteur.',
+      'Passe au testeur : il dit quel fil est inversé ou coupé.'
+    ],
+    w: ['code T568A et T568B', 'trouver un défaut de câblage réseau'],
+    i: 1
+  },
+  't-lab': {
+    m: '5 à 15 min',
+    x: 'Les appareils ouverts en trois dimensions : tu les fais tourner, tu les démontes, tu les regardes fonctionner. Il y a aussi une mise en service complète et un jeu d’évasion.',
+    j: [
+      'Glisse le doigt pour tourner autour.',
+      'Touche une pièce pour savoir à quoi elle sert.',
+      'Fais marcher l’appareil, puis teste-toi.'
+    ],
+    w: ['ce qu’il y a dans un disjoncteur, un différentiel, un moteur', 'essais avant mise sous tension'],
+    i: 2
+  },
+  't-norme': {
+    m: '5 min par pièce',
+    x: 'Des pièces en 3D à équiper selon la norme, ou déjà équipées avec des fautes à trouver. La salle de bains montre ses volumes en couleur.',
+    j: [
+      'Choisis un appareil, pose-le sur le mur.',
+      'L’appli vérifie la hauteur, le nombre de prises et les distances à l’eau.'
+    ],
+    w: ['NF C 15-100 pièce par pièce', 'volumes de la salle de bains'],
+    i: 2
+  },
+  't-app': {
+    m: '3 min par appareil',
+    x: 'Un tuto pour chaque appareil de mesure, du VAT à la caméra thermique. Tu fais les gestes sur l’écran, dans l’ordre.',
+    j: ['La première fois, l’endroit à toucher clignote.', 'La deuxième fois, tu le fais sans aide.'],
+    w: ['se servir des appareils de mesure', 'ne pas se tromper de borne'],
+    i: 2
+  },
+  't-mm': {
+    m: '3 min par mission',
+    x: 'Un multimètre qui réagit comme un vrai : si tu te trompes de borne ou de calibre, il affiche n’importe quoi, ou son fusible saute.',
+    j: [
+      'Tourne le bouton, branche les cordons, pose les pointes.',
+      'Lis la valeur et dis ce qu’elle veut dire.'
+    ],
+    w: ['mesurer tension, continuité, résistance', 'interpréter ce qu’on lit'],
+    i: 2
+  },
+  't-exp': {
+    m: '15 min par maison',
+    x: 'On t’appelle pour savoir ce que vaut une installation. Tu fais le tour de la maison, tu mesures, puis tu expliques au client ce qui est grave et ce qui peut attendre.',
+    j: [
+      'Visite chaque point marqué d’un « ? ».',
+      'Choisis l’appareil qui convient et juge.',
+      'Écris ton rapport, puis réponds au client.'
+    ],
+    w: ['contrôler une installation existante', 'classer les dangers', 'expliquer avec des mots simples'],
+    i: 2
+  },
+  't-ecole': {
+    m: '5 min par leçon',
+    x: 'La méthode pour dépanner, une idée à la fois. C’est par là qu’il faut commencer si le dépannage te fait peur.',
+    j: ['Le chef t’explique une idée.', 'Tu l’appliques tout de suite sur de petits cas.'],
+    w: ['raisonner avant de démonter', 'savoir où mesurer'],
+    i: 2
+  },
+  't-sos': {
+    m: '5 à 10 min par client',
+    x: 'Tu arrives chez quelqu’un qui a une panne. Tu lui poses des questions, tu regardes son tableau, tu mesures, et tu donnes ton verdict.',
+    j: [
+      'Choisis d’être guidé par le chef, ou de te débrouiller seul.',
+      'Écoute, observe, isole, mesure.',
+      'Quand tu sais, touche « J’ai trouvé ».'
+    ],
+    w: ['mener un dépannage du début à la fin', 'poser les bonnes questions'],
+    i: 2
+  },
+  't-sim': {
+    m: '5 à 10 min par panne',
+    x: 'Le même genre d’intervention que SOS Dépannage, sans le chef et avec beaucoup plus de pannes différentes.',
+    j: [
+      'Choisis un type de panne, ou laisse le hasard décider.',
+      'Manipule le tableau, mesure, consigne, puis pose ton diagnostic.'
+    ],
+    w: ['dépanner seul', 'penser à la sécurité à chaque étape'],
+    i: 2
+  },
+  't-diag': {
+    m: '2 min par appel',
+    x: 'Un client téléphone et raconte sa panne avec ses mots. Tu l’interroges et tu devines ce que c’est avant même de prendre la route.',
+    j: [
+      'Décroche.',
+      'Pose tes questions.',
+      'Donne ton diagnostic : on te dit si tu avais raison, et pourquoi.'
+    ],
+    w: ['faire parler un client', 'relier un symptôme à une cause'],
+    i: 2
+  },
+  't-rn': {
+    m: '5 min par niveau',
+    x: 'Trois exercices sur les vieilles maisons : reconnaître ce qu’on trouve dans un mur, décider par où passer, et trier ce qui est urgent.',
+    j: ['Regarde l’image et décide.', 'On t’explique ce qu’un électricien habitué aurait vu.'],
+    w: ['reconnaître les installations anciennes', 'choisir un passage de câbles', 'prioriser'],
+    i: 2
+  },
+  't-jo': {
+    m: '10 min par histoire',
+    x: 'Une journée de travail racontée, avec une dizaine de décisions à prendre. Il n’y a pas de retour en arrière, comme dans la vraie vie.',
+    j: [
+      'Lis la situation, choisis.',
+      'La suite dépend de ton choix.',
+      'À la fin, on refait le point sur chaque décision.'
+    ],
+    w: ['prendre une décision sur le terrain', 'sécurité', 'gérer un client ou un collègue'],
+    i: 2
+  },
+  't-cons': {
+    m: '5 min par chantier',
+    x: 'Avant de travailler, il faut mettre l’installation hors tension et le prouver. Tu fais chaque étape, dans l’ordre.',
+    j: [
+      'Prends un outil, puis touche l’endroit où t’en servir.',
+      'Une étape sautée, et on t’arrête.',
+      'Après les travaux, tu remets en service.'
+    ],
+    w: ['consignation', 'utiliser un VAT', 'NF C 18-510'],
+    i: 2
+  },
+  't-gest': {
+    m: '5 min par geste',
+    x: 'Les gestes de base expliqués pas à pas : dénuder, sertir, poser une prise, couper une goulotte…',
+    j: [
+      'Lis les étapes et les pièges.',
+      'Remets-les dans l’ordre de mémoire.',
+      'Ensuite, fais-le pour de vrai.'
+    ],
+    w: ['modes opératoires du CAP', 'outillage', 'autocontrôle'],
+    i: 2
+  },
+  't-pass': {
+    m: '2 min',
+    x: 'La liste des compétences du CAP. Tu y notes ce que tu sais déjà faire en vrai, pour voir ce qu’il te manque.',
+    j: ['Touche une ligne pour changer son état : à apprendre, en cours, acquis.'],
+    w: ['faire le point avant l’examen'],
+    i: 1
+  },
+  't-devis': {
+    m: '10 min',
+    x: 'Un petit chantier à chiffrer : combien de mètres de câble, quel matériel, combien d’heures, et le total avec la TVA.',
+    j: ['Lis le bon de visite et mesure sur le plan.', 'Choisis le matériel.', 'Calcule, puis fais signer.'],
+    w: ['métré', 'calcul de prix et de TVA'],
+    i: 1
+  },
+  // ---------- cours ----------
+  't-anim': {
+    m: '2 min par animation',
+    x: 'Les notions importantes, dessinées et animées : on voit le courant passer, le disjoncteur s’ouvrir, le moteur tourner.',
+    j: [
+      'Avance à ton rythme avec « Suite ».',
+      'Souvent, un curseur à la fin te laisse jouer avec les valeurs.'
+    ],
+    w: ['comprendre avant d’apprendre'],
+    i: 2
+  },
+  flash: {
+    m: '5 min',
+    x: 'Des cartes à retourner : le mot d’un côté, sa définition de l’autre.',
+    j: [
+      'Essaie de te rappeler la définition, puis retourne la carte.',
+      'Sois honnête : « Je savais » ou « À revoir ».'
+    ],
+    w: ['vocabulaire du métier'],
+    i: 2
+  },
+  // ---------- exercices ----------
+  daily: {
+    m: '10 min',
+    x: 'Onze exercices choisis pour toi ce jour-là : un peu du chapitre en cours, un peu de ce que tu commences à oublier.',
+    j: ['Réponds, lis l’explication, passe au suivant.', 'Ce que tu rates reviendra dans quelques jours.'],
+    w: ['entretenir ce que tu as appris'],
+    i: 1
+  },
+  'tb-day': {
+    m: '5 min',
+    x: 'Cinq petites épreuves rapides, différentes chaque jour, et une note sur 20.',
+    j: ['Calcul, mémoire, couleurs, symboles : tout s’enchaîne.', 'Compare ta note à celle d’hier.'],
+    w: ['réflexes', 'rapidité', 'mémoire'],
+    i: 2
+  },
+  xpress: {
+    m: '5 min chrono',
+    x: 'Tu as cinq minutes devant toi ? Des questions rapides, en commençant par celles que tu as ratées.',
+    j: ['Le chrono tourne en haut.', 'Réponds à ce que tu peux : il n’y a rien à perdre.'],
+    w: ['réviser vite', 'corriger ses erreurs'],
+    i: 2
+  },
+  't-errs': {
+    m: '5 à 10 min',
+    x: 'Uniquement les questions que tu as ratées, jusqu’à ce que tu les réussisses.',
+    j: [
+      'Relis l’explication avant de répondre.',
+      'Une question réussie deux fois de suite sort de la liste.'
+    ],
+    w: ['tes points faibles'],
+    i: 1
+  },
+  't-asc': {
+    m: 'de 5 min à une heure',
+    x: 'Cinq cents questions, de la plus simple à la plus dure. Trois erreurs, et la montée s’arrête.',
+    j: [
+      'Chaque bonne réponse te fait monter d’un étage.',
+      'Tu peux aussi t’entraîner sans perdre de vie, ou jouer contre la montre.'
+    ],
+    w: ['tout le programme', 'tenir la pression'],
+    i: 2
+  },
+  't-xp': {
+    m: '10 à 20 min',
+    x: 'Pour ceux qui connaissent déjà les bases : des questions de terrain plus difficiles et des études de cas complètes.',
+    j: ['Lis le dossier du client.', 'Réponds avec un papier et une calculette à côté.'],
+    w: ['calculs de dimensionnement', 'cas compliqués', 'dépasser le niveau CAP'],
+    i: 2
+  },
+  'tb-age': {
+    m: '6 min',
+    x: 'Un test de réflexes d’électricien. À la fin, ton « calibre », de 2 à 63 ampères.',
+    j: ['Cinq épreuves chronométrées.', 'Refais-le dans une semaine pour voir si tu as progressé.'],
+    w: ['rapidité', 'calcul de tête', 'attention'],
+    i: 2
+  },
+  't-brain': {
+    m: '1 à 3 min par jeu',
+    x: 'Tous les petits jeux de réflexes, à lancer un par un : couleurs, symboles, mémoire, calcul éclair…',
+    j: ['Choisis ceux que tu veux, dans l’ordre que tu veux.', 'Tes records sont gardés.'],
+    w: ['réflexes', 'mémoire', 'code des couleurs'],
+    i: 2
+  },
+  't-bul': {
+    m: '3 min par niveau',
+    x: 'Des bulles avec des mots du métier. Il faut relier ceux qui vont ensemble et deviner leur point commun.',
+    j: [
+      'Trace un trait d’une bulle à l’autre.',
+      'Quatre erreurs, et c’est perdu. Tu peux recommencer autant que tu veux.'
+    ],
+    w: ['vocabulaire', 'classer les idées'],
+    i: 2
+  },
+  't-cwx': {
+    m: '10 min',
+    x: 'De vraies grilles de mots croisés, fabriquées avec le vocabulaire du cours.',
+    j: ['Choisis ton niveau et un sujet.', 'Touche une case, écris, et demande une lettre si tu bloques.'],
+    w: ['vocabulaire', 'définitions'],
+    i: 1
+  },
+  't-sym': {
+    m: '5 min',
+    x: 'Les symboles des schémas : les reconnaître, les retrouver, et les dessiner au doigt.',
+    j: ['Commence par le mélange.', 'Finis par le dessin : c’est là qu’on voit si c’est vraiment su.'],
+    w: ['lire et dessiner un schéma'],
+    i: 2
+  },
+  't-calc': {
+    m: '10 min',
+    x: 'Des calculs du métier, avec des nombres nouveaux à chaque fois : loi d’Ohm, puissance, chute de tension, triphasé…',
+    j: ['Pose ton calcul sur un papier.', 'La correction montre chaque étape.'],
+    w: ['formules', 'unités'],
+    i: 1
+  },
+  // ---------- détente ----------
+  't-et': {
+    m: '3 min par niveau',
+    x: 'Tu échanges des pièces pour en aligner trois, ou plus. Les grands alignements donnent des pièces spéciales qui font tout sauter.',
+    j: [
+      'Glisse une pièce vers sa voisine.',
+      'Atteins le but du niveau avant de manquer de coups.',
+      'Chaque niveau réussi rallume un bout de la ville.'
+    ],
+    i: 2
+  },
+  't-hz': {
+    m: '2 à 5 min',
+    x: 'Une étincelle qui glisse sur trois courbes, au rythme de la musique. Trois phases, comme dans le triphasé.',
+    j: [
+      'Touche à gauche ou à droite pour changer de courbe.',
+      'Ramasse les perles, évite ce qui est vert et poilu.'
+    ],
+    i: 2
+  },
+  't-vl': {
+    m: '3 à 10 min',
+    x: 'Tu relies les maisons au poste électrique. Elles te rapportent de l’argent, la ville grandit, et le soir tout le monde allume en même temps.',
+    j: [
+      'Tire les câbles au doigt.',
+      'Renforce ceux qui chauffent, ajoute des postes, des panneaux, des batteries.',
+      'Trois plaintes, et la ville est perdue.'
+    ],
+    w: ['comprendre la surcharge, la chute de tension et le partage du courant, sans s’en rendre compte'],
+    i: 2
+  },
+  't-run': {
+    m: '2 à 10 min',
+    x: 'Une course sans fin dans des couloirs électriques. Tu sautes, tu glisses, tu passes par la bonne réponse, et tu affrontes des boss.',
+    j: [
+      'Glisse le doigt : gauche, droite, haut, bas.',
+      'Les panneaux posent des questions du cours.',
+      'Dépense tes éclairs au vestiaire.'
+    ],
+    w: ['quelques questions du cours, entre deux obstacles'],
+    i: 2
+  },
+  't-vol': {
+    m: '1 à 5 min',
+    x: 'Une petite ampoule qui vole. Tu la fais remonter en touchant l’écran, et tu choisis le bon portail.',
+    j: ['Touche pour battre des ailes.', 'Lis la question, passe par la bonne réponse.'],
+    w: ['quelques questions du cours'],
+    i: 2
+  },
+  't-cj': {
+    m: '3 à 10 min',
+    x: 'Des câbles tombent dans une armoire. Tu les tournes et tu les empiles pour faire disparaître les défauts.',
+    j: [
+      'Glisse pour déplacer, touche pour tourner.',
+      'Quatre cases de la même couleur alignées, et ça disparaît.'
+    ],
+    i: 2
+  },
+  't-net': {
+    m: '1 à 5 min par grille',
+    x: 'Un casse-tête calme : tu tournes des bouts de fil jusqu’à ce que toutes les lampes s’allument.',
+    j: ['Touche une case pour la tourner.', 'Il n’y a ni chrono, ni limite de coups.'],
+    i: 1
+  },
+  't-2k': {
+    m: '5 min',
+    x: 'Deux câbles identiques qui se touchent en font un plus gros. Jusqu’où iras-tu ?',
+    j: ['Glisse le doigt pour pousser tous les câbles d’un côté.', 'Garde toujours un peu de place.'],
+    w: ['retenir la suite des sections : 1,5, 2,5, 4, 6, 10…'],
+    i: 1
+  },
+  't-zen': {
+    m: 'une minute',
+    x: 'De petites histoires vraies sur l’électricité, à lire une par une.',
+    j: ['Lis, puis passe à la suivante. C’est tout.'],
+    w: ['culture générale du métier'],
+    i: 1
+  },
+  // ---------- examen ----------
+  'x-full': {
+    m: 'plusieurs heures, en plusieurs fois',
+    x: 'Un CAP blanc entier : les trois épreuves professionnelles tirées au sort, avec les vrais coefficients.',
+    j: [
+      'Passe une épreuve, reviens plus tard pour la suivante.',
+      'À la fin, ta moyenne et ce qu’il faut retravailler.'
+    ],
+    w: ['te mettre dans les conditions de l’examen'],
+    i: 0
+  },
+  'x-ep1': {
+    m: 'environ 1 h',
+    x: 'L’épreuve la plus importante : préparer et réaliser une installation, à partir d’un dossier de chantier.',
+    j: [
+      'Tire un sujet au sort, ou choisis-le.',
+      'Étudie le dossier, choisis le matériel, câble, contrôle.',
+      'Ta copie est notée sur 20 avec un corrigé.'
+    ],
+    w: ['EP1, coefficient 7', 'lire un dossier', 'installer et contrôler'],
+    i: 2
+  },
+  'x-ep2': {
+    m: 'environ 40 min',
+    x: 'L’installation est finie : à toi de la contrôler, de la régler et de la mettre en service.',
+    j: ['Fais les mesures.', 'Règle les appareils d’après leur notice.', 'Explique au client.'],
+    w: ['EP2, coefficient 4', 'essais et réglages'],
+    i: 2
+  },
+  'x-ep3': {
+    m: 'environ 40 min',
+    x: 'Un appareil est en panne : tu trouves lequel, tu consignes, tu le remplaces et tu remplis la fiche.',
+    j: ['Diagnostique.', 'Consigne et remplace la pièce.', 'Remplis le carnet de maintenance.'],
+    w: ['EP3, coefficient 2', 'dépanner et rendre compte'],
+    i: 2
+  },
+  't-jury': {
+    m: '10 min',
+    x: 'Les questions que l’examinateur peut poser pendant les épreuves, avec un modèle de réponse.',
+    j: [
+      'Réponds à voix haute, comme devant le jury.',
+      'Compare avec la réponse modèle et les points attendus.'
+    ],
+    w: ['expliquer ce qu’on fait', 'parler avec les bons mots'],
+    i: 2
+  },
+  'x-pro': {
+    m: '30 min',
+    x: 'Vingt questions sur tout le programme professionnel, avec un chrono et une note.',
+    j: ['Réponds dans l’ordre.', 'À la fin : ta note sur 20 et le détail par chapitre.'],
+    w: ['tout le programme pro'],
+    i: 2
+  },
+  'x-w-pse': {
+    m: '25 min',
+    x: 'Un écrit blanc de prévention, santé et environnement.',
+    j: ['Vingt questions, un chrono, une note.'],
+    w: ['prévention', 'santé', 'droit du travail'],
+    i: 1
+  },
+  'x-w-mat': {
+    m: '40 min',
+    x: 'Un écrit blanc de mathématiques et de physique-chimie.',
+    j: ['Prépare une feuille et une calculette.', 'Quinze questions, puis la correction détaillée.'],
+    w: ['calculs', 'géométrie', 'électricité en sciences'],
+    i: 1
+  },
+  'x-w-gen': {
+    m: '25 min',
+    x: 'Des questions de français, d’histoire-géographie, d’éducation civique et d’anglais pour revoir les repères.',
+    j: ['Vingt questions rapides. La rédaction, elle, se travaille sur papier.'],
+    w: ['culture générale de l’examen'],
+    i: 1
+  },
+  'x-w-tec': {
+    m: '35 min',
+    x: 'Vingt-cinq questions de technologie : sections, protections, mesures, moteurs, commande.',
+    j: ['Réponds dans l’ordre, le chrono tourne.', 'La correction renvoie au cours.'],
+    w: ['technologie du métier'],
+    i: 1
+  },
+  // ---------- exercices d'un chapitre ----------
+  'g-mix': {
+    m: '5 à 10 min',
+    x: 'Dix exercices de toutes sortes sur ce chapitre, en commençant par ce que tu ne maîtrises pas encore.',
+    j: ['Réponds, lis l’explication, continue.'],
+    w: ['tout le chapitre'],
+    i: 0
+  },
+  'g-qcm': {
+    m: '5 min',
+    x: 'Une question, quatre réponses, une seule bonne.',
+    j: ['Touche ta réponse.', 'L’explication s’affiche, même quand tu as juste.'],
+    w: ['les connaissances du chapitre'],
+    i: 1
+  },
+  'g-vf': {
+    m: '3 min',
+    x: 'Une phrase. Elle est vraie, ou elle est fausse.',
+    j: ['Lis jusqu’au bout : le piège est souvent dans un seul mot.'],
+    w: ['repérer une idée fausse'],
+    i: 1
+  },
+  'g-trou': {
+    m: '5 min',
+    x: 'Un texte du cours où il manque des mots.',
+    j: [
+      'Touche une étiquette, elle va dans le trou.',
+      'Certaines étiquettes ne servent à rien : ce sont des pièges.'
+    ],
+    w: ['vocabulaire', 'valeurs à retenir'],
+    i: 1
+  },
+  'g-rel': {
+    m: '3 min',
+    x: 'Deux colonnes, et chaque élément de gauche va avec un élément de droite.',
+    j: ['Touche l’un, puis l’autre.'],
+    w: ['associer un appareil à son rôle'],
+    i: 1
+  },
+  'g-cw': {
+    m: '10 min',
+    x: 'Une petite grille de mots croisés sur le chapitre.',
+    j: ['Touche une case, lis la définition, écris.'],
+    w: ['vocabulaire du chapitre'],
+    i: 1
+  },
+  'g-err': {
+    m: '3 min',
+    x: 'Une phrase où un mot est faux.',
+    j: ['Trouve-le et touche-le.', 'La bonne phrase s’affiche.'],
+    w: ['lire avec attention'],
+    i: 1
+  },
+  'g-ord': {
+    m: '3 min',
+    x: 'Les étapes d’une opération, mélangées.',
+    j: ['Remets-les dans l’ordre en les faisant glisser, ou avec les flèches.'],
+    w: ['retenir une procédure'],
+    i: 1
+  },
+  'g-tri': {
+    m: '3 min',
+    x: 'Des étiquettes à ranger dans la bonne case.',
+    j: ['Touche l’étiquette, puis la case.'],
+    w: ['classer'],
+    i: 1
+  },
+  'g-multi': {
+    m: '3 min',
+    x: 'Une mesure à faire avec un multimètre dessiné : le bon calibre, les bonnes bornes, puis la lecture.',
+    j: ['Tourne le sélecteur, choisis où brancher les cordons.', 'Lis la valeur et dis ce qu’elle signifie.'],
+    w: ['régler un multimètre', 'lire une mesure'],
+    i: 1
+  },
+  'g-num': {
+    m: '10 min',
+    x: 'Des calculs sur le chapitre, avec des nombres qui changent à chaque fois.',
+    j: ['Pose-les sur un papier.', 'La correction montre les étapes.'],
+    w: ['formules et unités'],
+    i: 1
+  },
+  'g-ws': {
+    m: '5 min',
+    x: 'Une grille de lettres où se cachent des mots du chapitre.',
+    j: ['Glisse le doigt sur le mot.'],
+    w: ['un peu de vocabulaire, surtout pour souffler'],
+    i: 1
+  },
+  'g-hang': {
+    m: '3 min',
+    x: 'Un pendu d’électricien : un indice, des lettres, et sept fusibles.',
+    j: ['Chaque lettre fausse grille un fusible.'],
+    w: ['orthographe et vocabulaire'],
+    i: 1
+  },
+  'g-mem': {
+    m: '3 min',
+    x: 'Des cartes retournées. Il faut retrouver les paires.',
+    j: ['Retourne deux cartes : si elles vont ensemble, elles restent.'],
+    w: ['mémoire', 'associer un mot à son sens'],
+    i: 1
+  }
+};
+/** Un exercice de chapitre qui ouvre un atelier : même présentation que l'atelier. */
+const PRES_G = {
+  symb: 't-sym',
+  wire: 't-wire',
+  sim: 't-sim',
+  cons: 't-cons',
+  devis: 't-devis',
+  cwx: 't-cwx',
+  tabw: 't-tab',
+  flash: 'flash'
+};
 
 // ─── src/65-dictionnaire/72a_dico_moteur.js ───
 /**

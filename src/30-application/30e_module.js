@@ -82,13 +82,20 @@ function modView(id, tab = 'cours', sec = null) {
         ([k, n, s, i, big]) =>
           `<button class="game${big ? ' big' : ''} st-${stats[k].status}" data-g="${k}">${countsPct(k, stats[k]) ? '<span class="gpct" title="Compte dans la jauge du chapitre" aria-label="Compte dans la jauge du chapitre">%</span>' : ''}<span class="gi">${ic(i)}</span><span><b>${esc(n)}</b><small>${esc(s)}</small>${gameBadge(stats[k])}</span></button>`
       ).join('')}</div>`;
-      $$('[data-g]').forEach(b => (b.onclick = () => go(() => startGame(m, b.dataset.g))));
+      const joue = k => {
+        const g = GL.find(q => q[0] === k),
+          f = () => go(() => startGame(m, k));
+        // présenté une seule fois : ensuite, l'exercice s'ouvre directement
+        if (PRES_G[k]) return presente(PRES_G[k], f, () => modView(m.id, 'jeux'));
+        presente('g-' + k, f, () => modView(m.id, 'jeux'), { n: g[1], une: 1 });
+      };
+      $$('[data-g]').forEach(b => (b.onclick = () => joue(b.dataset.g)));
       const gw = $('#gwork');
       if (gw)
         gw.onclick = () =>
           playWork(m.ex, { title: m.t + ' · mes erreurs', c: m.col, back: () => modView(m.id, 'jeux') });
       const gn = $('#gnext');
-      if (gn) gn.onclick = () => go(() => startGame(m, next[0]));
+      if (gn) gn.onclick = () => joue(next[0]);
     }
     if (t === 'mots')
       tb.innerHTML = `<div class="cours">${m.gloss.map(([a, b]) => `<p><b>${esc(a)}</b> : ${esc(b)}</p>`).join('')}</div>`;

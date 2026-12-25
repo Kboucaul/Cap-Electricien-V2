@@ -79,7 +79,7 @@ function homeCours() {
     cur = (nextStep().m || {}).id;
   return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
  <div class="tools">${toolBtn('t-anim')}</div>
- <div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
+ <div class="tools">${toolBtn('t-mots')}</div><div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
  <div class="stages">${STAGES.map(([t, ids], i) => {
    const L = ids.map(id => MODS.find(m => m.id === id)),
      p = L.reduce((s, m) => s + modPct(m), 0) / L.length;
@@ -226,7 +226,7 @@ function homeAccBind(on) {
   on('#resume', () => {
     const L = S.resume;
     if (L.k === 'm') return go(() => modView(L.id));
-    if (TOOLS[L.id]) return toolOpen(L.id);
+    if (TOOLS[L.id]) return toolOpen(L.id, true);
     S.htab = 'exam';
     home();
     const b = document.getElementById(L.id);
