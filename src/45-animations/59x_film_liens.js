@@ -85,9 +85,9 @@ document.addEventListener('click', e => {
   // on met la page de côté, avec ses boutons, et on la remet en place après le film
   const y = scrollY,
     N = [...app.childNodes];
-  b.classList.add('vu');
   filmJoue(b.dataset.flv, () => {
     app.replaceChildren(...N);
+    vuCoches();
     scrollTo(0, y);
   });
 });

@@ -60,6 +60,8 @@ const onC = hex => {
 };
 const ic = (n, cls = 'ic') =>
   `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
+/** Espaces insécables devant : ; ? ! et dans les guillemets : jamais de deux-points seul en début de ligne. */
+const typo = s => s.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const esc = s =>
   String(s).replace(
     /[&<>"']/g,

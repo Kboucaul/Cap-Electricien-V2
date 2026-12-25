@@ -252,7 +252,7 @@ anim({
     M.slice(0, n).forEach(([i, v, ok], k) => {
       const last = k === n - 1;
       K.al(
-        last ? 1 : 0.4,
+        last ? 1 : n > 2 ? 0 : 0.4,
         () => (
           K.line(
             [
@@ -305,7 +305,7 @@ anim({
     const e = Math.round(p.e),
       N = ['éclairage', 'prises', 'lave-v.', 'four'],
       f = e === 0 || e === 3,
-      cl = f && K.t % 2 < 1,
+      cl = f && (e === 0 ? K.t % 2 > 0.35 && K.t % 2 < 1.4 : K.t % 2 < 1.2),
       id = f ? (K.t % 2 < 0.35 && e === 0 ? 1 : 0) : 1,
       on = i =>
         e === 0 ? 1 : e === 1 ? 0 : e === 2 ? (i < 2 ? 1 : 0) : e === 3 ? (i < 3 ? 1 : 0) : i < 3 ? 1 : 0;
@@ -341,15 +341,16 @@ anim({
     });
     K.lampe(128, 200, on(0) && id ? 1 : 0, 14);
     K.prise(188, 202, 15);
-    const lx = e === 4 ? 268 : 248;
-    K.box(lx - 22, 186, 44, 48, { f: '#eef2fb', c: e >= 3 ? aC.ko : '#aab7d6', r: 6 });
-    K.rond(lx, 214, 11, { f: '#5a6a96' });
-    if (e === 4) K.txt('débranché', 268, 250, { s: 12.5, c: aC.or });
+    const lx = 248,
+      dy = e === 4 ? 20 : 0;
+    K.box(lx - 22, 186 + dy, 44, 48, { f: '#eef2fb', c: e >= 3 ? aC.ko : '#aab7d6', r: 6 });
+    K.rond(lx, 214 + dy, 11, { f: '#5a6a96' });
+    if (e === 4) K.txt('débranché', 248, 266, { s: 12.5, c: aC.or });
     else {
       K.arc(lx - 18, 192, lx + 18, 226, '#ff7a5a', e === 0 || e === 3 ? 3 : 0.01);
     }
     K.box(286, 186, 44, 48, { f: '#39435f', c: '#aab7d6', r: 6 });
-    if (e === 4) K.x.clearRect(0, 0, 0, 0);
+
     if (cl) K.bul('clac !', 52, 164, { f: aC.ko, c: '#fff' });
     else if (!f) K.bul('il tient', 52, 164, { f: aC.ok });
   }

@@ -56,7 +56,7 @@ function aKit(x) {
     if (c === aC.T) K.line(P, '#ffe14a', w * 0.42, { d: [9, 8], cap: 'butt' });
     else K.line(P, '#ffffff38', w * 0.28);
   };
-  /** Charges qui avancent le long d'un tracé (v : vitesse, ac : va-et-vient). */
+  /** Charges qui avancent le long d'un tracé (v : vitesse, ac : va-et-vient, d : chemin déjà parcouru avant ce tronçon). */
   K.flow = (P, v = 1, o = {}) => {
     const i = K.n++,
       gap = o.gap || 24;
@@ -69,7 +69,11 @@ function aKit(x) {
       S1.push([L, d, P[k - 1], P[k]]);
       L += d;
     }
-    const off = o.ac ? Math.sin(K.t * 4) * 11 * Math.min(1, Math.abs(v)) : K.ph[i];
+    const off = o.ac
+      ? Math.sin(K.t * 4) * 11 * Math.min(1, Math.abs(v))
+      : o.d == null
+        ? K.ph[i]
+        : K.t * 46 * v - o.d;
     x.save();
     x.fillStyle = o.c || '#fff27a';
     x.shadowColor = o.c || '#ffd23d';
@@ -83,6 +87,16 @@ function aKit(x) {
       x.fill();
     }
     x.restore();
+  };
+  /**
+   * Courant qui se partage : P, le tronc, puis B, ses branches [[tracé, ses branches], …].
+   * Les charges passent d'un tronçon au suivant sans saut. v négatif : elles reviennent vers le tronc.
+   */
+  K.arbre = (P, B = [], v = 1, o = {}, d = 0) => {
+    K.flow(P, v, { ...o, d });
+    let L = d;
+    for (let k = 1; k < P.length; k++) L += Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]);
+    B.forEach(b => b && K.arbre(b[0], b[1] || [], v, o, L));
   };
   K.txt = (s, px, py, o = {}) => {
     x.save();
@@ -668,7 +682,7 @@ function animJoue(host, id, back, over) {
     const e = a.et[i];
     but = { ...(a.p || {}) };
     for (let j = 0; j <= i; j++) Object.assign(but, a.et[j].p || {});
-    $('#ax').innerHTML = esc(e.x).replace(/\*(.+?)\*/g, '<b>$1</b>');
+    $('#ax').innerHTML = typo(esc(e.x)).replace(/\*(.+?)\*/g, '<b>$1</b>');
     dur = Math.max(3.4, anTxt(e.x).length / 14.5) + (e.w || 0);
     $$('.an-p button').forEach(
       (b, j) => (
@@ -696,11 +710,19 @@ function animJoue(host, id, back, over) {
   const suite = () => {
     if (k + 1 < N) return etape(k + 1);
     fini = 2;
+    marque();
+  };
+  // vue dès que la dernière étape est à l'écran : inutile d'attendre la dernière seconde
+  let note = false;
+  const marque = () => {
+    if (note) return;
+    note = true;
     if (!over) paNote(1);
     if (!s.vu[id]) {
       s.vu[id] = 1;
       save();
       bump(true, 6);
+      vuCoches();
     }
   };
   $('#abk').onclick = () => (audioStop(), over ? back() : go(back));
@@ -754,6 +776,7 @@ function animJoue(host, id, back, over) {
       for (const z in but) p[z] = Math.abs(but[z] - p[z]) < 0.002 ? but[z] : p[z] + (but[z] - p[z]) * q;
       const b = $$('.an-p button')[k];
       if (b) b.firstChild.style.width = Math.min(100, (te / dur) * 100) + '%';
+      if (k === N - 1 && te > 2) marque();
       if (te > dur && !attend && !fini && !(a.et[k].r && k + 1 === N && te < dur + 60)) suite();
     }
     x.setTransform(r, 0, 0, r, 0, 0);
@@ -766,6 +789,15 @@ function animJoue(host, id, back, over) {
 }
 
 const animView = (id, back = home) => animJoue(app, id, back);
+/** Remet à jour les coches « vu » de la page affichée : animations et films. */
+function vuCoches(root = document) {
+  const q = (sel, S0, k) =>
+    root.querySelectorAll(sel).forEach(b => b.classList.toggle('vu', !!S0[b.dataset[k]]));
+  q('[data-anv]', anS().vu, 'anv');
+  q('[data-ali]', anS().vu, 'ali');
+  q('.an-k[data-an]', anS().vu, 'an');
+  q('[data-flv]', flS().vu, 'flv');
+}
 /** Par-dessus l'écran en cours : depuis une partie du cours, une correction, un jeu. */
 function animOver(id) {
   const d = document.createElement('div');
@@ -778,6 +810,7 @@ function animOver(id) {
     d.remove();
     document.documentElement.classList.remove('an-lock');
     removeEventListener('keydown', k);
+    vuCoches();
   };
   const k = e => e.key === 'Escape' && (audioStop(), ferme());
   addEventListener('keydown', k);

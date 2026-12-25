@@ -318,131 +318,113 @@ anim({
   ],
   d(K, p) {
     const e = p.e,
-      a = i => aClamp(e - i + 1, 0.18, 1);
-    K.box(8, 104, 44, 60, { f: '#8fd06a', c: '#fff', r: 6 });
-    K.box(14, 112, 32, 16, { f: '#dfe9c9', r: 3 });
-    K.txt('kWh', 30, 146, { s: 11, c: '#14204a' });
+      a = i => aClamp(e - i + 1, 0.18, 1),
+      Y = (i, j) => (i ? 198 : 74) - 34 + j * 34,
+      hs = (i, j) => !i && j === 1 && e > 3.5; // le lave-linge a sauté
+    // les fils d'abord, les appareils par-dessus
     K.fil(
       [
         [52, 134],
-        [72, 134]
-      ],
-      aC.L
-    );
-    K.al(a(1), () => {
-      K.mod(92, 134, 1, '45 A', { w: 40, h: 76, s: 11 });
-      K.txt('général', 92, 186, { s: 12 });
-    });
-    K.fil(
-      [
-        [112, 134],
-        [130, 134],
-        [130, 74],
-        [146, 74]
-      ],
-      aC.L
-    );
-    K.fil(
-      [
-        [130, 134],
-        [130, 198],
-        [146, 198]
+        [130, 134]
       ],
       aC.L
     );
     [74, 198].forEach((y, i) => {
-      K.al(a(2), () => {
-        K.mod(168, y, 1, '30 mA', { w: 42, h: 68, s: 10, c: aC.or });
-        K.txt(i ? 'type AC' : 'type A', 168, y + 44, { s: 11, c: aC.or });
-      });
       K.fil(
         [
-          [190, y],
+          [130, 134],
+          [130, y],
           [208, y]
         ],
         aC.L
       );
       [0, 1, 2].forEach(j => {
-        const Y = y - 34 + j * 34,
-          pan = !i && j === 1 && e > 3.5;
         K.fil(
           [
             [208, y],
-            [208, Y],
-            [222, Y]
+            [208, Y(i, j)],
+            [224, Y(i, j)]
           ],
           aC.L,
           4
         );
+        K.al(a(4), () =>
+          K.fil(
+            [
+              [258, Y(i, j)],
+              [284, Y(i, j)]
+            ],
+            hs(i, j) ? '#6b5a4a' : aC.L,
+            4
+          )
+        );
+      });
+    });
+    if (e > 0.6)
+      K.arbre(
+        [[52, 134], e > 1.6 ? [130, 134] : [92, 134]],
+        e > 1.6
+          ? [74, 198].map((y, i) => [
+              [[130, 134], [130, y], e > 2.6 ? [208, y] : [168, y]],
+              e > 2.6
+                ? [0, 1, 2].map(
+                    j =>
+                      !hs(i, j) && [
+                        [
+                          [208, y],
+                          [208, Y(i, j)],
+                          [e > 3.4 ? 286 : 240, Y(i, j)]
+                        ]
+                      ]
+                  )
+                : []
+            ])
+          : [],
+        1
+      );
+    K.box(8, 104, 44, 60, { f: '#8fd06a', c: '#fff', r: 6 });
+    K.box(14, 112, 32, 16, { f: '#dfe9c9', r: 3 });
+    K.txt('kWh', 30, 146, { s: 11, c: '#14204a' });
+    const cache = (x, y, w, h) => K.box(x - w / 2, y - h / 2, w, h, { f: '#111b3d', r: 5 });
+    cache(92, 134, 40, 76);
+    K.al(a(1), () => K.mod(92, 134, 1, '45 A', { w: 40, h: 76, s: 11 }));
+    K.al(a(1), () => K.txt('général', 92, 186, { s: 12 }));
+    [74, 198].forEach((y, i) => {
+      cache(168, y, 42, 68);
+      K.al(a(2), () => {
+        K.mod(168, y, 1, '30 mA', { w: 42, h: 68, s: 10, c: aC.or });
+        K.txt(i ? 'type AC' : 'type A', 168, y + 44, { s: 11, c: aC.or });
+      });
+      [0, 1, 2].forEach(j => {
+        const q = Y(i, j),
+          pan = hs(i, j);
+        cache(241, q, 38, 26);
         K.al(a(3), () => {
-          K.box(222, Y - 13, 38, 26, { f: pan ? '#ffb0a3' : '#eef2fb', c: '#aab7d6', r: 5 });
+          K.box(222, q - 13, 38, 26, { f: pan ? '#ffb0a3' : '#eef2fb', c: '#aab7d6', r: 5 });
           K.txt(
             [
               ['32 A', '20 A', '20 A'],
               ['16 A', '20 A', '16 A']
             ][i][j],
             241,
-            Y,
+            q,
             { s: 11.5, c: '#14204a' }
           );
         });
         K.al(a(4), () => {
-          K.fil(
-            [
-              [260, Y],
-              [284, Y]
-            ],
-            pan ? '#6b5a4a' : aC.L,
-            4
-          );
-          if (!pan && e > 3.4)
-            K.flow(
-              [
-                [260, Y],
-                [290, Y]
-              ],
-              1
-            );
           K.txt(
             [
               ['plaque', 'lave-linge', 'four'],
               ['lumières', 'prises', 'volets']
             ][i][j],
             290,
-            Y,
+            q,
             { s: 13, a: 'left', c: pan ? aC.ko : '#fff' }
           );
-          if (pan) K.non(348, Y - 14, 0.6);
+          if (pan) K.non(348, q - 14, 0.6);
         });
       });
     });
-    const z = [
-      [
-        [52, 134],
-        [112, 134]
-      ],
-      [
-        [112, 134],
-        [130, 134],
-        [130, 74],
-        [190, 74]
-      ],
-      [
-        [190, 74],
-        [208, 74],
-        [208, 40],
-        [260, 40]
-      ]
-    ];
-    z.forEach((P, i) => e > i + 0.6 && K.flow(P, 1));
-    if (e > 0.6)
-      K.flow(
-        [
-          [8, 134],
-          [72, 134]
-        ],
-        1
-      );
   }
 });
 
@@ -481,7 +463,7 @@ anim({
       off = bad && e === 2;
     [92, 218].forEach((x, i) => {
       K.mod(x, 72, off ? 0 : 1, '30 mA', { w: 78, h: 76, s: 13, c: off ? aC.ko : '#aab7d6' });
-      K.txt('rangée ' + (i + 1), x + (i ? 66 : -62), 72, { s: 12.5 });
+      K.txt('rangée ' + (i + 1), i ? 292 : 32, 126, { s: 13 });
       K.fil(
         [
           [x - 22, 4],
@@ -521,7 +503,7 @@ anim({
     K.fil(Ph, aC.L);
     K.fil(Nn, bad ? '#ff6a9a' : aC.N);
     K.lampe(152, 208, run ? 1 : 0, 21);
-    if (run) (K.flow([[70, 34], ...Ph], 1.1), K.flow([...Nn, [bad ? 240 : 114, 34]], 1.1));
+    if (run) (K.flow([[70, 4], ...Ph], 1.1), K.flow([...Nn, [bad ? 240 : 114, 4]], 1.1));
     if (bad && e >= 1)
       (K.bul('part, ne revient pas', 72, 252, { f: aC.ko, c: '#fff', s: 12 }),
         K.bul('revient sans être parti', 262, 252, { f: aC.ko, c: '#fff', s: 12 }));
@@ -998,14 +980,12 @@ anim({
         c,
         7
       );
-      K.fil(
-        [
-          [x, 114],
-          [x, 168]
-        ],
-        c,
-        7
-      );
+      const bas = [
+        [x, 114],
+        [x, 156],
+        [268 + (x - 268) * 0.55, 174]
+      ];
+      K.fil(bas, c, 7);
       K.rond(x, 74, 6, { f: '#fff' });
       K.rond(x, 114, 6, { f: '#fff' });
       K.line(
@@ -1016,14 +996,7 @@ anim({
         '#fff',
         7
       );
-      if (k)
-        K.flow(
-          [
-            [x, 28],
-            [x, 168]
-          ],
-          1.7
-        );
+      if (k) K.flow([[x, 28], ...bas], 1.7);
     });
     K.line(
       [
@@ -1291,7 +1264,7 @@ anim({
     K.box(240, 40, 48, 10, { f: '#20304f', r: 4 });
     K.rond(264, 46, 3, { f: e ? '#6fe39a' : '#ff6a5a' });
     if (e === 1 || e === 2) K.perso(264, 236, { s: 1.2, bras: 0.6 });
-    if (k === 4) (K.non(264, 140, 1.5), K.txt('bloquée !', 264, 178, { s: 16, c: '#14204a' }));
+    if (k === 4) (K.non(264, 140, 1.5), K.bul('bloquée !', 264, 252, { f: aC.ko, c: '#fff' }));
   }
 });
 
@@ -1326,7 +1299,7 @@ anim({
     K.box(16, 88, 82, 74, { f: '#5a7ac0', c: '#c9d4ee' });
     K.txt('transfo', 57, 125, { s: 14 });
     K.box(258, 88, 84, 74, { f: '#dfe4ee', c: '#aab7d6' });
-    K.txt('machine', 300, 118, { s: 14, c: '#14204a' });
+    K.txt('machine', 302, 148, { s: 14, c: '#14204a' });
     K.arc(262, 104, 276, 136, '#ff9a3a', 3);
     K.fil(
       [
@@ -1420,7 +1393,7 @@ anim({
       K.box(116, 172, 96, 32, { f: '#20304f', c: aC.or });
       K.lueur(132, 188, 22, '#ffb52e', Math.sin(K.t * 7) > 0 ? 1 : 0.2);
       K.rond(132, 188, 6, { f: '#ffb52e' });
-      K.txt('CPI : défaut !', 172, 188, { s: 11.5 });
+      K.txt('CPI : défaut !', 176, 188, { s: 10.5 });
     }
     K.txt(['TT', 'TN', 'IT'][r], 180, 30, { s: 34, c: aC.or });
     K.txt(
@@ -1489,7 +1462,7 @@ anim({
     });
     K.txt(p.t > 0.5 ? 'torsadés' : 'droits', 300, 108, { s: 16 });
     K.box(20, 184, 320, 76, { f: '#0a1230', r: 10 });
-    K.txt('signal reçu', 62, 198, { s: 11, c: '#aebbe6' });
+    K.txt('signal reçu', 54, 175, { s: 11, c: '#aebbe6' });
     K.courbe(
       30,
       228,

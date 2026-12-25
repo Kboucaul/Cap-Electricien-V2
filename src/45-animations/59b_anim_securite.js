@@ -201,6 +201,16 @@ anim({
       ],
       aC.N
     );
+    K.flow(
+      [
+        [90, 98],
+        [40, 98],
+        [40, 156],
+        [90, 156]
+      ],
+      p.dc > 0.5 ? 0.8 : p.f > 0.4 ? 0.9 : 0,
+      { ac: p.dc > 0.5 ? 0 : 1 }
+    );
     if (p.dc > 0.5) K.pile(40, 128, '=', { w: 50 });
     else K.gen(40, 128, '', 20);
     K.txt(p.dc > 0.5 ? 'continu' : '230 V', 40, 182, { s: 15 });
@@ -221,6 +231,17 @@ anim({
       ],
       aC.N
     );
+    if (k > 0.1)
+      K.flow(
+        [
+          [270, 98],
+          [320, 98],
+          [320, 156],
+          [270, 156]
+        ],
+        0.4 + 0.5 * k,
+        { ac: 1 }
+      );
     K.lampe(320, 126, k, 17);
     K.txt(p.dc > 0.5 ? '0 V' : Math.round(p.f > 0.4 ? u2 : 0) + ' V', 318, 182, { s: 17, c: aC.or });
     K.txt('8 spires', 113, 222, { s: 14 });
@@ -382,7 +403,8 @@ anim({
       }
     });
     K.al(1 - p.d, () => {
-      const on = p.t < 0.5;
+      const on = p.t < 0.5,
+        cut = !on && K.t % 3.4 > 1.5; // la terre emporte le courant, puis le différentiel coupe
       K.box(56, 116, 100, 110, { f: '#dfe4ee', c: '#aab7d6', r: 10 });
       K.rond(106, 176, 33, { f: '#5a6a96', c: '#fff', lw: 5 });
       K.box(66, 124, 80, 12, { f: '#aab7d6', r: 4 });
@@ -393,10 +415,10 @@ anim({
           [40, 150],
           [66, 150]
         ],
-        aC.L,
+        cut ? '#6b5a4a' : aC.L,
         7
       );
-      K.arc(66, 150, 60, 128, '#ffe14a', 3);
+      if (!cut) K.arc(66, 150, 60, 128, '#ffe14a', 3);
       if (on) {
         K.lueur(106, 170, 110, '#ff3a2a', 0.45);
         K.perso(236, 226, { s: 1.5, peur: 1, va: [158, 150] });
@@ -422,19 +444,24 @@ anim({
           7
         );
         K.terre(30, 250);
-        K.flow(
-          [
-            [60, 150],
-            [60, 212],
-            [30, 212],
-            [30, 250]
-          ],
-          2.4,
-          { c: '#b6ff9a' }
-        );
+        if (!cut)
+          K.flow(
+            [
+              [10, 90],
+              [40, 90],
+              [40, 150],
+              [62, 150],
+              [62, 212],
+              [30, 212],
+              [30, 250]
+            ],
+            2.4,
+            { c: '#b6ff9a' }
+          );
         K.perso(236, 226, { s: 1.5, bras: 0.7 });
-        K.mod(320, 90, 0, '30 mA', { w: 44, h: 64 });
-        K.bul('coupé !', 320, 46, { f: aC.ok });
+        K.mod(320, 90, cut ? 0 : 1, '30 mA', { w: 44, h: 64 });
+        if (cut) K.bul('coupé !', 320, 46, { f: aC.ok });
+        else K.bul('par la terre', 92, 262, { f: '#b6ff9a' });
       }
     });
     K.txt(p.d > 0.5 ? 'CONTACT DIRECT' : 'CONTACT INDIRECT', 180, 24, { s: 19, c: aC.or });
@@ -1310,7 +1337,7 @@ anim({
         { c: '#ff9a8a' }
       );
     });
-    K.bul(bad ? 'il coupe le neutre' : 'il coupe la phase', 130, bad ? 188 : 98, {
+    K.bul(bad ? 'il coupe le neutre' : 'il coupe la phase', bad ? 92 : 130, bad ? 188 : 98, {
       f: bad ? aC.ko : aC.ok,
       c: bad ? '#fff' : '#14204a'
     });
@@ -1451,7 +1478,7 @@ anim({
     K.lampe(320, 166, on ? 1 : 0, 22);
     K.txt('navettes', 165, 90, { s: 14, c: aC.R });
     K.txt('commun', 58, 132, { s: 12.5, c: aC.or });
-    K.txt('commun', 272, 132, { s: 12.5, c: aC.or });
+    K.txt('commun', 284, 128, { s: 12.5, c: aC.or });
     K.txt('L', 14, y - 18, { s: 15, c: aC.L });
     K.txt('N', 14, 220, { s: 15, c: aC.N });
     // l'escalier

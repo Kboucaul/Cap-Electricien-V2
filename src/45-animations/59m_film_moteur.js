@@ -346,10 +346,16 @@ function filmJoue(id, back) {
     $('#fx').classList.toggle('cli', !!e.qui);
     $('#fx').innerHTML =
       (e.k === 'cli' ? `<small>${e.qui ? esc(F.cl) : 'L’électricien'}</small>` : '') +
-      filmNb(e.x).replace(/\*(.+?)\*/g, '<b>$1</b>');
+      typo(filmNb(e.x)).replace(/\*(.+?)\*/g, '<b>$1</b>');
     $('#fc').textContent = CH[e.ch];
     $('#fc').classList.toggle('imp', e.ch === 6);
     $('#fn').textContent = `${i + 1} / ${N}`;
+    // vu dès le dernier plan
+    if (i === N - 1 && !s.vu[id]) {
+      s.vu[id] = 1;
+      save();
+      bump(true, 10);
+    }
     dur = Math.max(3.6, filmTx(e).length / 14.5, e.me ? filmT0(e) + 2.6 : 0) + (e.w || 0);
     $$('#fp button').forEach((b, j) => {
       b.classList.toggle('ok', j < i);
