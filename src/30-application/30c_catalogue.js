@@ -585,6 +585,15 @@ const TOOLS = {
       );
     }
   },
+  't-zen': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'coffee',
+    n: 'Anecdotes',
+    d: () => `${ANEC.length} petites histoires d’électricité`,
+    k: 'histoire culture lire',
+    run: () => go(zen)
+  },
   't-et': {
     t: 'relax',
     g: 'Vraie détente',
@@ -679,21 +688,13 @@ const TOOLS = {
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
-  't-zen': {
-    t: 'relax',
-    g: 'Vraie détente',
-    i: 'coffee',
-    n: 'Anecdotes',
-    d: () => `${ANEC.length} petites histoires d’électricité`,
-    k: 'histoire culture lire',
-    run: () => go(zen)
-  },
   't-yt': {
     t: 'relax',
     g: 'Vraie détente',
-    i: 'play',
+    i: 'cine',
     n: 'Vidéos',
     d: 'Les Disjonctés et tes chaînes YouTube',
+    c: 'cine-t',
     k: 'youtube lecteur',
     run: () => go(lecteur)
   }

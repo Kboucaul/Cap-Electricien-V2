@@ -11,6 +11,7 @@ const IC = {
   meter: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15a5 5 0 0 1 10 0M12 15l3-4"/>',
   pylon: '<path d="M12 2L6 22M12 2l6 20M5 8h14M7 14h10M8 8l8 6M16 8l-8 6"/>',
   shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+  cine: '<path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11 2.2 7.4 19.8 3.6l.8 3.6zM7.4 6.3l2.5 3.2M13 5.1l2.5 3.2M10.2 13.6v4.8l4-2.4z"/>',
   cable: '<path d="M4 3v6a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v4M2 3h4M18 21h4"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
   house: '<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',

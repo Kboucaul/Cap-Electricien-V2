@@ -81,7 +81,7 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 
 Quatre onglets (`TABS`) : Accueil, Cours et examens, Pratique, Détente.
 « Cours et examens » a trois parties (`SEGS`, `S.hseg`) : Cours, Réviser (`t: 'rev'`), Examens.
-Détente est rangée ainsi : « Ma boîte » en haut, « Jouer en apprenant » (mots croisés, bulles…), « Vraie détente ».
+Détente est rangée ainsi : « Ma boîte » en haut, « Jouer en apprenant » (mots croisés, bulles, anecdotes…), « Vraie détente ».
 `S.htab = 'exam'`, `'rev'` ou `'lire'` ouvre directement la bonne partie (`HT_VERS`).
 
 `30c_catalogue.js` est la **seule** liste des outils (`TOOLS`) : chaque outil a une place (`t` : onglet, `g` : groupe).

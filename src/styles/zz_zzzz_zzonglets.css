@@ -44,3 +44,33 @@
     max-width: 640px;
   }
 }
+
+/* La carte « Vidéos » : le vert du projecteur, comme une carte de jeu */
+.tool.cine-t,
+.hm .tool.cine-t {
+  background: linear-gradient(100deg, #06331f, #0f7a43 80%, #3fbf6f 160%);
+  color: #fff;
+}
+.tool.cine-t small,
+.hm .tool.cine-t small {
+  color: #d3f5df;
+}
+.tool.cine-t > svg.ic {
+  color: #ffe14a;
+}
+.hm .tool.cine-t {
+  margin: 8px;
+  min-height: 88px;
+  border: 0 !important;
+  border-radius: 18px;
+}
+.hm .tool.cine-t::before {
+  display: none;
+}
+.hm .tool.cine-t::after {
+  border-color: #fff;
+}
+.hm .tool.cine-t > svg.ic {
+  background: #ffffff26;
+  color: #ffe14a;
+}

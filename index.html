@@ -29184,6 +29184,36 @@ body.pa-on .an-f {
   }
 }
 
+/* La carte « Vidéos » : le vert du projecteur, comme une carte de jeu */
+.tool.cine-t,
+.hm .tool.cine-t {
+  background: linear-gradient(100deg, #06331f, #0f7a43 80%, #3fbf6f 160%);
+  color: #fff;
+}
+.tool.cine-t small,
+.hm .tool.cine-t small {
+  color: #d3f5df;
+}
+.tool.cine-t > svg.ic {
+  color: #ffe14a;
+}
+.hm .tool.cine-t {
+  margin: 8px;
+  min-height: 88px;
+  border: 0 !important;
+  border-radius: 18px;
+}
+.hm .tool.cine-t::before {
+  display: none;
+}
+.hm .tool.cine-t::after {
+  border-color: #fff;
+}
+.hm .tool.cine-t > svg.ic {
+  background: #ffffff26;
+  color: #ffe14a;
+}
+
 /* Présentation d'un atelier, d'un exercice ou d'un jeu */
 .pre {
   padding-bottom: calc(110px + env(safe-area-inset-bottom));
@@ -50236,6 +50266,7 @@ const IC = {
   meter: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15a5 5 0 0 1 10 0M12 15l3-4"/>',
   pylon: '<path d="M12 2L6 22M12 2l6 20M5 8h14M7 14h10M8 8l8 6M16 8l-8 6"/>',
   shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+  cine: '<path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11 2.2 7.4 19.8 3.6l.8 3.6zM7.4 6.3l2.5 3.2M13 5.1l2.5 3.2M10.2 13.6v4.8l4-2.4z"/>',
   cable: '<path d="M4 3v6a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v4M2 3h4M18 21h4"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
   house: '<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',
@@ -51125,6 +51156,15 @@ const TOOLS = {
       );
     }
   },
+  't-zen': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'coffee',
+    n: 'Anecdotes',
+    d: () => `${ANEC.length} petites histoires d’électricité`,
+    k: 'histoire culture lire',
+    run: () => go(zen)
+  },
   't-et': {
     t: 'relax',
     g: 'Vraie détente',
@@ -51219,21 +51259,13 @@ const TOOLS = {
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
-  't-zen': {
-    t: 'relax',
-    g: 'Vraie détente',
-    i: 'coffee',
-    n: 'Anecdotes',
-    d: () => `${ANEC.length} petites histoires d’électricité`,
-    k: 'histoire culture lire',
-    run: () => go(zen)
-  },
   't-yt': {
     t: 'relax',
     g: 'Vraie détente',
-    i: 'play',
+    i: 'cine',
     n: 'Vidéos',
     d: 'Les Disjonctés et tes chaînes YouTube',
+    c: 'cine-t',
     k: 'youtube lecteur',
     run: () => go(lecteur)
   }
