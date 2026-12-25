@@ -498,6 +498,24 @@ const PA_K = {
     s: () => 'trois clients, aucune aide : deux sur trois et c’est gagné',
     go: (r, b) => paTrois(b)
   },
+  tp: {
+    n: 'Labo théorique',
+    i: 'sand',
+    m: 6,
+    t: r => TP[r].t,
+    s: () => 'ton idée, trois missions, la loi, puis trois calculs sans aide',
+    ok: r => tpS()[r] || 0,
+    go: (r, b) => tpJoue(r, b)
+  },
+  gf: {
+    n: 'Grande épreuve',
+    i: 'trophy',
+    m: 45,
+    t: r => `La grande épreuve : ${PAR[r].n.toLowerCase()}`,
+    s: () => 'questions, labo, pratique, oral : tout le parcours, sans aide',
+    ok: r => ((gfS()[r] || {}).ok ? 1 : 0),
+    go: (r, b) => gfEpreuve(r, b)
+  },
   ex: {
     n: 'Passage de niveau',
     i: 'trophy',

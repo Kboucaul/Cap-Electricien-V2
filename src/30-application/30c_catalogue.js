@@ -152,6 +152,30 @@ const TOOLS = {
     k: 'disjoncteur différentiel répartition',
     run: () => go(tabHome)
   },
+  't-tp': {
+    t: 'prat',
+    g: 'Mesurer',
+    i: 'sand',
+    n: 'Labo théorique',
+    d: () => {
+      const n = Object.values(S.tp || {}).filter(x => x >= 0.6).length;
+      return `${Object.keys(TP).length} lois à découvrir en manipulant${n ? ` · ${n} trouvées` : ', puis à calculer sans aide'}`;
+    },
+    k: 'labo théorie loi ohm chute de tension courbe disjoncteur différentiel terre calcul expérience manipulation simulation physique formule',
+    run: () => go(() => tpHome(home))
+  },
+  't-vr': {
+    t: 'prat',
+    g: 'Progresser',
+    i: 'gest',
+    n: 'Carnet d’atelier',
+    d: () => {
+      const n = Object.keys(S.vr || {}).length;
+      return `les gestes à faire pour de vrai, avec ton tuteur${n ? ` · ${n} faits` : ''}`;
+    },
+    k: 'carnet atelier pratique réel vrai main geste tuteur formateur vérifié planche platine cfa',
+    run: () => go(() => vrHome(home))
+  },
   't-rf': {
     t: 'prat',
     g: 'Câbler',

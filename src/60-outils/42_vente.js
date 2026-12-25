@@ -184,6 +184,7 @@ if (VENTE) {
   gate('joHome', 'les journées de terrain');
   gate('paSeance', 'les parcours guidés');
   gate('paTest', 'les parcours guidés');
+  gate('gfEpreuve', 'la grande épreuve');
   gate('paRang', 'les parcours guidés');
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");

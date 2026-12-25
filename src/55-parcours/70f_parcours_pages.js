@@ -99,8 +99,10 @@ function parcoursHome(back = home) {
   app.innerHTML = `<div class="wrap pa-h"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Mes parcours</h1><p>Douze compétences, cinq niveaux chacune, de zéro à expert. Choisis ce que tu veux développer : la séance s’occupe du reste.</p></header>
  ${s.se ? `<button class="btn y rn-go" id="rep">${ic('play')} Reprendre : ${esc(PAR[s.se.p].n)}</button>` : ''}
  <div class="pa-gg">${PA_IDS.map(p => `<button data-par="${p}" class="pa-tt" style="--c:${PAR[p].c}"><span>${paIm(p)}</span><b>${PAR[p].n}</b><small>${esc(PAR[p].d)}</small><em>${paBarres(p)}${paEtat(p)}</em></button>`).join('')}</div>
- <p class="pa-tot"><b>${fait}</b> étapes franchies sur ${tot}</p></div>`;
+ <p class="pa-tot"><b>${fait}</b> étapes franchies sur ${tot}</p><div class="acts"><button class="btn" id="hvr">${ic('gest')} Mon carnet d’atelier</button><button class="btn" id="htp">${ic('sand')} Labo théorique</button></div></div>`;
   $('#bk').onclick = () => go(back);
+  $('#hvr').onclick = () => go(() => vrHome(() => parcoursHome(back)));
+  $('#htp').onclick = () => go(() => tpHome(() => parcoursHome(back)));
   if ($('#rep')) $('#rep').onclick = () => go(paRang);
   paBind(app);
 }
@@ -110,6 +112,32 @@ const paBarres = p =>
 
 // ---------- un parcours ----------
 const PA_OND = [0, 26, 40, 26, 0, -14, 0]; // le câble ondule
+/** Les labos d'un niveau, en une ligne. */
+const PA_LAB = new Set([
+  'mm',
+  'bx',
+  'bd',
+  'cb',
+  'l3',
+  'ap',
+  'cs',
+  'ta',
+  'nx',
+  'rf',
+  'rn',
+  'xe',
+  'rj',
+  'dv',
+  'so',
+  'ge'
+]);
+const paLabos = (p, i) => {
+  const E = PAR[p].niv[i].e,
+    t = E.find(c => c.startsWith('tp:')),
+    L = E.filter(c => PA_LAB.has(paCode(c)[0])),
+    n = L.filter(paFait).length;
+  return `<p class="pa-lb"><span class="${paFait(t) ? 'ok' : ''}">${ic(paFait(t) ? 'check' : 'sand')} Labo théorique</span><span class="${n === L.length ? 'ok' : ''}">${ic('gest')} Labos pratiques ${n}/${L.length}</span></p>`;
+};
 function parcoursPage(p, back = null) {
   paFerme();
   const P = PAR[p],
@@ -149,7 +177,7 @@ function parcoursPage(p, back = null) {
           x1 = PA_OND[(k + 1) % PA_OND.length],
           lib = paLibre(p, i, k);
         deja = deja && acq;
-        return `<li class="${acq ? 'ok' : ''}${rate ? ' ko' : ''}${ici ? ' ici' : ''}${g === 'ex' ? ' ex' : ''}" style="--x:${x0}px">${k < N.e.length - 1 ? `<svg class="w" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${50 + x0} 0C${50 + x0} 50 ${50 + x1} 50 ${50 + x1} 100" class="g"/><path d="M${50 + x0} 0C${50 + x0} 50 ${50 + x1} 50 ${50 + x1} 100" class="f"/></svg>` : ''}<button data-c="${esc(c)}" data-n="${i}" data-k="${k}"><span class="n">${lib ? ic(K.i) : ic('lock')}${acq && !rate ? '<u>✓</u>' : rate ? '<u>!</u>' : ''}</span><span class="t"><small>${g === 'ex' ? 'passage de niveau' : `${K.n.toLowerCase()}, ${K.m} min`}</small><b>${esc(K.t(r))}</b>${sc && !K.p && g !== 'ex' ? starsH(paEt(sc)) : ''}</span></button></li>`;
+        return `<li class="${acq ? 'ok' : ''}${rate ? ' ko' : ''}${ici ? ' ici' : ''}${g === 'ex' || g === 'gf' ? ' ex' : ''}" style="--x:${x0}px">${k < N.e.length - 1 ? `<svg class="w" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${50 + x0} 0C${50 + x0} 50 ${50 + x1} 50 ${50 + x1} 100" class="g"/><path d="M${50 + x0} 0C${50 + x0} 50 ${50 + x1} 50 ${50 + x1} 100" class="f"/></svg>` : ''}<button data-c="${esc(c)}" data-n="${i}" data-k="${k}"><span class="n">${lib ? ic(K.i) : ic('lock')}${acq && !rate ? '<u>✓</u>' : rate ? '<u>!</u>' : ''}</span><span class="t"><small>${g === 'ex' ? 'passage de niveau' : `${K.n.toLowerCase()}, ${K.m} min`}</small><b>${esc(K.t(r))}</b>${sc && !K.p && g !== 'ex' && g !== 'gf' ? starsH(paEt(sc)) : ''}</span></button></li>`;
       })
       .join('')}</ol>`;
   };
@@ -159,7 +187,7 @@ function parcoursPage(p, back = null) {
  <div class="pa-nv">${P.niv
    .map(
      (N, i) =>
-       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${chemin(N, i)}</details>`
+       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${paLabos(p, i)}${chemin(N, i)}${vrCarte(p, i)}</details>`
    )
    .join('')}</div></div>`;
   scrollTo(0, 0);
@@ -193,6 +221,7 @@ function parcoursPage(p, back = null) {
         scrollTo(0, y);
       })
   );
+  vrBind();
   $$('.pa-ch [data-c]').forEach(
     b =>
       (b.onclick = () =>
@@ -209,7 +238,7 @@ function paFiche(p, c, back) {
     sc = paScore(c),
     d = document.createElement('div');
   d.className = 'pa-fi';
-  d.innerHTML = `<div role="dialog" aria-modal="true" style="--c:${PAR[p].c}"><span class="pa-g">${ic(K.i)} ${K.n}<i>${K.m} min</i></span><h2>${esc(K.t(r))}</h2><p>${esc(K.s ? K.s(r) : '')}</p>${sc && !K.p && g !== 'ex' ? `<p class="pa-av">Ta meilleure note : ${starsH(paEt(sc))}${q && q.l < sc ? ` La dernière : ${starsH(paEt(q.l))}` : ''}</p>` : ''}<button class="btn y rn-go" id="fgo">${ic('play')} ${paFait(c) ? 'Refaire' : 'Commencer'}</button><button class="btn" id="fno">Fermer</button></div>`;
+  d.innerHTML = `<div role="dialog" aria-modal="true" style="--c:${PAR[p].c}"><span class="pa-g">${ic(K.i)} ${K.n}<i>${K.m} min</i></span><h2>${esc(K.t(r))}</h2><p>${esc(K.s ? K.s(r) : '')}</p>${sc && !K.p && g !== 'ex' && g !== 'gf' ? `<p class="pa-av">Ta meilleure note : ${starsH(paEt(sc))}${q && q.l < sc ? ` La dernière : ${starsH(paEt(q.l))}` : ''}</p>` : ''}<button class="btn y rn-go" id="fgo">${ic('play')} ${paFait(c) ? 'Refaire' : 'Commencer'}</button><button class="btn" id="fno">Fermer</button></div>`;
   document.body.append(d);
   const ferme = () => d.remove();
   d.onclick = e => e.target === d && ferme();
@@ -253,6 +282,10 @@ function paVerif() {
           E.push(`${p}/${i} ${c} : ${e.message}`);
         }
       }
+  for (const p of PA_IDS)
+    if (!VR[p] || VR[p].length !== 5 || VR[p].some(L => L.length !== 3))
+      E.push(`${p} : carnet d'atelier incomplet`);
+  E.push(...tpVerif());
   // toutes les images se dessinent, sans valeur manquante
   bacDefsOn();
   const A = [

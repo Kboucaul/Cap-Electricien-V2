@@ -92,6 +92,11 @@ Douze parcours de cinq niveaux (`PAR` dans `70d_parcours_liste.js`). Une étape 
 `sq:` série de questions, `ex:` épreuve de niveau… Tous les genres sont dans `PA_K` (`70a_parcours_activites.js`).
 
 - **Ajouter une étape** : mettre son code dans le niveau voulu de `PAR`. Dans la console, `paVerif()` liste les codes ou images introuvables (il doit rendre une liste vide).
+- **Labo théorique** : `tp('dep3', {…})` dans `70ha` à `70hd`, une manip par niveau (format expliqué en tête de `70h_labo_theorique.js`).
+  `tpVerif()` parcourt tous les réglages et signale une mission sans solution, gagnée d'avance, ou un dessin cassé.
+- **Carnet d'atelier** : `VR` (`70i`), trois gestes réels par niveau, toujours hors tension ou avec le formateur.
+- **Grande épreuve** : `gf:` (`70j`), quatre parties par parcours ; `GF` donne la partie pratique et le thème de l'oral.
+- **Labo multimètre** : les nouvelles missions vont à la fin de `39ma_multimetre_plus.js` (les scores sont rangés par numéro).
 - **Ajouter un genre** : une entrée dans `PA_K`, et l'atelier appelle `paNote(0 à 1)` à la fin. La barre « Continuer » apparaît alors.
 - **La séance** (`70e`) enchaîne mes erreurs → consolider → découvrir, selon la durée choisie ; elle est gardée dans `S.par.se`.
 - Les erreurs d'un atelier se rangent avec `prFaute` et se relisent à la fin avec `paFautes()`.

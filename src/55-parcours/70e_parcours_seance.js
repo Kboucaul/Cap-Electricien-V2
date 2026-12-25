@@ -17,7 +17,8 @@ const paTout = p => {
   return PAR[p].niv.flatMap((N, i) => N.e.filter(c => !vu.has(c) && vu.add(c)).map(c => [c, i]));
 };
 /** Une étape est acquise si elle est faite, ou si son niveau est validé par l'épreuve. */
-const paAcq = (p, c, i) => paNvOk(p) > i || (!c.startsWith('ex:') && paFait(c));
+const paEx = c => c.startsWith('ex:') || c.startsWith('gf:');
+const paAcq = (p, c, i) => (c.startsWith('gf:') ? paFait(c) : paNvOk(p) > i || (!paEx(c) && paFait(c)));
 /** Niveau en cours, de 0 à 4 ; 5 quand tout est validé. */
 function paNiv(p) {
   const nv = paNvOk(p);
@@ -55,7 +56,7 @@ function paRev(p) {
       .sort((a, b) => S.items[a.id].t - S.items[b.id].t),
     e: paTout(p)
       .map(z => z[0])
-      .filter(c => !c.startsWith('ex:') && paDue(c))
+      .filter(c => !paEx(c) && paDue(c))
       .sort((a, b) => paS().e[a].d - paS().e[b].d)
   };
 }
@@ -77,7 +78,7 @@ function paCompose(p, min) {
   // toujours du nouveau : au moins une étape, puis tant qu'il reste du temps.
   // Une séance courte ne s'ouvre pas sur un chantier de vingt minutes : on prend d'abord ce qui tient dedans.
   const N = paSuite(p).map(z => z[0]),
-    ds = N.slice(0, 5).find(c => paMin(c) <= Math.max(5, min - t + 3) && !c.startsWith('ex:')) || N[0];
+    ds = N.slice(0, 5).find(c => paMin(c) <= Math.max(5, min - t + 3) && !paEx(c)) || N[0];
   if (ds) pose(2, { c: ds }, paMin(ds));
   for (const c of N) {
     if (c === ds) continue;
@@ -88,7 +89,7 @@ function paCompose(p, min) {
   if (!L.length) {
     const q = shuf(paPool(p).filter(z => z.nv >= 3)).slice(0, 10);
     pose(1, { ids: q.map(z => z.e.id) }, 6);
-    const c = pick(paTout(p).filter(([z]) => !PA_K[paCode(z)[0]].p && !z.startsWith('ex:')))[0];
+    const c = pick(paTout(p).filter(([z]) => !PA_K[paCode(z)[0]].p && !paEx(z)))[0];
     pose(1, { c }, paMin(c));
   }
   return { L, t: Math.round(t) };
