@@ -164,6 +164,15 @@ const TOOLS = {
     k: 'labo théorie loi ohm chute de tension courbe disjoncteur différentiel terre calcul expérience manipulation simulation physique formule',
     run: () => go(() => tpHome(home))
   },
+  't-tuto': {
+    t: 'prat',
+    g: 'Progresser',
+    i: 'bulb',
+    n: 'Mode d’emploi',
+    d: 'la visite guidée, et comment tirer le meilleur de l’appli',
+    k: 'tuto tutoriel aide visite guidée mode emploi comment ça marche installer écran accueil sauvegarde',
+    run: () => go(() => emploiHome(home))
+  },
   't-vr': {
     t: 'prat',
     g: 'Progresser',
