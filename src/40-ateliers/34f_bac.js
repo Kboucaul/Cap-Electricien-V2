@@ -490,7 +490,7 @@ function bacOpen(B0, back, intro, opt = {}) {
       'viewBox',
       `${view.x} ${view.y} ${Math.max(1, r.width) / view.z} ${Math.max(1, r.height) / view.z}`
     );
-    if (nuit) drawNuit();
+    drawNuit(); // appelé aussi quand la pièce est claire : c'est lui qui retire le voile
   };
   const toWorld = (cx, cy) => {
     const r = rect();
