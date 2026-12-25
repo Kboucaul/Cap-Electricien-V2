@@ -45,6 +45,7 @@ const PRO_TOOLS = {
   't-rf': 'la refonte de tableaux',
   't-rn': "l'atelier rénovation",
   't-jo': 'les journées de terrain',
+  't-ce': 'les cas d’école',
   't-norme': "l'atelier NF C 15-100 en 3D",
   't-cons': "l'atelier consignation",
   't-devis': "l'atelier devis"

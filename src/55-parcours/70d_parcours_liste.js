@@ -1,7 +1,7 @@
 /**
  * Parcours métier : la liste
  *
- * PAR[id] = { n nom, d en une phrase, c couleur, art dessin, niv: [cinq niveaux { t titre, s ce que tu sauras faire, e: [codes d'étape] }] }.
+ * PAR[id] = { n nom, d en une phrase, c couleur, art dessin, niv: [cinq niveaux { t titre, s ce que tu sauras faire, e: 'codes d'étape' }] }. Trois autres niveaux s'ajoutent dans 70l.
  * Un code est « genre:référence » (voir PA_K). Le passage de niveau s'ajoute tout seul à la fin de chaque niveau.
  */
 const PA_NV = ['Débutant', 'Apprenti', 'Professionnel', 'Compagnon', 'Expert'];
@@ -392,6 +392,3 @@ const PAR = {
   }
 };
 const PA_IDS = Object.keys(PAR);
-// les étapes en liste, avec le passage de niveau à la fin
-for (const p of PA_IDS)
-  PAR[p].niv.forEach((N, i) => (N.e = [...N.e.split(' '), `ex:${p}/${i}`, ...(i === 4 ? [`gf:${p}`] : [])]));

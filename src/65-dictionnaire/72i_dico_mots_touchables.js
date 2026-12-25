@@ -48,7 +48,7 @@ function dicoMot(t) {
 }
 const DICO_OU = 'p,li,td,dd,.an-x,.fb,.key,.warn,.chant,.dc-w,blockquote,figcaption',
   DICO_PAS =
-    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
+    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,.pa-ms,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
 function dicoSouligne(racine) {
   if (S.dico && S.dico.non) return;
   const { re } = dicoMotif(),

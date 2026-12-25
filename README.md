@@ -29,6 +29,7 @@ src/
                          diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34h)
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
+  65-dictionnaire/       dictionnaire : fiches (72b à 72h), moteur (72a), mots soulignés dans les textes (72i)
   55-parcours/           parcours par compétence (0 → expert), séance guidée, épreuves de niveau, journées de terrain
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
   70-expert/             niveau Expert (questions, études de cas, calculs), gestes du métier, atelier RJ45,
@@ -86,7 +87,7 @@ Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `ST
 
 ### Parcours par compétence
 
-Douze parcours de cinq niveaux (`PAR` dans `70d_parcours_liste.js`). Une étape est un code « genre:référence » :
+Douze parcours de huit niveaux : cinq dans `PAR` (`70d_parcours_liste.js`), trois de plus et les étapes ajoutées dans `PAR_PLUS` (`70l_parcours_niveaux_plus.js`). Une étape est un code « genre:référence » :
 `an:` animation, `fi:` film, `lc:` leçon, `ec:` école du dépannage, `mm:` multimètre, `so:` panne à diagnostiquer,
 `ch:` chantier complet, `po:` un poste de chantier, `rf:` refonte de tableau, `rn:` rénovation, `jo:` journée de terrain,
 `sq:` série de questions, `ex:` épreuve de niveau… Tous les genres sont dans `PA_K` (`70a_parcours_activites.js`).
@@ -95,6 +96,8 @@ Douze parcours de cinq niveaux (`PAR` dans `70d_parcours_liste.js`). Une étape 
 - **Labo théorique** : `tp('dep3', {…})` dans `70ha` à `70hd`, une manip par niveau (format expliqué en tête de `70h_labo_theorique.js`).
   `tpVerif()` parcourt tous les réglages et signale une mission sans solution, gagnée d'avance, ou un dessin cassé.
 - **Carnet d'atelier** : `VR` (`70i`), trois gestes réels par niveau, toujours hors tension ou avec le formateur.
+- **Cas d'école** : `ce:` (`70k_cas_ecole.js`, textes dans `70ka` à `70kd`) : une situation, des relevés, des questions enchaînées. Leurs questions alimentent aussi les épreuves des niveaux 6 à 8. `ceVerif()` les contrôle.
+- **Sans filet** : `sf:parcours/niveau`, dix questions parmi les plus dures.
 - **Grande épreuve** : `gf:` (`70j`), quatre parties par parcours ; `GF` donne la partie pratique et le thème de l'oral.
 - **Labo multimètre** : les nouvelles missions vont à la fin de `39ma_multimetre_plus.js` (les scores sont rangés par numéro).
 - **Ajouter un genre** : une entrée dans `PA_K`, et l'atelier appelle `paNote(0 à 1)` à la fin. La barre « Continuer » apparaît alors.
@@ -102,6 +105,13 @@ Douze parcours de cinq niveaux (`PAR` dans `70d_parcours_liste.js`). Une étape 
 - Les erreurs d'un atelier se rangent avec `prFaute` et se relisent à la fin avec `paFautes()`.
 - `38a` à `38c` : dossiers de refonte de tableau (`RF`) et atelier rénovation. `59od` : dessins des vieux appareillages.
 - Une question vue dans un parcours porte `pa: 1` : elle ne déplace pas le cours du moment.
+
+### Visite, présentations, dictionnaire
+
+- **Visite guidée et mode d'emploi** : `71a_visite.js`. La visite s'ouvre à la première ouverture (`S.tuto`).
+- **Présentation avant chaque atelier** : `PRES` (`71c`) donne la durée, la description, le déroulé, ce que ça travaille et le nombre de captures ; `presente()` (`71b`) l'affiche quand l'outil est lancé seul, jamais dans un parcours. Captures : `img/pres/<id>_<n>.webp`, refaites par `node outils/captures.js [id,id…]` (Playwright).
+- **Dictionnaire** : une fiche est un bloc de texte (format en tête de `72b_mots_grandeurs.js`). Les liens vers cours, animations, films, labos et questions se calculent tout seuls ; une ligne `:` en impose. Une forme précédée de `°` se cherche mais n'est pas soulignée dans les textes. Les mots du vocabulaire des chapitres sans fiche complète s'ajoutent en fiche courte.
+- **Lecteur des animations et des films** : cadre commun dans `58a_lecteur.js` (« Suite », « Auto », voix).
 
 ### Cours
 

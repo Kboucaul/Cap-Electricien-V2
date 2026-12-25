@@ -42,7 +42,11 @@ function paAnneau(p, t = 60, de = null) {
 const paEtat = p => {
   const q = paS().p[p],
     n = paNiv(p);
-  return !q && !paPct(p) ? 'pas commencé' : n > 4 ? 'maîtrisé' : `niveau ${PA_NV[n].toLowerCase()}`;
+  return !q && !paPct(p)
+    ? 'pas commencé'
+    : n >= PA_NV.length
+      ? 'maîtrisé'
+      : `niveau ${PA_NV[n].toLowerCase()}`;
 };
 const paTuile = p =>
   `<button data-par="${p}" class="pa-t" style="--c:${PAR[p].c}">${paIm(p)}<b>${PAR[p].n}</b><small>${paEtat(p)}</small><i><u style="width:${Math.round(paPct(p) * 100)}%"></u></i></button>`;
@@ -96,7 +100,7 @@ function parcoursHome(back = home) {
   const s = paS(),
     tot = PA_IDS.reduce((a, p) => a + paTout(p).length, 0),
     fait = PA_IDS.reduce((a, p) => a + paTout(p).filter(([c, i]) => paAcq(p, c, i)).length, 0);
-  app.innerHTML = `<div class="wrap pa-h"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Mes parcours</h1><p>Douze compétences, cinq niveaux chacune, de zéro à expert. Choisis ce que tu veux développer : la séance s’occupe du reste.</p></header>
+  app.innerHTML = `<div class="wrap pa-h"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Mes parcours</h1><p>Douze compétences, huit niveaux chacune, et des cas de plus en plus tordus. Choisis ce que tu veux développer : la séance s’occupe du reste.</p></header>
  ${s.se ? `<button class="btn y rn-go" id="rep">${ic('play')} Reprendre : ${esc(PAR[s.se.p].n)}</button>` : ''}
  <div class="pa-gg">${PA_IDS.map(p => `<button data-par="${p}" class="pa-tt" style="--c:${PAR[p].c}"><span>${paIm(p)}</span><b>${PAR[p].n}</b><small>${esc(PAR[p].d)}</small><em>${paBarres(p)}${paEtat(p)}</em></button>`).join('')}</div>
  <p class="pa-tot"><b>${fait}</b> étapes franchies sur ${tot}</p><div class="acts"><button class="btn" id="hvr">${ic('gest')} Mon carnet d’atelier</button><button class="btn" id="htp">${ic('sand')} Labo théorique</button></div></div>`;
@@ -106,7 +110,7 @@ function parcoursHome(back = home) {
   if ($('#rep')) $('#rep').onclick = () => go(paRang);
   paBind(app);
 }
-/** Cinq petits segments : un par niveau. */
+/** De petits segments : un par niveau. */
 const paBarres = p =>
   `<span class="pa-5">${PA_NV.map((_, i) => `<i><u style="width:${Math.round(paPctNiv(p, i) * 100)}%"></u></i>`).join('')}</span>`;
 
@@ -136,7 +140,10 @@ const paLabos = (p, i) => {
     t = E.find(c => c.startsWith('tp:')),
     L = E.filter(c => PA_LAB.has(paCode(c)[0])),
     n = L.filter(paFait).length;
-  return `<p class="pa-lb"><span class="${paFait(t) ? 'ok' : ''}">${ic(paFait(t) ? 'check' : 'sand')} Labo théorique</span><span class="${n === L.length ? 'ok' : ''}">${ic('gest')} Labos pratiques ${n}/${L.length}</span></p>`;
+  const C = E.filter(c => c.startsWith('ce:')),
+    k = C.filter(paFait).length,
+    b = (ok, i, x) => `<span class="${ok ? 'ok' : ''}">${ic(ok ? 'check' : i)} ${x}</span>`;
+  return `<p class="pa-lb">${t ? b(paFait(t), 'sand', 'Labo théorique') : ''}${L.length ? b(n === L.length, 'gest', `Labos pratiques ${n}/${L.length}`) : ''}${C.length ? b(k === C.length, 'exam', `Cas d’école ${k}/${C.length}`) : ''}</p>`;
 };
 function parcoursPage(p, back = null) {
   paFerme();
@@ -145,7 +152,7 @@ function parcoursPage(p, back = null) {
     q = s.p[p],
     nv = paNiv(p),
     E = paErr(p),
-    ouvert = Math.min(nv, 4),
+    ouvert = Math.min(nv, PA_NV.length - 1),
     neuf = !q || (!q.vu && !paPct(p)),
     nx = (paSuite(p)[0] || [])[0],
     se = s.se && s.se.p === p ? s.se : null;
@@ -187,7 +194,7 @@ function parcoursPage(p, back = null) {
  <div class="pa-nv">${P.niv
    .map(
      (N, i) =>
-       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${paLabos(p, i)}${chemin(N, i)}${vrCarte(p, i)}</details>`
+       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${paLabos(p, i)}${chemin(N, i)}${i < 5 ? vrCarte(p, i) : ''}</details>`
    )
    .join('')}</div></div>`;
   scrollTo(0, 0);
@@ -285,7 +292,10 @@ function paVerif() {
   for (const p of PA_IDS)
     if (!VR[p] || VR[p].length !== 5 || VR[p].some(L => L.length !== 3))
       E.push(`${p} : carnet d'atelier incomplet`);
-  E.push(...tpVerif());
+  E.push(...tpVerif(), ...ceVerif());
+  for (const p of PA_IDS)
+    for (let n = 1; n <= PA_NV.length; n++)
+      if (paQNiv(p, n, 10).length < 10) E.push(`${p} : épreuve du niveau ${n} incomplète`);
   // toutes les images se dessinent, sans valeur manquante
   bacDefsOn();
   const A = [

@@ -28621,6 +28621,168 @@ body.pa-on .an-f {
   }
 }
 
+/* Cas d'école */
+.ce-h {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 10px;
+}
+.ce-p {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.ce-p i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.ce-p i.cur {
+  background: light-dark(#14204a, #ffcf1a);
+}
+.ce-p i.ok {
+  background: #23954f;
+}
+.ce-p i.ko {
+  background: #d9442f;
+}
+.ce h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 8.4vw, 38px);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.ce-d {
+  scroll-margin-top: 78px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: light-dark(#fff6d8, #2c2a1c);
+}
+.ce-d p {
+  margin: 0 0 8px;
+  font-size: 18.5px;
+  line-height: 1.45;
+}
+.ce-d dl {
+  margin: 4px 0 0;
+}
+.ce-d dl:empty {
+  display: none;
+}
+.ce-d dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid light-dark(#e7d794, #4a4426);
+}
+.ce-d dt {
+  flex: 1 1 52%;
+  font-size: 16.5px;
+}
+.ce-d dd {
+  flex: 1 1 48%;
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  text-align: right;
+}
+.ce-n {
+  animation: ce-in 0.5s ease-out;
+}
+@keyframes ce-in {
+  from {
+    background: #ffcf1a;
+  }
+}
+#cq {
+  scroll-margin-top: 78px;
+  margin-top: 18px;
+}
+#cq .fb {
+  margin-top: 12px;
+}
+#cq > div > .btn,
+.ce-f .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+.ce-f {
+  text-align: center;
+}
+.ce-f .rstars svg {
+  width: 46px;
+  height: 46px;
+}
+.ce-m {
+  margin: 18px 0 8px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: #14204a;
+  color: #fff;
+  text-align: left;
+}
+.ce-m h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: #ffcf1a;
+}
+.ce-m p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.42;
+  font-weight: 600;
+}
+.ce-l ol {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ce-l li button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 66px;
+  margin-bottom: 8px;
+  padding: 9px 14px 9px 10px;
+  border: 0;
+  border-radius: 19px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.ce-l li i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--c);
+  color: #fff;
+  font:
+    800 20px 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.ce-l li span:not(.stars) {
+  flex: 1;
+  min-width: 0;
+}
+.ce-l li b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.22;
+}
+.ce-l li small {
+  font-size: 15px;
+  color: var(--ink2);
+}
+
 /* Le dictionnaire : mots soulignés, fiche, page */
 .mot {
   border-bottom: 2px dotted light-dark(#2457c5, #8fb0ff);
@@ -50517,6 +50679,19 @@ const TOOLS = {
     d: 'la visite guidée, et comment tirer le meilleur de l’appli',
     k: 'tuto tutoriel aide visite guidée mode emploi comment ça marche installer écran accueil sauvegarde',
     run: () => go(() => emploiHome(home))
+  },
+  't-ce': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'exam',
+    n: 'Cas d’école',
+    d: () => {
+      const L = Object.values(ceTout()).flat(),
+        n = L.filter(c => ceS()[c.id] >= 0.6).length;
+      return `${L.length} situations à démêler, de la plus simple à la plus tordue${n ? ` · ${n} résolues` : ''}`;
+    },
+    k: 'cas école étude situation problème difficile expert piège raisonnement',
+    run: () => go(() => ceHome(home))
   },
   't-vr': {
     t: 'prat',
@@ -91553,6 +91728,7 @@ const PRO_TOOLS = {
   't-rf': 'la refonte de tableaux',
   't-rn': "l'atelier rénovation",
   't-jo': 'les journées de terrain',
+  't-ce': 'les cas d’école',
   't-norme': "l'atelier NF C 15-100 en 3D",
   't-cons': "l'atelier consignation",
   't-devis': "l'atelier devis"
@@ -162177,6 +162353,34 @@ const PA_K = {
     s: () => 'trois clients, aucune aide : deux sur trois et c’est gagné',
     go: (r, b) => paTrois(b)
   },
+  ce: {
+    n: 'Cas d’école',
+    i: 'exam',
+    m: 5,
+    t: r => ceGet(r).t,
+    s: r => `une situation, ${ceGet(r).S.length} questions qui s’enchaînent`,
+    ok: r => ceS()[r] || 0,
+    go: (r, b) => ceJoue(r, b)
+  },
+  sf: {
+    n: 'Sans filet',
+    i: 'flame',
+    m: 7,
+    t: r => `Sans filet : ${PAR[r.split('/')[0]].n.toLowerCase()}`,
+    s: () => 'dix questions parmi les plus dures de la compétence',
+    go: (r, b) => {
+      const [p, n] = r.split('/'),
+        L = paPool(p);
+      paSerie(
+        shuf([
+          ...shuf(L.filter(z => z.nv >= 4 && z.nv <= 5)).slice(0, 6),
+          ...shuf(L.filter(z => z.nv > 5 && z.nv <= +n)).slice(0, 4)
+        ]).map(z => z.e),
+        `Sans filet, ${PAR[p].n.toLowerCase()}`,
+        b
+      );
+    }
+  },
   tp: {
     n: 'Labo théorique',
     i: 'sand',
@@ -163326,6 +163530,9 @@ function paPool(p) {
   // cinq niveaux de même taille, du plus simple au plus dur : il y a toujours de quoi faire une épreuve
   const L = [...M.values()].map(z => ({ ...z, d: z.nv * 10 + paDif(z.e) })).sort((a, b) => a.d - b.d);
   L.forEach((z, i) => (z.nv = 1 + Math.floor((5 * i) / L.length)));
+  // les questions des cas d'école, avec leur dossier : elles tiennent les niveaux au-dessus d'Expert
+  for (const c of ceTout()[p] || [])
+    c.S.forEach((_, i) => L.push({ e: ceItem(c, i, true), nv: c.nv, d: c.nv * 10 }));
   return (PA_PL[p] = L);
 }
 
@@ -163568,7 +163775,7 @@ function paEpreuve(r, back) {
 /**
  * Parcours métier : la liste
  *
- * PAR[id] = { n nom, d en une phrase, c couleur, art dessin, niv: [cinq niveaux { t titre, s ce que tu sauras faire, e: [codes d'étape] }] }.
+ * PAR[id] = { n nom, d en une phrase, c couleur, art dessin, niv: [cinq niveaux { t titre, s ce que tu sauras faire, e: 'codes d'étape' }] }. Trois autres niveaux s'ajoutent dans 70l.
  * Un code est « genre:référence » (voir PA_K). Le passage de niveau s'ajoute tout seul à la fin de chaque niveau.
  */
 const PA_NV = ['Débutant', 'Apprenti', 'Professionnel', 'Compagnon', 'Expert'];
@@ -163959,9 +164166,6 @@ const PAR = {
   }
 };
 const PA_IDS = Object.keys(PAR);
-// les étapes en liste, avec le passage de niveau à la fin
-for (const p of PA_IDS)
-  PAR[p].niv.forEach((N, i) => (N.e = [...N.e.split(' '), `ex:${p}/${i}`, ...(i === 4 ? [`gf:${p}`] : [])]));
 
 // ─── src/55-parcours/70e_parcours_seance.js ───
 /**
@@ -163985,11 +164189,11 @@ const paTout = p => {
 /** Une étape est acquise si elle est faite, ou si son niveau est validé par l'épreuve. */
 const paEx = c => c.startsWith('ex:') || c.startsWith('gf:');
 const paAcq = (p, c, i) => (c.startsWith('gf:') ? paFait(c) : paNvOk(p) > i || (!paEx(c) && paFait(c)));
-/** Niveau en cours, de 0 à 4 ; 5 quand tout est validé. */
+/** Niveau en cours, à partir de 0 ; PA_NV.length quand tout est validé. */
 function paNiv(p) {
   const nv = paNvOk(p);
-  for (let i = nv; i < 5; i++) if (PAR[p].niv[i].e.some(c => !paAcq(p, c, i))) return i;
-  return 5;
+  for (let i = nv; i < PA_NV.length; i++) if (PAR[p].niv[i].e.some(c => !paAcq(p, c, i))) return i;
+  return PA_NV.length;
 }
 const paPct = p => {
   const L = paTout(p);
@@ -164079,6 +164283,10 @@ const paTitre = z =>
 const paGenre = z =>
   z.c ? PA_K[paCode(z.c)[0]] : { n: 'Exercices', i: 'bolt', m: Math.ceil(z.ids.length * 0.6) };
 const paItem = id => {
+  if (id.startsWith('ce:')) {
+    const [, r, i] = id.split(':');
+    return ceItem(ceGet(r), +i, true);
+  }
   const L = [...ALL, ...XPALL, ...Object.values(PQI).flat()];
   const e = L.find(x => x.id === id);
   if (e) return e;
@@ -164286,7 +164494,11 @@ function paAnneau(p, t = 60, de = null) {
 const paEtat = p => {
   const q = paS().p[p],
     n = paNiv(p);
-  return !q && !paPct(p) ? 'pas commencé' : n > 4 ? 'maîtrisé' : `niveau ${PA_NV[n].toLowerCase()}`;
+  return !q && !paPct(p)
+    ? 'pas commencé'
+    : n >= PA_NV.length
+      ? 'maîtrisé'
+      : `niveau ${PA_NV[n].toLowerCase()}`;
 };
 const paTuile = p =>
   `<button data-par="${p}" class="pa-t" style="--c:${PAR[p].c}">${paIm(p)}<b>${PAR[p].n}</b><small>${paEtat(p)}</small><i><u style="width:${Math.round(paPct(p) * 100)}%"></u></i></button>`;
@@ -164340,7 +164552,7 @@ function parcoursHome(back = home) {
   const s = paS(),
     tot = PA_IDS.reduce((a, p) => a + paTout(p).length, 0),
     fait = PA_IDS.reduce((a, p) => a + paTout(p).filter(([c, i]) => paAcq(p, c, i)).length, 0);
-  app.innerHTML = `<div class="wrap pa-h"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Mes parcours</h1><p>Douze compétences, cinq niveaux chacune, de zéro à expert. Choisis ce que tu veux développer : la séance s’occupe du reste.</p></header>
+  app.innerHTML = `<div class="wrap pa-h"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Mes parcours</h1><p>Douze compétences, huit niveaux chacune, et des cas de plus en plus tordus. Choisis ce que tu veux développer : la séance s’occupe du reste.</p></header>
  ${s.se ? `<button class="btn y rn-go" id="rep">${ic('play')} Reprendre : ${esc(PAR[s.se.p].n)}</button>` : ''}
  <div class="pa-gg">${PA_IDS.map(p => `<button data-par="${p}" class="pa-tt" style="--c:${PAR[p].c}"><span>${paIm(p)}</span><b>${PAR[p].n}</b><small>${esc(PAR[p].d)}</small><em>${paBarres(p)}${paEtat(p)}</em></button>`).join('')}</div>
  <p class="pa-tot"><b>${fait}</b> étapes franchies sur ${tot}</p><div class="acts"><button class="btn" id="hvr">${ic('gest')} Mon carnet d’atelier</button><button class="btn" id="htp">${ic('sand')} Labo théorique</button></div></div>`;
@@ -164350,7 +164562,7 @@ function parcoursHome(back = home) {
   if ($('#rep')) $('#rep').onclick = () => go(paRang);
   paBind(app);
 }
-/** Cinq petits segments : un par niveau. */
+/** De petits segments : un par niveau. */
 const paBarres = p =>
   `<span class="pa-5">${PA_NV.map((_, i) => `<i><u style="width:${Math.round(paPctNiv(p, i) * 100)}%"></u></i>`).join('')}</span>`;
 
@@ -164380,7 +164592,10 @@ const paLabos = (p, i) => {
     t = E.find(c => c.startsWith('tp:')),
     L = E.filter(c => PA_LAB.has(paCode(c)[0])),
     n = L.filter(paFait).length;
-  return `<p class="pa-lb"><span class="${paFait(t) ? 'ok' : ''}">${ic(paFait(t) ? 'check' : 'sand')} Labo théorique</span><span class="${n === L.length ? 'ok' : ''}">${ic('gest')} Labos pratiques ${n}/${L.length}</span></p>`;
+  const C = E.filter(c => c.startsWith('ce:')),
+    k = C.filter(paFait).length,
+    b = (ok, i, x) => `<span class="${ok ? 'ok' : ''}">${ic(ok ? 'check' : i)} ${x}</span>`;
+  return `<p class="pa-lb">${t ? b(paFait(t), 'sand', 'Labo théorique') : ''}${L.length ? b(n === L.length, 'gest', `Labos pratiques ${n}/${L.length}`) : ''}${C.length ? b(k === C.length, 'exam', `Cas d’école ${k}/${C.length}`) : ''}</p>`;
 };
 function parcoursPage(p, back = null) {
   paFerme();
@@ -164389,7 +164604,7 @@ function parcoursPage(p, back = null) {
     q = s.p[p],
     nv = paNiv(p),
     E = paErr(p),
-    ouvert = Math.min(nv, 4),
+    ouvert = Math.min(nv, PA_NV.length - 1),
     neuf = !q || (!q.vu && !paPct(p)),
     nx = (paSuite(p)[0] || [])[0],
     se = s.se && s.se.p === p ? s.se : null;
@@ -164431,7 +164646,7 @@ function parcoursPage(p, back = null) {
  <div class="pa-nv">${P.niv
    .map(
      (N, i) =>
-       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${paLabos(p, i)}${chemin(N, i)}${vrCarte(p, i)}</details>`
+       `<details${i === ouvert ? ' open' : ''} class="${q && q.nv > i ? 'fait' : ''}"><summary><span class="pa-num">${q && q.nv > i ? '✓' : i + 1}</span><span><small>${PA_NV[i]}</small><b>${esc(N.t)}</b></span><em>${Math.round(paPctNiv(p, i) * 100)} %</em></summary><p class="pa-sa">${esc(N.s)}</p>${paLabos(p, i)}${chemin(N, i)}${i < 5 ? vrCarte(p, i) : ''}</details>`
    )
    .join('')}</div></div>`;
   scrollTo(0, 0);
@@ -164529,7 +164744,10 @@ function paVerif() {
   for (const p of PA_IDS)
     if (!VR[p] || VR[p].length !== 5 || VR[p].some(L => L.length !== 3))
       E.push(`${p} : carnet d'atelier incomplet`);
-  E.push(...tpVerif());
+  E.push(...tpVerif(), ...ceVerif());
+  for (const p of PA_IDS)
+    for (let n = 1; n <= PA_NV.length; n++)
+      if (paQNiv(p, n, 10).length < 10) E.push(`${p} : épreuve du niveau ${n} incomplète`);
   // toutes les images se dessinent, sans valeur manquante
   bacDefsOn();
   const A = [
@@ -172397,7 +172615,14 @@ function vrHome(back = home) {
     v = Object.values(s).filter(x => x === 2).length;
   app.innerHTML = `<div class="wrap pa-b vr-h"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mon carnet d’atelier</h1><p>L’application t’apprend à comprendre et à décider. La main, elle, s’apprend sur du vrai matériel : voici quoi faire, compétence par compétence.</p><p class="vr-s"><b>Toujours hors tension.</b> La mise sous tension, les mesures sous tension et la consignation se font avec ton formateur ou ton tuteur, selon ton habilitation.</p><p><b>${n}</b> gestes faits sur ${VR_T}, dont <b>${v}</b> vérifiés.</p><div class="pa-nv">${PA_IDS.map(
     p =>
-      `<details><summary><span class="pa-num">${vrNb(p)}</span><span><b>${esc(PAR[p].n)}</b><small>${vrNb(p)} sur 15</small></span></summary>${PAR[p].niv.map((N, i) => `<h3>${PA_NV[i]}, ${esc(N.t.charAt(0).toLowerCase() + N.t.slice(1))}</h3>${vrCarte(p, i)}`).join('')}</details>`
+      `<details><summary><span class="pa-num">${vrNb(p)}</span><span><b>${esc(PAR[p].n)}</b><small>${vrNb(p)} sur 15</small></span></summary>${PAR[
+        p
+      ].niv
+        .slice(0, 5)
+        .map(
+          (N, i) => `<h3>${PA_NV[i]}, ${esc(N.t.charAt(0).toLowerCase() + N.t.slice(1))}</h3>${vrCarte(p, i)}`
+        )
+        .join('')}</details>`
   ).join('')}</div></div>`;
   scrollTo(0, 0);
   $('#bk').onclick = () => go(back);
@@ -172416,6 +172641,7 @@ function tpHome(back = home) {
   app.innerHTML = `<div class="wrap pa-b tp-l"><button class="back" id="bk">${ic('back')} Retour</button><h1>Labo théorique</h1><p>Donne ton idée, manipule, trouve la loi, puis calcule sans aide. ${Object.keys(TP).length} manips, une par niveau de parcours${n ? ` : <b>${n}</b> réussies` : ''}.</p>${PA_IDS.map(
     p =>
       `<h3>${esc(PAR[p].n)}</h3><ol style="--c:${PAR[p].c}">${PAR[p].niv
+        .slice(0, 5)
         .map((N, i) => {
           const T = TP[p + (i + 1)];
           return `<li><button data-tp="${T.id}" data-i="${i}"><span class="p"></span><span><b>${esc(T.t)}</b><small>${PA_NV[i].toLowerCase()}</small></span>${lib(i) ? starsH(s[T.id] ? paEt(s[T.id]) : 0) : ic('lock')}</button></li>`;
@@ -172471,7 +172697,10 @@ function gfEpreuve(p, back) {
   const parties = [
     () => {
       const Q = shuf(
-        [...paPool(p).filter(z => z.nv === 5), ...shuf(paPool(p).filter(z => z.nv === 4))].slice(0, 12)
+        [
+          ...shuf(paPool(p).filter(z => z.nv > 5)).slice(0, 6),
+          ...shuf(paPool(p).filter(z => z.nv === 5))
+        ].slice(0, 12)
       ).map(z => z.e);
       play(Q, {
         title: `${PAR[p].n}, grande épreuve`,
@@ -172525,6 +172754,3850 @@ function gfEpreuve(p, back) {
     paNote(ok ? 1 : Math.min(0.45, m), true);
   };
   ecran();
+}
+
+// ─── src/55-parcours/70k_cas_ecole.js ───
+/**
+ * Cas d'école : une situation, des relevés, et des questions qui s'enchaînent
+ *
+ * ceCas(parcours, texte) : un cas = un bloc.
+ *   # niveau | titre            puis le contexte, en une ou plusieurs lignes
+ *   * relevé : valeur           s'ajoute au dossier affiché
+ *   ? question                  = bonne réponse, - fausses réponses, ! explication
+ *   ?# question | valeur | unité | tolérance     réponse chiffrée, ! explication
+ *   + ce que l'on apprend avant la question suivante
+ *   § ce qu'il faut retenir
+ * Code d'étape : « ce:dep/7 » (le septième cas du parcours dépannage). Meilleure note : S.ce[parcours/numéro].
+ */
+const CE_SRC = [];
+const ceCas = (p, t) => CE_SRC.push([p, t]);
+let CE = null;
+function ceTout() {
+  if (CE) return CE;
+  CE = {};
+  for (const [p, t] of CE_SRC)
+    for (const b of t.split(/\n(?=# )/)) {
+      const l = b.trim().split('\n');
+      if (l[0].slice(0, 2) !== '# ') continue;
+      const [nv, tit] = l[0].slice(2).split('|'),
+        L = CE[p] || (CE[p] = []),
+        c = { id: p + '/' + (L.length + 1), p, nv: +nv, t: tit.trim(), x: '', S: [], ret: '' };
+      let q = null,
+        plus = '',
+        rel = [];
+      for (const s of l.slice(1)) {
+        const r = s.slice(2).trim();
+        if (s.startsWith('?#')) {
+          const [t, v, u, tol] = r.split('|').map(z => z.trim());
+          c.S.push((q = { n: 1, t, v: +v.replace(',', '.'), u, tol: +(tol || 0.03), e: '', plus, rel }));
+          plus = '';
+          rel = [];
+        } else if (s.startsWith('? ')) {
+          c.S.push((q = { t: r, a: [], e: '', plus, rel }));
+          plus = '';
+          rel = [];
+        } else if (s.startsWith('= ')) q.a.unshift(r);
+        else if (s.startsWith('- ')) q.a.push(r);
+        else if (s.startsWith('! ')) q.e = r;
+        else if (s.startsWith('+ ')) plus = r;
+        else if (s.startsWith('* ')) rel.push(r);
+        else if (s.startsWith('§ ')) c.ret = r;
+        else if (!c.S.length) c.x += (c.x ? '\n' : '') + s.trim();
+      }
+      L.push(c);
+    }
+  return CE;
+}
+const ceGet = r => {
+  const [p, n] = r.split('/');
+  return (ceTout()[p] || [])[n - 1];
+};
+const ceS = () => S.ce || (S.ce = {});
+/** Une étape d'un cas, en exercice du lecteur. dos : le dossier est rappelé (épreuves, révisions). */
+function ceItem(c, i, dos) {
+  const q = c.S[i],
+    o = { id: `ce:${c.id}:${i}`, m: null, niv: c.nv };
+  if (dos)
+    o.dos = [
+      c.x,
+      ...c.S.slice(0, i + 1)
+        .flatMap(s => [s.plus, s.rel.length ? s.rel.join('. ') + '.' : ''])
+        .filter(Boolean)
+    ].join(' ');
+  return q.n
+    ? { ...o, k: 'num', t: q.t, r: q.v, u: q.u, tol: q.tol, x: q.e }
+    : { ...o, k: 'qcm', t: q.t, a: q.a, x: q.e };
+}
+function ceJoue(r, back, liste) {
+  const c = ceGet(r),
+    P = PAR[c.p],
+    N = c.S.length;
+  let i = 0,
+    ok = 0;
+  const rep = [];
+  app.innerHTML = `<div class="wrap ce" style="--c:${P.c}"><header class="ce-h"><button class="lec-r" id="ck" aria-label="Quitter">${ic('x')}</button><span class="ce-p">${c.S.map(() => '<i></i>').join('')}</span></header>
+ <h1>${esc(c.t)}</h1><section class="ce-d"><div id="cx">${c.x
+   .split('\n')
+   .map(z => `<p>${typo(esc(z))}</p>`)
+   .join('')}</div><dl id="cr"></dl></section><section id="cq"></section></div>`;
+  $('#ck').onclick = () => (paOn() ? paSortie() : go(back));
+  const pts = $$('.ce-p i');
+  const suite = () => {
+    if (i >= N) return fin();
+    const q = c.S[i],
+      it = ceItem(c, i);
+    if (q.plus) $('#cx').insertAdjacentHTML('beforeend', `<p class="ce-n">${typo(esc(q.plus))}</p>`);
+    for (const z of q.rel) {
+      const k = z.indexOf(' : ');
+      $('#cr').insertAdjacentHTML(
+        'beforeend',
+        `<div class="${i ? 'ce-n' : ''}"><dt>${esc(z.slice(0, k))}</dt><dd>${typo(esc(z.slice(k + 3)))}</dd></div>`
+      );
+    }
+    $('#cq').innerHTML = '<div id="ex"></div><div id="cf"></div>';
+    pts[i].className = 'cur';
+    if (i)
+      (q.plus || q.rel.length ? $('.ce-d') : $('#cq')).scrollIntoView({ block: 'start', behavior: 'smooth' });
+    R[it.k](it, $('#ex'), juste => {
+      if (rep[i] != null) return;
+      rep[i] = juste;
+      ok += juste ? 1 : 0;
+      pts[i].className = juste ? 'ok' : 'ko';
+      bump(juste, juste ? 6 : 1);
+      fxAnswer(null, juste);
+      const bonne = q.n ? `${tpFr(q.v)} ${q.u}` : q.a[0];
+      $('#cf').innerHTML =
+        `<div class="fb ${juste ? 'ok' : 'ko'}"><span class="fbh">${juste ? '✓ Exactement' : 'Pas cette fois'}</span>${juste ? '' : `<p><b>La bonne réponse :</b> ${typo(esc(bonne))}</p>`}<p>${typo(esc(q.e))}</p></div><button class="btn y rn-go" id="cs">${i + 1 < N ? 'Suite' : 'Terminer'}</button>`;
+      i++;
+      $('#cs').onclick = suite;
+      $('#cs').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  const fin = () => {
+    const n = ok / N,
+      L = liste || ceTout()[c.p].map(z => z.id),
+      nx = L[L.indexOf(c.id) + 1];
+    ceS()[c.id] = Math.max(ceS()[c.id] || 0, n);
+    save();
+    app.innerHTML = `<div class="wrap ce ce-f" style="--c:${P.c}"><p class="rstars">${starsH(paEt(n))}</p><h1>${n === 1 ? 'Sans une faute' : n >= 0.6 ? 'Bien vu' : 'Un cas à refaire'}</h1><p>${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${N}</p><section class="ce-m"><h2>À retenir</h2><p>${typo(esc(c.ret))}</p></section>${paOn() ? '' : `${nx ? `<button class="btn y rn-go" id="c1">Cas suivant : ${esc(ceGet(nx).t)}</button>` : ''}<button class="btn" id="c2">Refaire ce cas</button><button class="btn" id="c3">Tous les cas</button>`}</div>`;
+    scrollTo(0, 0);
+    paNote(n);
+    if ($('#c1')) $('#c1').onclick = () => go(() => ceJoue(nx, back, liste));
+    if ($('#c2')) $('#c2').onclick = () => go(() => ceJoue(r, back, liste));
+    if ($('#c3')) $('#c3').onclick = () => go(back);
+  };
+  suite();
+}
+/** Tous les cas, par compétence. */
+function ceHome(back = home, p0 = null) {
+  const T = ceTout(),
+    s = ceS(),
+    tot = Object.values(T).flat(),
+    fait = tot.filter(c => s[c.id] >= 0.6).length;
+  let p = p0 || S.cep || 'dep';
+  const vue = () => {
+    S.cep = p;
+    app.innerHTML = `<div class="wrap ce-l" style="--c:${PAR[p].c}"><button class="back" id="bk">${ic('back')} Retour</button><header class="ht"><h1>Cas d’école</h1><p>${tot.length} situations de chantier à démêler, de la plus simple à la plus tordue. ${fait ? `Tu en as résolu ${fait}.` : ''}</p></header>
+ <div class="dch-f" role="group" aria-label="Compétences">${PA_IDS.map(k => `<button data-p="${k}" aria-pressed="${k === p}">${esc(PAR[k].n)}</button>`).join('')}</div>
+ <ol>${T[p].map(c => `<li><button data-c="${c.id}"><i>${c.nv}</i><span><b>${esc(c.t)}</b><small>${PA_NV[c.nv - 1]}</small></span>${s[c.id] != null ? starsH(paEt(s[c.id])) : ''}</button></li>`).join('')}</ol></div>`;
+    $('#bk').onclick = () => go(back);
+    $$('[data-p]').forEach(b => (b.onclick = () => ((p = b.dataset.p), vue())));
+    $$('[data-c]').forEach(b => (b.onclick = () => go(() => ceJoue(b.dataset.c, () => ceHome(back)))));
+    const on = $('.dch-f [aria-pressed="true"]');
+    if (on) on.parentNode.scrollLeft = on.offsetLeft - 20;
+  };
+  vue();
+}
+/** Contrôle des cas : quatre réponses distinctes, une explication, une morale. */
+function ceVerif() {
+  const E = [];
+  for (const c of Object.values(ceTout()).flat()) {
+    if (!c.ret || !c.x || !c.nv) E.push(c.id + ' : incomplet');
+    c.S.forEach((q, i) => {
+      if (!q.e) E.push(`${c.id}/${i} : sans explication`);
+      if (q.n ? !isFinite(q.v) || !q.u : q.a.length < 3 || new Set(q.a).size !== q.a.length)
+        E.push(`${c.id}/${i} : réponses`);
+      if (q.rel.some(z => !z.includes(' : '))) E.push(`${c.id}/${i} : relevé`);
+    });
+  }
+  return E;
+}
+
+// ─── src/55-parcours/70ka_cas_secu_ins_dep.js ───
+/** Cas d'école : sécurité, installation, dépannage (format : 70k_cas_ecole.js). */
+ceCas(
+  'secu',
+  `
+# 1 | La rallonge dans l’herbe
+Samedi, il a plu dans la nuit. Ton oncle tond avec une rallonge dont la gaine est ouverte sur deux centimètres. On voit le cuivre.
+* Prise de la terrasse : protégée par un différentiel 30 mA
+* Sol : herbe mouillée, il est en sandales
+? Qu’est-ce que tu fais en premier ?
+= Tu débranches la rallonge à la prise, puis tu lui expliques
+- Tu mets du ruban adhésif sur la blessure pendant qu’il tond
+- Tu tires sur le câble pour l’éloigner de l’herbe
+- Rien, le différentiel le protège
+! On supprime la source avant toute discussion. On ne touche pas le câble : le défaut est dessus.
+? Le 30 mA aurait-il rendu la situation sans danger ?
+= Non : il limite la durée du choc, il ne l’empêche pas
+- Oui, il coupe avant que le courant ne passe
+- Oui, à condition que la tondeuse soit neuve
+- Non, il ne marche pas dehors
+! Il coupe après avoir vu la fuite. On sent quand même la secousse, et on peut tomber sur la lame.
+§ Le différentiel est un filet. On ne saute pas exprès dans le filet : un cordon blessé se jette.
+# 2 | Coupé, mais lequel ?
+Tu dois changer une prise dans la chambre. Tu baisses le disjoncteur marqué « chambre 1 ».
+* VAT sur une prise vivante : il s’allume
+* VAT sur la prise à changer, phase et neutre : rien
+? Est-ce que tu peux démonter ?
+= Non : il manque phase-terre, neutre-terre, et la vérification finale du VAT
+- Oui, il n’y a plus de tension
+- Oui, à condition de porter des gants
+- Non, il faut couper le général
+! Un neutre coupé donne aussi « rien » entre phase et neutre, alors que la phase est là. On teste toutes les paires.
++ Tu continues les mesures.
+* Phase et terre : le VAT s’allume, 230 V
+? Que s’est-il passé ?
+= Le repérage du tableau est faux ou le neutre est coupé : cette prise est encore sous tension
+- Le VAT est en panne
+- C’est une tension fantôme, sans danger
+- La terre est mal raccordée, on peut continuer
+! Un VAT charge un peu le circuit : ce n’est pas un fantôme. Quelque chose alimente encore cette phase.
+§ On ne croit ni l’étiquette, ni une mesure isolée. Toutes les paires, et le VAT vérifié avant et après.
+# 3 | Le peintre et l’armoire
+Un peintre doit repeindre le mur derrière une armoire électrique ouverte, en service, dans un atelier.
+* Distance entre son rouleau et les jeux de barres : 25 cm
+* Son habilitation : aucune
+? Que dis-tu au chef de chantier ?
+= On arrête : il est dans la zone de voisinage sans habilitation ni protection
+- C’est bon s’il promet de faire attention
+- C’est bon s’il porte des gants en caoutchouc
+- Il peut continuer si l’armoire est propre
+! En basse tension, la zone de voisinage va jusqu’à 30 cm des pièces nues.
+? Quelle est la meilleure solution ?
+= Consigner l’armoire pendant les travaux de peinture
+- L’habiliter BR
+- Poser un ruban rouge et blanc sur les barres
+- Baisser l’éclairage pour qu’il n’approche pas
+! Supprimer le danger passe toujours avant s’en protéger. Si la coupure est impossible : écran isolant, et surveillance par une personne habilitée.
+§ Les principes de prévention ont un ordre : éviter le risque, puis protéger tout le monde, puis protéger chacun.
+# 4 | Le collègue au sol
+Dans un local technique, ton collègue est allongé, la main contre un coffret ouvert. Il ne répond pas.
+? Ton tout premier geste ?
+= Couper l’alimentation
+- Le tirer par le bras
+- Commencer le massage cardiaque
+- Appeler son responsable
+! Tant qu’il touche une pièce sous tension, celui qui le touche devient la deuxième victime.
++ Le courant est coupé. Il ne respire pas.
+? La suite, dans le bon ordre ?
+= Faire alerter le 15 ou le 112, masser, faire apporter le défibrillateur
+- Le mettre sur le côté et attendre
+- Lui faire boire de l’eau, puis appeler
+- Le transporter dehors
+! La position sur le côté est pour quelqu’un qui respire. Ici, chaque minute sans massage compte.
+? Le défibrillateur arrive. Il faut…
+= L’allumer et suivre ce qu’il dit
+- Attendre un médecin pour s’en servir
+- L’essayer d’abord sur soi
+- L’utiliser seulement s’il a encore un pouls
+! Tout le monde peut s’en servir. Il analyse le cœur et ne choque que si c’est utile.
+§ Couper, alerter, masser, défibriller. Dans cet ordre, et sans attendre d’être sûr de soi.
+# 5 | Le groupe électrogène du voisin
+Panne de quartier. Un voisin branche son groupe sur une prise de sa cuisine avec un cordon à deux fiches mâles « pour alimenter toute la maison ».
+? Quel est le danger le plus grave ?
+= Le courant remonte au transformateur, qui le renvoie en 20 000 V sur la ligne où des agents travaillent
+- Le groupe va caler
+- Les ampoules vont éclairer moins fort
+- Sa consommation sera comptée deux fois
+! Un transformateur marche dans les deux sens. Celui qui répare la ligne la croit morte.
+? Et pour lui, juste devant sa prise ?
+= La deuxième fiche mâle a ses broches nues sous 230 V dès que le groupe tourne
+- Aucun danger, le groupe est petit
+- Il risque seulement d’abîmer la prise
+- Le compteur va exploser
+! C’est ce qu’on appelle un cordon suicide.
+? Quelle est la bonne installation ?
+= Un inverseur de source, qui rend impossible d’avoir les deux en même temps
+- Baisser le disjoncteur général et faire attention
+- Un différentiel de plus
+- Un cordon plus gros
+! Baisser le général compte sur la mémoire de quelqu’un. L’inverseur, lui, ne peut pas se tromper.
+§ Deux sources, un seul chemin à la fois, garanti par la mécanique et pas par la promesse.
+# 6 | Le condensateur du vieux moteur
+Tu interviens sur une pompe de piscine arrêtée depuis dix minutes, disjoncteur baissé et cadenassé.
+* Condensateur : 25 µF
+* Tension de service : 230 V alternatif
+? Le circuit est consigné. Peux-tu toucher les bornes du condensateur ?
+= Non : il a pu garder jusqu’à 325 V
+- Oui, il n’y a plus de source
+- Oui, un condensateur ne marche qu’en alternatif
+- Non, car il produit du courant
+! Il se charge à la crête de la tension : 230 × √2 = 325 V. Sans résistance de décharge, il peut la garder longtemps.
+?# Quelle énergie contient-il à 325 V, en joules ? (½ × C × U²) | 1,32 | J | 0.05
+! ½ × 0,000025 × 325² = 1,32 J. Assez pour une secousse violente et une chute.
+? Comment le décharger proprement ?
+= Avec une résistance adaptée, puis on vérifie au voltmètre
+- Avec un tournevis entre les deux bornes
+- En le trempant dans l’eau
+- En remettant le courant une seconde
+! Le tournevis fait un arc, abîme le condensateur et projette du métal.
+§ Une consignation traite aussi les énergies stockées : condensateurs, ressorts, pression, batteries.
+# 6 | Deux cadenas sur le même disjoncteur
+Vous êtes deux équipes sur la même machine. Chacune a posé son cadenas sur le sectionneur. Ton équipe a fini.
+? Que retires-tu ?
+= Ton cadenas, et seulement le tien
+- Les deux, puisque la machine est prête
+- Aucun, tu laisses les deux jusqu’au soir
+- Celui de l’autre, pour rendre service
+! Chaque cadenas représente quelqu’un qui a les mains dedans.
++ L’autre équipe est partie manger en laissant son cadenas. Le client s’impatiente et propose une pince coupante.
+? Tu fais quoi ?
+= Tu joins le responsable de cette équipe et tu attends sa confirmation sur place
+- Tu coupes le cadenas après avoir crié pour vérifier
+- Tu coupes le cadenas si le client signe
+- Tu alimentes la machine par un autre départ
+! Seul celui qui l’a posé l’enlève. S’il est injoignable, l’employeur suit une procédure écrite.
+§ Un cadenas, une personne, une clé. On ne décide jamais à la place de celui qui est dessous.
+# 6 | 48 V, c’est de la basse tension ?
+Une baie informatique alimentée par des batteries de 48 V continu. Ton apprenti veut resserrer une borne avec une clé non isolée : « C’est de la très basse tension, on ne risque rien. »
+* Courant de court-circuit des batteries : environ 3 000 A
+? Que réponds-tu ?
+= Le choc n’est pas le danger ici : c’est le court-circuit, l’arc et la brûlure
+- Il a raison, sous 120 V continu tout est permis
+- Il faut une habilitation haute tension
+- Il faut d’abord mouiller la clé
+! En continu, 48 V ne traverse presque pas le corps sec. Mais 3 000 A font fondre une clé et une alliance.
+? Ses précautions, au minimum ?
+= Outils isolés, bagues et montre enlevées, écran facial, une seule polarité découverte à la fois
+- Des gants de jardin
+- Un tapis en mousse sous les pieds
+- Travailler plus vite
+! On rend le court-circuit impossible en masquant l’autre polarité.
+§ Le danger électrique a deux visages : le courant dans le corps, et l’énergie d’un court-circuit. La TBT n’enlève que le premier.
+# 7 | Le différentiel qui n’a rien vu
+Un électricien reçoit une décharge en touchant la phase d’une main et le neutre de l’autre. Le 30 mA n’a pas bougé.
+* Tension : 230 V
+* Résistance du corps, mains moites : 1 500 Ω
+?# Quel courant l’a traversé, en mA ? | 153 | mA | 0.03
+! 230 ÷ 1 500 = 0,153 A. Cinq fois le seuil de paralysie respiratoire.
+? Pourquoi le différentiel est-il resté fermé ?
+= Tout le courant parti par la phase est revenu par le neutre : aucune différence
+- Il est en panne
+- 153 mA, c’est trop peu pour lui
+- Il ne réagit qu’à 500 mA
+! Pour lui, cette personne est un appareil comme un autre.
+? Qu’est-ce qui l’aurait protégé ?
+= Travailler hors tension, ou des gants isolants et une seule main
+- Un différentiel 10 mA
+- Un disjoncteur plus petit
+- Une meilleure prise de terre
+! Aucune protection du tableau ne voit un contact entre deux conducteurs actifs.
+§ Le différentiel ne protège que contre le courant qui part à la terre. Entre phase et neutre, tu es seul.
+# 7 | L’échelle et la ligne
+Pose d’une enseigne. L’échelle en aluminium fait 7 m. Une ligne de 20 000 V, fils nus, passe à 4 m du mur.
+? À quelle distance minimale faut-il rester d’une ligne aérienne de moins de 50 000 V ?
+= 3 mètres
+- 30 centimètres
+- 1 mètre
+- 10 mètres
+! 3 m jusqu’à 50 000 V, 5 m au-delà. Et on compte tout ce qu’on tient, y compris si ça bascule.
+? L’échelle fait 7 m et la ligne est à 4 m. Conclusion ?
+= Si elle tombe, elle atteint la ligne : on ne travaille pas ainsi
+- C’est bon, on reste au-delà de 3 m
+- C’est bon si l’échelle est propre
+- Il suffit d’être deux à la tenir
+! La distance se juge dans le pire des cas. Et à 20 000 V, l’arc peut partir sans contact.
+? Que demandes-tu avant de commencer ?
+= Au gestionnaire du réseau : mise hors tension ou protection de la ligne
+- Au client : une échelle en bois
+- À la mairie : un arrêté
+- Rien, on travaille par temps sec
+! C’est pour cela qu’on déclare les travaux à l’avance.
+§ Près d’une ligne, on raisonne avec l’échelle qui tombe, pas avec l’échelle qui tient.
+# 7 | L’arrêt d’urgence n’est pas une clé
+Un convoyeur s’est coincé. L’opérateur a frappé l’arrêt d’urgence et te demande de passer le bras pour débloquer un carton.
+? Tu passes le bras ?
+= Non : l’arrêt d’urgence n’empêche personne de redémarrer
+- Oui, l’arrêt d’urgence coupe tout
+- Oui, si l’opérateur reste à côté du bouton
+- Non, il faut attendre que le moteur refroidisse
+! Il coupe la commande. Un déverrouillage, un défaut, un collègue, et ça repart.
++ Tu consignes l’électricité. Le carton est retenu par un vérin pneumatique.
+? Et maintenant ?
+= Tu coupes et tu purges l’air comprimé, puis tu vérifies que le vérin ne bouge plus
+- Tu y vas, il n’y a plus de courant
+- Tu demandes à l’opérateur de tenir le vérin
+- Tu remets l’électricité pour que le vérin recule
+! Un vérin garde sa pression sans électricité. On consigne toutes les énergies.
+§ Séparer, condamner, purger, vérifier. Pour chaque énergie, pas seulement pour la nôtre.
+# 8 | L’analyse d’un accident
+Un électricien changeait un contacteur. L’armoire était consignée par son sectionneur général. Il a pris 230 V sur un fil orange.
+* Puissance 400 V : consignée
+* Commande de cette armoire : hors tension
+* Fil orange : verrouillage venant d’une autre armoire
+? D’où venait la tension ?
+= D’une source extérieure, qui ne passe pas par ce sectionneur
+- D’un condensateur
+- D’un retour par la terre
+- Du VAT mal utilisé
+! Dans une armoire, l’orange signale un circuit d’interverrouillage alimenté d’ailleurs : il reste vivant quand on coupe le général.
+? Quelle étape de la consignation a été ratée ?
+= L’identification et la vérification d’absence de tension sur tous les fils accessibles
+- La condamnation
+- La pose de la pancarte
+- La déconsignation
+! Séparer une source ne suffit pas s’il y en a deux. Le VAT sur ce fil l’aurait dit.
+? Que proposes-tu pour que ça n’arrive plus ?
+= Signaler sur la porte la présence d’une autre source, et l’écrire dans la procédure
+- Changer la couleur du fil en noir
+- Interdire les interventions l’après-midi
+- Acheter des gants plus épais
+! On corrige l’organisation avant de demander plus d’attention aux gens.
+§ Avant de séparer, on compte les sources : schéma, couleurs, pancartes, et le VAT pour finir.
+# 8 | Combien de temps pour mourir ?
+On te demande d’expliquer à des apprentis pourquoi un 30 mA doit couper vite.
+* Courant dans le corps : 200 mA, main à pied
+* Différentiel instantané : coupe en 30 ms
+* Un battement de cœur : environ 800 ms
+? Pourquoi la durée compte-t-elle autant que le courant ?
+= Le cœur a un moment fragile à chaque battement : plus le choc dure, plus il a de chances de tomber dessus
+- Le courant augmente de seconde en seconde
+- La peau isole mieux au bout d’un moment
+- Le muscle se fatigue et lâche
+! Un choc plus court qu’un battement a beaucoup moins de risques de provoquer une fibrillation.
+?# À 50 Hz, combien de périodes durent 30 ms ? | 1,5 | périodes | 0.02
+! Une période dure 20 ms : 30 ÷ 20 = 1,5.
+? Peut-on dire que 200 mA pendant 30 ms sont sans danger ?
+= Non : c’est douloureux, et la chute ou la brûlure restent possibles
+- Oui, le cœur ne risque rien donc la personne non plus
+- Oui, si la personne est jeune
+- Non, car 200 mA tuent toujours
+! Beaucoup d’accidents graves sont des chutes après une petite secousse.
+§ Intensité et durée vont ensemble. Le différentiel agit sur la durée, la TBTS sur l’intensité.
+# 8 | Le chantier à trois entreprises
+Rénovation d’une école pendant les vacances : toi, un plombier et un plaquiste. Le plaquiste a refermé un coffret que tu avais laissé ouvert et consigné, et remis le courant pour sa visseuse.
+? Quelle a été la première faute d’organisation ?
+= Pas de coordination écrite : personne ne savait ce que l’autre avait besoin de garder coupé
+- Le plaquiste n’a pas de tournevis isolé
+- Le coffret était trop bas
+- Tu travailles trop lentement
+! Plan de prévention, réunion de chantier : on y partage les risques que chacun crée aux autres.
+? Techniquement, qu’est-ce qui aurait rendu l’erreur impossible ?
+= Un cadenas sur le disjoncteur, clé dans ta poche, et une alimentation de chantier séparée
+- Un mot scotché sur la porte
+- Un coup de téléphone le matin
+- Une étiquette plus grande
+! La pancarte informe, le cadenas empêche. Et si les autres ont leur propre coffret, ils n’ont pas besoin de toucher au tien.
+? Tu découvres la remise sous tension en plein travail. Après t’être éloigné ?
+= Tu consignes de nouveau, tu refais toutes les vérifications, et tu le signales par écrit
+- Tu rebaisses le disjoncteur et tu reprends
+- Tu ne dis rien pour éviter une dispute
+- Tu enlèves le coffret
+! Une consignation rompue n’existe plus : on repart de zéro. Et un presque-accident se raconte.
+§ La sécurité d’un chantier, c’est de l’organisation avant d’être du matériel.
+`
+);
+ceCas(
+  'ins',
+  `
+# 1 | La prise au ras du sol
+Un carreleur te demande de poser tes boîtes avant la chape. Il ajoutera 8 cm.
+* Hauteur voulue de l’axe : 30 cm du sol fini
+?# À quelle hauteur du sol brut traces-tu l’axe, en cm ? | 38 | cm | 0
+! 30 + 8 = 38 cm. Sinon, la prise finira à 22 cm.
+? Quel est le minimum que la norme accepte pour l’axe d’une prise 16 A ?
+= 5 cm du sol fini
+- 30 cm du sol fini
+- 12 cm du sol fini
+- Aucun
+! 30 cm est une habitude, pas une règle. 12 cm concerne les prises de 32 A.
+§ Toutes les hauteurs se comptent depuis le sol fini. On demande la cote avant de percer.
+# 2 | Le va-et-vient de l’escalier
+Tu as câblé un va-et-vient. La lampe s’allume depuis le bas dans une seule position de l’interrupteur du haut.
+* Interrupteur du bas : la phase est sur la borne commune
+* Interrupteur du haut : le retour de lampe est sur une borne de navette
+? Quelle est l’erreur ?
+= En haut, le commun et une navette sont échangés
+- Il manque un neutre dans l’interrupteur
+- Les deux navettes sont croisées entre elles
+- La lampe est branchée à l’envers
+! Croiser les deux navettes ne change rien. Se tromper de commun, si.
+? Comment retrouves-tu le commun d’un interrupteur sans repère ?
+= Hors tension, à l’ohmmètre : c’est la borne qui touche l’une, puis l’autre, quand tu bascules
+- C’est toujours celle du milieu
+- C’est la vis la plus sombre
+- En mettant sous tension et en regardant
+! Souvent marqué L ou d’une autre couleur, mais ça dépend de la marque. La mesure, elle, ne ment pas.
+§ Un va-et-vient a deux communs : l’un reçoit la phase, l’autre renvoie à la lampe. Les navettes ne vont qu’entre les deux.
+# 3 | Treize prises et un disjoncteur
+Un séjour-bureau avec 13 socles sur un seul circuit en 2,5 mm² sous 20 A. Une des prises est double.
+? Combien de socles la norme autorise-t-elle ici ?
+= 12
+- 8
+- 10
+- 16
+! 12 en 2,5 mm² sous 20 A, 8 en 1,5 mm² sous 16 A.
+? La prise double compte pour…
+= deux
+- un
+- un et demi
+- zéro si elle est dans la même boîte
+! On compte les socles, pas les boîtes.
+? Ta solution la plus propre ?
+= Créer un deuxième circuit et partager les prises
+- Passer le disjoncteur à 32 A
+- Remplacer trois prises par une multiprise
+- Tout refaire en 6 mm²
+! Un circuit de plus règle le nombre et évite d’avoir tout sur la même protection.
+§ On ne dépasse pas le nombre : on ajoute un circuit. Le calibre, lui, est lié au fil.
+# 4 | La douche a changé de forme
+Le client remplace sa baignoire par une douche à l’italienne de 1,40 m, sans receveur, au même endroit. Une prise existe à 2 m du bord de l’ancienne baignoire.
+* Nouveau bord de la zone de douche : 1,10 m plus près de la prise
+?# À quelle distance du volume 1 se trouve maintenant la prise, en mètres ? | 0,9 | m | 0
+! 2 − 1,10 = 0,90 m.
+? Le volume 2 fait 60 cm. La prise est-elle permise ?
+= Oui, elle est hors volume, avec un différentiel 30 mA
+- Non, il faut 2 m
+- Non, aucune prise dans une salle de bains
+- Oui, même sans différentiel
+! 0,90 m est au-delà des 0,60 m du volume 2.
++ Le client ajoute : « Je mets la prise du sèche-cheveux juste à côté, 40 cm plus près. »
+? Alors ?
+= Non : à 0,50 m, elle tomberait dans le volume 2
+- Oui, si elle a un couvercle
+- Oui, si elle est en classe II
+- Oui, s’il ne se douche pas en même temps
+! Dans le volume 2, une prise 2P+T est interdite. Seule exception : le socle rasoir à transformateur de séparation.
+§ Quand la douche bouge, les volumes bougent. On les retrace avant de promettre quoi que ce soit.
+# 5 | Le bout du jardin
+Alimenter un atelier au fond du terrain : 45 m, un appareil de 3 200 W en monophasé, cuivre.
+* Résistivité à chaud : 0,0225 Ω·mm²/m
+?# Quel courant prend l’appareil, en ampères ? | 13,9 | A | 0.03
+! 3 200 ÷ 230 = 13,9 A.
+?# Avec du 2,5 mm², quelle chute de tension, en volts ? | 11,3 | V | 0.04
+! ΔU = 2 × 0,0225 × 45 × 13,9 ÷ 2,5 = 11,3 V.
+? 11,3 V sur 230 V, c’est 4,9 %. Que décides-tu ?
+= C’est tout juste permis : on prend du 6 mm², car l’atelier grandira et il y a déjà des pertes en amont
+- Parfait, 2,5 mm² convient sans discuter
+- On passe en 1,5 mm²
+- On double le disjoncteur
+! 5 % se comptent depuis l’origine de l’installation. Une ligne neuve à 4,9 % n’a plus aucune marge, et creuser coûte plus cher que le câble.
+§ Sur une longue ligne, c’est la chute de tension qui choisit la section, pas le courant.
+# 6 | Deux moteurs, un interrupteur
+Le client veut fermer deux volets roulants avec un seul interrupteur. Un « bricoleur » a relié les deux moteurs en parallèle.
+* Moteurs : filaires, à fins de course mécaniques, avec condensateur
+? Qu’est-ce qui se passe quand un moteur arrive en fin de course avant l’autre ?
+= Le moteur encore alimenté renvoie une tension dans l’autre par son condensateur : il repart à l’envers ou grille
+- Rien, chacun a son fin de course
+- Le disjoncteur saute aussitôt
+- Les deux s’arrêtent ensemble
+! Le fil « descente » d’un moteur est relié au fil « montée » à travers le condensateur. En parallèle, les deux moteurs se réalimentent.
+? La solution correcte ?
+= Un relais ou un module par moteur, commandé par un seul interrupteur
+- Un interrupteur plus gros
+- Une diode sur chaque fil
+- Un différentiel par volet
+! Chaque moteur garde ses propres contacts : plus aucun chemin entre eux.
+§ Deux moteurs de volet ne se mettent jamais en parallèle sur le même interrupteur.
+# 6 | Le différentiel et le chauffe-eau
+Tu composes une rangée sous un interrupteur différentiel. Le disjoncteur de branchement est réglé à 60 A.
+* Chauffe-eau : 20 A
+* Radiateurs : deux circuits de 20 A
+* Prises : 20 A. Éclairage : 16 A
+?# Règle de l’aval : quel total obtiens-tu, en ampères ? | 78 | A | 0
+! Chauffe-eau et chauffage comptent en entier : 20 + 20 + 20 = 60. Le reste pour moitié : (20 + 16) ÷ 2 = 18. Total 78 A.
+? Quel calibre choisir ?
+= 63 A, par la règle de l’amont : il est au moins égal aux 60 A du branchement
+- 40 A, le plus courant
+- 80 A, il faut couvrir 78 A
+- 25 A, il y a peu de circuits
+! Il suffit de respecter une seule des deux règles. Le branchement coupera avant que 63 A ne soient dépassés longtemps.
+? Même maison, branchement réglé à 45 A. Un 40 A passe-t-il ?
+= Non : ni l’amont (45), ni l’aval (78) ne sont respectés
+- Oui, 40 est proche de 45
+- Oui, s’il est de type A
+- Oui, si le chauffe-eau marche la nuit
+! Proche ne suffit pas. On prend 63 A, ou on répartit les circuits.
+§ Amont ou aval : une seule règle suffit, mais entièrement.
+# 6 | La gaine déjà pleine
+Tu veux ajouter une prise commandée. Il faut passer 2 fils de 1,5 mm² de plus dans une gaine de 20 qui contient déjà 5 fils de 1,5 mm².
+* Section d’un fil de 1,5 mm² avec isolant : 8,55 mm²
+* Place utile dans cette ICTA 20 (un tiers) : 52 mm²
+?# Quelle place occuperaient les 7 fils, en mm² ? | 59,9 | mm² | 0.02
+! 7 × 8,55 = 59,9 mm², pour 52 de disponibles.
+? Que fais-tu ?
+= Tu ne forces pas : tu passes une deuxième gaine
+- Tu tires avec du savon jusqu’à ce que ça passe
+- Tu remplaces deux fils par du 0,75 mm²
+- Tu utilises la terre comme neutre
+! Un fil forcé perd son isolant dans un coude, et la panne arrive deux ans plus tard.
+§ La règle du tiers sert à pouvoir tirer aujourd’hui, et retirer demain.
+# 7 | Le studio au-dessus du garage
+Le client crée un studio alimenté depuis le tableau de la maison, à 28 m.
+* Puissance prévue : 6 kW, monophasé
+* Protection en tête : 32 A
+? Quelle section au minimum pour 32 A ?
+= 6 mm²
+- 2,5 mm²
+- 4 mm²
+- 1,5 mm²
+! 32 A demande du 6 mm² en cuivre.
+?# Chute de tension en 6 mm² à 26 A, avec 0,0225 Ω·mm²/m, en volts ? | 5,5 | V | 0.04
+! 2 × 0,0225 × 28 × 26 ÷ 6 = 5,46 V, soit 2,4 %.
+? Le studio aura son propre éclairage au bout. Qu’est-ce qui limite ?
+= L’éclairage : 3 % en tout, donc il ne reste presque rien pour ses circuits
+- Les prises : 5 % en tout
+- Rien, chaque tableau repart à zéro
+- La longueur de la gaine
+! La chute se cumule depuis l’origine. Avec 2,4 % déjà perdus, on passe en 10 mm² pour retomber à 1,4 %.
+§ Un tableau divisionnaire n’efface pas les pertes d’avant. On garde une marge pour ce qui vient après.
+# 7 | Le court-circuit trop loin
+Une ligne de 95 m en 2,5 mm² alimente un portail. Protection : C20.
+* Résistance de l’aller et du retour, à chaud : 1,71 Ω
+* En amont : 0,3 Ω
+?# Quel courant en cas de court-circuit au portail, en ampères ? | 114 | A | 0.04
+! 230 ÷ (1,71 + 0,3) = 114 A.
+? Un C20 déclenche d’un coup à partir de 5 à 10 fois son calibre. Alors ?
+= 114 A ne suffisent pas à coup sûr : le magnétique réagit entre 100 et 200 A
+- C’est bon, 114 est plus grand que 20
+- C’est bon, le différentiel coupera
+- Il coupera en une milliseconde
+! Entre phase et neutre, le différentiel ne voit rien. Il ne resterait que le thermique, trop lent.
+? Deux corrections possibles ?
+= Une courbe B, ou un câble plus gros
+- Une courbe D, ou un câble plus fin
+- Un calibre de 32 A
+- Un parafoudre
+! Une B20 déclenche dès 60 à 100 A. Un câble plus gros laisse passer plus de courant de court-circuit.
+§ Au bout d’une longue ligne, un court-circuit peut être trop faible pour être vu. On vérifie, on ne suppose pas.
+# 7 | La cuisine à 11 kW
+Plaque 7,2 kW, four 3 kW, lave-vaisselle 2 kW, hotte, frigo. Abonnement : 6 kVA.
+* Relevé un dimanche soir, plaque sur 2 feux et four : 5 100 W
+?# Combien d’ampères permet l’abonnement, en monophasé 230 V ? (arrondi à l’entier) | 26 | A | 0.03
+! 6 000 ÷ 230 = 26 A. Le contrat le note souvent 30 A, car il se calcule en 200 V.
+? Le total des plaques d’appareils fait 12 kW. Faut-il un abonnement de 12 kVA ?
+= Non : tout ne marche jamais en même temps, 9 kVA ou un délesteur conviennent
+- Oui, il faut couvrir le total
+- Oui, la norme l’impose
+- Non, 3 kVA suffisent
+! On regarde ce qui tourne vraiment ensemble. Ici 5 à 7 kW aux heures de repas.
+? Où placer le lave-vaisselle et le four ?
+= Chacun sur son circuit 20 A
+- Ensemble sur un circuit 32 A
+- Sur les prises du plan de travail
+- Sur le circuit de la plaque
+! Four, lave-linge, lave-vaisselle : trois circuits spécialisés, 2,5 mm² et 20 A.
+§ L’abonnement se choisit sur le simultané, les circuits se choisissent sur chaque appareil.
+# 8 | Le plan qui se contredit
+Appartement de 72 m². Le plan montre 2 interrupteurs différentiels : l’un pour toutes les prises, l’autre pour tout l’éclairage. Le client trouve ça logique.
+? Quel est le défaut de cette répartition ?
+= Si l’un tombe, soit toute la maison est dans le noir, soit plus rien ne marche
+- Un seul différentiel suffisait
+- Il en faut un par pièce
+- L’éclairage n’a pas besoin de différentiel
+! On mélange prises et éclairage sur chaque différentiel, pour garder une partie de chaque pièce.
+? La plaque et le lave-linge sont prévus sous un type AC. Et ?
+= Il faut un type A pour eux
+- C’est bon, AC veut dire courant alternatif
+- Il faut un type B pour tous
+- Il faut les mettre sans différentiel
+! Leur électronique peut faire fuir un courant que le type AC ne voit pas.
+?# Le tableau compte 23 modules. Avec 20 % de réserve, combien de places faut-il au moins ? | 28 | places | 0
+! 23 × 1,2 = 27,6, donc 28. Un coffret de 3 rangées de 13 convient.
+§ Un bon tableau se juge le jour où quelque chose saute.
+# 8 | La véranda, en deux erreurs
+Un client a ajouté une véranda. Il a repris l’alimentation sur la prise du salon, avec une rallonge passée sous la porte, puis 4 prises et 3 lampes.
+* Circuit du salon : 11 prises en 2,5 mm² sous 20 A
+? Combien de points porte maintenant le circuit ?
+= 18, avec de l’éclairage sur un circuit de prises
+- 11, la véranda ne compte pas
+- 15
+- 12
+! 11 + 4 + 3. La limite est de 12 socles, et l’éclairage doit avoir son propre circuit.
+? Le plus dangereux, à traiter aujourd’hui ?
+= Le cordon écrasé sous la porte : il va se blesser et chauffer
+- Le nombre de prises
+- La couleur des prises
+- L’absence de prise réseau
+! Un cordon souple n’est pas une canalisation fixe. Écrasé à chaque passage, il finit par faire un arc.
+? La bonne reprise ?
+= Une ligne neuve depuis le tableau, un circuit de prises et un circuit d’éclairage, sous 30 mA
+- Remplacer le cordon par un plus gros
+- Mettre un disjoncteur 32 A sur le salon
+- Alimenter la véranda par le voisin
+! Une extension suit les règles du neuf, même dans une vieille maison.
+§ On corrige ce qui peut brûler, puis on refait ce qui n’aurait jamais dû être fait.
+# 8 | Le bilan qui ne tombe pas juste
+Petit immeuble : 4 logements de 6 kVA, une cage d’escalier, un portail. Arrivée triphasée.
+* Logement 1 : phase 1. Logements 2 et 3 : phase 2. Logement 4 : phase 3
+* Communs : phase 2
+? Où est le problème ?
+= La phase 2 porte la moitié de l’immeuble
+- Il manque une phase
+- Les communs doivent être en triphasé
+- Il faut un neutre par phase
+! Trois charges sur la phase 2, une sur les autres.
+? Quelle répartition est la meilleure ?
+= Phase 1 : logement 1 et communs. Phase 2 : logement 2. Phase 3 : logement 4. Logement 3 en triphasé, ou sur la moins chargée après mesure
+- Tout sur la phase 1
+- Les quatre logements sur la phase 3
+- Changer de phase chaque mois
+! On ne trouve pas toujours un équilibre parfait : on calcule, puis on contrôle à la pince.
+? Que devient le neutre dans le cas de départ ?
+= Il porte la différence entre les phases : il chauffe plus que prévu
+- Il ne porte rien
+- Il porte la somme des trois phases
+- Il passe à 400 V
+! Équilibrées, les phases s’annulent dans le neutre. Déséquilibrées, le reste y passe.
+§ Un plan triphasé se lit par colonne : combien sur chaque phase, et à quelle heure.
+`
+);
+ceCas(
+  'dep',
+  `
+# 1 | Le petit déjeuner
+Tous les matins, le disjoncteur des prises de la cuisine tombe après cinq minutes.
+* Bouilloire : 2 200 W
+* Grille-pain : 1 000 W
+* Cafetière : 1 450 W
+* Disjoncteur : 16 A
+?# Quel courant quand tout marche, en ampères ? | 20,2 | A | 0.03
+! 4 650 ÷ 230 = 20,2 A.
+? Pourquoi seulement après cinq minutes ?
+= C’est une surcharge : la partie thermique met du temps à chauffer
+- C’est un court-circuit lent
+- Le différentiel se fatigue
+- La bouilloire fuit
+! 1,26 fois le calibre : trop, mais pas énorme. Un court-circuit aurait coupé tout de suite.
+? La bonne réponse au client ?
+= Ne pas tout allumer ensemble, ou créer un circuit de plus
+- Mettre un disjoncteur 25 A
+- Changer la bouilloire
+- Retirer le différentiel
+! Le fil est resté en 1,5 mm². Un 25 A le laisserait cuire.
+§ Le temps avant la coupure est déjà un diagnostic : tout de suite, un défaut ; après un moment, trop d’appareils.
+# 2 | Morte, mais pas vide
+Une prise ne marche plus. Le disjoncteur est levé.
+* Phase et neutre : 0 V
+* Phase et terre : 230 V
+* Neutre et terre : 230 V avec une lampe branchée, 0 V sans rien
+? Quel fil est coupé ?
+= Le neutre, avant cette prise
+- La phase
+- La terre
+- Aucun, la prise est grillée
+! La phase est là. Elle passe par la lampe et remonte sur le bleu, qui n’a plus de retour.
+? Pourquoi est-ce dangereux ?
+= Le fil bleu est à 230 V dès qu’un appareil est branché
+- Le disjoncteur va exploser
+- La terre est sous tension
+- Ce n’est pas dangereux
+! Celui qui touche « seulement le neutre » se fait surprendre.
+§ 0 V entre phase et neutre ne veut pas dire « pas de tension ». On mesure toujours par rapport à la terre.
+# 3 | La lampe qui baisse
+Quand le client allume son radiateur soufflant, la lampe du même circuit faiblit nettement.
+* Tension à vide : 231 V
+* Avec le radiateur (10 A) : 198 V
+* Distance au tableau : 20 m en 2,5 mm², soit 0,36 Ω aller et retour
+?# Quelle résistance totale vois-tu entre le tableau et la prise, en ohms ? | 3,3 | Ω | 0.03
+! (231 − 198) ÷ 10 = 3,3 Ω.
+? Le câble seul fait 0,36 Ω. Où est le reste ?
+= Dans une mauvaise connexion sur le trajet
+- Dans le radiateur
+- Dans le disjoncteur général
+- Le câble est trop long
+! Presque 3 Ω en trop, en un seul endroit : une borne desserrée ou un fil abîmé.
+?# Quelle puissance s’y transforme en chaleur, en watts ? | 294 | W | 0.05
+! Il reste 3,3 − 0,36 = 2,94 Ω. P = R × I² = 2,94 × 10² = 294 W.
+§ Une tension qui s’écroule en charge désigne un contact. 300 W dans un domino, c’est un départ de feu.
+# 4 | Rien de branché, et il tombe
+Un différentiel saute de temps en temps. Tu débranches tout sur un circuit de prises : il saute encore quand ce disjoncteur est levé.
+* Isolement phase-terre : plus de 200 MΩ
+* Isolement neutre-terre : 0,02 MΩ
+? Quel est le défaut ?
+= Le neutre touche la terre quelque part sur ce circuit
+- La phase touche la terre
+- Phase et neutre se touchent
+- Il n’y a pas de défaut
+! La phase est saine, c’est le bleu qui fuit.
+? Rien n’est branché sur ce circuit. D’où vient alors le courant ?
+= Des autres circuits : une partie de leur retour passe par ce neutre, puis par la terre
+- De la prise de terre
+- Du compteur
+- D’un condensateur
+! Le neutre n’est jamais exactement à 0 V. Dès qu’il a un second chemin, le courant s’y partage, et le différentiel voit la différence.
+? Pour le trouver ?
+= Hors tension, ouvrir le circuit au milieu et mesurer chaque moitié à l’isolement
+- Remplacer le différentiel
+- Remonter le disjoncteur plusieurs fois
+- Mettre un 300 mA
+! Deux ou trois ouvertures suffisent pour arriver à la bonne boîte.
+§ Un différentiel qui tombe sans rien de branché : on pense neutre-terre avant de penser appareil défectueux.
+# 5 | Vingt-deux heures trente
+Chaque soir à 22 h 30, plus rien dans la maison. Aucun levier du tableau n’est tombé.
+* Abonnement : 9 kVA
+* Chauffe-eau : 3 000 W
+* Borne de recharge : 7 400 W, programmée à 22 h 30
+? Qui a coupé ?
+= Le compteur, parce que la puissance souscrite est dépassée
+- Le différentiel du chauffe-eau
+- Le réseau, une coupure générale
+- Le parafoudre
+! 3 000 + 7 400 = 10 400 W, plus le reste de la maison, pour 9 000 autorisés.
+? La solution la moins chère ?
+= Décaler la recharge après le chauffe-eau
+- Passer à 15 kVA
+- Changer le chauffe-eau
+- Remplacer le compteur
+! Le ballon a fini en quelques heures. Une borne pilotée ferait encore mieux : elle prend ce qui reste.
+?# Le ballon de 200 L demande 9 kWh. Combien d’heures avec 3 000 W ? | 3 | h | 0
+! 9 ÷ 3 = 3 h : on lance la voiture à 1 h 30.
+§ Une panne à heure fixe a un programmateur derrière elle.
+# 6 | L’escalier qui fait tout tomber
+Depuis la pose d’un va-et-vient, les deux différentiels de la maison tombent ensemble dès qu’on allume l’escalier.
+* Phase du va-et-vient : circuit du rez-de-chaussée, différentiel 1
+* Neutre de la lampe : pris dans la boîte de l’étage, différentiel 2
+? Que voit chaque différentiel ?
+= Le premier voit un aller sans retour, le second un retour sans aller
+- Tous les deux voient un court-circuit
+- Le premier voit une surcharge
+- Rien, ils sont en panne
+! Le courant de la lampe manque dans l’un et s’ajoute dans l’autre.
+?# La lampe fait 60 W. Quel courant de différence, en mA ? | 261 | mA | 0.03
+! 60 ÷ 230 = 0,261 A. Presque neuf fois 30 mA : ils tombent aussitôt.
+? La réparation ?
+= Prendre phase et neutre sur le même circuit
+- Relier les deux neutres ensemble
+- Mettre une ampoule plus faible
+- Remplacer les deux différentiels
+! Relier les neutres aggraverait tout : les deux appareils se mélangeraient en permanence.
+§ La phase et le neutre d’un point lumineux partent du même disjoncteur. Toujours.
+# 6 | La LED qui veille
+Interrupteur ouvert, les spots LED luisent. Le client a déjà changé les ampoules deux fois.
+* Interrupteur : à voyant lumineux
+* Entre le retour et le neutre, spots enlevés : 95 V au multimètre
+? D’où vient ce petit courant ?
+= Du voyant, qui se referme à travers les ampoules
+- D’un neutre coupé
+- Du disjoncteur
+- D’un court-circuit lent
+! Le voyant est en parallèle du contact. Il lui faut un chemin : il passe par les lampes, qui s’éclairent avec presque rien.
+? 95 V au multimètre, ça prouve quoi ?
+= Pas grand-chose : l’appareil prend si peu de courant que la moindre fuite s’affiche
+- Que le circuit est sous tension normale
+- Que l’interrupteur est à l’envers
+- Que le neutre est à 95 V
+! Avec une petite charge ou un appareil basse impédance, la valeur s’effondre.
+? Deux solutions propres ?
+= Un interrupteur sans voyant, ou un petit module en parallèle de la lampe
+- Mettre une ampoule plus puissante, ou couper la terre
+- Changer le disjoncteur
+- Inverser phase et neutre
+! Le module donne un chemin au petit courant, la LED ne reçoit plus rien.
+§ Avec les LED, un milliampère suffit à créer une « panne ». On cherche le chemin, pas le coupable.
+# 6 | Le disjoncteur trop honnête
+Un C16 tombe après vingt minutes. Le client jure qu’il n’a « presque rien » branché.
+* Pince sur la phase : 13 A, stable
+* Température du disjoncteur : 71 °C
+* Ses deux voisins : 34 et 36 °C
+? 13 A, c’est sous 16. Pourquoi tombe-t-il ?
+= Sa borne est mal serrée : la chaleur du contact trompe le bilame
+- Il y a un court-circuit
+- La pince est fausse
+- Le client ment
+! Le bilame réagit à la chaleur, d’où qu’elle vienne.
+? Avant de le remplacer, que fais-tu ?
+= Hors tension, tu contrôles la borne, l’état du fil et le serrage au couple
+- Tu montes un C20
+- Tu échanges les fils avec le voisin
+- Tu attends l’hiver
+! Un fil noirci se recoupe. Si la borne a chauffé, on remplace aussi l’appareil.
+§ Un disjoncteur qui tombe sous son calibre est fatigué ou mal serré. On regarde la température avant l’étiquette.
+# 7 | Vingt-deux milliampères
+Un différentiel 30 mA tombe quand la pompe du jardin démarre. Tu le testes au contrôleur.
+* Déclenche à : 22 mA, en 28 ms
+* Fuite permanente, pompe à l’arrêt : 14 mA
+* Pompe seule, mesurée à la pince : 9 mA
+? L’appareil est-il défectueux ?
+= Non : il doit couper entre 15 et 30 mA
+- Oui, il devrait couper à 30 pile
+- Oui, 28 ms c’est trop rapide
+- On ne peut pas savoir
+! 22 mA en 28 ms : il est parfait.
+?# Quelle fuite totale quand la pompe tourne, en mA ? | 23 | mA | 0
+! 14 + 9 = 23 mA, juste au-dessus de ses 22.
+? La bonne correction ?
+= Répartir les circuits : la fuite permanente ne devrait pas dépasser 10 mA environ
+- Un différentiel 300 mA
+- Supprimer la terre de la pompe
+- Une pompe plus puissante
+! On ne rend pas la protection sourde. On met moins de monde derrière elle, ou la pompe sous son propre appareil.
+§ Avant d’accuser le dernier branché, on mesure ce qui fuyait déjà.
+# 7 | Trois tensions bizarres
+Maison en triphasé. Ce matin, le frigo a grillé et les lampes du salon éclairent à peine.
+* Phase 1 et neutre : 298 V
+* Phase 2 et neutre : 121 V
+* Phase 3 et neutre : 305 V
+* Entre phases : 400 V partout
+? Que s’est-il passé ?
+= Le neutre d’arrivée est coupé ou desserré
+- Une phase est coupée
+- Le compteur est mal réglé
+- Il y a deux phases inversées
+! Entre phases, tout est normal. Le point neutre n’est plus tenu : il se déplace selon ce qui est allumé.
+? Où la tension monte-t-elle le plus ?
+= Sur la phase la moins chargée
+- Sur la phase la plus chargée
+- Sur les trois pareil
+- Sur le fil de terre
+! Entre deux phases, les appareils sont en série : la plus grande résistance, donc le moins chargé, prend le plus de volts.
+? Ton premier geste ?
+= Couper le général
+- Débrancher seulement le frigo
+- Resserrer le neutre sous tension
+- Ajouter une lampe sur la phase 1
+! Chaque seconde détruit des appareils. Ensuite, on cherche : bornes du tableau, du branchement, et le distributeur si c’est avant.
+§ Des lampes trop fortes ici, trop faibles là : on coupe d’abord, on réfléchit après.
+# 7 | Le portail d’hiver
+Le portail électrique fait tomber le différentiel, seulement entre novembre et mars.
+* Isolement un après-midi sec : 3,2 MΩ
+* Isolement un matin de brouillard : 0,06 MΩ
+? Une seule de ces mesures est bonne. Que conclus-tu ?
+= L’humidité entre quelque part : boîte, câble ou moteur
+- La première mesure est fausse
+- Le différentiel n’aime pas le froid
+- Le moteur tire trop de courant
+! Un isolement qui dépend du temps qu’il fait désigne l’eau.
+?# À 0,06 MΩ, quelle fuite sous 230 V, en mA ? | 3,8 | mA | 0.04
+! 230 ÷ 60 000 = 0,0038 A. Pas assez à elle seule, mais elle s’ajoute au reste, et elle empire la nuit.
+? Où ouvres-tu d’abord ?
+= La boîte la plus basse et ses presse-étoupes
+- Le tableau de la maison
+- La télécommande
+- Le compteur
+! L’eau descend. On cherche au point bas, et on coupe le circuit en deux pour confirmer.
+§ Une panne de saison se mesure par mauvais temps. Par beau temps, on repart sans rien avoir vu.
+# 8 | Deux défauts qui se cachent
+Un atelier. Le différentiel tombe. Tu trouves un projecteur en défaut, tu l’enlèves : il tombe encore, moins souvent.
+* Isolement du circuit, projecteur enlevé : 0,9 MΩ
+* Même circuit, autre moitié : plus de 100 MΩ
+? 0,9 MΩ, c’est au-dessus de 0,5. Es-tu satisfait ?
+= Non : l’autre moitié est à plus de 100, ces 0,9 ne sont pas normaux
+- Oui, la norme est respectée
+- Oui, il suffit de réarmer
+- Non, il faut 1 000 MΩ partout
+! Le seuil dit si on a le droit de mettre sous tension. La comparaison dit si quelque chose cloche.
++ En continuant de couper en deux, tu arrives sur un câble pincé sous une plaque.
+? Pourquoi ne l’avais-tu pas vu au début ?
+= Le projecteur, bien pire, masquait la mesure de l’ensemble
+- Le câble s’est abîmé pendant ta recherche
+- L’appareil de mesure était déchargé
+- Le défaut est intermittent
+! En parallèle, c’est la plus petite résistance qui commande la valeur totale.
+? Quand peux-tu dire que c’est fini ?
+= Après une mesure globale propre, une remise en service et un essai en charge
+- Dès que le différentiel tient cinq minutes
+- Quand le client est d’accord
+- Après avoir changé le différentiel
+! Trouver un défaut ne prouve pas qu’il était seul.
+§ Une panne trouvée n’est pas une panne finie. On remesure tout, comme si on n’avait rien fait.
+# 8 | Le neutre qui brûle
+Boulangerie rénovée en LED, avec trois fours à variateur. Le neutre du tableau a noirci. Les phases sont sages.
+* Phase 1 : 18 A. Phase 2 : 19 A. Phase 3 : 17 A
+* Neutre : 26 A
+? Des phases équilibrées devraient donner un neutre presque nul. Pourquoi 26 A ?
+= Les courants déformés de l’électronique : ceux de rang 3 s’additionnent dans le neutre
+- La pince est mal placée
+- Une phase est inversée
+- La terre est reliée au neutre
+! À 150 Hz, les trois phases tombent en même temps : au lieu de s’annuler, elles s’ajoutent.
+? Ton multimètre simple affichait 15 A sur le neutre. Pourquoi ?
+= Il n’est pas TRMS : il se trompe sur un courant déformé
+- Il était sur le mauvais calibre de tension
+- Le neutre était débranché
+- Il mesure en continu
+! Il suppose une belle vague. Seule une valeur efficace vraie dit ce qui chauffe.
+? Que proposes-tu ?
+= Un neutre au moins aussi gros que les phases, protégé et surveillé, et un filtre si besoin
+- Un neutre plus petit, puisqu’il ne sert à rien
+- Débrancher une phase
+- Remettre des ampoules à filament
+! On dimensionne le neutre pour ce qu’il porte vraiment.
+§ Dans un bâtiment plein d’électronique, le neutre n’est plus un simple retour : c’est un conducteur chargé.
+# 8 | Personne ne ment
+Trois électriciens sont passés avant toi. Le différentiel d’un cabinet dentaire tombe « au hasard », une à deux fois par semaine.
+* Isolement de chaque circuit : plus de 50 MΩ
+* Fuite permanente : 6 mA
+* Essai du différentiel : 24 mA, 31 ms
+? Tout est bon. Que fais-tu maintenant ?
+= Tu poses un enregistreur de courant de fuite et tu demandes au client de noter l’heure
+- Tu changes le différentiel, au cas où
+- Tu déclares qu’il n’y a pas de panne
+- Tu refais toute l’installation
+! Une panne rare ne se mesure pas pendant une visite. On installe un témoin.
++ L’enregistreur montre des pointes brèves à 40 mA, toujours au moment où le compresseur s’arrête.
+? Qu’est-ce que cela désigne ?
+= Une surtension de coupure qui passe par les filtres des appareils électroniques
+- Un défaut d’isolement du compresseur
+- Un court-circuit
+- Une surcharge
+! À l’arrêt, une bobine renvoie une pointe de tension. Les condensateurs des filtres la laissent filer vers la terre.
+? Une solution sans rendre la protection moins sûre ?
+= Un différentiel de type F ou à immunité renforcée, et le compresseur sur son propre appareil
+- Un différentiel 300 mA
+- Enlever la terre des fauteuils
+- Un disjoncteur courbe D
+! Il reste à 30 mA pour les personnes, mais ignore les pointes très brèves.
+§ « Au hasard » veut dire qu’on n’a pas encore trouvé avec quoi ça coïncide.
+`
+);
+
+// ─── src/55-parcours/70kb_cas_ren_tab_mes.js ───
+/** Cas d'école : rénovation, tableaux, mesures (format : 70k_cas_ecole.js). */
+ceCas(
+  'ren',
+  `
+# 1 | Le fil vert de 1962
+Dans une boîte d’un appartement ancien, tu trouves trois fils : rouge, gris, vert uni. Le client te dit que le vert est la terre.
+* Phase supposée (rouge) et gris : 230 V
+* Rouge et vert : 230 V
+* Gris et vert : 0 V
+? Que peux-tu affirmer ?
+= Que le gris et le vert sont proches de 0 V : l’un est le neutre, l’autre peut être une terre ou un deuxième neutre
+- Que le vert est la terre
+- Que le gris est la phase
+- Que l’installation est aux normes
+! La terre et le neutre sont tous les deux proches de 0 V. La tension seule ne les distingue pas.
+? Pour en être sûr ?
+= Hors tension, mesurer la continuité du vert jusqu’à la borne de terre du tableau
+- Regarder la couleur de plus près
+- Demander au voisin
+- Le brancher et voir si ça saute
+! Un vert uni a pu servir à tout avant les règles actuelles.
+§ Les vieilles couleurs racontent une époque, pas une fonction. On identifie par la mesure.
+# 2 | Six points, un seul budget
+Maison de 1970. Le client a 1 200 €. Tu as relevé :
+* Tableau : fusibles à broche, pas de différentiel 30 mA
+* Terre : 65 Ω, présente dans la cuisine seulement
+* Salle de bains : un radiateur en métal sans terre, à 40 cm de la douche
+* Salon : prises jaunies, mais serrées
+? Que fais-tu en premier ?
+= Poser les différentiels 30 mA et traiter la salle de bains
+- Changer les prises jaunies
+- Refaire l’éclairage du salon
+- Attendre qu’il ait tout le budget
+! On va d’abord là où l’eau, le métal et l’absence de protection se rencontrent.
+? Avec 65 Ω, la prise de terre convient-elle ?
+= Oui, sous 100 Ω avec un branchement de 500 mA
+- Non, il faut 10 Ω
+- Non, il faut 50 Ω exactement
+- Oui, quelle que soit la valeur
+! Reste à l’amener jusqu’aux autres pièces.
+§ Un petit budget se dépense par ordre de danger, et le reste se note sur le devis pour plus tard.
+# 3 | Le mur qu’on ne touche pas
+Il faut alimenter une prise contre un mur porteur en béton armé, dans un immeuble de 1974.
+* Passage possible : plinthe technique, moulure, saignée
+* Diagnostic amiante : non fourni
+? La saignée est la plus discrète. Alors ?
+= Non : on n’entaille pas un mur porteur, et sans repérage amiante on ne perce pas
+- Oui, si elle fait moins de 5 cm
+- Oui, si on la rebouche le jour même
+- Oui, avec un masque
+! Deux raisons indépendantes, et une seule suffirait.
+? Le client insiste pour ne rien voir. Tu proposes ?
+= Une plinthe technique peinte, avec un compartiment pour les courants faibles
+- Un câble collé puis enduit
+- Un cordon sous la moquette
+- Une prise sur batterie
+! Peinte de la couleur du mur, on l’oublie en une semaine.
+§ Avant 1997 : amiante. Béton armé : pas de saignée. On pose la question avant de sortir l’outil.
+# 4 | Le congélateur de Mme Prieur
+Tu refais le tableau d’une maison habitée. Coupure prévue : 6 heures. Elle a un congélateur plein, un respirateur de nuit, et une alarme.
+? Que prépares-tu avant de couper ?
+= Une alimentation provisoire protégée pour ce qui ne peut pas attendre, et l’heure de fin annoncée
+- Rien, 6 heures ça passe
+- Un sac de glaçons
+- Une rallonge depuis le voisin, sans le prévenir
+! Un congélateur fermé tient une journée. Le respirateur, lui, doit être prêt pour la nuit, quoi qu’il arrive.
+? À 17 h, tu découvres un circuit inconnu qui alimente la chaudière. Tu…
+= Le testes, le repères, le protèges, et tu préviens si l’heure change
+- Le laisses débranché sans rien dire
+- Le raccordes au hasard
+- Reviens la semaine suivante
+! Les surprises sont normales en rénovation. Le silence, non.
+§ Chez les gens, le planning fait partie de l’installation.
+# 5 | La maison en trois couches
+Maison de 1955, refaite en 1980, bricolée en 2010. Tu ouvres un interrupteur : un fil en tissu, un H07V-U, et un câble souple.
+? Quel est le premier travail sur une telle maison ?
+= Un relevé complet : quel fil alimente quoi, dans quel état, avec quelle protection
+- Remplacer tous les interrupteurs
+- Changer le tableau
+- Peindre les boîtes
+! Sans relevé, chaque choix est un pari.
+? Sur le fil en tissu, tu mesures 0,4 MΩ d’isolement. Verdict ?
+= Il est sous 0,5 MΩ : on l’abandonne et on tire du neuf
+- Il a tenu 70 ans, il tiendra encore
+- On ajoute du ruban isolant
+- On met un différentiel et on le garde
+! Le caoutchouc sec tombe en poussière au premier pliage : il sera pire après ton passage.
+? Le client demande un prix ferme tout de suite. Tu réponds ?
+= Un prix pour ce qui est vu, et une ligne « découvertes » chiffrée à l’heure
+- Un prix au hasard
+- Gratuit s’il y a des surprises
+- « On verra bien »
+! Écrire ce qu’on ne sait pas évite la dispute de la fin.
+§ Une vieille maison se lit comme des couches de terrain. On relève d’abord, on promet ensuite.
+# 6 | Le différentiel qui révèle tout
+Tu poses un 30 mA dans une maison qui n’en avait jamais eu. Il tombe aussitôt. Le client : « Avant votre passage, ça marchait ! »
+* Isolement global, tout branché : 0,008 MΩ
+? Que lui expliques-tu ?
+= Le défaut existait déjà ; personne ne le voyait, et maintenant l’appareil le montre
+- Que le différentiel est défectueux
+- Qu’il faut s’habituer
+- Qu’il a trop d’appareils
+! La maison fuyait depuis des années. C’est justement ce qu’on voulait savoir.
+?# À 0,008 MΩ, quelle fuite sous 230 V, en mA ? | 28,8 | mA | 0.03
+! 230 ÷ 8 000 = 0,0288 A : largement de quoi faire tomber un 30 mA, qui coupe entre 15 et 30.
++ Tu débranches tout. L’isolement remonte à 0,08 MΩ, le différentiel tient… jusqu’au soir.
+? Ta suite ?
+= Circuit par circuit, hors tension, jusqu’à trouver les mauvais fils, puis les remplacer
+- Un 300 mA à la place
+- Remettre l’ancien tableau
+- Facturer et partir
+! 0,08 MΩ reste six fois sous le minimum. Ça retombera.
+§ Un différentiel neuf sur du vieux trouve ce que tout le monde ignorait. On le dit au client avant, pas après.
+# 6 | Le neutre commun
+En refaisant un tableau de 1978, tu trouves un seul gros fil bleu pour trois circuits, chacun avec sa phase.
+* Installation : monophasée
+* Phases : trois fils de 2,5 mm², fusibles de 20 A
+* Neutre commun : 2,5 mm²
+?# Si les trois circuits sont à 15 A, quel courant dans le neutre, en ampères ? | 45 | A | 0
+! En monophasé, les trois retours s’additionnent : 3 × 15 = 45 A dans un fil prévu pour 20.
+? Pourquoi aucun fusible n’a jamais fondu ?
+= Chaque fusible ne voit que sa phase : personne ne surveille le neutre
+- Les fusibles étaient trop vieux
+- Le neutre ne chauffe pas
+- La terre aidait
+! C’est le fil le plus chargé, et le seul sans protection.
+? Que fais-tu ?
+= Un neutre par circuit, chacun sur le même disjoncteur que sa phase
+- Un neutre commun en 6 mm²
+- Un seul disjoncteur de 63 A
+- Rien, ça a tenu 40 ans
+! C’est aussi obligatoire pour que les différentiels fonctionnent.
+§ Un neutre partagé porte la somme. Une phase, un neutre, un disjoncteur.
+# 6 | La cloison humide
+Tu dois ajouter une prise dans une cuisine en rez-de-jardin. Le mur est froid, la peinture cloque au bas.
+* Isolement d’une prise existante sur ce mur : 0,7 MΩ
+* Prises des autres murs : plus de 200 MΩ
+? 0,7 est au-dessus du minimum. Poses-tu la nouvelle prise ici ?
+= Non : l’écart montre que l’eau est déjà dans la boîte
+- Oui, c’est conforme
+- Oui, plus haut de 10 cm
+- Non, il faut 0,5 pile
+! Demain il pleuvra, et 0,7 deviendra 0,2.
+? Que dis-tu au client ?
+= De traiter l’humidité d’abord, et de laisser la prise sur un mur sain
+- De chauffer davantage
+- De peindre avec une peinture étanche
+- Que ce n’est pas ton métier, sans autre mot
+! Tu ne répares pas le mur, mais tu dois signaler ce que tu as vu.
+§ On ne construit pas une installation neuve dans un mur malade.
+# 7 | Le plafond de l’entresol
+Tu dois poser 12 spots LED dans un faux plafond, sous 20 cm de laine de verre, au-dessus d’une chambre.
+* Spots choisis par le client : modèles ouverts, non prévus pour être couverts
+? Quel est le risque ?
+= Sans refroidissement, le driver et le spot surchauffent : panne, voire feu
+- La laine absorbe la lumière
+- Aucun, une LED ne chauffe pas
+- Le différentiel tombera
+! Une LED chauffe peu, mais dans un sac de couchage, tout finit par chauffer.
+? Deux solutions correctes ?
+= Des spots prévus pour être recouverts, ou une protection qui garde un vide autour
+- Couper la laine en carrés, ou baisser la tension
+- Des spots plus puissants, ou un ventilateur
+- Du ruban aluminium
+! On ne découpe pas l’isolant à tout va : on perd la chaleur de la chambre, et de l’air humide passe.
+?# 12 spots de 6 W : quel courant au total, en ampères ? | 0,31 | A | 0.05
+! 72 ÷ 230 = 0,31 A. Presque rien. Mais l’appel de courant au démarrage peut dépasser 100 fois cette valeur, pendant un instant.
+§ Un spot encastré se choisit d’abord d’après ce qu’il y a au-dessus.
+# 7 | La salle de bains sans terre
+Appartement de 1965 au 4e étage. Pas de terre dans les étages. Le client veut un sèche-serviettes et un lave-linge dans la salle de bains.
+? Peux-tu utiliser la conduite d’eau comme prise de terre ?
+= Non, c’est interdit, et un tronçon en plastique peut l’avoir coupée
+- Oui, si elle est en cuivre
+- Oui, au-dessus du 3e étage
+- Oui, avec un collier neuf
+! Et le jour d’un défaut, toute la colonne d’eau de l’immeuble serait sous tension.
+? D’où faire venir la terre ?
+= De la colonne de l’immeuble, avec l’accord de la copropriété
+- D’un piquet dans un pot de fleurs
+- Du neutre
+- Du radiateur du chauffage central
+! C’est une partie commune : syndic, vote parfois, et une colonne qui servira à tous.
+? En attendant ?
+= Des appareils de classe II et un 30 mA, et pas de lave-linge ici
+- Le lave-linge sur une rallonge
+- Un disjoncteur 10 A
+- Rien, tout est permis
+! Le lave-linge est de classe I : sans terre, son premier défaut est pour celui qui le touche.
+§ Pas de terre ? On n’en invente pas une. On limite à la classe II et on fait venir la vraie.
+# 7 | Le relevé qui ment
+Tu numérotes les circuits d’un vieux tableau. Tu coupes le fusible 4 : la cuisine s’éteint. Tu notes « 4 : cuisine ».
++ Le lendemain, 4 coupé, un collègue prend une décharge dans la cuisine.
+? Qu’avais-tu oublié ?
+= De vérifier chaque point de la pièce : la hotte était sur un autre circuit
+- De mettre des gants
+- De couper le 5
+- De noter la date
+! « La cuisine s’éteint » voulait dire « la lampe s’éteint ».
+? La bonne méthode ?
+= Couper un seul circuit et tester toutes les prises, lampes et sorties de câble de la maison
+- Couper pièce par pièce
+- Demander au propriétaire
+- Se fier aux couleurs
+! C’est long. Une heure de repérage évite une journée d’erreurs.
+? Et tant que ce n’est pas fini ?
+= On consigne par le général, et le VAT a le dernier mot
+- On travaille d’une main
+- On ne travaille que le jour
+- On prévient la famille
+! Le repérage aide à choisir. Le VAT autorise.
+§ Un circuit porte le nom de tout ce qu’il alimente, pas de la première chose qui s’éteint.
+# 8 | Garder ou refaire
+Maison de 1995 en vente. L’acheteur te demande : « On refait tout ? »
+* Terre : 40 Ω, présente partout
+* Tableau : un seul différentiel 30 mA de 40 A, disjoncteurs
+* Fils : H07V-U sous gaine, 2,5 et 1,5 mm², isolement supérieur à 100 MΩ
+* Cuisine : 3 prises, plaque sur un circuit en 4 mm² sous 32 A
+? Quel est le défaut le plus grave ?
+= La plaque : du 4 mm² protégé à 32 A au lieu de 25
+- Le nombre de prises
+- Le différentiel unique
+- L’âge de la maison
+! C’est le seul point où un fil peut chauffer sans que rien ne coupe.
+? Ta réponse à l’acheteur ?
+= On garde les fils, on refait le tableau, la ligne de la plaque et la cuisine
+- On refait tout, c’est plus simple
+- On ne touche à rien
+- On change seulement les prises
+! Remplacer des fils sains coûte cher et n’apporte rien.
+? Pour la plaque, en attendant les travaux ?
+= Un disjoncteur 25 A tout de suite, et moins de feux en même temps
+- Un disjoncteur 40 A
+- Rien, elle marche
+- Une multiprise
+! On ramène la protection à ce que le fil supporte. C’est provisoire et immédiat.
+§ Rénover, c’est savoir quoi garder. On le prouve par des mesures, pas par une date de construction.
+# 8 | Le mystère des 80 volts
+Ancienne ferme. Entre l’évier en inox et le robinet, le chien refuse de boire et toi, tu sens un picotement.
+* Évier et robinet : 78 V alternatif
+* Prise de terre de la maison : 480 Ω
+* Pompe du puits : dans la cave, classe I
+? Que raconte cette mesure ?
+= Une masse en défaut n’est pas ramenée à zéro, car la terre est trop mauvaise
+- C’est de l’électricité statique
+- C’est normal à la campagne
+- L’évier est mal nettoyé
+! Avec 480 Ω, le courant de défaut reste trop faible pour faire tomber la tension, et peut-être pour faire couper.
+?# Quel courant part à la terre si 78 V restent sur 480 Ω, en mA ? | 163 | mA | 0.03
+! 78 ÷ 480 = 0,163 A. Un 30 mA aurait coupé : il n’y en a donc pas, ou il est mort.
+? L’ordre des travaux ?
+= Couper la pompe, poser un 30 mA, refaire la terre, puis relier tout le métal
+- Refaire la terre d’abord et laisser la pompe tourner
+- Changer l’évier
+- Mettre un tapis en caoutchouc
+! On supprime la source, on met la protection qui coupe, puis on construit durablement.
+§ Un picotement est un avertissement. La prochaine fois, quelqu’un sera mouillé.
+# 8 | La réception difficile
+Fin d’une rénovation complète. Le client refuse de payer : « Le salon n’a que 6 prises, et l’interrupteur de la chambre est à gauche. »
+* Plan signé : 7 prises dans le salon de 28 m², interrupteur à droite de la porte
+* Posé : 6 prises, interrupteur à gauche
+? Sur les prises, qui a raison ?
+= Lui : la norme et le plan signé en demandent 7
+- Toi : 5 suffisent toujours
+- Personne
+- L’architecte
+! 28 m² ÷ 4 = 7. Au-dessus de 20 m², la surface compte.
+? Sur l’interrupteur ?
+= Lui aussi : on a changé le sens de la porte sans le faire écrire
+- Toi : gauche ou droite, c’est pareil
+- La norme impose la droite
+- Le menuisier
+! Un changement en cours de chantier se note et se signe, même pour un interrupteur.
+? Tu proposes ?
+= Un procès-verbal avec ces deux réserves, une date de reprise, et le paiement du reste
+- Un avocat
+- Une remise de 50 %
+- De reprendre ton matériel
+! Les réserves permettent d’accepter le chantier sans abandonner ce qui manque.
+§ La fin du chantier se prépare au début : un plan signé, et chaque changement écrit.
+`
+);
+ceCas(
+  'tab',
+  `
+# 1 | Lequel protège qui ?
+Une rangée : un interrupteur différentiel 40 A 30 mA, puis cinq disjoncteurs.
+? Quelqu’un touche la carcasse d’un lave-linge en défaut. Qui coupe ?
+= L’interrupteur différentiel
+- Le disjoncteur du lave-linge
+- Les deux ensemble, toujours
+- Personne
+! La fuite passe par la terre : c’est la différence entre l’aller et le retour qui le fait agir.
+? Un tournevis relie phase et neutre dans une prise. Qui coupe ?
+= Le disjoncteur de cette prise
+- L’interrupteur différentiel
+- Le parafoudre
+- Le compteur
+! Aucun courant ne part à la terre. C’est le magnétique du disjoncteur qui réagit.
+§ Fuite : le différentiel. Trop de courant : le disjoncteur. Ils ne se remplacent pas.
+# 2 | Le coffret trop court
+Un T4 a besoin de : 3 interrupteurs différentiels, 14 disjoncteurs, un contacteur de 1 module, un télérupteur.
+* Interrupteur différentiel : 2 modules
+* Disjoncteur Ph+N : 1 module
+?# Combien de modules en tout ? | 22 | modules | 0
+! 3 × 2 + 14 + 1 + 1 = 22.
+?# Et avec 20 % de réserve ? (arrondi au-dessus) | 27 | modules | 0
+! 22 × 1,2 = 26,4, donc 27.
+? Coffret de 2 rangées de 13 ou de 3 rangées de 13 ?
+= 3 rangées : 26 places ne suffisent pas
+- 2 rangées : 26, c’est presque pareil
+- 2 rangées, sans réserve
+- 4 rangées, obligatoire
+! Il manquerait une place tout de suite, et toutes les autres dans deux ans.
+§ Le coffret se choisit avec la réserve comprise, pas avec l’espoir que rien ne change.
+# 3 | Le tableau sans étiquettes
+Tableau de 1988 : 9 disjoncteurs, aucun repère. Tu veux savoir ce que chacun alimente, client présent, sans tout couper trop longtemps.
+? La méthode la plus sûre ?
+= Un circuit coupé à la fois, et on teste toute la maison
+- On suit les fils à l’œil
+- On regarde les calibres et on devine
+- On coupe tout et on rallume au hasard
+! Un calibre donne une idée, pas une preuve.
++ Le disjoncteur 7 baissé, rien ne s’éteint.
+? Que fais-tu du 7 ?
+= Tu cherches encore : extérieur, cave, VMC, alarme, et tu ne le supprimes pas avant d’avoir trouvé
+- Tu l’enlèves, il ne sert à rien
+- Tu le marques « libre »
+- Tu le remplaces par un cache
+! Le jour où la pompe de relevage de la cave ne partira pas, ce sera le 7.
+§ Un circuit inconnu reste un circuit. On écrit « à identifier », pas « inutile ».
+# 4 | Le parafoudre au bout du monde
+Un collègue a posé un parafoudre. Les fils font 70 cm vers la phase et 60 cm vers la terre.
+? Pourquoi la longueur est-elle un défaut ?
+= La montée du courant est si brutale que chaque mètre de fil ajoute environ 1 000 V
+- Le fil coûte cher
+- La résistance devient trop forte
+- Le parafoudre ne voit plus la foudre
+! À ces vitesses, c’est l’effet de bobine du fil qui compte, pas sa résistance.
+? Quelle longueur totale viser ?
+= 50 cm au plus
+- 2 m
+- 5 cm
+- Peu importe avec du gros fil
+! Phase, parafoudre, terre : la somme des trois bouts.
+? Comment faire si le tableau est grand ?
+= Placer le parafoudre près du bornier de terre et amener la phase jusqu’à lui et repartir
+- Enrouler les fils pour faire propre
+- Mettre deux parafoudres
+- Passer les fils derrière le coffret
+! Le câblage « en V » : on passe par ses bornes au lieu de faire une dérivation.
+§ Un parafoudre bien choisi et mal câblé ne protège rien.
+# 5 | Triphasé, pour quoi faire ?
+Client en 12 kVA triphasé. Il a une plaque de 7 kW monophasée. Tout coupe quand il cuisine.
+* 12 kVA triphasé : 20 A par phase
+?# Combien d’ampères demande la plaque à fond ? | 30,4 | A | 0.03
+! 7 000 ÷ 230 = 30,4 A, sur une seule phase.
+? Pourquoi ça coupe alors que 7 kW, c’est moins que 12 kVA ?
+= La plaque est sur une seule phase, limitée à 20 A
+- Le compteur est mal réglé
+- La plaque est en court-circuit
+- Le neutre est trop petit
+! 12 kVA se partagent en trois fois 4.
+? Deux sorties possibles ?
+= Raccorder la plaque sur deux phases si la notice le permet, ou repasser en monophasé
+- Un disjoncteur 40 A sur la phase 1
+- Trois plaques
+- Un parafoudre triphasé
+! Beaucoup de plaques acceptent « 2 phases + neutre ». En monophasé, 12 kVA donnent 60 A d’un coup.
+§ En triphasé, on raisonne phase par phase. Le total ne veut rien dire.
+# 6 | Le différentiel qui chauffe
+Rangée sous un interrupteur différentiel 40 A. Il est brun autour des bornes. Il ne tombe jamais.
+* Pince sur l’arrivée, un soir d’hiver : 51 A
+* Dessous : trois radiateurs, un chauffe-eau, la cuisine
+? Pourquoi n’a-t-il pas coupé à 51 A ?
+= Il ne protège pas contre les surcharges : il ne regarde que les fuites
+- Il est en panne
+- 51 A, c’est normal pour un 40
+- Il coupe seulement en été
+! Le 40 A dit ce que ses contacts supportent, pas à quoi il coupe.
+? Qui aurait dû limiter ?
+= Celui qui a composé la rangée : amont ou aval, l’un des deux devait être respecté
+- Le client
+- Le disjoncteur du chauffe-eau
+- Le parafoudre
+! Le branchement est réglé à 60 A : la règle de l’amont demandait un 63 A.
+? Que fais-tu ?
+= Un 63 A neuf, ou deux rangées, et on recoupe les fils noircis
+- Un ventilateur
+- Un 30 mA de plus en série
+- On serre plus fort
+! Un appareil qui a chauffé se remplace : ses ressorts sont détendus.
+§ Un interrupteur différentiel trop petit brûle en silence. Personne d’autre ne le surveille.
+# 6 | Le repiquage de trop
+Pour gagner du temps, un collègue a alimenté quatre disjoncteurs en pontant de l’un à l’autre avec du 2,5 mm².
+* Disjoncteurs : 20 A, 20 A, 16 A, 32 A
+? Quel est le problème ?
+= Le premier pont porte la somme des quatre, dans un fil prévu pour 20 A
+- C’est laid
+- Il manque un neutre
+- Il faut du fil souple
+! Jusqu’à 88 A en théorie. Aucun appareil ne protège ce bout de fil.
+? Même avec du 10 mm², tu ne ferais pas ça. Pourquoi ?
+= Deux fils de sections différentes dans une borne serrent mal, et tout dépend de la première
+- Le 10 mm² est interdit en tableau
+- Le 10 mm² est trop lourd
+- C’est trop rapide à faire
+! Une borne accepte ce que sa notice dit. Au-delà, elle chauffe.
+? La bonne solution ?
+= Un peigne, ou un répartiteur avec un fil par départ
+- Un domino dans le coffret
+- Un seul disjoncteur 63 A
+- De la soudure
+! Le peigne porte 63 A ou plus et donne la même alimentation à chacun.
+§ Dans un tableau, on distribue. On ne fait pas la chaîne.
+# 6 | Presque parfait
+Tu contrôles un tableau neuf. Tout semble bon : 3 différentiels, 15 circuits, étiquettes, terre.
+* Différentiel 1, type AC : 6 circuits, dont le lave-linge
+* Différentiel 2, type A : 9 circuits
+* Différentiel 3, type A : la borne de recharge
+? Combien de fautes vois-tu ?
+= Deux : lave-linge sous un type AC, et 9 circuits sous le deuxième
+- Aucune
+- Une seule
+- Quatre
+! 8 circuits au plus par interrupteur différentiel, et le lave-linge demande un type A.
+? La correction la plus simple ?
+= Mettre le lave-linge à la place d’un éclairage du deuxième, et passer un autre circuit sur le premier
+- Supprimer un circuit
+- Mettre tout sous le troisième
+- Ajouter un parafoudre
+! Il faut finir avec 8 circuits au plus sur le deuxième, lave-linge compris. Un échange, puis un transfert.
+§ On contrôle un tableau avec une liste, pas avec une impression.
+# 7 | La sélectivité perdue
+Dans un petit hôtel, un court-circuit dans une chambre éteint tout l’étage.
+* Chambre : C16
+* Tête d’étage : C25
+* Courant de court-circuit à la chambre : 900 A
+? Pourquoi les deux tombent-ils ?
+= 900 A dépassent le seuil magnétique des deux : ils réagissent en même temps
+- Le C25 est trop petit
+- Le C16 est en panne
+- Il y a deux courts-circuits
+! C16 : 80 à 160 A. C25 : 125 à 250 A. À 900, tout le monde voit rouge.
+? Comment garder l’étage allumé ?
+= Un appareil de tête sélectif ou retardé, choisi dans les tableaux du fabricant
+- Un C32 en tête
+- Un C10 dans la chambre
+- Un fusible dans la lampe
+! Changer de calibre ne suffit pas quand le court-circuit est aussi fort. Il faut du temps ou une vraie coordination.
+? Pour une surcharge à 24 A dans la chambre, qui coupe ?
+= Le C16 seul : le C25 ne la voit même pas
+- Le C25 seul
+- Les deux
+- Aucun
+! Sur les surcharges, l’écart de calibre suffit.
+§ Sélectifs en surcharge ne veut pas dire sélectifs en court-circuit. Ça se vérifie dans une table.
+# 7 | Le pouvoir de coupure oublié
+Un atelier est à 15 m du transformateur. Le tableau est équipé de disjoncteurs domestiques.
+* Marquage : 4500 dans un rectangle
+* Court-circuit calculé à l’arrivée : 9 kA
+? Que se passe-t-il lors d’un court-circuit franc ?
+= Le disjoncteur peut ne pas réussir à couper : arc entretenu, explosion du boîtier
+- Il coupe plus vite
+- Il coupe normalement, 4 500 est très grand
+- Le transformateur coupe à sa place, sans risque
+! Il est construit pour interrompre 4 500 A, pas 9 000.
+? Dans une maison au bout d’une ligne, pourquoi 3 000 A suffisent-ils ?
+= Les câbles du réseau et du branchement limitent le courant
+- Les gens font attention
+- La tension est plus basse
+- Le différentiel aide
+! Chaque mètre de câble ajoute de la résistance : le court-circuit devient plus faible.
+? Tu choisis ?
+= Des appareils de 10 kA, ou une association prévue par le fabricant avec la tête
+- Des 6 kA
+- Des calibres plus gros
+- Deux appareils en série
+! Le pouvoir de coupure doit dépasser le court-circuit possible à cet endroit précis.
+§ Près du transformateur, on demande d’abord : combien en cas de court-circuit ?
+# 7 | Le tableau qui sent le poisson
+Odeur étrange près d’un tableau, plus forte le soir. Rien ne tombe.
+* Caméra, tableau chargé : borne du disjoncteur 6 à 96 °C, les autres à 38
+* Courant dans ce départ : 11 A
+? 11 A sur un C20, est-ce la cause ?
+= Non : le courant est faible, c’est le contact qui est mauvais
+- Oui, il est surchargé
+- Oui, un C20 chauffe toujours
+- Non, c’est la caméra
+! Un écart de 58 °C avec les voisins, à courant modéré : la borne.
+?# Si le contact fait 0,3 Ω, combien de watts à 11 A ? | 36 | W | 0.03
+! 0,3 × 11² = 36 W, dans un point minuscule et sans air.
+? Pourquoi une odeur de poisson ?
+= Certains plastiques des bornes dégagent cette odeur quand ils surchauffent
+- Une souris
+- L’ozone de la foudre
+- L’humidité
+! C’est un signe connu : on coupe et on cherche tout de suite.
+§ Une odeur dans un tableau est une mesure. On coupe avant de comprendre.
+# 8 | Refaire sans arrêter
+Cabinet médical, ouvert six jours sur sept. Il faut changer le tableau. Un frigo à vaccins, un serveur, 14 circuits.
+* Coupure maximale acceptée : dimanche, 8 heures
+? Quelle préparation fait gagner le plus de temps ?
+= Câbler et tester le nouveau tableau à l’atelier, avec un repérage complet des anciens départs
+- Venir plus nombreux
+- Couper dès samedi soir
+- Acheter des outils neufs
+! Le jour J, il ne reste qu’à transférer des fils déjà numérotés.
+? Le frigo à vaccins ?
+= Une alimentation provisoire protégée, testée avant la coupure
+- 8 heures, ça tient
+- Des glaçons
+- Le débrancher en dernier
+! On ne parie pas sur des vaccins. Et on note la température avant et après.
+? À 16 h, il reste deux circuits douteux. Tu…
+= Remets en service ce qui est contrôlé, laisses ces deux-là consignés, et l’écris
+- Branches tout, on verra lundi
+- Prolonges jusqu’à minuit sans prévenir
+- Remets l’ancien tableau
+! Mieux vaut une salle d’attente sans prise qu’un doute sous tension.
+§ Une refonte se gagne la semaine d’avant.
+# 8 | Le client qui veut 63 A
+Commerce en 9 kVA monophasé, réglé à 45 A. Il veut 12 kVA pour une vitrine froide. Arrivée en 10 mm² sur 22 m, posée en apparent.
+* Courant admissible du câble dans ces conditions : 57 A
+* Nouveau réglage nécessaire : 60 A
+? Le câble convient-il ?
+= Non : 57 A admissibles pour une protection à 60
+- Oui, 57 est presque 60
+- Oui, la vitrine ne prend que 6 A
+- Non, il faut du 50 mm²
+! Courant d’emploi ≤ protection ≤ courant admissible. La dernière condition casse.
+?# Chute de tension actuelle à 45 A (0,0225 Ω·mm²/m), en volts ? | 4,5 | V | 0.04
+! 2 × 0,0225 × 22 × 45 ÷ 10 = 4,46 V, soit 1,9 %.
+? La suite logique ?
+= Remplacer l’arrivée en 16 mm², vérifier les différentiels, puis demander le changement d’abonnement
+- Demander l’abonnement et voir si ça tient
+- Régler à 60 A tout de suite
+- Mettre la vitrine sur une prise du bureau
+! Dans cet ordre : sinon, le jour du changement, l’installation n’est plus protégée.
+§ Un abonnement plus gros commence par le câble qui l’amène.
+# 8 | La panne d’après chantier
+Trois jours après ta refonte, le client appelle : le différentiel 2 tombe le soir.
+* À la livraison : isolement supérieur à 100 MΩ sur chaque circuit, déclenchement à 23 mA
+* Depuis : il a branché un aquarium, une box, un téléviseur et un onduleur informatique sur le même circuit
+? Par quoi commences-tu ?
+= Relire tes essais, puis mesurer la fuite actuelle à la pince
+- T’excuser et changer le différentiel
+- Dire que ce n’est pas ta faute
+- Refaire le tableau
+! Tes essais datés montrent que l’installation était saine : on cherche ce qui a changé.
+* Fuite sur ce circuit : 19 mA
+? Conclusion ?
+= Une somme de petites fuites, à répartir sur deux différentiels
+- Un défaut dans l’aquarium, forcément
+- Ton tableau est mal câblé
+- Le différentiel est trop sensible
+! On vérifie quand même l’aquarium : eau et électricité ne font pas bon ménage.
+? Qui paie ?
+= Ça se discute, mais tes mesures écrites évitent que ce soit une dispute
+- Toi, forcément
+- Lui, forcément
+- L’assurance
+! Un geste commercial est possible quand on sait qu’on n’a pas commis de faute.
+§ Une fiche d’essais datée vaut un témoin.
+`
+);
+ceCas(
+  'mes',
+  `
+# 1 | Le multimètre muet
+Tu mesures une prise que tu sais bonne. L’écran affiche 0,3 V.
+* Sélecteur : V continu
+* Cordons : COM et VΩ
+? Quelle est l’erreur ?
+= Le sélecteur est en continu : le secteur est alternatif
+- Les cordons sont inversés
+- La prise est morte
+- La pile est vide
+! En moyenne, une vague vaut zéro. En position continu, c’est ce que l’appareil affiche.
+? Pourquoi cette erreur est-elle dangereuse ?
+= On peut croire le circuit hors tension
+- Elle détruit l’appareil
+- Elle fait sauter le disjoncteur
+- Elle ne l’est pas
+! C’est pour ça qu’on ne prouve jamais une absence de tension avec un multimètre.
+§ Avant de croire l’écran, on relit le sélecteur, les bornes et l’unité.
+# 2 | La pince qui dit zéro
+Tu pinces le câble d’un radiateur qui chauffe. La pince affiche 0,0 A.
+? Pourquoi ?
+= Tu as entouré l’aller et le retour ensemble
+- Le radiateur ne consomme rien
+- La pince ne mesure que le continu
+- Le câble est blindé
+! Les deux champs magnétiques s’annulent.
+? Où pincer ?
+= Un seul fil, par exemple au tableau, sur la phase du disjoncteur
+- Sur la gaine, plus près du radiateur
+- Sur le fil de terre
+- Autour du tableau entier
+! Un accessoire séparateur de fils permet aussi de le faire sur une prise.
+?# Tu lis 6,5 A sous 230 V. Quelle puissance, en watts ? | 1495 | W | 0.02
+! 6,5 × 230 = 1 495 W : c’est bien un radiateur de 1 500 W.
+§ Une pince, un seul fil. Et un zéro surprenant se vérifie.
+# 3 | Le bip trompeur
+Tu testes la terre d’une prise au bipeur : ça bipe. Le client a pourtant pris une décharge sur sa machine à laver.
+* Seuil du bip : 40 Ω
+* Valeur affichée : 31 Ω
+? La liaison est-elle bonne ?
+= Non : un fil de terre de 20 m fait moins de 0,2 Ω
+- Oui, ça bipe
+- Oui, 31 est sous 100
+- On ne peut pas savoir
+! 100 Ω, c’est la limite de la prise de terre dans le sol, pas celle du fil.
+? Où est probablement le défaut ?
+= Une connexion oxydée ou desserrée sur le vert-jaune
+- Dans le piquet
+- Dans la phase
+- Dans le multimètre
+! 31 Ω sur un fil, c’est un mauvais contact.
+§ Le bip dit « peut-être ». Le chiffre dit oui ou non.
+# 4 | Isolement : la vie de l’électronique
+Tu dois mesurer l’isolement d’un appartement meublé, sous 500 V continus.
+? Avant d’appuyer sur le bouton, tu…
+= Coupes, débranches les appareils, isoles le parafoudre, et relies phase et neutre
+- Coupes seulement le général
+- Préviens les voisins
+- Règles l’appareil sur 1 000 V pour aller plus vite
+! 500 V tueraient une box ou un variateur. Relier phase et neutre évite de les traverser.
+* Résultat : 0,31 MΩ
+? Tu as oublié quelque chose de courant. Quoi ?
+= Un appareil fixe encore raccordé : voyant, minuterie, détecteur
+- De tourner le différentiel
+- De brancher la terre
+- De changer la pile
+! Un voyant ou un détecteur a ses propres résistances. On les isole avant de conclure à un défaut.
++ Tu débranches un détecteur : 180 MΩ.
+? Tu notes ?
+= 180 MΩ, avec la mention du détecteur débranché pour l’essai
+- 0,31 MΩ
+- La moyenne des deux
+- Rien
+! On écrit les conditions : c’est ce qui rend la mesure utile dans cinq ans.
+§ Une mesure sans ses conditions est un chiffre, pas une preuve.
+# 5 | La boucle et la terre
+Maison en TT. Tu n’as pas de place pour planter des piquets. Tu mesures l’impédance de boucle phase-terre.
+* Boucle : 48 Ω
+* Branchement : 500 mA
+? Peux-tu en déduire quelque chose sur la prise de terre ?
+= Oui : elle vaut un peu moins de 48 Ω, donc elle convient
+- Non, ça n’a aucun rapport
+- Oui : elle vaut 96 Ω
+- Oui : elle vaut 0 Ω
+! La boucle comprend la terre de la maison et celle du transformateur. Si le tout fait 48, une partie fait moins.
+?# Quel courant de défaut franc, en ampères ? | 4,8 | A | 0.03
+! 230 ÷ 48 = 4,8 A : 160 fois le seuil d’un 30 mA, mais bien trop peu pour un disjoncteur.
+? Un voisin a une boucle de 0,4 Ω. Il se vante d’une terre exceptionnelle. Ton avis ?
+= C’est suspect : le neutre est peut-être relié à la terre dans son installation
+- Bravo
+- Son appareil est en ohms continus
+- Il habite près de la mer
+! Une vraie prise de terre descend rarement si bas. Il faut vérifier, pas féliciter.
+§ Une mesure trop belle mérite autant de méfiance qu’une mesure trop mauvaise.
+# 6 | La température du voisin
+Caméra thermique sur un tableau : une barre de cuivre brillante affiche 27 °C, l’isolant juste à côté 74 °C.
+? Laquelle crois-tu ?
+= L’isolant : le métal poli reflète la température de la pièce
+- La barre, c’est du métal
+- La moyenne
+- Aucune
+! Le cuivre brillant émet très peu. La caméra y voit un miroir.
+? Comment avoir la vraie valeur ?
+= Coller un ruban mat hors tension, ou viser l’isolant au contact
+- S’approcher à 5 cm
+- Éteindre la lumière
+- Souffler dessus
+! Une surface mate et sombre donne une bonne mesure.
++ Tableau presque sans charge ce matin-là : 6 A sur 40.
+? Que vaut ton contrôle ?
+= Peu : l’échauffement dépend du carré du courant, il faut revenir en charge
+- Il est définitif
+- Il est meilleur, on voit mieux
+- Il faut diviser par deux
+! À 6 A au lieu de 30, un mauvais contact chauffe 25 fois moins.
+§ La thermographie se fait en charge, sur des surfaces mates, et se compare aux voisins.
+# 6 | Le différentiel paresseux
+Tu testes les quatre différentiels d’une maison au contrôleur.
+* 1 : 24 mA, 31 ms
+* 2 : 29 mA, 180 ms
+* 3 : 41 mA, 90 ms
+* 4 : 21 mA, 25 ms
+? Lequel remplaces-tu sans discuter ?
+= Le 3 : il coupe au-dessus de 30 mA
+- Le 2 : il est lent
+- Le 4 : il est trop sensible
+- Aucun
+! Il devrait avoir coupé avant 30. Il laisse passer 41.
+? Et le 2 ?
+= Il est dans les limites, mais bien plus lent que les autres : à surveiller, ou à changer
+- Il est interdit
+- Il est meilleur
+- Il faut l’huiler
+! 300 ms est le maximum à 30 mA. À côté de trois autres à 30 ms, il vieillit.
+? Pourquoi le bouton test n’avait-il rien montré ?
+= Il injecte beaucoup plus que 30 mA : il prouve que ça bouge, pas à partir de quand
+- Il est relié au compteur
+- Il teste la terre
+- Il était coincé
+! Le bouton est un contrôle d’utilisateur. Le seuil se mesure avec un appareil.
+§ Conforme ne veut pas dire en forme. On compare, on note, on suit.
+# 6 | Le fantôme de 60 volts
+Tu veux raccorder une lampe sur un fil inutilisé. Multimètre, fil et neutre : 62 V.
+? Que fais-tu ?
+= Tu reprends la mesure avec un VAT ou un appareil basse impédance
+- Tu notes : circuit en 62 V
+- Tu raccordes, 62 V c’est peu
+- Tu appelles le distributeur
+! Une vraie tension tient sous une petite charge. Un couplage s’effondre.
+* Au VAT : rien
+? C’est donc un fil mort. Tu peux y aller ?
+= Pas encore : on vérifie d’où il vient et on le consigne comme les autres
+- Oui, tout de suite
+- Oui, avec un gant
+- Non, il faut l’arracher
+! Il est mort maintenant. S’il est relié à un télérupteur ou à une horloge, il peut s’animer.
+§ Un fil sans tension n’est pas encore un fil sans danger.
+# 7 | Les 62 %
+Tu mesures une prise de terre avec deux piquets. Le second est à 40 m.
+* Piquet de mesure à 20 m : 41 Ω
+* À 25 m : 47 Ω
+* À 30 m : 55 Ω
+? Peux-tu annoncer 47 Ω ?
+= Non : les valeurs montent sans palier, les zones d’influence se touchent
+- Oui, c’est la moyenne
+- Oui, c’est à 62 %
+- Non, il faut prendre la plus petite
+! À la bonne distance, bouger le piquet de quelques mètres ne change presque rien.
+? Que faire ?
+= Éloigner davantage le second piquet et refaire les trois mesures
+- Arroser le sol
+- Planter plus profond le piquet de mesure
+- Diviser par deux
+! On cherche le palier : c’est lui qui prouve la valeur.
+?# Second piquet à 60 m. À combien de mètres mettre celui de mesure ? | 37 | m | 0.03
+! 62 % de 60 = 37,2 m.
+§ Une seule valeur de terre ne prouve rien. Trois valeurs voisines, oui.
+# 7 | Le wattheure manquant
+Un client trouve sa facture trop haute. Il te montre son compteur, tout éteint.
+* Puissance affichée, maison « éteinte » : 310 VA
+* Pince sur la phase d’arrivée : 1,35 A
+?# Combien de kWh par an si ce niveau est permanent, avec 250 W réels ? | 2190 | kWh | 0.03
+! 0,25 × 8 760 = 2 190 kWh : autant qu’un chauffe-eau.
+? Pourquoi 310 VA et seulement 250 W ?
+= Des alimentations électroniques : le cos φ n’est pas de 1
+- Le compteur ment
+- La pince est fausse
+- Il y a une fuite à la terre
+! L’énergie facturée se compte en watts, pas en voltampères.
+? Comment trouver le coupable ?
+= Baisser les disjoncteurs un par un en regardant la valeur
+- Changer le compteur
+- Débrancher la terre
+- Attendre la prochaine facture
+! La marche la plus haute désigne le circuit. Souvent : une VMC, une pompe, un vieux congélateur.
+§ On écoute une maison la nuit. Ce qui tourne sans raison coûte toute l’année.
+# 7 | Deux appareils, deux vérités
+Sur un variateur de vitesse, ton multimètre indique 5,2 A et celui du collègue 7,1 A.
+* Le tien : valeur moyenne redressée
+* Le sien : TRMS
+? Qui croire ?
+= Le sien : le courant d’un variateur est déformé
+- Le tien : il est plus récent
+- La moyenne : 6,15 A
+- Aucun des deux
+! Ton appareil calcule comme si c’était une belle sinusoïde.
+? Quelle est la conséquence si on dimensionne avec 5,2 ?
+= Un câble et une protection trop petits, qui chauffent
+- Aucune
+- Une facture plus basse
+- Un moteur plus rapide
+! C’est la valeur efficace vraie qui échauffe le cuivre.
+?# De combien l’échauffement est-il sous-estimé ? (7,1² ÷ 5,2²) | 1,86 | fois | 0.03
+! 50,4 ÷ 27 = 1,86 : presque le double de chaleur.
+§ Face à l’électronique, on demande TRMS avant de demander combien.
+# 8 | Le rapport qu’on conteste
+Tu as contrôlé un gîte et conclu : « Dangereux ». Le propriétaire produit un autre rapport, qui dit « Conforme ».
+* Toi : terre 310 Ω en août, barrette ouverte
+* L’autre : terre 88 Ω en février, barrette fermée
+? Pourquoi deux valeurs si différentes ?
+= La barrette fermée mesure aussi tout ce qui est relié à la terre, et un sol d’hiver est plus humide
+- L’un des deux a triché
+- Les ohms changent avec l’altitude
+- L’autre était en triphasé
+! Fermée, on ajoute les tuyaux, les fers à béton, parfois le neutre du voisin.
+? Quelle valeur compte ?
+= La prise de terre seule, dans le cas le plus défavorable
+- La plus petite
+- La plus récente
+- La moyenne : 199 Ω
+! Le jour du défaut, on ne choisit pas la saison.
+? Que réponds-tu au propriétaire ?
+= Tu expliques l’écart, tu proposes de refaire la mesure devant lui, et tu maintiens tant que ce n’est pas fait
+- Tu changes ton rapport
+- Tu refuses de parler
+- Tu dénonces l’autre
+! Une conclusion se défend avec la méthode, pas avec le ton.
+§ Un bon rapport dit comment on a mesuré. C’est ce qui départage deux chiffres.
+# 8 | Trois pour cent
+Bureau : les écrans clignotent quand l’ascenseur démarre. Tu as un enregistreur sur le tableau.
+* Tension moyenne : 229 V
+* Creux au démarrage de l’ascenseur : 204 V pendant 0,4 s
+* Au tableau général : 226 V au même instant
+? Où se perdent les volts ?
+= Entre le tableau général et celui du bureau : 22 V sur 25
+- Dans le réseau public
+- Dans les écrans
+- Dans l’ascenseur
+! Au général, la baisse n’est que de 3 V.
+? Qu’est-ce que cela dit de la liaison ?
+= Elle est commune à l’ascenseur et au bureau, et trop faible pour l’appel de courant
+- Elle est coupée
+- Elle est trop grosse
+- Elle est en aluminium
+! Le bureau n’a rien demandé : il subit le courant de l’ascenseur dans le même câble.
+? La meilleure correction ?
+= Une alimentation séparée pour l’ascenseur depuis le général, ou un démarrage adouci
+- Des onduleurs sous chaque écran
+- Changer d’abonnement
+- Des ampoules plus fortes
+! On traite la cause une fois, plutôt que l’effet vingt fois.
+§ Deux points de mesure au même instant valent mieux que cent mesures au même endroit.
+# 8 | La preuve par l’absence
+Un incendie a commencé dans une cuisine. L’assurance te demande si l’électricité est en cause.
+* Disjoncteur du circuit : déclenché
+* Différentiel : resté fermé
+* Prise du frigo : fondue de l’intérieur vers l’extérieur
+* Fil de la prise : perles de cuivre au bout
+? Le disjoncteur déclenché prouve-t-il que l’électricité a mis le feu ?
+= Non : le feu, en brûlant l’isolant, provoque lui aussi un court-circuit
+- Oui, c’est la preuve
+- Oui, si c’est un C16
+- Non, il a été déclenché par les pompiers
+! Un déclenchement peut être la conséquence.
+? Qu’est-ce qui oriente vers un départ dans la prise ?
+= Elle a fondu de l’intérieur vers l’extérieur
+- Le différentiel resté fermé
+- Le frigo est vieux
+- La couleur de la suie
+! Une source de chaleur interne : un mauvais contact.
+? Que conclus-tu par écrit ?
+= Ce que tu as constaté, ce que c’est compatible avec, et ce que tu ne peux pas affirmer
+- « L’électricité est coupable »
+- « Je ne sais pas »
+- « Le frigo est coupable »
+! Un expert sépare les faits, l’interprétation, et les limites.
+§ Constater n’est pas conclure. On écrit d’abord ce qu’on voit, ensuite ce qu’on en pense.
+`
+);
+
+// ─── src/55-parcours/70kc_cas_pla_con_vdi.js ───
+/** Cas d'école : plans et calculs, chauffage et confort, courants faibles (format : 70k_cas_ecole.js). */
+ceCas(
+  'pla',
+  `
+# 1 | La guirlande de l’atelier
+Un collègue met deux projecteurs de 230 V, 100 W chacun, l’un derrière l’autre sur le même fil. Ils éclairent à peine.
+? Quelle tension reçoit chacun ?
+= 115 V
+- 230 V
+- 460 V
+- 0 V
+! En série, la tension se partage entre deux appareils identiques.
+?# Si leur résistance ne changeait pas (529 Ω chacun), quel courant, en ampères ? | 0,217 | A | 0.03
+! 230 ÷ (529 + 529) = 0,217 A, la moitié du courant normal.
+? Il veut 100 W chacun. Il doit…
+= Les brancher côte à côte, entre les deux fils
+- Doubler le disjoncteur
+- Ajouter un troisième projecteur
+- Inverser les fils
+! En parallèle, chacun retrouve ses 230 V.
+§ Deux récepteurs en série se partagent la tension : jamais pour des prises ou des lampes de 230 V.
+# 2 | Le bouton qui ne dit pas tout
+Sur un schéma développé, tu vois : S1 (NC), puis S2 (NO), puis la bobine KM1. En parallèle de S2 : un contact KM1 13-14.
+? À quoi sert S1 ?
+= À arrêter : il est fermé au repos et s’ouvre quand on appuie
+- À démarrer
+- À signaler un défaut
+- À inverser le sens
+! NC, bornes 1-2 : il coupe la branche.
+? Un fil se casse sur S1. Que fait la machine ?
+= Elle s’arrête, et ne peut pas repartir
+- Elle démarre toute seule
+- Elle continue sans pouvoir s’arrêter
+- Rien ne change
+! C’est tout l’intérêt d’un arrêt NC : une panne met la machine en sécurité.
+? Le contact 13-14 est déconnecté. Symptôme ?
+= Le moteur tourne tant qu’on tient S2, et s’arrête dès qu’on lâche
+- Le moteur ne démarre jamais
+- Le moteur ne s’arrête plus
+- Le disjoncteur saute
+! C’est lui qui maintient la bobine.
+§ Un schéma développé se lit comme une phrase : « si l’arrêt n’est pas appuyé et que la marche l’est, ou que je suis déjà collé ».
+# 3 | Combien de fils dans la descente ?
+Un double interrupteur commande deux lampes. Dans la même boîte, une prise permanente, sur un autre circuit.
+? Pour les deux lampes, quels fils descendent à l’interrupteur ?
+= Une phase et deux retours
+- Deux phases et deux neutres
+- Une phase, un neutre et un retour
+- Deux phases et un retour
+! Une seule phase se partage entre les deux touches.
+?# Et avec la prise dans la même gaine, combien de fils au total ? | 6 | fils | 0
+! 3 pour l’éclairage, plus phase, neutre et terre de la prise.
+? Est-ce une bonne idée de tout mettre dans la même gaine ?
+= C’est possible si les isolants sont prévus pour, mais deux gaines sont plus claires et plus sûres
+- C’est toujours interdit
+- C’est obligatoire
+- Oui, et avec un seul neutre pour tout
+! Deux circuits dans une gaine : celui qui coupe l’éclairage croit la boîte morte, et la prise ne l’est pas.
+§ Compter les fils, c’est raconter le trajet de chaque courant, un par un.
+# 4 | Le bilan du food-truck
+Un food-truck : plancha 3 500 W, frigo 200 W, éclairage 60 W, hotte 150 W, caisse 40 W. Il se branche sur une borne de camping.
+* Borne : 16 A, 230 V
+?# Puissance maximale disponible, en watts ? | 3680 | W | 0.01
+! 16 × 230 = 3 680 W.
+?# Total des appareils, en watts ? | 3950 | W | 0
+! 3 500 + 200 + 60 + 150 + 40.
+? La plancha a un thermostat : elle chauffe environ 60 % du temps. Est-ce que ça passe ?
+= Pas sûr : quand elle chauffe, on dépasse, et le thermique finira par couper
+- Oui, en moyenne on est à 2 550 W
+- Oui, toujours
+- Non, jamais
+! La moyenne plaît à la facture, pas au disjoncteur : au début, elle chauffe sans arrêt.
+§ Un bilan se fait dans le pire moment réaliste, pas en moyenne.
+# 5 | L’échelle du plan
+Sur un plan à 1/50, tu mesures 14,6 cm entre le tableau et la salle de bains. Le câble monte de 2,3 m puis redescend de 1,4 m.
+?# Distance à plat, en mètres ? | 7,3 | m | 0.01
+! 14,6 × 50 = 730 cm.
+?# Longueur de câble avec 10 % de marge, en mètres ? | 12,1 | m | 0.02
+! (7,3 + 2,3 + 1,4) × 1,1 = 12,1 m.
+? Ton apprenti a oublié les montées et les descentes. Sur 20 circuits, l’erreur est d’environ…
+= 75 m de câble
+- 4 m
+- 20 m
+- 200 m
+! 3,7 m × 20 = 74 m. Presque une couronne entière.
+§ Un plan est plat, une maison ne l’est pas.
+# 6 | Le disjoncteur de l’architecte
+Le dossier demande : « éclairage du hall, 24 luminaires de 40 W, C10, 1,5 mm² ». Au démarrage, le C10 tombe.
+* Courant normal : 4,2 A
+* Appel de courant de chaque driver : 18 A pendant 0,2 ms
+? Pourquoi tombe-t-il ?
+= Les 24 appels s’ajoutent et dépassent le seuil magnétique, un instant
+- 24 luminaires, c’est trop pour du 1,5 mm²
+- Le hall est trop humide
+- La tension est trop haute
+! 24 × 18 = 432 A en théorie. Le câble en limite une partie, mais un C10 réagit entre 50 et 100 A.
+? Que propose la notice d’un driver ?
+= Le nombre maximal de luminaires par type de disjoncteur
+- La couleur du câble
+- Le nombre d’heures de garantie
+- Rien d’utile
+! C’est cette limite qui compte, pas le courant normal.
+? Une bonne solution ?
+= Deux circuits, ou un relais qui ferme au passage à zéro de la tension
+- Un C32
+- Des luminaires plus puissants
+- Un différentiel de plus
+! Fermer au bon moment supprime presque l’appel. Et deux circuits évitent le noir complet.
+§ Avec l’électronique, on dimensionne aussi pour la première milliseconde.
+# 6 | Le schéma qui ment
+Le schéma du tableau dit : « Q7, chaudière ». En baissant Q7, la chaudière s’arrête. En baissant Q9 aussi.
+? Que peux-tu en déduire ?
+= La chaudière dépend des deux : l’un l’alimente, l’autre sa régulation ou son thermostat
+- Le schéma est faux pour Q7
+- Q9 est en panne
+- Il y a deux chaudières
+! Deux circuits qui se croisent dans un même appareil.
+? Quel est le danger pour le dépanneur ?
+= Couper Q7 et croire la chaudière hors tension, alors que Q9 y amène du 230 V
+- Aucun
+- Se tromper de facture
+- Couper l’eau chaude
+! C’est l’accident classique des appareils à deux alimentations.
+? Que fais-tu du schéma ?
+= Tu le corriges, et tu colles un avertissement sur l’appareil : deux sources
+- Tu le jettes
+- Tu l’apprends par cœur
+- Tu mets Q9 à la place de Q7
+! L’idéal est de tout ramener sur un seul circuit.
+§ Un schéma se vérifie, se corrige et se date. Un schéma faux est pire que pas de schéma.
+# 6 | La section qui change tout
+Pompe d’irrigation, 230 V monophasé, 2,2 kW utiles, rendement 0,78, cos φ 0,85, à 120 m.
+?# Courant absorbé, en ampères ? | 14,4 | A | 0.03
+! 2 200 ÷ (0,78 × 0,85 × 230) = 14,4 A.
+?# Section minimale pour 5 % de chute (11,5 V), en mm² ? (0,0225 ; cos φ compté dans ΔU) | 5,7 | mm² | 0.06
+! S = 2 × 0,0225 × 120 × 14,4 × 0,85 ÷ 11,5 = 5,75 mm².
+? Tu choisis ?
+= 10 mm² : au démarrage, la pompe tire 5 fois plus et la tension s’effondrerait
+- 6 mm² : 5,75 c’est pile
+- 4 mm²
+- 2,5 mm²
+! En 6 mm², on perdrait 11 V en marche et plus de 50 V au démarrage : elle risque de ne pas partir.
+§ Un moteur se dimensionne deux fois : en marche, et au démarrage.
+# 7 | Le tri des courbes
+Départ moteur 4 kW, 400 V, démarrage direct.
+* Courant nominal : 8,5 A
+* Courant de démarrage : 7 fois le nominal
+?# Courant de démarrage, en ampères ? | 59,5 | A | 0.02
+! 8,5 × 7 = 59,5 A.
+? Un C10 (seuil entre 50 et 100 A) convient-il ?
+= Non : il peut couper dès 50 A
+- Oui, 59,5 est sous 100
+- Oui, 8,5 est sous 10
+- Non, il faut un C4
+! La norme garantit qu’il ne coupe pas sous 50, et qu’il coupe au-dessus de 100. Entre les deux, c’est la loterie.
+? Mieux ?
+= Un disjoncteur-moteur réglé à 8,5 A, dont le magnétique est vers 13 fois
+- Un B10
+- Un fusible gG de 6 A
+- Un différentiel 30 mA
+! Il laisse passer le démarrage et protège vraiment le moteur en surcharge.
+§ Entre « ne coupe pas » et « coupe », il y a une zone où on ne choisit pas. On s’en éloigne.
+# 7 | Éclairer une classe
+Salle de 56 m², il faut 500 lux. Luminaires de 4 000 lm, 32 W.
+* Facteur d’utilisation : 0,6
+* Facteur de maintenance : 0,8
+?# Combien de luminaires au minimum ? | 15 | luminaires | 0
+! 500 × 56 ÷ (4 000 × 0,6 × 0,8) = 14,6, donc 15.
+? Pourquoi un facteur de maintenance ?
+= Les lampes faiblissent et se salissent : on prévoit pour la fin, pas pour le premier jour
+- Pour payer le nettoyage
+- Pour la garantie
+- Pour les remplacer plus vite
+! Le jour de la livraison, on aura donc plus de 500 lux. C’est voulu.
+? Le client préfère 16 luminaires. Pourquoi est-ce une bonne idée ?
+= Quatre rangées de quatre : un éclairage régulier et deux allumages, côté fenêtre et côté mur
+- 16 est un chiffre rond
+- Ça consomme moins
+- C’est la norme
+! On coupe la rangée près des fenêtres quand le soleil suffit.
+§ Un calcul d’éclairage donne un minimum. L’implantation, elle, donne le confort.
+# 7 | Le contacteur qui claque
+Une bobine de contacteur bat comme une mitraillette quand on appuie sur marche.
+* Tension de commande : 24 V alternatif, transformateur de 40 VA
+* Bobine : 7 VA maintenue, 70 VA à l’appel
+? Pourquoi ça claque ?
+= Le transformateur est trop petit : la tension s’écroule à l’appel, la bobine lâche, et ça recommence
+- La bobine est grillée
+- Le bouton est à l’envers
+- Le 24 V est trop dangereux
+! Quand elle lâche, la tension remonte, elle recolle…
+? Tu choisis un transformateur d’après…
+= L’appel de la plus grosse bobine, plus le maintien des autres
+- Le maintien seulement
+- La taille de l’armoire
+- La tension du réseau
+! 40 VA suffisaient pour cinq bobines collées, pas pour une qui colle.
+?# Quel courant à l’appel sous 24 V, en ampères ? | 2,9 | A | 0.03
+! 70 ÷ 24 = 2,9 A.
+§ Un relais a deux appétits : celui de coller et celui de rester collé.
+# 8 | Le devis caché dans le câble
+Atelier à 90 m. Machine triphasée 15 kW, cos φ 0,85, 400 V, 2 000 heures par an.
+* Option A : 6 mm², admissible, chute 3,2 %
+* Option B : 16 mm², 700 € plus cher
+* Prix du kWh : 0,20 €
+?# Courant de la machine, en ampères ? | 25,5 | A | 0.03
+! 15 000 ÷ (1,732 × 400 × 0,85) = 25,5 A.
+?# Pertes dans le câble A, en watts ? (3 × R × I², R = 0,0225 × 90 ÷ 6) | 658 | W | 0.04
+! R = 0,3375 Ω. 3 × 0,3375 × 25,5² = 658 W, tout le temps que la machine tourne.
+? Avec B, les pertes tombent à 247 W. En combien de temps les 700 € sont-ils remboursés ?
+= Environ 4 ans
+- 6 mois
+- 20 ans
+- Jamais
+! 411 W × 2 000 h = 822 kWh, soit 164 € par an.
+§ Le câble le moins cher à l’achat peut être le plus cher à l’usage. On montre le calcul au client.
+# 8 | Le défaut au bout de la ligne
+Régime TT. Prise de terre de l’atelier : 180 Ω. Différentiel de tête : 300 mA.
+?# Tension de contact en cas de défaut juste au seuil du 300 mA, en volts ? | 54 | V | 0.02
+! 180 × 0,3 = 54 V.
+? Est-ce acceptable ?
+= Non : on dépasse 50 V
+- Oui, 54 est presque 50
+- Oui, en atelier
+- On ne peut pas savoir
+! La règle : Ra × IΔn ≤ 50 V.
+?# Quelle terre au maximum pour garder ce 300 mA, en ohms ? | 167 | Ω | 0.02
+! 50 ÷ 0,3 = 167 Ω.
+? Deux façons de corriger ?
+= Améliorer la terre, ou mettre un différentiel plus sensible
+- Mettre un 500 mA, ou couper la terre
+- Changer le disjoncteur, ou la couleur du fil
+- Baisser la tension du réseau
+! Un 100 mA accepterait jusqu’à 500 Ω. Mais une terre à 180 mérite d’être reprise de toute façon.
+§ Terre et différentiel forment une équipe : le produit des deux doit rester sous 50 V.
+# 8 | L’erreur dans la note de calcul
+Un stagiaire te donne sa note : « Bureau 60 m, 2,5 mm², 16 A, monophasé : ΔU = 0,0225 × 60 × 16 ÷ 2,5 = 8,6 V, soit 3,8 %. OK pour les prises. »
+? Quelle est l’erreur ?
+= Il a oublié de compter le retour : il faut multiplier par 2
+- Il fallait prendre 400 V
+- Il fallait diviser par √3
+- La résistivité est fausse
+! Le courant fait l’aller et le retour : 120 m de cuivre.
+?# La vraie valeur, en volts ? | 17,3 | V | 0.02
+! 2 × 0,0225 × 60 × 16 ÷ 2,5 = 17,3 V, soit 7,5 %.
+? Quelle section faut-il ?
+= 4 mm² donne 4,7 % : c’est la limite, 6 mm² est plus raisonnable
+- 2,5 mm² suffit
+- 1,5 mm²
+- 25 mm²
+! 10,8 V en 4 mm² ; 7,2 V en 6 mm², soit 3,1 %.
+§ On relit un calcul en cherchant d’abord l’ordre de grandeur : 60 m en 2,5, ça ne peut pas être « OK » à 16 A.
+`
+);
+ceCas(
+  'con',
+  `
+# 1 | L’eau tiède de sept heures
+Un couple avec trois enfants. Le dernier à se laver a de l’eau tiède. Le ballon marche.
+* Ballon : 100 L à 60 °C
+* Eau froide : 12 °C
+* Douche : 40 L à 38 °C
+?# Combien de litres d’eau à 60 °C pour une douche ? (40 × (38 − 12) ÷ (60 − 12)) | 21,7 | L | 0.03
+! Le reste est de l’eau froide mélangée.
+? Combien de douches donne ce ballon ?
+= Quatre, un peu plus
+- Deux
+- Huit
+- Dix
+! 100 ÷ 21,7 = 4,6. À cinq, le dernier a tiède.
+? Une solution sans changer le ballon ?
+= Une relance dans la matinée ou des douches moins longues
+- Un disjoncteur plus gros
+- Le régler à 90 °C
+- Couper la nuit
+! 90 °C brûle, entartre, et la sécurité coupera. Pour cinq personnes, il faut plutôt 200 à 300 L.
+§ Un ballon qui « ne chauffe plus » est parfois juste trop petit.
+# 2 | Le radiateur têtu
+Trois radiateurs neufs. Deux obéissent au programmateur, le troisième reste en confort.
+* Fil pilote du troisième, au bornier du radiateur : 0 V en permanence
+* Au programmateur : 230 V quand il demande éco
+? Où est le défaut ?
+= Entre les deux : le fil pilote est coupé ou mal raccordé
+- Dans le programmateur
+- Dans la résistance du radiateur
+- Dans le disjoncteur
+! L’ordre part, il n’arrive pas. Sans ordre, un radiateur reste en confort.
+? Pourquoi couper aussi le circuit du programmateur avant de toucher ce fil ?
+= Le fil pilote peut être à 230 V même si le disjoncteur du radiateur est baissé
+- Pour économiser
+- Pour remettre l’heure
+- Ce n’est pas utile
+! Il vient d’un autre circuit : c’est le piège du chauffage électrique.
+§ Un ordre se suit comme un courant : présent au départ, absent à l’arrivée, la coupure est entre les deux.
+# 3 | La VMC au bouton
+Une cliente a fait poser un interrupteur sur sa VMC « pour couper le bruit la nuit ». Un an après : moisissures.
+? Quel est le lien ?
+= L’humidité de la nuit ne sort plus : elle se dépose sur les murs froids
+- Aucun
+- L’interrupteur chauffe
+- La peinture est mauvaise
+! Une famille produit plusieurs litres d’eau par jour rien qu’en respirant, cuisinant et se douchant.
+? Ta solution pour le bruit ?
+= Vérifier la fixation, les gaines et les bouches, ou un caisson plus silencieux
+- La laisser coupée
+- Boucher une bouche sur deux
+- Mettre un disjoncteur plus petit
+! Un caisson posé sur des plots, des gaines tendues : souvent, ça suffit.
+§ On répare la cause du bruit, pas le droit de respirer.
+# 4 | Le relais qui sert deux maîtres
+Un volet monte bien, mais redescend tout seul de 20 cm, une fois sur trois.
+* Moteur : neuf
+* Commande : une touche dans la pièce, plus une commande générale
+? Que soupçonnes-tu ?
+= Deux ordres qui se croisent : la commande générale envoie « descente » pendant ou juste après
+- Le moteur est trop faible
+- Le volet est trop lourd
+- Le différentiel
+! Deux commandes câblées sans module se renvoient leurs ordres.
+? Le test le plus simple ?
+= Débrancher la commande générale et essayer dix fois
+- Changer le moteur
+- Changer le volet
+- Attendre
+! Une panne une fois sur trois demande plusieurs essais : un seul ne prouve rien.
+? Si la panne disparaît ?
+= On remplace le pontage par un vrai module de centralisation
+- On supprime la touche de la pièce
+- On laisse débranché sans le dire
+- On met un condensateur
+! Le module gère les priorités et un temps mort entre les deux sens.
+§ Deux commandes sur un moteur ont besoin d’un arbitre.
+# 5 | La pompe à chaleur et le grand froid
+Maison de 110 m², pertes de 8 kW par −7 °C. Une pompe à chaleur est donnée pour 8 kW… à +7 °C.
+* À −7 °C, elle fournit : 5,4 kW, avec un COP de 2,1
+?# Combien de kW manque-t-il ce jour-là ? | 2,6 | kW | 0.02
+! 8 − 5,4 = 2,6 kW : il faut un appoint.
+?# Quelle puissance électrique prend-elle alors, en kW ? | 2,57 | kW | 0.03
+! 5,4 ÷ 2,1 = 2,57 kW.
+? Avec un appoint électrique de 3 kW, que vérifies-tu ?
+= L’abonnement, et une ligne pour l’appoint
+- Rien, c’est la même pompe
+- La couleur du thermostat
+- Le nombre de radiateurs
+! 2,6 + 2,6 à 3 kW, le soir le plus froid, avec la cuisine : c’est là que ça coupe.
+§ Une pompe à chaleur se choisit pour le jour le plus froid, pas pour la plaquette.
+# 6 | Deux thermostats, une bagarre
+Bureau : un convecteur sous la fenêtre et une climatisation réversible au plafond. La facture a doublé.
+* Consigne du convecteur : 21 °C
+* Consigne de la climatisation, en mode auto : 20 °C
+? Que se passe-t-il ?
+= L’un chauffe pendant que l’autre refroidit
+- Les deux chauffent
+- Aucun ne marche
+- La fenêtre est ouverte
+! À 21 °C, le convecteur est content, mais la climatisation veut 20 : elle souffle du froid.
+? La correction immédiate ?
+= Un écart entre les deux consignes, et une seule machine à la fois
+- Deux thermostats de plus
+- Un convecteur plus gros
+- Régler tout à 25 °C
+! Par exemple : chauffage jusqu’à 20, froid à partir de 25.
+? Et pour de bon ?
+= Une seule régulation qui commande les deux
+- Un post-it
+- Une minuterie sur la lumière
+- Supprimer la fenêtre
+! C’est exactement ce que fait une gestion technique : éviter que deux appareils se battent.
+§ Deux régulations qui s’ignorent finissent par se combattre. Et c’est le client qui paie l’arbitre.
+# 6 | La sécurité qui recoupe
+Un chauffe-eau se met en sécurité. Tu réarmes. Une semaine après, pareil.
+* Eau au robinet, juste avant : 82 °C
+* Thermostat réglé : 60 °C
+? Que montre cette mesure ?
+= Le thermostat ne coupe plus : ses contacts sont collés, et la sécurité le sauve
+- La résistance est coupée
+- L’eau est calcaire, rien de plus
+- La sécurité est trop sensible
+! La sécurité fait son travail. Ce n’est pas elle, la panne.
+? Le client propose de la court-circuiter « pour avoir la paix ». Ta réponse ?
+= Jamais : sans elle, l’eau bout, la pression monte, et la cuve peut exploser
+- D’accord pour une semaine
+- D’accord avec un bon disjoncteur
+- Oui, si le groupe de sécurité est neuf
+! C’est la dernière barrière avant un accident très grave.
+? Tu changes le thermostat. Que contrôles-tu en plus ?
+= La résistance et l’état du doigt de gant, puis la température à la fin d’une chauffe
+- La couleur de la cuve
+- Le compteur
+- Rien
+! Une résistance entartrée chauffe mal et fait travailler le thermostat sans arrêt.
+§ Quand une sécurité déclenche, on remercie d’abord, on cherche ensuite.
+# 6 | Le détecteur du voisin
+L’éclairage extérieur s’allume toute la nuit. Il est commandé par un détecteur à infrarouge.
+* Il s’allume : surtout les nuits de vent
+* Devant lui : un sapin, et la sortie d’air tiède d’une pompe à chaleur
+? Qu’est-ce qui le déclenche ?
+= Un mouvement de chaleur : l’air tiède que le vent déplace devant lui
+- Les chats du quartier, uniquement
+- Le bruit
+- La lune
+! Il ne voit ni le vent ni le sapin : il voit la chaleur bouger.
+? Que fais-tu ?
+= Le tourner, masquer une partie de la lentille, ou le déplacer
+- Le mettre au maximum
+- Le remplacer par un interrupteur crépusculaire
+- Couper la pompe à chaleur
+! Un simple cache livré avec le détecteur règle souvent l’affaire.
+§ On regarde ce que voit le capteur, pas ce que voit l’œil.
+# 7 | Le plancher qui n’en finit pas
+Plancher chauffant électrique. Le client règle 22 °C à 18 h, trouve qu’il fait froid à 19 h, monte à 26. À minuit, il a trop chaud.
+? Pourquoi ?
+= La dalle met des heures à chauffer, puis des heures à refroidir
+- Le thermostat est cassé
+- La résistance est trop faible
+- La fenêtre est mal isolée
+! Des tonnes de béton : c’est une grosse batterie de chaleur.
+? Monter la consigne à 26 chauffe-t-il plus vite ?
+= Non : il chauffe à pleine puissance dans les deux cas, seulement plus longtemps
+- Oui, deux fois plus vite
+- Oui, un peu
+- Non, il s’arrête
+! Un thermostat est un interrupteur, pas un accélérateur.
+? Le bon réglage ?
+= Une consigne stable, avec une baisse légère programmée très à l’avance
+- Couper le jour, tout rallumer le soir
+- 26 °C en permanence
+- Ouvrir la fenêtre la nuit
+! Avec de l’inertie, on anticipe au lieu de réagir.
+§ Chaque chauffage a son temps de réponse. On programme avec lui, pas contre lui.
+# 7 | Seize boutons pour une lampe
+Hôtel : un couloir avec 16 poussoirs lumineux sur un télérupteur. Il reste collé ou ronfle.
+* Chaque voyant : 0,5 mA
+* Bobine du télérupteur : bascule dès 4 mA, d’après sa notice
+?# Quel courant passent les 16 voyants, en mA ? | 8 | mA | 0
+! 16 × 0,5 = 8 mA.
+? Qu’en conclus-tu ?
+= Les voyants suffisent à exciter la bobine en permanence
+- Il manque des poussoirs
+- Le fil est trop fin
+- Le télérupteur est trop puissant
+! Les voyants sont en parallèle des contacts : leur courant traverse la bobine.
+? La correction ?
+= Un module de compensation, ou des poussoirs alimentés par un neutre
+- Un télérupteur en 400 V
+- Enlever la moitié des lampes
+- Un disjoncteur 2 A
+! La notice du télérupteur donne le courant maximal des voyants.
+§ Un petit courant multiplié par seize devient un ordre.
+# 7 | Le chauffage qui triche
+Tu mesures dix radiateurs identiques de 1 500 W. Neuf donnent 35 Ω. Le dernier 71 Ω. Le client dit qu’il « chauffe un peu ».
+?# Quelle puissance donne-t-il à 71 Ω, en watts ? | 745 | W | 0.03
+! 230² ÷ 71 = 745 W : la moitié.
+? Qu’y a-t-il à l’intérieur ?
+= Deux résistances en parallèle, dont une est coupée
+- Une résistance neuve
+- Un court-circuit
+- Un thermostat plus précis
+! Deux fois 70 Ω en parallèle font 35. Une seule fait 70.
+? Pourquoi le disjoncteur ne dit rien ?
+= Il y a moins de courant que prévu, pas plus
+- Il est en panne
+- Il attend l’hiver
+- Il est en courbe D
+! Aucune protection ne signale un appareil qui travaille moins.
+§ Une panne qui consomme moins passe inaperçue. On la trouve en comparant.
+# 8 | Le confort qui coûte 900 €
+Petit hôtel de 20 chambres, tout électrique. Le gérant veut « des thermostats connectés » pour baisser sa facture.
+* Chauffage : 60 000 kWh par an
+* Chambres occupées : 55 % du temps
+* Fenêtres : parfois ouvertes, chauffage allumé
+? La mesure la plus rentable en premier ?
+= Baisser automatiquement la consigne des chambres vides et couper quand la fenêtre est ouverte
+- Changer tous les radiateurs
+- Poser des panneaux solaires
+- Augmenter l’abonnement
+! Un contact de fenêtre et l’information « chambre vendue » : peu de matériel, gros effet.
+?# Si on économise 18 %, combien d’euros par an à 0,20 € le kWh ? | 2160 | € | 0.02
+! 60 000 × 0,18 × 0,20 = 2 160 €.
+? Le gérant veut couper complètement les chambres vides en hiver. Ton avis ?
+= Non : un réduit à 15 ou 16 °C, sinon l’humidité et la remise en température coûtent le gain
+- Oui, zéro chauffage, zéro dépense
+- Oui, sauf le dimanche
+- Non, il faut les laisser à 21
+! On protège le bâtiment, et le client suivant arrive dans une chambre tiède.
+§ L’économie la plus sûre : ne pas chauffer ce qui est vide, sans abandonner le bâtiment.
+# 8 | La panne qui voyage
+École équipée d’un bus de chauffage. Chaque matin, une salle différente est froide.
+* Vannes : bonnes
+* Chaudière : bonne
+* Journal du système : « adresse 12 : pas de réponse », puis « adresse 7 », puis « adresse 15 »
+? Une panne qui change de place désigne plutôt…
+= Ce qui est commun : la ligne de bus ou son alimentation
+- Trois vannes à la fois
+- La météo
+- Le programme de la salle 12
+! Un élément en panne reste en panne au même endroit.
++ La résistance de fin de ligne a été enlevée lors de travaux.
+? Quel effet ?
+= Les signaux rebondissent au bout du câble et brouillent les messages, au hasard
+- La tension monte à 230 V
+- Les vannes se ferment
+- Aucun
+! Sur une ligne RS-485, on met 120 Ω à chaque bout.
+? Pourquoi seulement le matin ?
+= C’est l’heure où tous les appareils parlent en même temps
+- La résistance est froide
+- La chaudière est en vacances
+- Il fait noir
+! Un défaut de communication se montre quand le bus est chargé.
+§ Si la panne se déplace, on cherche le chemin commun, pas les arrivées.
+# 8 | Le vieux ballon et le neuf
+Le client hésite entre remplacer son ballon électrique et passer au thermodynamique.
+* Besoin : 2 400 kWh de chaleur par an
+* Ballon classique : 450 €, pose comprise 800 €
+* Thermodynamique, COP 2,8 : 3 200 € posé, dont 500 € d’aide déduits
+* kWh : 0,20 €
+?# Coût annuel de l’eau chaude avec le classique, en euros ? | 480 | € | 0.02
+! 2 400 × 0,20.
+?# Et avec le thermodynamique, en euros ? | 171 | € | 0.03
+! 2 400 ÷ 2,8 × 0,20 = 171 €.
+? Retour sur la différence de prix (3 200 − 800) ?
+= Environ 8 ans
+- 2 ans
+- 15 ans
+- 30 ans
+! 2 400 ÷ 309 = 7,8 ans. Et il faut un local assez grand, non chauffé, où le bruit et l’air froid ne gênent pas.
+§ On donne le calcul et les contraintes. La décision, c’est la sienne.
+`
+);
+ceCas(
+  'vdi',
+  `
+# 1 | La sonnette muette
+Une sonnette filaire ne sonne plus.
+* Au tableau, sortie du transformateur : 8 V alternatif
+* Sur le carillon, bouton appuyé : 0 V
+* Sur les deux fils du bouton, au repos : 8 V
+? Que nous dit la dernière mesure ?
+= Le circuit est complet jusqu’au bouton : le carillon et les fils laissent passer
+- Le bouton est bon
+- Le transformateur est en panne
+- Le carillon est mort
+! Bouton ouvert, toute la tension se retrouve à ses bornes. Si un fil ou le carillon était coupé, on lirait 0.
+? Le coupable ?
+= Le bouton : appuyé, il ne ferme pas
+- Le carillon
+- Le transformateur
+- Le disjoncteur
+! On le confirme en touchant ses deux fils ensemble : ça sonne. Et à 8 V, c’est sans danger.
+§ Une tension aux bornes d’un contact ouvert prouve que tout le reste est bon.
+# 2 | Cent mégas au lieu de mille
+Une prise réseau marche, mais l’ordinateur affiche 100 Mbit/s au lieu de 1 000.
+* Testeur : fils 1, 2, 3, 6 bons ; 4 absent ; 5, 7, 8 bons
+? Pourquoi ça marche quand même ?
+= À 100 Mbit/s, deux paires suffisent : 1-2 et 3-6
+- Le fil 4 ne sert à rien
+- Le wifi prend le relais
+- L’ordinateur est lent
+! Le gigabit a besoin des quatre paires.
+? Quel est le défaut le plus probable ?
+= Un fil mal enfoncé dans le connecteur ou la prise
+- Une box trop vieille
+- Un câble trop court
+- Un virus
+! On reprend le raccordement, sans détorsader plus de 13 mm.
+§ « Ça marche » ne suffit pas. On teste les huit fils et on lit la vitesse.
+# 3 | La télé et le micro-ondes
+L’image de la télé se brouille quand le micro-ondes tourne.
+* Télé : reliée en wifi à la box, dans la cuisine ouverte
+? L’explication ?
+= Les deux travaillent autour de 2,4 GHz : le four déborde sur le wifi
+- Le four prend tout le courant
+- L’antenne est mal orientée
+- Le micro-ondes est en panne
+! Même en bon état, il laisse échapper assez pour gêner un signal faible.
+? La meilleure solution ?
+= Un câble réseau jusqu’à la télé
+- Une box plus chère
+- Déplacer la cuisine
+- Un disjoncteur dédié pour la télé
+! Sinon, la bande de 5 GHz. Mais ce qui ne bouge pas se câble.
+§ Le wifi se partage avec tout le monde. Un câble n’appartient qu’à son appareil.
+# 4 | La fibre en équerre
+La fibre d’un appartement tombe toutes les deux heures. Le technicien mesure l’arrivée.
+* Puissance au palier : −17 dBm
+* À la prise de l’appartement : −29 dBm
+* Limite de réception de la box : −27 dBm
+?# Combien de décibels perdus entre les deux ? | 12 | dB | 0
+! Une bonne liaison de quelques mètres en perd moins de 1.
+? 12 dB, cela veut dire qu’il reste…
+= Environ un seizième de la lumière
+- La moitié
+- 88 %
+- Rien
+! 3 dB, c’est la moitié. 12 dB, c’est quatre fois la moitié : un seizième.
+? Où regardes-tu ?
+= Partout où la fibre plie : derrière un meuble, dans un angle, dans la prise
+- Dans le tableau électrique
+- Dans les réglages de la box
+- Chez le voisin
+! Un coude serré laisse fuir la lumière. Un connecteur sale aussi.
+§ En optique, on compte les pertes. Un pli coûte plus cher que des kilomètres.
+# 5 | Le bus et l’éclair
+Après un orage, la moitié des boutons KNX d’une maison sont morts. L’autre moitié va bien.
+* Tension du bus, moitié morte : 0 V
+* Moitié vivante : 29 V
+* Entre les deux : un câble passant sous le jardin
+? Première action ?
+= Isoler la partie morte et mesurer si elle est en court-circuit
+- Remplacer tous les boutons
+- Reprogrammer toute la maison
+- Augmenter la tension du bus
+! Un seul appareil en court-circuit peut écraser toute une branche.
+? Pourquoi ce câble de jardin est-il un point faible ?
+= Il relie deux endroits dont les terres ne sont pas au même potentiel pendant l’orage
+- Il est trop long pour KNX
+- Il est vert
+- Il est enterré trop profond
+! La différence passe par le bus. Il faut une protection contre les surtensions à chaque bout.
+§ Les courants faibles meurent les premiers dans un orage. On protège aussi ces câbles-là.
+# 6 | Le câble de trop
+Bureau rénové : la prise 14 marche à 1 Gbit/s le matin, et décroche l’après-midi.
+* Longueur mesurée : 104 m
+* Température du plafond l’après-midi : 45 °C
+? Quel est le premier problème ?
+= La longueur : 90 m de câble fixe et 10 m de cordons, pas plus
+- La prise est mal peinte
+- Le numéro 14
+- La couleur du câble
+! À 104 m, on vit sur la marge.
+? Pourquoi l’après-midi seulement ?
+= La chaleur augmente l’affaiblissement du câble : la marge disparaît
+- Les gens tapent plus vite
+- Le soleil dérange le wifi
+- Le switch se fatigue
+! Un câble cuivre chaud perd plus de signal qu’un câble froid.
+? La solution ?
+= Un switch intermédiaire, un trajet plus court, ou une liaison en fibre
+- Un cordon plus long
+- Un connecteur doré
+- Baisser l’éclairage
+! On respecte la longueur : aucun connecteur ne la rattrape.
+§ Une limite respectée « à peu près » casse le jour où il fait chaud.
+# 6 | Cinq caméras, un switch
+Cinq caméras alimentées par le câble réseau. La nuit, elles redémarrent l’une après l’autre.
+* Switch PoE : budget total 60 W
+* Caméra, le jour : 7 W
+* Caméra, la nuit, projecteurs infrarouges : 13 W
+?# Puissance totale la nuit, en watts ? | 65 | W | 0
+! 5 × 13 = 65 W.
+? Que fait le switch ?
+= Il dépasse son budget et coupe des ports pour se protéger
+- Il ralentit les images
+- Il chauffe sans rien dire
+- Il appelle la police
+! Une caméra coupée redémarre, demande du courant, et ça recommence.
+? Tu proposes ?
+= Un switch de 90 W ou plus, ou une alimentation séparée pour deux caméras
+- Des caméras sans vision de nuit
+- Un câble plus fin
+- Un onduleur solaire
+! On garde une marge de 20 à 30 %.
+§ Un réseau qui alimente se calcule comme un tableau : au pire moment, avec de la marge.
+# 6 | Le T568 mélangé
+Tu relies deux prises. Testeur : 1-3, 2-6, 3-1, 6-2, les autres droits.
+? Qu’a-t-on fait ?
+= Un bout en T568A, l’autre en T568B
+- Un court-circuit
+- Un câble coupé
+- Une paire séparée
+! Les paires orange et verte sont échangées : c’est un câble croisé.
+? L’ordinateur se connecte pourtant. Tu laisses ?
+= Non : les appareils modernes s’adaptent, mais le suivant se perdra en cherchant une panne
+- Oui, tant pis
+- Oui, c’est mieux
+- Non, c’est dangereux pour les personnes
+! Un câblage de bâtiment se fait partout pareil.
++ Sur une autre prise, tout est droit au testeur, mais le débit est très mauvais.
+? Quel défaut ne se voit pas à un testeur simple ?
+= Une paire séparée : les bons numéros, mais deux fils de paires différentes torsadés ensemble
+- Un fil coupé
+- Une inversion
+- Un court-circuit
+! Le testeur vérifie la continuité, pas les torsades. Il faut un certificateur, ou des yeux.
+§ Bon numéro et bonne paire : il faut les deux.
+# 7 | L’alarme du dimanche
+Une alarme sonne chaque dimanche vers 15 h, maison vide.
+* Zone : salon, détecteur infrarouge
+* Exposition : baie vitrée au sud-ouest
+? L’hypothèse la plus solide ?
+= Le soleil chauffe vite une zone que voit le détecteur, à cette heure et en cette saison
+- Un voleur ponctuel
+- La batterie est vide
+- La sirène est usée
+! Mais pourquoi seulement le dimanche ? Il manque un morceau.
++ Tu apprends que la semaine, les volets sont fermés en partant. Le dimanche, ils restent ouverts.
+? Que fais-tu ?
+= Tu déplaces le détecteur hors de la vue directe de la baie
+- Tu supprimes la zone
+- Tu changes la centrale
+- Tu conseilles de rester le dimanche
+! Un détecteur ne regarde jamais une source de chaleur qui varie.
+§ Quand l’explication ne colle qu’à moitié, il manque un fait. On pose encore une question.
+# 7 | Le voisin dans l’interphone
+Dans un immeuble, l’interphone de l’appartement 8 ouvre la porte… et celui du 9 aussi. Le 9 n’ouvre rien.
+* Câblage : un bus à deux fils pour tout l’immeuble
+? Pourquoi ce mélange ?
+= Les postes 8 et 9 ont la même adresse, ou le 9 a perdu la sienne
+- Les fils se touchent
+- La gâche est trop faible
+- L’appartement 9 est trop loin
+! Sur un bus, tous les postes reçoivent tout. Seule l’adresse les distingue.
+? Comment vérifier sans tout démonter ?
+= Débrancher le poste 8 et appeler le 9
+- Couper tout l’immeuble
+- Changer la platine
+- Demander au facteur
+! Si le 9 se met à répondre au numéro 8, l’adresse est en cause.
+§ Sur un bus, une panne de câblage touche tout le monde ; une panne d’adresse en touche un ou deux.
+# 7 | Trop de lumière
+Tu testes une liaison fibre courte entre deux bâtiments, 80 m. Beaucoup d’erreurs.
+* Émetteur : prévu pour 40 km
+* Puissance reçue : −2 dBm
+* Récepteur : de −24 à −8 dBm
+? Que se passe-t-il ?
+= Le récepteur est ébloui : trop de lumière
+- La fibre est trop longue
+- Pas assez de lumière
+- Le connecteur est vert
+! −2 est au-dessus du maximum de −8.
+?# De combien de décibels faut-il affaiblir au minimum ? | 6 | dB | 0
+! De −2 à −8 : 6 dB. On vise plutôt 10 à 15 pour être au milieu.
+? La solution ?
+= Un atténuateur, ou des modules prévus pour une courte distance
+- Plier la fibre exprès
+- Un câble plus long d’un kilomètre
+- Un laser plus puissant
+! Plier la fibre marche un jour, puis plus.
+§ Un récepteur a deux limites. On oublie souvent celle du haut.
+# 8 | Le bureau fantôme
+Vingt postes. À 9 h 10, tout le réseau s’écroule. En débranchant une prise de la salle de réunion, il revient.
+* Dans cette salle : un petit switch, avec un cordon relié à deux prises murales
+? Que s’est-il passé ?
+= Une boucle : les messages tournent sans fin entre les deux chemins
+- Un court-circuit
+- Un virus
+- Trop d’ordinateurs
+! Un message de diffusion est recopié, revient, est recopié… en quelques secondes, tout est saturé.
+? Pourquoi une boucle est-elle utile en électricité et catastrophique ici ?
+= Le courant se partage entre deux chemins ; un message, lui, se copie
+- Le réseau est plus fragile
+- Le cuivre est différent
+- Elle ne l’est jamais
+! Deux chemins ne se justifient en réseau qu’avec un protocole qui en bloque un.
+? Comment l’éviter ?
+= Un switch géré avec protection contre les boucles, et des prises inutilisées non raccordées dans le coffret
+- Interdire les réunions
+- Un câble plus court
+- Un parafoudre
+! On brasse seulement ce qui sert.
+§ Une panne qui touche tout le monde d’un coup vient souvent d’un seul cordon.
+# 8 | Le chantier des trois lots
+Clinique : électricité, informatique et sécurité incendie partagent les mêmes chemins de câbles.
+* Câbles 230/400 V : 40 cm de large
+* Câbles informatiques : posés dessus, sur 60 m
+* Câbles de sécurité incendie : dans le même faisceau
+? Que dois-tu refuser en premier ?
+= Les câbles de sécurité mêlés aux autres : ils doivent rester disponibles pendant un feu
+- La longueur
+- La couleur des câbles
+- Le nombre de lots
+! Câbles CR1, cheminement et supports adaptés, séparés du reste.
+? Et pour l’informatique, sur 60 m collée à la puissance ?
+= Des parasites : il faut une séparation, une cloison ou un autre chemin
+- Rien, la torsade suffit toujours
+- Une surtension permanente
+- Un incendie certain
+! La torsade aide, mais 60 m côte à côte, avec des variateurs, c’est trop.
+? Qui doit trancher avant que ce soit posé ?
+= La réunion de synthèse, avec un plan commun des chemins de câbles
+- Le dernier arrivé
+- Le plus gros câble
+- Le client, le jour de la livraison
+! Un quart d’heure de plan évite une semaine de dépose.
+§ Les conflits de câbles se règlent sur le papier, avant la première cheville.
+# 8 | La mesure impossible
+Une caméra au bout d’un parking, à 260 m du coffret. Le client refuse le wifi. « Mettez un câble plus gros. »
+? Un câble réseau plus gros règle-t-il le problème ?
+= Non : au-delà de 100 m, le signal cuivre n’est plus garanti, quelle que soit la section
+- Oui, en 2,5 mm²
+- Oui, s’il est blindé
+- Oui, en doublant les câbles
+! La limite vient du signal, pas du courant.
+? La bonne architecture ?
+= Une fibre pour les données, et une alimentation séparée calculée pour la distance
+- Trois rallonges de 90 m avec des raccords
+- Un répéteur dans la voiture
+- Un câble de télévision
+! La fibre ne craint ni la distance, ni la foudre, ni la différence de terre entre les deux bouts.
+?# Caméra de 12 W en 48 V à 260 m, câble de 1,5 mm² : quelle chute, en volts ? (0,0225) | 1,95 | V | 0.04
+! I = 0,25 A. ΔU = 2 × 0,0225 × 260 × 0,25 ÷ 1,5 = 1,95 V, soit 4 % : ça passe.
+§ On sépare les questions : la distance pour le signal, la chute de tension pour l’énergie.
+`
+);
+
+// ─── src/55-parcours/70kd_cas_mot_nrj_cli.js ───
+/** Cas d'école : moteurs, solaire et recharge, client et devis (format : 70k_cas_ecole.js). */
+ceCas(
+  'mot',
+  `
+# 1 | La plaque du moteur
+Un moteur neuf à brancher. Sa plaque : 230/400 V, 3,8/2,2 A, 0,75 kW, 1 410 tr/min.
+* Réseau de l’atelier : 400 V entre phases
+? Quel couplage ?
+= Étoile
+- Triangle
+- Peu importe
+- Série
+! Un enroulement supporte la plus petite tension, 230 V. En étoile sur 400 V, il reçoit bien 230.
+? À combien régler la protection ?
+= 2,2 A
+- 3,8 A
+- 6 A
+- 0,75 A
+! C’est le courant qui correspond à 400 V. 3,8 A serait pour un réseau 230 V triphasé.
+§ Sur une plaque, le premier nombre va avec le premier, le second avec le second.
+# 2 | Il part, puis s’arrête
+Un contacteur à auto-maintien : le moteur tourne tant qu’on tient le bouton.
+* Bobine : colle franchement
+* Contact 13-14 : fil dévissé côté 14
+? Pourquoi s’arrête-t-il ?
+= Le contact qui devait prendre le relais du bouton n’est plus relié
+- La bobine est trop faible
+- Le thermique saute
+- Le moteur est en surcharge
+! Le bouton marche ferme le circuit ; en le lâchant, plus rien n’alimente la bobine.
+? Un apprenti propose de coincer le bouton avec une cale. Le risque ?
+= Après une coupure de courant, la machine redémarrerait toute seule
+- Le bouton s’use
+- Le moteur tournerait à l’envers
+- Aucun
+! L’auto-maintien protège aussi : si le courant disparaît, il faut un nouvel ordre.
+§ L’auto-maintien garde l’ordre en mémoire, mais seulement tant qu’il y a du courant. C’est fait exprès.
+# 3 | La pompe à l’envers
+Après des travaux du distributeur, la pompe d’un arrosage débite très peu. Elle tournait bien avant.
+* Tensions entre phases : 400, 401, 399 V
+* Courant : un peu plus bas que d’habitude
+? Ton hypothèse ?
+= Deux phases ont été échangées à l’arrivée : elle tourne à l’envers
+- Il manque une phase
+- La pompe est bouchée
+- Le relais thermique est mal réglé
+! Trois tensions parfaites et un moteur calme : seul l’ordre a pu changer.
+? Une pompe centrifuge à l’envers…
+= débite un peu quand même : c’est ce qui trompe
+- aspire et refoule à l’envers
+- ne débite rien du tout
+- explose
+! La roue brasse l’eau dans le mauvais sens de ses aubes, mais l’eau sort toujours du même côté.
+? Où corriger ?
+= À l’arrivée, si toutes les machines sont à l’envers ; sur la pompe, si elle est seule
+- Toujours sur la pompe
+- Sur le neutre
+- Dans la commande
+! On contrôle les autres moteurs avant de croiser quoi que ce soit.
+§ Après toute intervention sur l’arrivée : ordre des phases, avant de redonner les machines.
+# 4 | Le relais du lundi
+Le relais thermique d’un convoyeur saute tous les lundis vers 7 h, jamais ensuite.
+* Courant du lundi matin : 6,9 A
+* Du reste de la semaine : 5,1 A
+* Plaque : 5,4 A. Réglage : 5,4 A
+? Le réglage est-il en cause ?
+= Non : il est juste, et il fait son travail
+- Oui, il faut 7 A
+- Oui, il faut 5 A
+- On ne peut pas savoir
+! 6,9 A, c’est 28 % de trop. Le moteur souffre vraiment.
+? Que cherches-tu ?
+= Ce qui rend le lundi plus dur : graisse froide, tapis collé, charge laissée le vendredi
+- Un court-circuit
+- Un défaut du réseau le week-end
+- Un mauvais contact
+! Tout le week-end à 4 °C : la graisse d’un réducteur devient très épaisse.
+? L’opérateur demande de monter à 7 A. Tu réponds ?
+= Non : le moteur chaufferait sans protection. On traite la mécanique
+- D’accord, juste le lundi
+- D’accord, mais on ne le dit pas
+- Oui, si on ajoute un ventilateur
+! 1,28 fois le courant, c’est 1,64 fois plus de chaleur.
+§ Un thermique qui saute raconte quelque chose sur la machine. On ne lui coupe pas la parole.
+# 5 | Quarante hertz
+Un ventilateur de 11 kW est piloté par un variateur. On passe de 50 à 40 Hz. La puissance d’un ventilateur varie comme le cube de sa vitesse.
+?# Quelle puissance demande-t-il à 40 Hz, en kW ? (11 × 0,8³) | 5,6 | kW | 0.03
+! 0,8 × 0,8 × 0,8 = 0,512. 11 × 0,512 = 5,6 kW.
+? Et le débit d’air ?
+= Il baisse de 20 %
+- Il baisse de moitié
+- Il ne change pas
+- Il double
+! Le débit suit la vitesse. On perd un cinquième d’air, on gagne presque la moitié d’énergie.
+? Sur un convoyeur, aurait-on le même gain ?
+= Non : son effort reste à peu près constant, la puissance suit seulement la vitesse
+- Oui, exactement
+- Oui, en mieux
+- Non, il consommerait plus
+! La loi du cube vaut pour les pompes centrifuges et les ventilateurs.
+§ Un variateur ne fait pas toujours des économies. Il en fait beaucoup là où l’effort chute avec la vitesse.
+# 6 | Deux phases sur trois
+Une machine s’arrête sur thermique. L’opérateur réarme, elle ronfle et refuse de partir.
+* L1-L2 : 402 V
+* L2-L3 : 168 V
+* L1-L3 : 236 V
+? Que montrent ces mesures, prises moteur branché ?
+= La phase 3 est coupée ; ce qu’on y lit revient par les enroulements du moteur
+- Les trois phases sont faibles
+- Le neutre est coupé
+- Le voltmètre est faux
+! Une phase morte n’affiche pas forcément 0 : le moteur la réalimente par l’intérieur.
+? Comment confirmer proprement ?
+= Mesurer en amont du contacteur, moteur débranché
+- Lancer le moteur à la main
+- Changer le moteur
+- Resserrer sous tension
+! Sans le moteur, la vraie valeur apparaît : 0 V.
+? La cause trouvée : un fusible aM fondu. Tu…
+= Remplaces les trois, et tu cherches pourquoi il a fondu
+- Remplaces celui-là et tu repars
+- Mets un fusible plus gros
+- Pontes le porte-fusible
+! Les deux autres ont subi le même choc. Et un aM ne fond pas sans court-circuit.
+§ Un moteur est aussi une source de fausses tensions : on mesure avant lui, sans lui.
+# 6 | L’étoile-triangle qui claque
+Un compresseur démarre en étoile, puis disjoncte au passage en triangle.
+* Temporisation : 2 s
+* Vitesse atteinte à 2 s : 55 % de la vitesse normale
+? Pourquoi ça coupe à ce moment-là ?
+= Il passe en triangle bien trop lent : le courant remonte presque comme un démarrage direct
+- Le triangle est interdit pour un compresseur
+- La temporisation est trop longue
+- Le neutre manque
+! On passe en triangle vers 80 % de la vitesse.
+? Tu rallonges à 8 s, mais il n’accélère plus au-delà de 60 %. Pourquoi ?
+= En étoile, le couple est divisé par trois : il ne suffit pas contre la pression
+- La tension est trop haute
+- Le relais est réglé trop bas
+- Le moteur est trop gros
+! La machine cale à la vitesse où l’effort rattrape le couple.
+? La solution ?
+= Démarrer à vide avec une électrovanne de décharge, ou un variateur
+- Une temporisation de 30 s
+- Un disjoncteur courbe B
+- Un contacteur plus petit
+! On enlève la charge au départ, ou on change de façon de démarrer.
+§ L’étoile-triangle est réservé aux machines qui partent presque à vide.
+# 6 | Le verrouillage oublié
+Un portail : deux contacteurs, montée et descente. À chaque changement de sens rapide, les fusibles sautent.
+* Verrouillage électrique : présent
+* Verrouillage mécanique : absent
+? Le contact NC de l’autre contacteur coupe pourtant la bobine. Que reste-t-il comme risque ?
+= Les contacts mettent quelques millisecondes à s’ouvrir, avec un arc : l’autre se ferme trop tôt
+- Aucun
+- Le moteur tourne trop vite
+- La bobine reste chaude
+! Pendant ce court instant, deux phases se touchent.
+? Que faut-il ajouter ?
+= Un verrouillage mécanique et un petit temps mort entre les deux sens
+- Un troisième contacteur
+- Un fusible plus gros
+- Un voyant
+! Mécanique contre la collision, temps mort contre l’arc et le choc sur la mécanique.
+§ Deux protections différentes pour un même danger : l’une rattrape l’autre.
+# 7 | Le moteur qui fuit
+Un moteur de broyeur fait tomber le différentiel après 20 minutes, jamais avant.
+* Isolement à froid : 45 MΩ
+* Juste après une coupure, à chaud : 0,03 MΩ
+? Que se passe-t-il ?
+= Un isolant qui lâche en chauffant : il se dilate, se fend, et touche la carcasse
+- L’humidité
+- Une surcharge
+- Une phase coupée
+! L’humidité ferait l’inverse : mauvaise à froid, meilleure une fois sec.
+? Pourquoi la mesure à froid était-elle trompeuse ?
+= Elle ne reproduit pas les conditions de la panne
+- L’appareil était mal réglé
+- 45 MΩ, c’est mauvais
+- Il fallait la faire sous 230 V
+! On mesure dans l’état où la panne se montre.
+? Le client veut le faire durer un mois. Ta réponse ?
+= Non : c’est une carcasse qui va se retrouver sous tension. Rebobinage ou échange
+- Oui, avec un 300 mA
+- Oui, sans la terre
+- Oui, en le refroidissant à l’eau
+! Le différentiel l’arrête aujourd’hui. On ne parie pas là-dessus.
+§ Une panne à chaud se mesure à chaud.
+# 7 | L’automate a raison
+Une porte automatique ne se ferme plus. Le client veut changer l’automate.
+* Entrée I4 « passage libre » : éteinte
+* Voyant de la cellule : allumé
+* Tension sur le fil noir de la cellule : 23,8 V
+* Tension sur la borne I4 : 0 V
+? Où est la panne ?
+= Entre la cellule et l’automate : le fil ou une borne
+- Dans la cellule
+- Dans l’automate
+- Dans le moteur
+! Le signal part à 23,8 V et n’arrive pas.
+? Et si tu avais lu 23,8 V sur I4, voyant d’entrée éteint ?
+= Alors l’entrée de l’automate serait en cause, ou son 0 V commun
+- La cellule serait en panne
+- Tout serait bon
+- Le fil serait coupé
+! On vérifie d’abord le commun : sans retour, 23,8 V ne servent à rien.
+? Pourquoi l’automate a-t-il refusé de fermer ?
+= Sans preuve que le passage est libre, il reste ouvert : c’est voulu
+- Il a planté
+- Il manque de mémoire
+- Il attend une mise à jour
+! Une sécurité bien faite traite « je ne sais pas » comme « danger ».
+§ On suit le signal borne par borne. L’automate est accusé souvent et coupable rarement.
+# 7 | Le capteur du collègue
+Un détecteur PNP est remplacé par un modèle identique… en NPN. L’entrée ne réagit plus.
+* Marron : 24 V. Bleu : 0 V. Noir, pièce présente : 0,8 V
+? Que fait un NPN quand il détecte ?
+= Il tire son fil noir vers 0 V
+- Il envoie 24 V
+- Il ne fait rien
+- Il inverse sa polarité
+! PNP : il donne le plus. NPN : il donne le moins.
+? L’entrée de l’automate attend un 24 V. Peut-on inverser marron et bleu pour s’arranger ?
+= Non : on risque de détruire le capteur, et ça ne le transforme pas en PNP
+- Oui, c’est l’astuce
+- Oui, si on va vite
+- Non, il faut inverser noir et bleu
+! La seule vraie solution : le bon capteur, ou un relais d’interface.
+? Où le voir avant de le monter ?
+= Dans la référence et sur le schéma imprimé du corps
+- À la couleur du boîtier
+- Au poids
+- Au prix
+! Quatre lettres évitent une heure de recherche.
+§ Deux capteurs qui se ressemblent peuvent parler deux langues.
+# 8 | La machine qui redémarre
+Une scie s’est arrêtée sur une micro-coupure. Trente secondes après, elle est repartie seule. Personne n’a été blessé.
+* Commande : sélecteur 0/1 à la place des boutons
+? Pourquoi est-elle repartie ?
+= Le sélecteur est resté sur 1 : dès le retour du courant, la bobine se réalimente
+- Un bouton s’est coincé
+- Le contacteur était collé
+- L’automate l’a décidé
+! Un sélecteur garde sa position. Un bouton, non.
+? La correction ?
+= Une commande par impulsion avec auto-maintien, ou un relais à manque de tension
+- Une pancarte
+- Un sélecteur plus dur
+- Un onduleur
+! La machine doit attendre un ordre humain après une coupure.
+? Que fais-tu de cet événement ?
+= On le déclare et on vérifie toutes les machines montées pareil
+- On n’en parle pas, personne n’a été blessé
+- On change seulement la scie
+- On attend la suivante
+! Un presque-accident coûte zéro et vaut une leçon entière.
+§ Après une coupure, aucune machine dangereuse ne repart toute seule.
+# 8 | Le cos φ de la scierie
+Une scierie paie des pénalités d’énergie réactive.
+* Puissance active : 80 kW
+* tan φ actuel : 0,88 (cos φ 0,75)
+* tan φ visé : 0,40 (cos φ 0,93)
+?# Puissance des condensateurs, en kvar ? | 38,4 | kvar | 0.02
+! 80 × (0,88 − 0,40) = 38,4 kvar.
+?# Courant avant, en 400 V triphasé, en ampères ? (80 000 ÷ (1,732 × 400 × 0,75)) | 154 | A | 0.02
+! 154 A. Après, à cos φ 0,93 : 124 A. Le câble respire.
+? La scierie s’arrête à midi. Pourquoi une batterie qui s’adapte ?
+= Moteurs arrêtés, une batterie fixe surcompenserait : la tension monterait
+- Pour faire du bruit
+- Pour stocker de l’énergie
+- Pour économiser les condensateurs
+! Trop de condensateurs est un défaut aussi. On les branche par paquets, selon le besoin.
+§ On compense ce qui tourne, au moment où ça tourne.
+# 8 | Le défaut toutes les 40 minutes
+Un variateur se met en défaut « surtension du bus continu », toujours en fin de cycle d’une centrifugeuse.
+* Rampe d’arrêt : 5 s
+* Inertie : très grande
+* Réseau : 401 V, stable
+? D’où vient la surtension ?
+= Au freinage, la machine entraîne le moteur, qui renvoie son énergie dans le variateur
+- Du réseau
+- De la foudre
+- Du câble trop long
+! Un moteur qu’on pousse devient un générateur.
+? Deux solutions ?
+= Allonger la rampe d’arrêt, ou ajouter une résistance de freinage
+- Raccourcir la rampe, ou couper la terre
+- Monter la fréquence
+- Changer de couplage
+! Ou bien on laisse le temps, ou bien on donne un endroit où brûler l’énergie.
+? Le client veut un arrêt en 5 s « pour la sécurité ». Qu’est-ce qui compte alors ?
+= L’analyse de risques : si l’arrêt rapide protège, il faut une résistance ou un frein dimensionné
+- Son avis
+- Le prix
+- La notice du voisin
+! Une exigence de sécurité se dimensionne. Elle ne se règle pas au hasard.
+§ Freiner, c’est mettre de l’énergie quelque part. Si on ne choisit pas où, c’est l’électronique qui la prend.
+`
+);
+ceCas(
+  'nrj',
+  `
+# 1 | Le panneau et le nuage
+Un panneau de 425 Wc donne 390 W à midi. Un nuage passe : 80 W. Le client pense qu’il est en panne.
+? Que lui réponds-tu ?
+= C’est normal : la production suit la lumière, presque à la seconde
+- Qu’il faut le changer
+- Qu’il faut le laver
+- Que le nuage l’a abîmé
+! Moins de lumière, moins de courant. La tension, elle, change peu.
+? À midi en plein soleil, pourquoi 390 et pas 425 ?
+= Il est plus chaud que les 25 °C des essais, et l’angle n’est pas parfait
+- Il est défectueux
+- La norme est fausse
+- Il manque un fil
+! Une cellule perd environ 0,35 % par degré au-dessus de 25.
+§ La puissance écrite est celle d’un jour parfait en laboratoire.
+# 2 | Dix heures pour 100 km
+Une cliente branche sa voiture sur la prise du garage. Elle consomme 16 kWh aux 100 km.
+* Câble de secours : 8 A sous 230 V
+* Pertes : 10 %
+?# Puissance de charge, en kW ? | 1,84 | kW | 0.02
+! 8 × 230 = 1 840 W.
+?# Heures pour récupérer 100 km ? (16 ÷ (1,84 × 0,9)) | 9,7 | h | 0.03
+! Presque dix heures.
+? Elle demande si elle peut régler le câble sur 13 A. Ta réponse ?
+= Pas sur une prise ordinaire : des heures à 13 A la feraient surchauffer
+- Oui, une prise supporte 16 A
+- Oui, la nuit
+- Non, c’est interdit par la voiture
+! Une prise renforcée sur son propre circuit est faite pour ça.
+§ Une prise accepte 16 A de temps en temps. Pas toute la nuit, toutes les nuits.
+# 3 | La borne et le vieux tableau
+Client en 6 kVA. Il veut une borne de 7,4 kW.
+* Consommation du soir : 4 kW
+? Sans rien d’autre, que se passe-t-il ?
+= Le compteur coupe : la borne seule dépasse déjà l’abonnement
+- Rien
+- La borne prendra ce qui reste
+- Le différentiel tombe
+! 7,4 kW pour 6 kVA.
+? Il ne veut pas changer d’abonnement. Est-ce possible ?
+= Oui, avec une borne pilotée : elle descend quand la maison consomme
+- Non, jamais
+- Oui, en enlevant le différentiel
+- Oui, avec un câble plus gros
+! Elle lit la consommation et laisse 1,5 kW le soir, 5 ou 6 la nuit.
+?# La nuit, il reste 5,5 kW. Combien d’heures pour 30 kWh ? (sans les pertes) | 5,5 | h | 0.02
+! 30 ÷ 5,5 = 5,45 h. La nuit suffit.
+§ La question n’est pas « quelle puissance de borne ? » mais « combien de kWh d’ici demain matin ? ».
+# 4 | La chaîne en hiver
+12 panneaux en série. Voc : 41,2 V à 25 °C, −0,27 % par degré. Onduleur : 550 V maximum.
+* Température la plus basse du lieu : −10 °C
+?# Voc d’un panneau à −10 °C, en volts ? | 45,1 | V | 0.02
+! 35 degrés de moins : 41,2 × (1 + 0,0027 × 35) = 45,1 V.
+?# Tension de la chaîne, en volts ? | 541 | V | 0.02
+! 12 × 45,1 = 541 V : ça passe, avec 9 V de marge.
+? Le client veut ajouter un treizième panneau. Alors ?
+= Non : 586 V détruiraient l’onduleur un matin d’hiver
+- Oui, l’onduleur s’adapte
+- Oui, en été seulement
+- Oui, si le panneau est plus petit
+! Une seule matinée froide et claire suffit.
+§ Le solaire se calcule pour le jour le plus froid, pas pour le jour le plus ensoleillé.
+# 5 | Plus de panneaux, moins d’économies
+Un client a 9 kWc. Il n’utilise que 30 % de sa production. Il veut 3 kWc de plus.
+* Production actuelle : 10 500 kWh par an
+* Prix d’achat du kWh : 0,20 €. Vente du surplus : bien moins
+?# Combien de kWh consomme-t-il lui-même ? | 3150 | kWh | 0.01
+! 10 500 × 0,30.
+? Que conseilles-tu d’abord ?
+= Consommer mieux ce qui est déjà produit : chauffe-eau, lave-linge et voiture en journée
+- Les 3 kWc de plus
+- Une batterie de 30 kWh
+- Changer l’onduleur
+! Chaque kWh déplacé vaut le prix d’achat. Chaque kWh ajouté sera surtout vendu.
+? Le chauffe-eau (2 200 kWh par an) passé en journée porte la part à…
+= Environ 50 %
+- 30 %
+- 100 %
+- 35 %
+! (3 150 + 2 200) ÷ 10 500 = 51 %. Au mieux : l’hiver, le soleil ne suffit pas toujours.
+§ Le kWh le plus rentable est celui qu’on produit déjà et qu’on n’utilise pas.
+# 6 | La borne qui refuse
+La borne affiche « défaut terre ». La voiture charge très bien chez un ami.
+* Terre de la maison : 72 Ω
+* Entre neutre et terre à la borne : 24 V, voiture débranchée
+? 72 Ω, c’est conforme. Alors pourquoi ?
+= 24 V entre neutre et terre, ce n’est pas normal : le neutre ou la terre a un problème en chemin
+- La borne est trop exigeante
+- La voiture est en cause
+- Il faut 10 Ω
+! La borne surveille cette différence. Au repos, on attend quelques volts au plus.
+? Que mesures-tu ensuite ?
+= La même chose au tableau : si on y lit 2 V, le défaut est sur la ligne de la borne
+- La batterie de la voiture
+- Le câble Type 2
+- La couleur du voyant
+! On coupe la distance en deux, comme pour n’importe quelle panne.
++ Au tableau : 1,5 V. Dans le garage, un gros congélateur est raccordé sur la même ligne.
+? Conclusion ?
+= La ligne n’est pas dédiée, et une connexion y est mauvaise : on refait une ligne pour la borne seule
+- On débranche la surveillance
+- On change la borne
+- On ajoute un piquet
+! Une borne a toujours son propre circuit.
+§ Une borne est aussi un appareil de mesure. Quand elle refuse, elle a vu quelque chose.
+# 6 | Le connecteur mélangé
+Production en baisse de 40 % sur une chaîne. À la caméra : un connecteur à 88 °C.
+* Les deux moitiés du connecteur : deux marques différentes, « compatibles MC4 »
+? Pourquoi chauffe-t-il ?
+= Les contacts ne sont pas faits l’un pour l’autre : mauvais serrage, résistance, chaleur
+- Trop de soleil dessus
+- Le câble est trop gros
+- Le panneau produit trop
+! Ça clipse, ça marche deux ans, puis ça fond.
+? Peux-tu le débrancher tout de suite ?
+= Non : en charge, tu ferais un arc continu. On arrête l’onduleur et on ouvre le sectionneur avant
+- Oui, avec des gants
+- Oui, d’un coup sec
+- Oui, il n’y a que 40 V
+! La chaîne fait plusieurs centaines de volts, et un arc continu ne s’éteint pas.
+? Et même après, la chaîne…
+= reste sous tension tant qu’il fait jour
+- est morte
+- se décharge en une minute
+- passe en alternatif
+! On travaille avec l’équipement adapté, en vérifiant l’absence de courant.
+§ Même marque, même modèle, bon outil : un connecteur solaire ne pardonne pas l’à-peu-près.
+# 6 | Le surplus fantôme
+L’appli d’un client montre 2,4 kW vendus au réseau en pleine nuit.
+* Panneaux : 0 W
+* Batterie : 2,4 kW en décharge
+* Mesure du compteur : 2,4 kW consommés
+? Que se passe-t-il ?
+= La pince de mesure est montée à l’envers : le système croit vendre ce qu’il achète
+- Les panneaux captent la lune
+- Le compteur est faux
+- La batterie est trop grosse
+! Il voit « je vends », mais le compteur dit « j’achète ».
+? La conséquence pour la batterie ?
+= Elle se vide ou se charge au mauvais moment, en croyant bien faire
+- Aucune
+- Elle double de capacité
+- Elle s’arrête
+! Toute la régulation repose sur ce signe.
+? La vérification ?
+= Allumer un gros appareil et regarder si la valeur va dans le bon sens
+- Redémarrer l’appli
+- Attendre l’été
+- Changer la batterie
+! La flèche de la pince va vers la maison, ou vers le réseau, selon la notice. On contrôle toujours.
+§ Un capteur à l’envers donne une valeur juste et une décision fausse.
+# 7 | L’ombre de la cheminée
+Toit de 14 panneaux sur deux chaînes de 7. Chaque après-midi, une cheminée ombre un panneau de la chaîne A.
+* Chaîne A, l’après-midi : −45 %
+* Chaîne B : normale
+? Un seul panneau à l’ombre. Pourquoi 45 % de perte sur la chaîne ?
+= En série, le courant du plus faible limite les autres, sauf si ses diodes le contournent bien
+- L’ombre refroidit les autres
+- L’onduleur s’arrête
+- Le câble est trop fin
+! Les diodes court-circuitent une partie du panneau ombré, mais l’onduleur doit retrouver le bon point.
+? Trois remèdes. Lequel est le plus simple si rien n’est encore posé ?
+= Déplacer ce panneau hors de l’ombre
+- Des optimiseurs partout
+- Une troisième chaîne
+- Raccourcir la cheminée
+! Le meilleur panneau est celui qu’on ne pose pas à l’ombre.
+? L’installation existe déjà. Tu proposes ?
+= Un optimiseur ou un micro-onduleur pour les panneaux touchés
+- Un onduleur plus gros
+- Une chaîne de 14
+- Des diodes plus grosses
+! Chacun travaille alors à son propre rythme.
+§ Dans une chaîne, une ombre se paie au prix de tous.
+# 7 | Quarante places, une seule arrivée
+Un immeuble veut équiper 40 places de parking. Disponible pour la recharge : 60 kVA.
+* Une borne : 7,4 kW
+?# Si toutes chargeaient en même temps, quelle puissance, en kW ? | 296 | kW | 0
+! 40 × 7,4 = 296 kW : cinq fois trop.
+?# En partageant 60 kW pendant 9 h de nuit, combien de kWh par voiture en moyenne ? | 13,5 | kWh | 0.01
+! 60 × 9 ÷ 40 = 13,5 kWh, soit environ 75 km. Suffisant pour la plupart, chaque nuit.
+? Que faut-il donc ?
+= Une gestion d’énergie qui répartit entre les voitures branchées
+- 296 kVA d’abonnement
+- 10 bornes et une liste d’attente
+- Des prises ordinaires
+! Quand 8 voitures sont branchées, chacune a 7,4 kW. À 40, elles se partagent.
+? Et la sécurité incendie du parking souterrain ?
+= Une coupure d’urgence des bornes et le respect des règles du bâtiment
+- Rien de spécial
+- Des extincteurs à eau
+- Des bornes en plastique
+! Le syndic doit aussi prévenir son assurance.
+§ On ne dimensionne pas pour 40 bornes à fond, mais pour 40 personnes qui dorment.
+# 7 | Le différentiel de l’onduleur
+Une installation solaire fait tomber le différentiel 30 mA certains matins, au lever du soleil.
+* Panneaux : couverts de rosée
+* Onduleur : sans transformateur
+? D’où vient la fuite ?
+= Panneaux mouillés et cadre à la terre forment un grand condensateur : un courant y passe
+- De la lune
+- Du compteur
+- D’un court-circuit
+! Plus la surface est grande et humide, plus il est fort.
+? Un isolement mesuré à midi donne 80 MΩ. Tout va bien ?
+= Ça ne prouve rien : il faut mesurer le matin, avec la rosée
+- Oui
+- Non, il faut 0,5 pile
+- Oui, si le toit est propre
+! La panne a ses conditions. On les reproduit.
+? La notice de l’onduleur demande un différentiel de 300 mA, type A. Peux-tu suivre ?
+= Oui, si l’onduleur a sa propre protection des personnes et que la règle le permet pour ce circuit dédié
+- Non, 30 mA partout, toujours
+- Oui, pour toute la maison
+- Non, il faut l’enlever
+! Le circuit de production ne porte aucune prise. On applique la notice, et on l’écrit.
+§ Dehors, l’humidité fait partie du schéma.
+# 8 | Le jour de la coupure
+Maison autonome sur batterie, reliée aussi au réseau. Un agent répare la ligne. Il reçoit une décharge.
+* Onduleur : fonction « secours » activée
+* Inverseur de source : absent
+? Quelle est la cause ?
+= La maison, passée en secours, a renvoyé du courant sur la ligne qu’on croyait morte
+- La foudre
+- Le voisin
+- Une erreur de l’agent
+! Par le transformateur, 230 V deviennent 20 000.
+? L’onduleur a pourtant une protection de découplage. Pourquoi n’a-t-elle pas suffi ?
+= En mode secours, il continue exprès d’alimenter : il faut une séparation physique du réseau
+- Elle était usée
+- Elle ne marche qu’en été
+- Elle protège les panneaux seulement
+! Le mode secours crée un petit réseau à part. Il doit être coupé de l’autre.
+? Que faut-il installer ?
+= Un dispositif de coupure automatique qui ouvre phases et neutre avant de passer en secours
+- Un panneau d’avertissement
+- Un disjoncteur 63 A
+- Un parafoudre
+! Et le neutre de la maison doit retrouver une liaison à la terre, sinon les différentiels ne voient plus rien.
+§ Avoir du courant quand les autres n’en ont pas est une responsabilité.
+# 8 | La batterie vendue trop grande
+On a vendu à un couple 4 kWc et une batterie de 15 kWh. Ils te demandent pourquoi elle est « toujours à moitié ».
+* Production d’un jour moyen : 12 kWh
+* Consommation de jour : 5 kWh. De nuit : 6 kWh
+?# Combien reste-t-il pour la batterie, un jour moyen, en kWh ? | 7 | kWh | 0
+! 12 − 5 = 7 kWh.
+? Même ce jour-là, la nuit n’en demande que 6. Quelle taille aurait suffi ?
+= 6 à 7 kWh
+- 15 kWh
+- 30 kWh
+- 1 kWh
+! Le reste de la batterie n’a jamais servi.
+? Et en décembre, avec 3 kWh par jour ?
+= Elle ne se remplit pas : tout est consommé le jour même
+- Elle se remplit deux fois
+- Elle chauffe la maison
+- Elle produit
+! Une batterie déplace l’énergie de quelques heures, pas de quelques mois.
+§ Une batterie se dimensionne sur la nuit, pas sur le catalogue.
+# 8 | L’étude contradictoire
+Deux devis pour le même toit. Le premier promet 9 200 kWh par an avec 6 kWc. Le second : 6 900.
+* Lieu : productible d’environ 1 150 kWh par kWc, plein sud
+* Toit : est-ouest, perte d’environ 15 %
+?# Production réaliste, en kWh par an ? | 5865 | kWh | 0.02
+! 6 × 1 150 × 0,85 = 5 865 kWh.
+? Que penses-tu des deux devis ?
+= Les deux sont trop hauts : le second oublie l’orientation, le premier invente
+- Le premier est meilleur
+- Le second est exact
+- Il faut faire la moyenne
+! 9 200 ÷ 6 = 1 533 kWh par kWc : on ne trouve ça nulle part en France métropolitaine sur un toit est-ouest.
+? Que demandes-tu à chaque installateur ?
+= L’hypothèse d’orientation, d’inclinaison, d’ombre, et l’outil de calcul utilisé
+- Une remise
+- Une photo de famille
+- Leur chiffre d’affaires
+! Un chiffre sans hypothèses n’est pas une étude.
+§ Entre deux promesses, on refait le calcul soi-même. Trois multiplications suffisent.
+`
+);
+ceCas(
+  'cli',
+  `
+# 1 | « Ça ne marche plus »
+Une dame appelle : « Bonjour, ça ne marche plus chez moi. »
+? Ta première question ?
+= « Qu’est-ce qui ne marche plus : tout, une pièce, ou un appareil ? »
+- « Vous avez appuyé sur quoi ? »
+- « Vous êtes chez vous ? »
+- « Ça vous coûtera 120 €, d’accord ? »
+! Cette question coupe le problème en trois.
++ « Toute la cuisine. Et ça sent un peu le brûlé. »
+? Que dis-tu ?
+= De baisser le disjoncteur général et de ne plus rien toucher, tu arrives
+- De remettre le disjoncteur pour vérifier
+- D’ouvrir la prise pour regarder
+- De rappeler demain
+! Une odeur de brûlé change tout : on met en sécurité avant de comprendre.
+§ Au téléphone, on protège d’abord, on diagnostique ensuite.
+# 2 | Le camion oublié
+Chantier à 45 minutes de route. Sur place, il manque des boîtes pour cloison creuse. Il est 9 h.
+* Temps perdu pour un aller-retour : 1 h 30
+* Équipe : deux personnes, 45 € de l’heure chacune
+?# Combien coûte cet oubli, en euros ? | 135 | € | 0
+! 2 × 1,5 × 45 = 135 €, sans le carburant.
+? Comment éviter que ça se reproduise ?
+= Une liste de sortie relue avant de partir, faite à partir du bon de visite
+- Faire attention
+- Emporter tout le dépôt
+- Rouler plus vite
+! La mémoire oublie, une liste non.
+§ On gagne un chantier la veille, devant les étagères.
+# 3 | La remise du vendredi
+Devis de 2 400 € HT. Le client : « Faites-moi 10 % et je signe. » Tes achats : 1 100 €. Main-d’œuvre : 1 000 €.
+?# Que reste-t-il avant la remise, en euros ? | 300 | € | 0
+! 2 400 − 1 100 − 1 000 = 300 € pour les frais et le bénéfice.
+?# Et après 10 % de remise, en euros ? | 60 | € | 0
+! 2 160 − 2 100 = 60 € : 10 % de remise, 80 % de ta marge.
+? Ta réponse ?
+= « Je peux enlever une prestation, pas travailler à perte. » Et tu proposes quoi retirer
+- « D’accord »
+- « Non » et tu raccroches
+- « D’accord » et tu mets du matériel moins bon sans le dire
+! On change ce qu’on fait, pas ce que ça vaut.
+§ Une remise se prend toujours sur la marge, jamais sur les coûts.
+# 4 | Le salon livré sale
+Travail parfait, tous les essais bons. Le client met une mauvaise note : « poussière partout, personne ne m’a rien expliqué ».
+? Où est la faute ?
+= Dans la fin du chantier : nettoyage et explications font partie du travail
+- Chez le client
+- Dans l’installation
+- Nulle part
+! Il ne peut pas juger ton câblage. Il juge ce qu’il voit.
+? Qu’aurais-tu dû lui montrer en dix minutes ?
+= Le tableau et ses étiquettes, le bouton test, quoi faire si ça saute, et les papiers
+- Tes factures d’achat
+- Les plans du quartier
+- Comment changer un disjoncteur
+! Quelqu’un qui comprend son tableau t’appelle moins souvent pour rien, et te recommande.
+§ Le chantier se termine quand le client sait s’en servir et que le balai est passé.
+# 5 | Le client pressé
+Une crèche te demande d’ajouter 6 prises « avant lundi ». Tu découvres un tableau sans aucun 30 mA.
+? Peux-tu ajouter tes prises et partir ?
+= Non : tes circuits neufs doivent être protégés, et tu dois signaler le reste par écrit
+- Oui, on ne t’a rien demandé d’autre
+- Oui, si tu factures vite
+- Non, tu refais tout sans prévenir
+! Tu réponds de ce que tu installes, et tu ne peux pas ignorer un danger que tu as vu.
+? La directrice n’a pas le budget pour tout. Tu proposes ?
+= Les différentiels tout de suite, le reste chiffré et daté
+- Rien, tu refuses le chantier
+- Une réduction sur les prises
+- D’attendre un accident
+! Avec des enfants, le 30 mA passe avant les prises.
+? Elle refuse aussi. Tu…
+= L’écris, fais signer, et ne raccordes pas dans ces conditions
+- Le fais quand même
+- Lui dis de vive voix
+- Préviens les parents par affiche
+! Un écrit protège les enfants, elle, et toi.
+§ Devoir de conseil : dire, écrire, et savoir refuser.
+# 6 | Le devis à deux vitesses
+Tu dois chiffrer la rénovation d’une boutique. Le client a reçu un devis 30 % moins cher que le tien.
+* Le sien : « Électricité boutique, forfait, 4 900 € »
+* Le tien : 41 lignes, 7 000 €
+? Que fais-tu ?
+= Tu proposes de comparer ligne par ligne ce que l’autre comprend
+- Tu baisses de 30 %
+- Tu dis que l’autre est un escroc
+- Tu abandonnes
+! Éclairage de sécurité, terre, Consuel, nettoyage, garantie : souvent, la différence est là.
++ Le client découvre que le forfait n’inclut ni l’éclairage de sécurité ni l’attestation.
+? Que valent ces deux postes pour une boutique ouverte au public ?
+= Ils sont obligatoires : il les paiera de toute façon, plus tard et plus cher
+- Rien
+- Un bonus
+- 100 €
+! Un devis détaillé fait le tri entre pas cher et pas complet.
+§ On ne se bat pas sur le prix, on se bat sur ce qu’il y a dedans.
+# 6 | L’acompte et le fournisseur
+Chantier de 18 000 € TTC. Acompte de 30 %. Matériel : 7 200 €, à payer à la commande. Salaires du mois : 6 000 €.
+?# Combien touches-tu à la commande, en euros ? | 5400 | € | 0
+! 18 000 × 0,30.
+?# Combien dois-tu avancer avant la fin du mois, en euros ? | 7800 | € | 0
+! 7 200 + 6 000 − 5 400 = 7 800 €.
+? Tu n’as que 5 000 € en banque. Quelle est la meilleure idée ?
+= Un échéancier : acompte, puis une facture à mi-chantier
+- Commander moins de matériel et improviser
+- Payer les salaires en retard
+- Attendre que le client paie tout d’avance
+! Beaucoup d’entreprises meurent avec un carnet de commandes plein. C’est la trésorerie qui manque.
+§ Gagner de l’argent et avoir de l’argent sont deux choses différentes.
+# 6 | Le voisin qui aide
+Le client propose que son beau-frère « tire les gaines pour économiser ». Tu signerais l’attestation de conformité.
+? Que risques-tu ?
+= Tu t’engages sur un travail que tu n’as pas fait, et peut-être pas vu
+- Rien, c’est la famille
+- Une amende pour le beau-frère
+- De travailler moins
+! L’attestation porte ton nom, pas le sien.
+? À quelles conditions accepterais-tu ?
+= Tu traces, tu contrôles chaque passage avant fermeture, et tu écris qui fait quoi
+- S’il promet d’être soigneux
+- S’il apporte le café
+- Jamais, c’est interdit
+! Rien ne l’interdit, mais ce que tu ne peux pas vérifier, tu ne le signes pas.
+? Il a refermé une cloison avant ta visite. Tu…
+= Demandes à rouvrir un point de contrôle, ou tu exclus cette partie de l’attestation
+- Fais confiance
+- Signes avec une réserve orale
+- Perces au hasard
+! Une photo avant fermeture, avec un mètre visible, évite la moitié de ces disputes.
+§ On signe ce qu’on a vu.
+# 7 | Le retard en cascade
+Cinq jours de travail prévus. Le plaquiste a trois jours de retard. Ton client suivant commence lundi.
+* Pénalité prévue au contrat : 80 € par jour de retard
+? Qui doit la pénalité ?
+= Pas toi si tu as prouvé par écrit que tu ne pouvais pas commencer
+- Toi, forcément
+- Le plaquiste, automatiquement
+- Personne, jamais
+! Sans trace, le retard devient le tien.
+? Ce que tu fais le jour même ?
+= Un message daté au client et au maître d’œuvre : l’état du chantier, une photo, une nouvelle date
+- Tu attends sans rien dire
+- Tu commences par-dessus les rails
+- Tu pars en vacances
+! Deux minutes qui valent 240 €.
+? Et pour le client de lundi ?
+= Tu l’appelles maintenant, avec deux dates possibles
+- Tu l’appelles lundi matin
+- Tu y vas en laissant l’autre
+- Tu ne décroches plus
+! Une mauvaise nouvelle annoncée tôt est un problème d’organisation. Tard, c’est une trahison.
+§ Un retard se gère par écrit, et par avance.
+# 7 | L’heure qui vaut quoi ?
+Seul à ton compte, tu veux gagner 2 000 € net par mois.
+* Charges sociales et impôts, ordre de grandeur : autant que le net, soit 2 000 €
+* Frais fixes (véhicule, assurance, téléphone, outils) : 1 400 € par mois
+* Heures vraiment facturées : 100 par mois
+?# Combien doit rapporter une heure facturée, en euros ? | 54 | € | 0.01
+! (2 000 + 2 000 + 1 400) ÷ 100 = 54 €.
+? Pourquoi 100 heures et pas 160 ?
+= Devis, trajets, achats, papiers : du travail que personne ne paie directement
+- Par paresse
+- C’est la loi
+- Les jours sont plus courts
+! Compter 160 heures, c’est se tromper d’un tiers dès le départ.
+? Un concurrent affiche 35 €. Que penses-tu ?
+= Il a d’autres revenus, il oublie des frais, ou il ne tiendra pas
+- Il est meilleur
+- Tu dois faire pareil
+- Il triche forcément
+! Connaître son vrai coût évite de courir après un prix qui fait couler.
+§ Son tarif se calcule à partir de ses heures vendues, pas de ses heures travaillées.
+# 7 | La panne gratuite
+Six mois après ton chantier, une prise ne marche plus. Le client exige que ce soit gratuit.
+* Cause trouvée : un clou de tableau planté dans la gaine
+? Est-ce sous ta garantie ?
+= Non : c’est un dommage causé après, par quelqu’un d’autre
+- Oui, tout est garanti
+- Oui, pendant dix ans
+- Non, la garantie n’existe pas
+! La garantie couvre tes défauts, pas les accidents.
+? Comment l’annonces-tu ?
+= Tu lui montres le clou, tu expliques, et tu donnes le prix avant de réparer
+- « C’est votre faute »
+- Tu répares et tu envoies la facture après
+- Tu pars
+! Voir la cause de ses yeux calme plus que n’importe quel argument.
+? Pourquoi le clou était-il là où passe la gaine ?
+= Il avait percé juste au-dessus de la prise, là où descend toujours un fil
+- Par malchance
+- Ta gaine était mal posée
+- Le mur était trop fin
+! Au-dessus, au-dessous et à côté d’une prise : on ne perce pas. À lui expliquer en partant.
+§ On répare la prise, et on répare la relation. Dans cet ordre, mais les deux.
+# 8 | Le chantier à perte
+Tu relis un chantier terminé. Vendu 9 500 € HT. Prévu : 90 heures et 3 200 € de matériel.
+* Réel : 128 heures, 3 650 € de matériel
+* Une heure te coûte : 42 €
+?# Bénéfice prévu, en euros ? | 2520 | € | 0
+! 9 500 − 3 200 − 90 × 42 = 2 520 €.
+?# Résultat réel, en euros ? | 474 | € | 0.02
+! 9 500 − 3 650 − 128 × 42 = 474 €.
+? Les heures en plus : 12 d’attente, 14 de reprises, 12 de demandes « tant que vous êtes là ». Que corriges-tu en premier ?
+= Les demandes en plus : chacune devient une ligne signée
+- Le prix du café
+- Le nombre de salariés
+- Rien, c’est la vie
+! 12 heures offertes, c’est 504 € : plus que ce qu’il te reste.
+§ Un chantier se juge après, chiffres en main. Sinon, on refait les mêmes erreurs au même prix.
+# 8 | Le responsable, c’est qui ?
+Un incendie dans une maison que tu as rénovée il y a trois ans. L’expert t’appelle.
+* Départ : une multiprise derrière la télé
+* Ton installation : circuit conforme, essais datés, attestation
+? Que lui envoies-tu ?
+= Tes essais, tes photos, le schéma et l’attestation, sans commentaire
+- Un message d’excuses
+- Rien sans avocat
+- Une version corrigée des essais
+! Des documents faits à l’époque valent mieux que des explications faites aujourd’hui.
+? Tu t’aperçois qu’une valeur d’isolement manque sur ta fiche. Tu…
+= Le dis tel quel
+- Ajoutes un chiffre vraisemblable
+- Caches la fiche
+- Dis que l’appareil était en panne
+! Inventer une mesure transforme un oubli en faute grave.
+? La multiprise était surchargée. Ta responsabilité ?
+= Elle n’est pas dans ce que tu as installé, mais ton nombre de prises sera regardé
+- Totale
+- Nulle, tu n’as rien à craindre de personne
+- Partagée à 50 %
+! Si tu avais posé moins de prises que prévu, la question serait différente.
+§ Trois ans après, il ne reste de ton travail que l’installation et les papiers.
+# 8 | L’équipe qui grandit
+Tu as deux salariés et trop de travail. Tu hésites entre embaucher et sous-traiter.
+* Travail en plus : 90 heures par mois, sûres pendant 4 mois
+* Salarié : 3 400 € par mois, tout compris
+* Sous-traitant : 48 € de l’heure
+?# Coût mensuel en sous-traitance, en euros ? | 4320 | € | 0
+! 90 × 48.
+? Le salarié coûte moins cher par mois. L’embauches-tu ?
+= Pas sur ce seul calcul : il faut du travail après les 4 mois, et du temps pour le former
+- Oui, 3 400 est plus petit que 4 320
+- Non, jamais de salarié
+- Oui, pour 4 mois au noir
+! Un salarié s’engage pour longtemps. Un sous-traitant part avec le pic.
+? Avec un sous-traitant, que vérifies-tu avant de signer ?
+= Son assurance décennale, sa déclaration, son attestation de vigilance, et ses habilitations
+- La marque de son camion
+- Son âge
+- Rien, il est recommandé
+! S’il n’est pas en règle, tu peux être tenu pour responsable avec lui.
+§ Grandir coûte avant de rapporter. On calcule les mauvais mois, pas les bons.
+`
+);
+
+// ─── src/55-parcours/70l_parcours_niveaux_plus.js ───
+/**
+ * Parcours : plus de cas dans les cinq premiers niveaux, et trois niveaux au-dessus d'Expert.
+ *
+ * PAR_PLUS[parcours] = { a: [ce qui s'ajoute à chacun des cinq niveaux], n: [les trois nouveaux niveaux { t, s, e }] }.
+ * ce:… cas d'école (70k), sf:parcours/niveau : dix questions difficiles, sans filet.
+ */
+PA_NV.push('Référent', 'Maître', 'Légende');
+const PAR_PLUS = {
+  secu: {
+    a: [
+      'ce:secu/1 fi:f_picote',
+      'ce:secu/2 fi:f_bleucoupe',
+      'ce:secu/3 an:domaines',
+      'ce:secu/4 an:prevention',
+      'ce:secu/5 bd:d11'
+    ],
+    n: [
+      {
+        t: 'Les énergies cachées',
+        s: 'Condensateur, batterie, deuxième cadenas : tu les vois avant d’approcher.',
+        e: 'ce:secu/6 so:pique/seul ce:secu/7 dg:diff/3 ce:secu/8 fi:c_piscine sf:secu/6'
+      },
+      {
+        t: 'Quand la protection ne suffit pas',
+        s: 'Entre phase et neutre, près d’une ligne, dans une machine : tu sais où elle s’arrête.',
+        e: 'ce:secu/9 an:classes ce:secu/10 jo:usine ce:secu/11 so:npe/seul xe:gite sf:secu/7'
+      },
+      {
+        t: 'Protéger les autres',
+        s: 'Tu analyses un accident, tu formes, tu organises un chantier à plusieurs.',
+        e: 'ce:secu/12 jo:controle ce:secu/13 xe:cave ce:secu/14 jo:bascule sq: sf:secu/8'
+      }
+    ]
+  },
+  ins: {
+    a: [
+      'ce:ins/1 fi:c_lampe an:connexion',
+      'ce:ins/2 fi:c_vv an:permut cb:perm',
+      'ce:ins/3 bd:d2 bd:d3 an:combienlux',
+      'ce:ins/4 fi:c_lustre',
+      'ce:ins/5 fi:c_tranchee an:enterre'
+    ],
+    n: [
+      {
+        t: 'Les pièges du neuf',
+        s: 'Volets, différentiels, gaines pleines : tu refuses ce qui marcherait six mois.',
+        e: 'ce:ins/6 bd:d4 ce:ins/7 gn:id ce:ins/8 fi:c_porte pf:16 sf:ins/6'
+      },
+      {
+        t: 'Loin du tableau',
+        s: 'Studio, portail, grande cuisine : sections, chutes et courts-circuits trop faibles.',
+        e: 'ce:ins/9 gn:sec2 tp:pla5 ce:ins/10 ch:terrasse ce:ins/11 fi:c_piscine sf:ins/7'
+      },
+      {
+        t: 'Répondre de tout',
+        s: 'Tu trouves la faute dans un plan, tu reprends le travail d’un autre, tu équilibres un immeuble.',
+        e: 'ce:ins/12 xe:neuf ce:ins/13 ta:hunt ce:ins/14 ch:immeuble xe:alea sf:ins/8'
+      }
+    ]
+  },
+  dep: {
+    a: [
+      'ce:dep/1 fi:f_surcharge fi:f_inter fi:f_ampoule',
+      'ce:dep/2 fi:f_deuxprises so:cc_cable fi:f_chevet',
+      'ce:dep/3 fi:f_faux230 so:tlbp fi:f_poussoir fi:f_domino',
+      'ce:dep/4 fi:f_cadre so:disj_faible fi:f_trente2 so:id_amont',
+      'ce:dep/5 fi:f_troisphases so:tlcont/seul fi:f_chaudiere'
+    ],
+    n: [
+      {
+        t: 'Les pannes à deux étages',
+        s: 'Neutres mélangés, LED qui veillent, disjoncteur trop chaud : le premier coupable n’est pas le bon.',
+        e: 'ce:dep/6 dg:diff/4 so:ncross/seul ce:dep/7 fi:f_luit so:borne/seul ce:dep/8 dg:disj/4 sf:dep/6'
+      },
+      {
+        t: 'Les pannes qui dépendent du temps',
+        s: 'Fuites qui s’ajoutent, neutre rompu, hiver humide : tu vas chercher la panne quand elle se montre.',
+        e: 'ce:dep/9 so:cumul/seul fi:f_2230 ce:dep/10 dg:cut/4 so:fuite_ext/seul ce:dep/11 fi:f_rongeurs dg:lum/4 sf:dep/7'
+      },
+      {
+        t: 'Celles que les autres ont laissées',
+        s: 'Trois électriciens sont passés avant toi. Tu repars avec la cause, et la preuve.',
+        e: 'ce:dep/12 so:open_N/seul dg:mot/4 ce:dep/13 so:id_hs/seul ce:dep/14 xe:alea so:cefuite/seul sf:dep/8'
+      }
+    ]
+  },
+  ren: {
+    a: [
+      'ce:ren/1 an:h07v',
+      'ce:ren/2 fi:f_multiprise',
+      'ce:ren/3 fi:f_fume',
+      'ce:ren/4 fi:c_lustre',
+      'ce:ren/5 fi:f_rongeurs'
+    ],
+    n: [
+      {
+        t: 'Ce que le neuf révèle',
+        s: 'Tu poses un différentiel et la maison avoue ses secrets. Tu sais les annoncer.',
+        e: 'ce:ren/6 so:fuite_app/seul ce:ren/7 tp:tab3 ce:ren/8 xe:cave so:cumul/seul sf:ren/6'
+      },
+      {
+        t: 'Les bâtiments compliqués',
+        s: 'Pas de terre, pas de plan, des plafonds isolés : tu trouves une solution honnête.',
+        e: 'ce:ren/9 xe:gite ce:ren/10 fi:c_piquet ce:ren/11 rf:bricolo/repere fi:c_feu sf:ren/7'
+      },
+      {
+        t: 'Juger, garder, livrer',
+        s: 'Tu dis ce qui mérite de rester, tu trouves le défaut que personne n’explique, tu passes la réception.',
+        e: 'ce:ren/12 rf:ferme/tout ce:ren/13 jo:livraison ce:ren/14 xe:alea sf:ren/8'
+      }
+    ]
+  },
+  tab: {
+    a: [
+      'ce:tab/1 an:fusible',
+      'ce:tab/2 fi:f_djfaible',
+      'ce:tab/3 fi:f_idhs',
+      'ce:tab/4 fi:f_orage',
+      'ce:tab/5 fi:f_troisphases'
+    ],
+    n: [
+      {
+        t: 'Lire entre les modules',
+        s: 'Un différentiel qui brunit, un pont trop fin, neuf circuits au lieu de huit : ça te saute aux yeux.',
+        e: 'ce:tab/6 ap:therm ce:tab/7 ge:embout ce:tab/8 tp:mes4 so:id_hs/seul sf:tab/6'
+      },
+      {
+        t: 'Coordonner les protections',
+        s: 'Sélectivité, pouvoir de coupure, échauffement : tu raisonnes sur tout l’étage.',
+        e: 'ce:tab/9 tp:pla5 ce:tab/10 gn:sec2 ce:tab/11 dg:disj/4 rf:pavillon/tout sf:tab/7'
+      },
+      {
+        t: 'Refaire sans arrêter',
+        s: 'Un cabinet médical, un commerce, un client qui rappelle : tu prépares, tu prouves.',
+        e: 'ce:tab/12 jo:bascule ce:tab/13 gn:bil ce:tab/14 xe:alea dg:diff/4 sf:tab/8'
+      }
+    ]
+  },
+  mes: {
+    a: [
+      'ce:mes/1 bx:pile',
+      'ce:mes/2 fi:f_faux230',
+      'ce:mes/3 fi:f_terre',
+      'ce:mes/4 fi:f_idhs',
+      'ce:mes/5 tp:ren2'
+    ],
+    n: [
+      {
+        t: 'Les appareils qui se trompent',
+        s: 'Reflets, fantômes, différentiels fatigués : tu sais quand ne pas croire l’écran.',
+        e: 'ce:mes/6 ap:mural ce:mes/7 tp:secu2 ce:mes/8 mm:27 dg:cut/3 sf:mes/6'
+      },
+      {
+        t: 'Mesurer ce qui ne se laisse pas faire',
+        s: 'Terre, courants déformés, consommation cachée : tu choisis la méthode avant l’appareil.',
+        e: 'ce:mes/9 ap:lux ce:mes/10 tp:cli1 ce:mes/11 mm:24 xe:grandmere sf:mes/7'
+      },
+      {
+        t: 'Mesurer pour convaincre',
+        s: 'Un rapport contesté, une assurance, un ascenseur : tes chiffres tiennent debout.',
+        e: 'ce:mes/12 xe:beaufrere ce:mes/13 so:borne/seul ce:mes/14 jo:contre xe:coloc sf:mes/8'
+      }
+    ]
+  },
+  pla: {
+    a: [
+      'ce:pla/1 an:noeud',
+      'ce:pla/2 an:contacteur',
+      'ce:pla/3 pf:1 pf:5',
+      'ce:pla/4 an:effets gn:nrj',
+      'ce:pla/5 gn:metre an:pqs'
+    ],
+    n: [
+      {
+        t: 'Les calculs avec un piège',
+        s: 'Appels de courant, deux alimentations, moteur au bout du champ : tu vois la donnée qui manque.',
+        e: 'ce:pla/6 tp:cli2 ce:pla/7 su:10 ce:pla/8 gn:mot2 pf:21 sf:pla/6'
+      },
+      {
+        t: 'Choisir et justifier',
+        s: 'Courbes, éclairage, transformateur : tu sais dire pourquoi, pas seulement combien.',
+        e: 'ce:pla/9 tp:mot4 ce:pla/10 an:cosphi ce:pla/11 su:11 ca:pom sf:pla/7'
+      },
+      {
+        t: 'Relire les autres',
+        s: 'Tu trouves l’erreur dans une note de calcul, et tu montres ce que coûte un câble trop fin.',
+        e: 'ce:pla/12 tp:tab5 ce:pla/13 tp:ren2 ce:pla/14 ca:app gn:prot sf:pla/8'
+      }
+    ]
+  },
+  con: {
+    a: [
+      'ce:con/1 fi:f_secu fi:f_resistance',
+      'ce:con/2 fi:f_plaqueneuve',
+      'ce:con/3 fi:f_detecteur an:joule',
+      'ce:con/4 fi:f_condo dg:ce/2',
+      'ce:con/5 an:rendement'
+    ],
+    n: [
+      {
+        t: 'Quand les appareils se battent',
+        s: 'Deux régulations, une sécurité qui recoupe, un détecteur trop sensible : tu cherches qui commande qui.',
+        e: 'ce:con/6 dg:chauf/3 ce:con/7 so:cethermo/seul ce:con/8 fi:c_ilot dg:ce/3 sf:con/6'
+      },
+      {
+        t: 'Le confort qui résiste',
+        s: 'Dalle lente, voyants qui collent un relais, radiateur à moitié : tu comprends l’appareil de l’intérieur.',
+        e: 'ce:con/9 bd:d4 ce:con/10 so:tlcont/seul ce:con/11 dg:chauf/4 tp:nrj5 sf:con/7'
+      },
+      {
+        t: 'Un bâtiment entier',
+        s: 'Hôtel, école, choix d’un chauffe-eau : tu chiffres, tu expliques, tu laisses décider.',
+        e: 'ce:con/12 dg:gtb/4 ce:con/13 ca:bur ce:con/14 so:ceres/seul gn:bil sf:con/8'
+      }
+    ]
+  },
+  vdi: {
+    a: [
+      'ce:vdi/1 fi:c_reseau',
+      'ce:vdi/2 mm:9',
+      'ce:vdi/3 dg:com/1',
+      'ce:vdi/4 an:parafoudre',
+      'ce:vdi/5 an:lumierejour'
+    ],
+    n: [
+      {
+        t: 'Les limites du câble',
+        s: 'Longueur, puissance, paires séparées : tu sais ce qu’un testeur ne dit pas.',
+        e: 'ce:vdi/6 dg:com/3 ce:vdi/7 tp:pla3 ce:vdi/8 gn:sec sf:vdi/6'
+      },
+      {
+        t: 'Les pannes d’information',
+        s: 'Alarme ponctuelle, adresses en double, trop de lumière : le signal est là, et pourtant.',
+        e: 'ce:vdi/9 dg:gtb/3 ce:vdi/10 cb:gtbz ce:vdi/11 dg:div/3 sf:vdi/7'
+      },
+      {
+        t: 'Concevoir le réseau',
+        s: 'Vingt postes, une clinique, un parking à 260 m : tu dessines avant de tirer.',
+        e: 'ce:vdi/12 dg:com/4 ce:vdi/13 fi:c_feu ce:vdi/14 dg:gtb/4 ch:immeuble sf:vdi/8'
+      }
+    ]
+  },
+  mot: {
+    a: [
+      'ce:mot/1 fi:f_couplage',
+      'ce:mot/2 cb:etoile',
+      'ce:mot/3 an:regimes',
+      'ce:mot/4 fi:f_arret fi:f_condo',
+      'ce:mot/5 gn:tri'
+    ],
+    n: [
+      {
+        t: 'Les démarrages ratés',
+        s: 'Phase manquante, triangle trop tôt, deux sens qui se croisent : tu lis la panne dans le courant.',
+        e: 'ce:mot/6 dg:mot/4 ce:mot/7 tp:dep5 ce:mot/8 dg:cmd/4 mm:18 sf:mot/6'
+      },
+      {
+        t: 'Commande et capteurs',
+        s: 'Isolant qui lâche à chaud, automate innocent, capteur qui parle l’autre langue.',
+        e: 'ce:mot/9 ap:isol ce:mot/10 mm:4 ce:mot/11 dg:cmd/3 cs:4 sf:mot/7'
+      },
+      {
+        t: 'Répondre de l’atelier',
+        s: 'Machine qui redémarre seule, énergie réactive, freinage : tu protèges les gens et la facture.',
+        e: 'ce:mot/12 cs:6 ce:mot/13 an:cosphi an:pqs ce:mot/14 cs:7 sf:mot/8'
+      }
+    ]
+  },
+  nrj: {
+    a: [
+      'ce:nrj/1 an:energie an:centrale',
+      'ce:nrj/2 an:plaque',
+      'ce:nrj/3 dg:irve/2',
+      'ce:nrj/4 dg:pv/2',
+      'ce:nrj/5 fi:f_enplein'
+    ],
+    n: [
+      {
+        t: 'Les défauts qui se cachent dehors',
+        s: 'Borne qui refuse, connecteur qui fond, pince à l’envers : tu mesures avant de remplacer.',
+        e: 'ce:nrj/6 ap:boucle ce:nrj/7 dg:pv/4 ce:nrj/8 ap:therm dg:irve/4 sf:nrj/6'
+      },
+      {
+        t: 'Partager l’énergie',
+        s: 'Une ombre, quarante voitures, une rosée du matin : tu répartis au lieu d’augmenter.',
+        e: 'ce:nrj/9 tp:ins5 ce:nrj/10 gn:bil ce:nrj/11 ap:fuite ch:borne sf:nrj/7'
+      },
+      {
+        t: 'Conseiller honnêtement',
+        s: 'Secours, batterie trop grande, promesses de vendeur : tu refais le calcul devant le client.',
+        e: 'ce:nrj/12 cs:5 ce:nrj/13 gn:pct ce:nrj/14 jo:contre xe:alea sf:nrj/8'
+      }
+    ]
+  },
+  cli: {
+    a: [
+      'ce:cli/1 fi:f_enedis',
+      'ce:cli/2 an:porter',
+      'ce:cli/3 an:croix',
+      'ce:cli/4 jo:livraison',
+      'ce:cli/5 an:oral'
+    ],
+    n: [
+      {
+        t: 'Tenir sa place',
+        s: 'Devis comparés, trésorerie, beau-frère serviable : tu sais dire oui, non, et à quelles conditions.',
+        e: 'ce:cli/6 po:moteur/visite+devis ce:cli/7 gn:nrj ce:cli/8 xe:beaufrere sf:cli/6'
+      },
+      {
+        t: 'Quand ça se complique',
+        s: 'Retard, garantie, tarif : tu écris tôt, tu expliques, tu gardes le client.',
+        e: 'ce:cli/9 jo:samedi ce:cli/10 dg:div/3 ce:cli/11 xe:coloc sf:cli/7'
+      },
+      {
+        t: 'Diriger',
+        s: 'Chantier à perte, expertise, embauche : tu décides avec des chiffres et des papiers.',
+        e: 'ce:cli/12 jo:hiver ce:cli/13 xe:alea ce:cli/14 ju:env sf:cli/8'
+      }
+    ]
+  }
+};
+
+// les ajouts trouvent leur place : les cas au milieu du niveau, jamais tous à la fin
+for (const p of PA_IDS) {
+  const X = PAR_PLUS[p];
+  PAR[p].niv.forEach((N, i) => {
+    const L = N.e.split(' '),
+      A = X.a[i].split(' ');
+    A.forEach((c, k) =>
+      L.splice(Math.min(L.length, Math.round(((k + 1) * (L.length + 1)) / (A.length + 1)) + 1), 0, c)
+    );
+    N.e = L.join(' ');
+  });
+  PAR[p].niv.push(...X.n);
+  // les étapes en liste, avec le passage de niveau à la fin ; la grande épreuve ferme le parcours
+  PAR[p].niv.forEach(
+    (N, i) => (N.e = [...N.e.split(' '), `ex:${p}/${i}`, ...(i === PA_NV.length - 1 ? [`gf:${p}`] : [])])
+  );
 }
 
 // ─── src/55-parcours/71a_visite.js ───
@@ -173173,6 +177246,17 @@ const PRES = {
       'Donne ton diagnostic : on te dit si tu avais raison, et pourquoi.'
     ],
     w: ['faire parler un client', 'relier un symptôme à une cause'],
+    i: 2
+  },
+  't-ce': {
+    m: '5 min par cas',
+    x: 'Une situation de chantier avec ses mesures, et quelques questions qui s’enchaînent. Chaque réponse apporte un élément nouveau, comme dans une vraie enquête.',
+    j: [
+      'Lis la situation et les relevés.',
+      'Réponds : l’explication arrive tout de suite.',
+      'Les cas sont rangés du plus simple au plus tordu, compétence par compétence.'
+    ],
+    w: ['raisonner', 'calculer', 'voir le piège avant de tomber dedans'],
     i: 2
   },
   't-rn': {
@@ -174245,8 +178329,8 @@ dico(
 @Puissance apparente|VA,kVA,voltampère
 = Le total que les fils transportent vraiment : S = U × I, en voltampères (VA).
 ? Elle réunit l'utile et le réactif : S² = P² + Q². Les câbles, les transformateurs et l'abonnement se choisissent avec elle.
-* Abonnement de 6 kVA : 30 A sous 230 V
-* Abonnement de 9 kVA : 45 A
+* Abonnement de 6 kVA : réglage de 30 A
+* Abonnement de 9 kVA : réglage de 45 A
 > Puissance souscrite, Puissance active, Transformateur
 : an:pqs
 @Triphasé|courant triphasé,réseau triphasé
@@ -176526,7 +180610,7 @@ function dicoMot(t) {
 }
 const DICO_OU = 'p,li,td,dd,.an-x,.fb,.key,.warn,.chant,.dc-w,blockquote,figcaption',
   DICO_PAS =
-    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
+    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,.pa-ms,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
 function dicoSouligne(racine) {
   if (S.dico && S.dico.non) return;
   const { re } = dicoMotif(),

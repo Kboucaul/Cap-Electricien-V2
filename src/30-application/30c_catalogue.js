@@ -181,6 +181,19 @@ const TOOLS = {
     k: 'tuto tutoriel aide visite guidée mode emploi comment ça marche installer écran accueil sauvegarde',
     run: () => go(() => emploiHome(home))
   },
+  't-ce': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'exam',
+    n: 'Cas d’école',
+    d: () => {
+      const L = Object.values(ceTout()).flat(),
+        n = L.filter(c => ceS()[c.id] >= 0.6).length;
+      return `${L.length} situations à démêler, de la plus simple à la plus tordue${n ? ` · ${n} résolues` : ''}`;
+    },
+    k: 'cas école étude situation problème difficile expert piège raisonnement',
+    run: () => go(() => ceHome(home))
+  },
   't-vr': {
     t: 'prat',
     g: 'Progresser',

@@ -500,6 +500,34 @@ const PA_K = {
     s: () => 'trois clients, aucune aide : deux sur trois et c’est gagné',
     go: (r, b) => paTrois(b)
   },
+  ce: {
+    n: 'Cas d’école',
+    i: 'exam',
+    m: 5,
+    t: r => ceGet(r).t,
+    s: r => `une situation, ${ceGet(r).S.length} questions qui s’enchaînent`,
+    ok: r => ceS()[r] || 0,
+    go: (r, b) => ceJoue(r, b)
+  },
+  sf: {
+    n: 'Sans filet',
+    i: 'flame',
+    m: 7,
+    t: r => `Sans filet : ${PAR[r.split('/')[0]].n.toLowerCase()}`,
+    s: () => 'dix questions parmi les plus dures de la compétence',
+    go: (r, b) => {
+      const [p, n] = r.split('/'),
+        L = paPool(p);
+      paSerie(
+        shuf([
+          ...shuf(L.filter(z => z.nv >= 4 && z.nv <= 5)).slice(0, 6),
+          ...shuf(L.filter(z => z.nv > 5 && z.nv <= +n)).slice(0, 4)
+        ]).map(z => z.e),
+        `Sans filet, ${PAR[p].n.toLowerCase()}`,
+        b
+      );
+    }
+  },
   tp: {
     n: 'Labo théorique',
     i: 'sand',

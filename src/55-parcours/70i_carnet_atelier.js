@@ -375,7 +375,14 @@ function vrHome(back = home) {
     v = Object.values(s).filter(x => x === 2).length;
   app.innerHTML = `<div class="wrap pa-b vr-h"><button class="back" id="bk">${ic('back')} Retour</button><h1>Mon carnet d’atelier</h1><p>L’application t’apprend à comprendre et à décider. La main, elle, s’apprend sur du vrai matériel : voici quoi faire, compétence par compétence.</p><p class="vr-s"><b>Toujours hors tension.</b> La mise sous tension, les mesures sous tension et la consignation se font avec ton formateur ou ton tuteur, selon ton habilitation.</p><p><b>${n}</b> gestes faits sur ${VR_T}, dont <b>${v}</b> vérifiés.</p><div class="pa-nv">${PA_IDS.map(
     p =>
-      `<details><summary><span class="pa-num">${vrNb(p)}</span><span><b>${esc(PAR[p].n)}</b><small>${vrNb(p)} sur 15</small></span></summary>${PAR[p].niv.map((N, i) => `<h3>${PA_NV[i]}, ${esc(N.t.charAt(0).toLowerCase() + N.t.slice(1))}</h3>${vrCarte(p, i)}`).join('')}</details>`
+      `<details><summary><span class="pa-num">${vrNb(p)}</span><span><b>${esc(PAR[p].n)}</b><small>${vrNb(p)} sur 15</small></span></summary>${PAR[
+        p
+      ].niv
+        .slice(0, 5)
+        .map(
+          (N, i) => `<h3>${PA_NV[i]}, ${esc(N.t.charAt(0).toLowerCase() + N.t.slice(1))}</h3>${vrCarte(p, i)}`
+        )
+        .join('')}</details>`
   ).join('')}</div></div>`;
   scrollTo(0, 0);
   $('#bk').onclick = () => go(back);

@@ -222,6 +222,17 @@ const PRES = {
     w: ['faire parler un client', 'relier un symptôme à une cause'],
     i: 2
   },
+  't-ce': {
+    m: '5 min par cas',
+    x: 'Une situation de chantier avec ses mesures, et quelques questions qui s’enchaînent. Chaque réponse apporte un élément nouveau, comme dans une vraie enquête.',
+    j: [
+      'Lis la situation et les relevés.',
+      'Réponds : l’explication arrive tout de suite.',
+      'Les cas sont rangés du plus simple au plus tordu, compétence par compétence.'
+    ],
+    w: ['raisonner', 'calculer', 'voir le piège avant de tomber dedans'],
+    i: 2
+  },
   't-rn': {
     m: '5 min par niveau',
     x: 'Trois exercices sur les vieilles maisons : reconnaître ce qu’on trouve dans un mur, décider par où passer, et trier ce qui est urgent.',

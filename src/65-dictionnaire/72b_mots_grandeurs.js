@@ -196,8 +196,8 @@ dico(
 @Puissance apparente|VA,kVA,voltampère
 = Le total que les fils transportent vraiment : S = U × I, en voltampères (VA).
 ? Elle réunit l'utile et le réactif : S² = P² + Q². Les câbles, les transformateurs et l'abonnement se choisissent avec elle.
-* Abonnement de 6 kVA : 30 A sous 230 V
-* Abonnement de 9 kVA : 45 A
+* Abonnement de 6 kVA : réglage de 30 A
+* Abonnement de 9 kVA : réglage de 45 A
 > Puissance souscrite, Puissance active, Transformateur
 : an:pqs
 @Triphasé|courant triphasé,réseau triphasé

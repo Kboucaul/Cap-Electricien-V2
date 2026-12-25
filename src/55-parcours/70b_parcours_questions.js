@@ -939,5 +939,8 @@ function paPool(p) {
   // cinq niveaux de même taille, du plus simple au plus dur : il y a toujours de quoi faire une épreuve
   const L = [...M.values()].map(z => ({ ...z, d: z.nv * 10 + paDif(z.e) })).sort((a, b) => a.d - b.d);
   L.forEach((z, i) => (z.nv = 1 + Math.floor((5 * i) / L.length)));
+  // les questions des cas d'école, avec leur dossier : elles tiennent les niveaux au-dessus d'Expert
+  for (const c of ceTout()[p] || [])
+    c.S.forEach((_, i) => L.push({ e: ceItem(c, i, true), nv: c.nv, d: c.nv * 10 }));
   return (PA_PL[p] = L);
 }

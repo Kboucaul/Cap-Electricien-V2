@@ -9,6 +9,7 @@ function tpHome(back = home) {
   app.innerHTML = `<div class="wrap pa-b tp-l"><button class="back" id="bk">${ic('back')} Retour</button><h1>Labo théorique</h1><p>Donne ton idée, manipule, trouve la loi, puis calcule sans aide. ${Object.keys(TP).length} manips, une par niveau de parcours${n ? ` : <b>${n}</b> réussies` : ''}.</p>${PA_IDS.map(
     p =>
       `<h3>${esc(PAR[p].n)}</h3><ol style="--c:${PAR[p].c}">${PAR[p].niv
+        .slice(0, 5)
         .map((N, i) => {
           const T = TP[p + (i + 1)];
           return `<li><button data-tp="${T.id}" data-i="${i}"><span class="p"></span><span><b>${esc(T.t)}</b><small>${PA_NV[i].toLowerCase()}</small></span>${lib(i) ? starsH(s[T.id] ? paEt(s[T.id]) : 0) : ic('lock')}</button></li>`;
@@ -64,7 +65,10 @@ function gfEpreuve(p, back) {
   const parties = [
     () => {
       const Q = shuf(
-        [...paPool(p).filter(z => z.nv === 5), ...shuf(paPool(p).filter(z => z.nv === 4))].slice(0, 12)
+        [
+          ...shuf(paPool(p).filter(z => z.nv > 5)).slice(0, 6),
+          ...shuf(paPool(p).filter(z => z.nv === 5))
+        ].slice(0, 12)
       ).map(z => z.e);
       play(Q, {
         title: `${PAR[p].n}, grande épreuve`,

@@ -19,11 +19,11 @@ const paTout = p => {
 /** Une étape est acquise si elle est faite, ou si son niveau est validé par l'épreuve. */
 const paEx = c => c.startsWith('ex:') || c.startsWith('gf:');
 const paAcq = (p, c, i) => (c.startsWith('gf:') ? paFait(c) : paNvOk(p) > i || (!paEx(c) && paFait(c)));
-/** Niveau en cours, de 0 à 4 ; 5 quand tout est validé. */
+/** Niveau en cours, à partir de 0 ; PA_NV.length quand tout est validé. */
 function paNiv(p) {
   const nv = paNvOk(p);
-  for (let i = nv; i < 5; i++) if (PAR[p].niv[i].e.some(c => !paAcq(p, c, i))) return i;
-  return 5;
+  for (let i = nv; i < PA_NV.length; i++) if (PAR[p].niv[i].e.some(c => !paAcq(p, c, i))) return i;
+  return PA_NV.length;
 }
 const paPct = p => {
   const L = paTout(p);
@@ -113,6 +113,10 @@ const paTitre = z =>
 const paGenre = z =>
   z.c ? PA_K[paCode(z.c)[0]] : { n: 'Exercices', i: 'bolt', m: Math.ceil(z.ids.length * 0.6) };
 const paItem = id => {
+  if (id.startsWith('ce:')) {
+    const [, r, i] = id.split(':');
+    return ceItem(ceGet(r), +i, true);
+  }
   const L = [...ALL, ...XPALL, ...Object.values(PQI).flat()];
   const e = L.find(x => x.id === id);
   if (e) return e;
