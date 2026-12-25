@@ -334,6 +334,7 @@ button.fun:active {
   color: var(--ink2);
 }
 .hm .tool.run-t,
+.hm .tool.et-t,
 .hm .tool.vol-t,
 .hm .tool.cj-t,
 .hm .tool.anim-t,
@@ -348,17 +349,20 @@ button.fun:active {
   margin: 8px;
 }
 .hm .tool.run-t::before,
+.hm .tool.et-t::before,
 .hm .tool.vol-t::before,
 .hm .tool.cj-t::before {
   display: none;
 }
 .hm .tool.run-t::after,
+.hm .tool.et-t::after,
 .hm .tool.vol-t::after,
 .hm .tool.cj-t::after,
 .hm .tool.anim-t::after {
   border-color: #fff;
 }
 .hm .tool.run-t > svg.ic,
+.hm .tool.et-t > svg.ic,
 .hm .tool.vol-t > svg.ic,
 .hm .tool.cj-t > svg.ic,
 .hm .tool.anim-t > svg.ic {
@@ -763,16 +767,19 @@ button.fun {
 }
 
 .hm .tool.run-t,
+.hm .tool.et-t,
 .hm .tool.vol-t,
 .hm .tool.cj-t {
   color: #fff;
 }
 .hm .tool.run-t small,
+.hm .tool.et-t small,
 .hm .tool.vol-t small,
 .hm .tool.cj-t small {
   color: #ffffffe0;
 }
-.hm .tools > .run-t:first-child {
+.hm .tools > .run-t:first-child,
+.hm .tools > .et-t:first-child {
   margin-top: 8px;
 }
 .cab-h {
