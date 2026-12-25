@@ -60,8 +60,8 @@ HTML = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cahier de l'apprentissage · Électricien</title>
-<link rel="apple-touch-icon" href="__P__apple-touch-icon.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="__P__icon-192.png?v=4">
+<link rel="apple-touch-icon" href="__P__apple-touch-icon.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="__P__icon-192.png?v=5">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Cahier élec">
 <meta name="apple-mobile-web-app-capable" content="yes">
