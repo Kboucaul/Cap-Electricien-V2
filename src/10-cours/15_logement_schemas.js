@@ -19,7 +19,7 @@ C'est la norme française des installations électriques **basse tension**. Elle
 
 # 2. Le tableau de répartition et l'ETEL
 - Toutes les arrivées sont regroupées dans l'**ETEL** (espace technique électrique du logement, anciennement **GTL**, gaine technique logement) : tableau de répartition, coffret de communication, souvent AGCP et compteur.
-- ETEL / GTL : largeur d'au moins 600 mm, profondeur 200 mm, du sol au plafond (logement individuel).
+- ETEL / GTL : largeur d'au moins 600 mm, profondeur 250 mm, du sol au plafond.
 - Tableau : **20 % de réserve** ; organes de manœuvre entre **1 m et 1,80 m** du sol fini.
 - Chaque circuit est **repéré** (étiquettes) et le **schéma** de l'installation est fourni.
 

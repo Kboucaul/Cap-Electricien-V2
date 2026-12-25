@@ -28621,6 +28621,366 @@ body.pa-on .an-f {
   }
 }
 
+/* Le dictionnaire : mots soulignés, fiche, page */
+.mot {
+  border-bottom: 2px dotted light-dark(#2457c5, #8fb0ff);
+  cursor: pointer;
+  -webkit-tap-highlight-color: #ffcf1a66;
+}
+.mot:focus-visible {
+  outline: 3px solid #ffcf1a;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.fb.ok .mot,
+.fb.ko .mot,
+.an-x b .mot {
+  border-bottom-color: currentColor;
+}
+#dico {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #0a1230b3;
+}
+.dc {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  height: calc(100dvh - env(safe-area-inset-top) - 26px);
+  border-radius: 26px 26px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  animation: dc-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes dc-in {
+  from {
+    transform: translateY(60px);
+  }
+}
+.dc header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 8px;
+}
+.dc header span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.dc header span svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: light-dark(var(--c), color-mix(in oklab, var(--c), #fff 55%));
+}
+.dc-c {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 20px calc(34px + env(safe-area-inset-bottom));
+  outline: 0;
+}
+.dc-c > h2 {
+  margin: 4px 0 4px;
+  font-size: 34px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.dc-a {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.dc-d {
+  margin: 0 0 16px;
+  font-size: 21px;
+  line-height: 1.42;
+  font-weight: 600;
+}
+.dc-i {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0c1430;
+}
+.dc-i canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 360 / 280;
+}
+.dc-i span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px 13px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+.dc-i svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #ffcf1a;
+}
+.dc-c section {
+  margin-top: 24px;
+}
+.dc-c section h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+.dc-c section p {
+  margin: 0 0 11px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.dc-v {
+  margin: 0;
+}
+.dc-v div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dc-v div:last-child {
+  border: 0;
+}
+.dc-v dt {
+  flex: 1 1 45%;
+  font-size: 16.5px;
+  color: var(--ink2);
+}
+.dc-v dd {
+  flex: 1 1 55%;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+}
+.dc-v .seul dd {
+  flex: 1;
+  text-align: left;
+}
+.dc-c section p.dc-w {
+  position: relative;
+  padding: 12px 14px 12px 46px;
+  border-radius: 16px;
+  background: light-dark(#fde8e3, #3d1f24);
+}
+.dc-w::before {
+  content: '!';
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #c62828;
+  color: #fff;
+  font-weight: 800;
+  line-height: 23px;
+  text-align: center;
+}
+.dc-m {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid light-dark(#2457c5, #8fb0ff);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+}
+.dc-ls {
+  display: grid;
+  gap: 8px;
+}
+.dc-l {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.dc-l svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.dc-l span {
+  flex: 1;
+  min-width: 0;
+}
+.dc-l b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.22;
+}
+.dc-l small {
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+.dc-l.vu::after {
+  content: '✓ vu';
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #1d8449;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.dc-c > .btn {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 56px;
+}
+.dc-vs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dc-vs button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper2);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.dch-j {
+  display: block;
+  width: 100%;
+  margin: 14px 0 4px;
+  padding: 17px 19px;
+  border: 0;
+  border-radius: 22px;
+  background: #14204a;
+  color: #fff;
+  text-align: left;
+}
+.dch-j[hidden] {
+  display: none;
+}
+.dch-j small {
+  font-size: 15px;
+  color: #ffcf1a;
+  font-weight: 700;
+}
+.dch-j b {
+  display: block;
+  margin: 2px 0 5px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.dch-j span {
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.dch-f {
+  display: flex;
+  gap: 8px;
+  margin: 14px -18px 4px;
+  padding: 0 18px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dch-f button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.dch-f button[aria-pressed='true'] {
+  background: light-dark(#14204a, #ffcf1a);
+  color: light-dark(#fff, #14204a);
+}
+.dch #dl h2 {
+  margin: 20px 0 4px;
+  font-size: 22px;
+}
+.dch-m {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 44px 12px 15px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.dch-m b {
+  display: block;
+  font-size: 18.5px;
+}
+.dch-m small {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15.5px;
+  line-height: 1.38;
+  color: var(--ink2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.dch-m::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.dch-m.vu::after {
+  content: '✓';
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  color: light-dark(#1d8449, #6fdc95);
+  font-size: 19px;
+  font-weight: 800;
+}
+.sr-d {
+  margin-bottom: 14px;
+}
+
 </style>
 </head>
 <body>
@@ -30399,7 +30759,7 @@ M({
 `,
   gloss: [
     ['Surcharge', 'Courant légèrement supérieur au nominal pendant longtemps.'],
-    ['Court-circuit', 'Contact direct entre conducteurs actifs : courant très élevé.'],
+    ['Court-circuit', 'Deux conducteurs actifs qui se touchent : courant très élevé.'],
     ["Défaut d'isolement", 'Une partie active touche une masse : le courant fuit vers la terre.'],
     ['Disjoncteur magnétothermique', 'Protège contre surcharge (thermique) et court-circuit (magnétique).'],
     ['Calibre (In)', "Courant nominal d'un disjoncteur : 10, 16, 20, 32 A…"],
@@ -31310,7 +31670,7 @@ C'est la norme française des installations électriques **basse tension**. Elle
 
 # 2. Le tableau de répartition et l'ETEL
 - Toutes les arrivées sont regroupées dans l'**ETEL** (espace technique électrique du logement, anciennement **GTL**, gaine technique logement) : tableau de répartition, coffret de communication, souvent AGCP et compteur.
-- ETEL / GTL : largeur d'au moins 600 mm, profondeur 200 mm, du sol au plafond (logement individuel).
+- ETEL / GTL : largeur d'au moins 600 mm, profondeur 250 mm, du sol au plafond.
 - Tableau : **20 % de réserve** ; organes de manœuvre entre **1 m et 1,80 m** du sol fini.
 - Chaque circuit est **repéré** (étiquettes) et le **schéma** de l'installation est fourni.
 
@@ -49537,6 +49897,15 @@ const TOOLS = {
     c: 'anim-t',
     k: 'animation vidéo explication cours animé dessin schéma voix écouter',
     run: () => go(() => animHome(home))
+  },
+  't-mots': {
+    t: 'cours',
+    g: 'Retrouver vite',
+    i: 'book',
+    n: 'Le dictionnaire',
+    d: 'chaque mot du métier expliqué, avec les animations et les films qui en parlent',
+    k: 'dictionnaire lexique vocabulaire mot définition glossaire fiche',
+    run: () => go(() => dicoHome(home))
   },
   't-search': {
     t: 'cours',
@@ -90395,19 +90764,21 @@ function searchView(back = home, q0 = '') {
     const qs = inp.value.trim();
     S.lastSearch = qs;
     const R = qs.length < 2 ? [] : searchIndex(qs),
-      T = qs.length < 2 ? [] : toolSearch(qs);
+      T = qs.length < 2 ? [] : toolSearch(qs),
+      D = qs.length < 2 ? [] : dicoCherche(qs);
     $('#sr').innerHTML =
       qs.length < 2
         ? `<p class="muted">Tape au moins 2 lettres. La recherche porte sur les ateliers, les jeux, le cours et le vocabulaire des ${MODS.length} chapitres.</p>`
-        : !R.length && !T.length
+        : !R.length && !T.length && !D.length
           ? `<p class="muted">Rien trouvé pour « ${esc(qs)} ». Essaie un autre mot ou une orthographe plus simple.</p>`
-          : `${T.length ? `<div class="tools two">${T.map(toolBtn).join('')}</div>` : ''}<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''} du cours</p><div class="sres">${R.map(
+          : `${D.length ? `<div class="sr-d">${D.map(e => `<button class="dch-m" data-dico="${e.id}" style="--c:${DICO_F[e.f][2]}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`).join('')}</div>` : ''}${T.length ? `<div class="tools two">${T.map(toolBtn).join('')}</div>` : ''}<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''} du cours</p><div class="sres">${R.map(
               (r, i) => {
                 const m = MODS.find(x => x.id === r.m);
                 return `<button class="sr" data-i="${i}" style="--c:${m.col}"><small>${esc(r.mt)} › ${esc(r.h)}</small><span>${hiQ(r.txt.length > 260 ? r.txt.slice(0, 257) + '…' : r.txt, qs)}</span></button>`;
               }
             ).join('')}</div>`;
     toolBind($('#sr'));
+    $$('#sr [data-dico]').forEach(b => (b.onclick = () => dicoFiche(b.dataset.dico)));
     if (!isPro()) T.forEach(id => PRO_TOOLS[id] && lockBtn($('#' + id), PRO_TOOLS[id]));
     $$('[data-i]').forEach(
       b =>
@@ -107232,8 +107603,9 @@ function vlGame(V, back) {
     jxFx('cadeau');
     const C = vlCartes(V);
     ov(
-      `<div class="rn-card vl-ca"><small>${dNum(Math.floor(V.kwh))} kWh livrés, ${V.N.filter(n => !VL_K[n.k].src).length} lieux</small><h3>Jour ${V.j}</h3><p>Tu reçois 260 m de câble. Et en plus ?</p>${C.map((k, i) => `<button data-c="${i}"><canvas width="112" height="112" data-k="${k}"></canvas><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}</div>`
+      `<div class="rn-card vl-ca"><small>${dNum(Math.floor(V.kwh))} kWh livrés, ${V.N.filter(n => !VL_K[n.k].src).length} lieux</small><h3>Jour ${V.j}</h3><p>Tu reçois 260 m de câble. Et en plus ?</p>${C.map((k, i) => `<button data-c="${i}"><canvas width="112" height="112" data-k="${k}"></canvas><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}<button class="btn vl-re" id="mr">Recommencer une nouvelle ville</button></div>`
     );
+    E('mr').onclick = recommence;
     E('vo')
       .querySelectorAll('canvas')
       .forEach(c => {
@@ -107300,6 +107672,13 @@ function vlGame(V, back) {
             }
           })
       );
+  };
+  const recommence = () => {
+    record();
+    jxMuffle(false);
+    sv.g = null;
+    save();
+    go(() => vlGame(vlNeuf(Date.now() | 0, V.calme), back));
   };
   const perdu = () => {
     G.st = 'mort';
@@ -107387,10 +107766,11 @@ function vlGame(V, back) {
     G.st = 'pause';
     jxMuffle(true);
     ov(
-      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ses mètres.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Traverser la rivière coûte 90 m de plus.</li></ul></div>`
+      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><button class="btn" id="h3">Recommencer une nouvelle ville</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ses mètres.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Traverser la rivière coûte 90 m de plus.</li></ul></div>`
     );
     const re = () => (ov(''), (G.st = 'jeu'), jxMuffle(false));
     E('h1').onclick = re;
+    E('h3').onclick = recommence;
     E('h2').onclick = () => {
       record();
       range();
@@ -114660,6 +115040,7 @@ function animJoue(host, id, back, over) {
   if (over) $('#abk').focus({ preventScroll: true });
   const loop = now => {
     if (!cv.isConnected) {
+      if (dicoGarde(cv)) return void setTimeout(() => requestAnimationFrame(loop), 300);
       ro.disconnect();
       return audioStop();
     }
@@ -114670,7 +115051,7 @@ function animJoue(host, id, back, over) {
     K.dt = joue ? dt : 0;
     K.t += K.dt;
     K.n = 0;
-    if (joue) {
+    if (joue && !(dicoOuvert() && !over)) {
       te += dt;
       const q = Math.min(1, dt * 3.4);
       for (const z in but) p[z] = Math.abs(but[z] - p[z]) < 0.002 ? but[z] : p[z] + (but[z] - p[z]) * q;
@@ -131172,7 +131553,8 @@ function filmJoue(id, back) {
   };
   let img = 0;
   const loop = now => {
-    if (!cvOk()) return audioStop();
+    if (!cvOk())
+      return dicoGarde(svg) ? void setTimeout(() => requestAnimationFrame(loop), 300) : audioStop();
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
@@ -131180,7 +131562,7 @@ function filmJoue(id, back) {
     const e = F.st[k];
     svg.classList.toggle('stop', !joue);
     svg.classList.toggle('parle', joue && !!attend);
-    if (joue && !pose) {
+    if (joue && !pose && !dicoOuvert()) {
       te += dt;
       const A = e.acts || [],
         n = Math.min(A.length, Math.floor((te - 0.7) / FILM_DT) + 1);
@@ -171451,6 +171833,3000 @@ function emploiHome(back = home) {
   $$('[data-em]').forEach(b => (b.onclick = () => EMPLOI[+b.dataset.em][4]()));
 }
 
+// ─── src/65-dictionnaire/72a_dico_moteur.js ───
+/**
+ * Dictionnaire de l'électricien : le moteur
+ *
+ * Les fiches sont écrites dans les fichiers 72b à 72h, en texte (format expliqué en tête de 72b).
+ * dicoTout() les lit une seule fois, puis ajoute une fiche courte pour chaque mot du vocabulaire des chapitres qui n'en a pas.
+ * Les mots connus sont soulignés dans les textes de l'application (72i) ; les toucher ouvre leur fiche par-dessus l'écran.
+ * État enregistré : S.dico = { vu: { id: date } }
+ */
+const DICO_SRC = [];
+const dico = (f, t) => DICO_SRC.push([f, t]);
+/** Les familles, dans l'ordre d'affichage : [nom, icône, couleur]. */
+const DICO_F = {
+  gran: ['Grandeurs et lois', 'bolt', '#f5a800'],
+  mes: ['Mesurer', 'meter', '#00838f'],
+  secu: ['Se protéger', 'lock', '#c62828'],
+  prot: ['Protections et tableau', 'plug', '#2457c5'],
+  cab: ['Fils, câbles et conduits', 'cable', '#e65100'],
+  ecl: ['Éclairage et commandes', 'bulb', '#b8860b'],
+  log: ['Le logement et la norme', 'home', '#2e7d32'],
+  sch: ['Schémas et repérage', 'schema', '#5e35b1'],
+  dep: ['Contrôler et dépanner', 'wrench', '#ad1457'],
+  mot: ['Moteurs et industrie', 'gest', '#37474f'],
+  com: ['Réseaux et bâtiment connecté', 'wifi', '#0277bd'],
+  nrj: ['Énergie, solaire, recharge', 'bolt', '#558b2f'],
+  res: ['Le réseau électrique', 'schema', '#6d4c41'],
+  cht: ['Chantier et métier', 'user', '#7b1fa2'],
+  voc: ['Vocabulaire des chapitres', 'book', '#607d8b']
+};
+/** Chapitres dont le vocabulaire n'est pas celui du métier. */
+const DICO_NON = ['maths', 'general'];
+let DICO = null;
+const dicoN = s =>
+  nrm(String(s).replace(/[’`]/g, "'").replace(/[‑–]/g, '-'))
+    .replace(/[\s\u00a0\u202f]+/g, ' ')
+    .trim();
+const dicoS = () => S.dico || (S.dico = { vu: {} });
+
+function dicoTout() {
+  if (DICO) return DICO;
+  const L = [],
+    K = new Map();
+  const pose = (e, t) => {
+    const n = dicoN(t);
+    if (n && !K.has(n)) K.set(n, e);
+  };
+  for (const [f, txt] of DICO_SRC)
+    for (const b of txt.replace(/'/g, '’').split(/\n(?=@)/)) {
+      const l = b.trim().split('\n');
+      if (l[0][0] !== '@') continue;
+      const [t, a = ''] = l[0].slice(1).split('|'),
+        e = {
+          f,
+          t: t.trim().replace('°', ''),
+          nt: t[0] === '°', // nom trop courant : il ne devient pas un lien
+          a: a
+            .split(a.includes(';') ? ';' : ',')
+            .map(x => x.trim())
+            .filter(Boolean),
+          d: '',
+          q: [],
+          p: [],
+          v: [],
+          x: [],
+          n: [],
+          w: [],
+          l: []
+        };
+      for (const s of l.slice(1)) {
+        const r = s.slice(2).trim();
+        if (s[0] === '=') e.d = r;
+        else if (s[0] === '?') e.q.push(r);
+        else if (s[0] === '+') e.p.push(r);
+        else if (s[0] === '*') e.v.push(r);
+        else if (s[0] === '!') e.x.push(r);
+        else if (s[0] === '~') e.n.push(...r.split(/ ~ /));
+        else if (s[0] === '>') e.w.push(...r.split(', ').map(x => x.trim()));
+        else if (s[0] === ':') e.l.push(...r.split(' '));
+      }
+      e.id = dicoN(e.t).replace(/[^a-z0-9]+/g, '-');
+      L.push(e);
+    }
+  for (const e of L) pose(e, e.t);
+  for (const e of L) for (const a of e.a) pose(e, a.replace('°', ''));
+  // les mots du vocabulaire des chapitres
+  for (const m of MODS) {
+    if (DICO_NON.includes(m.id)) continue;
+    for (const [t, d] of m.gloss || []) {
+      const nu = t.replace(/\s*\(.*?\)\s*/g, '').trim(),
+        c = K.get(dicoN(t)) || K.get(dicoN(nu));
+      if (c) continue;
+      const e = { f: 'voc', t: nu, a: [], d, q: [], p: [], v: [], x: [], n: [], w: [], l: [], m: m.id };
+      e.id = dicoN(nu).replace(/[^a-z0-9]+/g, '-');
+      L.push(e);
+      pose(e, nu);
+    }
+  }
+  DICO = { L, K, I: new Map(L.map(e => [e.id, e])) };
+  return DICO;
+}
+const dicoGet = t => {
+  const D = dicoTout();
+  return D.I.get(t) || D.K.get(dicoN(t)) || null;
+};
+
+// ---------- ce qui parle du mot ailleurs dans l'application ----------
+/** Expression qui reconnaît un mot et ses pluriels dans un texte normalisé. */
+function dicoRe(e, g) {
+  const A = [e.t, ...e.a.filter(a => a[0] !== '°')].map(a =>
+    dicoN(a)
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .split(' ')
+      .map(w => (/[a-z]{3}$/.test(w) && !/[sx]$/.test(w) ? w + '[sx]?' : w))
+      .join(' ')
+  );
+  return new RegExp(`(?:^|[^a-z0-9])(?:${A.sort((a, b) => b.length - a.length).join('|')})(?![a-z0-9])`, g);
+}
+const DICO_TX = {}; // textes normalisés, gardés
+const dicoTx = (k, f) => DICO_TX[k] || (DICO_TX[k] = f());
+const dicoNb = (r, t) => (t.match(r) || []).length;
+function dicoLiens(e) {
+  if (e._l) return e._l;
+  const g = dicoRe(e, 'g'),
+    dans = t => ((g.lastIndex = 0), g.test(t)),
+    choisi = k => e.l.filter(c => c.startsWith(k + ':')).map(c => c.slice(3)),
+    tri = (L, k, note, n, min) => {
+      const C = choisi(k),
+        R = L.map(o => [o.id, C.includes(o.id) ? 1000 - C.indexOf(o.id) : note(o)])
+          .filter(q => q[1] >= min)
+          .sort((a, b) => b[1] - a[1]);
+      return R.slice(0, Math.max(n, C.length)).map(q => q[0]);
+    };
+  const co = [];
+  for (const m of MODS)
+    carnetSecs(m).forEach(s => {
+      const T = dicoTx('c' + m.id + s.h, () => [
+          dicoN(s.h),
+          dicoN(s.md.replace(/[*#|]/g, ' ')),
+          dicoN((s.md.match(/\*\*(.+?)\*\*/g) || []).join(' | ').replace(/\*/g, ''))
+        ]),
+        n = dicoNb(g, T[1]);
+      const z = (dans(T[0]) ? 14 : 0) + Math.min(9, n) + 2 * Math.min(4, dicoNb(g, T[2]));
+      if (z >= (e.m === m.id ? 1 : 3)) co.push({ m, s, z });
+    });
+  co.sort((a, b) => b.z - a.z);
+  const an = tri(
+      ANIMS,
+      'an',
+      a => {
+        const T = dicoTx('a' + a.id, () => [
+          dicoN(a.t),
+          dicoN(a.s + ' ' + a.et.map(q => anTxt(q.x)).join(' '))
+        ]);
+        return (dans(T[0]) ? 12 : 0) + dicoNb(g, T[1]) * 2;
+      },
+      3,
+      4
+    ),
+    fi = tri(
+      FILMS,
+      'fi',
+      f => {
+        const T = dicoTx('f' + f.id, () => [
+          dicoN(f.t + ' ' + f.s + ' ' + f.ret),
+          dicoN(
+            f.st
+              .map(q => (typeof q.x === 'string' ? q.x : ''))
+              .join(' ')
+              .replace(/\*/g, '')
+          )
+        ]);
+        return dicoNb(g, T[0]) * 5 + dicoNb(g, T[1]) * 1.5;
+      },
+      3,
+      4
+    ),
+    tl = tri(
+      Object.values(TP),
+      'tp',
+      t => (dans(dicoN(t.t)) ? 12 : 0) + dicoNb(g, dicoN(JSON.stringify([t.h, t.l]) || '')) * 2,
+      2,
+      4
+    ),
+    ap = tri(AP, 'ap', a => (dans(dicoN(a.n + ' ' + a.quoi)) ? 6 : 0), 2, 5),
+    au = e.l.filter(c => /^(mm|ge|cs):/.test(c)),
+    to = choisi('to').filter(t => TOOLS[t]);
+  const qs = ALL.filter(q => ['qcm', 'vf', 'num'].includes(q.k) && q.t && dans(dicoN(q.t)));
+  return (e._l = { co: co.slice(0, 4), an, fi, tl, ap, au, to, qs });
+}
+
+// ---------- la fiche, par-dessus l'écran ----------
+let DICO_P = []; // les fiches ouvertes, la dernière au-dessus
+const dicoOuvert = () => !!document.getElementById('dico');
+function dicoFerme() {
+  const d = document.getElementById('dico');
+  if (d) d.remove();
+  DICO_P = [];
+  document.documentElement.classList.remove('an-lock');
+}
+function dicoFiche(t, retour) {
+  const e = typeof t === 'string' ? dicoGet(t) : t;
+  if (!e) return;
+  if (!retour) DICO_P.push({ e, y: 0 });
+  if (!dicoS().vu[e.id]) {
+    dicoS().vu[e.id] = Date.now();
+    save();
+  }
+  let d = document.getElementById('dico');
+  if (!d) {
+    d = document.createElement('div');
+    d.id = 'dico';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    document.body.append(d);
+    document.documentElement.classList.add('an-lock');
+  }
+  const F = DICO_F[e.f],
+    l = dicoLiens(e),
+    D = dicoTout(),
+    P = (L, c) => L.map(x => `<p${c ? ` class="${c}"` : ''}>${typo(esc(x))}</p>`).join(''),
+    sec = (h, x) => (x ? `<section><h3>${h}</h3>${x}</section>` : ''),
+    lien = (k, r, i, b, s, vu) =>
+      `<button class="dc-l${vu ? ' vu' : ''}" data-k="${k}" data-r="${esc(r)}">${ic(i)}<span><b>${esc(b)}</b><small>${esc(s)}</small></span></button>`,
+    val = v => {
+      const i = v.indexOf(' : ');
+      return i > 0 && i < 60
+        ? `<div><dt>${esc(v.slice(0, i))}</dt><dd>${typo(esc(v.slice(i + 3)))}</dd></div>`
+        : `<div class="seul"><dd>${typo(esc(v))}</dd></div>`;
+    },
+    voisin = e.w.map(w => D.K.get(dicoN(w))).filter(x => x && x !== e);
+  const seul = paOn();
+  const L = [
+    ...l.an.map(r => lien('an', r, 'lire', anGet(r).t, 'Animation', anS().vu[r])),
+    ...l.fi.map(r => lien('fi', r, 'camera', filmGet(r).t, 'Film de chantier', flS().vu[r])),
+    ...l.co.map(c =>
+      lien('co', c.m.id + '|' + c.s.h, 'book', c.s.h, `Cours : ${c.m.t}`, luS(c.m.id).includes(c.s.h))
+    ),
+    ...l.ap.map(r => lien('ap', r, 'gest', apGet(r).n, 'Appareil en main')),
+    ...l.tl.map(r => lien('tp', r, 'lab3', TP[r].t, 'Labo théorique')),
+    ...l.au.map(c => {
+      const [k, r] = paCode(c);
+      return lien(k, r, PA_K[k].i, PA_K[k].t(r), PA_K[k].n);
+    }),
+    ...(seul ? [] : l.to.map(r => lien('to', r, TOOLS[r].i, TOOLS[r].n, 'Atelier')))
+  ];
+  d.innerHTML = `<div class="dc" style="--c:${F[2]}"><header><button class="lec-r" id="dcr" aria-label="${DICO_P.length > 1 ? 'Fiche précédente' : 'Fermer'}">${ic(DICO_P.length > 1 ? 'back' : 'x')}</button><span>${ic(F[1])} ${F[0]}</span>${DICO_P.length > 1 ? `<button class="lec-r" id="dcx" aria-label="Fermer">${ic('x')}</button>` : ''}</header>
+ <div class="dc-c" tabindex="-1"><h2>${esc(e.t)}</h2>${
+   e.a.filter(a => a[0] !== '°' && dicoN(a) !== dicoN(e.t)).length
+     ? `<p class="dc-a">On dit aussi : ${e.a
+         .filter(a => a[0] !== '°')
+         .slice(0, 5)
+         .map(esc)
+         .join(', ')}</p>`
+     : ''
+ }<p class="dc-d">${typo(esc(e.d))}</p>
+ ${l.an.length ? `<button class="dc-i" data-k="an" data-r="${l.an[0]}" aria-label="Voir l’animation ${esc(anGet(l.an[0]).t)}"><canvas width="720" height="560"></canvas><span>${ic('lire')} ${esc(anGet(l.an[0]).t)}</span></button>` : ''}
+ ${sec('Comment ça marche', P(e.q))}${sec('Les valeurs à retenir', e.v.length ? `<dl class="dc-v">${e.v.map(val).join('')}</dl>` : '')}${sec('Bon à savoir', P(e.p))}${sec('Les pièges', P(e.x, 'dc-w'))}${sec(
+   'À ne pas confondre',
+   e.n
+     .map(x => {
+       const i = x.indexOf(' : '),
+         o = D.K.get(dicoN(x.slice(0, i)));
+       return `<p>${o && o !== e ? `<button class="dc-m" data-w="${o.id}">${esc(x.slice(0, i))}</button>` : `<b>${esc(x.slice(0, i))}</b>`} : ${typo(esc(x.slice(i + 3)))}</p>`;
+     })
+     .join('')
+ )}
+ ${sec('Pour aller plus loin', L.length ? `<div class="dc-ls">${L.join('')}</div>` : '')}
+ ${!seul && l.qs.length >= 4 ? `<button class="btn y" id="dcq">M’entraîner : ${Math.min(10, l.qs.length)} questions sur ce mot</button>` : ''}
+ ${sec('Les mots voisins', voisin.length ? `<div class="dc-vs">${voisin.map(w => `<button data-w="${w.id}">${esc(w.t)}</button>`).join('')}</div>` : '')}</div></div>`;
+  const q = s => d.querySelector(s),
+    C = q('.dc-c');
+  if (l.an.length) anImage(q('.dc-i canvas'), anGet(l.an[0]), 99);
+  const prec = () => {
+    DICO_P.pop();
+    if (!DICO_P.length) return dicoFerme();
+    dicoFiche(DICO_P[DICO_P.length - 1].e, true);
+  };
+  q('#dcr').onclick = prec;
+  if (q('#dcx')) q('#dcx').onclick = dicoFerme;
+  d.onclick = ev => ev.target === d && dicoFerme();
+  C.onscroll = () => DICO_P.length && (DICO_P[DICO_P.length - 1].y = C.scrollTop);
+  d.querySelectorAll('[data-w]').forEach(b => (b.onclick = () => dicoFiche(b.dataset.w)));
+  d.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => dicoVers(b.dataset.k, b.dataset.r)));
+  if (q('#dcq'))
+    q('#dcq').onclick = () => {
+      dicoFerme();
+      go(() =>
+        play(shuf(l.qs.slice()).slice(0, 10), { c: F[2], showMod: true, back: () => dicoHome(home, e.id) })
+      );
+    };
+  C.scrollTop = retour ? DICO_P[DICO_P.length - 1].y : 0;
+  C.focus({ preventScroll: true });
+}
+/** Un passage du cours, lu dans la fiche. */
+function dicoCours(r) {
+  const i = r.indexOf('|'),
+    m = MODS.find(x => x.id === r.slice(0, i)),
+    s = carnetSecs(m).find(x => x.h === r.slice(i + 1)),
+    d = document.getElementById('dico');
+  d.innerHTML = `<div class="dc" style="--c:${m.col};--on:${onC(m.col)}"><header><button class="lec-r" id="dcr" aria-label="Revenir à la fiche">${ic('back')}</button><span>${ic('book')} ${esc(m.t)}</span><button class="lec-r" id="dcx" aria-label="Fermer">${ic('x')}</button></header><div class="dc-c" tabindex="-1"><article class="cours one">${md(s.md, FIGS[m.id])}</article></div></div>`;
+  d.querySelector('#dcr').onclick = () => dicoFiche(DICO_P[DICO_P.length - 1].e, true);
+  d.querySelector('#dcx').onclick = dicoFerme;
+  const e = DICO_P[DICO_P.length - 1].e,
+    g = dicoRe(e),
+    p = [...d.querySelectorAll('p,li,td,.key,.warn')].find(x => g.test(dicoN(x.textContent)));
+  if (p) {
+    p.classList.add('found');
+    setTimeout(() => p.scrollIntoView({ block: 'center' }), 60);
+  }
+}
+/** Ouvre un film, un labo… puis revient exactement à l'écran d'avant, fiche comprise. */
+let DICO_G = null; // l'écran mis de côté
+function dicoVers(k, r) {
+  if (k === 'co') return dicoCours(r);
+  if (k === 'an') return animOver(r);
+  if (k === 'to') {
+    dicoFerme();
+    return toolOpen(r);
+  }
+  const d = document.getElementById('dico'),
+    y = scrollY,
+    pa = PA,
+    cl = document.body.className,
+    pile = DICO_P,
+    avant = DICO_G,
+    G = document.createElement('div');
+  d.remove();
+  document.documentElement.classList.remove('an-lock');
+  audioStop();
+  const bar = document.getElementById('pabar');
+  if (bar) bar.remove();
+  G.append(...app.childNodes);
+  G._av = avant;
+  DICO_G = G;
+  PA = null;
+  document.body.classList.remove('pa-on', 'pa-fini');
+  const back = () => {
+    audioStop();
+    app.replaceChildren(...G.childNodes);
+    DICO_G = avant;
+    PA = pa;
+    document.body.className = cl;
+    if (bar) document.body.append(bar);
+    scrollTo(0, y);
+    DICO_P = pile;
+    dicoFiche(pile[pile.length - 1].e, true);
+  };
+  go(() => PA_K[k].go(r, back, 0));
+}
+/** Un écran mis de côté doit rester vivant : ses boucles de dessin l'attendent. */
+const dicoGarde = el => {
+  for (let g = DICO_G; g; g = g._av) if (g.contains(el)) return true;
+  return false;
+};
+
+// ---------- la page du dictionnaire ----------
+/** Les fiches dont le nom, une autre forme ou la définition contient ces lettres. */
+function dicoCherche(s, n = 3) {
+  const q = dicoN(s),
+    note = e => {
+      const A = [e.t, ...e.a].map(x => dicoN(x.replace('°', '')));
+      if (A[0] === q) return 6;
+      if (A.includes(q)) return 5;
+      if (A[0].startsWith(q)) return 4;
+      if (A.some(a => a.startsWith(q))) return 3;
+      if (A.some(a => a.includes(q))) return 2;
+      return n > 3 && q.length > 3 && dicoN(e.d).includes(q) ? 1 : 0;
+    };
+  return dicoTout()
+    .L.map(e => [note(e), e])
+    .filter(x => x[0])
+    .sort((a, b) => b[0] - a[0] || a[1].t.length - b[1].t.length)
+    .slice(0, n)
+    .map(x => x[1]);
+}
+function dicoHome(back = home, ouvre = null) {
+  const D = dicoTout(),
+    vu = dicoS().vu,
+    L = D.L.slice().sort((a, b) => a.t.localeCompare(b.t, 'fr')),
+    n = D.L.filter(e => vu[e.id]).length,
+    F = Object.keys(DICO_F),
+    jour = L.filter(e => e.f !== 'voc')[Math.floor(Date.now() / 864e5) % L.filter(e => e.f !== 'voc').length];
+  let f = S.dico.f || '';
+  app.innerHTML = `<div class="wrap dch"><button class="back" id="bk">${ic('back')} Retour</button>
+ <header class="ht"><h1>Le dictionnaire</h1><p>${D.L.length} mots du métier. Tu en as lu ${n}. Partout dans l’appli, un mot souligné en pointillé s’ouvre d’un toucher.</p></header>
+ <div class="cn-search">${ic('search')}<input type="search" id="dq" placeholder="Chercher un mot" aria-label="Chercher un mot" autocomplete="off" enterkeyhint="search"></div>
+ <button class="dch-j" id="dj"><small>Le mot du jour</small><b>${esc(jour.t)}</b><span>${esc(jour.d)}</span></button>
+ <div class="dch-f" role="group" aria-label="Familles">${['', ...F].map(k => `<button data-f="${k}" aria-pressed="${k === f}">${k ? DICO_F[k][0] : 'Tout'}</button>`).join('')}</div>
+ <div id="dl"></div></div>`;
+  $('#bk').onclick = () => go(back);
+  $('#dj').onclick = () => dicoFiche(jour);
+  const liste = () => {
+    const q = dicoN($('#dq').value);
+    let R = L;
+    if (q) R = dicoCherche(q, 60);
+    else if (f) R = L.filter(e => e.f === f);
+    let let0 = '';
+    $('#dj').hidden = !!q || !!f;
+    $('#dl').innerHTML = R.length
+      ? R.map(e => {
+          const c = /^[a-z]/.test(dicoN(e.t)) ? dicoN(e.t)[0].toUpperCase() : '0-9',
+            h = !q && c !== let0 ? `<h2>${c}</h2>` : '';
+          if (!q) let0 = c;
+          return `${h}<button class="dch-m${vu[e.id] ? ' vu' : ''}" data-e="${e.id}" style="--c:${DICO_F[e.f][2]}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`;
+        }).join('')
+      : `<p class="muted">Pas de fiche pour « ${esc($('#dq').value)} ». Essaie un mot plus court.</p>`;
+    $$('#dl [data-e]').forEach(
+      b =>
+        (b.onclick = () => {
+          b.classList.add('vu');
+          dicoFiche(b.dataset.e);
+        })
+    );
+  };
+  $('#dq').oninput = liste;
+  $$('.dch-f button').forEach(
+    b =>
+      (b.onclick = () => {
+        f = S.dico.f = b.dataset.f;
+        $('#dq').value = '';
+        $$('.dch-f button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        liste();
+      })
+  );
+  liste();
+  if (ouvre) dicoFiche(ouvre);
+}
+
+// ─── src/65-dictionnaire/72b_mots_grandeurs.js ───
+/**
+ * Dictionnaire : les grandeurs, les lois et le courant alternatif
+ *
+ * Une fiche = un bloc. @ nom | autres formes, + définition, + comment ça marche, + où on le trouve, * valeurs,
+ * ! pièges, ~ à ne pas confondre, > mots voisins, : liens choisis (an:, fi:, ap:, tp:, mm:, ge:, cs:, to:outil).
+ * Une forme précédée de ° se cherche mais ne se transforme pas en lien dans les textes.
+ */
+dico(
+  'gran',
+  `
+@Tension|tension électrique,différence de potentiel,voltage
+= La « pression » électrique entre deux points. Elle se note U et se mesure en volts (V).
+? Compare avec l'eau : la tension, c'est la différence de hauteur entre deux bassins. Sans différence de hauteur, l'eau ne coule pas. Sans tension, pas de courant.
+? Une tension se mesure toujours entre deux points. Dire « il y a 230 V sur ce fil » veut dire : entre ce fil et le neutre, ou entre ce fil et la terre.
++ Elle existe même si rien ne marche : une prise vide a ses 230 V, prêts à pousser un courant.
+* Entre phase et neutre : 230 V
+* Entre deux phases : 400 V
+* Limites acceptées au compteur : 207 à 253 V (230 V à ± 10 %)
+! Un fil sous tension ne se voit pas, ne s'entend pas, ne chauffe pas. Seul un VAT dit s'il est mort.
+~ Intensité : la tension pousse, l'intensité est ce qui passe.
+> Intensité, Résistance, Loi d'Ohm, Tension simple, VAT
+: an:tension an:mesurer mm:0
+@Intensité|courant électrique,ampérage,°courant,°ampère
+= Le débit du courant : la quantité d'électricité qui passe chaque seconde dans un fil. Elle se note I et se mesure en ampères (A).
+? C'est le débit d'un tuyau. Il dépend de la pression (la tension) et de ce qui freine (la résistance) : I = U ÷ R.
+? C'est l'appareil branché qui décide du courant. La prise propose 230 V ; un chargeur prend 0,1 A, un four 13 A, sur la même prise.
++ C'est elle qui chauffe les fils, fait tomber les disjoncteurs et blesse le corps.
+* Ampoule LED de 10 W : environ 0,04 A
+* Radiateur de 2 000 W : 8,7 A
+* Plaque de cuisson : jusqu'à 32 A
+! Un ampèremètre se met en série, jamais entre phase et neutre : ce serait un court-circuit franc.
+~ Calibre : le calibre est le courant que l'appareil accepte, l'intensité est celui qui passe vraiment.
+> Tension, Puissance, Pince ampèremétrique, Surcharge
+: an:tension an:ampere ap:pince
+@Résistance|résistance électrique,°ohm
+= Ce qui freine le courant. Elle se note R et se mesure en ohms (Ω).
+? Tout matériau freine un peu : le cuivre presque pas, l'air énormément. Dans un radiateur, la résistance est voulue : elle transforme tout le courant en chaleur.
+? Un fil résiste plus s'il est long, et moins s'il est gros : R = ρ × L ÷ S.
+* 100 m de cuivre en 2,5 mm² : environ 0,7 Ω
+* Radiateur de 2 000 W sous 230 V : 26,5 Ω
+* Isolant en bon état : plusieurs millions d'ohms (MΩ)
+! On mesure une résistance hors tension, et un fil débranché : sinon le courant fait le tour par un autre chemin et la valeur est fausse.
+~ Résistance d'isolement : elle doit être énorme, celle d'un fil doit être minuscule.
+> Loi d'Ohm, Résistivité, Continuité, Effet Joule
+: an:ohm an:resfil an:continuite
+@Loi d'Ohm|loi d'ohm
+= La relation entre les trois grandeurs de base : U = R × I.
+? Elle se lit dans les trois sens. Tu cherches le courant : I = U ÷ R. Tu cherches la résistance : R = U ÷ I.
+? À résistance égale, si la tension double, le courant double. À tension égale, si la résistance devient presque nulle, le courant explose : c'est le court-circuit.
++ Elle sert tous les jours : calculer un courant de défaut, vérifier la résistance d'un chauffe-eau, comprendre un choc électrique.
+* 230 V sur 46 Ω : 230 ÷ 46 = 5 A
+* 230 V sur un corps de 1 000 Ω : 0,23 A, largement mortel
+! En alternatif, avec un moteur ou une bobine, R ne suffit plus : on utilise l'impédance Z.
+> Tension, Intensité, Résistance, Impédance
+: an:ohm to:t-calc tp:pla1
+@Puissance|puissance électrique,°watt,°kW
+= Ce qu'un appareil consomme à chaque instant. Elle se note P et se mesure en watts (W).
+? P = U × I pour tout ce qui chauffe ou éclaire simplement. Avec un moteur, on ajoute le cos φ : P = U × I × cos φ.
+? La formule sert surtout à l'envers : I = P ÷ U. Elle donne le courant, donc la section du fil et le calibre du disjoncteur.
+* 1 kW sous 230 V : 4,35 A
+* 16 A sous 230 V : 3 680 W au maximum
+* 20 A sous 230 V : 4 600 W au maximum
+! Les puissances s'additionnent, même entre appareils de pièces différentes, si elles sont sur le même circuit.
+~ Énergie : la puissance est une vitesse, l'énergie est la distance parcourue.
+> Énergie, Puissance apparente, Cos φ, Puissance souscrite
+: an:puissance an:plaque
+@Énergie|kilowattheure,énergie électrique,kWh,Wh
+= La puissance multipliée par la durée : E = P × t. C'est ce que compte le compteur et ce qu'on paie, en kilowattheures (kWh).
+? Un appareil de 1 000 W pendant 1 heure a consommé 1 kWh. Un appareil de 100 W pendant 10 heures aussi.
+* 1 kWh = 1 000 Wh = 3 600 000 joules
+* Box internet de 10 W toute l'année : 88 kWh
+* Chauffe-eau de 200 L : souvent plus de 2 000 kWh par an
+! Les kW et les kWh se mélangent facilement. kW : combien à l'instant. kWh : combien au total.
+~ Puissance : une bouilloire est puissante (2 000 W) mais consomme peu, car elle marche trois minutes.
+> Puissance, Linky, Heures creuses, Rendement
+: an:energie tp:cli1
+@Effet Joule|pertes Joule,pertes par effet Joule
+= L'échauffement de tout ce qui est traversé par un courant : P = R × I².
+? Le carré change tout : deux fois plus de courant, quatre fois plus de chaleur. C'est pour cela qu'une petite surcharge abîme vite un fil.
+? On l'utilise exprès dans un radiateur, un grille-pain, un chauffe-eau. On le subit dans les câbles et les mauvaises connexions.
+* Un mauvais contact de 0,5 Ω parcouru par 16 A : 128 W dans un point gros comme un petit pois
+! Une borne desserrée ne fait sauter aucun disjoncteur : le courant est normal, c'est la résistance qui a augmenté. Elle chauffe jusqu'au feu.
+> Résistance, Section, Surcharge, Serrage
+: an:joule an:contactmauvais fi:f_trente2
+@Résistivité|°rhô
+= Ce qui dit si un matériau est bon conducteur, quelle que soit sa forme. Elle se note ρ (rhô).
+? Résistance d'un fil : R = ρ × L ÷ S. L en mètres, S en mm², ρ en Ω·mm²/m.
+* Cuivre à 20 °C : 0,017 Ω·mm²/m
+* Cuivre chaud, en service : environ 0,0225, la valeur prise pour la chute de tension
+* Aluminium : 0,028, donc un câble plus gros pour le même courant
+! La longueur, c'est tout le fil parcouru : aller et retour, donc deux fois la distance.
+> Résistance, Chute de tension, Section
+: an:resfil
+@Montage série|en série,montage en série
+= Des éléments branchés l'un à la suite de l'autre : le même courant les traverse tous.
+? Les tensions se partagent, les résistances s'additionnent. Si un élément se coupe, tout s'arrête.
++ Un interrupteur, un fusible, un disjoncteur, un ampèremètre se mettent en série avec ce qu'ils commandent, protègent ou mesurent.
+* Deux lampes de 230 V en série : 115 V chacune, elles éclairent à peine
+! Deux prises ne se branchent jamais en série : la seconde n'aurait plus ses 230 V.
+~ Montage parallèle : même tension pour tous, le courant se partage.
+> Montage parallèle, Loi des mailles
+: an:serpar tp:ins1
+@Montage parallèle|en parallèle,en dérivation,montage en dérivation
+= Des éléments branchés côte à côte entre les deux mêmes fils : ils ont tous la même tension.
+? Les courants s'additionnent dans l'arrivée. Plus on branche d'appareils, plus le courant total monte, et plus la résistance de l'ensemble baisse.
++ Toute la maison est câblée ainsi : une lampe grillée n'éteint pas les autres.
+* Deux radiateurs de 1 000 W en parallèle : 4,35 A chacun, 8,7 A dans le fil commun
+! C'est le fil commun qui porte la somme. C'est lui qui chauffe si on ajoute toujours une prise de plus.
+~ Montage série : même courant pour tous, la tension se partage.
+> Montage série, Loi des nœuds
+: an:serpar tp:ins1
+@Loi des nœuds
+= Tout le courant qui arrive à un croisement de fils en repart. Rien ne se perd.
+? Dans une boîte de dérivation, si 10 A arrivent et que 6 A partent à gauche, 4 A partent à droite.
++ C'est le principe du différentiel : ce qui part par la phase doit revenir par le neutre. S'il manque 30 mA, ils sont passés ailleurs.
+> Loi des mailles, Montage parallèle, Différentiel
+: an:noeud
+@Loi des mailles
+= En faisant le tour d'un circuit fermé, toutes les tensions s'équilibrent : ce que la source donne, les récepteurs le prennent.
+? 230 V au tableau, 6 V perdus dans le câble : il reste 224 V à la prise.
++ Elle explique la chute de tension, et pourquoi un fil coupé affiche 230 V à ses deux bouts : toute la tension est restée là.
+> Loi des nœuds, Chute de tension, Montage série
+@Courant continu|DC,°CC
+= Un courant qui va toujours dans le même sens, du + vers le −.
+? Une pile, une batterie, un panneau solaire, un chargeur USB, un driver de LED donnent du continu.
+* Alimentation d'un automate : 24 V
+* Une chaîne de panneaux solaires : souvent plusieurs centaines de volts
+! Un arc en courant continu ne s'éteint pas tout seul, car le courant ne repasse jamais par zéro. Un appareil prévu pour l'alternatif ne sait pas forcément le couper.
+~ Courant alternatif : il change de sens 100 fois par seconde.
+> Courant alternatif, Onduleur, Redresseur
+: an:cellule an:arretpv
+@Courant alternatif|AC,°CA
+= Un courant qui change de sens sans arrêt, en suivant une vague régulière.
+? L'alternateur de la centrale tourne, et sa tension monte, redescend, s'inverse, 50 fois par seconde.
+? On l'a choisi parce qu'un transformateur sait en changer la tension : très haute pour voyager sans pertes, basse pour la maison.
+* En France : 50 Hz, soit 50 allers-retours par seconde
+> Fréquence, Valeur efficace, Transformateur, Alternateur
+: an:alternatif
+@Fréquence|°hertz,°Hz
+= Le nombre d'allers-retours du courant alternatif en une seconde, en hertz (Hz).
+? f = 1 ÷ T, où T est la durée d'un aller-retour. À 50 Hz, T = 20 millisecondes.
++ Un variateur de moteur joue sur elle : il baisse la fréquence pour ralentir le moteur.
+* Réseau européen : 50 Hz
+* Réseau nord-américain : 60 Hz
+! Un moteur prévu pour 60 Hz tourne moins vite sur 50 Hz, et chauffe plus.
+> Période, Courant alternatif, Variateur de fréquence
+: an:alternatif
+@°Période
+= La durée d'un aller-retour complet du courant alternatif. T = 1 ÷ f.
+* À 50 Hz : 20 ms
+* Le courant passe par zéro toutes les 10 ms
++ Un différentiel qui coupe en 30 ms a laissé passer une vague et demie.
+> Fréquence
+@Valeur efficace|°RMS,°TRMS
+= La valeur affichée par un voltmètre en alternatif : celle qui chaufferait autant qu'un courant continu.
+? La tension du secteur monte et descend sans cesse. 230 V est sa valeur « utile ». Sa crête est plus haute : Umax = U × √2.
+* 230 V efficaces : 325 V de crête
+* 400 V efficaces : 566 V de crête
+! Un multimètre simple se trompe sur les courants déformés par l'électronique. Il faut un appareil TRMS (« valeur efficace vraie »).
+> Valeur crête, Courant alternatif, Multimètre
+: an:alternatif
+@Valeur crête|valeur maximale,tension de crête
+= Le point le plus haut de la vague du courant alternatif. Umax = U × √2.
+* Pour 230 V : 325 V
++ C'est elle que subissent les isolants et les composants électroniques.
+> Valeur efficace
+@Impédance|°Z
+= La « résistance » en courant alternatif, quand il y a une bobine ou un condensateur. Elle se note Z, en ohms.
+? La loi d'Ohm devient U = Z × I. Une bobine freine le courant même si son fil résiste peu, parce que son champ magnétique s'y oppose.
+* Bobine de contacteur : souvent quelques centaines d'ohms à l'ohmmètre, mais bien plus en fonctionnement
+! Mesurer un moteur à l'ohmmètre donne la résistance du fil, pas son impédance. On ne peut pas en déduire le courant.
+> Résistance, Loi d'Ohm, Impédance de boucle
+@Cos φ|facteur de puissance,cos phi,cosinus phi
+= La part du courant qui travaille vraiment. Il va de 0 à 1.
+? Un moteur prend du courant pour créer son champ magnétique. Ce courant fait l'aller-retour sans produire de travail, mais il passe dans les fils et les chauffe.
+? Image du verre de bière : la bière est la puissance utile, la mousse est ce qui prend de la place pour rien. Cos φ = bière ÷ verre.
+* Radiateur, chauffe-eau : 1
+* Moteur chargé : 0,8 à 0,85
+* Moteur à vide : 0,2 ou 0,3
+! Oublier le cos φ d'un moteur donne un courant trop petit, donc un câble trop petit.
+> Puissance active, Puissance réactive, Puissance apparente, Batterie de condensateurs
+: an:cosphi an:pqs
+@Puissance active
+= La puissance qui travaille : elle chauffe, éclaire, fait tourner. En watts.
+* Monophasé : P = U × I × cos φ
+* Triphasé équilibré : P = √3 × U × I × cos φ, avec U = 400 V
++ C'est elle que paie un particulier.
+> Puissance réactive, Puissance apparente, Cos φ
+: an:pqs
+@Puissance réactive|énergie réactive,°var
+= La puissance qui va et vient entre le réseau et les bobines des moteurs, sans rien produire. Elle se note Q, en vars.
+? Elle est nécessaire au champ magnétique, mais elle charge les câbles et le transformateur pour rien.
++ Dans un atelier, on la compense sur place avec des condensateurs.
+> Cos φ, Batterie de condensateurs, Puissance apparente
+: an:pqs
+@Puissance apparente|VA,kVA,voltampère
+= Le total que les fils transportent vraiment : S = U × I, en voltampères (VA).
+? Elle réunit l'utile et le réactif : S² = P² + Q². Les câbles, les transformateurs et l'abonnement se choisissent avec elle.
+* Abonnement de 6 kVA : 30 A sous 230 V
+* Abonnement de 9 kVA : 45 A
+> Puissance souscrite, Puissance active, Transformateur
+: an:pqs
+@Triphasé|courant triphasé,réseau triphasé
+= Trois tensions alternatives identiques, décalées d'un tiers de tour, portées par trois phases.
+? Il y a toujours une phase qui pousse pendant que les autres retombent : un moteur démarre seul et tourne rond.
+? Si les trois phases sont chargées pareil, leurs courants s'annulent dans le neutre.
+* Entre une phase et le neutre : 230 V
+* Entre deux phases : 400 V, soit 230 × √3
+! Une seule phase trop chargée fait couper le disjoncteur général, alors que la puissance totale est loin du maximum.
+~ Monophasé : une phase et un neutre, comme dans la plupart des logements.
+> Tension composée, Tension simple, Équilibrage des phases, Neutre
+: an:triphase an:equilibre
+@Monophasé|courant monophasé,réseau monophasé
+= Une alimentation avec une seule phase et un neutre, en 230 V.
+? C'est la règle dans les logements. Au-delà d'une certaine puissance, ou avec des moteurs, on passe en triphasé.
+* Abonnements particuliers : 3 à 12 kVA
+> Triphasé, Phase, Neutre
+@Tension simple
+= La tension entre une phase et le neutre : 230 V.
+> Tension composée, Triphasé
+~ Tension composée : entre deux phases, 400 V.
++ C'est celle des prises et de l'éclairage, même dans un bâtiment en triphasé.
+@Tension composée
+= La tension entre deux phases : 400 V.
+? Elle vaut √3 fois la tension simple (1,732), à cause du décalage entre les phases : 230 × 1,732 = 398 V.
++ C'est celle des moteurs et des fours professionnels.
+! Brancher un appareil 230 V entre deux phases le détruit aussitôt.
+> Tension simple, Triphasé, Couplage triangle
+: fi:f_neutretri
+@Équilibrage des phases|équilibrer les phases,équilibrer les trois phases,équilibre des phases
+= Répartir les circuits pour que les trois phases portent à peu près le même courant.
+? Chaque phase a sa propre limite. Avec 15 A par phase, un four et un chauffe-eau sur la même font tout couper, même si les deux autres ne servent à rien.
++ On le vérifie à la pince, phase par phase, un jour normal.
+> Triphasé, Neutre, Abonnement
+: an:equilibre fi:f_troisphases tp:tab5
+@Rendement
+= La part de ce qu'on fournit qui ressort utile. Il se note η et reste toujours sous 1 (ou 100 %).
+? Rendement = puissance utile ÷ puissance absorbée. Le reste part en chaleur.
+* Moteur courant : 0,75 à 0,95
+* Transformateur : plus de 0,95
+! La puissance écrite sur la plaque d'un moteur est celle de l'arbre. Il absorbe davantage : Pa = Pu ÷ η.
+> Puissance, Plaque signalétique, COP
+: an:rendement
+@Court-circuit|°Icc
+= Deux fils qui se touchent sans appareil entre eux. Le courant n'est plus freiné que par les câbles : il monte à des centaines, voire des milliers d'ampères.
+? C'est la loi d'Ohm avec une résistance presque nulle : 230 V sur 0,2 Ω donnent 1 150 A.
+? La partie magnétique du disjoncteur coupe en quelques millièmes de seconde, avant que le fil ne fonde.
++ Causes habituelles : isolant blessé, vis dans un câble, prise mouillée, appareil grillé.
+! Réarmer « pour voir » recommence l'explosion. On cherche d'abord.
+~ Surcharge : trop d'appareils, courant un peu trop fort, longtemps. Ici, le courant est énorme et immédiat.
+~ Défaut d'isolement : le courant part vers la terre, c'est le différentiel qui réagit.
+> Surcharge, Disjoncteur, Pouvoir de coupure, Magnétique
+: an:troiscauses fi:f_perce fi:f_chevet tp:dep1
+@Surcharge
+= Trop d'appareils sur le même circuit : le courant dépasse le calibre, sans défaut dans les fils.
+? Le fil chauffe lentement. La partie thermique du disjoncteur chauffe elle aussi, et coupe avant que l'isolant ne souffre.
+* Disjoncteur 16 A, courant de 23 A (1,45 fois) : il coupe en moins d'une heure
+* À 41 A (2,55 fois) : entre 1 et 60 secondes
+! Le mauvais réflexe : mettre un disjoncteur plus gros. Le fil, lui, n'a pas grossi.
+~ Court-circuit : courant énorme, coupure immédiate.
+> Court-circuit, Thermique, Calibre, Section
+: an:troiscauses fi:f_surcharge
+@Surintensité
+= Tout courant plus fort que ce que le circuit supporte. Une surcharge et un court-circuit sont deux surintensités.
+> Surcharge, Court-circuit, Disjoncteur
+@Appel de courant|courant d'appel,courant de démarrage,pointe de démarrage
+= Le courant très fort que prend un appareil au tout début, avant de se stabiliser.
+? Un moteur arrêté se comporte presque comme un court-circuit : il lui faut 5 à 8 fois son courant normal pour se lancer. Les alimentations de LED chargent leurs condensateurs d'un coup.
++ C'est pour cela que l'on choisit des disjoncteurs de courbe D pour les gros moteurs et les transformateurs.
+! Dix spots LED de 5 W ne prennent que 0,2 A, mais leur appel peut coller les contacts d'un interrupteur ou d'un détecteur.
+> Courbe de déclenchement, Démarrage étoile-triangle, Démarreur progressif
+: an:demarrage an:courbes
+@Harmoniques|harmonique
+= Des courants parasites, à 150 Hz, 250 Hz et plus, créés par l'électronique (LED, ordinateurs, variateurs).
+? Ils déforment la vague. Ceux de rang 3 s'additionnent dans le neutre au lieu de s'y annuler.
+! Dans un bâtiment plein d'informatique, le neutre peut porter plus de courant que les phases. On ne le réduit donc pas.
+> Neutre, Triphasé, Valeur efficace
+@Induction|courant induit,tension induite
+= La création d'une tension dans un fil par un champ magnétique qui bouge ou qui varie.
+? C'est ce qui fait marcher l'alternateur, le transformateur, la plaque à induction, le moteur asynchrone et le tore du différentiel.
++ On la subit aussi : un fil posé à côté d'un câble chargé peut afficher quelques dizaines de volts.
+> Transformateur, Tension fantôme, Alternateur
+: an:transfo
+@Condensateur|°capacité
+= Deux plaques face à face, séparées par un isolant, qui se chargent et se déchargent comme un petit réservoir.
+? En alternatif, il se charge et se décharge 100 fois par seconde : le courant semble passer, et il est en avance. C'est l'inverse d'une bobine, d'où son rôle pour relever le cos φ.
++ Il lance les moteurs monophasés (pompe, volet roulant) et lisse les alimentations.
+* Moteur de volet roulant : quelques µF
+* Pompe de piscine : 10 à 30 µF en général
+! Il garde sa charge après la coupure. On attend ou on le décharge avant de toucher.
+> Condensateur de démarrage, Batterie de condensateurs
+: tp:secu5 fi:f_condo
+@Redresseur|pont de diodes
+= Le montage qui transforme l'alternatif en continu, avec des diodes qui ne laissent passer que dans un sens.
++ Il y en a un dans chaque chargeur, chaque driver de LED, chaque variateur de moteur.
+~ Onduleur : il fait le contraire, du continu vers l'alternatif.
+> Diode, Onduleur, Courant continu
+@Diode
+= Un composant qui laisse passer le courant dans un seul sens.
+? La LED est une diode qui éclaire. Une diode de dérivation contourne la partie d'un panneau solaire restée à l'ombre.
+> Redresseur, LED, Diode bypass
+@Conducteur|°âme conductrice
+= Un matériau qui laisse passer le courant. Dans le métier, le mot désigne surtout un fil avec son isolant.
+* Cuivre : la référence dans le bâtiment
+* Aluminium : gros câbles du réseau
+! L'eau du robinet, la terre humide, le corps humain conduisent assez pour tuer.
+~ Câble : plusieurs conducteurs réunis sous une même gaine.
+> Isolant, Câble, Âme
+@Isolant|isolation électrique
+= Un matériau qui ne laisse pas passer le courant : plastique, caoutchouc, verre, porcelaine, air sec.
+? Il vieillit. La chaleur, le soleil, l'humidité et les coups le font craquer. Un isolant fatigué fuit, et le différentiel saute.
+! Un ruban adhésif ne répare pas un isolant blessé dans un mur : on remplace le fil.
+> Isolement, Résistance d'isolement, Défaut d'isolement
+`
+);
+
+// ─── src/65-dictionnaire/72c_mots_mesure_reseau.js ───
+/** Dictionnaire : les appareils de mesure, puis le réseau et l'arrivée du courant. */
+dico(
+  'mes',
+  `
+@Multimètre
+= L'appareil à tout faire : tension, courant, résistance, continuité, parfois température et condensateurs.
+? On choisit la grandeur, puis le calibre, puis les bornes : COM pour le noir, VΩ pour le rouge. La borne 10 A ne sert qu'aux courants.
+* Sur le secteur : position V~, calibre 600 V ou automatique
+* Appareil et cordons : catégorie CAT III 600 V au moins dans un tableau
+! Le cordon resté sur la borne 10 A, puis posé entre phase et neutre : c'est un court-circuit dans ta main.
+! Il ne remplace jamais le VAT pour dire qu'un circuit est hors tension : sa pile, son fusible ou son réglage peuvent mentir.
+~ VAT : un appareil fait pour une seule chose, prouver l'absence de tension.
+> VAT, Continuité, Calibre de mesure, Catégorie de mesure
+: ap:multi an:mesurer to:t-mm
+@Voltmètre
+= Ce qui mesure une tension. Il se branche en parallèle, une pointe sur chaque point.
++ Sa résistance interne est énorme, il ne prend presque aucun courant. C'est pour cela qu'il voit aussi les tensions fantômes.
+> Tension, Multimètre, Tension fantôme
+: an:mesurer
+@Ampèremètre
+= Ce qui mesure un courant. Il se branche en série : tout le courant le traverse.
+? Il faut donc ouvrir le circuit, hors tension, et l'insérer dedans. La pince évite tout cela.
+! Branché en parallèle, il fait un court-circuit franc.
+> Pince ampèremétrique, Intensité
+: an:ampere
+@Ohmmètre
+= Ce qui mesure une résistance. Il envoie lui-même un petit courant : le circuit doit être hors tension.
++ Il contrôle une résistance de chauffe-eau, une bobine, un fil. Sur un isolant, il faut un mégohmmètre.
+> Résistance, Continuité, Mégohmmètre
+@Pince ampèremétrique|pince ampèremètre,°pince
+= Un ampèremètre qui se referme autour du fil, sans rien couper ni débrancher.
+? Le courant crée un champ magnétique autour du fil. La mâchoire le capte et l'appareil en déduit les ampères.
+* Autour d'une seule phase : le courant du circuit
+* Autour de phase et neutre ensemble : 0, ou la fuite à la terre
+! Pincer un câble entier donne presque zéro : les courants aller et retour s'annulent. Ce n'est pas une panne.
+~ Pince de fuite : même geste, mais capable de lire des milliampères.
+> Pince de fuite, Intensité
+: ap:pince an:ampere tp:mes2
+@Pince de fuite|pince à courant de fuite
+= Une pince très sensible, qui mesure les milliampères partis à la terre.
+? On entoure phase et neutre ensemble. Si tout revient, elle lit zéro. Ce qu'elle affiche a pris un autre chemin.
++ Le meilleur outil contre un différentiel qui saute « sans raison » : on mesure circuit par circuit, sans rien couper.
+* Un ordinateur ou une box : souvent 0,5 à 1,5 mA chacun, c'est normal
+* Total conseillé sous un 30 mA : moins de 10 mA
+! Une pince ordinaire n'est pas assez fine : elle affichera 0,00 A.
+> Fuites cumulées, Différentiel, Courant de fuite
+: ap:fuite fi:f_cumul
+@VAT|vérificateur d'absence de tension
+= Le vérificateur d'absence de tension : le seul appareil admis pour prouver qu'un circuit est mort.
+? Trois temps : on le teste sur une source connue, on vérifie entre tous les conducteurs et la terre, on le reteste.
+* En monophasé : phase-neutre, phase-terre, neutre-terre
+* En triphasé : phases entre elles, puis chaque phase au neutre et à la terre
+! Un VAT muet ne prouve rien si on ne l'a pas vu répondre juste avant et juste après.
+! Tester phase-neutre seulement : avec un neutre coupé, il reste muet alors que la phase est là.
+~ Tournevis testeur : interdit pour cet usage, il se trompe dans les deux sens.
+> Consignation, Tournevis testeur, Tension fantôme
+: ap:vat an:vat fi:f_bleucoupe
+@Tournevis testeur|testeur de tension sans contact,°stylo détecteur
+= Le petit tournevis à voyant, ou le stylo qui bipe près d'un fil.
+? Il réagit au champ électrique, ou à un courant infime qui passe par ton corps. Il peut s'allumer sur un fil mort, ou rester éteint sur un fil vivant.
+! Il ne prouve jamais l'absence de tension. Beaucoup d'accidents commencent là.
+~ VAT : lui seul suit une norme de sécurité et se vérifie avant et après.
+> VAT
+@Mégohmmètre|contrôleur d'isolement
+= L'appareil qui mesure l'isolement. Il envoie 500 V continus et lit la résistance de l'isolant, en mégohms.
+? Un multimètre travaille avec quelques volts : il ne voit pas un isolant qui claque seulement sous haute tension.
+* Circuit 230/400 V : essai sous 500 V continus, au moins 0,5 MΩ
+* Installation neuve et sèche : souvent plus de 100 MΩ
+! Hors tension, tout ce qui est électronique débranché, parafoudre isolé : 500 V les détruisent ou faussent la mesure.
+> Résistance d'isolement, Isolement, Défaut d'isolement
+: ap:isol an:isolement
+@Telluromètre|mesureur de terre
+= L'appareil qui mesure la résistance de la prise de terre, avec deux piquets plantés dans le jardin.
+? On ouvre d'abord la barrette de terre, pour ne mesurer que la prise de terre et pas tout ce qui y est relié.
+* Logement : 100 Ω au plus avec un disjoncteur de branchement de 500 mA
+! Barrette ouverte, l'installation n'est plus reliée à la terre : on coupe le général avant, et on referme aussitôt après.
+> Prise de terre, Barrette de terre, Impédance de boucle
+: ap:terre an:terre tp:mes5
+@Impédance de boucle|boucle de défaut,mesure de boucle
+= Tout ce que le courant de défaut rencontre : la phase, le défaut, le fil de terre, la terre, puis le retour jusqu'au transformateur.
+? L'appareil se branche sur une prise et la mesure en une seconde, sous tension, sans piquet.
++ En TT, elle donne une valeur un peu plus haute que la seule prise de terre : si elle est bonne, la terre l'est aussi.
+> Prise de terre, Régime TT, Telluromètre
+: ap:boucle an:defauttt
+@Continuité|test de continuité,essai de continuité
+= La preuve qu'un fil n'est pas coupé et que ses connexions tiennent. L'appareil bipe.
+? Hors tension, une pointe à chaque bout. Presque zéro ohm : le fil est entier.
++ Le premier essai avant la mise sous tension : chaque fil de terre, jusqu'à la dernière prise.
+* Conducteur de protection : 2 Ω au plus entre la barrette et chaque prise, en pratique souvent moins de 1 Ω
+! Le bip se déclenche en dessous de quelques dizaines d'ohms : il ne dit pas si le contact est bon. On lit aussi la valeur.
+~ Isolement : on cherche l'inverse, que deux fils ne se touchent pas.
+> Isolement, Conducteur de protection, OL
+: an:continuite ap:conti
+@Isolement|mesure d'isolement,essai d'isolement
+= L'état de l'isolant entre les fils et la terre. Plus la valeur est haute, mieux c'est.
+? Avant la première mise sous tension, on relie phase et neutre ensemble et on mesure par rapport à la terre, sous 500 V continus.
+* Minimum : 0,5 MΩ
+* Une valeur de 2 MΩ dans une maison neuve doit intriguer : on cherche l'humidité ou un fil pincé
+> Mégohmmètre, Résistance d'isolement, Défaut d'isolement
+: an:isolement ap:isol tp:mes3
+@Résistance d'isolement
+= Les ohms que l'isolant oppose à la fuite. Elle se compte en millions (MΩ).
+? Toutes les fuites s'ajoutent : dix circuits à 10 MΩ mesurés ensemble donnent 1 MΩ. Si la valeur globale est mauvaise, on mesure circuit par circuit.
+* Au moins 0,5 MΩ sous 500 V
+* À 230 V, une fuite de 30 mA correspond à 7,7 kΩ
+> Isolement, Mégohmmètre, Courant de fuite
+: tp:mes3
+@OL|°Over Limit,°1.
+= « Over Limit » : la valeur dépasse ce que l'appareil sait lire.
++ En ohmmètre, elle veut dire circuit ouvert : fil coupé, interrupteur ouvert, résistance grillée. En voltmètre, il faut un calibre plus grand.
+! OL n'est pas zéro. Zéro, c'est le contact ; OL, c'est la coupure.
+> Continuité, Ohmmètre
+@Calibre de mesure
+= La plus grande valeur que l'appareil peut lire dans la position choisie.
+? On commence par le plus grand, puis on descend pour gagner en précision.
+~ Calibre : sur un disjoncteur, c'est le courant qu'il laisse passer sans limite de temps.
+> Multimètre
+: tp:mes1
+@Catégorie de mesure|CAT III,CAT IV,CAT II,catégorie CAT
+= L'endroit où l'appareil peut servir sans danger, face aux surtensions.
+* CAT II : appareils branchés sur une prise
+* CAT III : tableau, circuits fixes du bâtiment
+* CAT IV : arrivée, compteur, disjoncteur de branchement
+! Les cordons ont aussi une catégorie. Un bon multimètre avec de mauvais cordons ne protège plus.
+> Multimètre, Surtension
+@Ordre des phases|sens des phases,indicateur d'ordre des phases,rotation des phases
+= L'ordre dans lequel les trois phases passent par leur sommet. Il décide du sens de rotation des moteurs.
+? Un petit appareil à disque ou à voyants le donne avant de brancher.
++ À contrôler après chaque intervention sur l'arrivée triphasée : une pompe ou un compresseur à l'envers s'abîme vite.
+> Inversion de sens, Triphasé
+: ap:phases fi:f_envers
+@Caméra thermique|thermographie,caméra infrarouge
+= Une caméra qui montre la température des surfaces.
+? Une borne desserrée se voit avant de brûler, tableau en service et chargé.
+! Un métal brillant ment : il reflète la chaleur d'autre chose. On vise l'isolant juste à côté.
+> Serrage, Effet Joule, Maintenance préventive
+: ap:therm tp:mes4
+@Oscilloscope
+= L'appareil qui dessine la forme d'un signal dans le temps.
++ Il montre ce qu'un multimètre cache : une vague déformée, une impulsion, le signal d'une borne de recharge ou d'un bus.
+> Valeur crête, Harmoniques
+@Contrôleur d'installation|contrôleur multifonction
+= Un seul appareil pour tous les essais d'une installation : continuité, isolement, terre, boucle, différentiels.
+? On suit toujours le même ordre : d'abord hors tension (continuité, isolement), puis sous tension (terre, différentiels, tensions).
+> Isolement, Continuité, Impédance de boucle, PV d'essais
+: ap:conti ap:isol ap:diff an:essais
+@Tension fantôme
+= Une tension affichée par le multimètre sur un fil qui n'est relié à rien.
+? Deux fils côte à côte forment un petit condensateur. Le voltmètre prend si peu de courant qu'il voit ce couplage : 30, 60, parfois 110 V.
++ On la démasque avec un appareil basse impédance (LoZ) ou une petite charge : elle s'effondre.
+! On ne décide jamais « c'est un fantôme » sans l'avoir prouvé. On consigne comme si le fil était vivant.
+> VAT, Voltmètre, Induction
+: tp:secu2 fi:f_faux230
+`
+);
+dico(
+  'res',
+  `
+@Alternateur
+= La machine qui transforme un mouvement en électricité alternative.
+? Un aimant tourne devant des bobines. Chaque passage pousse le courant dans un sens, puis dans l'autre. Trois bobines décalées donnent le triphasé.
++ Il est entraîné par la vapeur (nucléaire, gaz), l'eau ou le vent.
+> Induction, Courant alternatif, Triphasé
+: an:centrale
+@Transformateur|°transfo
+= Un appareil sans pièce mobile qui change la valeur d'une tension alternative.
+? Deux bobines sur le même noyau de fer. La première crée un champ qui varie, la seconde le capte. La tension suit le nombre de tours : U2 ÷ U1 = N2 ÷ N1.
+? Si la tension baisse, le courant monte dans la même proportion : la puissance, elle, ne change presque pas.
+* Poste de quartier : 20 000 V vers 400 V
+* Sonnette : 230 V vers 8 ou 12 V
+* Commande d'armoire : 400 V vers 24 V
+! Il ne marche pas en courant continu : sans variation, rien ne passe d'une bobine à l'autre.
+> Induction, Poste HTA/BT, TBTS
+: an:transfo
+@HTA|haute tension A
+= La haute tension « moyenne » : de 1 000 à 50 000 V. En ville et à la campagne, surtout 20 000 V.
+! Une habilitation basse tension ne permet pas d'y toucher. On peut être tué sans contact, par amorçage dans l'air.
+> HTB, Basse tension, Poste HTA/BT
+: an:domaines
+@HTB|haute tension B
+= Au-dessus de 50 000 V : les grandes lignes de transport, 63 000 à 400 000 V.
+? Plus la tension est haute, plus le courant est faible pour la même puissance, et moins on perd en chaleur.
+> HTA, RTE, Transformateur
+: an:chemin an:domaines
+@Basse tension|BT
+= De 50 à 1 000 V en alternatif (120 à 1 500 V en continu). C'est le domaine des bâtiments.
+* Logement : 230 V
+* Triphasé : 400 V
+> TBT, HTA
+: an:domaines
+@TBT|très basse tension
+= Jusqu'à 50 V en alternatif et 120 V en continu.
+? À ces valeurs, dans un endroit sec, le courant dans le corps reste faible.
+* Dans un volume de salle de bains : 12 V alternatif au plus
+! « Basse » ne veut pas dire sans danger : une batterie de 12 V en court-circuit brûle gravement.
+~ TBTS : la même tension, mais avec une vraie séparation de sécurité.
+> TBTS, Basse tension
+: tp:secu1
+@TBTS|très basse tension de sécurité
+= Une très basse tension fournie par un transformateur de sécurité, séparée de tout le reste et sans liaison à la terre.
+? Deux isolations séparent le 12 V du 230 V. Même en panne, le 230 ne peut pas passer du bon côté.
++ Seule solution au plus près de l'eau : spot de douche, projecteur de piscine.
+* Volume 0 de la salle de bains et bassin de piscine : 12 V alternatif au plus
+! Le transformateur se place hors des volumes, jamais dans la douche.
+> TBT, Volumes, Transformateur
+: fi:c_piscine tp:secu1
+@Poste HTA/BT|poste de transformation,transformateur de quartier
+= Le local ou la cabine où 20 000 V deviennent 230/400 V.
+? Le neutre y est relié à la terre. C'est par là que revient le courant de défaut d'une maison.
+> Transformateur, Régime TT, Neutre
+: an:chemin
+@Enedis|gestionnaire de réseau,GRD
+= Le gestionnaire du réseau de distribution sur la plus grande partie du territoire : lignes, compteurs, dépannage, raccordements.
+? Il ne vend pas l'électricité : ça, c'est le fournisseur choisi par le client.
++ Tout ce qui est avant les bornes de sortie du disjoncteur de branchement est à lui.
+! Déplomber le compteur ou le disjoncteur de branchement est interdit à l'électricien.
+~ RTE : il gère les très hautes tensions, pas les branchements.
+> Linky, AGCP, Point de livraison
+: fi:f_enedis
+@RTE
+= Le gestionnaire du réseau de transport, en haute et très haute tension.
++ Il garde l'équilibre, à chaque seconde, entre ce qui est produit et ce qui est consommé. La fréquence de 50 Hz en est le témoin.
+> HTB, Enedis, Fréquence
+@Linky|compteur communicant
+= Le compteur d'électricité communicant. Il compte l'énergie, connaît l'abonnement et coupe si on le dépasse.
+? Il remplace l'ancien réglage du disjoncteur : c'est lui qui limite la puissance. Un appui sur + après avoir débranché quelque chose remet le courant.
+* Son contact pilote le chauffe-eau en heures creuses
+* Sa prise d'information client donne la puissance en direct à un délesteur ou à une borne
+! « Tout est noir, aucun levier n'est tombé » : on lit d'abord son écran.
+> Puissance souscrite, Dépassement de puissance, Heures creuses, TIC
+: fi:f_linky an:abonnement
+@TIC|télé-information client,téléinformation
+= La sortie de données du compteur : deux petites bornes qui disent, en direct, la consommation et le tarif en cours.
++ On y raccorde un délesteur, une borne de recharge ou un gestionnaire d'énergie, avec un simple câble à deux fils.
+~ Contact heures creuses : lui n'envoie pas de données, il s'ouvre et se ferme.
+> Linky, Délesteur, Pilotage de la recharge
+@AGCP|disjoncteur de branchement,appareil général de commande et de protection
+= L'appareil de tête de l'installation : le gros disjoncteur entre le compteur et le tableau.
+? Trois rôles : couper tout d'un geste, protéger la ligne d'arrivée, et couper si une grosse fuite part à la terre.
+* Sensibilité : 500 mA, donc une protection contre l'incendie, pas pour les personnes
+* Réglages courants : 15, 30, 45, 60 A en monophasé
+! Ses bornes d'arrivée restent sous tension même levier baissé.
+! Son 500 mA ne remplace pas les 30 mA du tableau : 100 mA tuent, et il ne les voit pas.
+~ Interrupteur différentiel : 30 mA, dans le tableau, pour les personnes.
+> Linky, Interrupteur différentiel, Point de livraison
+: an:agcp
+@Point de livraison|bornes de sortie de l'AGCP
+= La frontière entre le réseau public et l'installation privée : les bornes de sortie du disjoncteur de branchement.
++ Après elle, la norme NF C 15-100 s'applique, et c'est le travail de l'électricien.
+> AGCP, Enedis, NF C 15-100
+@Puissance souscrite|abonnement électrique,°abonnement
+= La puissance maximale prévue au contrat, en kVA.
+? On additionne ce qui peut vraiment marcher en même temps, pas tout ce qui existe dans la maison.
+* 3 kVA : 15 A
+* 6 kVA : 30 A
+* 9 kVA : 45 A
+* 12 kVA : 60 A en monophasé
+! Changer l'abonnement ne change pas l'installation : il faut vérifier que l'arrivée et les différentiels suivent.
+> Linky, Délesteur, Coefficient de simultanéité
+: an:abonnement tp:ins5
+@Dépassement de puissance|disjonction du compteur
+= Le compteur coupe parce que la maison demande plus que l'abonnement.
+? Aucun levier n'est tombé dans le tableau. L'écran l'écrit en toutes lettres.
++ Trois solutions : décaler un appareil, poser un délesteur, augmenter l'abonnement.
+> Linky, Délesteur, Puissance souscrite
+: fi:f_linky fi:f_plaqueneuve
+@Coefficient de simultanéité|°foisonnement
+= La part des appareils qui marchent vraiment en même temps.
+? Une cuisine peut avoir 12 kW d'appareils sans jamais en utiliser plus de 6. On multiplie le total par ce coefficient pour choisir l'abonnement ou le câble d'arrivée.
+! Il ne s'applique pas à un circuit isolé : le fil d'un four doit porter tout le four.
+> Puissance souscrite
+@Heures creuses|heures pleines
+= Huit heures par jour où le kilowattheure coûte moins cher, si le contrat le prévoit.
+? Le compteur ferme un petit contact au début de la plage. Il colle le contacteur du chauffe-eau.
+> Contacteur jour-nuit, Linky, Chauffe-eau
+: an:journuit
+@Schéma de liaison à la terre|régime de neutre,régimes de neutre,SLT
+= La façon dont le neutre du transformateur et les masses des appareils sont reliés à la terre.
+? La première lettre parle du neutre : T relié à la terre, I isolé. La seconde parle des masses : T à la terre, N au neutre.
+* TT : les logements
+* TN : beaucoup d'usines et de bureaux
+* IT : hôpitaux, industries qui ne peuvent pas s'arrêter
+> Régime TT, Régime TN, Régime IT
+: an:regimes
+@Régime TT|schéma TT,°TT
+= Neutre du transformateur à la terre, masses de la maison à une autre terre. C'est le régime des logements.
+? En cas de défaut, le courant traverse deux prises de terre : il reste trop faible pour un disjoncteur. Le différentiel est donc obligatoire.
+* Avec 80 Ω au total : 230 ÷ 80 = 2,9 A seulement
+> Différentiel, Prise de terre, Schéma de liaison à la terre
+: an:regimes an:defauttt
+@Régime TN|schéma TN,TN-C,TN-S
+= Les masses sont reliées au neutre par un fil. Un défaut d'isolement devient un court-circuit, et le disjoncteur coupe.
+? En TN-C, neutre et protection ne font qu'un (le PEN). En TN-S, ils sont séparés.
+* TN-C interdit sous 10 mm² en cuivre
+! Un PEN coupé met toutes les carcasses à 230 V. On ne le coupe jamais, et on n'y met aucun différentiel.
+> PEN, Schéma de liaison à la terre
+: an:regimes
+@Régime IT|schéma IT
+= Neutre isolé de la terre. Le premier défaut est signalé, mais rien ne coupe.
+? Le courant n'a pas de chemin de retour. Un contrôleur permanent sonne. On répare avant qu'un second défaut n'arrive, qui serait un court-circuit.
++ Salle d'opération, processus industriel qu'on ne peut pas arrêter.
+> CPI, Schéma de liaison à la terre
+: an:regimes
+@PEN
+= Le fil unique qui sert à la fois de neutre et de protection, en régime TN-C.
+* Repérage : vert-jaune, avec du bleu aux extrémités
+* Au moins 10 mm² en cuivre
+! Ne jamais le couper, ni le faire passer dans un différentiel.
+> Régime TN, Neutre, Conducteur de protection
+@CPI|contrôleur permanent d'isolement
+= L'appareil qui surveille en continu l'isolement d'une installation en régime IT, et qui alerte au premier défaut.
+> Régime IT, Isolement
+@Consuel|attestation de conformité
+= L'organisme qui vise l'attestation de conformité. Sans elle, une installation neuve ou refaite n'est pas mise sous tension.
+? L'électricien remplit l'attestation et s'engage. Le Consuel peut venir contrôler : liaisons à la terre, différentiels, circuits, volumes.
++ Neuf, rénovation totale avec coupure par le distributeur, production solaire.
+* Attestation jaune : logement
+! C'est l'installateur qui est responsable de la conformité, pas le Consuel.
+> NF C 15-100, Mise en service, Enedis
+: fi:c_final
+`
+);
+
+// ─── src/65-dictionnaire/72d_mots_securite_protections.js ───
+/** Dictionnaire : la sécurité des personnes, puis les protections et le tableau. */
+dico(
+  'secu',
+  `
+@Électrisation
+= Le passage du courant dans le corps. On peut s'en sortir avec un picotement, une brûlure, ou un cœur abîmé.
+? Le corps vaut 1 000 à 2 000 Ω, moins s'il est mouillé. Sous 230 V, cela fait plus de 100 mA.
+* 0,5 mA : on le sent
+* 10 mA : la main se crispe, on ne peut plus lâcher
+* 30 mA : la respiration se bloque
+* 75 mA : le cœur peut se dérégler
+! Même sans douleur après coup, on consulte : un trouble du cœur peut apparaître plus tard.
+~ Électrocution : l'électrisation qui tue.
+> Électrocution, Fibrillation, Contact direct, Différentiel
+: an:seuils an:secours tp:secu4
+@Électrocution
+= Une électrisation mortelle.
++ Dire « je me suis électrocuté » et pouvoir le raconter est donc une erreur de mot : on a été électrisé.
+> Électrisation, Fibrillation
+: an:seuils
+@Fibrillation|fibrillation ventriculaire
+= Le cœur tremble au lieu de battre. Le sang ne circule plus.
+? Un courant de 75 mA pendant une seconde peut la déclencher. Seul un défibrillateur remet le cœur en ordre.
++ En attendant : alerter le 15 ou le 112, masser, faire chercher le défibrillateur.
+> DAE, Électrisation
+: an:secours tp:secu4
+@Contact direct
+= Toucher une pièce normalement sous tension : fil dénudé, borne, douille.
+? La protection, c'est d'empêcher d'y accéder : isolant, capot, prise à éclips. Le 30 mA vient en secours.
+! Entre phase et neutre, le différentiel ne voit rien : le courant revient normalement, à travers toi.
+~ Contact indirect : toucher une carcasse devenue vivante par accident.
+> Contact indirect, IP, Différentiel
+: an:contacts
+@Contact indirect
+= Toucher une masse métallique mise sous tension par un défaut.
+? La carcasse du lave-linge touche la phase. Avec la terre, le courant y file et le différentiel coupe avant qu'on la touche. Sans terre, elle attend quelqu'un.
++ Protection : fil de terre + différentiel, ou appareil de classe II.
+> Contact direct, Masse, Défaut d'isolement, Classe II
+: an:contacts an:terre fi:f_picote
+@°Masse|masse métallique,masses métalliques,à la masse,les masses,des masses,mise à la masse
+= La partie métallique d'un appareil qu'on peut toucher, normalement hors tension : carcasse, porte, châssis.
+? Elle doit être reliée à la terre, sauf en classe II.
+~ Neutre : lui, c'est un conducteur actif. La masse ne doit jamais porter de courant.
+~ Élément conducteur : tuyau, charpente, baignoire. Ils ne font pas partie de l'électricité mais peuvent amener une tension.
+> Contact indirect, Conducteur de protection, Classe I
+@Défaut d'isolement|défaut à la terre,défaut à la masse
+= Une phase qui touche une masse, ou un isolant qui fuit : le courant part vers la terre au lieu de revenir par le neutre.
+? Humidité, isolant pincé, résistance de chauffe-eau percée, câble mordu.
++ C'est le différentiel qui coupe. Le disjoncteur, lui, ne remarque rien.
+~ Court-circuit : entre deux conducteurs actifs, courant énorme.
+> Différentiel, Résistance d'isolement, Courant de fuite
+: an:fuite fi:f_lavelinge fi:f_pluie
+@Courant de fuite|fuite à la terre,fuite de courant,fuites à la terre
+= Le petit courant qui part vers la terre au lieu de revenir par le neutre.
+? Une partie est normale : les filtres des appareils électroniques en envoient toujours un peu.
+* Un 30 mA coupe entre 15 et 30 mA
+> Fuites cumulées, Pince de fuite, Défaut d'isolement
+: an:fuite
+@Habilitation|habilitation électrique,habilitations électriques
+= Le titre par lequel l'employeur reconnaît qu'une personne sait travailler sans danger près de l'électricité, après une formation.
+? Le premier caractère donne le domaine (B : basse tension, H : haute tension), le second le rôle (0, 1, 2, C, R, S), puis les lettres en plus (V : voisinage, T : sous tension, N : nettoyage, X : spécial).
+* Recyclage conseillé : tous les 3 ans
+! Changer d'employeur annule le titre : c'est au nouvel employeur de le délivrer.
+! Un diplôme n'habilite pas. Une habilitation ne prouve pas le métier non plus.
+> B1V, BR, BC, B0, NF C 18-510
+: an:habil
+@NF C 18-510
+= La norme de la sécurité : comment travailler sur ou près d'une installation électrique.
+~ NF C 15-100 : elle dit comment construire l'installation.
+> Habilitation, Consignation, Zone de voisinage
+@B0|H0,H0V,B0V
+= Non électricien qui travaille dans un local électrique ou tout près : peintre, maçon.
+! Il ne touche à aucun équipement électrique. Il reste où on lui a dit de rester.
+> Habilitation, Zone de voisinage
+: an:habil
+@B1V|B1,exécutant électricien
+= Exécutant : il fait des travaux électriques hors tension, au voisinage de pièces nues grâce au V, sous les ordres d'un chargé de travaux.
+> B2V, Habilitation, Zone de voisinage
+: an:habil
+@B2V|B2,chargé de travaux
+= Chargé de travaux : il organise le chantier et veille sur les exécutants.
+> B1V, BC
+: an:habil
+@BR|chargé d'intervention
+= Chargé d'intervention générale : dépannage, mesures, réglages, mise en service, raccordements. L'habilitation du dépanneur.
+? Il peut couper et consigner pour lui-même, sur un petit circuit.
+* Limites habituelles : 400 V, circuit protégé à 63 A au plus en alternatif
+~ BS : il remplace à l'identique, hors tension, sans dépanner.
+> BS, BC, Habilitation
+: an:habil
+@BS
+= Chargé d'intervention élémentaire : changer une lampe, un fusible, une prise ou un interrupteur, hors tension.
+* Circuit de 32 A au plus, 400 V au plus
+! Il ne cherche pas les pannes et ne réarme pas un différentiel sans savoir pourquoi il a sauté.
+> BR, Habilitation
+@BC|chargé de consignation
+= Chargé de consignation : il met l'installation en sécurité pour les autres, et délivre l'attestation.
+> Consignation, BR
+: an:consigne
+@BE|BE Essai,BE Mesure,BE Vérification
+= Opérations particulières : essais, mesures, vérifications, manœuvres, selon le mot qui suit les lettres.
+> Habilitation, BR
+@Consignation|consigner,°consigné
+= Rendre une installation sûre avant d'y travailler, et empêcher que quelqu'un la remette sous tension.
+? Dans l'ordre : séparer, condamner avec un cadenas, identifier, vérifier l'absence de tension, et mettre à la terre et en court-circuit quand c'est demandé.
+? L'étiquette dit qui travaille, depuis quand, et où le joindre. La clé reste dans la poche de celui qui travaille.
+! Couper un interrupteur n'est pas consigner. Prévenir les gens de la maison non plus.
+! Si on s'est trompé de disjoncteur, seul le VAT le dira.
+~ Mise hors tension : simple coupure, sans cadenas ni preuve.
+> VAT, Condamnation, MALT-CC, Séparation
+: an:consigne cs:0 to:t-cons
+@Séparation|°séparer
+= Première étape de la consignation : couper tous les conducteurs actifs avec un appareil fait pour isoler, neutre compris.
+? Un disjoncteur Ph+N ouvre les deux. Un interrupteur de lumière ne coupe que la phase : il ne sépare pas.
+> Consignation, Sectionnement
+@Condamnation|condamner,cadenas de consignation
+= Bloquer l'appareil en position ouverte, avec un cadenas et une pancarte.
+? Sur un disjoncteur modulaire, on ajoute un petit accessoire de verrouillage.
+! Un ruban adhésif sur le levier n'est pas une condamnation.
+> Consignation, Séparation
+: an:consigne
+@MALT-CC|mise à la terre et en court-circuit
+= Relier ensemble et à la terre les conducteurs coupés, avec un dispositif prévu pour.
+? Si le courant revient par erreur, il fait un court-circuit et la protection coupe, au lieu de passer par l'électricien.
++ Obligatoire en haute tension. En basse tension : quand un retour de courant ou une tension induite est possible.
+> Consignation, VAT
+@Zone de voisinage|voisinage,distance de voisinage,zone d'environnement
+= L'espace autour d'une pièce nue sous tension où un geste de trop fait toucher.
+* En basse tension : jusqu'à 30 cm
+! On y entre avec une habilitation V, des gants, un écran, et après avoir posé une nappe isolante si on peut.
+> Habilitation, Nappe isolante, NF C 18-510
+@EPI|équipement de protection individuelle,équipements de protection individuelle
+= Ce que tu portes sur toi : gants isolants, écran facial, chaussures de sécurité, casque, lunettes.
+? Les gants isolants portent une classe selon la tension. On les contrôle avant chaque usage : on les gonfle, et on cherche un trou.
+* Gants de classe 00 : 500 V. Classe 0 : 1 000 V
+! Des gants de manutention n'isolent pas.
+~ EPC : la protection qui sert à tout le monde. Elle passe avant.
+> EPC, Arc électrique, Gants isolants
+: an:epi an:prevention
+@Gants isolants
+= Des gants en latex épais, testés pour une tension, avec un double triangle et une classe imprimés dessus.
+? On porte souvent des sur-gants en cuir pour qu'ils ne se percent pas.
+* Classe 00 : jusqu'à 500 V. Classe 0 : jusqu'à 1 000 V
+! Date dépassée, fissure ou trou : poubelle.
+> EPI, VAT
+: an:epi
+@EPC|équipement de protection collective,équipements de protection collective
+= Ce qui protège tout le monde à la fois : balisage, garde-corps, nappe isolante, capot, aspiration des poussières.
+> EPI, Nappe isolante, Balisage
+: an:prevention
+@Nappe isolante
+= Une feuille souple isolante, posée et pincée sur les pièces restées sous tension à côté de la zone de travail.
+> EPC, Zone de voisinage
+@Balisage
+= Rubans, cônes, panneaux qui délimitent la zone dangereuse et empêchent d'entrer.
+> EPC, Consignation
+@Arc électrique|arc flash,°amorçage
+= Le courant qui saute dans l'air entre deux pièces : une flamme de plusieurs milliers de degrés.
+? L'air chaud devient conducteur, et l'arc s'entretient. Il brûle, aveugle, projette du métal fondu.
++ On le provoque avec un outil qui glisse entre deux barres, ou en débranchant sous charge.
+! Écran facial et vêtements couvrants, même pour « juste regarder » dans un tableau ouvert sous tension.
+> EPI, Pouvoir de coupure, Court-circuit
+: an:arcflash
+@Triangle du feu
+= Les trois conditions d'un incendie : un combustible, de l'oxygène, une source de chaleur. On en retire une, le feu s'arrête.
+> Extincteur CO₂
+@Extincteur CO₂|extincteur
+= L'extincteur des feux d'origine électrique : le gaz étouffe la flamme et ne conduit pas.
+! On coupe le courant d'abord, si c'est possible sans danger. Jamais d'eau sur une installation sous tension.
+> Triangle du feu
+@DAE|défibrillateur
+= Le défibrillateur automatisé : il analyse le cœur et dit lui-même s'il faut envoyer un choc. Tout le monde a le droit de s'en servir.
+> Fibrillation, PLS
+: an:secours
+@PLS|position latérale de sécurité
+= Coucher sur le côté une personne inconsciente qui respire, pour qu'elle ne s'étouffe pas.
+! Avec un accident électrique, on coupe le courant avant de toucher la victime.
+> DAE, SST
+: an:secours
+@SST|sauveteur secouriste du travail
+= Un salarié formé aux premiers secours dans l'entreprise.
+> PLS, DAE
+@UL|tension limite de contact
+= La tension de contact qu'on accepte sans danger de mort : 50 V en alternatif.
+? Dans les endroits très humides, on descend à 25 V, et à 12 V dans l'eau.
+* Avec un appareil de tête de 500 mA : 50 ÷ 0,5 = 100 Ω, d'où la limite de la prise de terre
+> Prise de terre, TBTS, Régime TT
+: an:defauttt
+@Plan de prévention
+= Le document écrit entre une entreprise qui vient travailler et celle qui l'accueille : les risques de chacun et les mesures prises.
+> DUERP, Permis de feu
+@Permis de feu
+= L'autorisation écrite avant de souder, meuler ou découper là où un incendie peut partir.
+> Plan de prévention, Triangle du feu
+@DUERP|document unique
+= Le document où l'employeur liste tous les risques de l'entreprise et ce qu'il fait pour les réduire.
+> Plan de prévention, Droit de retrait
+@Droit de retrait
+= Le droit d'arrêter le travail et de s'éloigner face à un danger grave et immédiat, en prévenant l'employeur.
+> DUERP
+@Amiante
+= Un isolant très utilisé avant son interdiction, le 1er janvier 1997 en France. Ses fibres provoquent des cancers.
+? Dalles de sol, colles, plaques ondulées, conduits, joints, cartons derrière les vieux tableaux.
+! Un bâtiment d'avant juillet 1997 : on demande le repérage avant de percer. Sans formation, on ne touche pas.
+> Saignée, EPI
+: fi:c_amiante
+`
+);
+dico(
+  'prot',
+  `
+@Disjoncteur|disjoncteur magnétothermique,disjoncteurs divisionnaires,disjoncteur divisionnaire
+= L'appareil qui protège les fils d'un circuit : il coupe quand le courant est trop fort, et se réarme à la main.
+? Deux détecteurs dedans. Le bilame chauffe et se courbe : c'est la protection lente, contre la surcharge. La bobine tire d'un coup : c'est la protection rapide, contre le court-circuit.
+? Une chambre avec des ailettes étouffe l'arc au moment où les contacts s'ouvrent.
++ Il se choisit d'après le fil, pas d'après l'appareil branché.
+* 1,5 mm² : 16 A au plus
+* 2,5 mm² : 20 A au plus
+* 4 mm² : 25 A. 6 mm² : 32 A
+! Il ne protège pas les personnes : 30 mA à travers le corps, il ne les voit pas.
+~ Différentiel : il compare l'aller et le retour, et protège les personnes.
+> Calibre, Thermique, Magnétique, Courbe de déclenchement, Pouvoir de coupure
+: an:disjoncteur an:troiscauses tp:tab1
+@Différentiel|DDR,°30 mA,°IΔn,dispositif différentiel,différentiels 30 mA,différentiel 30 mA,dispositif différentiel à courant résiduel
+= L'appareil qui coupe quand du courant s'échappe vers la terre. C'est lui qui sauve les gens.
+? Phase et neutre passent dans un anneau de fer. Si l'aller et le retour sont égaux, leurs champs s'annulent. S'il manque quelques milliampères, l'anneau le sent et ouvre les contacts.
+* Pour les personnes : 30 mA
+* Il coupe entre 15 et 30 mA, en moins de 300 ms à 30 mA
+* Au moins deux par logement
+! Il ne voit ni une surcharge, ni un court-circuit, ni quelqu'un qui touche la phase et le neutre à la fois.
+! Le bouton test se presse régulièrement : tous les mois chez beaucoup de fabricants.
+~ Disjoncteur : il protège les fils contre un courant trop fort.
+> Interrupteur différentiel, Type A, Courant de fuite, Neutre croisé, Bouton test
+: an:differentiel an:fuite ap:diff
+@Interrupteur différentiel|ID,°inter diff
+= Le différentiel de tête de rangée : il coupe sur fuite, et s'ouvre à la main. Il ne protège pas contre les surcharges.
+? Il protège les personnes sur tous les circuits de sa rangée.
+* 8 circuits au plus par appareil
+* Calibres : 25, 40 ou 63 A
+* Type A pour la plaque, le lave-linge et la recharge du véhicule ; AC ou A pour le reste
+! Son calibre dit ce que ses contacts supportent. S'il est trop faible pour la rangée, il chauffe sans jamais couper.
+~ Disjoncteur différentiel : les deux fonctions dans un seul appareil, pour un seul circuit.
+> Différentiel, Disjoncteur différentiel, Règle de l'aval, Type A
+: an:calibreid an:deuxdiff
+@Disjoncteur différentiel|DD
+= Un disjoncteur et un différentiel dans le même boîtier : fuite, surcharge et court-circuit.
++ Pratique pour un circuit seul : congélateur, borne de recharge, alimentation d'un abri de jardin. Une panne ailleurs ne le coupe pas.
+> Interrupteur différentiel, Disjoncteur, Sélectivité
+: fi:f_congelo
+@Type A|différentiel de type A,différentiel type A
+= Un différentiel qui voit aussi les fuites hachées par l'électronique (courant continu pulsé).
++ Obligatoire pour la plaque de cuisson, le lave-linge et la recharge du véhicule.
+~ Type AC : il ne voit que les fuites alternatives.
+~ Type F ou HI : comme le A, mais plus résistant aux déclenchements pour rien. Conseillé pour un congélateur ou l'informatique.
+~ Type B : il voit aussi le continu lisse. Certaines bornes et certains onduleurs l'exigent.
+> Différentiel, Type AC, Type B
+: an:typesdiff tp:tab2
+@Type AC|différentiel de type AC,différentiel type AC
+= Le différentiel de base : il réagit aux fuites alternatives.
+! Une fuite avec du continu peut aimanter son anneau et le rendre sourd à toutes les autres.
+> Type A, Différentiel
+: an:typesdiff tp:tab2
+@Type B|différentiel de type B,différentiel type B
+= Le différentiel qui voit toutes les fuites, même le courant continu lisse. Cher, réservé aux cas qui le demandent.
+? Beaucoup de bornes surveillent elles-mêmes le continu (6 mA) : un type A suffit alors.
+> Type A, Borne de recharge
+: an:typesdiff tp:tab2
+@Type F|type HI,type Hpi,type SI,°haute immunité
+= Un type A renforcé, qui supporte mieux les petites perturbations et les fuites brèves.
++ On le choisit là où une coupure pour rien coûte cher : congélateur, alarme, informatique.
+> Type A, Fuites cumulées
+: fi:f_congelo
+@Bouton test
+= Le bouton T du différentiel. Il crée une vraie petite fuite dans l'appareil, qui doit le faire tomber.
+? S'il ne tombe pas alors qu'il y a du courant, l'appareil est mort : on le remplace.
+! Il prouve que le mécanisme marche. Il ne prouve pas que la terre est bonne.
+> Différentiel
+: fi:f_idhs
+@°Magnétique|partie magnétique,bobine magnétique,déclencheur magnétique,protection magnétique,déclenchement magnétique
+= La partie rapide du disjoncteur : une bobine qui tire le mécanisme en quelques millièmes de seconde lors d'un court-circuit.
+* Courbe B : entre 3 et 5 fois le calibre
+* Courbe C : entre 5 et 10 fois
+* Courbe D : entre 10 et 20 fois
+> Thermique, Courbe de déclenchement, Court-circuit
+: an:disjoncteur an:courbes
+@°Thermique|partie thermique,le thermique,déclencheur thermique,protection thermique,déclenchement thermique,bilame
+= La partie lente du disjoncteur : une lame de deux métaux qui se courbe en chauffant, et finit par décrocher.
+? Plus la surcharge est forte, plus elle agit vite. Juste après, il faut attendre qu'elle refroidisse pour réarmer.
+! Un disjoncteur serré entre deux autres très chargés chauffe et peut couper un peu trop tôt.
+> Magnétique, Surcharge, Relais thermique
+: an:disjoncteur
+@Courbe de déclenchement|courbe C,courbe B,courbe D,courbes B
+= Ce qui dit à partir de quel courant le disjoncteur coupe tout de suite.
+? On la choisit selon l'appel de courant de ce qu'on branche.
+* B : longues lignes, prises sans moteur
+* C : usage courant dans le logement
+* D : moteurs, transformateurs
+! Sur une ligne très longue, le court-circuit peut être trop faible pour le magnétique d'une courbe C. On passe en B, ou on grossit le fil.
+> Magnétique, Appel de courant, Calibre
+: an:courbes tp:pla5
+@Calibre|courant assigné,courant nominal
+= Le courant que l'appareil laisse passer sans limite de temps. Il est écrit dessus : 16 A, 20 A, 32 A.
+? Règle d'or : courant de l'appareil ≤ calibre ≤ courant admissible du fil.
+! Changer un 16 pour un 20 sans changer le fil de 1,5 mm² : c'est l'isolant qui sert de fusible.
+> Disjoncteur, Section, Surcharge
+: an:courbes tp:ins3
+@Pouvoir de coupure
+= Le plus gros court-circuit qu'un disjoncteur sait couper sans exploser. Il est écrit dans un rectangle : 3000, 4500, 6000.
+? Il doit être au moins égal au court-circuit possible à cet endroit. Plus on est près du transformateur, plus il est fort.
+* Logement : 3 000 A au minimum pour les disjoncteurs du tableau
+* Industrie, près du transformateur : 25 kA et plus
+> Court-circuit, Arc électrique
+: an:troiscauses
+@Fusible|cartouche fusible,cartouches fusibles
+= Un fil calibré qui fond avant les autres, dans une petite cartouche.
+? Simple, très rapide, et capable de couper d'énormes courants. Mais il ne sert qu'une fois.
+* gG : usage général, surcharge et court-circuit
+* aM : accompagnement moteur, court-circuit seulement
+! Jamais de papier d'aluminium ni de fil de cuivre à la place. Jamais un calibre plus gros « pour que ça tienne ».
+> Fusible aM, Fusible gG, Disjoncteur
+: an:fusible tp:ren1
+@Fusible aM
+= Le fusible des moteurs : il laisse passer le démarrage et ne fond que sur un court-circuit.
+! Seul, il ne protège pas d'une surcharge. Il va toujours avec un relais thermique.
+> Relais thermique, Fusible gG
+: an:fusible
+@Fusible gG
+= Le fusible pour tout le reste : il fond sur une surcharge comme sur un court-circuit.
+> Fusible, Fusible aM
+: an:fusible
+@Sélectivité
+= Faire en sorte que seule la protection la plus proche du défaut coupe.
+? Un court-circuit dans la chambre ne doit éteindre que la chambre. On joue sur les calibres, les courbes et le temps de réaction.
++ Entre différentiels : celui de tête doit être plus lent (type S) et trois fois moins sensible au moins.
+! Un disjoncteur de branchement qui tombe pour une panne de lampe : la sélectivité n'est pas assurée.
+> AGCP, Disjoncteur, Différentiel
+: an:selectivite
+@Parafoudre
+= L'appareil qui envoie vers la terre les surtensions venues de la foudre, avant qu'elles n'atteignent les appareils.
+? En temps normal, il isole. À partir d'une certaine tension, il devient conducteur pendant quelques microsecondes, puis se referme.
+* Liaisons au plus court : 50 cm en tout entre phase, parafoudre et terre
+* Obligatoire avec un paratonnerre, ou avec une ligne aérienne en zone très orageuse
+! Son voyant rouge veut dire qu'il a servi et qu'il est mort : on change la cartouche.
+! On le déconnecte avant de mesurer l'isolement.
+~ Paratonnerre : il protège le bâtiment, dehors, contre la foudre directe.
+> Surtension, Prise de terre
+: an:parafoudre fi:f_orage tp:tab4
+@Surtension
+= Une tension très au-dessus de la normale, pendant un temps très court (foudre) ou plus long (neutre coupé).
+* Foudre : plusieurs milliers de volts, quelques microsecondes
+* Neutre coupé en triphasé : jusqu'à presque 400 V sur du 230, tant que ça dure
+> Parafoudre, Rupture de neutre
+: fi:f_orage fi:f_neutretri
+@Prise de terre|mise à la terre
+= La liaison entre l'installation et le sol. Elle donne au courant de défaut un chemin plus facile que le corps.
+? La meilleure est une boucle de cuivre nu enterrée sous les fondations. Sinon, on enfonce des piquets.
+* 100 Ω au plus avec un disjoncteur de branchement de 500 mA (50 V ÷ 0,5 A)
+* Cuivre nu enterré : 25 mm²
+! Le tuyau d'eau n'est pas une prise de terre.
+! Sa valeur change : un sol sec ou gelé la fait monter.
+> Barrette de terre, Piquet de terre, Conducteur de protection, Liaison équipotentielle
+: an:terre fi:f_terre ap:terre fi:c_piquet tp:ren2 tp:mes5
+@Piquet de terre|piquet
+= Une tige de métal enfoncée à la verticale pour faire la prise de terre quand la boucle n'est pas possible.
+? Plus il va profond, plus le sol est humide et meilleur il est. Certains s'emboîtent bout à bout.
++ Si un seul ne suffit pas, on en ajoute un autre, écarté d'au moins sa longueur, relié par du cuivre nu.
+> Prise de terre, Telluromètre
+: fi:c_piquet
+@Barrette de terre|barrette de coupure,barrette de mesure
+= La petite barre démontable entre le fil venu du sol et l'installation. Elle s'ouvre pour mesurer.
+! Général coupé avant de l'ouvrir. On la referme et on resserre aussitôt après la mesure.
+> Prise de terre, Telluromètre
+@Conducteur de protection|fil de terre,PE,conducteur de terre,fils de terre
+= Le fil vert-jaune : il relie les carcasses métalliques à la terre. En temps normal, rien n'y passe.
+? Le jour du défaut, il offre au courant un chemin de moins d'un ohm, et le différentiel coupe.
+* Même section que la phase jusqu'à 16 mm²
+* Couleur : vert-jaune, et rien d'autre
+! Il va à chaque point, même pour une lampe en plastique : la suivante sera peut-être en métal.
+! On ne le coupe jamais avec un interrupteur, un fusible ou un disjoncteur.
+~ Neutre : le bleu porte le courant en permanence. Le vert-jaune ne sert qu'en cas de défaut.
+> Prise de terre, Masse, Code des couleurs, Bornier de terre
+: an:terre an:couleurs
+@Liaison équipotentielle|équipotentielle,LEP,liaison équipotentielle principale
+= Relier entre eux tous les métaux d'un bâtiment, pour qu'il ne puisse pas y avoir de tension entre deux.
+? Tuyaux d'eau, de gaz, de chauffage, charpente : tous à la même borne que la terre.
++ La principale se fait à l'entrée du bâtiment. La supplémentaire se fait dans la salle de bains.
+> Liaison équipotentielle supplémentaire, Prise de terre
+: an:equipot
+@Liaison équipotentielle supplémentaire|LES,liaison équipotentielle locale
+= Dans la salle de bains, le fil qui relie à la terre tout le métal qu'on peut toucher : tuyaux, radiateur, huisserie, baignoire métallique.
+? Mouillé, le corps ne résiste presque plus : quelques volts entre deux robinets suffisent.
+* 2,5 mm² si le fil est protégé par un conduit, 4 mm² sinon
+> Liaison équipotentielle, Volumes
+: an:equipot fi:c_les tp:ins4
+@Classe II|double isolation,°classe 2
+= Un appareil à double isolation, sans fil de terre. Symbole : un carré dans un carré.
+? Même si le premier isolant lâche, le second empêche d'atteindre le métal.
+! On ne relie jamais sa carcasse à la terre : on annulerait son principe.
+> Classe I, Classe III, Masse
+: an:classes
+@Classe I|°classe 1
+= Un appareil dont la carcasse est métallique et reliée à la terre : lave-linge, four, chauffe-eau.
+! Sans terre, il est dangereux dès le premier défaut.
+> Classe II, Conducteur de protection
+: an:classes
+@Classe III|°classe 3
+= Un appareil alimenté en très basse tension de sécurité. Symbole : III dans un losange.
+> TBTS, Classe II
+: an:classes
+@IP|indice de protection,IPX4,IP44,IP55,IP65,IP2X,IP20
+= Deux chiffres qui disent ce qui peut entrer dans un appareil : le premier pour les solides, le second pour l'eau.
+? Un X veut dire « non précisé ».
+* 2X : un doigt ne passe pas
+* X4 : résiste aux projections d'eau
+* X5 : résiste au jet
+* X7 : supporte d'être plongé
+! Un appareil IP55 percé par le haut, sans presse-étoupe, n'a plus d'indice du tout.
+~ IK : la résistance aux chocs, pas à l'eau.
+> IK, Volumes, Presse-étoupe
+: an:ip
+@IK
+= La résistance aux chocs, de 00 à 10.
+* IK07 : 2 joules, usage courant
+* IK10 : 20 joules, contre le vandalisme
+> IP
+: an:ip
+@Contacteur jour-nuit|contacteur jour/nuit,contacteur heures creuses,contacteur HC
+= Le relais du tableau qui allume le chauffe-eau quand le compteur annonce les heures creuses.
+? Le compteur ferme un petit contact qui alimente une bobine. La bobine colle deux gros contacts qui portent le courant du ballon.
+* 0 : arrêt. Auto : suit le compteur. 1 : marche forcée jusqu'aux prochaines heures creuses
+* Commande protégée à 2 A, ballon protégé à 20 A
+! Un ronflement ou un contacteur brûlant annonce des contacts usés.
+> Heures creuses, Chauffe-eau, Contacteur
+: an:journuit fi:f_contacteur
+@Délesteur|délestage,°délester
+= L'appareil qui coupe des circuits non prioritaires quand la maison approche de sa limite, puis les rend.
+? Il mesure le courant de l'arrivée, avec une pince ou par la prise du compteur. À l'approche du maximum, il éteint le chauffage ou le chauffe-eau quelques minutes. Personne ne s'en aperçoit : la chaleur reste dans les murs.
+? Chaque voie a un rang. La moins importante part la première et revient la dernière.
++ Il évite de payer un abonnement plus gros pour une heure de pointe par jour.
+! On ne déleste ni le froid, ni la VMC, ni les alarmes.
+~ Contacteur jour-nuit : il suit l'horaire, pas la puissance.
+~ Disjoncteur : lui coupe quand c'est déjà trop tard.
+> Puissance souscrite, Linky, Fil pilote, TIC
+: an:delestage fi:f_ve_19h fi:f_plaqueneuve
+@Peigne|peigne horizontal,peigne vertical,peigne d'alimentation
+= La barre isolée qui alimente d'un coup tous les disjoncteurs d'une rangée.
+? Une dent pour la phase, une pour le neutre. Le vertical relie les interrupteurs différentiels entre eux.
+! On pose des capuchons sur les dents coupées ou inutilisées : elles sont sous tension.
+! Il faut le peigne de la marque et de la gamme : une dent mal placée serre mal, et chauffe.
+> Bornier, Serrage, Tableau électrique
+: an:peigne
+@Tableau électrique|tableau de répartition,tableau électrique divisionnaire,°tableau
+= Le coffret où l'arrivée se divise en circuits, chacun avec sa protection.
+? Le chemin : disjoncteur de branchement, interrupteurs différentiels, disjoncteurs, circuits. Du plus général au plus petit.
+* Leviers entre 1 m et 1,80 m du sol ; 1,30 m au plus dans un logement adapté
+* Au moins 20 % de place libre
+! Chaque circuit porte un repère lisible par le client, pas seulement un numéro.
+> ETEL, Interrupteur différentiel, Peigne, Repérage, Réserve
+: an:tableau an:etel to:t-tab
+@°Module|modules modulaires,appareil modulaire
+= L'unité de largeur au tableau : environ 18 mm.
+* Disjoncteur Ph+N : 1 module
+* Interrupteur différentiel 2 pôles : 2 modules
+* Télérupteur : 1 module
++ Un coffret de 3 rangées de 13 a 39 places. On en garde un cinquième pour plus tard.
+> Rail DIN, Réserve
+@Rail DIN|rail oméga
+= Le rail métallique de 35 mm où se clipsent tous les appareils modulaires.
+> Module, Tableau électrique
+@°Réserve|réserve de 20 %,20 % de réserve
+= Les places libres gardées dans le tableau : au moins 20 %.
+? Un jour, il y aura une borne, une climatisation, un volet de plus.
+> Tableau électrique, Module
+@Bornier de terre
+= La barrette du tableau où arrivent tous les vert-jaune.
+! Un fil par trou, bien serré. On n'enlève jamais le fil principal d'une installation en service.
+> Conducteur de protection, Bornier
+@Neutre croisé|neutres croisés,neutre baladeur
+= Le neutre d'un circuit branché sous un autre différentiel que sa phase.
+? L'aller passe par le premier différentiel, le retour par le second. Chacun croit à une fuite, et tout tombe dès qu'on allume.
++ On le retrouve en débranchant les neutres un par un, circuit coupé.
+> Différentiel, Neutre, Va-et-vient
+: an:neutre fi:f_neutres tp:tab3
+@Règle de l'amont
+= Une des deux façons de choisir le calibre d'un interrupteur différentiel : au moins égal au réglage du disjoncteur de branchement.
++ La plus simple : avec un branchement réglé à 60 A, on met du 63 A partout, sans autre calcul.
+~ Règle de l'aval : on additionne ce qu'il y a dessous.
+> Règle de l'aval, Interrupteur différentiel, AGCP
+: an:calibreid
+@Règle de l'aval
+= L'autre façon : additionner les disjoncteurs placés dessous, en comptant à moitié ceux qui ne marchent pas en continu.
+? Chauffage, chauffe-eau et recharge de véhicule comptent en entier. Le reste compte pour moitié.
+* Chauffe-eau 20 A + trois circuits de 16 A : 20 + 24 = 44 A, donc un 63 A
+> Règle de l'amont, Interrupteur différentiel
+: an:calibreid
+@Sectionnement|sectionneur,pouvoir de sectionnement
+= La fonction qui isole vraiment une installation : les contacts sont assez écartés pour travailler derrière en sécurité.
+! Un sectionneur ne s'ouvre jamais sous charge : pas de chambre d'extinction, donc un arc dans la main.
+~ Interrupteur : il coupe un courant normal, sans forcément garantir l'isolement.
+> Séparation, Interrupteur-sectionneur, Consignation
+@Interrupteur-sectionneur
+= Un interrupteur qui sait couper en charge et garantit ensuite l'isolement. Souvent en tête d'armoire ou près d'un moteur.
+> Sectionnement
+@Coupure d'urgence|°coup de poing
+= La commande qui met une installation hors tension d'un seul geste, rapide et facile à trouver.
++ Dans un logement, c'est le disjoncteur de branchement qui joue ce rôle, s'il est accessible dans le logement ; sinon on ajoute un interrupteur.
+> AGCP, Arrêt d'urgence
+`
+);
+
+// ─── src/65-dictionnaire/72e_mots_cables_eclairage.js ───
+/** Dictionnaire : les fils, les câbles, les conduits, puis l'éclairage et ses commandes. */
+dico(
+  'cab',
+  `
+@Phase|°L,conducteur de phase
+= Le fil qui amène la tension : 230 V par rapport au neutre et à la terre.
+? C'est celui qui est dangereux au toucher. C'est donc lui que l'interrupteur doit couper, et lui que le disjoncteur protège.
+* Couleurs : rouge, noir, marron, orange, violet… tout sauf bleu, vert, jaune et vert-jaune
+! Dans une vieille maison, la couleur ne prouve rien : on mesure.
+> Neutre, Retour de lampe, Code des couleurs
+: an:couleurs an:simple
+@Neutre|conducteur de neutre,fil neutre
+= Le fil de retour du courant : bleu clair. Il est relié à la terre au transformateur du quartier.
+? Il porte autant de courant que la phase. Il est proche de 0 V tant qu'il n'est pas coupé en amont.
+* Couleur : bleu clair, réservée à lui seul
+* Même section que la phase dans le logement
+! Un neutre coupé en amont remonte à 230 V à travers les appareils branchés. « C'est le bleu, c'est bon » a tué des gens.
+! En triphasé, le neutre qui lâche envoie jusqu'à 400 V dans les appareils.
+> Phase, Rupture de neutre, Neutre croisé
+: an:neutrecoupe an:couleurs fi:f_bleucoupe
+@Rupture de neutre|neutre coupé,coupure de neutre
+= Le neutre ne relie plus l'appareil au réseau.
+? Sur un circuit simple, rien ne marche, mais la phase est là, et elle passe jusque sur le bleu à travers les appareils.
+? À l'arrivée d'une installation triphasée, les appareils se retrouvent en série entre deux phases : certains reçoivent bien plus de 230 V.
+* Mesures : phase-neutre 0 V, phase-terre 230 V, neutre-terre jusqu'à 230 V
+> Neutre, Tension fantôme, Triphasé
+: an:neutrecoupe fi:f_neutretri fi:f_faux230 tp:dep5
+@Code des couleurs|couleurs des fils,couleur des conducteurs
+= La règle qui donne un rôle à chaque couleur de fil.
+* Vert-jaune : protection, toujours
+* Bleu clair : neutre, toujours
+* Autres couleurs : phase, retours, navettes
+! Un bleu utilisé comme phase est interdit, même « juste ici, exceptionnellement ».
+> Phase, Neutre, Conducteur de protection
+: an:couleurs
+@Section|section des conducteurs,section du conducteur,°mm²
+= La surface de cuivre d'un fil, en mm². Plus elle est grande, plus il peut porter de courant.
+? Deux raisons d'augmenter : l'échauffement (le courant) et la chute de tension (la longueur). On prend la plus exigeante.
+* 1,5 mm² : 16 A. Éclairage, volets, prises (8 au plus)
+* 2,5 mm² : 20 A. Prises (12 au plus), lave-linge, four, chauffe-eau
+* 4 mm² : 25 A
+* 6 mm² : 32 A. Plaque de cuisson
+* 10 mm² : 50 A. Arrivées, bornes
+! La section n'est pas le diamètre : un fil de 2,5 mm² a une âme de 1,78 mm de diamètre.
+> Calibre, Chute de tension, Effet Joule
+: an:section an:sectionfil tp:ins3
+@Chute de tension
+= Les volts perdus dans le câble entre le tableau et l'appareil.
+? Le fil a une résistance, le courant y laisse des volts : ΔU = 2 × ρ × L × I ÷ S en monophasé.
+* Éclairage : 3 % au plus, soit 6,9 V
+* Autres usages : 5 % au plus, soit 11,5 V
+! 30 m de rallonge fine pour un gros appareil : il chauffe mal, son moteur peine, et la rallonge tiédit.
+! Le facteur 2, c'est l'aller et le retour. L'oublier divise le résultat par deux.
+> Section, Résistivité, Loi des mailles
+: an:chute tp:pla3
+@Courant admissible|°Iz
+= Le plus fort courant qu'un câble supporte sans que son isolant ne souffre, selon la façon dont il est posé.
+? Le même câble porte plus de courant à l'air libre que noyé dans un isolant thermique, où il ne peut pas refroidir.
+> Section, Mode de pose, Calibre
+: tp:ren5
+@Mode de pose|modes de pose,méthode de pose
+= Comment le câble est installé : apparent, encastré, en goulotte, enterré, dans l'isolant.
+? Il change le refroidissement, donc le courant admissible. Des câbles serrés ensemble se chauffent entre eux.
+> Courant admissible, Conduit
+: tp:ren5
+@Câble|câbles électriques
+= Plusieurs conducteurs isolés, réunis sous une gaine commune.
+~ Conducteur : un seul fil, avec un seul isolant. Il doit toujours être protégé par un conduit ou une goulotte.
+~ Cordon : un câble souple pour un appareil qu'on déplace.
+> U1000 R2V, H07V-U, Cordon
+@Cordon|cordon souple,câble souple
+= Un câble souple, avec souvent une fiche au bout, pour un appareil mobile.
+! On ne l'encastre pas dans un mur, et on ne câble pas une maison avec.
+> H05VV-F, H07RN-F
+@Âme|âme massive,âme souple,âme câblée,°brin
+= La partie en cuivre (ou en aluminium) du conducteur.
+? Massive : un seul brin, rigide, pour le fixe. Souple : des dizaines de brins fins, pour les tableaux et les cordons.
+! Une âme souple serrée sous une vis sans embout s'écrase, se coupe, et chauffe.
+> Embout de câblage, H07V-U, H07V-K
+@H07V-U|H07VU,fil rigide,H07V-R
+= Le fil rigide du bâtiment : un brin, isolant PVC, 450/750 V.
+? H : norme harmonisée. 07 : 450/750 V. V : isolant en PVC. U : un seul brin rigide. Avec un R, l'âme rigide a plusieurs brins (au-delà de 4 ou 6 mm²).
+! Jamais à nu dans le mur : toujours dans une gaine, une moulure ou une goulotte.
+~ H07V-K : le même, en souple, pour câbler les tableaux.
+> H07V-K, Gaine ICTA, Section
+: an:h07v
+@H07V-K|H07VK,fil souple
+= Le fil souple des tableaux et des armoires : beaucoup de brins fins, 450/750 V.
++ On sertit un embout à chaque bout avant de le visser.
+> Embout de câblage, H07V-U
+: an:h07v
+@U1000 R2V|R2V,U-1000 R2V,R02V
+= Le câble rigide noir du bâtiment, 1 000 V. Il peut rester apparent, aller dehors, ou être enterré sous fourreau.
+? Sa gaine résiste au soleil et à l'humidité.
+* 3G2,5 : trois conducteurs dont un vert-jaune, de 2,5 mm²
+! Enterré, il se met dans une gaine TPC rouge, à la bonne profondeur, avec son grillage.
+> TPC, Presse-étoupe, 3G2,5
+: an:enterre
+@H05VV-F
+= Le cordon souple des appareils domestiques, 300/500 V : lampes, petit électroménager.
+> Cordon, H07RN-F
+@H07RN-F
+= Le câble souple gainé de caoutchouc, pour le chantier, les machines et l'extérieur.
+? Il supporte l'huile, les frottements et le froid. C'est celui des bonnes rallonges de chantier.
+> Cordon, H05VV-F
+@3G2,5|3G1,5;3G6;5G1,5;5G2,5;°3X2,5
+= La façon d'écrire un câble : nombre de conducteurs, G s'il y a un vert-jaune, puis la section.
+? 3G2,5 : phase, neutre, terre en 2,5 mm². 5G6 : trois phases, neutre, terre en 6 mm². Avec un X à la place du G, il n'y a pas de vert-jaune.
+> Câble, Section, Conducteur de protection
+@Conduit|conduits,fourreau,fourreaux
+= Le tube qui protège les fils et permet de les remplacer un jour.
+? Les fils n'y occupent pas plus d'un tiers de la place : on peut tirer, et la chaleur s'évacue.
+* Ø 16 : 3 fils de 1,5 mm²
+* Ø 20 : 3 fils de 2,5 mm² ou 5 de 1,5 mm²
+* Ø 25 : 3 fils de 6 mm²
+! Pas de connexion dans un conduit, jamais. Une boîte, accessible.
+> Gaine ICTA, Tube IRL, TPC, Taux de remplissage
+: an:remplissage tp:ren3
+@Taux de remplissage|règle du tiers
+= La part de la gaine occupée par les fils : un tiers au maximum.
+? On additionne la section des fils avec leur isolant, pas seulement le cuivre.
+> Conduit, Gaine ICTA
+: an:remplissage tp:ren3
+@Gaine ICTA|ICTA,°gaine
+= La gaine souple annelée, grise ou de couleur, qu'on encastre dans les murs, les cloisons et les dalles.
+? I : isolant. C : cintrable. T : transversalement élastique, elle reprend sa forme après un écrasement. A : annelé.
++ Souvent vendue avec un tire-fil, ou déjà avec ses fils (préfilée).
+! Un coude trop serré, et plus rien ne passe. On garde un rayon large.
+~ Tube IRL : rigide et lisse, pour rester visible.
+> Conduit, Tire-fil, Tube IRL
+: fi:c_gaine an:remplissage
+@Tube IRL|IRL,tube IRO,°IRO
+= Le tube rigide gris, lisse, pour la pose apparente : garage, cave, local technique.
+? Il se coupe à la scie et se fixe avec des colliers. On ajoute des coudes et des manchons.
+> Conduit, Gaine ICTA, Goulotte
+@TPC
+= La gaine à double paroi pour les câbles enterrés. Rouge pour l'électricité, vert pour les télécoms, bleu pour l'eau.
+* Profondeur : 0,50 m au moins, 0,85 m sous un passage de voitures
+> Grillage avertisseur, U1000 R2V, Tranchée
+: an:enterre fi:c_tranchee
+@Grillage avertisseur
+= Le filet de plastique coloré posé au-dessus d'un câble enterré, pour prévenir celui qui creusera un jour.
+* Rouge : électricité. Jaune : gaz. Bleu : eau. Vert : télécoms. Marron : assainissement
+* Au moins 20 cm au-dessus du câble
+> TPC, Tranchée
+: an:enterre fi:c_tranchee
+@Tranchée|liaison enterrée
+= Le fossé où passe une alimentation enterrée : lit de sable, gaine, sable, grillage, terre.
+! Avant de creuser, on demande les plans des réseaux. Un grillage qu'on n'attendait pas : on s'arrête.
+> TPC, Grillage avertisseur
+: an:enterre fi:c_tranchee
+@Goulotte|moulure,plinthe technique,goulottes
+= Une canalisation apparente avec un couvercle, pour la rénovation quand on ne peut pas ouvrir les murs.
+? Certaines ont des compartiments : un pour l'électricité, un autre pour internet.
+! La moulure en bois d'autrefois n'est plus admise pour du neuf.
+> Tube IRL, Saignée, Courants faibles
+: fi:c_beton
+@Chemin de câbles
+= Le support métallique ouvert (dalle, échelle, fil soudé) qui porte les câbles dans un bâtiment ou une usine.
+! Il est relié à la terre. Courants forts et courants faibles sont séparés.
+> Câble, Liaison équipotentielle
+@Tire-fil|aiguille,°furet
+= Le long ressort qu'on pousse dans une gaine pour y tirer les fils.
+? On attache les fils en les décalant un peu, on scotche en fuseau, un tire et l'autre guide.
+! Si ça bloque, on ne force pas : on blesserait l'isolant là où personne ne le verra.
+> Gaine ICTA, Conduit
+: fi:c_gaine
+@Saignée|saignées
+= La rainure creusée dans un mur pour y cacher une gaine, puis rebouchée.
+? Verticale ou horizontale, jamais en biais : le prochain qui percera doit pouvoir deviner où passe le fil.
+! Mur porteur en béton armé : interdit d'entailler sans accord. On passe en apparent.
+! Avant 1997, on pense à l'amiante. Avant 1949, au plomb des peintures.
+> Goulotte, Amiante, Boîte d'encastrement
+: fi:c_beton fi:c_amiante
+@Boîte de dérivation|boîte de connexion,boîtes de dérivation
+= La boîte où les fils se rejoignent et se séparent.
+? Elle doit rester accessible, avec un couvercle qui s'enlève à l'outil. Dedans, des bornes, de la place, et des fils repérés.
+! Cachée sous le plâtre ou derrière un meuble scellé, elle est introuvable le jour de la panne.
+> Borne automatique, Domino, Repérage
+: fi:f_domino fi:c_dominos an:connexion
+@Boîte d'encastrement|boîte d'appareillage,pot d'encastrement,°boîte
+= Le logement encastré qui reçoit une prise ou un interrupteur.
+? Elle existe pour les murs pleins et pour les cloisons creuses. On prend la profonde quand il y a un module derrière l'interrupteur.
+* Profondeurs courantes : 40 et 50 mm
+* Entraxe entre deux postes : 71 mm
+> Appareillage, Saignée
+@Appareillage
+= Tout ce qui se pose au mur : prises, interrupteurs, boutons, thermostats.
+> Boîte d'encastrement, Prise de courant
+@Borne automatique|borne à levier,connecteur automatique,bornes automatiques
+= Une petite borne à ressort : on enfonce le fil, ou on lève un levier, et le contact reste serré.
+? Le ressort compense les dilatations : pas de vis qui se desserre.
+* Dénuder à la longueur gravée dessus, en général 10 à 12 mm
+! Les modèles à enfoncer sont pour le fil rigide. Pour du souple, on prend le modèle à levier.
+> Domino, Serrage, Boîte de dérivation
+: an:connexion
+@Domino|barrette de connexion,°sucre
+= La barrette de connexion à vis.
+! On le trouve souvent sans boîte, noirci, derrière une vieille lampe. Une connexion se met toujours dans une boîte ou un appareil.
+> Borne automatique, Serrage
+: fi:c_dominos
+@Épissure
+= Deux fils torsadés ensemble et entourés de ruban adhésif. Interdite : elle chauffe et se défait.
+> Borne automatique, Boîte de dérivation
+@Serrage|couple de serrage,serrer au couple,mauvais serrage
+= La force avec laquelle on visse une borne. Trop peu, elle chauffe. Trop, elle casse le fil.
+? Le fabricant donne la valeur en newtons-mètres (N·m). Un tournevis dynamométrique la respecte.
+* Disjoncteur modulaire : environ 2 N·m, à lire sur l'appareil
+! On tire sur chaque fil après serrage. C'est le contrôle le plus simple et le plus oublié.
+> Effet Joule, Embout de câblage, Caméra thermique
+: an:contactmauvais ap:dyna fi:f_trente2 tp:dep3
+@Embout de câblage|embout,embouts,°cosse
+= Le petit manchon serti au bout d'un fil souple, pour que tous les brins restent sous la vis.
+? Sa couleur donne sa section. On le sertit avec la pince prévue, pas avec une pince coupante.
+> Âme, H07V-K, Sertissage
+@Sertissage|sertir
+= Écraser un manchon ou un connecteur sur un fil, avec une pince calibrée, pour faire un contact définitif.
+> Embout de câblage, RJ45
+@Dénudage|dénuder,°dénudé
+= Retirer l'isolant au bout d'un fil sans toucher au cuivre.
+! Une entaille dans l'âme massive, et le fil casse au premier pliage. Trop dénudé, du cuivre dépasse de la borne.
+> Serrage, Âme
+: an:connexion
+@Bornier|borniers,barrette à bornes
+= Une rangée de bornes numérotées, où les câbles de l'extérieur rejoignent ceux de l'armoire ou du tableau.
+> Repérage, Bornier de terre
+@Presse-étoupe|°PE filetée
+= L'écrou qui serre le câble à l'entrée d'un boîtier : il tient l'eau dehors et empêche d'arracher le câble.
+! Un trou pour un câble. Un trou sans presse-étoupe annule l'indice IP du boîtier.
+> IP, U1000 R2V
+@Tenue au feu|CR1,résistant au feu,°coupe-feu
+= Un câble CR1 continue de fonctionner pendant un incendie : alarme, désenfumage, éclairage de secours.
+? Le mur coupe-feu, lui, doit retrouver sa résistance après le passage du câble : on rebouche avec un produit prévu pour, et une étiquette.
+~ Câble courant : au mieux, il ne propage pas la flamme.
+> ERP, BAES
+: fi:c_feu
+@Fil en tissu|fils en tissu,isolant en tissu
+= Le vieux fil isolé au coton et au caoutchouc, d'avant les années 60.
+? Le caoutchouc sèche et tombe en poussière dès qu'on le plie. Souvent sans terre.
+! On ne reprend pas un tel circuit : on le remplace.
+> Mise en sécurité, Isolant
+: fi:c_tissu
+`
+);
+dico(
+  'ecl',
+  `
+@Interrupteur|°inter
+= La commande qui ouvre ou ferme le circuit d'une lampe et reste dans sa position.
+? Il coupe toujours la phase. Le neutre et la terre vont directement à la lampe.
+* Hauteur : entre 0,90 et 1,30 m du sol
+* À l'entrée de la pièce, côté poignée
+! S'il coupe le neutre, la lampe s'éteint mais la douille reste à 230 V.
+! Lampe éteinte ne veut pas dire circuit coupé : pour changer un luminaire, on coupe au tableau.
+~ Bouton-poussoir : il ne reste pas enfoncé.
+> Simple allumage, Phase, Retour de lampe, Bouton-poussoir
+: an:simple
+@Simple allumage
+= Un interrupteur, une lampe (ou plusieurs ensemble). Le montage de base.
+? La phase va à l'interrupteur, en repart par le retour jusqu'à la lampe. Le neutre et la terre vont droit à la lampe.
+* Entre l'interrupteur et la boîte : 2 fils
+> Interrupteur, Retour de lampe, Double allumage
+: an:simple fi:c_lampe
+@Retour de lampe|°retour,fil de retour
+= Le fil qui va de l'interrupteur à la lampe. Il n'est sous tension que quand c'est allumé.
+? On lui donne une autre couleur que la phase, jamais bleu, pour s'y retrouver.
+> Phase, Interrupteur
+: an:simple
+@Double allumage
+= Deux interrupteurs côte à côte qui commandent chacun leurs lampes.
+? Une seule phase arrive et se partage, deux retours repartent.
+> Simple allumage
+: an:double
+@Va-et-vient
+= Deux interrupteurs qui commandent la même lampe, de deux endroits.
+? Entre eux, deux fils : les navettes. La phase arrive sur l'un, le retour part de l'autre. Quand les deux sont sur la même navette, la lampe s'allume.
+! Un circuit d'un étage, un autre au rez-de-chaussée, et on croise les neutres : le différentiel tombe.
+! Le commun mélangé avec une navette : la lampe ne s'allume que dans une position sur deux.
+> Navette, Permutateur, Télérupteur
+: an:vv fi:f_vv fi:c_vv tp:ins2
+@Navette|navettes
+= Les deux fils qui relient les deux interrupteurs d'un va-et-vient.
+? L'un des deux est toujours sous tension, même lampe éteinte.
+> Va-et-vient, Permutateur
+: an:vv
+@Permutateur
+= L'interrupteur du milieu : il croise les deux navettes et ajoute un troisième point de commande.
+? On peut en mettre plusieurs à la suite. À partir de trois ou quatre points, le télérupteur devient plus simple.
+> Va-et-vient, Télérupteur
+: an:permut
+@Télérupteur
+= Un relais qui change d'état à chaque impulsion : un appui allume, l'appui suivant éteint.
+? Tous les boutons-poussoirs sont en parallèle sur sa bobine. On en met autant qu'on veut, avec du fil fin en commande.
+* Bobine : bornes A1 et A2. Contact : bornes 1 et 2
+! Un poussoir coincé laisse la bobine alimentée : elle chauffe et grille.
+~ Minuterie : elle s'éteint toute seule.
+> Bouton-poussoir, Minuterie, Bobine
+: an:telerupteur fi:f_teleru fi:f_poussoir tp:con3
+@Bouton-poussoir|bouton poussoir,poussoir,BP
+= Un bouton qui ne ferme le contact que pendant l'appui.
+? Il commande un télérupteur, une minuterie, une sonnette, un contacteur.
+~ Interrupteur : il garde sa position.
+> Télérupteur, Contact NO
+: an:telerupteur
+@Minuterie
+= Le relais qui allume pour une durée réglée, puis éteint : cages d'escalier, caves, parkings.
+> Télérupteur, Détecteur de mouvement
+: an:minuterie
+@Détecteur de mouvement|détecteur de présence,détecteur infrarouge
+= La commande qui allume quand quelqu'un passe.
+? Il voit bouger une source de chaleur, à travers une petite lentille à facettes. Il a trois réglages : distance, durée, luminosité.
+! Il voit mieux quand on passe devant lui que quand on marche droit dessus.
+! Une vitre l'aveugle, un radiateur ou un arbre au vent le déclenche.
+~ Détecteur de présence : plus sensible, il garde la lumière pour quelqu'un assis qui bouge à peine.
+> Minuterie, Interrupteur crépusculaire
+: an:detecteur fi:f_detecteur
+@Interrupteur crépusculaire|crépusculaire
+= Il allume quand la nuit tombe, éteint quand le jour revient.
+! La cellule ne doit pas voir la lampe qu'elle commande : elle clignoterait sans fin.
+> Détecteur de mouvement, Horloge
+@°Horloge|interrupteur horaire,horloge programmable,programmateur
+= Le module du tableau qui ferme un contact à l'heure voulue.
+> Contacteur, Interrupteur crépusculaire
+@Variateur|variateur de lumière,gradateur
+= La commande qui règle l'intensité d'une lampe.
+? Il découpe un morceau de chaque vague de courant. La lampe reçoit moins, elle éclaire moins.
+! Il faut une ampoule marquée « dimmable » et un variateur prévu pour LED. Sinon : papillotement, ronflement, panne.
+~ Variateur de fréquence : pour les moteurs.
+> LED, Charge minimale
+: fi:f_variateur
+@Charge minimale
+= La puissance la plus basse avec laquelle un variateur ou un détecteur marche bien.
+? Conçus pour des ampoules de 60 W, beaucoup se perdent avec 5 W de LED : ils clignotent ou n'éteignent pas tout à fait.
+> Variateur, LED
+: an:ledfantome
+@LED|lampe LED,ampoule LED,ampoules LED
+= Une diode qui éclaire. Dix fois moins gourmande qu'une ampoule à filament.
+? Elle marche en continu, très basse tension. L'électronique qui adapte le 230 V est dans le culot, ou à part : c'est le driver.
+* Environ 80 à 120 lumens par watt
+! Son courant normal est minuscule, mais son appel au démarrage est fort.
+! Une LED qui luit éteinte reçoit un petit courant de couplage : souvent un neutre et une phase inversés, ou de longs fils côte à côte.
+> Driver, Lumen, Température de couleur, Variateur
+: an:ledfantome fi:f_luit
+@Driver|alimentation LED,°transformateur LED
+= Le boîtier qui transforme le 230 V en courant continu réglé pour des LED.
+? Certains donnent une tension fixe (12 ou 24 V) pour des rubans, d'autres un courant fixe (350, 700 mA) pour des spots.
+! Six spots éteints d'un coup : ce sont rarement six LED mortes. C'est le driver.
+> LED, TBTS
+: fi:f_spots
+@Lumen|flux lumineux,lumens,lm
+= La quantité de lumière qui sort d'une lampe.
+* Ampoule LED de 8 W : environ 800 lumens, comme l'ancienne 60 W
+~ Watt : ce qu'elle consomme. ~ Lux : ce qui arrive sur la table.
+> Lux, Efficacité lumineuse
+: an:lumens
+@Lux|éclairement,lx
+= La lumière qui arrive sur une surface : 1 lux, c'est 1 lumen par mètre carré.
+* Bureau : 500 lux
+* Couloir : 100 lux
+* Plein soleil : 100 000 lux
+> Lumen, Luxmètre
+: an:lumens an:combienlux ap:lux tp:pla4
+@Luxmètre
+= L'appareil qui mesure l'éclairement. On le pose sur le plan de travail, sans se mettre dans la lumière.
+> Lux
+: ap:lux
+@Efficacité lumineuse
+= Les lumens obtenus pour chaque watt : lm ÷ W.
+* Ampoule à filament : 12
+* LED : 80 à 150
+> LED, Lumen
+@Température de couleur|°kelvin,blanc chaud,blanc froid
+= La teinte du blanc, en kelvins (K). Plus le nombre est haut, plus la lumière est froide.
+* 2 700 K : chaud, salon et chambre
+* 4 000 K : neutre, cuisine et bureau
+* 6 500 K : lumière du jour
+! Mélanger 2 700 et 4 000 K dans la même pièce se voit tout de suite.
+> IRC, LED
+@IRC|indice de rendu des couleurs
+= La fidélité des couleurs sous une lampe, sur 100.
+* Logement : 80 au moins
+* Cuisine, salle de bains, atelier de peinture : 90 et plus
+> Température de couleur
+@Douille|culot,E27,GU10,E14,B22
+= La pièce qui reçoit l'ampoule. Le culot est la partie de l'ampoule qui s'y met.
+* E27 : grosse vis. E14 : petite vis. B22 : baïonnette. GU10 : spot 230 V à deux ergots
+! Sur une douille à vis, la phase va au plot du fond, le neutre à la partie filetée, celle qu'on peut toucher.
+> DCL, Luminaire
+@Luminaire
+= L'appareil d'éclairage complet : le support, la douille ou les LED, et le raccordement.
+! Un triangle avec un F barré ou un symbole d'isolant barré : pas de laine de verre dessus.
+> DCL, Spot encastré
+@DCL|dispositif de connexion pour luminaire
+= La prise de courant du plafond : on y clipse un luminaire sans toucher aux fils.
+? Une boîte avec un socle, une fiche, et un piton pour suspendre.
+* Le piton d'une boîte de plafond supporte 25 kg
+! Au-delà de 25 kg, le lustre se fixe à la structure, pas à la boîte.
+> Luminaire, Douille
+: fi:c_lustre
+@Spot encastré|spots encastrés
+= Un petit luminaire logé dans le faux plafond.
+! Couvert de laine isolante, il surchauffe. On prend un modèle prévu pour, ou une cloche de protection.
+> Luminaire, Driver, Volume de dégagement
+: fi:c_spots tp:ren4
+@Volume de dégagement|cloche de protection
+= L'espace libre autour d'un spot, gardé par une cloche, pour que l'isolant ne le touche pas.
+> Spot encastré
+: fi:c_spots
+@Prise commandée|prises commandées
+= Une prise allumée par un interrupteur, pour une lampe posée.
+* Deux prises commandées au plus par interrupteur, sinon télérupteur, contacteur ou équivalent
+> Interrupteur, Prise de courant
+@BAES|bloc autonome d'éclairage de sécurité,éclairage de sécurité,bloc de secours
+= Le petit boîtier vert à batterie qui montre la sortie quand le courant tombe.
+* Il doit tenir une heure
+? Dès que l'éclairage normal disparaît, il s'allume seul. On le teste régulièrement.
+> ERP, Batterie
+`
+);
+
+// ─── src/65-dictionnaire/72f_mots_logement_schemas.js ───
+/** Dictionnaire : le logement et la norme, puis les schémas et le repérage. */
+dico(
+  'log',
+  `
+@NF C 15-100|la norme NF C 15-100
+= La norme française des installations électriques basse tension : ce qu'on doit poser, où, et avec quelle protection.
+? Elle fixe le nombre de prises, les sections, les volumes de la salle de bains, le tableau, la terre. Le Consuel contrôle par rapport à elle.
++ Depuis 2024, elle est publiée en plusieurs parties ; celle du logement est la partie 10.
+! Elle s'applique au neuf et à ce qu'on refait. Une installation ancienne n'est pas illégale pour autant : on parle de mise en sécurité.
+~ NF C 18-510 : la sécurité des gens qui travaillent.
+~ NF C 14-100 : le branchement, avant le disjoncteur général.
+> Consuel, Mise en sécurité, Volumes
+: to:t-norme an:chantier
+@ETEL|GTL,gaine technique logement,espace technique électrique du logement
+= L'emplacement réservé au tableau, au coffret de communication et aux arrivées. On l'appelait GTL.
+? Du sol au plafond, dans le logement ou le garage attenant, avec rien d'autre dedans : ni eau, ni gaz, ni étagères.
+* Taille : au moins 60 cm de large et 25 cm de profondeur
+> Tableau électrique, Coffret de communication
+: an:etel
+@Circuit|circuits électriques
+= Tout ce qui est alimenté par un même disjoncteur.
+? Un circuit, une protection, une section. S'il tombe, on sait quelle partie de la maison est touchée.
+> Circuit spécialisé, Disjoncteur, Point d'utilisation
+: an:circuits
+@Circuit spécialisé|circuits spécialisés,circuit dédié,ligne dédiée
+= Un circuit pour un seul gros appareil.
+* Plaque de cuisson : 6 mm², 32 A
+* Four, lave-linge, lave-vaisselle, sèche-linge : 2,5 mm², 20 A chacun
+* Chauffe-eau : 2,5 mm², 20 A
+* VMC : 1,5 mm², 2 A
+! Une prise de plus sur le circuit du lave-linge, et il n'est plus spécialisé.
+> Circuit, Section, Calibre
+: an:circuits fi:f_surcharge
+@Point d'utilisation|points d'utilisation
+= Un endroit où l'on branche ou allume quelque chose : une prise, une lampe. On les compte pour ne pas surcharger un circuit.
+* Éclairage : 8 points au plus par circuit
+* Prises en 1,5 mm² sous 16 A : 8 au plus
+* Prises en 2,5 mm² sous 20 A : 12 au plus
+! Une prise double compte pour deux.
+> Circuit, Prise de courant
+: an:circuits fi:f_deuxprises
+@Prise de courant|socle de prise,prise 2P+T,prises de courant,°prise
+= Le socle mural où l'on branche un appareil : phase, neutre, et broche de terre.
+? Des volets ferment les trous tant qu'aucune fiche n'entre : c'est la protection des enfants.
+* Usage courant : 16 A
+* Axe à 5 cm du sol au moins ; prise 32 A : 12 cm
+* Séjour : 1 par tranche de 4 m², 5 au minimum. Chambre : 3. Cuisine : 6, dont 4 au-dessus du plan de travail
+! Une prise sans terre à côté d'une cuisine ou d'une salle de bains : à signaler au client.
+> Point d'utilisation, Conducteur de protection, Repiquage
+: an:hauteurs fi:c_prise fi:f_fume
+@Repiquage|repiquer,°repiqué
+= Alimenter une prise depuis la précédente, de proche en proche.
+? Le courant de toutes les suivantes passe par les bornes de la première. Si elle desserre, tout le reste s'éteint ou chauffe.
+> Prise de courant, Premier point commun, Boîte de dérivation
+: fi:f_deuxprises an:prisemorte
+@Volumes|volumes de la salle de bains,volume 0,volume 1,volume 2,hors volume,volumes
+= Les zones de la salle de bains, classées selon le danger de l'eau.
+? Volume 0 : dans la baignoire ou le receveur. Volume 1 : au-dessus, jusqu'à 2,25 m. Volume 2 : 60 cm autour. Au-delà : hors volume.
+* Volume 0 : 12 V alternatif au plus, IPX7
+* Volume 1 : 12 V, ou chauffe-eau sous conditions, IPX4
+* Volume 2 : classe II, IPX4
+* Prises : hors volume, 30 mA
+! La hauteur se compte depuis le sol, ou depuis le fond du receveur s'il est plus haut.
+! Refaire une douche à l'italienne déplace les volumes : l'ancienne prise peut se retrouver dedans.
+> TBTS, IP, Liaison équipotentielle supplémentaire, Classe II
+: an:volumes fi:c_volumes
+@Coffret de communication|tableau de communication
+= Le petit tableau d'internet, de la télé et du téléphone. Chaque prise RJ45 y a son câble.
+> ETEL, RJ45, Brassage, DTI
+: an:etoile
+@Mise en sécurité
+= Supprimer les dangers d'une installation ancienne, sans tout refaire.
+? Six points : un appareil général accessible, un différentiel, des protections adaptées aux fils, la terre et la salle de bains, plus de matériel vétuste ou accessible, plus de fils nus ou mal protégés.
+~ Mise en conformité : tout refaire selon la norme d'aujourd'hui.
+> Mise en conformité, NF C 15-100
+: to:t-rn
+@Mise en conformité
+= Refaire une installation pour qu'elle réponde entièrement à la norme actuelle, comme dans du neuf.
+> Mise en sécurité, Consuel
+@Diagnostic électrique
+= L'état de l'installation remis à l'acheteur ou au locataire quand elle a plus de 15 ans.
+? Il constate, il ne répare pas. Il n'oblige pas à tout refaire, mais il liste les dangers.
+> Mise en sécurité
+@Schéma d'implantation|plan d'implantation,plan architectural,schéma architectural
+= Le plan du logement avec la place de chaque prise, lampe et commande.
+> Schéma unifilaire, Symbole
+: an:schemas4
+@Chauffe-eau|ballon d'eau chaude,cumulus,°ballon
+= Le réservoir qui chauffe l'eau avec une résistance, souvent la nuit.
+? Un thermostat arrête la chauffe à la bonne température. Une sécurité coupe tout si ça monte trop : elle a un petit bouton à réenclencher.
+* Circuit : 2,5 mm², 20 A
+* 2 000 W : résistance d'environ 26 Ω
+! Vide, on ne l'allume jamais : la résistance grille en quelques secondes.
+> Contacteur jour-nuit, Thermostat de sécurité, Anode
+: an:ballon fi:c_ballon fi:f_resistance fi:f_secu tp:con1
+@Thermostat de sécurité|sécurité thermique,°klixon
+= La coupure du chauffe-eau en cas de surchauffe. Elle ne se réarme qu'à la main.
+! Si elle recoupe, on ne réappuie pas sans chercher : calcaire, thermostat collé, sonde sortie de son doigt.
+> Chauffe-eau, Thermostat
+: fi:f_secu
+@Anode
+= Une pièce de métal dans le chauffe-eau, qui rouille à la place de la cuve.
+> Chauffe-eau
+@Thermostat|thermostat d'ambiance
+= L'organe qui coupe ou relance le chauffage selon la température.
+? Posé à 1,50 m environ, loin d'une fenêtre, d'un radiateur et du soleil.
+> Fil pilote, Convecteur
+@Convecteur|radiateur électrique,panneau rayonnant,radiateurs électriques
+= Le chauffage électrique direct : toute l'électricité devient chaleur.
+? 1 kWh payé donne 1 kWh de chaleur. Une pompe à chaleur en donne 3.
+* Raccordement par une sortie de câble, pas par une prise
+> Fil pilote, Pompe à chaleur, Sortie de câble
+: fi:f_convecteur tp:con2
+@Fil pilote
+= Le fil noir des radiateurs. Il ne porte pas de puissance, seulement des ordres.
+? Rien dessus : confort. Du 230 V complet : éco. Une demi-vague : arrêt ou hors-gel, selon la moitié. Des impulsions courtes : confort moins 1 ou 2 degrés.
+! Non utilisé, on l'isole. Relié à la terre par erreur, il fait tomber le différentiel ou bloque l'appareil.
+! Il doit être coupé en même temps que le circuit qu'il commande : il peut être sous tension même disjoncteur baissé.
+> Convecteur, Délesteur, Thermostat
+: an:filpilote fi:f_pilote
+@Sortie de câble
+= La boîte murale d'où sort le câble d'un appareil fixe : radiateur, plaque, sèche-serviettes.
+> Convecteur, Circuit spécialisé
+@Plaque de cuisson|plaque à induction,plaques de cuisson,boîte de connexion 32 A
+= L'appareil le plus puissant de la cuisine. Il a son circuit à lui.
+? L'induction crée un champ qui fait circuler un courant dans le fond de la casserole : c'est la casserole qui chauffe.
+* 6 mm², 32 A, sous un différentiel de type A
+> Circuit spécialisé, Type A, Délesteur
+: fi:c_plaque fi:f_plaqueneuve
+@VMC|ventilation mécanique contrôlée,VMC simple flux
+= La ventilation qui aspire l'air humide de la cuisine, des toilettes et de la salle de bains, jour et nuit.
+? L'air neuf entre par les fenêtres du séjour et des chambres, traverse, et sort par les pièces d'eau.
+* Circuit à elle seule : 1,5 mm², protection de 2 A
+* Hygroréglable : ses bouches s'ouvrent quand il fait humide
+! On ne met pas d'interrupteur qui l'arrête : l'humidité abîme la maison.
+> VMC double flux, Circuit spécialisé
+: fi:f_vmc fi:c_vmc
+@VMC double flux
+= Une ventilation où l'air sale qui sort réchauffe l'air neuf qui entre, sans se mélanger.
++ Elle récupère la plus grande partie de la chaleur. Ses filtres se changent régulièrement.
+> VMC
+@Volet roulant|volets roulants
+= Un store motorisé : un petit moteur dans le tube, avec deux fils de phase, un pour monter, un pour descendre.
+? Des fins de course l'arrêtent en haut et en bas. L'interrupteur interdit de demander les deux sens à la fois.
+! Deux moteurs ne se branchent jamais en parallèle sur le même interrupteur : l'un renvoie du courant dans l'autre par son condensateur. Il faut un relais.
+> Fin de course, Condensateur de démarrage, Centralisation
+: an:volet fi:f_volet fi:c_volets2
+@Centralisation|commande centralisée,commande générale
+= Un bouton qui ferme tous les volets, ou éteint toute la maison.
+> Volet roulant, Domotique
+@DAAF|détecteur de fumée,détecteur avertisseur autonome de fumée
+= L'alarme de fumée obligatoire dans chaque logement depuis 2015.
+? Au plafond, dans la circulation qui mène aux chambres, loin de la cuisine et de la salle de bains.
+! On appuie sur le bouton test tous les mois.
+> Triangle du feu
+@Portier vidéo|interphone,visiophone
+= La platine de rue, l'écran dans la maison, et le bouton qui ouvre.
+> Gâche électrique, TBTS
+: fi:f_sonnette
+@Gâche électrique|ventouse
+= La partie du chambranle qui libère la porte quand on lui envoie du courant.
+~ Ventouse : elle tient la porte tant qu'elle est alimentée. Sans courant, tout s'ouvre.
+> Portier vidéo
+@ERP|établissement recevant du public,établissements recevant du public
+= Un lieu ouvert au public : magasin, école, restaurant, salle de sport. Il a ses propres règles contre l'incendie.
+> BAES, Tenue au feu
+@Rénovation|réno électrique
+= Refaire tout ou partie d'une installation existante.
+? On commence par regarder et mesurer : terre, sections, état des fils, boîtes. Ensuite seulement on chiffre.
+> Mise en sécurité, Saignée, Goulotte
+: to:t-rn to:t-rf
+`
+);
+dico(
+  'sch',
+  `
+@Schéma unifilaire|schémas unifilaires,unifilaire
+= Le schéma du tableau : un seul trait par câble, avec de petites barres pour compter les fils.
+? On y lit, circuit par circuit : la protection, la section, le nombre de fils, ce qui est alimenté.
+> Schéma multifilaire, Schéma développé, Repérage
+: an:schemas4
+@Schéma multifilaire|multifilaire
+= Tous les fils dessinés avec leurs vrais raccordements. C'est lui qu'on suit pour câbler.
+> Schéma unifilaire, Schéma développé
+: an:schemas4
+@Schéma développé|schémas développés
+= Le schéma pour comprendre : chaque branche tracée droit, entre la ligne d'alimentation du haut et celle du bas.
+? On suit la branche de haut en bas : si tous les contacts sont fermés, ce qui est en bas s'alimente.
+? Un appareil y est éclaté : la bobine KM1 ici, ses contacts KM1 ailleurs. Le repère dit qu'ils vont ensemble.
+> Auto-maintien, Contact NO, Repérage
+: an:developpe an:schemas4 to:t-su
+@Symbole|symboles électriques,symbole électrique
+= Le petit dessin normalisé d'un appareil.
+? Un contact est toujours dessiné au repos : bouton non appuyé, bobine non alimentée.
+> Schéma unifilaire, Contact NO
+@Repérage|repérer les circuits,°repère,°étiquetage
+= Donner à chaque fil, borne et appareil un nom qu'on retrouve sur le schéma.
+? KM : contacteur. Q : disjoncteur. S : bouton. H : voyant. F : fusible ou relais thermique. X : bornier. M : moteur.
+! Un tableau sans étiquettes, c'est une heure perdue à chaque panne.
+> Schéma développé, Bornier
+: an:reperes fi:c_muet
+@Contact NO|contact à fermeture,normalement ouvert,contacts NO
+= Un contact ouvert au repos, qui se ferme quand on l'actionne. Bornes finissant par 3 et 4.
+? 13-14, 23-24, 33-34 : le premier chiffre est le rang du contact, le second dit sa fonction.
++ Bouton marche, contact d'auto-maintien.
+~ Contact NC : l'inverse, bornes 1 et 2.
+> Contact NC, Auto-maintien, Bouton-poussoir
+: an:nonc tp:pla2
+@Contact NC|contact à ouverture,normalement fermé,contacts NC
+= Un contact fermé au repos, qui s'ouvre quand on l'actionne. Bornes finissant par 1 et 2.
++ Bouton arrêt, arrêt d'urgence, relais thermique (95-96), verrouillage.
+? On choisit NC pour ce qui arrête : si un fil casse, la machine s'arrête au lieu de devenir incontrôlable.
+> Contact NO, Arrêt d'urgence, Relais thermique
+: an:nonc fi:f_arret
+@Bobine|A1-A2
+= L'enroulement d'un relais ou d'un contacteur. Sous tension, elle attire la partie mobile et bascule les contacts.
+* Bornes : A1 et A2
+* Tensions courantes : 24 V, 230 V, 400 V. C'est écrit dessus
+! Une bobine 24 V sur du 230 grille aussitôt. Une bobine 230 V sur du 24 ne bouge pas.
+> Contacteur, Télérupteur, Relais
+: fi:f_bobine
+@Relais
+= Un interrupteur commandé par une petite bobine. Il permet à un courant faible d'en commander un fort.
+~ Contacteur : un gros relais, fait pour les moteurs et la puissance.
+> Contacteur, Bobine
+@Puissance et commande|circuit de commande,circuit de puissance
+= Les deux moitiés d'un montage. La puissance fait tourner le moteur ; la commande décide quand.
+? Deux schémas séparés, souvent deux tensions : 400 V d'un côté, 24 V de l'autre.
++ Une panne : si le contacteur colle et que le moteur ne tourne pas, on cherche dans la puissance. S'il ne colle pas, dans la commande.
+> Contacteur, Schéma développé
+: an:contacteur
+@Cartouche d'un plan
+= Le cadre en bas du plan : titre, client, échelle, date, version, auteur.
+! On vérifie l'indice de révision : travailler sur le plan d'avant coûte cher.
+> Schéma d'implantation, Échelle
+@°Échelle|échelle d'un plan
+= Le rapport entre le plan et la réalité. À 1/50, 1 cm sur le plan fait 50 cm en vrai.
+? Cotes réelles = mesure sur le plan × 50.
+> Schéma d'implantation
+@DOE|dossier des ouvrages exécutés
+= Le dossier remis à la fin : plans tels que construits, notices, essais. C'est la mémoire de l'installation.
+> PV d'essais, Mise en service
+@Neutre et phase inversés|phase et neutre inversés,inversion phase-neutre
+= La phase est arrivée sur la borne du neutre, et l'inverse.
+? L'appareil marche. Mais un interrupteur ou un fusible coupe alors le neutre, et l'appareil éteint reste sous tension.
++ Une chaudière à gaz peut se mettre en défaut : elle cherche son courant de flamme par rapport au neutre.
+> Phase, Neutre
+: fi:f_chaudiere
+`
+);
+
+// ─── src/65-dictionnaire/72g_mots_moteurs_reseaux.js ───
+/** Dictionnaire : moteurs, industrie, réseaux de communication et bâtiment connecté. */
+dico(
+  'mot',
+  `
+@Moteur asynchrone|moteurs asynchrones,moteur triphasé,moteurs triphasés
+= Le moteur le plus répandu : simple, solide, sans contact frottant.
+? Les trois phases créent un champ magnétique qui tourne dans la partie fixe. Ce champ entraîne la cage en aluminium du rotor, qui tourne un peu moins vite que lui.
+* À vide, un moteur « 1 500 » tourne à 1 490 tours par minute ; en charge, vers 1 440
+! Sur deux phases seulement, il ronfle, ne démarre pas, et brûle si rien ne le coupe.
+> Stator, Rotor, Glissement, Couplage étoile, Plaque signalétique
+: an:champ fi:c_moteur fi:f_ronfle
+@Stator
+= La partie fixe du moteur, avec les trois enroulements.
+> Rotor, Moteur asynchrone
+@Rotor
+= La partie qui tourne. Dans un moteur courant : un empilage de tôles avec une cage d'aluminium.
+> Stator, Glissement
+@Vitesse de synchronisme
+= La vitesse du champ tournant : n = 60 × f ÷ p, où p est le nombre de paires de pôles.
+* 1 paire à 50 Hz : 3 000 tr/min
+* 2 paires : 1 500
+* 3 paires : 1 000
+> Glissement, Moteur asynchrone
+@Glissement
+= Le petit retard du rotor sur le champ tournant, en %.
+? Sans retard, pas de courant dans le rotor, donc pas d'effort. Plus on charge le moteur, plus il glisse.
+* 1 500 au champ, 1 440 au rotor : 4 %
+> Vitesse de synchronisme
+: tp:mot1
+@Plaque signalétique|plaque du moteur,plaque d'un appareil
+= L'étiquette d'un appareil : tension, courant, puissance, fréquence, classe, IP.
+? Sur un moteur : 230/400 V veut dire qu'un enroulement supporte 230 V. Le courant écrit sert à régler le relais thermique.
+! La puissance est celle rendue sur l'arbre, pas celle prise au réseau.
+> Couplage étoile, Relais thermique, Rendement
+: an:plaque
+@Couplage étoile|°en étoile,couplé en étoile,couplage Y,démarrer en étoile
+= Les trois enroulements reliés par un bout à un point commun. Chacun reçoit 230 V sur un réseau 400 V.
+? Dans la boîte à bornes : les deux barrettes en ligne, sur la même rangée.
+* Plaque 230/400 V sur réseau 400 V : étoile
+~ Couplage triangle : chaque enroulement reçoit 400 V.
+> Couplage triangle, Plaque signalétique
+: an:etoiletri fi:f_couplage tp:mot3
+@Couplage triangle|en triangle,couplé en triangle
+= Les trois enroulements reliés en boucle. Chacun reçoit la tension entre deux phases, 400 V.
+? Dans la boîte à bornes : trois barrettes debout.
+* Plaque 400/690 V sur réseau 400 V : triangle
+! Un moteur 230/400 V couplé en triangle sur 400 V reçoit √3 fois trop : il fume en quelques minutes.
+> Couplage étoile, Plaque signalétique
+: an:etoiletri fi:f_couplage tp:mot3
+@Contacteur|contacteurs,KM1,°KM
+= Un gros interrupteur commandé à distance par une bobine.
+? Sous tension, la bobine attire l'armature et ferme les trois contacts de puissance. Sans tension, un ressort rouvre tout : c'est une sécurité, rien ne redémarre seul après une coupure.
+* AC-3 : pour les moteurs. AC-1 : pour le chauffage
+! Contacts collés : il ne s'ouvre plus, même bobine coupée. C'est la panne dangereuse.
+~ Télérupteur : il garde sa position sans être alimenté. Le contacteur retombe.
+> Bobine, Auto-maintien, Relais thermique, Catégorie d'emploi
+: an:contacteur
+@Auto-maintien|automaintien,contact de maintien
+= Le montage qui garde un contacteur collé quand on lâche le bouton marche.
+? Un contact NO du contacteur, 13-14, est mis en parallèle sur le bouton. Une fois collé, il s'alimente lui-même. Le bouton arrêt coupe la branche, et tout retombe.
+! « Il s'arrête dès que je lâche » : c'est ce contact-là qui manque.
+> Contacteur, Contact NO, Bouton-poussoir
+: an:contacteur fi:f_maintien tp:mot2
+@Verrouillage|verrouillage électrique,verrouillage mécanique
+= Ce qui empêche deux contacteurs de se fermer ensemble.
+? Électrique : le contact NC de l'un coupe la bobine de l'autre. Mécanique : une pièce bloque physiquement le second. On met les deux.
+! Sans lui, une inversion de sens fait un court-circuit entre deux phases.
+> Inversion de sens, Contact NC
+: an:inversion
+@Inversion de sens|inverseur de sens,inverser le sens
+= Faire tourner un moteur triphasé dans l'autre sens, en échangeant deux phases.
+? Deux contacteurs : le second croise L1 et L3. Un seul à la fois, grâce au verrouillage.
+> Verrouillage, Ordre des phases
+: an:inversion fi:f_envers
+@Relais thermique|relais de surcharge
+= La protection du moteur contre la surcharge. Trois bilames chauffent avec le courant et ouvrent le contact 95-96.
+? On le règle sur le courant de la plaque, ni au-dessus « pour être tranquille », ni en dessous.
+* 95-96 : coupe la commande. 97-98 : signale le défaut
+! Il ne coupe pas la puissance lui-même : il fait retomber le contacteur.
+! Monté dans le triangle d'un étoile-triangle, il se règle à In ÷ √3.
+> Disjoncteur-moteur, Fusible aM, Contacteur
+: an:thermique fi:f_thermique tp:mot4
+@Disjoncteur-moteur|disjoncteur moteur
+= Un disjoncteur réglable, fait pour les moteurs : surcharge et court-circuit dans un seul boîtier.
+? La molette se règle sur le courant de la plaque. Son magnétique est haut, vers 13 fois, pour laisser passer le démarrage.
+> Relais thermique, Contacteur
+: an:thermique
+@Démarrage étoile-triangle|étoile-triangle
+= Démarrer en étoile, puis passer en triangle : trois fois moins de courant au départ.
+? Trois contacteurs et une temporisation de quelques secondes.
+! Le couple aussi est divisé par trois : impossible pour une charge déjà lourde.
+! Il faut un moteur prévu en triangle sur le réseau : 400/690 V chez nous.
+> Appel de courant, Démarreur progressif, Couplage triangle
+: an:demarrage
+@Démarreur progressif
+= Un appareil électronique qui fait monter la tension en douceur. Moins d'à-coups, moins de courant.
+~ Variateur de fréquence : lui règle aussi la vitesse en marche.
+> Variateur de fréquence, Démarrage étoile-triangle
+@Variateur de fréquence|variateur de vitesse,°VFD
+= L'électronique qui règle la vitesse d'un moteur en changeant la fréquence.
+? Elle redresse le courant, puis fabrique un nouveau triphasé, à 20, 35 ou 50 Hz selon l'ordre reçu.
+* Une pompe à 80 % de sa vitesse consomme à peu près la moitié
+! Après coupure, on attend le temps écrit sur le capot : les condensateurs restent chargés.
+! Il fuit un peu à la terre : un différentiel mal choisi saute.
+> Fréquence, Condensateur, Harmoniques
+: an:variateur tp:mot5
+@Condensateur de démarrage|condensateur permanent
+= Le condensateur qui donne à un moteur monophasé un sens de rotation et l'élan pour partir.
+! Le moteur bourdonne et part si on le lance à la main : c'est lui.
+> Condensateur, Volet roulant
+: fi:f_condo
+@Fin de course|capteur de position,fins de course
+= Un contact actionné par une pièce qui arrive au bout de son trajet.
+> Volet roulant, Contact NC, Capteur
+@Capteur|°détecteur,capteurs
+= Ce qui transforme un fait du monde réel (présence, température, position) en signal électrique.
+~ Actionneur : il fait l'inverse, il agit.
+> Capteur inductif, PNP, Actionneur
+: an:capteur
+@Capteur inductif|détecteur inductif,capteur capacitif,cellule photoélectrique
+= Un capteur sans contact qui voit le métal à quelques millimètres.
+~ Capacitif : il voit presque tout, même un liquide à travers le plastique. Photoélectrique : il voit un faisceau coupé.
+> PNP, Capteur
+: an:capteur
+@PNP|NPN,capteur PNP
+= La façon dont un capteur 3 fils parle à l'automate. PNP : sa sortie envoie le + 24 V.
+* Marron : + 24 V. Bleu : 0 V. Noir : le signal
+~ NPN : sa sortie met le signal au 0 V. Les deux ne se remplacent pas.
+> Capteur, Automate programmable
+: an:capteur
+@Automate programmable|API,automate,automate industriel
+= L'ordinateur de l'armoire : il lit ses entrées, déroule son programme, met à jour ses sorties, et recommence sans arrêt.
+? Un voyant par entrée et par sortie. On sait tout de suite si le problème est avant lui (le capteur), dedans, ou après (le contacteur).
+> Capteur, Grafcet, Tout ou rien
+: an:automate
+@Tout ou rien|TOR
+= Un signal à deux états : ouvert ou fermé, 0 ou 1.
+~ Analogique : une valeur qui varie, comme 4-20 mA ou 0-10 V.
+> Signal analogique, Automate programmable
+@Signal analogique|4-20 mA,0-10 V
+= Un signal qui varie avec la mesure. 4 mA : le minimum. 20 mA : le maximum. 12 mA : le milieu.
+! 0 mA sur une boucle 4-20, ce n'est pas zéro : c'est un fil coupé.
+> Tout ou rien, Capteur
+@Grafcet
+= Un dessin qui décrit une machine étape par étape : ce qu'elle fait, et ce qu'elle attend pour passer à la suite.
+? Étape : un carré numéroté. Action : à sa droite. Transition : le trait horizontal, avec sa condition (la réceptivité).
+? Une seule étape active à la fois dans une branche. On passe quand l'étape est active et que la condition est vraie.
+> Automate programmable, Schéma développé
+: an:grafcet
+@Arrêt d'urgence|bouton d'arrêt d'urgence,AU
+= Le coup de poing rouge sur fond jaune, qui arrête tout et reste enfoncé.
+? Contact NC à ouverture positive : même soudé, le mécanisme l'arrache.
+! Le déverrouiller ne doit pas relancer la machine. Il faut un nouvel ordre de marche.
+~ Consignation : l'arrêt d'urgence ne protège pas celui qui met les mains dedans.
+> Contact NC, Relais de sécurité
+: an:urgence fi:f_arret
+@Relais de sécurité
+= Le module qui surveille l'arrêt d'urgence et ses fils, avec deux circuits en double. Au moindre doute, il coupe.
+> Arrêt d'urgence
+@TGBT|tableau général basse tension
+= La grande armoire en tête d'un bâtiment tertiaire ou d'une usine.
+> Tableau électrique, Pouvoir de coupure
+@Canalisation préfabriquée|gaine à barres
+= Des barres de cuivre dans une enveloppe, avec des prises de courant où l'on veut : l'atelier change, on déplace la dérivation.
+> Chemin de câbles, TGBT
+@Batterie de condensateurs|compensation d'énergie réactive
+= Des condensateurs qui fournissent sur place le courant réactif des moteurs, pour que le réseau ne le transporte plus.
+? Qc = P × (tan φ de départ − tan φ voulu).
+! On attend leur décharge avant d'y toucher.
+> Cos φ, Puissance réactive, Condensateur
+@Catégorie d'emploi|AC-3,AC-1
+= Ce qu'un contacteur sait couper. AC-1 : charges simples. AC-3 : moteurs, avec leur démarrage.
+! Le même contacteur est donné pour 25 A en AC-1 et 9 A en AC-3. On lit la bonne ligne.
+> Contacteur
+@Classe 10|classe de déclenchement,classe 20
+= Le temps laissé au démarrage par un relais thermique. Classe 10 : démarrage normal. Classe 20 ou 30 : démarrage long.
+> Relais thermique
+@Ouverture positive
+= Un contact d'arrêt que le bouton écarte directement, sans compter sur un ressort.
+> Arrêt d'urgence
+@Transformateur de commande
+= Celui qui abaisse 400 ou 230 V en 24 V pour les boutons, voyants et bobines d'une armoire.
+> TBTS, Transformateur, Puissance et commande
+`
+);
+dico(
+  'com',
+  `
+@Courants faibles|courant faible,VDI
+= Tout ce qui transporte de l'information : internet, téléphone, télévision, alarme, interphone.
+? On les sépare du 230 V : gaines différentes, boîtes différentes. Un câble réseau collé à un câble de puissance capte ses parasites.
+~ Courants forts : ceux qui apportent de l'énergie.
+> RJ45, Paire torsadée, Fibre optique
+: an:etoile
+@RJ45|prise RJ45,prise réseau,prises RJ45
+= La prise du réseau informatique : huit contacts, quatre paires.
+? Ordre T568B : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron. Le même aux deux bouts.
+* Dans un logement neuf : au moins deux dans le séjour, une par chambre
+* On ne détorsade pas plus de 13 mm
+! Le débit tombe de 1 000 à 100 Mbit/s : un seul fil mal enfoncé suffit.
+> Paire torsadée, T568B, Coffret de communication
+: an:rj45 fi:c_reseau fi:f_rj45 ap:rj
+@T568B|T568A
+= Un des deux ordres normalisés des huit fils.
+? A ou B, peu importe, mais le même partout. Un bout en A et l'autre en B donne un câble croisé.
+> RJ45
+: an:rj45
+@Paire torsadée|paires torsadées,câble à paires torsadées
+= Deux fils enroulés l'un autour de l'autre.
+? Un parasite touche les deux pareil. Le récepteur ne lit que leur différence : le parasite disparaît.
+> RJ45, Catégorie 6, Blindage
+: an:paires tp:vdi1
+@Catégorie 6|Cat 6,Cat 6a,Cat 5e
+= La qualité du câble réseau.
+* Cat 5e : 1 Gbit/s sur 100 m
+* Cat 6 : 1 Gbit/s sur 100 m, 10 Gbit/s jusqu'à 55 m environ
+* Cat 6a : 10 Gbit/s sur 100 m
+! La liaison vaut ce que vaut son maillon le plus faible : câble, prise et cordon.
+> Paire torsadée, RJ45
+: tp:vdi2
+@Blindage|câble blindé,écran du câble
+= La feuille ou la tresse métallique autour des paires, contre les parasites. Elle doit être reliée à la terre.
+> Paire torsadée, Courants faibles
+@Fibre optique|°fibre
+= Un fil de verre fin comme un cheveu, qui guide la lumière d'un laser.
+? La lumière rebondit à l'intérieur et arrive presque sans perte. L'électricité ne la perturbe pas.
+* Débit dans un logement : souvent 1 Gbit/s et plus
+! Un coude trop serré, et la lumière s'échappe. Une poussière sur le connecteur, et la perte explose.
+! On ne regarde jamais dans une fibre : le laser est invisible et brûle l'œil.
+> PTO, DTI, ONT
+: an:fibre an:cheminfibre tp:vdi3
+@PTO|prise terminale optique
+= La petite prise blanche où la fibre arrive chez l'abonné.
+> Fibre optique, ONT
+: an:cheminfibre
+@DTI|DTIO
+= La frontière entre le réseau de l'opérateur et celui du logement : en cuivre (DTI) ou en fibre (DTIO).
+> PTO, Coffret de communication
+@ONT
+= Le boîtier qui traduit la lumière en signal électrique, souvent intégré dans la box.
+> Fibre optique, PTO
+@Câble coaxial|coaxial
+= Le câble de la télévision : une âme au centre, un isolant, une tresse autour.
+* Impédance : 75 Ω
+! Un brin de tresse qui touche l'âme, et l'image disparaît.
+> Courants faibles
+@Switch|commutateur réseau
+= Le boîtier qui ajoute des ports réseau et envoie chaque message au bon appareil.
+~ Box : elle fait switch, wifi, et liaison avec l'opérateur.
+> PoE, Brassage
+@PoE|Power over Ethernet
+= L'alimentation par le câble réseau : une caméra ou une borne wifi n'a besoin que d'un seul câble.
+> Switch, RJ45
+@Brassage|baie de brassage,cordon de brassage
+= Relier, avec un petit cordon, la prise d'une pièce à la box ou au switch, dans le coffret.
+> Coffret de communication, Switch
+: an:etoile
+@Domotique
+= La maison pilotée : lumières, volets, chauffage, alarmes qui travaillent ensemble.
+> KNX, GTB, Capteur
+: an:gtb
+@GTB|gestion technique du bâtiment,GTC
+= Le système qui surveille et pilote tous les équipements d'un bâtiment : chauffage, ventilation, éclairage, alarmes.
+? Trois étages : les capteurs et actionneurs sur le terrain, les automates au milieu, l'écran de supervision en haut.
+~ Domotique : la même idée, à l'échelle d'une maison.
+> KNX, BACnet, Modbus, Supervision
+: an:gtb
+@Supervision
+= L'écran qui montre l'état du bâtiment, les alarmes et l'historique.
+> GTB
+@Bus|bus de terrain,câble bus
+= Un câble partagé où tous les appareils se parlent, chacun avec son adresse.
+? Le 230 V va droit aux actionneurs. Les boutons, eux, n'envoient que des messages.
+> KNX, DALI, Modbus
+: an:knx
+@KNX
+= Le bus de domotique le plus courant dans le bâtiment. Un bouton envoie un message, l'actionneur abonné obéit.
+? Le bouton n'est relié à aucune lampe. On change ce qu'il commande en reprogrammant, sans toucher aux fils.
+* Alimentation : environ 30 V continu
+* Câble vert, rouge pour le +, noir pour le −
+* 64 participants par ligne, 1 000 m de câble au plus
+! Pas de boucle : en ligne, en étoile ou en arbre.
+> Bus, Actionneur, Domotique
+: an:knx tp:vdi5
+@DALI
+= Le bus de l'éclairage : chaque luminaire a son adresse, on règle et on interroge chacun.
+* 64 adresses, 16 groupes, 16 scènes par ligne
+* Deux fils, sans polarité
+! Son câble peut courir avec le 230 V : on le traite comme du 230 V.
+> Driver, Bus
+: an:dali
+@Modbus|RS-485
+= Un langage simple entre appareils : un maître pose les questions, les esclaves répondent à leur adresse.
+* Liaison RS-485 : les appareils à la suite, une résistance de 120 Ω à chaque bout
+! Deux appareils à la même adresse, et plus aucun des deux ne répond.
+> Bus, GTB
+@BACnet
+= Le langage commun des gros équipements de chauffage et de climatisation dans le tertiaire.
+> GTB, CVC
+@CVC
+= Chauffage, ventilation, climatisation : les plus gros consommateurs d'un bâtiment.
+> GTB, Pompe à chaleur
+@Actionneur|actionneurs
+= Ce qui agit : relais, variateur, vanne, moteur de volet.
+~ Capteur : ce qui observe.
+> Capteur, KNX
+`
+);
+
+// ─── src/65-dictionnaire/72h_mots_chantier_energie.js ───
+/** Dictionnaire : mise en service, dépannage, puis énergie, solaire et recharge, puis le chantier et le métier. */
+dico(
+  'dep',
+  `
+@Mise en service
+= Le moment où l'installation neuve reçoit le courant pour la première fois, après tous les essais.
+? D'abord hors tension : on regarde, on teste la continuité de la terre, on mesure l'isolement. Ensuite sous tension : polarité, tensions, différentiels, fonctionnement.
+! Un essai raté arrête tout : on répare, et on recommence l'essai.
+> Autocontrôle, PV d'essais, Consuel
+: an:essais fi:c_final
+@Autocontrôle|auto-contrôle
+= La vérification de son propre travail, liste en main, avant de le livrer.
+? On tire sur chaque fil, on relit chaque repère, on compare au schéma.
+> Mise en service, PV d'essais
+@PV d'essais|procès-verbal d'essais,fiche d'essais
+= La feuille où l'on note chaque mesure, l'appareil utilisé, la date et la signature.
++ Elle protège tout le monde le jour où une question se pose. Elle sert aussi de point de comparaison des années plus tard.
+> Mise en service, DOE
+@Maintenance préventive|maintenance systématique,maintenance conditionnelle,entretien préventif
+= Intervenir avant la panne.
+? Systématique : à date fixe, comme une vidange. Conditionnelle : quand une mesure le dit, comme une borne plus chaude que les autres.
+> Maintenance corrective, Caméra thermique
+: an:typesmaint
+@Maintenance corrective|maintenance curative,maintenance palliative
+= Intervenir après la panne. Palliative : une solution provisoire pour repartir. Curative : la vraie réparation.
+! Un provisoire se note et se date, sinon il devient définitif.
+> Maintenance préventive, Dépannage
+: an:typesmaint
+@Dépannage|°dépanner
+= Retrouver pourquoi ça ne marche plus, et remettre en état.
+? Écouter, observer, faire des hypothèses, mesurer, réparer, vérifier. Dans cet ordre.
+! Changer des pièces au hasard coûte cher et cache parfois la vraie cause.
+> Hypothèse, Recherche par moitiés, Premier point commun
+: an:sixetapes to:t-ecole to:t-sos
+@Hypothèse|hypothèses
+= Une cause possible, assez précise pour qu'une mesure dise oui ou non.
+? On commence par la plus probable et la plus facile à vérifier.
+> Dépannage
+: an:sixetapes
+@Recherche par moitiés|méthode par moitiés,méthode du demi-circuit,couper en deux
+= Mesurer au milieu du circuit : on sait de quel côté est la panne, et on recommence sur la moitié restante.
+* 16 points possibles : 4 mesures suffisent
+> Premier point commun, Dépannage
+: an:moitie tp:dep2
+@Premier point commun
+= L'endroit où chercher quand plusieurs appareils sont tombés ensemble : la dernière boîte ou prise qui les alimente tous.
+> Repiquage, Recherche par moitiés
+: an:prisemorte fi:f_deuxprises
+@Fuites cumulées|fuites permanentes
+= Beaucoup de petites fuites normales qui, ensemble, font tomber un différentiel.
+? Dix appareils électroniques à 1,5 mA font 15 mA : on est déjà au seuil. Il suffit d'un de plus.
++ La solution n'est pas un autre différentiel moins sensible, mais des circuits mieux répartis.
+> Courant de fuite, Pince de fuite, Type F
+: fi:f_cumul fi:f_congelo tp:dep4
+@Neutre à la terre|liaison neutre-terre,neutre-terre
+= Le neutre d'un circuit qui touche la terre quelque part après le différentiel.
+? Une partie du courant revient par la terre. Le différentiel tombe surtout quand un appareil tourne, parfois même disjoncteur baissé.
+> Différentiel, Neutre, Défaut d'isolement
+: fi:f_cadre
+@Défaut fugitif|panne intermittente,défaut intermittent
+= Une panne qui va et vient : humidité, chaleur, vibration, mouvement de câble.
+? On note l'heure, la météo, ce qui marchait. C'est souvent là qu'est la réponse.
+> Hypothèse, Pince de fuite
+: fi:f_pluie fi:f_2230
+@Réarmement|réarmer,réenclencher
+= Relever un disjoncteur ou un différentiel qui a coupé.
+! Une fois, après avoir débranché. Jamais trois fois de suite « pour voir ».
+> Disjoncteur, Court-circuit
+: an:fuite
+@Polarité
+= Vérifier que la phase est bien où elle doit être : sur l'interrupteur, au fond de la douille, sur la bonne borne.
+> Phase, Neutre et phase inversés
+@GMAO
+= Le logiciel qui planifie et garde la trace des entretiens d'une usine ou d'un grand bâtiment.
+> Maintenance préventive
+`
+);
+dico(
+  'nrj',
+  `
+@Pompe à chaleur|PAC
+= Une machine qui prend de la chaleur dehors, même l'hiver, et l'envoie dans la maison.
+? Un liquide très froid s'évapore dehors en captant de la chaleur. Un compresseur le comprime : il devient brûlant, et chauffe la maison. Puis on le détend, et il recommence.
+* 1 kWh payé : environ 3 kWh de chaleur
+! Plus il fait froid dehors, moins elle est efficace.
+> COP, Compresseur, Convecteur
+: an:pac
+@COP|SCOP,coefficient de performance
+= La chaleur obtenue pour chaque kWh payé. COP 3 : trois fois plus de chaleur que d'électricité.
+~ Rendement : lui ne dépasse jamais 1. Le COP le peut, car la chaleur vient en grande partie de dehors.
+~ SCOP : la moyenne sur toute une saison, plus honnête que la valeur du jour idéal.
+> Pompe à chaleur, Rendement
+: an:pac
+@Compresseur
+= Le moteur de la pompe à chaleur, du frigo, de la climatisation. Il comprime le gaz.
+! Il démarre fort : c'est lui qu'on entend quand la lumière cligne.
+> Pompe à chaleur, Appel de courant
+@Chauffe-eau thermodynamique
+= Un chauffe-eau avec une petite pompe à chaleur au-dessus. Deux à trois fois moins gourmand.
+> Chauffe-eau, Pompe à chaleur
+@RE2020
+= La réglementation des bâtiments neufs : moins d'énergie, moins de carbone, du confort l'été.
+> Pompe à chaleur
+@CEE|certificats d'économies d'énergie
+= Le système qui oblige les vendeurs d'énergie à financer des travaux d'économies. Le client en reçoit une prime.
+> Pompe à chaleur
+@DEEE|déchets électriques
+= Les déchets d'équipements électriques : ils se reprennent à part, jamais à la benne.
+> Tri des déchets
+: an:tri
+@Tri des déchets|déchets de chantier
+= Séparer cuivre, plastique, gravats, bois, dangereux.
+? Le cuivre se revend. Un tube fluorescent contient du mercure : il a son bac.
+> DEEE
+: an:tri
+@Photovoltaïque|panneau solaire,panneaux solaires,panneau photovoltaïque,module photovoltaïque,solaire photovoltaïque
+= La production d'électricité avec la lumière du soleil.
+? La lumière arrache des électrons dans le silicium : un courant continu apparaît. L'onduleur le transforme en 230 V.
+* Un panneau courant : 400 à 500 Wc
+* 1 kWc en France : 900 à 1 400 kWh par an selon la région
+! Un panneau au soleil produit toujours. On ne peut pas l'éteindre : on coupe après lui.
+> Onduleur, kWc, Autoconsommation, Chaîne
+: an:cellule fi:f_onduleur
+@kWc|watt-crête,kilowatt-crête,Wc
+= La puissance d'un panneau dans des conditions d'essai idéales : 1 000 W de soleil par m², cellule à 25 °C.
+? Sur un toit, on l'atteint rarement : la chaleur et l'angle en prennent une partie.
+> Photovoltaïque, Productible
+@Productible
+= L'énergie produite en un an par 1 kWc à un endroit donné.
+> kWc
+@Onduleur|onduleur photovoltaïque
+= L'appareil qui change le courant continu en alternatif, à la même vague que le réseau.
+? Il cherche aussi en permanence le meilleur point de fonctionnement des panneaux.
+? Si le réseau disparaît, il s'arrête aussitôt. C'est voulu : personne ne doit se faire électriser en réparant la ligne.
+> MPPT, Découplage, Micro-onduleur, Redresseur
+: an:onduleur fi:f_onduleur
+@Micro-onduleur|micro-onduleurs
+= Un petit onduleur sous chaque panneau. Chacun travaille seul, l'ombre de l'un ne gêne pas les autres.
++ On évite le continu à haute tension sur le toit, mais chaque appareil est plus difficile d'accès.
+> Onduleur, Ombrage
+: an:ombre
+@MPPT|point de puissance maximale
+= La fonction de l'onduleur qui cherche sans cesse la tension où les panneaux donnent le plus.
+> Onduleur
+@Découplage|protection de découplage,anti-îlotage
+= L'arrêt automatique de la production quand le réseau est coupé.
+> Onduleur
+: an:arretpv
+@°Chaîne|°string,chaîne de panneaux,chaînes de panneaux,toute la chaîne
+= Des panneaux en série : leurs tensions s'additionnent, le courant reste celui d'un seul.
+* 10 panneaux de 40 V : 400 V continus
+! La tension monte quand il fait froid. On calcule avec la température la plus basse du lieu, sinon l'onduleur grille un matin de janvier.
+! Débrancher en charge fait un arc qui ne s'éteint pas.
+> Voc, Montage série, Courant continu
+: an:seriepv fi:f_mc4 tp:nrj4
+@Voc|tension à vide
+= La tension d'un panneau quand rien n'y est branché : la plus haute qu'il puisse donner.
+~ Isc : son courant en court-circuit, le plus fort qu'il puisse donner.
+> Chaîne, Isc
+: an:seriepv tp:nrj1
+@Isc|courant de court-circuit d'un panneau
+= Le courant d'un panneau dont les deux fils se touchent. À peine plus que son courant normal.
+? C'est pour cela qu'un fusible ne voit presque pas un court-circuit de panneaux.
+> Voc
+@Diode bypass|diode de dérivation,diodes bypass
+= La diode qui contourne la partie d'un panneau restée à l'ombre, pour ne pas freiner toute la chaîne.
+> Ombrage, Diode
+: an:ombre
+@Ombrage|°ombre portée
+= Une cheminée, un arbre, une feuille : dans une chaîne, la cellule à l'ombre freine toutes les autres.
+> Diode bypass, Micro-onduleur
+: an:ombre
+@MC4|connecteur solaire
+= Le connecteur étanche des câbles solaires.
+! Deux marques différentes ne se marient pas, même si ça clipse : mauvais contact, échauffement, incendie.
+! On ne le débranche jamais en charge.
+> Chaîne
+: fi:f_mc4
+@Autoconsommation
+= Consommer sur place l'électricité qu'on produit. Le surplus part au réseau.
+? L'intérêt est de faire tourner lave-linge et chauffe-eau quand le soleil brille.
+> Photovoltaïque, Batterie
+: an:autoconso tp:nrj5
+@Batterie|batteries,accumulateur
+= Ce qui stocke l'énergie, en courant continu.
+? Capacité en Ah ou en kWh. Une batterie de 5 kWh fournit 1 000 W pendant environ 5 heures.
+! Un court-circuit libère des milliers d'ampères : bagues et montres enlevées, outils isolés.
+> Autoconsommation, Courant continu
+: an:autoconso
+@Groupe électrogène
+= Un moteur qui entraîne un alternateur, pour produire son courant quand le réseau manque.
+! Jamais branché sur une prise de la maison : il renverrait 20 000 V sur la ligne, à travers le transformateur, et tuerait quelqu'un. Il faut un inverseur de source.
+> Inverseur de source, Alternateur
+@Inverseur de source
+= L'appareil qui choisit entre le réseau et le groupe, sans jamais permettre les deux ensemble.
+> Groupe électrogène, Verrouillage
+@Borne de recharge|IRVE,wallbox,bornes de recharge,recharge des véhicules
+= Le coffret qui recharge une voiture électrique, sur son propre circuit.
+? Borne et voiture se parlent avant de commencer : la borne annonce le courant possible, la voiture demande, le contacteur se ferme.
+* 7,4 kW : 32 A en monophasé
+* 11 kW : 16 A en triphasé. 22 kW : 32 A
+! Au-delà de 3,7 kW, il faut un électricien qualifié IRVE.
+> Mode 3, Type 2, Control Pilot, Pilotage de la recharge, Type B
+: an:borne fi:c_borne fi:f_ve_terre tp:nrj2
+@Mode 3|modes de recharge,mode 2,mode 4,mode 1
+= Les façons de recharger. Le mode 3 est la borne qui dialogue avec la voiture.
+* Mode 1 : prise ordinaire, sans contrôle. À éviter
+* Mode 2 : câble avec boîtier, sur une prise renforcée
+* Mode 3 : borne en alternatif
+* Mode 4 : borne rapide en courant continu
+> Borne de recharge, Prise renforcée
+: an:modesve
+@Type 2|prise Type 2,connecteur Type 2,CCS,Combo
+= La prise européenne de recharge en alternatif : sept contacts.
+~ CCS (Combo) : la même, avec deux gros contacts en plus pour le courant continu rapide.
+> Borne de recharge
+@Prise renforcée|prise Green'up
+= Une prise faite pour tenir 14 à 16 A pendant des heures, avec son circuit à elle.
+! Sur une prise ordinaire, la même charge la fait noircir en quelques nuits.
+> Mode 3, Effet Joule
+@Control Pilot|°signal pilote
+= Le fil par lequel la borne et la voiture se parlent.
+? Un signal carré dont la largeur annonce le courant autorisé. 26,7 % : 16 A. 53,3 % : 32 A.
+> Borne de recharge
+: an:borne
+@Pilotage de la recharge|pilotage énergétique,recharge pilotée
+= La borne baisse ou coupe toute seule quand la maison consomme beaucoup.
+> Délesteur, TIC, Borne de recharge
+: fi:f_ve_19h tp:nrj3
+`
+);
+dico(
+  'cht',
+  `
+@Implantation|implanter,traçage
+= Tracer au mur la place de chaque boîte avant de percer.
+? Au laser ou au cordeau, à partir du trait de niveau, pas à partir du sol brut qui n'est jamais plat.
+> Trait de niveau, Boîte d'encastrement
+@Trait de niveau|trait de 1 mètre
+= La ligne tracée tout autour des pièces à 1 m du sol fini. Toutes les hauteurs se comptent depuis elle.
+> Implantation
+@Sol fini
+= Le niveau du sol une fois le carrelage posé.
+! Avant la chape, il manque souvent 10 cm. On demande la cote avant de percer.
+> Trait de niveau
+@Faux plafond|plénum
+= Le plafond suspendu sous le vrai, avec un vide où passent gaines et câbles.
+! Les câbles s'accrochent à la structure, ils ne reposent pas sur les plaques.
+> Spot encastré, Conduit
+@Cloison creuse|cloison en plaques,placo,plaque de plâtre
+= Un mur fait de plaques vissées sur des rails métalliques.
+! Un rail coupant blesse un isolant : on protège le passage.
+> Boîte d'encastrement
+@Pré-câblage|préfilée,gaine préfilée
+= Passer gaines et câbles avant la fermeture des murs.
+> Gaine ICTA
+@Étanchéité à l'air
+= Empêcher l'air de fuir par les murs. Les boîtes et gaines sont un point faible : on prend des boîtes étanches et on bouche les gaines.
+> Boîte d'encastrement, RE2020
+@Devis
+= Le prix annoncé avant les travaux, détaillé et signé par le client.
+? Il liste les fournitures, la main-d'œuvre, la TVA, la durée de validité. Signé, il engage les deux.
+> TVA, Avenant
+: to:t-devis tp:cli3
+@Avenant
+= Le complément signé quand on ajoute ou change quelque chose au devis.
+! Un « tant que vous êtes là » accepté de vive voix se paie rarement.
+> Devis
+@TVA
+= La taxe ajoutée au prix hors taxes.
+* Taux normal : 20 %
+* Travaux dans un logement de plus de 2 ans : 10 %
+* Certains travaux d'économie d'énergie : 5,5 %
+> Devis
+: an:pourcent
+@Décennale|garantie décennale
+= L'assurance obligatoire qui couvre, pendant dix ans, les dommages graves causés à un bâtiment.
+? L'installateur donne son attestation avant de commencer.
+> Consuel, Devis
+@Réception des travaux|°réception
+= Le moment où le client accepte les travaux, avec ou sans réserves. Les garanties partent de ce jour.
+> Décennale, DOE
+@PIRL|escabeau,échafaudage
+= La plateforme roulante individuelle, avec garde-corps, pour travailler un peu en hauteur.
+? L'échelle sert à monter, pas à travailler longtemps dessus.
+> EPC
+@TMS|troubles musculosquelettiques
+= Les douleurs et blessures dues aux gestes répétés et aux charges : dos, épaules, poignets, genoux.
+> EPI
+: an:porter
+`
+);
+
+// ─── src/65-dictionnaire/72i_dico_mots_touchables.js ───
+/**
+ * Les mots du métier, soulignés dans les textes de l'application.
+ *
+ * Un observateur attend que l'écran se pose, puis parcourt les textes neufs. Chaque mot n'est souligné qu'une fois par partie.
+ * Jamais dans un bouton, un titre, un schéma, une question pas encore répondue, un examen ou un jeu.
+ */
+let DICO_R = null;
+function dicoMotif() {
+  if (DICO_R) return DICO_R;
+  const D = dicoTout(),
+    A = new Map();
+  for (const e of D.L) {
+    if (e.f === 'voc') continue; // définition courte : le dictionnaire suffit
+    for (const a of [e.nt ? '°' : e.t, ...e.a]) {
+      if (a[0] === '°' || a.length < 2) continue;
+      const n = dicoN(a);
+      if (!A.has(n))
+        A.set(n, { e, a, sig: a.length < 4 || (/[A-Z].*[A-Z0-9]/.test(a) && !/[a-zà-ÿ]{2}/.test(a)) });
+    }
+  }
+  const src = [...A.values()]
+    .map(o => o.a)
+    .sort((a, b) => b.length - a.length)
+    .map(a =>
+      a
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/['’]/g, "['’]")
+        .replace(/-/g, '[-‑]')
+        .split(' ')
+        .map(w => (/[a-zà-ÿ]{3}$/i.test(w) && !/[sxz]$/i.test(w) ? w + '[sx]?' : w))
+        .join('[\\s\\u00a0\\u202f]+')
+    );
+  return (DICO_R = {
+    A,
+    re: new RegExp(`(^|[^\\p{L}\\d²])(${src.join('|')})(?![\\p{L}\\d]|-\\p{L})`, 'giu')
+  });
+}
+/** Le mot trouvé dans un texte : la fiche, ou rien si un sigle n'est pas écrit en capitales. */
+function dicoMot(t) {
+  const { A } = dicoMotif(),
+    n = dicoN(t),
+    o =
+      A.get(n) ||
+      A.get(n.replace(/[sx]$/, '')) ||
+      A.get(n.replace(/[sx](?= |$)/g, '')) ||
+      A.get(n.replace(/[sx](?= )/, ''));
+  return !o || (o.sig && t.replace(/s$/, '') !== o.a.replace(/s$/, '')) ? null : o.e;
+}
+const DICO_OU = 'p,li,td,dd,.an-x,.fb,.key,.warn,.chant,.dc-w,blockquote,figcaption',
+  DICO_PAS =
+    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
+function dicoSouligne(racine) {
+  if (S.dico && S.dico.non) return;
+  const { re } = dicoMotif(),
+    B = [];
+  if (racine.matches && racine.matches(DICO_OU)) B.push(racine);
+  racine.querySelectorAll('h2,h3,' + DICO_OU).forEach(x => B.push(x));
+  const fiche =
+    racine.closest && racine.closest('#dico') && DICO_P.length ? DICO_P[DICO_P.length - 1].e : null;
+  let vus = new Set(fiche ? [fiche] : []);
+  for (const b of B) {
+    if (/^H[23]$/.test(b.tagName)) {
+      if (!fiche) vus = new Set();
+      continue;
+    }
+    if (b._dc === b.textContent || b.closest(DICO_PAS)) continue;
+    b._dc = b.textContent;
+    b.querySelectorAll('.mot').forEach(m => vus.add(dicoGet(m.dataset.mot)));
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT),
+      T = [];
+    while (w.nextNode())
+      if (w.currentNode.data.trim().length > 1 && !w.currentNode.parentNode.closest(DICO_PAS))
+        T.push(w.currentNode);
+    for (const t of T) {
+      re.lastIndex = 0;
+      let m,
+        i = 0,
+        F = null;
+      const s = t.data;
+      while ((m = re.exec(s))) {
+        const e =
+          /^contact direct$/i.test(m[2]) && / entre/.test(s.slice(re.lastIndex, re.lastIndex + 6))
+            ? null
+            : dicoMot(m[2]);
+        re.lastIndex = m.index + m[0].length;
+        if (!e || vus.has(e)) continue;
+        vus.add(e);
+        F = F || document.createDocumentFragment();
+        const d = m.index + m[1].length,
+          x = document.createElement('span');
+        x.className = 'mot';
+        x.dataset.mot = e.id;
+        x.setAttribute('role', 'button');
+        x.tabIndex = 0;
+        x.textContent = m[2];
+        F.append(s.slice(i, d), x);
+        i = d + m[2].length;
+      }
+      if (F) {
+        F.append(s.slice(i));
+        t.replaceWith(F);
+      }
+    }
+    b._dc = b.textContent;
+  }
+}
+function dicoVeille() {
+  let att = new Set(),
+    t = 0;
+  const passe = () => {
+    t = 0;
+    const L = [...att].filter(x => x.isConnected);
+    att = new Set();
+    for (const x of L) if (!L.some(y => y !== x && y.contains(x))) dicoSouligne(x);
+  };
+  new MutationObserver(M => {
+    for (const m of M)
+      for (const n of m.addedNodes) {
+        const x = n.nodeType === 1 ? n : n.parentNode;
+        if (!x || x.nodeType !== 1 || (x.classList && x.classList.contains('mot'))) continue;
+        if (x.closest('svg,canvas,.nomot,.cj-g,.rn-g')) continue;
+        att.add(x);
+      }
+    if (att.size && !t) t = setTimeout(passe, 180);
+  }).observe(document.body, { childList: true, subtree: true });
+  const ouvre = e => {
+    const m = e.target.closest && e.target.closest('.mot');
+    if (!m || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dicoFiche(m.dataset.mot);
+  };
+  document.addEventListener('click', ouvre, true);
+  document.addEventListener('keydown', ouvre, true);
+}
+
 // ─── src/99-demarrage/99_boot.js ───
 /**
  * Démarrage
@@ -171463,6 +174839,7 @@ S.htab = 'acc'; // toujours l'accueil au lancement
 home();
 compteInit();
 visiteDebut();
+dicoVeille();
 // fin de l'animation d'ouverture (le livre) : au plus tôt 2 s après le début du chargement
 (() => {
   const el = document.getElementById('intro');

@@ -784,6 +784,7 @@ function animJoue(host, id, back, over) {
   if (over) $('#abk').focus({ preventScroll: true });
   const loop = now => {
     if (!cv.isConnected) {
+      if (dicoGarde(cv)) return void setTimeout(() => requestAnimationFrame(loop), 300);
       ro.disconnect();
       return audioStop();
     }
@@ -794,7 +795,7 @@ function animJoue(host, id, back, over) {
     K.dt = joue ? dt : 0;
     K.t += K.dt;
     K.n = 0;
-    if (joue) {
+    if (joue && !(dicoOuvert() && !over)) {
       te += dt;
       const q = Math.min(1, dt * 3.4);
       for (const z in but) p[z] = Math.abs(but[z] - p[z]) < 0.002 ? but[z] : p[z] + (but[z] - p[z]) * q;

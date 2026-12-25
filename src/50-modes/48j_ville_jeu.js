@@ -523,8 +523,9 @@ function vlGame(V, back) {
     jxFx('cadeau');
     const C = vlCartes(V);
     ov(
-      `<div class="rn-card vl-ca"><small>${dNum(Math.floor(V.kwh))} kWh livrés, ${V.N.filter(n => !VL_K[n.k].src).length} lieux</small><h3>Jour ${V.j}</h3><p>Tu reçois 260 m de câble. Et en plus ?</p>${C.map((k, i) => `<button data-c="${i}"><canvas width="112" height="112" data-k="${k}"></canvas><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}</div>`
+      `<div class="rn-card vl-ca"><small>${dNum(Math.floor(V.kwh))} kWh livrés, ${V.N.filter(n => !VL_K[n.k].src).length} lieux</small><h3>Jour ${V.j}</h3><p>Tu reçois 260 m de câble. Et en plus ?</p>${C.map((k, i) => `<button data-c="${i}"><canvas width="112" height="112" data-k="${k}"></canvas><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}<button class="btn vl-re" id="mr">Recommencer une nouvelle ville</button></div>`
     );
+    E('mr').onclick = recommence;
     E('vo')
       .querySelectorAll('canvas')
       .forEach(c => {
@@ -591,6 +592,13 @@ function vlGame(V, back) {
             }
           })
       );
+  };
+  const recommence = () => {
+    record();
+    jxMuffle(false);
+    sv.g = null;
+    save();
+    go(() => vlGame(vlNeuf(Date.now() | 0, V.calme), back));
   };
   const perdu = () => {
     G.st = 'mort';
@@ -678,10 +686,11 @@ function vlGame(V, back) {
     G.st = 'pause';
     jxMuffle(true);
     ov(
-      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ses mètres.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Traverser la rivière coûte 90 m de plus.</li></ul></div>`
+      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><button class="btn" id="h3">Recommencer une nouvelle ville</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ses mètres.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Traverser la rivière coûte 90 m de plus.</li></ul></div>`
     );
     const re = () => (ov(''), (G.st = 'jeu'), jxMuffle(false));
     E('h1').onclick = re;
+    E('h3').onclick = recommence;
     E('h2').onclick = () => {
       record();
       range();

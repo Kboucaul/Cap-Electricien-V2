@@ -87,7 +87,7 @@ M({
 `,
   gloss: [
     ['Surcharge', 'Courant légèrement supérieur au nominal pendant longtemps.'],
-    ['Court-circuit', 'Contact direct entre conducteurs actifs : courant très élevé.'],
+    ['Court-circuit', 'Deux conducteurs actifs qui se touchent : courant très élevé.'],
     ["Défaut d'isolement", 'Une partie active touche une masse : le courant fuit vers la terre.'],
     ['Disjoncteur magnétothermique', 'Protège contre surcharge (thermique) et court-circuit (magnétique).'],
     ['Calibre (In)', "Courant nominal d'un disjoncteur : 10, 16, 20, 32 A…"],

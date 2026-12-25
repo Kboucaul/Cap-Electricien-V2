@@ -474,7 +474,8 @@ function filmJoue(id, back) {
   };
   let img = 0;
   const loop = now => {
-    if (!cvOk()) return audioStop();
+    if (!cvOk())
+      return dicoGarde(svg) ? void setTimeout(() => requestAnimationFrame(loop), 300) : audioStop();
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
@@ -482,7 +483,7 @@ function filmJoue(id, back) {
     const e = F.st[k];
     svg.classList.toggle('stop', !joue);
     svg.classList.toggle('parle', joue && !!attend);
-    if (joue && !pose) {
+    if (joue && !pose && !dicoOuvert()) {
       te += dt;
       const A = e.acts || [],
         n = Math.min(A.length, Math.floor((te - 0.7) / FILM_DT) + 1);

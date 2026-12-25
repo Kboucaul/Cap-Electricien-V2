@@ -82,6 +82,15 @@ const TOOLS = {
     k: 'animation vidéo explication cours animé dessin schéma voix écouter',
     run: () => go(() => animHome(home))
   },
+  't-mots': {
+    t: 'cours',
+    g: 'Retrouver vite',
+    i: 'book',
+    n: 'Le dictionnaire',
+    d: 'chaque mot du métier expliqué, avec les animations et les films qui en parlent',
+    k: 'dictionnaire lexique vocabulaire mot définition glossaire fiche',
+    run: () => go(() => dicoHome(home))
+  },
   't-search': {
     t: 'cours',
     g: 'Retrouver vite',

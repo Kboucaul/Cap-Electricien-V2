@@ -101,19 +101,21 @@ function searchView(back = home, q0 = '') {
     const qs = inp.value.trim();
     S.lastSearch = qs;
     const R = qs.length < 2 ? [] : searchIndex(qs),
-      T = qs.length < 2 ? [] : toolSearch(qs);
+      T = qs.length < 2 ? [] : toolSearch(qs),
+      D = qs.length < 2 ? [] : dicoCherche(qs);
     $('#sr').innerHTML =
       qs.length < 2
         ? `<p class="muted">Tape au moins 2 lettres. La recherche porte sur les ateliers, les jeux, le cours et le vocabulaire des ${MODS.length} chapitres.</p>`
-        : !R.length && !T.length
+        : !R.length && !T.length && !D.length
           ? `<p class="muted">Rien trouvé pour « ${esc(qs)} ». Essaie un autre mot ou une orthographe plus simple.</p>`
-          : `${T.length ? `<div class="tools two">${T.map(toolBtn).join('')}</div>` : ''}<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''} du cours</p><div class="sres">${R.map(
+          : `${D.length ? `<div class="sr-d">${D.map(e => `<button class="dch-m" data-dico="${e.id}" style="--c:${DICO_F[e.f][2]}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`).join('')}</div>` : ''}${T.length ? `<div class="tools two">${T.map(toolBtn).join('')}</div>` : ''}<p class="muted">${R.length} passage${R.length > 1 ? 's' : ''} du cours</p><div class="sres">${R.map(
               (r, i) => {
                 const m = MODS.find(x => x.id === r.m);
                 return `<button class="sr" data-i="${i}" style="--c:${m.col}"><small>${esc(r.mt)} › ${esc(r.h)}</small><span>${hiQ(r.txt.length > 260 ? r.txt.slice(0, 257) + '…' : r.txt, qs)}</span></button>`;
               }
             ).join('')}</div>`;
     toolBind($('#sr'));
+    $$('#sr [data-dico]').forEach(b => (b.onclick = () => dicoFiche(b.dataset.dico)));
     if (!isPro()) T.forEach(id => PRO_TOOLS[id] && lockBtn($('#' + id), PRO_TOOLS[id]));
     $$('[data-i]').forEach(
       b =>
