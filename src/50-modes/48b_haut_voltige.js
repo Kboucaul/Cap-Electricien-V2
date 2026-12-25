@@ -619,8 +619,22 @@ function hvScene(root, cv, m, back, mode) {
           jxFx(ok ? 'juste' : 'faux');
           G.vues.push({ it, d: 'question de secours', ok });
           E('hfb').innerHTML =
-            `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div><button class="btn y" id="h1">${!ok ? 'Voir mon résultat' : k + 1 >= N ? 'Redécoller' : 'Suivante'}</button>`;
-          E('h1').onclick = () => (!ok ? fin() : ++k >= N ? relance() : pas());
+            `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div>${ok ? `<button class="btn y" id="h1">${k + 1 >= N ? 'Redécoller' : 'Suivante'}</button>` : ''}`;
+          if (!ok) {
+            const c = E('hov').querySelector('.sv-card'),
+              ko = c.querySelectorAll('.rn-n i')[k];
+            c.querySelector('h3').outerHTML = jxPerdu(
+              G.sc,
+              sv.best || 0,
+              ' points',
+              'Mauvaise réponse : le vol s’arrête ici.',
+              '<button class="btn y" id="h1">Voir mon résultat</button>'
+            );
+            if (ko) ko.className = 'ko';
+            E('h1').onclick = fin;
+            return E('hov').scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          E('h1').onclick = () => (++k >= N ? relance() : pas());
           E('h1').scrollIntoView({ block: 'nearest' });
         });
       };

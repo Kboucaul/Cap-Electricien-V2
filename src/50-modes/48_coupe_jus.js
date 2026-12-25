@@ -405,7 +405,8 @@ function cjHome(back = home) {
 
 let CJ = null;
 function cjGame(mode, back) {
-  const sv = cjS();
+  const sv = cjS(),
+    rec0 = sv.best || 0; // le record avant cette partie
   app.innerHTML = `<div class="cj-g" id="jg"><div class="cj-top"><button class="cj-ib" id="jp" aria-label="Pause">${ic('pause2')}</button><div class="cj-sc"><b id="js">0</b><small>niveau <span id="jl">1</span></small></div><div class="cj-nx"><small>après</small><canvas id="jn"></canvas></div></div>
  <div class="cj-df" id="jd" aria-label="Défauts restants"></div>
  <div class="cj-b" id="jb"><canvas id="jf"></canvas><canvas id="jc"></canvas></div>
@@ -963,23 +964,32 @@ function cjGame(mode, back) {
         rec(it, ok);
         jxFx(ok ? 'juste' : 'faux');
         E('jfb').innerHTML =
-          `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div><button class="btn y" id="jok">${ok ? 'Reprendre' : 'Voir mon score'}</button>`;
-        E('jok').onclick = ok
-          ? () => {
-              ov('');
-              for (let r = 0; r < 6; r++)
-                for (let c = 0; c < CJ_W; c++) {
-                  const q = G.g[r][c];
-                  if (!q || q.t) continue;
-                  eclats(c, r, CJ_C[q.c].e, 5);
-                  G.g[r][c] = null;
-                }
-              for (let c = 0; c < CJ_W; c++) if (G.g[6][c] && G.g[6][c].k === 'u') G.g[6][c].k = '';
-              G.flash = 0.6;
-              jxFx('survolte');
-              tombe();
+          `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div>${ok ? '<button class="btn y" id="jok">Reprendre</button>' : ''}`;
+        if (!ok) {
+          E('jov').querySelector('h3').outerHTML = jxPerdu(
+            G.sc,
+            rec0,
+            ' points',
+            'Mauvaise réponse : l’armoire reste pleine.',
+            '<button class="btn y" id="jok">Voir mon score</button>'
+          );
+          E('jok').onclick = over;
+          return E('jov').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        E('jok').onclick = () => {
+          ov('');
+          for (let r = 0; r < 6; r++)
+            for (let c = 0; c < CJ_W; c++) {
+              const q = G.g[r][c];
+              if (!q || q.t) continue;
+              eclats(c, r, CJ_C[q.c].e, 5);
+              G.g[r][c] = null;
             }
-          : over;
+          for (let c = 0; c < CJ_W; c++) if (G.g[6][c] && G.g[6][c].k === 'u') G.g[6][c].k = '';
+          G.flash = 0.6;
+          jxFx('survolte');
+          tombe();
+        };
         E('jok').scrollIntoView({ block: 'nearest' });
       });
     };
@@ -987,7 +997,7 @@ function cjGame(mode, back) {
   const over = () => {
     garde();
     jxMus(null);
-    const best = G.sc >= sv.best && G.sc > 0;
+    const best = G.sc > rec0;
     ov(
       `<div class="rn-card jx-end"><small>${CJ_M[mode].n} · niveau ${G.lv}</small><h3>${dNum(G.sc)} points</h3><p>${best ? 'Ton nouveau record !' : `Record : ${dNum(sv.best)}`}</p>${jeuSavoir()}<button class="btn y" id="jok">Rejouer</button><button class="btn" id="jno">Retour</button></div>`
     );

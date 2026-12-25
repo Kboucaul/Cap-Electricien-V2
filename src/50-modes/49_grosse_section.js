@@ -179,6 +179,7 @@ function g2kView(back = home) {
     fini = false;
     sv.an = 2;
     sv.se = 2;
+    sv.r0 = sv.best || 0; // le record avant cette partie
     pose();
     pose();
     garde();
@@ -352,8 +353,19 @@ function g2kView(back = home) {
         rec(it, ok);
         jxFx(ok ? 'juste' : 'faux');
         E('gfb').innerHTML =
-          `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div><button class="btn y" id="g1">${ok ? 'Couper les petits fils' : 'Voir mon score'}</button>`;
-        E('g1').onclick = () => (ok ? coupe() : perdu());
+          `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div>${ok ? '<button class="btn y" id="g1">Couper les petits fils</button>' : ''}`;
+        if (!ok) {
+          E('gov').querySelector('h3').outerHTML = jxPerdu(
+            sc,
+            sv.r0 == null ? sv.best : sv.r0,
+            ' points',
+            'Mauvaise réponse : la goulotte reste pleine.',
+            '<button class="btn y" id="g1">Voir mon score</button>'
+          );
+          E('g1').onclick = perdu;
+          return E('gov').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        E('g1').onclick = coupe;
         E('g1').scrollIntoView({ block: 'nearest' });
       });
     };
@@ -385,7 +397,7 @@ function g2kView(back = home) {
   };
   const perdu = () => {
     const m = Math.max(...T.map(t => t.v)),
-      rec1 = sc >= sv.best && sc > 0;
+      rec1 = sc > 0 && (sv.r0 == null ? sc >= sv.best : sc > sv.r0);
     fini = true;
     garde();
     jxFx('mort');

@@ -881,3 +881,51 @@ html:has(.cj-g, .sv, .hv) body {
 #jxs button {
   font-size: 14px;
 }
+/* Partie perdue : le verdict, tout en haut de la carte */
+.jx-per {
+  margin: -18px -18px 16px;
+  padding: 20px 18px 18px;
+  border-radius: 22px 22px 0 0;
+  background: #b3261e;
+  color: #fff;
+}
+.jx-per.rec {
+  background: #14703d;
+}
+.jx-per h3 {
+  color: #fff;
+}
+.jx-per p {
+  margin: 0;
+  font-size: 17px;
+}
+.jx-pn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.jx-pn span {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff24;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.jx-pn b {
+  display: block;
+  font-size: 25px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.rn-card .jx-pd {
+  font-weight: 800;
+}
+.jx-per .btn:not(.y) {
+  border: 0;
+  background: #ffffff2e;
+  color: #fff;
+}
+.rn-n i.ko {
+  background: #e5484d;
+}

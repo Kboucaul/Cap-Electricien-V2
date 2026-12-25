@@ -125,7 +125,9 @@ function jxMus(k) {
       JXS.mus.gain.setValueAtTime(1, t);
       s.start(t, 0.12);
       JX_SRC = { s, g, k };
-      for (const q in JX_BUF) if (q !== k && !(k === 'survolte' && q === 'boss') && !(k === 'boss' && q === 'survolte')) delete JX_BUF[q];
+      for (const q in JX_BUF)
+        if (q !== k && !(k === 'survolte' && q === 'boss') && !(k === 'boss' && q === 'survolte'))
+          delete JX_BUF[q];
     },
     () => {} // hors ligne avant la première écoute : on joue sans musique
   );

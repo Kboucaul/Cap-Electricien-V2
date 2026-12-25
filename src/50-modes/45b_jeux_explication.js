@@ -39,6 +39,15 @@ function jxExpl(ov, it, ok, bon, donne, suite) {
     suite();
   };
 }
+/**
+ * Question de secours ratée : on le dit tout de suite, en haut, avec le score et le record.
+ * n : score, rec : ancien record, u : unité, quoi : ce qui s'arrête, b : boutons (HTML).
+ */
+const jxPerdu = (n, rec, u, quoi, b) => {
+  const f = v => dNum(v) + u,
+    bat = n > rec && n > 0;
+  return `<div class="jx-per${bat ? ' rec' : ''}"><h3>${bat ? 'Perdu, mais record battu !' : 'C’est perdu'}</h3><p>${quoi}</p><div class="jx-pn"><span><b>${f(n)}</b>cette partie</span><span><b>${rec ? f(rec) : 'aucun'}</b>${bat ? 'ancien record' : 'ton record'}</span></div><p class="jx-pd">${bat ? (rec ? `${f(n - rec)} de plus que ton record.` : 'Ton premier record.') : n === rec ? 'Tout juste ton record.' : `Il te manquait ${f(rec - n)} pour ton record.`}</p>${b}</div>`;
+};
 /** Fin de partie : toutes les questions posées, avec l'explication. L = [{ it, d, ok }] */
 function jxRevoir(L) {
   if (!L.length) return '';

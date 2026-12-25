@@ -1426,8 +1426,30 @@ function runGame(back) {
         } else {
           note(it, extra || 'trop tard');
           const pr = 100;
-          E('rfb').innerHTML =
-            `<div class="fb ko">${explainHTML(it, false, '')}</div>${sv.bourse >= pr ? `<button class="btn y" id="rre">Recommencer la série · ${pr} éclairs</button>` : ''}<button class="btn" id="rnx">Voir mon résultat</button>`;
+          const carte = D.so.querySelector('.sv-card'),
+            bt = `${sv.bourse >= pr ? `<button class="btn y" id="rre">Retenter la série · ${pr} éclairs</button>` : ''}<button class="btn${sv.bourse >= pr ? '' : ' y'}" id="rnx">Voir mon résultat</button>`,
+            m = Math.floor(G.m);
+          E('rfb').innerHTML = `<div class="fb ko">${explainHTML(it, false, '')}</div>`;
+          // le verdict d'abord : perdu, la distance, le record ; la correction est juste en dessous
+          carte.querySelector('header').outerHTML =
+            G.defi != null
+              ? `<div class="jx-per"><h3>C’est perdu</h3><p>${esc(RUN_BOSS[G.defi].n)} gagne ce duel.</p>${bt}</div>`
+              : jxPerdu(
+                  m,
+                  sv.best || 0,
+                  ' m',
+                  extra
+                    ? 'Trop tard : la course s’arrête ici.'
+                    : 'Mauvaise réponse : la course s’arrête ici.',
+                  bt
+                );
+          carte.querySelector('.rn-tm').hidden = true;
+          const ko = carte.querySelectorAll('.rn-n i')[k];
+          if (ko) ko.className = 'ko';
+          if (G.defi == null && m > (sv.best || 0) && m > 100) {
+            jxFx('record');
+            fxConfetti(carte.querySelector('.jx-pn b'), 50);
+          }
           E('rnx').onclick = fin;
           if (E('rre'))
             E('rre').onclick = () => {
@@ -1436,7 +1458,7 @@ function runGame(back) {
               k = 0;
               etape();
             };
-          E('rnx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          D.so.scrollTo({ top: 0, behavior: 'smooth' });
         }
       };
       D.so.onclick = null;
