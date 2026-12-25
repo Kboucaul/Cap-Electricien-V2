@@ -88,10 +88,8 @@
 }
 .ap-x b,
 .ap-ok b {
-  padding: 0 4px;
-  border-radius: 6px;
-  background: #ffcf1a;
-  color: #14204a;
+  color: light-dark(#0b1433, #fff);
+  font-weight: 900;
 }
 .ap-m {
   margin: 0 0 8px;

@@ -47,7 +47,7 @@ const VISITE = [
     o: 'lire',
     q: '#t-mots',
     t: 'Cours : le dictionnaire',
-    x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
+    x: 'Dans les textes, un mot surligné en jaune s’ouvre quand tu le touches. Ici, tu as la liste complète.'
   },
   {
     o: 'rev',
@@ -284,8 +284,8 @@ const EMPLOI = [
   ],
   [
     'book',
-    'Les mots soulignés',
-    'Un mot souligné en pointillé s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
+    'Les mots surlignés en jaune',
+    'Un mot surligné en jaune s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
     'Ouvrir le dictionnaire',
     () => dicoHome(emploiHome)
   ],

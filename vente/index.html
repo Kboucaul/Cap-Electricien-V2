@@ -13120,11 +13120,8 @@ button.fun,
   text-wrap: pretty;
 }
 .an-x b {
-  padding: 0 4px;
-  border-radius: 5px;
-  background: #ffcf1a;
-  color: #14204a;
-  font-weight: 800;
+  color: light-dark(#0b1433, #fff);
+  font-weight: 900;
 }
 .an-r {
   margin: 0 0 14px;
@@ -13634,10 +13631,8 @@ button.fun,
 }
 .ap-x b,
 .ap-ok b {
-  padding: 0 4px;
-  border-radius: 6px;
-  background: #ffcf1a;
-  color: #14204a;
+  color: light-dark(#0b1433, #fff);
+  font-weight: 900;
 }
 .ap-m {
   margin: 0 0 8px;
@@ -28777,21 +28772,22 @@ body.pa-on .an-f {
   color: var(--ink2);
 }
 
-/* Le dictionnaire : mots soulignés, fiche, page */
+/* Le dictionnaire : mots surlignés, fiche, page.
+   Surligné en jaune = le mot a une fiche, on peut le toucher. En gras = important, sans fiche. */
 .mot {
-  border-bottom: 2px dotted light-dark(#2457c5, #8fb0ff);
+  margin: 0 1px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: #ffcf1a;
+  color: #14204a;
   cursor: pointer;
-  -webkit-tap-highlight-color: #ffcf1a66;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-tap-highlight-color: #ffffff66;
 }
 .mot:focus-visible {
-  outline: 3px solid #ffcf1a;
+  outline: 3px solid light-dark(#14204a, #fff);
   outline-offset: 2px;
-  border-radius: 3px;
-}
-.fb.ok .mot,
-.fb.ko .mot,
-.an-x b .mot {
-  border-bottom-color: currentColor;
 }
 #dico {
   position: fixed;
@@ -176748,7 +176744,7 @@ const VISITE = [
     o: 'lire',
     q: '#t-mots',
     t: 'Cours : le dictionnaire',
-    x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
+    x: 'Dans les textes, un mot surligné en jaune s’ouvre quand tu le touches. Ici, tu as la liste complète.'
   },
   {
     o: 'rev',
@@ -176985,8 +176981,8 @@ const EMPLOI = [
   ],
   [
     'book',
-    'Les mots soulignés',
-    'Un mot souligné en pointillé s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
+    'Les mots surlignés en jaune',
+    'Un mot surligné en jaune s’ouvre quand tu le touches : ce que c’est, comment ça marche, les valeurs à retenir, les pièges, et les animations ou les films qui en parlent. Quand tu fermes la fiche, tu es toujours au même endroit.',
     'Ouvrir le dictionnaire',
     () => dicoHome(emploiHome)
   ],
@@ -177812,7 +177808,7 @@ const PRES_G = {
  *
  * Les fiches sont écrites dans les fichiers 72b à 72h, en texte (format expliqué en tête de 72b).
  * dicoTout() les lit une seule fois, puis ajoute une fiche courte pour chaque mot du vocabulaire des chapitres qui n'en a pas.
- * Les mots connus sont soulignés dans les textes de l'application (72i) ; les toucher ouvre leur fiche par-dessus l'écran.
+ * Les mots connus sont surlignés en jaune dans les textes de l'application (72i) ; les toucher ouvre leur fiche par-dessus l'écran.
  * État enregistré : S.dico = { vu: { id: date } }
  */
 const DICO_SRC = [];
@@ -178190,7 +178186,7 @@ function dicoHome(back = home, ouvre = null) {
     jour = L.filter(e => e.f !== 'voc')[Math.floor(Date.now() / 864e5) % L.filter(e => e.f !== 'voc').length];
   let f = S.dico.f || '';
   app.innerHTML = `<div class="wrap dch"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="ht"><h1>Le dictionnaire</h1><p>${D.L.length} mots du métier. Tu en as lu ${n}. Partout dans l’appli, un mot souligné en pointillé s’ouvre d’un toucher.</p></header>
+ <header class="ht"><h1>Le dictionnaire</h1><p>${D.L.length} mots du métier. Tu en as lu ${n}. Partout dans l’appli, un mot surligné en jaune s’ouvre d’un toucher.</p></header>
  <div class="cn-search">${ic('search')}<input type="search" id="dq" placeholder="Chercher un mot" aria-label="Chercher un mot" autocomplete="off" enterkeyhint="search"></div>
  <button class="dch-j" id="dj"><small>Le mot du jour</small><b>${esc(jour.t)}</b><span>${esc(jour.d)}</span></button>
  <div class="dch-f" role="group" aria-label="Familles">${['', ...F].map(k => `<button data-f="${k}" aria-pressed="${k === f}">${k ? DICO_F[k][0] : 'Tout'}</button>`).join('')}</div>
@@ -180665,23 +180661,26 @@ dico(
 
 // ─── src/65-dictionnaire/72i_dico_mots_touchables.js ───
 /**
- * Les mots du métier, soulignés dans les textes de l'application.
+ * Les mots du métier, surlignés en jaune dans les textes de l'application.
  *
- * Un observateur attend que l'écran se pose, puis parcourt les textes neufs. Chaque mot n'est souligné qu'une fois par partie.
+ * Un observateur attend que l'écran se pose, puis parcourt les textes neufs. Chaque mot n'est surligné qu'une fois par partie.
  * Jamais dans un bouton, un titre, un schéma, une question pas encore répondue, un examen ou un jeu.
  */
 let DICO_R = null;
 function dicoMotif() {
   if (DICO_R) return DICO_R;
   const D = dicoTout(),
-    A = new Map();
+    A = new Map(),
+    G = new Map();
   for (const e of D.L) {
     if (e.f === 'voc') continue; // définition courte : le dictionnaire suffit
-    for (const a of [e.nt ? '°' : e.t, ...e.a]) {
-      if (a[0] === '°' || a.length < 2) continue;
-      const n = dicoN(a);
-      if (!A.has(n))
-        A.set(n, { e, a, sig: a.length < 4 || (/[A-Z].*[A-Z0-9]/.test(a) && !/[a-zà-ÿ]{2}/.test(a)) });
+    for (const x of [e.nt ? '°' + e.t : e.t, ...e.a]) {
+      const a = x.replace(/^°/, ''),
+        n = dicoN(a),
+        o = { e, a, sig: a.length < 4 || (/[A-Z].*[A-Z0-9]/.test(a) && !/[a-zà-ÿ]{2}/.test(a)) };
+      if (a.length < 2) continue;
+      if (!G.has(n)) G.set(n, o); // mot mis en gras tout seul : les formes « ° » comptent aussi
+      if (x[0] !== '°' && !A.has(n)) A.set(n, o);
     }
   }
   const src = [...A.values()]
@@ -180698,12 +180697,13 @@ function dicoMotif() {
     );
   return (DICO_R = {
     A,
+    G,
     re: new RegExp(`(^|[^\\p{L}\\d²])(${src.join('|')})(?![\\p{L}\\d]|-\\p{L})`, 'giu')
   });
 }
 /** Le mot trouvé dans un texte : la fiche, ou rien si un sigle n'est pas écrit en capitales. */
-function dicoMot(t) {
-  const { A } = dicoMotif(),
+function dicoMot(t, gras) {
+  const A = dicoMotif()[gras ? 'G' : 'A'],
     n = dicoN(t),
     o =
       A.get(n) ||
@@ -180714,8 +180714,17 @@ function dicoMot(t) {
 }
 const DICO_OU = 'p,li,td,dd,.an-x,.fb,.key,.warn,.chant,.dc-w,blockquote,figcaption',
   DICO_PAS =
-    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,.pa-ms,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer';
-function dicoSouligne(racine) {
+    '#ex,#crex,#hex,button,a,label,summary,svg,canvas,input,textarea,select,h1,h2,h3,h4,h5,h6,th,.nomot,.mot,.fx,.back,.note,.muted,.ht,.jx,.cj-g,.rn-g,.sv-g,.vl-g,.rn-ov,.exam,.boite,.bo-g,.dch,#pabar,.cab-d,.bo-in,.l3-sub,.mlab,.sv-logo,.tag,.pa-src,.pa-ms,#toast,.vg,.dc-a,.dc-d,.card .q,.qst,.flm-q,.lec-f h2,header,nav,footer,.foot,.rf-l,.sos-5,.sos-pl,.em-l,.em-g,.tbhint,.bo-pt,.cab-steps,.l3-note,.xe-d';
+function dicoSpan(e, t) {
+  const x = document.createElement('span');
+  x.className = 'mot';
+  x.dataset.mot = e.id;
+  x.setAttribute('role', 'button');
+  x.tabIndex = 0;
+  x.textContent = t;
+  return x;
+}
+function dicoSurligne(racine) {
   if (S.dico && S.dico.non) return;
   const { re } = dicoMotif(),
     B = [];
@@ -180732,6 +180741,15 @@ function dicoSouligne(racine) {
     if (b._dc === b.textContent || b.closest(DICO_PAS)) continue;
     b._dc = b.textContent;
     b.querySelectorAll('.mot').forEach(m => vus.add(dicoGet(m.dataset.mot)));
+    // un mot important écrit seul en gras (« courant », « pince ») : sa fiche, même si la forme est trop banale ailleurs
+    b.querySelectorAll('b,strong').forEach(g => {
+      if (g.childNodes.length !== 1 || g.firstChild.nodeType !== 3 || g.closest(DICO_PAS)) return;
+      const t = g.textContent.trim(),
+        e = t.length > 1 && t.length < 40 && dicoMot(t, true);
+      if (!e || vus.has(e)) return;
+      vus.add(e);
+      g.replaceChildren(dicoSpan(e, g.textContent));
+    });
     const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT),
       T = [];
     while (w.nextNode())
@@ -180750,16 +180768,12 @@ function dicoSouligne(racine) {
             : dicoMot(m[2]);
         re.lastIndex = m.index + m[0].length;
         if (!e || vus.has(e)) continue;
+        // une ligne rangée en colonnes se casserait en morceaux
+        if (/flex|grid/.test(getComputedStyle(t.parentNode).display)) break;
         vus.add(e);
         F = F || document.createDocumentFragment();
-        const d = m.index + m[1].length,
-          x = document.createElement('span');
-        x.className = 'mot';
-        x.dataset.mot = e.id;
-        x.setAttribute('role', 'button');
-        x.tabIndex = 0;
-        x.textContent = m[2];
-        F.append(s.slice(i, d), x);
+        const d = m.index + m[1].length;
+        F.append(s.slice(i, d), dicoSpan(e, m[2]));
         i = d + m[2].length;
       }
       if (F) {
@@ -180777,7 +180791,7 @@ function dicoVeille() {
     t = 0;
     const L = [...att].filter(x => x.isConnected);
     att = new Set();
-    for (const x of L) if (!L.some(y => y !== x && y.contains(x))) dicoSouligne(x);
+    for (const x of L) if (!L.some(y => y !== x && y.contains(x))) dicoSurligne(x);
   };
   new MutationObserver(M => {
     for (const m of M)

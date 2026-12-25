@@ -1,18 +1,19 @@
-/* Le dictionnaire : mots soulignés, fiche, page */
+/* Le dictionnaire : mots surlignés, fiche, page.
+   Surligné en jaune = le mot a une fiche, on peut le toucher. En gras = important, sans fiche. */
 .mot {
-  border-bottom: 2px dotted light-dark(#2457c5, #8fb0ff);
+  margin: 0 1px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: #ffcf1a;
+  color: #14204a;
   cursor: pointer;
-  -webkit-tap-highlight-color: #ffcf1a66;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-tap-highlight-color: #ffffff66;
 }
 .mot:focus-visible {
-  outline: 3px solid #ffcf1a;
+  outline: 3px solid light-dark(#14204a, #fff);
   outline-offset: 2px;
-  border-radius: 3px;
-}
-.fb.ok .mot,
-.fb.ko .mot,
-.an-x b .mot {
-  border-bottom-color: currentColor;
 }
 #dico {
   position: fixed;

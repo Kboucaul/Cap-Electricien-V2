@@ -112,11 +112,8 @@
   text-wrap: pretty;
 }
 .an-x b {
-  padding: 0 4px;
-  border-radius: 5px;
-  background: #ffcf1a;
-  color: #14204a;
-  font-weight: 800;
+  color: light-dark(#0b1433, #fff);
+  font-weight: 900;
 }
 .an-r {
   margin: 0 0 14px;

@@ -3,7 +3,7 @@
  *
  * Les fiches sont écrites dans les fichiers 72b à 72h, en texte (format expliqué en tête de 72b).
  * dicoTout() les lit une seule fois, puis ajoute une fiche courte pour chaque mot du vocabulaire des chapitres qui n'en a pas.
- * Les mots connus sont soulignés dans les textes de l'application (72i) ; les toucher ouvre leur fiche par-dessus l'écran.
+ * Les mots connus sont surlignés en jaune dans les textes de l'application (72i) ; les toucher ouvre leur fiche par-dessus l'écran.
  * État enregistré : S.dico = { vu: { id: date } }
  */
 const DICO_SRC = [];
@@ -381,7 +381,7 @@ function dicoHome(back = home, ouvre = null) {
     jour = L.filter(e => e.f !== 'voc')[Math.floor(Date.now() / 864e5) % L.filter(e => e.f !== 'voc').length];
   let f = S.dico.f || '';
   app.innerHTML = `<div class="wrap dch"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="ht"><h1>Le dictionnaire</h1><p>${D.L.length} mots du métier. Tu en as lu ${n}. Partout dans l’appli, un mot souligné en pointillé s’ouvre d’un toucher.</p></header>
+ <header class="ht"><h1>Le dictionnaire</h1><p>${D.L.length} mots du métier. Tu en as lu ${n}. Partout dans l’appli, un mot surligné en jaune s’ouvre d’un toucher.</p></header>
  <div class="cn-search">${ic('search')}<input type="search" id="dq" placeholder="Chercher un mot" aria-label="Chercher un mot" autocomplete="off" enterkeyhint="search"></div>
  <button class="dch-j" id="dj"><small>Le mot du jour</small><b>${esc(jour.t)}</b><span>${esc(jour.d)}</span></button>
  <div class="dch-f" role="group" aria-label="Familles">${['', ...F].map(k => `<button data-f="${k}" aria-pressed="${k === f}">${k ? DICO_F[k][0] : 'Tout'}</button>`).join('')}</div>

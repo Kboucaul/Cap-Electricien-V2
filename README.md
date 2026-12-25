@@ -29,7 +29,7 @@ src/
                          diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34h)
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
-  65-dictionnaire/       dictionnaire : fiches (72b à 72h), moteur (72a), mots soulignés dans les textes (72i)
+  65-dictionnaire/       dictionnaire : fiches (72b à 72h), moteur (72a), mots surlignés en jaune dans les textes (72i)
   55-parcours/           parcours par compétence (0 → expert), séance guidée, épreuves de niveau, journées de terrain
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
   70-expert/             niveau Expert (questions, études de cas, calculs), gestes du métier, atelier RJ45,
@@ -115,7 +115,7 @@ Douze parcours de huit niveaux : cinq dans `PAR` (`70d_parcours_liste.js`), troi
 
 - **Visite guidée et mode d'emploi** : `71a_visite.js`. La visite s'ouvre à la première ouverture (`S.tuto`).
 - **Présentation avant chaque atelier** : `PRES` (`71c`) donne la durée, la description, le déroulé, ce que ça travaille et le nombre de captures ; `presente()` (`71b`) l'affiche quand l'outil est lancé seul, jamais dans un parcours. Captures : `img/pres/<id>_<n>.webp`, refaites par `node outils/captures.js [id,id…]` (Playwright).
-- **Dictionnaire** : une fiche est un bloc de texte (format en tête de `72b_mots_grandeurs.js`). Les liens vers cours, animations, films, labos et questions se calculent tout seuls ; une ligne `:` en impose. Une forme précédée de `°` se cherche mais n'est pas soulignée dans les textes. Les mots du vocabulaire des chapitres sans fiche complète s'ajoutent en fiche courte.
+- **Dictionnaire** : une fiche est un bloc de texte (format en tête de `72b_mots_grandeurs.js`). Les liens vers cours, animations, films, labos et questions se calculent tout seuls ; une ligne `:` en impose. Une forme précédée de `°` se cherche mais n'est pas surlignée dans les textes. Surligné en jaune = le mot a une fiche ; en gras = important, sans fiche. Les mots du vocabulaire des chapitres sans fiche complète s'ajoutent en fiche courte.
 - **Lecteur des animations et des films** : cadre commun dans `58a_lecteur.js` (« Suite », « Auto », voix).
 
 ### Cours
