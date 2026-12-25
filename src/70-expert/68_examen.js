@@ -5,7 +5,7 @@
  * questions du jury, jour J, résultats. L'onglet est affiché par home() (30d_accueil.js).
  */
 
-/** Ouvre l'accueil sur l'onglet Examen. */
+/** Ouvre l'accueil sur « Cours et examens », partie Examens (voir HT_VERS, 30c). */
 function examTab() {
   S.htab = 'exam';
   home();

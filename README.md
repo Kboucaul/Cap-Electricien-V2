@@ -79,6 +79,11 @@ Mets toujours une explication : elle s'affiche dans la correction, avec le passa
 
 ### Où est rangé quoi (accueil)
 
+Quatre onglets (`TABS`) : Accueil, Cours et examens, Pratique, Détente.
+« Cours et examens » a trois parties (`SEGS`, `S.hseg`) : Cours, Réviser (`t: 'rev'`), Examens.
+Détente est rangée ainsi : « Ma boîte » en haut, « Jouer en apprenant » (mots croisés, bulles…), « Vraie détente ».
+`S.htab = 'exam'`, `'rev'` ou `'lire'` ouvre directement la bonne partie (`HT_VERS`).
+
 `30c_catalogue.js` est la **seule** liste des outils (`TOOLS`) : chaque outil a une place (`t` : onglet, `g` : groupe).
 Les onglets, la recherche, « Reprendre », « Surprends-moi » et les liens cours → pratique (`PRAT`) la lisent tous.
 L'icône de l'application vient de `outils/logo.svg` (trois fils : phase, neutre, terre).
@@ -202,7 +207,7 @@ Après un changement de version : nouveau nom de fichier dans `lib/`, dans `L3_L
 - `60_expert_banque.js` : 12 domaines (`XPB`), études de cas (`XPC`), calculs générés (`XPG`). Suivi séparé (`x:…` dans
   `S.items`) : la jauge des modules ne bouge pas. Dans un QCM, garder des réponses de longueur voisine.
 - `61_gestes.js` : modes opératoires (`GST`), passeport (`PASS`), atelier RJ45.
-- `68_examen.js` : onglet **Examen** (CAP blanc complet, écrits, jour J, résultats).
+- `68_examen.js` : « Cours et examens », partie **Examens** (CAP blanc complet, écrits, jour J, résultats).
 - `64_annales.js` : 100 sujets numérotés (`AN_N`). Les premiers sont rédigés dans `66_epreuves.js`, les suivants composés par
   tirage reproductible (`anSujet(k, n)`). Attention : modifier les listes change les sujets composés.
 - `63_jury.js` : questions du jury (`JQ`), réponse modèle et points attendus ; `juryOral()` simule l'oral.

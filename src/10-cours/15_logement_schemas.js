@@ -338,7 +338,7 @@ M({
 - Bornier : L, N, PE ; en triphasé L1, L2, L3, N, PE ; moteur U, V, W.
 
 # 5. Les principaux symboles
-Va dans l'onglet **Symboles** pour les voir, les apprendre en jouant et t'entraîner à les dessiner. Points clés :
+Ouvre **Symboles** (Cours et examens, partie Réviser) pour les voir, les apprendre en jouant et t'entraîner à les dessiner. Points clés :
 - Un **contact** est un trait avec une lame inclinée ; NO = ouvert au repos ; NC = la lame passe par-dessus le contact fixe.
 - Une **lampe** = un cercle barré d'une croix.
 - Un **fusible** = un rectangle traversé par un trait.

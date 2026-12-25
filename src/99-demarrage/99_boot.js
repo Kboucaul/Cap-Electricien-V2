@@ -6,6 +6,7 @@
 
 topbar();
 S.htab = 'acc'; // toujours l'accueil au lancement
+S.hseg = 'lire';
 home();
 compteInit();
 visiteDebut();

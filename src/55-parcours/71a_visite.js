@@ -10,7 +10,7 @@ const VISITE = [
     o: 'acc',
     q: '.htabs',
     t: 'Le menu',
-    x: 'Tout est rangé dans six onglets. L’accueil te dit quoi faire aujourd’hui. Les autres, on va les ouvrir ensemble.'
+    x: 'Tout est rangé dans quatre onglets. L’accueil te dit quoi faire aujourd’hui. Les trois autres, on va les ouvrir ensemble.'
   },
   {
     o: 'acc',
@@ -37,17 +37,29 @@ const VISITE = [
     x: 'La flamme compte les jours d’affilée, l’éclair compte tes points. À droite, le carnet (le cours et tes notes) et la calculette. Tu peux les ouvrir au milieu d’un exercice.'
   },
   {
-    o: 'cours',
+    o: 'lire',
     q: '#t-anim',
     t: 'Cours : regarde les animations',
     x: () =>
       `Il y en a ${ANIMS.length}. On y voit le courant circuler pendant qu’une voix explique. Celles que tu as déjà regardées sont marquées « vu ».`
   },
   {
-    o: 'cours',
+    o: 'lire',
     q: '#t-mots',
     t: 'Cours : le dictionnaire',
     x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
+  },
+  {
+    o: 'rev',
+    q: '#daily',
+    t: 'Réviser : les questions',
+    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, les calculs, les symboles et des questions plus difficiles.'
+  },
+  {
+    o: 'exam',
+    q: '#x-ep1',
+    t: 'Examens : les sujets blancs',
+    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
   },
   {
     o: 'prat',
@@ -56,22 +68,10 @@ const VISITE = [
     x: 'Câbler, mesurer, dépanner, refaire un tableau. Tu peux te tromper, il ne peut rien t’arriver. Avant chaque atelier, une page te montre à quoi il ressemble et ce que tu vas y apprendre.'
   },
   {
-    o: 'exo',
-    q: '#daily',
-    t: 'Exercices : les questions',
-    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, des tests chronométrés, des mots croisés, les symboles et les calculs.'
-  },
-  {
-    o: 'exam',
-    q: '#x-ep1',
-    t: 'Examen : les sujets blancs',
-    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
-  },
-  {
     o: 'relax',
-    q: '#t-vl',
-    t: 'Détente : les jeux',
-    x: 'Des jeux, des anecdotes et des vidéos. Certains posent des questions du cours, d’autres servent juste à souffler. C’est écrit avant de jouer.'
+    q: '#t-bo',
+    t: 'Détente : ta carrière et les jeux',
+    x: 'En haut, le grand jeu : de salarié à patron. Ensuite, des jeux avec les mots du métier, comme les mots croisés. Tout en bas, la vraie détente : rien à apprendre.'
   },
   {
     o: 'acc',
@@ -180,7 +180,8 @@ function visiteGuidee() {
     VG.i = i;
     if (i >= VISITE.length) return visiteFin();
     const V = VISITE[i];
-    if (S.htab !== V.o || !document.querySelector('.hm')) {
+    if (VG.o !== V.o || !document.querySelector('.hm')) {
+      VG.o = V.o;
       S.htab = V.o;
       home();
     }
@@ -349,12 +350,17 @@ function emploiListe() {
     ],
     li = (id, n, P, x) =>
       `<li><button data-ou="${id}"><b>${esc(n)}</b><span>${esc(P ? P.x : x)}</span>${P ? `<small>${P.w ? 'Fait travailler : ' + esc(P.w.join(', ')) : 'Juste pour se détendre'}</small>` : ''}</button></li>`;
-  return TABS.slice(1)
+  return [
+    ['lire', 'book', 'Cours'],
+    ['rev', 'bolt', 'Réviser'],
+    ['exam', 'exam', 'Examens'],
+    ...TABS.slice(2)
+  ]
     .map(([t, i, n]) => {
       const L =
         t === 'exam'
           ? ex.map(([id, nom]) => li(id, nom, PRES[id]))
-          : toolGroups(t).flatMap(([g, T]) => [
+          : toolGroups(t === 'lire' ? 'cours' : t).flatMap(([g, T]) => [
               `<li class="em-g">${esc(g)}</li>`,
               ...T.filter(id => id !== 't-tuto').map(id => li(id, TOOLS[id].n, PRES[id], toolD(TOOLS[id])))
             ]);

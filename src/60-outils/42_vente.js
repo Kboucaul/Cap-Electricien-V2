@@ -110,7 +110,7 @@ function proScreen(back = home, what = '') {
   <li>Les 400 niveaux de Bulles de mots</li>
   <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
   <li>« Ma boîte », la carrière complète de salarié à patron, et ${FILMS.length} interventions filmées</li>
-  <li>L'espace Examen : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
+  <li>La partie Examens : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
   <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">

@@ -3401,7 +3401,7 @@ th {
   top: 58px;
   z-index: 5;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.55fr 1fr 1fr;
   gap: 4px;
   margin: 16px 0 4px;
   padding: 6px;
@@ -12553,12 +12553,6 @@ label,
 }
 .d-prat {
   --dc: #00796b;
-}
-.d-exo {
-  --dc: #d84315;
-}
-.d-exam {
-  --dc: #1d2b4f;
 }
 .d-relax {
   --dc: #8e24aa;
@@ -25716,7 +25710,7 @@ strong {
     background: none;
     color: var(--ink2);
     box-shadow: none;
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 700;
   }
   .htabs button svg {
@@ -29141,6 +29135,53 @@ body.pa-on .an-f {
 }
 .sr-d {
   margin-bottom: 14px;
+}
+
+/* Les parties de l'onglet « Cours et examens » */
+.hsegs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 14px 0 18px;
+  padding: 5px;
+  border-radius: 20px;
+  background: light-dark(#dde3f1, #1b2650);
+}
+.hsegs button {
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font:
+    700 17px Nunito,
+    sans-serif;
+}
+.hsegs button[aria-selected='true'] {
+  background: light-dark(#fff, #ffcf1a);
+  color: #14204a;
+  font-weight: 800;
+}
+.htabs button span {
+  white-space: nowrap;
+}
+.hm-relax > .bo-car,
+.hm-prat > .tools:first-of-type {
+  margin-top: 16px;
+}
+@media (max-width: 345px) {
+  .htabs button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 700px) {
+  .bo-car > svg:first-child {
+    height: 320px;
+  }
+  .bo-car {
+    max-width: 640px;
+  }
 }
 
 /* Présentation d'un atelier, d'un exercice ou d'un jeu */
@@ -32672,7 +32713,7 @@ M({
 - Bornier : L, N, PE ; en triphasé L1, L2, L3, N, PE ; moteur U, V, W.
 
 # 5. Les principaux symboles
-Va dans l'onglet **Symboles** pour les voir, les apprendre en jouant et t'entraîner à les dessiner. Points clés :
+Ouvre **Symboles** (Cours et examens, partie Réviser) pour les voir, les apprendre en jouant et t'entraîner à les dessiner. Points clés :
 - Un **contact** est un trait avec une lame inclinée ; NO = ouvert au repos ; NC = la lame passe par-dessus le contact fixe.
 - Une **lampe** = un cercle barré d'une croix.
 - Un **fusible** = un rectangle traversé par un trait.
@@ -50521,19 +50562,31 @@ IC.dice =
 // onglets de l'accueil (S.htab)
 const TABS = [
   ['acc', 'house', 'Accueil'],
-  ['cours', 'book', 'Cours'],
+  ['cours', 'book', 'Cours et examens'],
   ['prat', 'wrench', 'Pratique'],
-  ['exo', 'bolt', 'Exercices'],
-  ['exam', 'exam', 'Examen'],
   ['relax', 'coffee', 'Détente']
 ];
-const HT_OLD = { prep: 'cours', work: 'prat', brain: 'exo', games: 'exo' };
+/** Les trois parties de l'onglet « Cours et examens » (S.hseg) : [clé, nom, ce qu'on y trouve]. */
+const SEGS = [
+  ['lire', 'Cours', 'Les 25 chapitres, du plus simple au plus technique, les animations et le dictionnaire.'],
+  ['rev', 'Réviser', 'Les questions du jour, tes erreurs à reprendre, les calculs et les symboles.'],
+  ['exam', 'Examens', 'Les sujets blancs, les écrits et les questions du jury.']
+];
+/** Anciens onglets, et raccourcis vers une partie : [onglet, partie]. */
+const HT_VERS = {
+  prep: ['cours', 'lire'],
+  lire: ['cours', 'lire'],
+  exo: ['cours', 'rev'],
+  rev: ['cours', 'rev'],
+  exam: ['cours', 'exam'],
+  work: ['prat'],
+  brain: ['relax'],
+  games: ['relax']
+};
 const TAB_TXT = {
-  cours: 'les 25 chapitres, les animations, le dictionnaire',
+  cours: 'les chapitres, les révisions, les sujets blancs',
   prat: 'câbler, mesurer, dépanner, refaire un tableau',
-  exo: 'questions du jour, tests, mots croisés, calculs, erreurs à revoir',
-  exam: 'sujets blancs EP1, EP2, EP3, écrits, questions du jury',
-  relax: 'des jeux, des anecdotes, des vidéos'
+  relax: 'ta carrière, les mots croisés et les jeux'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -50554,19 +50607,6 @@ const TOOLS = {
     k: 'parcours guidé niveau expert débutant progresser séance compétence dépannage installation rénovation tableau refonte sécurité mesure moteur solaire réseau client',
     run: () => go(() => parcoursHome(home))
   },
-  't-bo': {
-    t: 'prat',
-    g: 'Ta carrière',
-    i: 'house',
-    n: 'Ma boîte, le grand jeu',
-    d: () =>
-      S.bo
-        ? `${BO_CHAP[S.bo.ch][0]} · ${boDate().toLowerCase()} · ${boE(S.bo.ch ? S.bo.eur : S.bo.perso)}`
-        : 'de jeune salarié à patron : dépannages, chantiers complets, devis, salariés',
-    k: 'jeu entreprise patron salarié devis chantier argent carrière rôle recruter installation facture',
-    run: () => go(() => boiteHome(home))
-  },
-  // ---------- Cours ----------
   't-anim': {
     t: 'cours',
     g: 'Comprendre en images',
@@ -50607,7 +50647,7 @@ const TOOLS = {
     k: 'flashcards définitions vocabulaire',
     run: () => go(() => flashView())
   },
-  // ---------- Pratique ----------
+  // ---------- Pratique ----------,
   't-wire': {
     t: 'prat',
     g: 'Câbler',
@@ -50671,6 +50711,20 @@ const TOOLS = {
     k: 'labo théorie loi ohm chute de tension courbe disjoncteur différentiel terre calcul expérience manipulation simulation physique formule',
     run: () => go(() => tpHome(home))
   },
+  't-prof': {
+    t: 'prat',
+    g: 'Progresser',
+    i: 'user',
+    n: 'Mon profil de terrain',
+    d: () => {
+      const f = prFaible();
+      return f
+        ? `à travailler d’abord : ${PR_D[f].n.toLowerCase()}`
+        : 'sécurité, normes, câblage, mesures : tes points forts et faibles';
+    },
+    k: 'profil sécurité points faibles améliorer débriefing erreurs chantier radar compétences',
+    run: () => go(() => profilView(home))
+  },
   't-tuto': {
     t: 'prat',
     g: 'Progresser',
@@ -50679,6 +50733,62 @@ const TOOLS = {
     d: 'la visite guidée, et comment tirer le meilleur de l’appli',
     k: 'tuto tutoriel aide visite guidée mode emploi comment ça marche installer écran accueil sauvegarde',
     run: () => go(() => emploiHome(home))
+  },
+  't-ecole': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'book',
+    n: 'École du dépannage',
+    d: () => {
+      const n = ECOLE.filter(l => (S.ecole || {})[l.id]).length;
+      return `commence ici : la méthode en ${ECOLE.length} leçons${n ? ` · ${n} réussie${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
+    run: () => go(() => ecoleHome(home))
+  },
+  't-film': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'play',
+    n: 'Interventions filmées',
+    d: () => {
+      const L = FILMS.filter(f => f.c === 'd'),
+        n = L.filter(f => flS().vu[f.id]).length;
+      return `${L.length} pannes en vidéo, de l’appel du client à la mesure et à la réparation${n ? ` · ${n} vue${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'film vidéo animation dépannage méthode mesure client disjoncte différentiel multimètre',
+    run: () => go(() => filmHome(home, null, 'd'))
+  },
+  't-sos': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'wrench',
+    n: 'SOS Dépannage',
+    d: () => {
+      const q = S.sos || {};
+      return `chez le client, avec le chef qui te guide, ou seul${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
+    },
+    c: 'sos-t2',
+    k: 'panne enquête client libre multimètre intervention sos',
+    run: () => go(() => sosHome(home))
+  },
+  't-sim': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'wrench',
+    n: 'Simulateur de dépannage',
+    d: () => `${simCount()} pannes chez le client`,
+    k: 'panne multimètre intervention',
+    run: () => go(simHome)
+  },
+  't-diag': {
+    t: 'prat',
+    g: 'Dépanner',
+    i: 'phone',
+    n: 'Diagnostic express',
+    d: () => `${DSC.length} appels de clients à comprendre`,
+    k: 'téléphone panne symptôme',
+    run: () => go(diagHome)
   },
   't-ce': {
     t: 'prat',
@@ -50788,62 +50898,6 @@ const TOOLS = {
     k: 'expertise diagnostic contrôle installation sécurité rapport client métier anomalie danger valise appareils consuel vente location',
     run: () => go(() => xeHome(home))
   },
-  't-film': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'play',
-    n: 'Interventions filmées',
-    d: () => {
-      const L = FILMS.filter(f => f.c === 'd'),
-        n = L.filter(f => flS().vu[f.id]).length;
-      return `${L.length} pannes en vidéo, de l’appel du client à la mesure et à la réparation${n ? ` · ${n} vue${n > 1 ? 's' : ''}` : ''}`;
-    },
-    k: 'film vidéo animation dépannage méthode mesure client disjoncte différentiel multimètre',
-    run: () => go(() => filmHome(home, null, 'd'))
-  },
-  't-ecole': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'book',
-    n: 'École du dépannage',
-    d: () => {
-      const n = ECOLE.filter(l => (S.ecole || {})[l.id]).length;
-      return `commence ici : la méthode en ${ECOLE.length} leçons${n ? ` · ${n} réussie${n > 1 ? 's' : ''}` : ''}`;
-    },
-    k: 'méthode apprendre guidé chef débutant mesurer isoler panne leçon',
-    run: () => go(() => ecoleHome(home))
-  },
-  't-sos': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'wrench',
-    n: 'SOS Dépannage',
-    d: () => {
-      const q = S.sos || {};
-      return `chez le client, avec le chef qui te guide, ou seul${q.ok ? ` · ${q.ok} pannes trouvées` : ''}`;
-    },
-    c: 'sos-t2',
-    k: 'panne enquête client libre multimètre intervention sos',
-    run: () => go(() => sosHome(home))
-  },
-  't-sim': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'wrench',
-    n: 'Simulateur de dépannage',
-    d: () => `${simCount()} pannes chez le client`,
-    k: 'panne multimètre intervention',
-    run: () => go(simHome)
-  },
-  't-diag': {
-    t: 'prat',
-    g: 'Dépanner',
-    i: 'phone',
-    n: 'Diagnostic express',
-    d: () => `${DSC.length} appels de clients à comprendre`,
-    k: 'téléphone panne symptôme',
-    run: () => go(diagHome)
-  },
   't-rn': {
     t: 'prat',
     g: 'Travailler comme un pro',
@@ -50901,9 +50955,9 @@ const TOOLS = {
     k: 'prix chiffrage client',
     run: () => go(devis)
   },
-  // ---------- Exercices ----------
+  // ---------- Exercices ----------,
   daily: {
-    t: 'exo',
+    t: 'rev',
     g: 'Chaque jour',
     i: 'sun',
     n: 'Ma page du jour',
@@ -50911,9 +50965,143 @@ const TOOLS = {
     k: 'réviser quotidien',
     run: () => go(daily)
   },
-  'tb-day': {
-    t: 'exo',
+  xpress: {
+    t: 'rev',
     g: 'Chaque jour',
+    i: 'clock',
+    n: 'Révision express',
+    d: '5 minutes chrono, tes erreurs d’abord',
+    k: 'rapide',
+    run: () => express(home)
+  },
+  't-errs': {
+    t: 'rev',
+    g: 'Chaque jour',
+    i: 'err',
+    n: 'Mes erreurs',
+    d: () => {
+      const n = workList(ALL).length;
+      return n ? `${n} exercice${n > 1 ? 's' : ''} à rattraper` : 'rien à rattraper pour l’instant';
+    },
+    k: 'rater corriger',
+    run: () =>
+      workList(ALL).length
+        ? playWork(ALL, { title: 'Mes erreurs', c: '#d32f2f', back: home })
+        : toast('Aucune erreur à retravailler pour l’instant !')
+  },
+  't-calc': {
+    t: 'rev',
+    g: 'Calculs et symboles',
+    i: 'calc',
+    n: 'Calculs à l’infini',
+    d: 'Ohm, puissance, chute de tension…',
+    k: 'maths formule',
+    run: () =>
+      go(() =>
+        play(
+          genItems(
+            MODS.flatMap(m => allGens(m)),
+            10
+          ),
+          { title: 'Calculs à l’infini', c: '#00838f', back: home }
+        )
+      )
+  },
+  't-sym': {
+    t: 'rev',
+    g: 'Calculs et symboles',
+    i: 'sym',
+    n: 'Symboles',
+    d: 'reconnaître, retrouver, dessiner',
+    k: 'schéma dessin',
+    run: () => go(symView)
+  },
+  't-asc': {
+    t: 'rev',
+    g: 'Aller plus loin',
+    i: 'flame',
+    n: 'L’Ascension',
+    d: () => `${ASC_TARGET} questions, du plus simple au plus dur · record ${dNum((S.asc || {}).best)}`,
+    c: 'asc-t',
+    k: 'bachotage questions',
+    run: () => go(ascHome)
+  },
+  't-xp': {
+    t: 'rev',
+    g: 'Aller plus loin',
+    i: 'trophy',
+    n: 'Niveau Expert',
+    d: () => `${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés`,
+    k: 'difficile études de cas',
+    run: () => go(() => expertHome(home))
+  },
+  't-bilan': {
+    t: 'rev',
+    g: 'Où j’en suis',
+    i: 'chart',
+    n: 'Mon bilan',
+    d: 'régularité, chapitres à retravailler, notes',
+    k: 'progression statistiques',
+    run: () => go(() => bilan(home))
+  },
+  // ---------- Détente ----------,
+  't-bo': {
+    t: 'relax',
+    g: 'Ma carrière',
+    i: 'house',
+    n: 'Ma boîte, le grand jeu',
+    d: () =>
+      S.bo
+        ? `${BO_CHAP[S.bo.ch][0]} · ${boDate().toLowerCase()} · ${boE(S.bo.ch ? S.bo.eur : S.bo.perso)}`
+        : 'de jeune salarié à patron : dépannages, chantiers complets, devis, salariés',
+    k: 'jeu entreprise patron salarié devis chantier argent carrière rôle recruter installation facture',
+    run: () => go(() => boiteHome(home))
+  },
+  // ---------- Cours ----------,
+  't-cwx': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'cw',
+    n: 'Mots croisés',
+    d: '3 niveaux, un sujet ou tout mélangé',
+    k: 'grille vocabulaire',
+    run: () => go(cwxHome)
+  },
+  't-bul': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'bubbles',
+    n: 'Bulles de mots',
+    d: () => `regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes`,
+    k: 'vocabulaire',
+    run: () => go(() => bulHome(home))
+  },
+  't-brain': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'cards',
+    n: 'Mini-jeux à la carte',
+    d: 'choisis tes épreuves, regarde tes records',
+    k: 'séries cerveau',
+    run: () => go(brainHome)
+  },
+  'tb-age': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
+    i: 'fuse',
+    n: 'Quel est ton calibre ?',
+    d: () => {
+      const a = ((S.brainS || {}).hist || []).slice(-1)[0];
+      return a
+        ? `dernier test : ${calibreDe(calSc(a)).a} A, ${calibreDe(calSc(a)).t.toLowerCase()}`
+        : '5 épreuves de réflexes, de 2 A à 63 A';
+    },
+    k: 'cerveau réflexes âge',
+    run: () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, home))
+  },
+  'tb-day': {
+    t: 'relax',
+    g: 'Jouer en apprenant',
     i: 'heart',
     n: 'Prise de tension du jour',
     d: () => {
@@ -50937,144 +51125,9 @@ const TOOLS = {
       );
     }
   },
-  xpress: {
-    t: 'exo',
-    g: 'Chaque jour',
-    i: 'clock',
-    n: 'Révision express',
-    d: '5 minutes chrono, tes erreurs d’abord',
-    k: 'rapide',
-    run: () => express(home)
-  },
-  't-errs': {
-    t: 'exo',
-    g: 'Chaque jour',
-    i: 'err',
-    n: 'Mes erreurs',
-    d: () => {
-      const n = workList(ALL).length;
-      return n ? `${n} exercice${n > 1 ? 's' : ''} à rattraper` : 'rien à rattraper pour l’instant';
-    },
-    k: 'rater corriger',
-    run: () =>
-      workList(ALL).length
-        ? playWork(ALL, { title: 'Mes erreurs', c: '#d32f2f', back: home })
-        : toast('Aucune erreur à retravailler pour l’instant !')
-  },
-  't-asc': {
-    t: 'exo',
-    g: 'Se mesurer',
-    i: 'flame',
-    n: 'L’Ascension',
-    d: () => `${ASC_TARGET} questions, du plus simple au plus dur · record ${dNum((S.asc || {}).best)}`,
-    c: 'asc-t',
-    k: 'bachotage questions',
-    run: () => go(ascHome)
-  },
-  't-xp': {
-    t: 'exo',
-    g: 'Se mesurer',
-    i: 'trophy',
-    n: 'Niveau Expert',
-    d: () => `${XPALL.length} exercices de terrain, ${XPC.length} études de cas · ${xpDone(XPALL)} maîtrisés`,
-    k: 'difficile études de cas',
-    run: () => go(() => expertHome(home))
-  },
-  'tb-age': {
-    t: 'exo',
-    g: 'Se mesurer',
-    i: 'fuse',
-    n: 'Quel est ton calibre ?',
-    d: () => {
-      const a = ((S.brainS || {}).hist || []).slice(-1)[0];
-      return a
-        ? `dernier test : ${calibreDe(calSc(a)).a} A, ${calibreDe(calSc(a)).t.toLowerCase()}`
-        : '5 épreuves de réflexes, de 2 A à 63 A';
-    },
-    k: 'cerveau réflexes âge',
-    run: () => go(() => runSeries({ acts: BRAIN, mode: 'brain', title: 'Test de calibre' }, home))
-  },
-  't-brain': {
-    t: 'exo',
-    g: 'Se mesurer',
-    i: 'cards',
-    n: 'Mini-jeux à la carte',
-    d: 'choisis tes épreuves, regarde tes records',
-    k: 'séries cerveau',
-    run: () => go(brainHome)
-  },
-  't-bul': {
-    t: 'exo',
-    g: 'Mots, symboles et calculs',
-    i: 'bubbles',
-    n: 'Bulles de mots',
-    d: () => `regroupe les mots qui vont ensemble · ${BUL_THEMES.length} thèmes`,
-    k: 'vocabulaire',
-    run: () => go(() => bulHome(home))
-  },
-  't-cwx': {
-    t: 'exo',
-    g: 'Mots, symboles et calculs',
-    i: 'cw',
-    n: 'Mots croisés',
-    d: '3 niveaux, un sujet ou tout mélangé',
-    k: 'grille vocabulaire',
-    run: () => go(cwxHome)
-  },
-  't-sym': {
-    t: 'exo',
-    g: 'Mots, symboles et calculs',
-    i: 'sym',
-    n: 'Symboles',
-    d: 'reconnaître, retrouver, dessiner',
-    k: 'schéma dessin',
-    run: () => go(symView)
-  },
-  't-calc': {
-    t: 'exo',
-    g: 'Mots, symboles et calculs',
-    i: 'calc',
-    n: 'Calculs à l’infini',
-    d: 'Ohm, puissance, chute de tension…',
-    k: 'maths formule',
-    run: () =>
-      go(() =>
-        play(
-          genItems(
-            MODS.flatMap(m => allGens(m)),
-            10
-          ),
-          { title: 'Calculs à l’infini', c: '#00838f', back: home }
-        )
-      )
-  },
-  't-prof': {
-    t: 'exo',
-    g: 'Où j’en suis',
-    i: 'user',
-    n: 'Mon profil de terrain',
-    d: () => {
-      const f = prFaible();
-      return f
-        ? `à travailler d’abord : ${PR_D[f].n.toLowerCase()}`
-        : 'sécurité, normes, câblage, mesures : tes points forts et faibles';
-    },
-    k: 'profil sécurité points faibles améliorer débriefing erreurs chantier radar compétences',
-    run: () => go(() => profilView(home))
-  },
-  't-bilan': {
-    t: 'exo',
-    g: 'Où j’en suis',
-    i: 'chart',
-    n: 'Mon bilan',
-    d: 'régularité, chapitres à retravailler, notes',
-    k: 'progression statistiques',
-    run: () => go(() => bilan(home))
-  },
-  // ---------- Détente ----------
   't-et': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'dali2',
     n: 'Étincelles',
     d: () => {
@@ -51089,7 +51142,7 @@ const TOOLS = {
   },
   't-hz': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'wave',
     n: '50 Hertz',
     d: () =>
@@ -51100,7 +51153,7 @@ const TOOLS = {
   },
   't-vl': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'net',
     n: 'Branche la ville',
     d: () =>
@@ -51113,7 +51166,7 @@ const TOOLS = {
   },
   't-run': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'run',
     n: 'Survolté',
     d: () =>
@@ -51124,7 +51177,7 @@ const TOOLS = {
   },
   't-vol': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'bulb',
     n: 'Haut Voltige',
     d: () =>
@@ -51135,7 +51188,7 @@ const TOOLS = {
   },
   't-cj': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'drop',
     n: 'Coupe-Jus',
     d: () =>
@@ -51146,7 +51199,7 @@ const TOOLS = {
   },
   't-net': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'coude',
     n: 'Tout s’allume',
     d: () =>
@@ -51157,18 +51210,18 @@ const TOOLS = {
   },
   't-2k': {
     t: 'relax',
-    g: 'Jeux sans fin',
+    g: 'Vraie détente',
     i: 'cable',
     n: 'Grosse section',
     d: () =>
-      `fusionne les fils, de 1,5 à 300 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
+      `fusionne les fils, de 1,5 à 300 mm²${(S.g2k || {}).best ? ` · record ${dNum(S.g2k.best)}` : ''}`,
     c: 'gs-t',
     k: '2048 sections jeu calme',
     run: () => go(() => g2kView(home))
   },
   't-zen': {
     t: 'relax',
-    g: 'Découvrir',
+    g: 'Vraie détente',
     i: 'coffee',
     n: 'Anecdotes',
     d: () => `${ANEC.length} petites histoires d’électricité`,
@@ -51177,7 +51230,7 @@ const TOOLS = {
   },
   't-yt': {
     t: 'relax',
-    g: 'Découvrir',
+    g: 'Vraie détente',
     i: 'play',
     n: 'Vidéos',
     d: 'Les Disjonctés et tes chaînes YouTube',
@@ -51200,7 +51253,7 @@ function toolGroups(tab) {
 function toolOpen(id, direct) {
   const T = TOOLS[id];
   if (!T) return;
-  if (T.t !== 'exo' || T.g !== 'Chaque jour') {
+  if (T.g !== 'Chaque jour') {
     S.resume = { k: 't', id, n: T.n };
     save();
   }
@@ -51431,7 +51484,7 @@ function md(src, figs = null) {
 /**
  * Page d'accueil
  *
- * Accueil (« À faire maintenant », ma journée, où aller) puis une page par onglet : Cours, Pratique, Exercices, Examen, Détente.
+ * Accueil (« À faire maintenant », ma journée, où aller) puis une page par onglet : Cours et examens (cours, réviser, examens), Pratique, Détente.
  * Le contenu des onglets vient du catalogue (30c_catalogue.js).
  */
 
@@ -51504,10 +51557,15 @@ const homeGroups = tab =>
     .join('');
 const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
 
+/** L'onglet « Cours et examens » : trois parties, une seule à l'écran. */
+function homeEtude() {
+  const g = SEGS.find(x => x[0] === S.hseg) || SEGS[0];
+  return `${homeHead('Cours et examens', g[2])}<div class="hsegs" role="tablist">${SEGS.map(([k, n]) => `<button role="tab" data-seg="${k}" aria-selected="${k === g[0]}">${n}</button>`).join('')}</div>${g[0] === 'exam' ? examTabHtml() : g[0] === 'rev' ? homeGroups('rev') : homeCours()}`;
+}
 function homeCours() {
   const mi = monthIdx(),
     cur = (nextStep().m || {}).id;
-  return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
+  return `
  <div class="tools">${toolBtn('t-anim')}</div>
  <div class="tools">${toolBtn('t-mots')}</div><div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
  <div class="stages">${STAGES.map(([t, ids], i) => {
@@ -51566,7 +51624,7 @@ function homeAcc() {
        `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
    )
    .join('')}</div></section>
- ${boCarte()}${prLigne()}
+ ${prLigne()}
  <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
  <h2 class="sec">Où trouver quoi ?</h2>
  <div class="doors">${TABS.slice(1)
@@ -51598,7 +51656,12 @@ let HOME_N = null;
 function home() {
   paFerme();
   stateFix();
-  S.htab = HT_OLD[S.htab] || S.htab || 'acc';
+  const vers = HT_VERS[S.htab];
+  if (vers) {
+    S.htab = vers[0];
+    if (vers[1]) S.hseg = vers[1];
+  }
+  if (!TABS.some(t => t[0] === S.htab)) S.htab = 'acc';
   const tab = S.htab,
     on = (q, f) => {
       const e = $(q);
@@ -51612,19 +51675,14 @@ function home() {
    tab === 'acc'
      ? homeAcc()
      : tab === 'cours'
-       ? homeCours()
+       ? homeEtude()
        : tab === 'prat'
          ? homeHead('Pratique', 'Les ateliers, comme sur le chantier. Rien à apprendre par cœur : on fait.') +
            homeGroups('prat')
-         : tab === 'exo'
-           ? homeHead(
-               'Exercices',
-               'Tout ce qui fait travailler la mémoire. Chaque réponse est corrigée et expliquée.'
-             ) + homeGroups('exo')
-           : tab === 'relax'
-             ? homeHead('Détente', 'Des jeux sans fin et des histoires. Ici, on ne perd jamais son temps.') +
-               homeGroups('relax')
-             : homeHead('Examen', 'Tout pour le jour J, au même endroit.') + examTabHtml()
+         : homeHead(
+             'Détente',
+             'Ta carrière, des jeux qui font travailler les mots du métier, et des jeux pour souffler.'
+           ) + homeGroups('relax')
  }
  </div>`;
   $$('[data-m]').forEach(
@@ -51645,7 +51703,15 @@ function home() {
         go(home);
       })
   );
-  if (tab === 'exam') examTabBind(on);
+  $$('[data-seg]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.hseg = b.dataset.seg;
+        save();
+        go(home);
+      })
+  );
+  if (tab === 'cours' && S.hseg === 'exam') examTabBind(on);
   if (tab === 'acc') homeAccBind(on);
   proDecorateHome();
 }
@@ -91793,7 +91859,7 @@ function proScreen(back = home, what = '') {
   <li>Les 400 niveaux de Bulles de mots</li>
   <li>Les ateliers tableau, simulateur de dépannage, NF C 15-100 en 3D, consignation et devis</li>
   <li>« Ma boîte », la carrière complète de salarié à patron, et ${FILMS.length} interventions filmées</li>
-  <li>L'espace Examen : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
+  <li>La partie Examens : 100 sujets EP1, EP2, EP3, écrits et questions du jury, le niveau Expert et les gestes du métier</li>
   <li>Le labo 3D : appareils ouverts, mise en service, jeu d'évasion</li></ul></div>
  <div class="card pro-code"><label class="mlab" for="pcode">J'ai un code</label>
   <input id="pcode" placeholder="CAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -148326,7 +148392,7 @@ function epScore(C) {
   };
 }
 
-/** Ancienne entrée : tout l'examen est maintenant dans l'onglet Examen de l'accueil. */
+/** Ancienne entrée : tout l'examen est maintenant dans « Cours et examens », partie Examens. */
 function epHome() {
   examTab();
 }
@@ -148600,7 +148666,7 @@ function casView(id, back) {
  * questions du jury, jour J, résultats. L'onglet est affiché par home() (30d_accueil.js).
  */
 
-/** Ouvre l'accueil sur l'onglet Examen. */
+/** Ouvre l'accueil sur « Cours et examens », partie Examens (voir HT_VERS, 30c). */
 function examTab() {
   S.htab = 'exam';
   home();
@@ -154915,7 +154981,7 @@ function boDecor() {
     ].join('');
   return `<defs><linearGradient id="bociel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ciel[0]}"/><stop offset="1" stop-color="${ciel[1]}"/></linearGradient></defs>${flR(0, 0, 360, 200, 0, 'url(#bociel)')}${flC(am ? 60 : 44, am ? 62 : 40, 15, am ? '#ffb347' : '#ffe27a')}<g fill="#fff" opacity=".8"><ellipse cx="96" cy="46" rx="24" ry="7"/><ellipse cx="112" cy="41" rx="14" ry="7"/></g>${flP('M0 118q50 -26 110 -8t130 -6t120 4v40h-360z', sa === 'hiver' ? '#d5dfea' : sa === 'automne' ? '#c4a56f' : '#8fb97a', 'opacity=".55"')}${arb(24, 132, 1)}${arb(122, 134, 0.8)}${b}${flR(0, 138, 360, 62, 0, '#8c98a8')}${flR(0, 136, 360, 4, 0, sol)}${flL('M0 192h360', '#fff', 2, 'stroke-dasharray="18 14" opacity=".6"')}${van}${gens}${sa === 'hiver' ? `<g class="flm-neige" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8">${Array.from({ length: 16 }, (_, i) => `<path d="M${(i * 71) % 360} ${(i * 47) % 200}l.1 0"/>`).join('')}</g>` : ''}`;
 }
-/** L'entrée du jeu, sur l'accueil et dans Pratique : le dépôt, tel qu'il est aujourd'hui. */
+/** L'entrée du jeu, en haut de Détente : le dépôt, tel qu'il est aujourd'hui. */
 function boCarte() {
   const s = S.bo,
     b0 = S.bo;
@@ -156869,7 +156935,7 @@ function boForme(k) {
             ],
             qui: f[0],
             t: ok ? 'Formation validée.' : 'Il manque quelques bonnes réponses.',
-            x: [ok ? f[3] : 'Relis le cours correspondant dans l’onglet Cours, puis reviens.'],
+            x: [ok ? f[3] : 'Relis le chapitre dans « Cours et examens », puis reviens.'],
             b: 'Rentrer'
           },
           apres
@@ -176613,7 +176679,7 @@ const VISITE = [
     o: 'acc',
     q: '.htabs',
     t: 'Le menu',
-    x: 'Tout est rangé dans six onglets. L’accueil te dit quoi faire aujourd’hui. Les autres, on va les ouvrir ensemble.'
+    x: 'Tout est rangé dans quatre onglets. L’accueil te dit quoi faire aujourd’hui. Les trois autres, on va les ouvrir ensemble.'
   },
   {
     o: 'acc',
@@ -176640,17 +176706,29 @@ const VISITE = [
     x: 'La flamme compte les jours d’affilée, l’éclair compte tes points. À droite, le carnet (le cours et tes notes) et la calculette. Tu peux les ouvrir au milieu d’un exercice.'
   },
   {
-    o: 'cours',
+    o: 'lire',
     q: '#t-anim',
     t: 'Cours : regarde les animations',
     x: () =>
       `Il y en a ${ANIMS.length}. On y voit le courant circuler pendant qu’une voix explique. Celles que tu as déjà regardées sont marquées « vu ».`
   },
   {
-    o: 'cours',
+    o: 'lire',
     q: '#t-mots',
     t: 'Cours : le dictionnaire',
     x: 'Dans les textes, un mot souligné en pointillé s’ouvre quand tu le touches. Ici, tu as la liste complète.'
+  },
+  {
+    o: 'rev',
+    q: '#daily',
+    t: 'Réviser : les questions',
+    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, les calculs, les symboles et des questions plus difficiles.'
+  },
+  {
+    o: 'exam',
+    q: '#x-ep1',
+    t: 'Examens : les sujets blancs',
+    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
   },
   {
     o: 'prat',
@@ -176659,22 +176737,10 @@ const VISITE = [
     x: 'Câbler, mesurer, dépanner, refaire un tableau. Tu peux te tromper, il ne peut rien t’arriver. Avant chaque atelier, une page te montre à quoi il ressemble et ce que tu vas y apprendre.'
   },
   {
-    o: 'exo',
-    q: '#daily',
-    t: 'Exercices : les questions',
-    x: 'Ta page du jour choisit onze exercices pour toi. Plus bas : tes erreurs à revoir, des tests chronométrés, des mots croisés, les symboles et les calculs.'
-  },
-  {
-    o: 'exam',
-    q: '#x-ep1',
-    t: 'Examen : les sujets blancs',
-    x: 'Les trois épreuves professionnelles, les écrits et les questions du jury. Ta copie est notée sur 20 et corrigée.'
-  },
-  {
     o: 'relax',
-    q: '#t-vl',
-    t: 'Détente : les jeux',
-    x: 'Des jeux, des anecdotes et des vidéos. Certains posent des questions du cours, d’autres servent juste à souffler. C’est écrit avant de jouer.'
+    q: '#t-bo',
+    t: 'Détente : ta carrière et les jeux',
+    x: 'En haut, le grand jeu : de salarié à patron. Ensuite, des jeux avec les mots du métier, comme les mots croisés. Tout en bas, la vraie détente : rien à apprendre.'
   },
   {
     o: 'acc',
@@ -176783,7 +176849,8 @@ function visiteGuidee() {
     VG.i = i;
     if (i >= VISITE.length) return visiteFin();
     const V = VISITE[i];
-    if (S.htab !== V.o || !document.querySelector('.hm')) {
+    if (VG.o !== V.o || !document.querySelector('.hm')) {
+      VG.o = V.o;
       S.htab = V.o;
       home();
     }
@@ -176952,12 +177019,17 @@ function emploiListe() {
     ],
     li = (id, n, P, x) =>
       `<li><button data-ou="${id}"><b>${esc(n)}</b><span>${esc(P ? P.x : x)}</span>${P ? `<small>${P.w ? 'Fait travailler : ' + esc(P.w.join(', ')) : 'Juste pour se détendre'}</small>` : ''}</button></li>`;
-  return TABS.slice(1)
+  return [
+    ['lire', 'book', 'Cours'],
+    ['rev', 'bolt', 'Réviser'],
+    ['exam', 'exam', 'Examens'],
+    ...TABS.slice(2)
+  ]
     .map(([t, i, n]) => {
       const L =
         t === 'exam'
           ? ex.map(([id, nom]) => li(id, nom, PRES[id]))
-          : toolGroups(t).flatMap(([g, T]) => [
+          : toolGroups(t === 'lire' ? 'cours' : t).flatMap(([g, T]) => [
               `<li class="em-g">${esc(g)}</li>`,
               ...T.filter(id => id !== 't-tuto').map(id => li(id, TOOLS[id].n, PRES[id], toolD(TOOLS[id])))
             ]);
@@ -180705,6 +180777,7 @@ function dicoVeille() {
 
 topbar();
 S.htab = 'acc'; // toujours l'accueil au lancement
+S.hseg = 'lire';
 home();
 compteInit();
 visiteDebut();

@@ -1158,7 +1158,7 @@ function boForme(k) {
             ],
             qui: f[0],
             t: ok ? 'Formation validée.' : 'Il manque quelques bonnes réponses.',
-            x: [ok ? f[3] : 'Relis le cours correspondant dans l’onglet Cours, puis reviens.'],
+            x: [ok ? f[3] : 'Relis le chapitre dans « Cours et examens », puis reviens.'],
             b: 'Rentrer'
           },
           apres

@@ -119,7 +119,7 @@ strong {
     background: none;
     color: var(--ink2);
     box-shadow: none;
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 700;
   }
   .htabs button svg {

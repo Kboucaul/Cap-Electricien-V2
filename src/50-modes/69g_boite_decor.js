@@ -60,7 +60,7 @@ function boDecor() {
     ].join('');
   return `<defs><linearGradient id="bociel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ciel[0]}"/><stop offset="1" stop-color="${ciel[1]}"/></linearGradient></defs>${flR(0, 0, 360, 200, 0, 'url(#bociel)')}${flC(am ? 60 : 44, am ? 62 : 40, 15, am ? '#ffb347' : '#ffe27a')}<g fill="#fff" opacity=".8"><ellipse cx="96" cy="46" rx="24" ry="7"/><ellipse cx="112" cy="41" rx="14" ry="7"/></g>${flP('M0 118q50 -26 110 -8t130 -6t120 4v40h-360z', sa === 'hiver' ? '#d5dfea' : sa === 'automne' ? '#c4a56f' : '#8fb97a', 'opacity=".55"')}${arb(24, 132, 1)}${arb(122, 134, 0.8)}${b}${flR(0, 138, 360, 62, 0, '#8c98a8')}${flR(0, 136, 360, 4, 0, sol)}${flL('M0 192h360', '#fff', 2, 'stroke-dasharray="18 14" opacity=".6"')}${van}${gens}${sa === 'hiver' ? `<g class="flm-neige" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8">${Array.from({ length: 16 }, (_, i) => `<path d="M${(i * 71) % 360} ${(i * 47) % 200}l.1 0"/>`).join('')}</g>` : ''}`;
 }
-/** L'entrée du jeu, sur l'accueil et dans Pratique : le dépôt, tel qu'il est aujourd'hui. */
+/** L'entrée du jeu, en haut de Détente : le dépôt, tel qu'il est aujourd'hui. */
 function boCarte() {
   const s = S.bo,
     b0 = S.bo;

@@ -1,7 +1,7 @@
 /**
  * Page d'accueil
  *
- * Accueil (« À faire maintenant », ma journée, où aller) puis une page par onglet : Cours, Pratique, Exercices, Examen, Détente.
+ * Accueil (« À faire maintenant », ma journée, où aller) puis une page par onglet : Cours et examens (cours, réviser, examens), Pratique, Détente.
  * Le contenu des onglets vient du catalogue (30c_catalogue.js).
  */
 
@@ -74,10 +74,15 @@ const homeGroups = tab =>
     .join('');
 const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
 
+/** L'onglet « Cours et examens » : trois parties, une seule à l'écran. */
+function homeEtude() {
+  const g = SEGS.find(x => x[0] === S.hseg) || SEGS[0];
+  return `${homeHead('Cours et examens', g[2])}<div class="hsegs" role="tablist">${SEGS.map(([k, n]) => `<button role="tab" data-seg="${k}" aria-selected="${k === g[0]}">${n}</button>`).join('')}</div>${g[0] === 'exam' ? examTabHtml() : g[0] === 'rev' ? homeGroups('rev') : homeCours()}`;
+}
 function homeCours() {
   const mi = monthIdx(),
     cur = (nextStep().m || {}).id;
-  return `${homeHead('Cours', 'Sept étapes, du plus simple au plus technique. Ouvre une étape, choisis un chapitre.')}
+  return `
  <div class="tools">${toolBtn('t-anim')}</div>
  <div class="tools">${toolBtn('t-mots')}</div><div class="tools two">${['t-search', 'flash'].map(toolBtn).join('')}</div>
  <div class="stages">${STAGES.map(([t, ids], i) => {
@@ -136,7 +141,7 @@ function homeAcc() {
        `<button data-day="${k}" class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><b>${t}</b><small>${ok ? 'fait' : d}</small></button>`
    )
    .join('')}</div></section>
- ${boCarte()}${prLigne()}
+ ${prLigne()}
  <button class="find" id="hfind">${ic('search')} <span>Chercher un cours, un atelier, un mot…</span></button>
  <h2 class="sec">Où trouver quoi ?</h2>
  <div class="doors">${TABS.slice(1)
@@ -168,7 +173,12 @@ let HOME_N = null;
 function home() {
   paFerme();
   stateFix();
-  S.htab = HT_OLD[S.htab] || S.htab || 'acc';
+  const vers = HT_VERS[S.htab];
+  if (vers) {
+    S.htab = vers[0];
+    if (vers[1]) S.hseg = vers[1];
+  }
+  if (!TABS.some(t => t[0] === S.htab)) S.htab = 'acc';
   const tab = S.htab,
     on = (q, f) => {
       const e = $(q);
@@ -182,19 +192,14 @@ function home() {
    tab === 'acc'
      ? homeAcc()
      : tab === 'cours'
-       ? homeCours()
+       ? homeEtude()
        : tab === 'prat'
          ? homeHead('Pratique', 'Les ateliers, comme sur le chantier. Rien à apprendre par cœur : on fait.') +
            homeGroups('prat')
-         : tab === 'exo'
-           ? homeHead(
-               'Exercices',
-               'Tout ce qui fait travailler la mémoire. Chaque réponse est corrigée et expliquée.'
-             ) + homeGroups('exo')
-           : tab === 'relax'
-             ? homeHead('Détente', 'Des jeux sans fin et des histoires. Ici, on ne perd jamais son temps.') +
-               homeGroups('relax')
-             : homeHead('Examen', 'Tout pour le jour J, au même endroit.') + examTabHtml()
+         : homeHead(
+             'Détente',
+             'Ta carrière, des jeux qui font travailler les mots du métier, et des jeux pour souffler.'
+           ) + homeGroups('relax')
  }
  </div>`;
   $$('[data-m]').forEach(
@@ -215,7 +220,15 @@ function home() {
         go(home);
       })
   );
-  if (tab === 'exam') examTabBind(on);
+  $$('[data-seg]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.hseg = b.dataset.seg;
+        save();
+        go(home);
+      })
+  );
+  if (tab === 'cours' && S.hseg === 'exam') examTabBind(on);
   if (tab === 'acc') homeAccBind(on);
   proDecorateHome();
 }

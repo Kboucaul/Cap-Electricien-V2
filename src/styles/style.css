@@ -3382,7 +3382,7 @@ th {
   top: 58px;
   z-index: 5;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.55fr 1fr 1fr;
   gap: 4px;
   margin: 16px 0 4px;
   padding: 6px;

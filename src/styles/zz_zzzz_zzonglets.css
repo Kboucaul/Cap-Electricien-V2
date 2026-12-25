@@ -1,0 +1,46 @@
+/* Les parties de l'onglet « Cours et examens » */
+.hsegs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 14px 0 18px;
+  padding: 5px;
+  border-radius: 20px;
+  background: light-dark(#dde3f1, #1b2650);
+}
+.hsegs button {
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font:
+    700 17px Nunito,
+    sans-serif;
+}
+.hsegs button[aria-selected='true'] {
+  background: light-dark(#fff, #ffcf1a);
+  color: #14204a;
+  font-weight: 800;
+}
+.htabs button span {
+  white-space: nowrap;
+}
+.hm-relax > .bo-car,
+.hm-prat > .tools:first-of-type {
+  margin-top: 16px;
+}
+@media (max-width: 345px) {
+  .htabs button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 700px) {
+  .bo-car > svg:first-child {
+    height: 320px;
+  }
+  .bo-car {
+    max-width: 640px;
+  }
+}

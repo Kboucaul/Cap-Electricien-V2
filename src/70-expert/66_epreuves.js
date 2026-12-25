@@ -838,7 +838,7 @@ function epScore(C) {
   };
 }
 
-/** Ancienne entrée : tout l'examen est maintenant dans l'onglet Examen de l'accueil. */
+/** Ancienne entrée : tout l'examen est maintenant dans « Cours et examens », partie Examens. */
 function epHome() {
   examTab();
 }
