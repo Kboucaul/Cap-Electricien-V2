@@ -16,7 +16,7 @@ const DICO_F = {
   prot: ['Protections et tableau', 'plug', '#2457c5'],
   cab: ['Fils, câbles et conduits', 'cable', '#e65100'],
   ecl: ['Éclairage et commandes', 'bulb', '#b8860b'],
-  log: ['Le logement et la norme', 'home', '#2e7d32'],
+  log: ['Le logement et la norme', 'vtoit', '#2e7d32'],
   sch: ['Schémas et repérage', 'schema', '#5e35b1'],
   dep: ['Contrôler et dépanner', 'wrench', '#ad1457'],
   mot: ['Moteurs et industrie', 'gest', '#37474f'],

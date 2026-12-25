@@ -3,8 +3,8 @@
  *
  * Un vrai réseau : chaque câble a une résistance, les courants se partagent selon la loi des nœuds (vlCalcul résout le circuit
  * entier), la tension baisse avec la distance, un câble trop chargé chauffe puis disjoncte.
- * V : { t secondes, h heure, j jour, N lieux, L câbles, st mètres de câble, ren renforts, pl plaintes, kwh, r rayon de la ville }
- * Lieu : { id, k genre, x, y, p patience 0 à 1, u tension, i courant demandé, ok servi } ; câble : { a, b, g gros, c chaleur, i courant, hs }
+ * V : { t secondes, h heure, j jour, N lieux, L câbles, eu euros, pl plaintes, kwh, r rayon de la ville, vi ville à but, me événement }
+ * Lieu : { id, k genre, x, y, p patience 0 à 1, u tension, i courant demandé, ok servi } ; câble : { a, b, g gros, c chaleur, i courant, hs, m mètres, p prix payé, pv charge prévue ce soir }
  */
 const VL_J = 44, // une journée, en secondes de jeu
   VL_U = 230,
@@ -129,47 +129,212 @@ const VL_K = {
 };
 const VL_FIL = { r: 0.0036, max: 28 },
   VL_GROS = { r: 0.0013, max: 64 };
-/** Ce qu'on choisit chaque matin. d : à partir de quel jour, m : combien de fois au plus. */
+/** Prix, en euros. Le même appareil coûte plus cher à chaque fois. */
+const VL_PRIX = { poste: 620, solaire: 260, eolienne: 340, batterie: 320, gros: 110 };
+const VL_KWH = 3.2; // ce que rapporte un kWh livré
+/** Sans fin, le courant se vend un peu moins cher chaque jour. */
+const vlKwh = V => VL_KWH * 1.12 ** (V.b.tarif || 0) * (V.vi == null && !V.calme ? 0.93 ** (V.j - 1) : 1);
+const vlPrix = (V, k) =>
+  Math.round((VL_PRIX[k] * (k === 'gros' ? 1 : 1.34 ** (V.nb[k] || 0)) * (V.b.rabais ? 0.85 : 1)) / 10) * 10;
+/** Le coup de pouce du matin. d : à partir de quel jour, m : combien de fois au plus. */
 const VL_CARTES = {
-  cable: { n: '+500 m de câble', x: 'De quoi relier les nouveaux quartiers.' },
-  gros: { n: '3 renforts', x: 'Un câble plus gros : moins de pertes, deux fois plus de courant.' },
-  poste: {
-    n: 'Un poste de transformation',
-    x: 'Une deuxième arrivée. Près des gros consommateurs, elle soulage tout le monde.',
-    pose: 'poste',
-    d: 2
-  },
-  solaire: {
-    n: 'Des panneaux solaires',
-    x: 'Ils produisent en journée. Seuls, sans le réseau, ils s’arrêtent.',
-    pose: 'solaire',
-    d: 2
-  },
-  eolienne: {
-    n: 'Une éolienne',
-    x: 'Le vent tourne aussi la nuit, mais pas toujours.',
-    pose: 'eolienne',
-    d: 3
-  },
-  batterie: {
-    n: 'Une batterie',
-    x: 'Elle se charge le midi et se vide le soir, au plus dur de la journée.',
-    pose: 'batterie',
-    d: 3
-  },
-  isole: { n: 'Mieux isoler', x: 'Tous les logements consomment 12 % de moins.', m: 3, d: 2 },
+  prime: { n: 'Une subvention', x: '300 € tout de suite.' },
+  isole: { n: 'Mieux isoler', x: 'Les logements consomment 12 % de moins.', m: 3 },
   creuses: {
     n: 'Heures creuses',
     x: 'Une partie du soir passe à la nuit : le pic baisse de 15 %.',
     m: 2,
     d: 3
   },
-  equipe: {
-    n: 'Une équipe d’astreinte',
-    x: 'Un câble qui a disjoncté revient deux fois plus vite.',
-    m: 1,
-    d: 2
+  equipe: { n: 'Une équipe d’astreinte', x: 'Un câble coupé revient deux fois plus vite.', m: 1 },
+  rabais: { n: 'Un grossiste sympa', x: 'Tout coûte 15 % de moins, câble compris.', m: 1 },
+  tarif: { n: 'Mieux vendu', x: 'Chaque kWh rapporte 12 % de plus.', m: 3 },
+  transfo: { n: 'Des postes plus gros', x: 'Chaque poste fournit 16 A de plus.', m: 3, d: 3 },
+  cuivre: { n: 'Du câble mieux fait', x: 'Chaque câble supporte 5 A de plus.', m: 3, d: 3 },
+  patience: { n: 'Une affiche en mairie', x: 'Les habitants patientent un quart de temps en plus.', m: 2 }
+};
+/** Ce qui peut arriver dans la journée, annoncé le matin. d : à partir de quel jour, si : condition. */
+const VL_JOURS = {
+  beau: { n: 'Grand soleil', x: 'Les panneaux donnent un tiers de plus.', si: V => vlA(V, 'solaire') },
+  gris: { n: 'Ciel couvert', x: 'Les panneaux ne donnent presque rien.', si: V => vlA(V, 'solaire') },
+  vent: { n: 'Vent fort', x: 'Les éoliennes tournent à fond.', si: V => vlA(V, 'eolienne') },
+  calme: { n: 'Pas un souffle', x: 'Les éoliennes s’arrêtent presque.', si: V => vlA(V, 'eolienne') },
+  froid: { n: 'Coup de froid', x: 'Les radiateurs tournent : les logements demandent 30 % de plus.', d: 3 },
+  match: { n: 'Soir de match', x: 'De 20 h à 22 h, tout le monde est devant la télé : 25 % de plus.', d: 2 },
+  orage: {
+    n: 'Orage dans l’après-midi',
+    x: 'La foudre va couper un câble. Prévois un deuxième chemin.',
+    d: 3
+  },
+  entretien: {
+    n: 'Entretien d’un poste',
+    x: 'Un poste s’arrête de 12 h à 14 h. Les autres doivent tenir.',
+    d: 4,
+    si: V => vlA(V, 'poste') > 1
+  },
+  fete: {
+    n: 'Fête sur la place',
+    x: 'Les guirlandes doublent la consommation des places, le soir.',
+    si: V => vlA(V, 'lampes')
   }
+};
+const vlA = (V, k) => V.N.filter(n => n.k === k).length;
+/**
+ * Les villes à réussir. but : [genre, valeur] ; lieux (éclairés en même temps), jours (tenus), kwh.
+ * dep : lieux du départ ; ar : genres qui arrivent [genre, poids] ; ev : événements imposés ; non : ce qui n'est pas à vendre.
+ */
+const VL_VILLES = [
+  {
+    n: 'Le hameau',
+    x: 'Trois maisons, un poste. Tire tes premiers câbles.',
+    but: ['lieux', 6],
+    eu: 700,
+    dep: ['maison', 'maison', 'maison'],
+    ar: [['maison', 1]],
+    pat: 1.9,
+    sec: 9,
+    ev: []
+  },
+  {
+    n: 'Le village',
+    x: 'Le soir, tout le monde cuisine en même temps.',
+    but: ['jours', 3],
+    eu: 800,
+    dep: ['maison', 'maison', 'maison', 'maison'],
+    ar: [
+      ['maison', 4],
+      ['lampes', 1]
+    ],
+    pat: 1.4,
+    ev: ['match']
+  },
+  {
+    n: 'La grande rue',
+    x: 'Boulangerie la nuit, atelier le jour : ils ne se gênent pas.',
+    but: ['lieux', 14],
+    eu: 900,
+    dep: ['maison', 'maison', 'boulanger', 'atelier'],
+    ar: [
+      ['maison', 4],
+      ['boulanger', 1],
+      ['atelier', 1],
+      ['lampes', 1]
+    ],
+    pat: 1.25,
+    sec: 12
+  },
+  {
+    n: 'Les deux rives',
+    x: 'Le poste est d’un côté, la moitié de la ville de l’autre.',
+    but: ['lieux', 18],
+    eu: 1000,
+    dep: ['maison', 'maison', 'immeuble', 'maison'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['ecole', 1]
+    ],
+    riv: 20,
+    pat: 1.2,
+    sec: 11.5
+  },
+  {
+    n: 'Soir de finale',
+    x: 'Un stade ne demande rien de la journée, puis tout d’un coup.',
+    but: ['jours', 4],
+    eu: 1100,
+    dep: ['stade', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['lampes', 1]
+    ],
+    ev: ['match', 'match'],
+    pat: 1.15,
+    sec: 11
+  },
+  {
+    n: 'Plein soleil',
+    x: 'Aucun deuxième poste à vendre. À toi de produire sur place.',
+    but: ['lieux', 18],
+    eu: 1100,
+    dep: ['maison', 'maison', 'ecole', 'atelier'],
+    ar: [
+      ['maison', 4],
+      ['ecole', 1],
+      ['atelier', 1]
+    ],
+    non: ['poste'],
+    ev: ['beau', 'beau', 'gris'],
+    pat: 1.2,
+    sec: 11
+  },
+  {
+    n: 'L’hôpital',
+    x: 'Lui n’attend pas. Donne-lui deux chemins.',
+    but: ['jours', 5],
+    eu: 1100,
+    dep: ['hopital', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1.4],
+      ['boulanger', 1]
+    ],
+    ev: ['match', 'orage'],
+    sec: 10.5,
+    pat: 0.95
+  },
+  {
+    n: 'Le grand hiver',
+    x: 'Il gèle tous les jours. Isoler vaut de l’or.',
+    but: ['jours', 5],
+    eu: 1200,
+    dep: ['maison', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 5],
+      ['immeuble', 1.4]
+    ],
+    ev: ['froid'],
+    sec: 10.5,
+    pat: 0.95
+  },
+  {
+    n: 'La saison des orages',
+    x: 'Chaque jour, un câble saute. Une ville en boucle s’en moque.',
+    but: ['jours', 6],
+    eu: 1200,
+    dep: ['maison', 'maison', 'immeuble', 'ecole'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['atelier', 1],
+      ['ecole', 1]
+    ],
+    ev: ['orage'],
+    sec: 10,
+    pat: 0.9
+  },
+  {
+    n: 'La métropole',
+    x: 'Trente lieux éclairés en même temps. Bon courage.',
+    but: ['lieux', 34],
+    eu: 1500,
+    dep: ['immeuble', 'immeuble', 'maison', 'atelier', 'maison'],
+    ar: null,
+    sec: 9,
+    pat: 0.9
+  }
+];
+/** Où en est le but, et de combien. */
+const vlBut = V => {
+  const [g, n] = V.vi == null ? ['', 0] : VL_VILLES[V.vi].but,
+    a =
+      g === 'lieux'
+        ? V.N.filter(q => q.ok && !VL_K[q.k].src).length
+        : g === 'jours'
+          ? V.j - 1
+          : Math.floor(V.kwh);
+  return { g, n, a: Math.min(a, n), ok: !!g && a >= n };
 };
 const vlCourbe = (C, h) => {
   let a = C[C.length - 1],
@@ -181,8 +346,10 @@ const vlCourbe = (C, h) => {
 };
 const vlSoir = h => (h > 17.5 && h < 23 ? 1 : 0);
 
-function vlNeuf(graine, calme) {
+function vlNeuf(graine, calme, ville = null) {
+  const C = ville == null ? null : VL_VILLES[ville];
   const V = {
+    vi: ville, // ville à but, ou rien : sans fin
     s: graine,
     calme: !!calme,
     t: 0,
@@ -191,8 +358,10 @@ function vlNeuf(graine, calme) {
     N: [],
     L: [],
     id: 1,
-    st: 1000,
-    ren: 2,
+    eu: C ? C.eu : 1000,
+    nb: {}, // combien de fois chaque appareil a été acheté
+    pm: 0, // plaintes en tout
+    me: null, // l'événement du jour
     pl: 0,
     kwh: 0,
     r: 150,
@@ -207,7 +376,7 @@ function vlNeuf(graine, calme) {
   };
   const R0 = vlHas(V);
   V.riv = {
-    a: 70 + R0() * 60,
+    a: C && C.riv != null ? C.riv + 30 : 70 + R0() * 60,
     amp: 34 + R0() * 26,
     f: 0.006 + R0() * 0.004,
     ph: R0() * 6,
@@ -215,7 +384,7 @@ function vlNeuf(graine, calme) {
     inc: (R0() - 0.5) * 0.7
   };
   vlLieu(V, 'poste', 0, 0);
-  for (const k of ['maison', 'maison', 'maison']) vlArrive(V, k);
+  for (const k of C ? C.dep : ['maison', 'maison', 'maison']) vlArrive(V, k);
   vlCalcul(V);
   return V;
 }
@@ -251,12 +420,15 @@ const vlLibre = (V, x, y, e = VL_E) =>
 /** Un nouveau lieu, pas trop loin de la ville. */
 function vlArrive(V, k) {
   const rnd = vlHas(V);
+  const C = V.vi == null ? null : VL_VILLES[V.vi];
   if (!k) {
-    const P = [['maison', 5]];
-    if (V.j > 1) P.push(['immeuble', 1.6], ['lampes', 1]);
-    if (V.j > 2) P.push(['atelier', 1], ['boulanger', 0.8]);
-    if (V.j > 3) P.push(['ecole', 0.9], ['immeuble', 1]);
-    if (V.j > 4) P.push(['stade', 0.4], ['hopital', 0.4]);
+    const P = C && C.ar ? C.ar.slice() : [['maison', 5]];
+    if (!C || !C.ar) {
+      if (V.j > 1) P.push(['immeuble', 1.6], ['lampes', 1]);
+      if (V.j > 2) P.push(['atelier', 1], ['boulanger', 0.8]);
+      if (V.j > 3) P.push(['ecole', 0.9], ['immeuble', 1]);
+      if (V.j > 4) P.push(['stade', 0.4], ['hopital', 0.4]);
+    }
     const L = P.filter(
       ([q]) => !(q === 'hopital' || q === 'stade') || V.N.filter(n => n.k === q).length < Math.floor(V.j / 5)
     );
@@ -280,34 +452,37 @@ function vlArrive(V, k) {
 }
 const vlN = (V, id) => V.N.find(n => n.id === id);
 const vlLong = (V, a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-/** Le câble traverse-t-il la rivière ? Un passage coûte 90 m de plus. */
+/** Le câble traverse-t-il la rivière ? Un passage coûte 90 € de plus. */
 const vlPont = (V, a, b) => a.x < vlRiv(V, a.y) !== b.x < vlRiv(V, b.y);
-const vlCout = (V, a, b) => Math.round(vlLong(V, a, b)) + (vlPont(V, a, b) ? 90 : 0);
+const vlCout = (V, a, b) =>
+  Math.round((Math.round(vlLong(V, a, b)) + (vlPont(V, a, b) ? 90 : 0)) * (V.b.rabais ? 0.85 : 1));
 const vlEntre = (V, a, b) => V.L.find(l => (l.a === a.id && l.b === b.id) || (l.a === b.id && l.b === a.id));
 function vlRelie(V, a, b) {
   if (a === b || vlEntre(V, a, b)) return 'deja';
   const c = vlCout(V, a, b);
-  if (c > V.st) return 'court';
-  V.st -= c;
-  V.L.push({ id: V.id++, a: a.id, b: b.id, g: 0, c: 0, i: 0, hs: 0, m: c });
+  if (c > V.eu) return 'court';
+  V.eu -= c;
+  V.L.push({ id: V.id++, a: a.id, b: b.id, g: 0, c: 0, i: 0, hs: 0, m: Math.round(vlLong(V, a, b)), p: c });
   vlCalcul(V);
   return 'ok';
 }
 function vlOte(V, l) {
-  V.st += l.m;
-  if (l.g) V.ren++;
+  V.eu += l.p;
   V.L.splice(V.L.indexOf(l), 1);
   vlCalcul(V);
 }
 function vlRenforce(V, l) {
-  if (l.g || V.ren < 1) return false;
-  V.ren--;
+  const c = vlPrix(V, 'gros');
+  if (l.g || V.eu < c) return false;
+  V.eu -= c;
+  l.p += c;
   l.g = 1;
   l.c = 0;
   vlCalcul(V);
   return true;
 }
-const vlMax = l => (l.g ? VL_GROS.max : VL_FIL.max);
+const vlMax = (l, V) => (l.g ? VL_GROS.max : VL_FIL.max) + 5 * ((V && V.b.cuivre) || 0);
+const vlPMax = V => VL_K.poste.max + 16 * (V.b.transfo || 0);
 
 /** Ce que demande un lieu maintenant (négatif : il produit). */
 function vlDemande(V, n) {
@@ -319,13 +494,17 @@ function vlDemande(V, n) {
     return n.e < 1 && V.h > 10 && V.h < 16.5 ? K.i * 0.75 : 0;
   }
   let i = K.i * vlCourbe(K.c, V.h);
-  if (K.i < 0) return i;
-  i *= 1 + 0.035 * (V.j - 1);
+  const me = V.me && V.me.k;
+  if (K.i < 0) return i * (me === 'beau' ? 1.33 : me === 'gris' ? 0.22 : 1);
+  i *= 1 + 0.05 * (V.j - 1) + (V.vi == null && !V.calme ? 0.12 * Math.max(0, V.j - 6) : 0);
   if (n.k === 'maison' || n.k === 'immeuble') {
     i *= 0.88 ** (V.b.isole || 0);
     const c = V.b.creuses || 0;
     if (c) i *= vlSoir(V.h) ? 0.85 ** c : V.h < 5 ? 1 + 0.35 * c : 1;
+    if (me === 'froid') i *= 1.3;
+    if (me === 'match' && V.h > 20 && V.h < 22) i *= 1.25;
   }
+  if (n.k === 'lampes' && me === 'fete' && V.h > 18) i *= 2;
   return i;
 }
 /** Résout tout le circuit : tension de chaque lieu, courant de chaque câble. */
@@ -408,14 +587,37 @@ function vlPas(V, dt) {
   if (h0 < 7 && V.h >= 7) {
     V.j++;
     V.r += 17;
-    V.st += 260;
+    V.parf = !V.pj; // une journée entière sans plainte
+    if (V.parf) V.eu += 100;
+    V.pj = 0;
+    vlJour(V);
     V.ev.push({ t: 'jour' });
   }
-  V.vent = aClampV(V.vent + (rnd() - 0.5) * dt * 0.35 + (0.6 - V.vent) * dt * 0.03, 0.12, 1);
+  const me = V.me || {},
+    vm = me.k === 'vent' ? 0.97 : me.k === 'calme' ? 0.12 : 0.6;
+  V.vent = aClampV(
+    V.vent + (rnd() - 0.5) * dt * 0.3 + (vm - V.vent) * dt * (vm === 0.6 ? 0.03 : 0.3),
+    0.08,
+    1
+  );
+  if (me.h && !me.f && V.h >= me.h && V.h < me.h + 2) {
+    me.f = 1;
+    if (me.k === 'orage') {
+      // la foudre tombe sur le câble le plus chargé, ou presque
+      const L = V.L.filter(l => !l.hs).sort((a, b) => Math.abs(b.i) - Math.abs(a.i)),
+        l = L[Math.floor(rnd() * Math.min(4, L.length))];
+      if (l) ((l.hs = 11 * (V.b.equipe ? 0.5 : 1)), V.ev.push({ t: 'foudre', l }));
+    } else if (me.k === 'entretien') {
+      const P = V.N.filter(n => n.k === 'poste' && !n.hs),
+        n = P[Math.floor(rnd() * P.length)];
+      if (n && P.length > 1) ((n.hs = VL_J / 12), V.ev.push({ t: 'entretien', n }));
+    }
+  }
   V.pr -= dt;
   if (V.pr <= 0) {
     vlArrive(V);
-    V.pr = Math.max(5.5, 15 - V.j * 0.55) * (0.7 + rnd() * 0.6) * (V.calme ? 1.35 : 1);
+    const C = V.vi == null ? null : VL_VILLES[V.vi];
+    V.pr = Math.max(4.2, ((C && C.sec) || 14) - V.j * 0.6) * (0.7 + rnd() * 0.6) * (V.calme ? 1.35 : 1);
   }
   vlCalcul(V);
   // câbles : au-delà du maximum, ils chauffent, puis disjonctent
@@ -426,7 +628,7 @@ function vlPas(V, dt) {
       if (!l.hs) ((l.c = 0.35), V.ev.push({ t: 'revient', l }));
       continue;
     }
-    const x = Math.abs(l.i) / vlMax(l);
+    const x = Math.abs(l.i) / vlMax(l, V);
     l.c = aClampV(l.c + (x > 1 ? 0.05 + (x - 1) * 0.42 : -0.14) * dt, 0, 1);
     if (l.c >= 1) {
       l.hs = rev;
@@ -440,7 +642,7 @@ function vlPas(V, dt) {
         if (!n.hs) n.ch = 0.35;
         continue;
       }
-      const x = n.i / VL_K.poste.max;
+      const x = n.i / vlPMax(V);
       n.ch = aClampV(n.ch + (x > 1 ? 0.05 + (x - 1) * 0.42 : -0.14) * dt, 0, 1);
       if (n.ch >= 1) {
         n.hs = rev;
@@ -453,13 +655,20 @@ function vlPas(V, dt) {
     if (n.ok) {
       n.p = Math.min(1, n.p + dt / 9);
       if (!n.vu) ((n.vu = 1), V.ev.push({ t: 'allume', n }));
-      V.kwh += (n.i * n.u * dt * 24) / VL_J / 1000;
+      const e = (n.i * n.u * dt * 24) / VL_J / 1000;
+      V.kwh += e;
+      const eu = e * vlKwh(V);
+      V.eu += eu;
+      n.g = (n.g || 0) + eu;
     } else if (n.i > 0.4 || !n.vu) {
       // un nouveau venu patiente plus longtemps
-      n.p -= dt / ((n.vu ? 21 : 36) * (VL_K[n.k].imp ? 0.62 : 1) * (V.calme ? 1.8 : 1));
+      const pat = (V.vi == null ? 1 : VL_VILLES[V.vi].pat || 1) * 1.25 ** (V.b.patience || 0);
+      n.p -= dt / ((n.vu ? 21 : 36) * (VL_K[n.k].imp ? 0.62 : 1) * (V.calme ? 1.8 : 1) * pat);
       if (n.p <= 0) {
         n.p = 1;
         n.fa = V.t;
+        V.pj = 1;
+        V.pm++;
         if (!V.calme) V.pl++;
         V.ev.push({ t: 'plainte', n });
       }
@@ -467,27 +676,72 @@ function vlPas(V, dt) {
   }
 }
 const aClampV = (v, a, b) => Math.max(a, Math.min(b, v));
-/** Trois cartes pour ce matin : toujours du câble ou un renfort dans le lot. */
+/** L'événement de la journée qui commence, et la maison qui grandit. */
+function vlJour(V) {
+  const rnd = vlHas(V),
+    C = V.vi == null ? null : VL_VILLES[V.vi],
+    L = (C && C.ev ? C.ev : V.calme ? [] : Object.keys(VL_JOURS)).filter(k => {
+      const J = VL_JOURS[k];
+      return (C && C.ev ? true : V.j >= (J.d || 0)) && (!J.si || J.si(V));
+    });
+  V.me = null;
+  // sans fin : un jour sur trois environ est ordinaire
+  if (L.length && (C && C.ev ? true : V.j > 1 && rnd() < 0.7)) {
+    const k = L[C && C.ev ? (V.j - 2) % L.length : Math.floor(rnd() * L.length)];
+    V.me = { k, h: k === 'orage' ? 14 + rnd() * 5 : k === 'entretien' ? 12 : 0 };
+  }
+  // dès le quatrième jour, une maison contente devient un immeuble
+  if (V.j > 3 && !V.calme && (V.vi == null || V.vi === 9) && rnd() < 0.55) {
+    const M = V.N.filter(n => n.k === 'maison' && n.vu && n.p > 0.95);
+    if (M.length > 4) {
+      const n = M[Math.floor(rnd() * M.length)];
+      n.k = 'immeuble';
+      n.ne = V.t;
+      V.gr = n.id;
+    }
+  }
+}
+/** Ce que chaque câble et chaque poste porteront ce soir, si rien ne change. */
+function vlPrevoir(V) {
+  const h = V.h;
+  V.h = V.me && V.me.k === 'match' ? 20.5 : 19.6;
+  vlCalcul(V);
+  for (const l of V.L) l.pv = l.hs ? 0 : Math.abs(l.i) / vlMax(l, V);
+  for (const n of V.N) if (n.k === 'poste') n.pv = n.i / vlPMax(V);
+  V.h = h;
+  vlCalcul(V);
+}
+/** Trois coups de pouce au choix. */
 function vlCartes(V) {
   const rnd = vlHas(V),
     P = Object.keys(VL_CARTES).filter(k => {
       const c = VL_CARTES[k];
-      return V.j >= (c.d || 0) && (!c.m || (V.b[k] || 0) < c.m) && k !== 'cable' && k !== 'gros';
+      return V.j >= (c.d || 0) && (!c.m || (V.b[k] || 0) < c.m) && k !== 'prime';
     }),
-    L = [rnd() < 0.5 ? 'cable' : 'gros'];
-  // un deuxième poste arrive forcément tôt : sans lui, la ville s'éteint
-  const nb = V.N.filter(n => n.k === 'poste').length;
-  if (P.includes('poste') && V.j >= nb * 3) ((L[1] = 'poste'), P.splice(P.indexOf('poste'), 1));
+    L = ['prime'];
   while (L.length < 3 && P.length) L.push(P.splice(Math.floor(rnd() * P.length), 1)[0]);
-  while (L.length < 3) L.push(L[0] === 'cable' ? 'gros' : 'cable');
   return L.sort(() => rnd() - 0.5);
 }
-/** Prend une carte. Renvoie le genre de lieu à poser, s'il y en a un. */
 function vlPrend(V, k) {
   V.b[k] = (V.b[k] || 0) + 1;
-  if (k === 'cable') V.st += 500;
-  else if (k === 'gros') V.ren += 3;
-  return (V.aplacer = VL_CARTES[k].pose || null);
+  if (k === 'prime') V.eu += 300;
+  vlCalcul(V);
+}
+/** Achète un appareil : il reste à le poser. */
+function vlAchete(V, k) {
+  const c = vlPrix(V, k);
+  if (V.aplacer || c > V.eu) return false;
+  V.eu -= c;
+  V.nb[k] = (V.nb[k] || 0) + 1;
+  V.aplacer = k;
+  V.paye = c;
+  return true;
+}
+function vlRend(V) {
+  if (!V.aplacer) return;
+  V.eu += V.paye;
+  V.nb[V.aplacer]--;
+  V.aplacer = null;
 }
 function vlPose(V, x, y) {
   if (!V.aplacer || !vlLibre(V, x, y, 46)) return null;

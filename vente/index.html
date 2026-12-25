@@ -28981,6 +28981,352 @@ body.pa-on .an-f {
   margin-bottom: 14px;
 }
 
+/* Branche la ville, deuxième version : argent, boutique, villes à réussir */
+.vl-g .vl-j {
+  position: relative;
+  padding-bottom: 9px;
+}
+.vl-j u {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 5px;
+  border-radius: 3px;
+  background: #ffffff33;
+  overflow: hidden;
+}
+.vl-j u i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #ffcf1a;
+  transition: width 0.4s;
+}
+.vl-g [hidden] {
+  display: none !important;
+}
+.vl-me {
+  position: absolute;
+  z-index: 2;
+  top: calc(82px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 16px;
+  background: #ffffffea;
+  color: #14204a;
+  font:
+    700 15px Nunito,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.vl-me svg {
+  width: 20px;
+  height: 20px;
+}
+.vl-tip:not([hidden]) ~ .vl-me,
+.vl-me:has(~ .vl-tip:not([hidden])) {
+  display: none;
+}
+.vl-tip .btn {
+  flex: none;
+  min-height: 44px;
+  margin: 0;
+}
+.vl-bas .vl-st {
+  justify-content: flex-start;
+  padding: 0 6px 0 15px;
+}
+.vl-bas .vl-st b {
+  color: #ffcf1a;
+  font-size: 23px;
+}
+.vl-bas .vl-st small {
+  white-space: nowrap;
+}
+.vl-bas .vl-co {
+  flex: 1.2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  font:
+    800 17px Nunito,
+    sans-serif;
+}
+.vl-bas #vv {
+  flex: 0 0 68px;
+  background: #0f1a40;
+  color: #fff;
+}
+.vl-sel .btn {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.15;
+}
+.vl-sel .btn small {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.85;
+}
+.vl-sel .vl-so {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffb45a;
+  font-weight: 700;
+}
+.vl-so svg {
+  width: 17px;
+  height: 17px;
+}
+.vl-bo {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  right: 10px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 8px 12px 12px;
+  border-radius: 26px;
+  background: #fff;
+  color: #14204a;
+}
+.vl-bo header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 6px 6px;
+}
+.vl-bo header b {
+  flex: 1;
+  font-size: 22px;
+}
+.vl-bo header span {
+  font-size: 19px;
+  font-weight: 800;
+  color: #1d7a3c;
+}
+.vl-bo header .cj-ib {
+  background: #e8ecf5;
+  color: #14204a;
+}
+.vl-bo button[data-b] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 66px;
+  margin-top: 6px;
+  padding: 5px 14px 5px 8px;
+  border: 0;
+  border-radius: 18px;
+  background: #e8ecf5;
+  color: #14204a;
+  text-align: left;
+}
+.vl-bo button[data-b]:disabled {
+  opacity: 0.45;
+}
+.vl-bo canvas {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+.vl-bo button span {
+  flex: 1;
+  min-width: 0;
+}
+.vl-bo button b {
+  display: block;
+  font-size: 17.5px;
+}
+.vl-bo button small {
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: #4b587c;
+}
+.vl-bo button em {
+  flex: none;
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 800;
+}
+.vl-bo p {
+  margin: 9px 6px 0;
+  font-size: 14.5px;
+  color: #4b587c;
+}
+.vl-ca .vl-pa {
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: light-dark(#1d7a3c, #6fdc95);
+}
+.vl-ma {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 2px 0 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #14204a;
+  color: #fff;
+  text-align: left;
+}
+.vl-ma svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: #ffcf1a;
+}
+.vl-ma b,
+.vl-ma small {
+  display: block;
+}
+.vl-ma b {
+  font-size: 18.5px;
+}
+.vl-ca .vl-ma span small {
+  font-size: 15.5px;
+  line-height: 1.3;
+  color: #d5dcf0;
+}
+.vl-ca button > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  color: #fff;
+  font:
+    800 21px 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.vl-ca button > i svg {
+  width: 28px;
+  height: 28px;
+}
+.vl-ca button.vl-re {
+  display: block;
+  min-height: 46px;
+  margin-top: 8px;
+  background: none;
+  text-align: center;
+  font:
+    700 16.5px Nunito,
+    sans-serif;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vl-ga .btn {
+  width: 100%;
+  margin: 8px 0 0;
+}
+.vl-ga .rstars svg {
+  width: 44px;
+  height: 44px;
+}
+.vl-in {
+  text-align: center;
+}
+.vl-ob {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: light-dark(#e8ecf5, #22305f);
+}
+.vl-ob small {
+  display: block;
+  font-size: 15px;
+}
+.vl-ob b {
+  font-size: 21px;
+}
+.vl-vi {
+  margin-top: 22px;
+}
+.vl-vi h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.vl-vi h3 em {
+  font:
+    700 15px Nunito,
+    sans-serif;
+  color: var(--ink2);
+}
+.vl-vi > button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 68px;
+  margin-bottom: 8px;
+  padding: 10px 14px 10px 10px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper2);
+  color: var(--ink);
+  text-align: left;
+}
+.vl-vi > button:disabled {
+  opacity: 0.55;
+}
+.vl-vi > button > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #14204a;
+  color: #ffcf1a;
+  font:
+    800 21px 'Bricolage Grotesque',
+    Nunito,
+    sans-serif;
+}
+.vl-vi > button > i svg {
+  width: 23px;
+  height: 23px;
+}
+.vl-vi > button > span:not(.stars) {
+  flex: 1;
+  min-width: 0;
+}
+.vl-vi b {
+  display: block;
+  font-size: 18.5px;
+}
+.vl-vi small {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.32;
+  color: var(--ink2);
+}
+.vl-vi .vl-bu {
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 </style>
 </head>
 <body>
@@ -106583,8 +106929,8 @@ function hzGame(mode, back) {
  *
  * Un vrai réseau : chaque câble a une résistance, les courants se partagent selon la loi des nœuds (vlCalcul résout le circuit
  * entier), la tension baisse avec la distance, un câble trop chargé chauffe puis disjoncte.
- * V : { t secondes, h heure, j jour, N lieux, L câbles, st mètres de câble, ren renforts, pl plaintes, kwh, r rayon de la ville }
- * Lieu : { id, k genre, x, y, p patience 0 à 1, u tension, i courant demandé, ok servi } ; câble : { a, b, g gros, c chaleur, i courant, hs }
+ * V : { t secondes, h heure, j jour, N lieux, L câbles, eu euros, pl plaintes, kwh, r rayon de la ville, vi ville à but, me événement }
+ * Lieu : { id, k genre, x, y, p patience 0 à 1, u tension, i courant demandé, ok servi } ; câble : { a, b, g gros, c chaleur, i courant, hs, m mètres, p prix payé, pv charge prévue ce soir }
  */
 const VL_J = 44, // une journée, en secondes de jeu
   VL_U = 230,
@@ -106709,47 +107055,212 @@ const VL_K = {
 };
 const VL_FIL = { r: 0.0036, max: 28 },
   VL_GROS = { r: 0.0013, max: 64 };
-/** Ce qu'on choisit chaque matin. d : à partir de quel jour, m : combien de fois au plus. */
+/** Prix, en euros. Le même appareil coûte plus cher à chaque fois. */
+const VL_PRIX = { poste: 620, solaire: 260, eolienne: 340, batterie: 320, gros: 110 };
+const VL_KWH = 3.2; // ce que rapporte un kWh livré
+/** Sans fin, le courant se vend un peu moins cher chaque jour. */
+const vlKwh = V => VL_KWH * 1.12 ** (V.b.tarif || 0) * (V.vi == null && !V.calme ? 0.93 ** (V.j - 1) : 1);
+const vlPrix = (V, k) =>
+  Math.round((VL_PRIX[k] * (k === 'gros' ? 1 : 1.34 ** (V.nb[k] || 0)) * (V.b.rabais ? 0.85 : 1)) / 10) * 10;
+/** Le coup de pouce du matin. d : à partir de quel jour, m : combien de fois au plus. */
 const VL_CARTES = {
-  cable: { n: '+500 m de câble', x: 'De quoi relier les nouveaux quartiers.' },
-  gros: { n: '3 renforts', x: 'Un câble plus gros : moins de pertes, deux fois plus de courant.' },
-  poste: {
-    n: 'Un poste de transformation',
-    x: 'Une deuxième arrivée. Près des gros consommateurs, elle soulage tout le monde.',
-    pose: 'poste',
-    d: 2
-  },
-  solaire: {
-    n: 'Des panneaux solaires',
-    x: 'Ils produisent en journée. Seuls, sans le réseau, ils s’arrêtent.',
-    pose: 'solaire',
-    d: 2
-  },
-  eolienne: {
-    n: 'Une éolienne',
-    x: 'Le vent tourne aussi la nuit, mais pas toujours.',
-    pose: 'eolienne',
-    d: 3
-  },
-  batterie: {
-    n: 'Une batterie',
-    x: 'Elle se charge le midi et se vide le soir, au plus dur de la journée.',
-    pose: 'batterie',
-    d: 3
-  },
-  isole: { n: 'Mieux isoler', x: 'Tous les logements consomment 12 % de moins.', m: 3, d: 2 },
+  prime: { n: 'Une subvention', x: '300 € tout de suite.' },
+  isole: { n: 'Mieux isoler', x: 'Les logements consomment 12 % de moins.', m: 3 },
   creuses: {
     n: 'Heures creuses',
     x: 'Une partie du soir passe à la nuit : le pic baisse de 15 %.',
     m: 2,
     d: 3
   },
-  equipe: {
-    n: 'Une équipe d’astreinte',
-    x: 'Un câble qui a disjoncté revient deux fois plus vite.',
-    m: 1,
-    d: 2
+  equipe: { n: 'Une équipe d’astreinte', x: 'Un câble coupé revient deux fois plus vite.', m: 1 },
+  rabais: { n: 'Un grossiste sympa', x: 'Tout coûte 15 % de moins, câble compris.', m: 1 },
+  tarif: { n: 'Mieux vendu', x: 'Chaque kWh rapporte 12 % de plus.', m: 3 },
+  transfo: { n: 'Des postes plus gros', x: 'Chaque poste fournit 16 A de plus.', m: 3, d: 3 },
+  cuivre: { n: 'Du câble mieux fait', x: 'Chaque câble supporte 5 A de plus.', m: 3, d: 3 },
+  patience: { n: 'Une affiche en mairie', x: 'Les habitants patientent un quart de temps en plus.', m: 2 }
+};
+/** Ce qui peut arriver dans la journée, annoncé le matin. d : à partir de quel jour, si : condition. */
+const VL_JOURS = {
+  beau: { n: 'Grand soleil', x: 'Les panneaux donnent un tiers de plus.', si: V => vlA(V, 'solaire') },
+  gris: { n: 'Ciel couvert', x: 'Les panneaux ne donnent presque rien.', si: V => vlA(V, 'solaire') },
+  vent: { n: 'Vent fort', x: 'Les éoliennes tournent à fond.', si: V => vlA(V, 'eolienne') },
+  calme: { n: 'Pas un souffle', x: 'Les éoliennes s’arrêtent presque.', si: V => vlA(V, 'eolienne') },
+  froid: { n: 'Coup de froid', x: 'Les radiateurs tournent : les logements demandent 30 % de plus.', d: 3 },
+  match: { n: 'Soir de match', x: 'De 20 h à 22 h, tout le monde est devant la télé : 25 % de plus.', d: 2 },
+  orage: {
+    n: 'Orage dans l’après-midi',
+    x: 'La foudre va couper un câble. Prévois un deuxième chemin.',
+    d: 3
+  },
+  entretien: {
+    n: 'Entretien d’un poste',
+    x: 'Un poste s’arrête de 12 h à 14 h. Les autres doivent tenir.',
+    d: 4,
+    si: V => vlA(V, 'poste') > 1
+  },
+  fete: {
+    n: 'Fête sur la place',
+    x: 'Les guirlandes doublent la consommation des places, le soir.',
+    si: V => vlA(V, 'lampes')
   }
+};
+const vlA = (V, k) => V.N.filter(n => n.k === k).length;
+/**
+ * Les villes à réussir. but : [genre, valeur] ; lieux (éclairés en même temps), jours (tenus), kwh.
+ * dep : lieux du départ ; ar : genres qui arrivent [genre, poids] ; ev : événements imposés ; non : ce qui n'est pas à vendre.
+ */
+const VL_VILLES = [
+  {
+    n: 'Le hameau',
+    x: 'Trois maisons, un poste. Tire tes premiers câbles.',
+    but: ['lieux', 6],
+    eu: 700,
+    dep: ['maison', 'maison', 'maison'],
+    ar: [['maison', 1]],
+    pat: 1.9,
+    sec: 9,
+    ev: []
+  },
+  {
+    n: 'Le village',
+    x: 'Le soir, tout le monde cuisine en même temps.',
+    but: ['jours', 3],
+    eu: 800,
+    dep: ['maison', 'maison', 'maison', 'maison'],
+    ar: [
+      ['maison', 4],
+      ['lampes', 1]
+    ],
+    pat: 1.4,
+    ev: ['match']
+  },
+  {
+    n: 'La grande rue',
+    x: 'Boulangerie la nuit, atelier le jour : ils ne se gênent pas.',
+    but: ['lieux', 14],
+    eu: 900,
+    dep: ['maison', 'maison', 'boulanger', 'atelier'],
+    ar: [
+      ['maison', 4],
+      ['boulanger', 1],
+      ['atelier', 1],
+      ['lampes', 1]
+    ],
+    pat: 1.25,
+    sec: 12
+  },
+  {
+    n: 'Les deux rives',
+    x: 'Le poste est d’un côté, la moitié de la ville de l’autre.',
+    but: ['lieux', 18],
+    eu: 1000,
+    dep: ['maison', 'maison', 'immeuble', 'maison'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['ecole', 1]
+    ],
+    riv: 20,
+    pat: 1.2,
+    sec: 11.5
+  },
+  {
+    n: 'Soir de finale',
+    x: 'Un stade ne demande rien de la journée, puis tout d’un coup.',
+    but: ['jours', 4],
+    eu: 1100,
+    dep: ['stade', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['lampes', 1]
+    ],
+    ev: ['match', 'match'],
+    pat: 1.15,
+    sec: 11
+  },
+  {
+    n: 'Plein soleil',
+    x: 'Aucun deuxième poste à vendre. À toi de produire sur place.',
+    but: ['lieux', 18],
+    eu: 1100,
+    dep: ['maison', 'maison', 'ecole', 'atelier'],
+    ar: [
+      ['maison', 4],
+      ['ecole', 1],
+      ['atelier', 1]
+    ],
+    non: ['poste'],
+    ev: ['beau', 'beau', 'gris'],
+    pat: 1.2,
+    sec: 11
+  },
+  {
+    n: 'L’hôpital',
+    x: 'Lui n’attend pas. Donne-lui deux chemins.',
+    but: ['jours', 5],
+    eu: 1100,
+    dep: ['hopital', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1.4],
+      ['boulanger', 1]
+    ],
+    ev: ['match', 'orage'],
+    sec: 10.5,
+    pat: 0.95
+  },
+  {
+    n: 'Le grand hiver',
+    x: 'Il gèle tous les jours. Isoler vaut de l’or.',
+    but: ['jours', 5],
+    eu: 1200,
+    dep: ['maison', 'maison', 'maison', 'immeuble'],
+    ar: [
+      ['maison', 5],
+      ['immeuble', 1.4]
+    ],
+    ev: ['froid'],
+    sec: 10.5,
+    pat: 0.95
+  },
+  {
+    n: 'La saison des orages',
+    x: 'Chaque jour, un câble saute. Une ville en boucle s’en moque.',
+    but: ['jours', 6],
+    eu: 1200,
+    dep: ['maison', 'maison', 'immeuble', 'ecole'],
+    ar: [
+      ['maison', 4],
+      ['immeuble', 1],
+      ['atelier', 1],
+      ['ecole', 1]
+    ],
+    ev: ['orage'],
+    sec: 10,
+    pat: 0.9
+  },
+  {
+    n: 'La métropole',
+    x: 'Trente lieux éclairés en même temps. Bon courage.',
+    but: ['lieux', 34],
+    eu: 1500,
+    dep: ['immeuble', 'immeuble', 'maison', 'atelier', 'maison'],
+    ar: null,
+    sec: 9,
+    pat: 0.9
+  }
+];
+/** Où en est le but, et de combien. */
+const vlBut = V => {
+  const [g, n] = V.vi == null ? ['', 0] : VL_VILLES[V.vi].but,
+    a =
+      g === 'lieux'
+        ? V.N.filter(q => q.ok && !VL_K[q.k].src).length
+        : g === 'jours'
+          ? V.j - 1
+          : Math.floor(V.kwh);
+  return { g, n, a: Math.min(a, n), ok: !!g && a >= n };
 };
 const vlCourbe = (C, h) => {
   let a = C[C.length - 1],
@@ -106761,8 +107272,10 @@ const vlCourbe = (C, h) => {
 };
 const vlSoir = h => (h > 17.5 && h < 23 ? 1 : 0);
 
-function vlNeuf(graine, calme) {
+function vlNeuf(graine, calme, ville = null) {
+  const C = ville == null ? null : VL_VILLES[ville];
   const V = {
+    vi: ville, // ville à but, ou rien : sans fin
     s: graine,
     calme: !!calme,
     t: 0,
@@ -106771,8 +107284,10 @@ function vlNeuf(graine, calme) {
     N: [],
     L: [],
     id: 1,
-    st: 1000,
-    ren: 2,
+    eu: C ? C.eu : 1000,
+    nb: {}, // combien de fois chaque appareil a été acheté
+    pm: 0, // plaintes en tout
+    me: null, // l'événement du jour
     pl: 0,
     kwh: 0,
     r: 150,
@@ -106787,7 +107302,7 @@ function vlNeuf(graine, calme) {
   };
   const R0 = vlHas(V);
   V.riv = {
-    a: 70 + R0() * 60,
+    a: C && C.riv != null ? C.riv + 30 : 70 + R0() * 60,
     amp: 34 + R0() * 26,
     f: 0.006 + R0() * 0.004,
     ph: R0() * 6,
@@ -106795,7 +107310,7 @@ function vlNeuf(graine, calme) {
     inc: (R0() - 0.5) * 0.7
   };
   vlLieu(V, 'poste', 0, 0);
-  for (const k of ['maison', 'maison', 'maison']) vlArrive(V, k);
+  for (const k of C ? C.dep : ['maison', 'maison', 'maison']) vlArrive(V, k);
   vlCalcul(V);
   return V;
 }
@@ -106831,12 +107346,15 @@ const vlLibre = (V, x, y, e = VL_E) =>
 /** Un nouveau lieu, pas trop loin de la ville. */
 function vlArrive(V, k) {
   const rnd = vlHas(V);
+  const C = V.vi == null ? null : VL_VILLES[V.vi];
   if (!k) {
-    const P = [['maison', 5]];
-    if (V.j > 1) P.push(['immeuble', 1.6], ['lampes', 1]);
-    if (V.j > 2) P.push(['atelier', 1], ['boulanger', 0.8]);
-    if (V.j > 3) P.push(['ecole', 0.9], ['immeuble', 1]);
-    if (V.j > 4) P.push(['stade', 0.4], ['hopital', 0.4]);
+    const P = C && C.ar ? C.ar.slice() : [['maison', 5]];
+    if (!C || !C.ar) {
+      if (V.j > 1) P.push(['immeuble', 1.6], ['lampes', 1]);
+      if (V.j > 2) P.push(['atelier', 1], ['boulanger', 0.8]);
+      if (V.j > 3) P.push(['ecole', 0.9], ['immeuble', 1]);
+      if (V.j > 4) P.push(['stade', 0.4], ['hopital', 0.4]);
+    }
     const L = P.filter(
       ([q]) => !(q === 'hopital' || q === 'stade') || V.N.filter(n => n.k === q).length < Math.floor(V.j / 5)
     );
@@ -106860,34 +107378,37 @@ function vlArrive(V, k) {
 }
 const vlN = (V, id) => V.N.find(n => n.id === id);
 const vlLong = (V, a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-/** Le câble traverse-t-il la rivière ? Un passage coûte 90 m de plus. */
+/** Le câble traverse-t-il la rivière ? Un passage coûte 90 € de plus. */
 const vlPont = (V, a, b) => a.x < vlRiv(V, a.y) !== b.x < vlRiv(V, b.y);
-const vlCout = (V, a, b) => Math.round(vlLong(V, a, b)) + (vlPont(V, a, b) ? 90 : 0);
+const vlCout = (V, a, b) =>
+  Math.round((Math.round(vlLong(V, a, b)) + (vlPont(V, a, b) ? 90 : 0)) * (V.b.rabais ? 0.85 : 1));
 const vlEntre = (V, a, b) => V.L.find(l => (l.a === a.id && l.b === b.id) || (l.a === b.id && l.b === a.id));
 function vlRelie(V, a, b) {
   if (a === b || vlEntre(V, a, b)) return 'deja';
   const c = vlCout(V, a, b);
-  if (c > V.st) return 'court';
-  V.st -= c;
-  V.L.push({ id: V.id++, a: a.id, b: b.id, g: 0, c: 0, i: 0, hs: 0, m: c });
+  if (c > V.eu) return 'court';
+  V.eu -= c;
+  V.L.push({ id: V.id++, a: a.id, b: b.id, g: 0, c: 0, i: 0, hs: 0, m: Math.round(vlLong(V, a, b)), p: c });
   vlCalcul(V);
   return 'ok';
 }
 function vlOte(V, l) {
-  V.st += l.m;
-  if (l.g) V.ren++;
+  V.eu += l.p;
   V.L.splice(V.L.indexOf(l), 1);
   vlCalcul(V);
 }
 function vlRenforce(V, l) {
-  if (l.g || V.ren < 1) return false;
-  V.ren--;
+  const c = vlPrix(V, 'gros');
+  if (l.g || V.eu < c) return false;
+  V.eu -= c;
+  l.p += c;
   l.g = 1;
   l.c = 0;
   vlCalcul(V);
   return true;
 }
-const vlMax = l => (l.g ? VL_GROS.max : VL_FIL.max);
+const vlMax = (l, V) => (l.g ? VL_GROS.max : VL_FIL.max) + 5 * ((V && V.b.cuivre) || 0);
+const vlPMax = V => VL_K.poste.max + 16 * (V.b.transfo || 0);
 
 /** Ce que demande un lieu maintenant (négatif : il produit). */
 function vlDemande(V, n) {
@@ -106899,13 +107420,17 @@ function vlDemande(V, n) {
     return n.e < 1 && V.h > 10 && V.h < 16.5 ? K.i * 0.75 : 0;
   }
   let i = K.i * vlCourbe(K.c, V.h);
-  if (K.i < 0) return i;
-  i *= 1 + 0.035 * (V.j - 1);
+  const me = V.me && V.me.k;
+  if (K.i < 0) return i * (me === 'beau' ? 1.33 : me === 'gris' ? 0.22 : 1);
+  i *= 1 + 0.05 * (V.j - 1) + (V.vi == null && !V.calme ? 0.12 * Math.max(0, V.j - 6) : 0);
   if (n.k === 'maison' || n.k === 'immeuble') {
     i *= 0.88 ** (V.b.isole || 0);
     const c = V.b.creuses || 0;
     if (c) i *= vlSoir(V.h) ? 0.85 ** c : V.h < 5 ? 1 + 0.35 * c : 1;
+    if (me === 'froid') i *= 1.3;
+    if (me === 'match' && V.h > 20 && V.h < 22) i *= 1.25;
   }
+  if (n.k === 'lampes' && me === 'fete' && V.h > 18) i *= 2;
   return i;
 }
 /** Résout tout le circuit : tension de chaque lieu, courant de chaque câble. */
@@ -106988,14 +107513,37 @@ function vlPas(V, dt) {
   if (h0 < 7 && V.h >= 7) {
     V.j++;
     V.r += 17;
-    V.st += 260;
+    V.parf = !V.pj; // une journée entière sans plainte
+    if (V.parf) V.eu += 100;
+    V.pj = 0;
+    vlJour(V);
     V.ev.push({ t: 'jour' });
   }
-  V.vent = aClampV(V.vent + (rnd() - 0.5) * dt * 0.35 + (0.6 - V.vent) * dt * 0.03, 0.12, 1);
+  const me = V.me || {},
+    vm = me.k === 'vent' ? 0.97 : me.k === 'calme' ? 0.12 : 0.6;
+  V.vent = aClampV(
+    V.vent + (rnd() - 0.5) * dt * 0.3 + (vm - V.vent) * dt * (vm === 0.6 ? 0.03 : 0.3),
+    0.08,
+    1
+  );
+  if (me.h && !me.f && V.h >= me.h && V.h < me.h + 2) {
+    me.f = 1;
+    if (me.k === 'orage') {
+      // la foudre tombe sur le câble le plus chargé, ou presque
+      const L = V.L.filter(l => !l.hs).sort((a, b) => Math.abs(b.i) - Math.abs(a.i)),
+        l = L[Math.floor(rnd() * Math.min(4, L.length))];
+      if (l) ((l.hs = 11 * (V.b.equipe ? 0.5 : 1)), V.ev.push({ t: 'foudre', l }));
+    } else if (me.k === 'entretien') {
+      const P = V.N.filter(n => n.k === 'poste' && !n.hs),
+        n = P[Math.floor(rnd() * P.length)];
+      if (n && P.length > 1) ((n.hs = VL_J / 12), V.ev.push({ t: 'entretien', n }));
+    }
+  }
   V.pr -= dt;
   if (V.pr <= 0) {
     vlArrive(V);
-    V.pr = Math.max(5.5, 15 - V.j * 0.55) * (0.7 + rnd() * 0.6) * (V.calme ? 1.35 : 1);
+    const C = V.vi == null ? null : VL_VILLES[V.vi];
+    V.pr = Math.max(4.2, ((C && C.sec) || 14) - V.j * 0.6) * (0.7 + rnd() * 0.6) * (V.calme ? 1.35 : 1);
   }
   vlCalcul(V);
   // câbles : au-delà du maximum, ils chauffent, puis disjonctent
@@ -107006,7 +107554,7 @@ function vlPas(V, dt) {
       if (!l.hs) ((l.c = 0.35), V.ev.push({ t: 'revient', l }));
       continue;
     }
-    const x = Math.abs(l.i) / vlMax(l);
+    const x = Math.abs(l.i) / vlMax(l, V);
     l.c = aClampV(l.c + (x > 1 ? 0.05 + (x - 1) * 0.42 : -0.14) * dt, 0, 1);
     if (l.c >= 1) {
       l.hs = rev;
@@ -107020,7 +107568,7 @@ function vlPas(V, dt) {
         if (!n.hs) n.ch = 0.35;
         continue;
       }
-      const x = n.i / VL_K.poste.max;
+      const x = n.i / vlPMax(V);
       n.ch = aClampV(n.ch + (x > 1 ? 0.05 + (x - 1) * 0.42 : -0.14) * dt, 0, 1);
       if (n.ch >= 1) {
         n.hs = rev;
@@ -107033,13 +107581,20 @@ function vlPas(V, dt) {
     if (n.ok) {
       n.p = Math.min(1, n.p + dt / 9);
       if (!n.vu) ((n.vu = 1), V.ev.push({ t: 'allume', n }));
-      V.kwh += (n.i * n.u * dt * 24) / VL_J / 1000;
+      const e = (n.i * n.u * dt * 24) / VL_J / 1000;
+      V.kwh += e;
+      const eu = e * vlKwh(V);
+      V.eu += eu;
+      n.g = (n.g || 0) + eu;
     } else if (n.i > 0.4 || !n.vu) {
       // un nouveau venu patiente plus longtemps
-      n.p -= dt / ((n.vu ? 21 : 36) * (VL_K[n.k].imp ? 0.62 : 1) * (V.calme ? 1.8 : 1));
+      const pat = (V.vi == null ? 1 : VL_VILLES[V.vi].pat || 1) * 1.25 ** (V.b.patience || 0);
+      n.p -= dt / ((n.vu ? 21 : 36) * (VL_K[n.k].imp ? 0.62 : 1) * (V.calme ? 1.8 : 1) * pat);
       if (n.p <= 0) {
         n.p = 1;
         n.fa = V.t;
+        V.pj = 1;
+        V.pm++;
         if (!V.calme) V.pl++;
         V.ev.push({ t: 'plainte', n });
       }
@@ -107047,27 +107602,72 @@ function vlPas(V, dt) {
   }
 }
 const aClampV = (v, a, b) => Math.max(a, Math.min(b, v));
-/** Trois cartes pour ce matin : toujours du câble ou un renfort dans le lot. */
+/** L'événement de la journée qui commence, et la maison qui grandit. */
+function vlJour(V) {
+  const rnd = vlHas(V),
+    C = V.vi == null ? null : VL_VILLES[V.vi],
+    L = (C && C.ev ? C.ev : V.calme ? [] : Object.keys(VL_JOURS)).filter(k => {
+      const J = VL_JOURS[k];
+      return (C && C.ev ? true : V.j >= (J.d || 0)) && (!J.si || J.si(V));
+    });
+  V.me = null;
+  // sans fin : un jour sur trois environ est ordinaire
+  if (L.length && (C && C.ev ? true : V.j > 1 && rnd() < 0.7)) {
+    const k = L[C && C.ev ? (V.j - 2) % L.length : Math.floor(rnd() * L.length)];
+    V.me = { k, h: k === 'orage' ? 14 + rnd() * 5 : k === 'entretien' ? 12 : 0 };
+  }
+  // dès le quatrième jour, une maison contente devient un immeuble
+  if (V.j > 3 && !V.calme && (V.vi == null || V.vi === 9) && rnd() < 0.55) {
+    const M = V.N.filter(n => n.k === 'maison' && n.vu && n.p > 0.95);
+    if (M.length > 4) {
+      const n = M[Math.floor(rnd() * M.length)];
+      n.k = 'immeuble';
+      n.ne = V.t;
+      V.gr = n.id;
+    }
+  }
+}
+/** Ce que chaque câble et chaque poste porteront ce soir, si rien ne change. */
+function vlPrevoir(V) {
+  const h = V.h;
+  V.h = V.me && V.me.k === 'match' ? 20.5 : 19.6;
+  vlCalcul(V);
+  for (const l of V.L) l.pv = l.hs ? 0 : Math.abs(l.i) / vlMax(l, V);
+  for (const n of V.N) if (n.k === 'poste') n.pv = n.i / vlPMax(V);
+  V.h = h;
+  vlCalcul(V);
+}
+/** Trois coups de pouce au choix. */
 function vlCartes(V) {
   const rnd = vlHas(V),
     P = Object.keys(VL_CARTES).filter(k => {
       const c = VL_CARTES[k];
-      return V.j >= (c.d || 0) && (!c.m || (V.b[k] || 0) < c.m) && k !== 'cable' && k !== 'gros';
+      return V.j >= (c.d || 0) && (!c.m || (V.b[k] || 0) < c.m) && k !== 'prime';
     }),
-    L = [rnd() < 0.5 ? 'cable' : 'gros'];
-  // un deuxième poste arrive forcément tôt : sans lui, la ville s'éteint
-  const nb = V.N.filter(n => n.k === 'poste').length;
-  if (P.includes('poste') && V.j >= nb * 3) ((L[1] = 'poste'), P.splice(P.indexOf('poste'), 1));
+    L = ['prime'];
   while (L.length < 3 && P.length) L.push(P.splice(Math.floor(rnd() * P.length), 1)[0]);
-  while (L.length < 3) L.push(L[0] === 'cable' ? 'gros' : 'cable');
   return L.sort(() => rnd() - 0.5);
 }
-/** Prend une carte. Renvoie le genre de lieu à poser, s'il y en a un. */
 function vlPrend(V, k) {
   V.b[k] = (V.b[k] || 0) + 1;
-  if (k === 'cable') V.st += 500;
-  else if (k === 'gros') V.ren += 3;
-  return (V.aplacer = VL_CARTES[k].pose || null);
+  if (k === 'prime') V.eu += 300;
+  vlCalcul(V);
+}
+/** Achète un appareil : il reste à le poser. */
+function vlAchete(V, k) {
+  const c = vlPrix(V, k);
+  if (V.aplacer || c > V.eu) return false;
+  V.eu -= c;
+  V.nb[k] = (V.nb[k] || 0) + 1;
+  V.aplacer = k;
+  V.paye = c;
+  return true;
+}
+function vlRend(V) {
+  if (!V.aplacer) return;
+  V.eu += V.paye;
+  V.nb[V.aplacer]--;
+  V.aplacer = null;
 }
 function vlPose(V, x, y) {
   if (!V.aplacer || !vlLibre(V, x, y, 46)) return null;
@@ -107081,9 +107681,72 @@ function vlPose(V, x, y) {
 /**
  * Branche la ville : l'écran. On tire des câbles au doigt, d'un lieu à l'autre ; la nuit tombe, la ville grandit.
  * Règles et calcul du réseau : 48i_ville_regles.js.
- * État enregistré : S.vl = { best kWh, jours, g partie en cours, tu conseils déjà donnés }.
+ * État enregistré : S.vl = { best kWh, jours, g partie en cours, tu conseils déjà donnés, vi { ville: étoiles } }.
  */
-const vlS = () => S.vl || (S.vl = { best: 0, jours: 0, g: null, tu: {} });
+const vlS = () => {
+  const s = S.vl || (S.vl = { best: 0, jours: 0, g: null, tu: {} });
+  if (!s.vi) s.vi = {};
+  if (s.g && s.g.eu == null) s.g = null; // partie d'avant les euros
+  return s;
+};
+const VL_MI = {
+  beau: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  gris: '<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5z"/>',
+  vent: '<path d="M3 9h11a2.7 2.7 0 1 0-2.7-2.7M3 13h15a2.7 2.7 0 1 1-2.7 2.7M3 17h7"/>',
+  calme: '<path d="M5 9h14M5 15h14"/>',
+  froid: '<path d="M12 2.5v19M4 7l16 10M20 7L4 17M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2"/>',
+  match:
+    '<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 3v5M20.5 9.5l-4.7 1.3M17.3 19.3l-3-4.1M6.7 19.3l3-4.1M3.5 9.5l4.7 1.3"/>',
+  orage: '<path d="M7 14a4.2 4.2 0 0 1-.4-8.4A6 6 0 0 1 18 7a3.6 3.6 0 0 1-.4 7M13 11l-3 5h4l-3 5.5"/>',
+  entretien: '<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.8 2.8 0 0 1-4-4z"/>',
+  fete: '<path d="M3 5c4 5 14 5 18 0M7 8.2V12M12 9.4v4.2M17 8.2V12"/><circle cx="7" cy="14" r="2"/><circle cx="12" cy="15.6" r="2"/><circle cx="17" cy="14" r="2"/>'
+};
+for (const k in VL_MI) IC['vm' + k] = VL_MI[k];
+IC.vtoit = '<path d="M3 12l9-8 9 8M6 10v10h12V10M10 20v-5h4v5"/>';
+IC.vplus = '<path d="M12 5v14M5 12h14"/>';
+IC.vlune = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>';
+const VL_CI = {
+  prime: '€',
+  isole: 'vtoit',
+  creuses: 'vlune',
+  equipe: 'wrench',
+  rabais: '−15',
+  tarif: '€+',
+  transfo: 'bolt',
+  cuivre: 'cable',
+  patience: 'bell2'
+};
+const VL_CC = {
+  prime: '#2fae63',
+  isole: '#e8643c',
+  creuses: '#5b6fd6',
+  equipe: '#e53935',
+  rabais: '#00838f',
+  tarif: '#2e7d32',
+  transfo: '#f5a800',
+  cuivre: '#c2571a',
+  patience: '#8a6fc4'
+};
+/** Ce qu'il y a à construire : [nom, à quoi ça sert]. */
+const VL_BOU = {
+  poste: ['Un poste', 'Une deuxième arrivée : 80 A de plus.'],
+  batterie: ['Une batterie', 'Se remplit le midi, aide le soir.'],
+  solaire: ['Des panneaux', 'Du courant en journée, reliés au réseau.'],
+  eolienne: ['Une éolienne', 'Jour et nuit, quand il y a du vent.']
+};
+const vlEu = n => dNum(Math.floor(n)) + ' €';
+const vlButT = V => {
+  const b = vlBut(V);
+  return b.g === 'lieux'
+    ? `${b.a} / ${b.n} lieux`
+    : b.g === 'jours'
+      ? `${b.a} / ${b.n} jours`
+      : `${dNum(Math.floor(V.kwh))} kWh`;
+};
+const vlButX = v => {
+  const [g, n] = VL_VILLES[v].but;
+  return g === 'lieux' ? `${n} lieux éclairés en même temps` : `Tenir ${n} jours`;
+};
 const VL_COL = {
   maison: '#e8643c',
   immeuble: '#4a7bd8',
@@ -107228,22 +107891,30 @@ function vlSprites(s) {
 
 function vlHome(back = home) {
   const s = vlS(),
-    g = s.g;
+    g = s.g,
+    ouv = v => !v || s.vi[v - 1] > 0,
+    nx = VL_VILLES.findIndex((_, v) => !s.vi[v]),
+    et = Object.values(s.vi).reduce((a, b) => a + b, 0);
+  const dit = V =>
+    (V.vi == null ? (V.calme ? 'Ville tranquille' : 'Ville sans fin') : VL_VILLES[V.vi].n) + `, jour ${V.j}`;
   app.innerHTML = `<div class="wrap jx" style="--c:#14204a;--on:#fff"><button class="back" id="bk">${ic('back')} Retour</button>
- <header class="jx-hero vl"><canvas id="vd" width="720" height="380" aria-hidden="true"></canvas><h2>Branche la ville</h2><p>Une ville qui grandit, un peu de câble, et toi. <b>Tire les lignes au doigt</b>, tiens jusqu’au soir, et recommence.</p>${s.best ? `<p>Record : <b>${s.jours} jours</b>, ${dNum(s.best)} kWh livrés</p>` : ''}</header>
- ${g ? `<button class="btn y rn-go" id="v0">${ic('lire')} Reprendre, jour ${g.j}</button><button class="btn" id="v1" style="width:100%">Nouvelle ville</button>` : `<button class="btn y rn-go" id="v1">${ic('lire')} Nouvelle ville</button>`}
- <button class="btn" id="v2" style="width:100%">${ic('coffee')} Ville tranquille, sans plainte ni fin</button>
- <details class="fold"${s.best ? '' : ' open'}><summary>${ic('info')} Comment on joue</summary><ul class="rn-help"><li><b>Glisse le doigt</b> du poste jaune jusqu’à une maison, puis de maison en maison.</li><li>Un câble <b>rouge</b> porte trop de courant : il chauffe, et il disjoncte. Touche-le pour le renforcer, ou offre au courant un deuxième chemin.</li><li>Une lumière <b>faible</b> : trop loin, trop de volts perdus en route.</li><li>Un quartier sans courant patiente un peu, puis se plaint. <b>Trois plaintes</b>, c’est fini.</li><li>Chaque matin, choisis un cadeau pour ton réseau.</li></ul></details>
- <p class="note">Le réseau est calculé pour de vrai : la loi des nœuds, la résistance de chaque câble, la chute de tension. Ce qui marche ici marche pour les mêmes raisons dehors.</p></div>`;
+ <header class="jx-hero vl"><canvas id="vd" width="720" height="380" aria-hidden="true"></canvas><h2>Branche la ville</h2><p>Tire les câbles au doigt. Chaque maison éclairée te rapporte de l’argent, et la ville grandit.</p></header>
+ ${g ? `<button class="btn y rn-go" id="v0">${ic('lire')} Reprendre : ${dit(g)}</button>` : ''}
+ ${nx >= 0 ? `<button class="btn ${g ? '' : 'y '}rn-go" id="v1">${g ? '' : ic('lire')} ${nx ? 'Ville suivante' : 'Commencer'} : ${VL_VILLES[nx].n}</button>` : ''}
+ <section class="vl-vi"><h3>Dix villes à réussir <em>${et} / 30 étoiles</em></h3>${VL_VILLES.map((c, v) => `<button data-v="${v}"${ouv(v) ? '' : ' disabled'}><i>${ouv(v) ? v + 1 : ic('lock')}</i><span><b>${c.n}</b><small>${ouv(v) ? c.x : 'Réussis la ville d’avant.'}</small>${ouv(v) ? `<small class="vl-bu">But : ${vlButX(v).toLowerCase()}</small>` : ''}</span>${s.vi[v] ? starsH(s.vi[v]) : ''}</button>`).join('')}</section>
+ <section class="vl-vi"><h3>Sans but</h3><button id="v3"><i>${ic('bolt')}</i><span><b>Ville sans fin</b><small>Elle grandit jusqu’à la troisième plainte.${s.best ? ` Ton record : ${s.jours} jours, ${dNum(s.best)} kWh.` : ''}</small></span></button><button id="v2"><i>${ic('coffee')}</i><span><b>Ville tranquille</b><small>Personne ne se plaint, rien ne presse.</small></span></button></section>
+ <details class="fold"><summary>${ic('info')} Comment on joue</summary><ul class="rn-help"><li><b>Glisse le doigt</b> du poste jaune jusqu’à une maison, puis de maison en maison. Un câble coûte 1 € du mètre.</li><li>Chaque lieu éclairé te paie son courant. Avec l’argent : des câbles, des renforts, des postes.</li><li>Un câble <b>rouge</b> porte trop de courant : il chauffe, puis il saute. Touche-le pour le renforcer, ou crée un deuxième chemin.</li><li>Une <b>lune orange</b> sur un câble : il tiendra la journée, pas la soirée. Tu as jusqu’à 18 h.</li><li>Une lumière <b>faible</b> : trop loin, trop de volts perdus en route.</li><li>Un lieu sans courant patiente, puis se plaint. <b>Trois plaintes</b>, c’est perdu.</li></ul></details>
+ <p class="note">Le réseau est calculé pour de vrai : la loi des nœuds, la résistance de chaque câble, la chute de tension. L’argent, lui, est inventé pour le jeu.</p></div>`;
   $('#bk').onclick = () => go(back);
-  const lance = (V, neuf) => {
+  const lance = V => {
     jxWake();
-    if (neuf && g && !V.calme) s.g = null;
     go(() => vlGame(V, () => vlHome(back)));
   };
   if (g) $('#v0').onclick = () => lance(JSON.parse(JSON.stringify(g)));
-  $('#v1').onclick = () => lance(vlNeuf(Date.now() | 0), 1);
-  $('#v2').onclick = () => lance(vlNeuf(Date.now() | 0, true), 1);
+  if (nx >= 0) $('#v1').onclick = () => lance(vlNeuf(Date.now() | 0, false, nx));
+  $$('[data-v]').forEach(b => (b.onclick = () => lance(vlNeuf(Date.now() | 0, false, +b.dataset.v))));
+  $('#v3').onclick = () => lance(vlNeuf(Date.now() | 0));
+  $('#v2').onclick = () => lance(vlNeuf(Date.now() | 0, true));
   // décor : une petite ville qui s'allume
   const cv = $('#vd'),
     x = cv.getContext('2d'),
@@ -107313,10 +107984,12 @@ function vlGame(V, back) {
     rec0 = { j: sv.jours, k: sv.best },
     calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   app.innerHTML = `<div class="cj-g vl-g" id="vg"><canvas id="vc"></canvas>
- <div class="vl-top"><button class="cj-ib" id="vp" aria-label="Pause">${ic('pause2')}</button><div class="vl-j"><canvas id="vh" width="96" height="96"></canvas><span><b id="vj"></b><small id="vk"></small></span></div><div class="vl-pl" id="vpl"></div></div>
+ <div class="vl-top"><button class="cj-ib" id="vp" aria-label="Pause">${ic('pause2')}</button><div class="vl-j"><canvas id="vh" width="96" height="96"></canvas><span><b id="vj"></b><small id="vk"></small></span><u id="vbu" hidden><i></i></u></div><div class="vl-pl" id="vpl"></div></div>
+ <div class="vl-me" id="vme" hidden></div>
  <div class="et-tip vl-tip" id="vt" hidden></div>
  <div class="vl-sel" id="vs" hidden></div>
- <div class="vl-bas"><div class="vl-st">${ic('cable')}<span><b id="vm"></b><small>de câble</small></span></div><div class="vl-st">${ic('bolt')}<span><b id="vr"></b><small id="vrs"></small></span></div><button id="vv" aria-label="Vitesse"></button></div>
+ <div class="vl-bo" id="vbo" hidden></div>
+ <div class="vl-bas"><div class="vl-st"><span><b id="vm"></b><small id="vmp"></small></span></div><button class="vl-co" id="vco">${ic('vplus')}<span>Construire</span></button><button id="vv" aria-label="Vitesse"></button></div>
  <div class="rn-ov" id="vo" hidden></div></div>`;
   const E = i => document.getElementById(i),
     root = E('vg'),
@@ -107368,10 +108041,20 @@ function vlGame(V, back) {
   // ============================================================ tableau de bord
   const hud = () => {
     E('vj').textContent = `Jour ${V.j}`;
-    E('vk').textContent = `${dNum(Math.floor(V.kwh))} kWh`;
-    E('vm').textContent = `${dNum(Math.floor(V.st))} m`;
-    E('vr').textContent = V.ren;
-    E('vrs').textContent = V.ren > 1 ? 'renforts' : 'renfort';
+    E('vk').textContent = vlButT(V);
+    const b = vlBut(V);
+    E('vbu').hidden = !b.g;
+    if (b.g) E('vbu').firstChild.style.width = Math.round((b.a / b.n) * 100) + '%';
+    E('vm').textContent = vlEu(V.eu);
+    // ce que rapporte la ville en ce moment, par heure de jeu
+    const w = V.N.reduce((a, n) => a + (n.ok && !VL_K[n.k].src ? (n.i * n.u) / 1000 : 0), 0) * vlKwh(V);
+    E('vmp').textContent = `+${Math.round(w)} € par heure`;
+    const me = E('vme');
+    me.hidden = !V.me || !!V.aplacer;
+    if (V.me && me._k !== V.me.k + V.j) {
+      me._k = V.me.k + V.j;
+      me.innerHTML = `${ic('vm' + V.me.k)}<span>${VL_JOURS[V.me.k].n}</span>`;
+    }
     E('vv').innerHTML = G.pz ? `${ic('lire')}<small>arrêt</small>` : `<b>×${G.vit}</b><small>vitesse</small>`;
   };
   const plaintes = () =>
@@ -107420,7 +108103,7 @@ function vlGame(V, back) {
     clearTimeout(tt);
     tt = setTimeout(() => T.isConnected && (T.hidden = true), s * 1000);
   };
-  const pop = (a, b, s, c = '#fff') => G.pops.push({ x: a, y: b, s, c, t: 0 });
+  const pop = (a, b, s, c = '#fff', p = 20) => G.pops.push({ x: a, y: b, s, c, t: 0, p });
 
   // ============================================================ sélection : un câble, un lieu
   const montre = () => {
@@ -107430,11 +108113,13 @@ function vlGame(V, back) {
     if (!s) return;
     if (s.l) {
       const l = s.l,
-        m = vlMax(l),
+        m = vlMax(l, V),
+        pr = vlPrix(V, 'gros'),
+        soir = V.h > 6 && V.h < 18.5 && l.pv > 1,
         i = Math.abs(l.i),
         a = vlN(V, l.a),
         b = vlN(V, l.b);
-      B.innerHTML = `<p><b>${l.hs ? 'Disjoncté' : `${fr(Math.round(i))} A sur ${m}`}</b><small>${l.hs ? 'Il revient dans quelques secondes. Allège-le.' : `${fr(Math.round(Math.abs(a.u - b.u) * 10) / 10)} V perdus en ${l.m} m`}</small></p>${l.g ? '<em>renforcé</em>' : `<button class="btn y" id="s1"${V.ren ? '' : ' disabled'}>Renforcer</button>`}<button class="btn" id="s2">Enlever</button>`;
+      B.innerHTML = `<p><b>${l.hs ? 'Disjoncté' : `${fr(Math.round(i))} A sur ${m}`}</b><small>${l.hs ? 'Il revient dans quelques secondes. Allège-le.' : `${fr(Math.round(Math.abs(a.u - b.u) * 10) / 10)} V perdus en ${l.m} m`}</small>${soir ? `<small class="vl-so">${ic('vlune')} Ce soir : ${Math.round(l.pv * m)} A</small>` : ''}</p>${l.g ? '<em>renforcé</em>' : `<button class="btn y" id="s1"${V.eu >= pr ? '' : ' disabled'}>Renforcer<small>${pr} €</small></button>`}<button class="btn" id="s2">Enlever<small>+${l.p} €</small></button>`;
       if (E('s1'))
         E('s1').onclick = () => {
           if (vlRenforce(V, l))
@@ -107455,7 +108140,7 @@ function vlGame(V, back) {
         n.k === 'poste'
           ? n.hs
             ? 'En sécurité : il a trop chauffé.'
-            : `Il fournit ${Math.round(n.i)} A sur ${K.max}.`
+            : `Il fournit ${Math.round(n.i)} A sur ${vlPMax(V)}.${V.h > 6 && V.h < 18.5 && n.pv > 1 ? ` Ce soir, on lui en demandera ${Math.round(n.pv * vlPMax(V))}.` : ''}`
           : n.k === 'batterie'
             ? `${Math.round(n.e * 100)} % de charge. ${n.i > 0 ? 'Elle se charge.' : n.i < 0 ? 'Elle aide le réseau.' : 'Elle attend.'}`
             : K.src
@@ -107472,8 +108157,53 @@ function vlGame(V, back) {
     }
   };
   const choisit = s => {
+    boutique(false);
     G.sel = s;
     montre();
+  };
+
+  /** La boutique : le temps s'arrête tant qu'elle est ouverte. */
+  const boutique = on => {
+    const B = E('vbo');
+    G.bou = on;
+    B.hidden = !on;
+    if (!on) return;
+    G.sel = null;
+    montre();
+    const non = (V.vi != null && VL_VILLES[V.vi].non) || [];
+    B.innerHTML = `<header><b>Construire</b><span>${vlEu(V.eu)}</span><button class="cj-ib" id="bx" aria-label="Fermer">${ic('x')}</button></header>${Object.keys(
+      VL_BOU
+    )
+      .map(k => {
+        const c = vlPrix(V, k),
+          x = non.includes(k);
+        return `<button data-b="${k}"${x || c > V.eu ? ' disabled' : ''}><canvas width="112" height="112"></canvas><span><b>${VL_BOU[k][0]}</b><small>${x ? 'Pas dans cette ville.' : VL_BOU[k][1]}</small></span><em>${x ? '—' : c + ' €'}</em></button>`;
+      })
+      .join('')}<p>Pour renforcer un câble, touche-le directement.</p>`;
+    B.querySelectorAll('[data-b]').forEach(b => {
+      const f = b.querySelector('canvas').getContext('2d'),
+        k = b.dataset.b;
+      f.scale(112 / 64, 112 / 64);
+      vlDessin(f, k, 1);
+      if (k === 'eolienne') pales(f, 32, 21, 17, 0.4);
+      if (k === 'batterie') jauge(f, 13, 11, 0.8);
+      b.onclick = () => {
+        if (!vlAchete(V, k)) return;
+        boutique(false);
+        jxFx('pling', 8);
+        hud();
+        E('vt').hidden = false;
+        clearTimeout(tt);
+        E('vt').innerHTML =
+          `<span>Touche la carte pour poser ${{ poste: 'le poste', solaire: 'les panneaux', eolienne: 'l’éolienne', batterie: 'la batterie' }[k]}.</span><button class="btn" id="bn">Annuler</button>`;
+        E('bn').onclick = () => {
+          vlRend(V);
+          E('vt').hidden = true;
+          hud();
+        };
+      };
+    });
+    E('bx').onclick = () => boutique(false);
   };
 
   // ============================================================ le doigt
@@ -107502,7 +108232,7 @@ function vlGame(V, back) {
     }
     return m;
   };
-  const libre = e => !e.target.closest('button, .vl-sel, .rn-ov') && E('vo').hidden && G.st === 'jeu';
+  const libre = e => !e.target.closest('button, .vl-sel, .vl-bo, .rn-ov') && E('vo').hidden && G.st === 'jeu';
   const ici = e => {
     const r = root.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
@@ -107539,7 +108269,6 @@ function vlGame(V, back) {
       const n = vlPose(V, MX(a), MY(b));
       if (!n) return void (jxFx('faux'), conseil('', 'Pas ici : trop près d’un lieu ou de la rivière.', 4));
       jxFx('pose');
-      G.pz = false;
       E('vt').hidden = true;
       conseil('relie', 'Bien posé. Relie-le au réseau avec un câble.', 6);
       hud();
@@ -107555,10 +108284,11 @@ function vlGame(V, back) {
       jxFx('zip');
       fxBuzz(16);
       choisit(null);
+      E('vt').hidden = true;
       if (sv.tu.un)
         conseil(
           'deux',
-          'Une maison peut en alimenter une autre : continue de proche en proche, ça économise du câble.'
+          'Une maison peut en alimenter une autre : continue de proche en proche, c’est moins cher.'
         );
       sv.tu.un = 1;
       hud();
@@ -107566,7 +108296,7 @@ function vlGame(V, back) {
       jxFx('faux');
       conseil(
         '',
-        `Il manque ${Math.ceil(vlCout(V, D.n, D.but) - V.st)} m de câble. Enlève une ligne, ou attends demain matin.`,
+        `Il manque ${Math.ceil(vlCout(V, D.n, D.but) - V.eu)} €. Chaque lieu éclairé en rapporte : patiente un peu, ou enlève un câble inutile.`,
         5
       );
     }
@@ -107590,95 +108320,83 @@ function vlGame(V, back) {
     save();
   };
   const record = () => {
-    if (V.calme) return;
+    if (V.calme || V.vi != null) return;
     if (V.kwh > sv.best) sv.best = Math.floor(V.kwh);
     if (V.j > sv.jours) sv.jours = V.j;
   };
   const matin = () => {
     record();
+    if (vlBut(V).ok) return gagne();
     G.st = 'matin';
     G.D = null;
     choisit(null);
     jxMuffle(true);
     jxFx('cadeau');
-    const C = vlCartes(V);
+    const C = vlCartes(V),
+      J = V.me && VL_JOURS[V.me.k];
     ov(
-      `<div class="rn-card vl-ca"><small>${dNum(Math.floor(V.kwh))} kWh livrés, ${V.N.filter(n => !VL_K[n.k].src).length} lieux</small><h3>Jour ${V.j}</h3><p>Tu reçois 260 m de câble. Et en plus ?</p>${C.map((k, i) => `<button data-c="${i}"><canvas width="112" height="112" data-k="${k}"></canvas><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}<button class="btn vl-re" id="mr">Recommencer une nouvelle ville</button></div>`
+      `<div class="rn-card vl-ca"><h3>Jour ${V.j}</h3>${V.parf ? '<p class="vl-pa">Hier, pas une plainte : +100 €</p>' : ''}${J ? `<div class="vl-ma">${ic('vm' + V.me.k)}<span><b>${J.n}</b><small>${J.x}</small></span></div>` : ''}<p>Choisis un coup de pouce.</p>${C.map((k, i) => `<button data-c="${i}"><i style="background:${VL_CC[k]}">${IC[VL_CI[k]] ? ic(VL_CI[k]) : VL_CI[k]}</i><span><b>${VL_CARTES[k].n}</b><small>${VL_CARTES[k].x}</small></span></button>`).join('')}<button class="vl-re" id="mr">Recommencer cette ville</button></div>`
     );
     E('mr').onclick = recommence;
-    E('vo')
-      .querySelectorAll('canvas')
-      .forEach(c => {
-        const f = c.getContext('2d'),
-          k = c.dataset.k,
-          p = VL_CARTES[k].pose;
-        f.scale(112 / 64, 112 / 64);
-        if (p) {
-          vlDessin(f, p, 1);
-          if (p === 'eolienne') pales(f, 32, 21, 17, 0.4);
-          if (p === 'batterie') jauge(f, 13, 11, 0.8);
-        } else {
-          f.fillStyle = {
-            cable: '#ff7a2f',
-            gros: '#ffcf1a',
-            isole: '#2fae63',
-            creuses: '#5b6fd6',
-            equipe: '#e53935'
-          }[k];
-          f.beginPath();
-          f.roundRect(5, 5, 54, 54, 14);
-          f.fill();
-          f.strokeStyle = k === 'gros' ? '#14204a' : '#fff';
-          f.lineCap = f.lineJoin = 'round';
-          f.lineWidth = 4;
-          f.beginPath();
-          if (k === 'cable') for (const r of [8, 13, 18]) (f.moveTo(32 + r, 32), f.arc(32, 32, r, 0, 6.283));
-          else if (k === 'gros') ((f.lineWidth = 11), f.moveTo(16, 44), f.lineTo(48, 20));
-          else if (k === 'isole')
-            (f.moveTo(14, 34),
-              f.lineTo(32, 17),
-              f.lineTo(50, 34),
-              f.moveTo(20, 32),
-              f.lineTo(20, 48),
-              f.lineTo(44, 48),
-              f.lineTo(44, 32));
-          else if (k === 'creuses')
-            (f.arc(32, 32, 15, 0, 6.283), f.moveTo(32, 23), f.lineTo(32, 32), f.lineTo(39, 36));
-          else (f.moveTo(20, 46), f.lineTo(38, 28), f.moveTo(35, 17), f.arc(41, 23, 8.5, 3.6, 7.4));
-          f.stroke();
-        }
-      });
     E('vo')
       .querySelectorAll('[data-c]')
       .forEach(
         b =>
           (b.onclick = () => {
-            const k = C[+b.dataset.c],
-              p = vlPrend(V, k);
+            vlPrend(V, C[+b.dataset.c]);
             ov('');
             G.st = 'jeu';
             jxMuffle(false);
             jxFx('pling', 8);
             hud();
             range();
-            if (p) {
-              G.pz = true;
-              hud();
-              conseil(
-                '',
-                `Touche la carte pour poser ${{ poste: 'le poste', solaire: 'les panneaux', eolienne: 'l’éolienne', batterie: 'la batterie' }[p]}.`,
-                60
-              );
-            }
           })
       );
+  };
+  /** Le but est atteint : les étoiles, puis la ville d'après. */
+  const gagne = () => {
+    if (G.st === 'gagne') return;
+    G.st = 'gagne';
+    G.D = null;
+    choisit(null);
+    jxMus(null);
+    const v = V.vi,
+      n = V.pm ? (V.pm > 1 ? 1 : 2) : 3,
+      av = sv.vi[v] || 0,
+      der = v + 1 >= VL_VILLES.length;
+    sv.vi[v] = Math.max(av, n);
+    sv.g = null;
+    save();
+    bump(true, 8 + n * 4);
+    setTimeout(() => {
+      if (!root.isConnected) return;
+      jxFx('record');
+      ov(
+        `<div class="rn-card sv-card vl-ga"><small>${VL_VILLES[v].n}</small><h3>Ville éclairée !</h3><p class="rstars" id="gs">${starsH(n)}</p><p>${n === 3 ? 'Pas une seule plainte.' : n === 2 ? 'Une plainte. Sans elle, c’était trois étoiles.' : `${V.pm} plaintes. Moins de plaintes, plus d’étoiles.`}</p>
+ <div class="sv-st"><span><b>${V.N.filter(q => q.ok && !VL_K[q.k].src).length}</b>lieux éclairés</span><span><b>${V.L.length}</b>câbles tirés</span><span><b>${dNum(Math.floor(V.kwh))}</b>kWh livrés</span></div>
+ ${der ? '' : `<button class="btn y rn-go" id="g1">Ville suivante : ${VL_VILLES[v + 1].n}</button>`}<button class="btn" id="g2">Rejouer cette ville</button><button class="btn" id="g3">Continuer à la faire grandir</button><button class="btn" id="g4">Toutes les villes</button></div>`
+      );
+      fxConfetti(E('gs'), 60);
+      if (!der) E('g1').onclick = () => go(() => vlGame(vlNeuf(Date.now() | 0, false, v + 1), back));
+      E('g2').onclick = recommence;
+      E('g3').onclick = () => {
+        V.vi = null;
+        V.pl = 0;
+        ov('');
+        G.st = 'jeu';
+        jxMus('etincelles');
+        plaintes();
+        hud();
+      };
+      E('g4').onclick = () => go(back);
+    }, 700);
   };
   const recommence = () => {
     record();
     jxMuffle(false);
     sv.g = null;
     save();
-    go(() => vlGame(vlNeuf(Date.now() | 0, V.calme), back));
+    go(() => vlGame(vlNeuf(Date.now() | 0, V.calme, V.vi), back));
   };
   const perdu = () => {
     G.st = 'mort';
@@ -107692,9 +108410,10 @@ function vlGame(V, back) {
     setTimeout(() => {
       if (!root.isConnected) return;
       ov(
-        `<div class="rn-card sv-card sv-mort"><small>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh</small><h3>Trois plaintes</h3><p>Le maire t’attend. ${N > 1 ? `${N} bonnes réponses sans faute` : 'Une bonne réponse'}, et il en oublie deux.</p><button class="btn y rn-go" id="h1">La question</button><button class="btn" id="h2">Rendre les clés</button></div>`
+        `<div class="rn-card sv-card sv-mort"><small>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh</small><h3>Trois plaintes</h3><p>Le maire t’attend. ${N > 1 ? `${N} bonnes réponses sans faute` : 'Une bonne réponse'}, et il en oublie deux.</p><button class="btn y rn-go" id="h1">La question</button><button class="btn" id="h3">Recommencer cette ville</button><button class="btn" id="h2">Arrêter là</button></div>`
       );
       E('h2').onclick = fin;
+      E('h3').onclick = recommence;
       E('h1').onclick = () => {
         let k = 0;
         const pas = () => {
@@ -107725,7 +108444,7 @@ function vlGame(V, back) {
               G.rel++;
               V.pl = 1;
               V.N.forEach(n => (n.p = 1));
-              V.st += 200;
+              V.eu += 200;
               G.st = 'jeu';
               G.pz = true;
               plaintes();
@@ -107733,7 +108452,7 @@ function vlGame(V, back) {
               jxMus('etincelles');
               conseil(
                 '',
-                'Tu as 200 m de câble en plus. Le temps est arrêté : arrange ton réseau, puis relance en bas à droite.',
+                'Tu as 200 € en plus. Le temps est arrêté : arrange ton réseau, puis relance en bas à droite.',
                 12
               );
             };
@@ -107750,15 +108469,15 @@ function vlGame(V, back) {
     range();
     bump(true, Math.min(30, 4 + V.j * 2));
     const k = Math.floor(V.kwh),
-      r0 = !V.calme && k > rec0.k;
-    ov(`<div class="rn-card sv-card sv-fin"><small>${V.j} jour${V.j > 1 ? 's' : ''} de lumière</small><b class="sv-dist">${dNum(k)} kWh</b><p class="${r0 ? 'rec' : ''}">${r0 ? `Nouveau record !${rec0.k ? ` L’ancien : ${dNum(rec0.k)} kWh en ${rec0.j} jours.` : ''}` : `Ton record : ${dNum(sv.best)} kWh, ${sv.jours} jours.`}</p>
+      r0 = !V.calme && V.vi == null && k > rec0.k;
+    ov(`<div class="rn-card sv-card sv-fin"><small>${V.j} jour${V.j > 1 ? 's' : ''} de lumière</small><b class="sv-dist">${dNum(k)} kWh</b><p class="${r0 ? 'rec' : ''}">${V.vi != null ? `But : ${vlButX(V.vi).toLowerCase()}. Tu en étais à ${vlBut(V).a}.` : r0 ? `Nouveau record !${rec0.k ? ` L’ancien : ${dNum(rec0.k)} kWh en ${rec0.j} jours.` : ''}` : `Ton record : ${dNum(sv.best)} kWh, ${sv.jours} jours.`}</p>
  <div class="sv-st"><span><b>${V.N.filter(n => n.vu).length}</b>lieux éclairés</span><span><b>${V.L.length}</b>câbles tirés</span><span><b>${dNum(V.L.reduce((a, l) => a + l.m, 0))}</b>mètres</span></div>
- ${jeuSavoir()}<button class="btn y rn-go" id="h1">${ic('lire')} Nouvelle ville</button><button class="btn" id="h2">Menu</button>${jxRevoir(G.vues)}</div>`);
+ ${jeuSavoir()}<button class="btn y rn-go" id="h1">${ic('lire')} Recommencer</button><button class="btn" id="h2">Toutes les villes</button>${jxRevoir(G.vues)}</div>`);
     if (r0 && k > 200) {
       jxFx('record');
       fxConfetti(E('vo').querySelector('.sv-dist'), 60);
     }
-    E('h1').onclick = () => go(() => vlGame(vlNeuf(Date.now() | 0), back));
+    E('h1').onclick = recommence;
     E('h2').onclick = () => go(back);
   };
   E('vp').onclick = () => {
@@ -107766,7 +108485,7 @@ function vlGame(V, back) {
     G.st = 'pause';
     jxMuffle(true);
     ov(
-      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><button class="btn" id="h3">Recommencer une nouvelle ville</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ses mètres.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Traverser la rivière coûte 90 m de plus.</li></ul></div>`
+      `<div class="rn-card"><h3>Pause</h3><p>Jour ${V.j}, ${dNum(Math.floor(V.kwh))} kWh. Ta ville est gardée si tu quittes.</p><button class="btn y rn-go" id="h1">Reprendre</button><button class="btn" id="h3">Recommencer cette ville</button><div class="sv-2"><button class="btn" id="h2">Quitter</button>${jxBtn('hso')}</div><ul class="rn-help"><li><b>Glisse</b> d’un lieu à l’autre pour tirer un câble.</li><li><b>Touche</b> un câble pour le renforcer ou l’enlever : tu récupères ton argent.</li><li>En bas à droite : arrêter le temps, l’accélérer. Tu peux construire à l’arrêt.</li><li>Une <b>lune orange</b> : ce câble sera trop chargé ce soir.</li><li>Traverser la rivière coûte 90 € de plus.</li></ul></div>`
     );
     const re = () => (ov(''), (G.st = 'jeu'), jxMuffle(false));
     E('h1').onclick = re;
@@ -107779,8 +108498,10 @@ function vlGame(V, back) {
     };
     jxBtnBind(E('hso'), () => 'etincelles');
   };
+  E('vco').onclick = () => !V.aplacer && G.st === 'jeu' && boutique(!G.bou);
   E('vv').onclick = () => {
     if (V.aplacer) return;
+    boutique(false);
     // arrêt, normal, rapide
     if (G.pz) ((G.pz = false), (G.vit = 1));
     else if (G.vit === 1) G.vit = 2;
@@ -107830,6 +108551,16 @@ function vlGame(V, back) {
         'poste',
         'Le poste donne plus qu’il ne peut. Il t’en faut un deuxième, ou de quoi produire sur place.'
       );
+    } else if (e.t === 'foudre') {
+      const a = vlN(V, e.l.a),
+        b = vlN(V, e.l.b);
+      G.fl = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: 0, s: Math.random() };
+      jxFx('eclair');
+      fxBuzz([40, 30, 80]);
+      pop(G.fl.x, G.fl.y, 'Foudre !', '#ffe14a');
+    } else if (e.t === 'entretien') {
+      pop(e.n.x, e.n.y, 'En entretien', '#ffe14a');
+      jxFx('defaut');
     } else if (e.t === 'plainte') {
       jxFx('alerte');
       fxBuzz([30, 40, 30]);
@@ -107846,10 +108577,30 @@ function vlGame(V, back) {
     };
     viv(G.pops, q => (q.t += dt) < 1.5);
     viv(G.parts, q => ((q.t += dt), (q.x += q.vx * dt), (q.y += q.vy * dt), q.t < 0.6));
-    if (G.st !== 'jeu' || G.pz) return;
+    if (G.fl && (G.fl.t += dt) > 0.9) G.fl = null;
+    if (G.st !== 'jeu' || G.pz || G.bou || V.aplacer) return;
     // pendant qu'on tire un câble, le temps ralentit
     vlPas(V, dt * G.vit * (G.D && G.D.bouge ? 0.45 : 1));
     for (const e of V.ev.splice(0)) if (G.st === 'jeu') evenement(e);
+    if (V.gr) {
+      const n = vlN(V, V.gr);
+      V.gr = null;
+      if (n) (pop(n.x, n.y, 'Elle s’agrandit !', '#9ef0b8'), jxFx('cree'));
+    }
+    // les lieux paient : une pièce s'envole de temps en temps
+    const seuil = 9 + V.N.length * 0.9;
+    for (const n of V.N) if (n.g > seuil) (pop(n.x, n.y, `+${Math.round(n.g)} €`, '#ffe14a', 15), (n.g = 0));
+    if (V.vi != null && VL_VILLES[V.vi].but[0] === 'lieux' && vlBut(V).ok) return gagne();
+    if ((G.pq = (G.pq || 0) - dt) <= 0) {
+      G.pq = 0.7;
+      vlPrevoir(V);
+      if (V.h > 8 && V.h < 18 && V.L.some(l => l.pv > 1 && l.c < 0.05))
+        conseil(
+          'lune',
+          'Une lune orange : ce câble tient maintenant, mais pas ce soir. Touche-le pour le renforcer.',
+          8
+        );
+    }
     if ((G.hb = (G.hb || 0) - dt) <= 0) {
       G.hb = 0.25;
       hud();
@@ -107909,6 +108660,74 @@ function vlGame(V, back) {
     ((i * 211.7) % 1180) - 590,
     7 + ((i * 13) % 7)
   ]);
+  const lune = (a, b) => {
+    x.fillStyle = '#14204a';
+    x.strokeStyle = '#ff8a1f';
+    x.lineWidth = 3;
+    x.beginPath();
+    x.arc(a, b, 11.5, 0, 6.283);
+    x.fill();
+    x.stroke();
+    x.fillStyle = '#ffb45a';
+    x.beginPath();
+    x.arc(a, b, 6.4, 0.3, 4.4);
+    x.arc(a + 3.6, b - 3, 5.6, 4, 0.7, true);
+    x.fill();
+  };
+  /** Le temps qu'il fait, par-dessus la carte. */
+  const ciel2 = () => {
+    const k = V.me && V.me.k;
+    if (k === 'orage' && V.me.h) {
+      const u = aClamp(1.6 - Math.abs(V.h - V.me.h));
+      if (u > 0) {
+        x.fillStyle = `rgba(16,24,58,${0.38 * u})`;
+        x.fillRect(0, 0, W, H);
+        x.strokeStyle = `rgba(190,215,255,${0.5 * u})`;
+        x.lineWidth = 1.6;
+        x.beginPath();
+        for (let i = 0; i < 70; i++) {
+          const a = ((i * 97.3 + G.t * 60) % (W + 60)) - 30,
+            b = (i * 53.7 + G.t * 620) % (H + 40);
+          x.moveTo(a, b);
+          x.lineTo(a - 4, b + 17);
+        }
+        x.stroke();
+      }
+    } else if (k === 'froid') {
+      x.fillStyle = '#ffffffc0';
+      for (let i = 0; i < 46; i++) {
+        const b = (i * 71.9 + G.t * (22 + (i % 5) * 7)) % (H + 20);
+        x.beginPath();
+        x.arc(((i * 61.7) % W) + Math.sin(G.t * 0.8 + i) * 9, b, 1.5 + (i % 3) * 0.8, 0, 6.283);
+        x.fill();
+      }
+    } else if (k === 'gris') {
+      x.fillStyle = 'rgba(90,104,130,.16)';
+      x.fillRect(0, 0, W, H);
+    }
+    if (G.fl) {
+      const f = G.fl,
+        a = EX(f.x),
+        b = EY(f.y);
+      if (!calme && f.t < 0.16)
+        ((x.fillStyle = `rgba(255,255,255,${0.7 - f.t * 4})`), x.fillRect(0, 0, W, H));
+      x.globalAlpha = Math.max(0, 1 - f.t / 0.9);
+      for (const [w, c] of [
+        [9, '#fff6b0'],
+        [4, '#ffffff']
+      ]) {
+        x.strokeStyle = c;
+        x.lineWidth = w;
+        x.beginPath();
+        x.moveTo(a + 40, -10);
+        for (let i = 1; i < 6; i++)
+          x.lineTo(a + 40 * (1 - i / 6) + (i % 2 ? 18 : -18), -10 + ((b + 10) * i) / 6);
+        x.lineTo(a, b);
+        x.stroke();
+      }
+      x.globalAlpha = 1;
+    }
+  };
   const dessine = () => {
     const n0 = nuit(),
       z = G.z;
@@ -107942,7 +108761,7 @@ function vlGame(V, back) {
         x1 = EX(b.x),
         y1 = EY(b.y),
         ep = (l.g ? 9.5 : 5) * Math.max(0.8, z),
-        q = Math.abs(l.i) / vlMax(l),
+        q = Math.abs(l.i) / vlMax(l, V),
         viv = a.ali && b.ali && !l.hs,
         col = l.hs
           ? '#e53935'
@@ -108004,6 +108823,14 @@ function vlGame(V, back) {
         x.stroke();
       }
     }
+    // la lune : trop chargé ce soir
+    if (V.h > 6 && V.h < 18.5)
+      for (const l of V.L)
+        if (l.pv > 1 && !l.hs && l.c < 0.05) {
+          const a = vlN(V, l.a),
+            b = vlN(V, l.b);
+          lune((EX(a.x) + EX(b.x)) / 2, (EY(a.y) + EY(b.y)) / 2);
+        }
     // le câble qu'on tire
     const D = G.D;
     if (D && D.bouge) {
@@ -108012,7 +108839,7 @@ function vlGame(V, back) {
         Y1 = D.but ? EY(D.but.y) : D.y,
         m = D.but || { x: MX(D.x), y: MY(D.y) },
         c = vlCout(V, a, m),
-        ok = c <= V.st;
+        ok = c <= V.eu;
       for (const [w, col] of [
         [11, '#14204a'],
         [6, ok ? '#fff' : '#ff6a5a']
@@ -108026,7 +108853,7 @@ function vlGame(V, back) {
         x.stroke();
       }
       x.setLineDash([]);
-      const t = `${c} m`,
+      const t = `${c} €`,
         lx = Math.max(44, Math.min(W - 44, D.x)),
         ly = Math.max(top + 18, D.y - 62);
       x.font = '800 18px Nunito, sans-serif';
@@ -108076,7 +108903,7 @@ function vlGame(V, back) {
       }
       if (n.k === 'poste') {
         // sa charge, tout autour
-        const q = aClamp(n.i / K.max);
+        const q = aClamp(n.i / vlPMax(V));
         x.lineWidth = 5;
         x.strokeStyle = '#14204a55';
         x.beginPath();
@@ -108086,6 +108913,7 @@ function vlGame(V, back) {
         x.beginPath();
         x.arc(a, b, s * 0.62, -1.57, -1.57 + 6.283 * (n.hs ? 1 : q));
         x.stroke();
+        if (n.pv > 1 && !n.hs && V.h > 6 && V.h < 18.5) lune(a + s * 0.52, b - s * 0.52);
       } else if (!K.src && n.p < 0.985) {
         const c = n.p > 0.55 ? '#ffb020' : '#f03a2e',
           b2 = b - s * 0.74,
@@ -108115,6 +108943,7 @@ function vlGame(V, back) {
         x.globalAlpha = 1;
       }
     }
+    ciel2();
     for (const q of G.parts) {
       x.globalAlpha = 1 - q.t / 0.6;
       x.fillStyle = q.c;
@@ -108125,7 +108954,7 @@ function vlGame(V, back) {
     x.textAlign = 'center';
     for (const q of G.pops) {
       x.globalAlpha = Math.min(1, (1.5 - q.t) / 0.4);
-      x.font = "800 20px 'Bricolage Grotesque', Nunito, sans-serif";
+      x.font = `800 ${q.p || 20}px 'Bricolage Grotesque', Nunito, sans-serif`;
       x.lineWidth = 5;
       x.strokeStyle = '#0a1230';
       const a = Math.max(70, Math.min(W - 70, EX(q.x))),
@@ -108189,10 +109018,20 @@ function vlGame(V, back) {
     if (!root.isConnected) return document.removeEventListener('visibilitychange', f);
     if (document.hidden && G.st === 'jeu') range();
   });
-  if (V.aplacer) {
-    G.pz = true;
-    hud();
-    conseil('', 'Touche la carte pour poser ta nouvelle installation.', 60);
+  if (V.aplacer) vlRend(V); // achat en cours au moment de quitter : on rend l'argent
+  hud();
+  if (V.vi != null && V.t < 1) {
+    const c = VL_VILLES[V.vi];
+    G.st = 'intro';
+    ov(
+      `<div class="rn-card vl-in"><small>Ville ${V.vi + 1}</small><h3>${c.n}</h3><p>${c.x}</p><div class="vl-ob"><small>But</small><b>${vlButX(V.vi)}</b></div><button class="btn y rn-go" id="i1">${ic('lire')} C’est parti</button></div>`
+    );
+    E('i1').onclick = () => {
+      jxWake();
+      ov('');
+      G.st = 'jeu';
+      if (!V.L.length && !sv.tu.un) conseil('', 'Glisse le doigt du poste jaune jusqu’à une maison.', 14);
+    };
   } else if (!V.L.length) conseil('', 'Glisse le doigt du poste jaune jusqu’à une maison.', 12);
   requestAnimationFrame(boucle);
 }
@@ -171852,7 +172691,7 @@ const DICO_F = {
   prot: ['Protections et tableau', 'plug', '#2457c5'],
   cab: ['Fils, câbles et conduits', 'cable', '#e65100'],
   ecl: ['Éclairage et commandes', 'bulb', '#b8860b'],
-  log: ['Le logement et la norme', 'home', '#2e7d32'],
+  log: ['Le logement et la norme', 'vtoit', '#2e7d32'],
   sch: ['Schémas et repérage', 'schema', '#5e35b1'],
   dep: ['Contrôler et dépanner', 'wrench', '#ad1457'],
   mot: ['Moteurs et industrie', 'gest', '#37474f'],
