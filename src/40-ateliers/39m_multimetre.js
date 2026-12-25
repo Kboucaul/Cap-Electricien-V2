@@ -1006,11 +1006,12 @@ function mmMission(i, back) {
         s = mmS();
       s[i] = Math.max(s[i] || 0, et);
       prNote('mes', [0, 0.4, 0.75, 1][et], 0.7);
+      paNote([ok ? 0.5 : 0.2, 0.6, 0.8, 1][et]);
       bump(ok, ok ? 10 + et * 3 : 2);
       save();
       fxSound(ok ? 'ok' : 'ko');
       $('#mqf').innerHTML =
-        `<div class="fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'Exact.' : 'Pas tout à fait.'}</b> ${esc(x)}</div>${ok ? `<div class="dx-st">${starsH(et)}</div>` : ''}<button class="btn y rn-go" id="sui">${i + 1 < MM_M.length ? 'Mission suivante' : 'Terminer'}</button><button class="btn" id="re">Refaire, avec d’autres valeurs</button>`;
+        `<div class="fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'Exact.' : 'Pas tout à fait.'}</b> ${esc(x)}</div>${ok ? `<div class="dx-st">${starsH(et)}</div>` : ''}<button class="btn y rn-go pa-nx" id="sui">${i + 1 < MM_M.length ? 'Mission suivante' : 'Terminer'}</button><button class="btn" id="re">Refaire, avec d’autres valeurs</button>`;
       $('#re').onclick = () => go(() => mmMission(i, back));
       $('#sui').onclick = () =>
         i + 1 < MM_M.length && (isPro() || i + 1 < 4) ? go(() => mmMission(i + 1, back)) : go(back);

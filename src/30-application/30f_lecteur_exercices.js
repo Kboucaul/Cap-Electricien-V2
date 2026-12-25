@@ -146,6 +146,14 @@ function exTitle(it) {
   return kn;
 }
 
+/** Le gros plan d'une question de chantier, sans l'étiquette ni le verdict qui donneraient la réponse. */
+const exArt = ([k, o = {}]) => {
+  bacDefsOn();
+  const F = { lieu: 'maison', dec: 'jour' },
+    { lab, ...z } = o,
+    mes = k === 'mes';
+  return `<div class="ex-art"><svg viewBox="0 ${mes ? 176 : k === 'cli' || k === 'moi' ? 40 : 70} 360 216" aria-hidden="true">${boArt([k, mes ? rfMuet(o) : z], F)}</svg></div>`;
+};
 function play(items, o) {
   let i = 0,
     streak = 0,
@@ -244,7 +252,7 @@ function play(items, o) {
     app.innerHTML = `<div class="wrap player" style="--c:${c}">
   <div class="phead"><button class="x" id="quit" aria-label="Quitter">${ic('x')}</button>${dotsH()}<b class="pnum">${i + 1}/${items.length}</b>${o.timer ? `<b id="tm" class="ptm"></b>` : ''}${mid ? `<button class="x crs" id="crs" aria-label="Ouvrir le cours de ce chapitre" title="Le cours de cet exercice (sans la réponse)">${ic('book')}<span>Cours</span></button>` : ''}${sndBtn()}</div>
   <div class="pstreak${streak >= 2 ? ' on' : ''}" id="stk">${streak >= 2 ? `🔥 ${SERIE[Math.min(streak, SERIE.length - 1)]} <b>×${streak}</b>` : ''}</div>
-  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div>${it.dos ? `<div class="xp-dos">${esc(it.dos)}</div>` : ''}<div id="ex"></div><div id="fb"></div></div>
+  <div class="card pcard" id="pc"><div class="kind">${ic(ki)} ${kn}${it.m && o.showMod ? ` <span class="tag" style="font-family:Nunito">${esc(it.m.t)}</span>` : ''}</div>${it.dos ? `<div class="xp-dos">${esc(it.dos)}</div>` : ''}${it.art ? exArt(it.art) : ''}<div id="ex"></div><div id="fb"></div></div>
   <div class="pnext" id="pn"></div></div>`;
     const pc = $('#pc');
     pc.classList.add('enter');

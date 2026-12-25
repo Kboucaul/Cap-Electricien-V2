@@ -67,7 +67,9 @@ const homeGroups = tab =>
     .map(([g, ids], i) =>
       ids[0] === 't-bo'
         ? boCarte()
-        : `<h2 class="sec">${g}</h2><div class="tools" style="--gc:${HG_C[i % HG_C.length]}">${ids.map(toolBtn).join('')}</div>`
+        : ids[0] === 't-par'
+          ? `<div class="tools">${ids.map(toolBtn).join('')}</div>`
+          : `<h2 class="sec">${g}</h2><div class="tools" style="--gc:${HG_C[i % HG_C.length]}">${ids.map(toolBtn).join('')}</div>`
     )
     .join('');
 const homeHead = (t, d) => `<header class="ht"><h1>${t}</h1><p>${d}</p></header>`;
@@ -122,7 +124,8 @@ function homeAcc() {
   <button class="hc-av" id="avc" aria-label="Ma photo">${avatarSvg(null, 60)}</button>
   <button class="hc-t" id="titc" aria-label="Voir mes titres"><b>${S.nom ? `Salut ${esc(S.nom)} !` : 'Bienvenue !'}</b><span>${T.T[1]} ${esc(T.T[2])}</span><span class="ti-bar"><i style="width:${Math.max(3, Math.round(T.p * 100))}%"></i></span><small>${T.N ? `encore ${dNum(T.need)} XP pour devenir ${esc(T.N[2])}` : 'tu es au sommet du métier'} · ${Math.round(p * 100)} % du programme</small></button>
  </section>
- <section class="now-c"><small>${S.xp ? 'À faire maintenant' : 'Commence ici'}</small><h2>${esc(N.t)}</h2><p>${esc(N.s)}</p><button class="btn main" id="nowgo">${ic('play')} ${N.b}</button>${R ? `<button class="now-r" id="resume">ou reprendre : <b>${esc(R.n)}</b></button>` : ''}</section>
+ ${paAccueil()}
+ <section class="now-c calme"><small>Côté cours</small><h2>${esc(N.t)}</h2><p>${esc(N.s)}</p><button class="btn main" id="nowgo">${ic('play')} ${N.b}</button>${R ? `<button class="now-r" id="resume">ou reprendre : <b>${esc(R.n)}</b></button>` : ''}</section>
  <section class="jour"><header><h2>Ma journée</h2><small>${nd === 3 ? 'tout est enclenché, bravo !' : `${nd} sur 3`}</small></header>${
    CM
      ? `<button class="jr-c" data-m="${CM.id}" style="--c:${CM.col}"><b><em>${coursNum(CM)}</em>${esc(CM.t)}</b><span class="bar"><i style="width:${Math.max(2, Math.round((modPct(CM) / 0.9) * 100))}%"></i></span><small>${Math.round(modPct(CM) * 100)} % maîtrisé, fini à 90 %${CS ? `. Ensuite : ${coursNum(CS)}. ${esc(CS.t)}` : ''}</small></button>`
@@ -162,6 +165,7 @@ function homeAcc() {
 let HOME_N = null;
 
 function home() {
+  paFerme();
   stateFix();
   S.htab = HT_OLD[S.htab] || S.htab || 'acc';
   const tab = S.htab,
@@ -217,6 +221,7 @@ function home() {
 
 function homeAccBind(on) {
   on('#nowgo', HOME_N.go);
+  paAccueilBind();
   on('#resume', () => {
     const L = S.resume;
     if (L.k === 'm') return go(() => modView(L.id));

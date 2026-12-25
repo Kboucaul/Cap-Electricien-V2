@@ -1561,17 +1561,18 @@ function ecLecon(i, back) {
     const et = ok >= EC_NB ? 3 : ok >= EC_NB - 2 ? 2 : ok >= EC_NB / 2 ? 1 : 0,
       nx = ECOLE[i + 1];
     s[l.id] = Math.max(s[l.id] || 0, et);
+    paNote(ok / EC_NB);
     prNote({ appareil: 'mes', mesure: 'mes', fuite: 'mes', client: 'cli' }[l.id] || 'dep', ok / EC_NB, 0.7);
     save();
     cadre(
       100,
       `<div class="ec-fin"><div class="dx-st">${starsH(et)}</div><h2>${et === 3 ? 'Sans faute' : et ? 'Leçon réussie' : 'À refaire'}</h2><p>${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${EC_NB}.</p>${
         et && nx
-          ? `<button class="btn y rn-go" id="sui">Leçon suivante : ${nx.n.toLowerCase()}</button>`
+          ? `<button class="btn y rn-go pa-nx" id="sui">Leçon suivante : ${nx.n.toLowerCase()}</button>`
           : et
-            ? `<button class="btn y rn-go" id="sui">Chez un client, avec le chef</button>`
+            ? `<button class="btn y rn-go pa-nx" id="sui">Chez un client, avec le chef</button>`
             : ''
-      }<button class="btn${et ? '' : ' y rn-go'}" id="re">Refaire cette leçon</button><button class="btn" id="fi">Toutes les leçons</button></div>`
+      }<button class="btn${et ? '' : ' y rn-go'}" id="re">Refaire cette leçon</button><button class="btn pa-nx" id="fi">Toutes les leçons</button></div>`
     );
     if (et === 3) fxConfetti($('.dx-st'), 50);
     if ($('#sui'))

@@ -696,6 +696,7 @@ function animJoue(host, id, back, over) {
   const suite = () => {
     if (k + 1 < N) return etape(k + 1);
     fini = 2;
+    if (!over) paNote(1);
     if (!s.vu[id]) {
       s.vu[id] = 1;
       save();

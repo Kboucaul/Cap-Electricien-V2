@@ -41,6 +41,21 @@ const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
 /** id → { t onglet, g groupe, i icône, n nom, d description (texte ou fonction), k mots-clés, c classe, run } */
 const TOOLS = {
+  't-par': {
+    t: 'prat',
+    g: 'Progresser',
+    i: 'flame',
+    n: 'Mes parcours',
+    d: () => {
+      const c = paS().cur;
+      return c
+        ? `en ce moment : ${PAR[c].n.toLowerCase()}, ${paEtat(c)}`
+        : 'dépannage, installation, rénovation, tableaux… de zéro à expert, avec des séances guidées';
+    },
+    c: 'pa-tl',
+    k: 'parcours guidé niveau expert débutant progresser séance compétence dépannage installation rénovation tableau refonte sécurité mesure moteur solaire réseau client',
+    run: () => go(() => parcoursHome(home))
+  },
   't-bo': {
     t: 'prat',
     g: 'Ta carrière',
@@ -136,6 +151,18 @@ const TOOLS = {
     d: 'composer un tableau, trouver ses erreurs',
     k: 'disjoncteur différentiel répartition',
     run: () => go(tabHome)
+  },
+  't-rf': {
+    t: 'prat',
+    g: 'Câbler',
+    i: 'tab',
+    n: 'Refonte de tableaux',
+    d: () => {
+      const n = Object.keys((S.rf || {}).best || {}).length;
+      return `${RF.length} vieux tableaux à relever, repérer et refaire${n ? ` · ${n} refait${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'refonte rénovation vieux tableau fusibles neutre commun repérage étiquette remplacer différentiel',
+    run: () => go(() => rfHome(home))
   },
   't-bac': {
     t: 'prat',
@@ -263,6 +290,27 @@ const TOOLS = {
     d: () => `${DSC.length} appels de clients à comprendre`,
     k: 'téléphone panne symptôme',
     run: () => go(diagHome)
+  },
+  't-rn': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'house',
+    n: 'Atelier rénovation',
+    d: 'reconnaître l’ancien, choisir par où passer, trier ce qui presse',
+    k: 'rénovation ancien vétuste tissu saignée moulure goulotte mise en sécurité six points priorité',
+    run: () => go(() => rnHome(home))
+  },
+  't-jo': {
+    t: 'prat',
+    g: 'Travailler comme un pro',
+    i: 'sun',
+    n: 'Journées de terrain',
+    d: () => {
+      const n = Object.keys(S.jo || {}).length;
+      return `${Object.keys(JO).length} histoires où chaque décision compte${n ? ` · ${n} vécue${n > 1 ? 's' : ''}` : ''}`;
+    },
+    k: 'histoire journée chantier décision choix conséquence client sécurité jeu',
+    run: () => go(() => joHome(home))
   },
   't-cons': {
     t: 'prat',
@@ -642,8 +690,8 @@ const PRAT = {
   eclairage: ['t-wire', 't-bac'],
   schemas: ['t-su', 't-pf', 't-wire'],
   logement: ['t-norme', 't-tab'],
-  pieces: ['t-norme', 't-tab'],
-  tableau: ['t-tab', 't-lab'],
+  pieces: ['t-norme', 't-rn'],
+  tableau: ['t-tab', 't-rf'],
   moteurs: ['t-wire', 't-lab'],
   industriel: ['t-lab', 't-sim'],
   comm: ['t-rj', 't-gest'],
@@ -677,8 +725,10 @@ function dayS() {
   if (!S.jour || S.jour.d !== today()) S.jour = { d: today(), page: 0, lu: 0 };
   return S.jour;
 }
-/** Un cours est commencé dès qu'une partie est lue, ou quand on y a déjà fait plusieurs exercices. */
-const coursVu = m => luS(m.id).length > 0 || m.ex.filter(e => S.items[e.id]).length >= 8;
+/** Un cours est commencé dès qu'une partie est lue, ou quand on y a déjà fait plusieurs exercices (hors parcours métier). */
+const coursVu = m =>
+  luS(m.id).length > (((S.par || {}).lu || {})[m.id] || []).length ||
+  m.ex.filter(e => S.items[e.id] && !S.items[e.id].pa).length >= 8;
 const coursOuverts = () =>
   STAGES.flatMap(s => s[1])
     .filter(id => isPro() || ORDER.slice(0, FREE.modules).includes(id))

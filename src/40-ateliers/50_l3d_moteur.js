@@ -528,7 +528,8 @@ function l3Ask(host, Q, done, o = {}) {
 }
 /** Fin d'une épreuve : étoiles, record, actions. */
 function l3End(host, o) {
-  host.innerHTML = `<div class="l3-end"><div class="l3-stars">${starsH(o.stars)}</div><h3>${esc(o.t)}</h3><p>${o.m}</p><div class="l3-row"><button class="btn y" id="l3again">${o.again || 'Recommencer'}</button><button class="btn" id="l3quit">Retour au labo</button></div></div>`;
+  paNote([0.25, 0.5, 0.75, 1][o.stars]);
+  host.innerHTML = `<div class="l3-end"><div class="l3-stars">${starsH(o.stars)}</div><h3>${esc(o.t)}</h3><p>${o.m}</p><div class="l3-row"><button class="btn y" id="l3again">${o.again || 'Recommencer'}</button><button class="btn" id="l3quit">${paOn() ? 'Quitter le labo' : 'Retour au labo'}</button></div></div>`;
   $('#l3again').onclick = o.on;
   $('#l3quit').onclick = () => go(o.back);
   l3Top();

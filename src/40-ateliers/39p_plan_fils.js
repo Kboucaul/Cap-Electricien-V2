@@ -632,6 +632,7 @@ function pfPlan(i, back) {
       sw = Object.values(I.pts).some(p => ['i', 'ii', 'v', 'bp'].includes(p[2]));
     s[i] = Math.max(s[i] || 0, et);
     prNote('pose', [0, 0.4, 0.75, 1][et], 0.7);
+    paNote([0, 0.55, 0.8, 1][et]);
     bump(true, 14 + et * 4);
     save();
     fxSound('win');
@@ -641,7 +642,7 @@ function pfPlan(i, back) {
     $('#pbo').innerHTML =
       `<div class="dx-st">${starsH(et)}</div><table class="pf-r"><tr><th>Gaine</th><th>Fils</th><th>Ø</th></tr>${I.g.map((_, q) => `<tr><td>${esc(nom(q))}</td><td>${pfBon(I, q).length}</td><td>${pfGaine(pfBon(I, q).length, I.s)}</td></tr>`).join('')}</table>
  <p class="note">Les fils remplissent au plus un tiers de la gaine, pour qu’on puisse les tirer et les changer.${sw ? ' Ici, l’appareillage est en plastique isolant : on n’y raccorde pas de terre.' : ''}</p>
- <button class="btn y rn-go" id="sui">${i + 1 < PF_N.length ? 'Plan suivant' : 'Terminer'}</button><button class="btn" id="re">Refaire</button>`;
+ <button class="btn y rn-go pa-nx" id="sui">${i + 1 < PF_N.length ? 'Plan suivant' : 'Terminer'}</button><button class="btn" id="re">Refaire</button>`;
     if (et === 3) fxConfetti($('.dx-st'), 40);
     $('#re').onclick = () => go(() => pfPlan(i, back));
     $('#sui').onclick = () =>

@@ -42,6 +42,9 @@ const PRO_TOOLS = {
   't-sim': 'le simulateur de dépannage',
   't-sos': 'SOS Dépannage',
   't-bo': 'le grand jeu Ma boîte',
+  't-rf': 'la refonte de tableaux',
+  't-rn': "l'atelier rénovation",
+  't-jo': 'les journées de terrain',
   't-norme': "l'atelier NF C 15-100 en 3D",
   't-cons': "l'atelier consignation",
   't-devis': "l'atelier devis"
@@ -176,6 +179,12 @@ if (VENTE) {
   gate('tabHome', "l'atelier tableau");
   gate('bacHome', 'le bac à sable');
   gate('boiteHome', 'le grand jeu Ma boîte');
+  gate('rfHome', 'la refonte de tableaux');
+  gate('rnHome', "l'atelier rénovation");
+  gate('joHome', 'les journées de terrain');
+  gate('paSeance', 'les parcours guidés');
+  gate('paTest', 'les parcours guidés');
+  gate('paRang', 'les parcours guidés');
   gate('simHome', 'le simulateur de dépannage');
   gate('normeHome', "l'atelier NF C 15-100 en 3D");
   gate('labHome', 'le labo 3D');

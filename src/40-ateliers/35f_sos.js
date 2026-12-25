@@ -1705,6 +1705,7 @@ function sosRun(st, back) {
     if (ok) delete rv[F.k];
     else rv[F.k] = (rv[F.k] || 0) + 1;
     bump(ok, 15 + et * 10 + bon * 4);
+    paNote(ok ? [0.6, 0.65, 0.85, 1][et] : 0.2);
     save();
     const avis = !ok
       ? 'Il n’a pas trouvé, mais il a été honnête et il a appelé un collègue.'
@@ -1723,7 +1724,7 @@ function sosRun(st, back) {
      ''
    )}</ol>${anRow(ANIMS.filter(a => ({ Différentiel: ['differentiel', 'fuite'], Disjoncteur: ['disjoncteur', 'troiscauses'], Prises: ['moitie', 'mesurer'], Éclairage: ['telerupteur', 'vv'], 'Chauffe-eau et cuisson': ['journuit'], 'Panne générale': ['tableau', 'chemin'] })[F.fam].includes(a.id)))}${FILM_DE[F.k] ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
  ${revue ? '<p class="note"><b>Celle-là, tu l’avais ratée.</b> Tu viens de la trouver : elle sort de ta liste.</p>' : ''}${guide && ok ? `<p class="note sos-seul">Trouvée avec le chef : 2 étoiles au plus. La troisième se gagne sans lui.${st.jeu ? '' : '<button class="btn" id="b3">Une panne du même genre, seul</button>'}</p>` : ''}
- <div class="acts">${st.jeu ? '<button class="btn y" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y" id="b1">Client suivant</button>'}</div></div>`;
+ <div class="acts">${st.jeu ? '<button class="btn y" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn y pa-nx" id="b1">Client suivant</button>'}</div></div>`;
     scrollTo(0, 0);
     const r1 = sosRang(s.eur)[1];
     if (ok) setTimeout(() => (fxConfetti(E('seu'), et === 3 ? 70 : 40), fxSound('win')), 250);
@@ -1750,7 +1751,7 @@ function sosRun(st, back) {
  ${saf.length ? `<div class="fb ko"><b>Côté sécurité</b><ul class="chk ex">${saf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
  ${FILM_DE[F.k] && isPro() ? `<h3 class="sec">La même panne, filmée</h3>${flRow([FILM_DE[F.k]])}` : ''}
  <section class="prf-n"><small>Elle reviendra dans tes missions</small><b>À toi de la trouver</b><p>Un autre client aura cette panne, un de ces jours. Trouve-la, et elle sort de ta liste.</p><button class="btn y" id="b5">Vérifier que j’ai compris</button>${st.jeu ? '' : '<button class="btn" id="b6">La retenter tout de suite</button>'}</section>
- <div class="acts">${st.jeu ? '<button class="btn" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn" id="b1">Client suivant</button>'}</div></div>`;
+ <div class="acts">${st.jeu ? '<button class="btn" id="b2">Retour au travail</button>' : '<button class="btn" id="b2">Rentrer au dépôt</button><button class="btn pa-nx" id="b1">Client suivant</button>'}</div></div>`;
     scrollTo(0, 0);
     E('b2').onclick = () => go(back);
     if (E('b1')) E('b1').onclick = () => go(() => sosRun(sosNew(null), back));

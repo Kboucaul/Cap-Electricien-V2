@@ -29,6 +29,7 @@ src/
                          diagnostic express, NF C 15-100 en 3D, bac à sable (34b … 34h)
   50-modes/              Ascension (500 questions), Cerveau d'électricien, espace détente,
                          lecteur YouTube (la vidéo continue en mini-fenêtre sur les autres pages)
+  55-parcours/           parcours par compétence (0 → expert), séance guidée, épreuves de niveau, journées de terrain
   60-outils/             recherche dans le cours, Mon bilan, sauvegarde par fichier
   70-expert/             niveau Expert (questions, études de cas, calculs), gestes du métier, atelier RJ45,
                          passeport de compétences, épreuves pratiques EP1 / EP2 / EP3
@@ -82,6 +83,20 @@ Les onglets, la recherche, « Reprendre », « Surprends-moi » et les liens cou
 L'icône de l'application vient de `outils/logo.svg` (trois fils : phase, neutre, terre).
 Pour ajouter un atelier ou un jeu : une entrée dans `TOOLS`, et c'est tout. `STAGES` range les chapitres en étapes.
 `30d_accueil.js` dessine les pages, `nextStep()` choisit la carte « À faire maintenant ».
+
+### Parcours par compétence
+
+Douze parcours de cinq niveaux (`PAR` dans `70d_parcours_liste.js`). Une étape est un code « genre:référence » :
+`an:` animation, `fi:` film, `lc:` leçon, `ec:` école du dépannage, `mm:` multimètre, `so:` panne à diagnostiquer,
+`ch:` chantier complet, `po:` un poste de chantier, `rf:` refonte de tableau, `rn:` rénovation, `jo:` journée de terrain,
+`sq:` série de questions, `ex:` épreuve de niveau… Tous les genres sont dans `PA_K` (`70a_parcours_activites.js`).
+
+- **Ajouter une étape** : mettre son code dans le niveau voulu de `PAR`. Dans la console, `paVerif()` liste les codes ou images introuvables (il doit rendre une liste vide).
+- **Ajouter un genre** : une entrée dans `PA_K`, et l'atelier appelle `paNote(0 à 1)` à la fin. La barre « Continuer » apparaît alors.
+- **La séance** (`70e`) enchaîne mes erreurs → consolider → découvrir, selon la durée choisie ; elle est gardée dans `S.par.se`.
+- Les erreurs d'un atelier se rangent avec `prFaute` et se relisent à la fin avec `paFautes()`.
+- `38a` à `38c` : dossiers de refonte de tableau (`RF`) et atelier rénovation. `59od` : dessins des vieux appareillages.
+- Une question vue dans un parcours porte `pa: 1` : elle ne déplace pas le cours du moment.
 
 ### Cours
 

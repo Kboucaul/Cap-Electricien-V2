@@ -532,7 +532,7 @@ function gesteView(id, back) {
  <div class="l3-read"><b>Outillage.</b> ${esc(G.o)}.</div>
  <ol class="xp-steps">${G.e.map(e => `<li>${esc(e)}</li>`).join('')}</ol>
  <div class="xp-trap"><b>Les pièges</b><ul>${G.p.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>
- <button class="btn y" id="gg">${ic('bolt')} Je m’entraîne</button><button class="btn ghost" id="gn">Geste suivant : ${esc(GST[(i + 1) % GST.length].n)}</button>
+ <button class="btn y" id="gg">${ic('bolt')} Je m’entraîne</button><button class="btn ghost pa-nx" id="gn">Geste suivant : ${esc(GST[(i + 1) % GST.length].n)}</button>
  <p class="l3-note">Tout travail se fait hors tension, consigné, avec l’accord et sous le regard de ton formateur ou maître d’apprentissage.</p></div></div>`;
   $('#bk').onclick = () => go(back);
   $('#gn').onclick = () => go(() => gesteView(GST[(i + 1) % GST.length].id, back));
@@ -583,6 +583,7 @@ function gesteView(id, back) {
 }
 /** Écran de fin commun. */
 function xpEnd(o) {
+  paNote([0.2, 0.5, 0.75, 1][o.stars]);
   app.innerHTML = `<div class="wrap l3 xp"><div class="l3-panel" style="margin-top:20px"><div class="l3-end"><div class="l3-stars">${starsH(o.stars)}</div><h3>${esc(o.t)}</h3><p>${o.m}</p><div class="l3-row"><button class="btn y" id="xa">Revoir</button><button class="btn" id="xb">Continuer</button></div></div></div></div>`;
   $('#xa').onclick = () => go(o.again);
   $('#xb').onclick = () => go(o.back);

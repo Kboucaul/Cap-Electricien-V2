@@ -943,6 +943,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     if (!was && dn.size === e.obs.length) {
       const first = !(S.bac.fini || {})[e.id];
       S.bac.fini = { ...(S.bac.fini || {}), [e.id]: 1 };
+      paNote(1);
       if (first) bump(true, 15);
       save();
       fxConfetti(stage, 60);
@@ -991,6 +992,7 @@ function bacOpen(B0, back, intro, opt = {}) {
   const defWin = D => {
     const first = !(S.bac.def || {})[D.id];
     S.bac.def = { ...(S.bac.def || {}), [D.id]: 1 };
+    paNote(1);
     if (first) bump(true, 30);
     save();
     if (!$('#bac')) return;
@@ -999,7 +1001,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     fxBuzz(30);
     const nx = bacDefNext(D.id);
     sheet(
-      `<div class="cab-win"><b>Défi réussi !</b><span>${esc(D.t)}${first ? ' · +30 XP' : ''}</span></div><div class="bac-ret"><b>À retenir</b><p>${esc(D.ret)}</p></div><div class="cab-acts">${nx ? `<button class="btn y" id="dnx">Défi suivant : ${esc(nx.t)} ›</button>` : ''}<button class="btn" id="dst">Rester sur mon montage</button></div>`,
+      `<div class="cab-win"><b>Défi réussi !</b><span>${esc(D.t)}${first ? ' · +30 XP' : ''}</span></div><div class="bac-ret"><b>À retenir</b><p>${esc(D.ret)}</p></div><div class="cab-acts">${nx ? `<button class="btn y pa-nx" id="dnx">Défi suivant : ${esc(nx.t)} ›</button>` : ''}<button class="btn" id="dst">Rester sur mon montage</button></div>`,
       r => {
         const b = $('#dnx', r);
         if (b) b.onclick = () => load(bacFromDefi(nx));
@@ -1355,6 +1357,7 @@ function bacOpen(B0, back, intro, opt = {}) {
     let rw = '';
     if (AT && B.cir === AT && !errs.length) {
       const first = !S.wiring[AT];
+      paNote(solUsed ? 0.5 : 1);
       if (!solUsed) {
         S.wiring[AT] = true;
         const xp = first ? 50 : 10;
@@ -1364,7 +1367,7 @@ function bacOpen(B0, back, intro, opt = {}) {
       } else
         rw = `<div class="cab-win sol"><b>Montage conforme</b><span>Tu as utilisé la solution : pas d'XP cette fois. Touche « Recommencer » et refais-le seul pour le valider.</span></div>`;
       const nx = cabNext(AT, opt.list);
-      rw += `<div class="cab-acts">${nx ? `<button class="btn" id="cnx">Montage suivant : ${esc(CIRCUITS[nx].t)} ›</button>` : ''}<button class="btn ghost" id="cls">${BO_EX ? 'Retour au chantier' : 'Retour à la liste'}</button></div>`;
+      rw += `<div class="cab-acts">${nx ? `<button class="btn pa-nx" id="cnx">Montage suivant : ${esc(CIRCUITS[nx].t)} ›</button>` : ''}<button class="btn ghost" id="cls">${BO_EX ? 'Retour au chantier' : paOn() ? 'Quitter l’atelier' : 'Retour à la liste'}</button></div>`;
     }
     sheet(
       `<h3>Essais de l'atelier : ${esc(C.t)}</h3>${rw}${

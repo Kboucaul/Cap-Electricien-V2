@@ -2452,6 +2452,7 @@ function normePlace(rk, back) {
       if (!bad) st.place++;
     } else bump(!bad, bad ? 1 : 4);
     if (stars > (st.best[rk] || 0)) st.best[rk] = stars;
+    paNote([bad > 3 ? 0.3 : 0.5, 0.65, 0.85, 1][stars]);
     save();
     refresh();
     const sd = $('#side');
@@ -2759,6 +2760,7 @@ function normeErr(rk, back) {
       st.ctl[rk] = (st.ctl[rk] || 0) + 1;
     }
     bump(perfect, found * 5 + (perfect ? 10 : 0));
+    paNote(Math.max(0.1, found / Math.max(1, G.errs.length) - wrong * 0.15));
     save();
     SC.home(700);
     refresh();
@@ -2940,6 +2942,7 @@ function normeVol(rk, back, defi = false) {
     const best = score > st.vol;
     if (best) st.vol = score;
     bump(score >= 6, score * 3);
+    paNote(score / 8);
     save();
   };
   const refresh = () => {

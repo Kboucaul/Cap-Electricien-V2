@@ -1184,13 +1184,14 @@ function apJoue(id, back, seul) {
       i = AP.indexOf(a),
       nx = AP[(i + 1) % AP.length];
     if (n > (apS()[id] || 0)) S.app[id] = n;
+    paNote(seul && err ? Math.max(0.4, 0.9 - err * 0.1) : 1);
     save();
     bump(true, seul ? 15 : 8);
     fxSound('ok');
     Z.innerHTML = '';
     app.querySelectorAll('.ap-p i').forEach(q => (q.className = 'ok'));
     $('#ax').innerHTML =
-      `<div class="flm-e"><b>${seul ? (err ? `Fini, avec ${err} erreur${err > 1 ? 's' : ''}` : 'Sans une seule erreur') : 'À retenir'}</b><p>${nb(a.ret)}</p></div><div class="flm-b">${seul ? `<button class="btn y" id="e1">Appareil suivant : ${esc(nx.n)}</button><button class="btn" id="e2">Recommencer</button>` : `<button class="btn y" id="e2">Le refaire, seul cette fois</button><button class="btn" id="e1">Appareil suivant : ${esc(nx.n)}</button>`}<button class="btn" id="e3">La fiche</button></div>`;
+      `<div class="flm-e"><b>${seul ? (err ? `Fini, avec ${err} erreur${err > 1 ? 's' : ''}` : 'Sans une seule erreur') : 'À retenir'}</b><p>${nb(a.ret)}</p></div><div class="flm-b">${seul ? `<button class="btn y pa-nx" id="e1">Appareil suivant : ${esc(nx.n)}</button><button class="btn" id="e2">Recommencer</button>` : `<button class="btn y" id="e2">Le refaire, seul cette fois</button><button class="btn pa-nx" id="e1">Appareil suivant : ${esc(nx.n)}</button>`}<button class="btn pa-nx" id="e3">La fiche</button></div>`;
     dit(a.ret);
     if (seul && !err) fxConfetti($('#ax'), 40);
     $('#e1').onclick = () => (audioStop(), go(() => apFiche(nx.id, back)));

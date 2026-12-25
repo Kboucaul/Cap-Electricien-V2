@@ -1154,6 +1154,7 @@ function diagCall(fam, back, lvl = 0) {
     if (ok) st.ok++;
     if (stars === 3) st.perfect = (st.perfect || 0) + 1;
     bump(ok, xp);
+    paNote(ok ? [0, 0.6, 0.8, 1][stars] : 0.2);
     save();
     $('#dock').innerHTML = `<div class="dx-ended">${ic('phone')} Appel terminé · ${dur}</div>`;
     bubble('m', 'Je pense que c’est : ' + opts[i]);
@@ -1176,7 +1177,7 @@ function diagCall(fam, back, lvl = 0) {
         `<span class="${asked.includes(k) ? 'on' : ''}">${asked.includes(k) ? '✓ ' : ''}${esc(qTxt(k))}</span>`
     )
     .join('')}</div></div>
-  <div class="dx-acts"><button class="btn ghost" id="fin">Terminer</button><button class="btn y" id="nx">Appel suivant</button></div>`,
+  <div class="dx-acts"><button class="btn ghost" id="fin">Terminer</button><button class="btn y pa-nx" id="nx">Appel suivant</button></div>`,
           r => {
             $('#fin', r).onclick = leave;
             $('#nx', r).onclick = () => go(() => diagCall(fam, back, lvl));

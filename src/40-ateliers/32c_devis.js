@@ -383,6 +383,7 @@ function devis(back = home) {
     st.n++;
     if (stars === 3) st.perfect++;
     bump(stars >= 2, 10 + stars * 10);
+    paNote([0, 0.55, 0.8, 1][stars]);
     save();
   };
   draw();

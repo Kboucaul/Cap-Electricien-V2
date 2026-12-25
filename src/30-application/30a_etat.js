@@ -112,7 +112,8 @@ function bump(ok, xp) {
 }
 function rec(it, ok) {
   if (it.id) {
-    const r = S.items[it.id] || (S.items[it.id] = { b: 0, n: 0, ok: 0, t: 0 });
+    // pa : vu d'abord dans un parcours métier
+    const r = S.items[it.id] || (S.items[it.id] = { b: 0, n: 0, ok: 0, t: 0, ...(paOn() ? { pa: 1 } : {}) });
     r.n++;
     r.t = Date.now();
     if (ok) {

@@ -89,7 +89,8 @@ const BO_VEH = {
   elec: ['Fourgon électrique', 450, 'Moitié moins de carburant, et les clients regardent.']
 };
 
-const boS = () => S.bo;
+let BO_TMP = null; // une ardoise provisoire : un poste de chantier ouvert depuis un parcours, sans partie en cours
+const boS = () => S.bo || BO_TMP;
 const boN = v =>
   Math.round(v)
     .toLocaleString('fr-FR')

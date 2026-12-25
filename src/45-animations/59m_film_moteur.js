@@ -394,6 +394,7 @@ function filmJoue(id, back) {
   const cvOk = () => svg.isConnected;
   const fin = () => {
     fini = true;
+    paNote(1);
     if (!s.vu[id]) {
       s.vu[id] = 1;
       save();
@@ -401,7 +402,7 @@ function filmJoue(id, back) {
     }
     const b = $('#fx');
     b.classList.remove('cli');
-    b.innerHTML = `<div class="flm-e"><b>À retenir</b><p>${filmNb(F.ret)}</p></div><div class="flm-b"><button class="btn y" id="fnx">${F.c === 'c' ? 'Chantier suivant' : 'Panne suivante'} : ${esc(nx.t)}</button>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir</button></div>`;
+    b.innerHTML = `<div class="flm-e"><b>À retenir</b><p>${filmNb(F.ret)}</p></div><div class="flm-b"><button class="btn y pa-nx" id="fnx">${F.c === 'c' ? 'Chantier suivant' : 'Panne suivante'} : ${esc(nx.t)}</button>${F.sim ? `<button class="btn" id="fsi">${ic('wrench')} La même panne, à toi de jouer</button>` : ''}<button class="btn" id="fre">Revoir</button></div>`;
     $('#fnx').onclick = () => (audioStop(), go(() => filmJoue(nx.id, back)));
     $('#fre').onclick = () => ((joue = true), (seen = 0), entre(0));
     if (F.sim) $('#fsi').onclick = () => (audioStop(), filmSim(F.sim, () => filmJoue(id, back)));

@@ -352,7 +352,7 @@ function xeDossier(d, back) {
   const accueil = () => {
     app.innerHTML = `<div class="wrap xe" style="--c:#7a3e0a;--on:#fff"><button class="back" id="bk">${ic('back')} Les dossiers</button>
  <h2 class="an-t">${esc(d.t)}</h2><div class="xe-cl">${flPnj(pnjSvg(d.cl, 0), 0, 0, 160, 0)}<p><b>${esc(d.cl)}</b>${esc(d.h)}<small>Installation de ${d.an}</small></p></div>${xeMaison(d, [], -1)}<button class="btn y rn-go" id="go">${ic('lire')} Commencer le tour</button></div>`;
-    $('#bk').onclick = () => go(() => xeHome(back));
+    $('#bk').onclick = () => go(paOn() ? back : () => xeHome(back));
     $('#go').onclick = () => go(tour);
   };
   const tour = () => {
@@ -528,6 +528,7 @@ function xeDossier(d, back) {
       s.n++;
       save();
       bump(true, Math.round(sur));
+      paNote(sur / 20);
       const bar = (t, v) =>
           `<div class="xe-b"><span>${t}</span><i><u style="width:${Math.round(v * 100)}%"></u></i></div>`,
         faux = F.map((f, i) => i).filter(i => F[i].dit !== vrai(i)),
@@ -547,7 +548,7 @@ function xeDossier(d, back) {
      : ''
  }
  ${revoir.length ? `<h2 class="sec">À revoir</h2><div class="ap-l">${revoir.map(a => `<button data-ap="${a.id}"><svg viewBox="0 0 360 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${apSvg(a, { ...a.s0, ...a.fin })}</svg><b>${esc(a.n)}</b><small>le tuto</small></button>`).join('')}</div>` : ''}
- <button class="btn y rn-go" id="x1">Un autre dossier</button><button class="btn" id="x2" style="width:100%">Refaire celui-ci</button></div>`;
+ <button class="btn y rn-go pa-nx" id="x1">Un autre dossier</button><button class="btn" id="x2" style="width:100%">Refaire celui-ci</button></div>`;
       if (sur >= 14 && !rate) fxConfetti(app.querySelector('.xe-f b'), 50);
       apBind(app, () => xeHome(back));
       $('#x1').onclick = () => go(() => xeHome(back));

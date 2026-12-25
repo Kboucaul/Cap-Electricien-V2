@@ -137,6 +137,7 @@ function readTab(back) {
   const step = () => {
     if (i >= Qs.length) {
       bump(ok === Qs.length, ok * 5);
+      paNote(ok / Qs.length);
       app.innerHTML = `<div class="wrap player" style="--c:#0d47a1"><div class="card res"><h2>${ok === Qs.length ? 'Lecture parfaite !' : 'Bonne lecture'}</h2><div class="big">${ok}/${Qs.length}</div></div><div class="acts"><button class="btn" id="b">Retour</button><button class="btn y" id="n">Un autre tableau</button></div></div>`;
       $('#b').onclick = () => go(back);
       $('#n').onclick = () => go(() => readTab(back));
@@ -222,6 +223,7 @@ function balance(back) {
     $('#ok').onclick = () => {
       if (ecart <= 3) {
         bump(true, 30);
+        paNote(1);
         msg = `<div class="fb ok">Phases équilibrées ! Le courant dans le neutre est faible et aucune phase n'est surchargée.</div><div class="acts"><button class="btn" id="re">Une autre maison</button></div>`;
       } else
         msg = `<div class="fb ko">Écart de ${String(Math.round(ecart * 10) / 10).replace('.', ',')} A : déplace un circuit de la phase la plus chargée vers la moins chargée.</div>`;
@@ -302,6 +304,7 @@ function departMoteur(back) {
     $('#ok').onclick = () => {
       res = F.filter(([k]) => good(k)).length;
       bump(res === 6, res * 5);
+      paNote(res / 6);
       draw();
       $('#out').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };

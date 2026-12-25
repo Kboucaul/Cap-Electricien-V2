@@ -1965,6 +1965,7 @@ function simRun(st, back) {
     if (stars >= 2) sd.ok++;
     sd.best[F.k] = Math.max(sd.best[F.k] || 0, stars);
     bump(stars >= 2, Math.round(20 + sc / 2));
+    paNote(sc / 100);
     window.scrollTo(0, 0);
     if (stars >= 2) setTimeout(() => (fxConfetti(app, stars === 3 ? 70 : 40), fxSound('win')), 250);
     else setTimeout(() => fxSound('ko'), 250);
@@ -1985,7 +1986,7 @@ function simRun(st, back) {
     .map(s => `<li style="margin:4px 0">${esc(s)}</li>`)
     .join('')}</ol>
   <p class="note" style="margin-top:10px">Et toujours pour finir : déconsigner, remettre en service, essayer, tester l'ID concerné, remplir la fiche d'intervention et expliquer au client.</p>
-  <div class="acts"><button class="btn" id="again">Même panne, autre logement</button><button class="btn" id="back2">Menu</button><button class="btn y" id="next">Panne suivante</button></div></div>`;
+  <div class="acts"><button class="btn" id="again">Même panne, autre logement</button><button class="btn" id="back2">Menu</button><button class="btn y pa-nx" id="next">Panne suivante</button></div></div>`;
     $('#again').onclick = () => go(() => simRun(newSim({ k: F.k }), back));
     $('#back2').onclick = () => go(back);
     $('#next').onclick = () => go(() => simRun(newSim({}), back));

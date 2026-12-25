@@ -455,6 +455,7 @@ function tabBuild(B, back) {
     if (live) {
       sd.ok++;
       bump(true, 60);
+      paNote(1);
     } else save();
     draw();
     if (live) {
@@ -547,6 +548,7 @@ function tabHuntVis(back) {
         const sd = S.tab || (S.tab = { n: 0, ok: 0, f: 0 });
         sd.f += found;
         bump(found === errs.length && !fp, found * 10);
+        paNote(Math.max(0.1, found / errs.length - fp * 0.15));
         draw();
       };
   };

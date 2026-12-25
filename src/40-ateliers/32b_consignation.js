@@ -652,6 +652,7 @@ function consPlay(s, back, exam) {
     const sc = errs + hints;
     if (!sc) st.perfect++;
     prNote('secu', Math.max(0.1, 1 - sc * 0.15));
+    paNote(Math.max(0.2, 1 - sc * 0.12));
     bump(!sc, sc ? 8 : 25);
     save();
     if (exam) return exam(Math.max(0, 1 - sc * 0.15), errs, hints);
@@ -660,7 +661,7 @@ function consPlay(s, back, exam) {
   <div class="rchips"><span>✗ ${errs} erreur${errs > 1 ? 's' : ''}</span><span>💡 ${hints} indice${hints > 1 ? 's' : ''}</span><span>⏱ ${secs < 60 ? secs + ' s' : Math.floor(secs / 60) + ' min ' + String(secs % 60).padStart(2, '0')}</span></div>
   ${log.length ? `<details class="rvall"><summary>Revoir mes erreurs (${log.length})</summary><ul class="chk">${log.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
   <div class="note" style="text-align:left;margin-top:10px"><b>À retenir : les étapes de la consignation</b><ol class="steps">${steps0.map(x => `<li>${esc(x[1])}</li>`).join('')}</ol><b>Puis la déconsignation</b><ol class="steps">${steps1.map(x => `<li>${esc(x[1])}</li>`).join('')}</ol></div>
-  <div class="acts" style="justify-content:center"><button class="btn" id="fin">Retour</button><button class="btn y" id="re">Autre chantier</button></div></div></div>`;
+  <div class="acts" style="justify-content:center"><button class="btn" id="fin">Retour</button><button class="btn y pa-nx" id="re">Autre chantier</button></div></div></div>`;
     if (!sc) {
       fxConfetti($('.res2'), 60);
       fxSound('win');
