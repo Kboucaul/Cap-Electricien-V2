@@ -5,6 +5,8 @@
  * « Reprendre », « Surprends-moi » et les liens cours → pratique la lisent toutes.
  */
 
+IC.dali2 =
+  '<path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/><path d="M19 17v4M17 19h4"/>';
 IC.dots = '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>';
 IC.run = '<circle cx="15" cy="4" r="2"/><path d="M6 10l4-3 4 2-3 5 4 3v5M11 14l-3 3H4M14 9l2 3h3"/>';
 IC.drop = '<path d="M7 3v7a3 3 0 0 0 6 0V8M7 3h6v5"/><path d="M4 21h4v-4H4zM10 21h4v-4h-4zM16 21h4v-4h-4z"/>';
@@ -28,7 +30,7 @@ const TAB_TXT = {
   prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax: 'Jouer et souffler : la course, l’ampoule volante, les câbles, les anecdotes'
+  relax: 'Jouer et souffler : Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -439,6 +441,21 @@ const TOOLS = {
     run: () => go(() => bilan(home))
   },
   // ---------- Détente ----------
+  't-et': {
+    t: 'relax',
+    g: 'Jeux sans fin',
+    i: 'dali2',
+    n: 'Étincelles',
+    d: () => {
+      const e = S.et;
+      return e && e.lv > 1
+        ? `rallume la ville · niveau ${e.lv}`
+        : 'aligne les pièces, fais tout exploser, rallume la ville';
+    },
+    c: 'et-t',
+    k: 'match 3 candy aligner trois ampoules puzzle jeu détente vies fusibles zen ville',
+    run: () => go(() => etHome(home))
+  },
   't-run': {
     t: 'relax',
     g: 'Jeux sans fin',

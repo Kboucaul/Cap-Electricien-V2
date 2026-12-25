@@ -80,7 +80,7 @@ function partie(n, graine, max = 90) {
   return max + 1;
 }
 // part des parties que le robot gagne avec ce nombre de coups
-const VISE = { f: 0.93, n: 0.76, d: 0.52, x: 0.36 };
+const VISE = { f: 0.88, n: 0.74, d: 0.54, x: 0.4 };
 const N = +process.argv[2] || 40,
   un = +process.argv[3] || 0,
   R = [];
@@ -88,7 +88,7 @@ for (let n = un || 1; n <= (un || ET_NIV.length); n++) {
   const L = Array.from({ length: N }, (_, i) => partie(n, n * 1000 + i)).sort((a, b) => a - b),
     d = etNiveau(n).d,
     q = L[Math.min(N - 1, Math.floor(N * VISE[d]))];
-  R.push(q + (d === 'f' ? 3 : d === 'n' ? 1 : 0));
+  R.push(q + (d === 'f' ? 3 : d === 'n' ? 2 : 0));
   console.error(
     `${n} ${ET_NIV[n - 1]}  ${d}  min ${L[0]} médiane ${L[N >> 1]} max ${L[N - 1]} → ${R[R.length - 1]}`
   );

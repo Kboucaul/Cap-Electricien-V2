@@ -1,7 +1,7 @@
 /**
  * Son des jeux de l'espace Détente
  *
- * jxMus('survolte' | 'boss' | 'cables' | 'vol' | null) : musique enregistrée, en boucle, chargée à la demande ;
+ * jxMus('survolte' | 'boss' | 'cables' | 'vol' | 'etincelles' | null) : musique enregistrée, en boucle, chargée à la demande ;
  * jxFx(nom, n) : bruitages synthétisés (Web Audio). Réglage commun aux jeux : S.jxSon (activé par défaut, bouton dans chaque jeu).
  */
 
@@ -72,7 +72,8 @@ const JX_MUS = {
   survolte: [48, 124, 0.62],
   boss: [32, 152, 0.62],
   cables: [32, 98, 0.62],
-  vol: [40, 112, 0.6]
+  vol: [40, 112, 0.6],
+  etincelles: [32, 88, 0.55]
 };
 const JX_BUF = {}; // morceaux décodés
 let JX_SRC = null; // { s: source, g: volume, k: nom }
@@ -200,6 +201,22 @@ function jxFx(k, n = 0) {
     else if (k === 'defaut') {
       jxTone(900, t, 0.2, { w: 'square', to: 180, v: 0.08 });
       jxNoise(t, 0.12, { f: 3000, v: 0.12 });
+    } else if (k === 'pling') {
+      const f = jxHz(48 + JX_G[n % 7] + 12 * Math.floor(n / 7));
+      jxTone(f, t, 0.32, { w: 'sine', v: 0.13 });
+      jxTone(f * 2.76, t, 0.12, { w: 'sine', v: 0.04 });
+    } else if (k === 'cree') {
+      jxTone(jxHz(43), t, 0.16, { w: 'triangle', to: jxHz(60), v: 0.15 });
+      jxTone(jxHz(67), t + 0.1, 0.3, { w: 'sine', v: 0.09 });
+    } else if (k === 'zip') {
+      jxNoise(t, 0.26, { ty: 'bandpass', f: 900, to: 5200, v: 0.24 });
+      jxTone(180, t, 0.24, { w: 'sawtooth', to: 1400, v: 0.08 });
+    } else if (k === 'boum') {
+      jxNoise(t, 0.4, { ty: 'lowpass', f: 1800, to: 120, v: 0.5 });
+      jxTone(130, t, 0.42, { w: 'sine', to: 38, v: 0.42 });
+    } else if (k === 'luciole') {
+      for (let i = 0; i < 7; i++)
+        jxTone(520 + i * 70 + (i % 2) * 120, t + i * 0.055, 0.07, { w: 'triangle', v: 0.07 });
     } else if (k === 'oh') jxTone(jxHz(36), t, 0.4, { w: 'sine', to: jxHz(48), v: 0.12 });
   } catch (e) {}
 }

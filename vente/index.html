@@ -24160,6 +24160,585 @@ ol.note.sos-ch {
   }
 }
 
+/* Étincelles */
+.et {
+  grid-template-rows: auto 1fr auto auto;
+}
+.et > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.et-fd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.6;
+}
+.et-fd svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 60.9vh);
+  height: 100%;
+  transform: translateX(-50%);
+}
+.et > :not(.et-fd):not(canvas):not(.rn-ov) {
+  position: relative;
+}
+.et-top {
+  display: grid;
+  grid-template-columns: 46px 1fr 62px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+}
+.et-but {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  min-height: 62px;
+  padding: 7px;
+  border-radius: 18px;
+  background: #00000040;
+}
+.et-g {
+  display: grid;
+  justify-items: center;
+  min-width: 50px;
+  line-height: 1;
+}
+.et-g canvas {
+  width: 34px;
+  height: 34px;
+}
+.et-g b {
+  margin-top: 1px;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.et-g.ok b {
+  color: #7dffa6;
+}
+.et-g.tic canvas {
+  animation: et-tic 0.25s;
+}
+@keyframes et-tic {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.et-mv {
+  text-align: center;
+  line-height: 1;
+}
+.et-mv b {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.et-mv small {
+  font-size: 14px;
+  font-weight: 800;
+  color: #c3d0f5;
+}
+.et-mv.peu b {
+  color: #ff9a86;
+}
+.et-z {
+  text-align: center;
+  line-height: 1.05;
+}
+.et-z b {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.et-z small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c3d0f5;
+}
+.et-b {
+  width: 100%;
+  min-height: 0;
+}
+.et-tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #fff;
+  color: #14204a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+.et-tip canvas {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #1f2d63;
+}
+.et-tip .jx-sav,
+.et-tip .card {
+  margin: 0;
+}
+.et-k {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  width: 100%;
+  max-width: 440px;
+}
+.et-k:empty {
+  display: none;
+}
+.et-k button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 7px;
+  min-height: 54px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 17px;
+  background: #ffffff21;
+  color: #fff;
+  font:
+    800 15px Nunito,
+    sans-serif;
+  text-align: left;
+}
+.et-k svg {
+  width: 25px;
+  height: 25px;
+}
+.et-k b {
+  position: absolute;
+  top: -6px;
+  right: -3px;
+  min-width: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  background: #ffcf1a;
+  color: #14204a;
+  font-size: 15px;
+  line-height: 26px;
+  text-align: center;
+}
+.et-k .vide b {
+  background: #3f7bff;
+  color: #fff;
+}
+.et-k [aria-pressed='true'] {
+  background: #ffcf1a;
+  color: #14204a;
+}
+.et .rn-ov,
+.et-map .rn-ov {
+  z-index: 50;
+}
+.et-et {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.et-et i {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--line2);
+}
+.et-et i.on {
+  background: #ffcf1a;
+  color: #14204a;
+}
+.et-w .et-et i.on {
+  animation: et-pop 0.45s backwards cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes et-pop {
+  from {
+    transform: scale(0);
+  }
+}
+.et-et svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+.et-et.sm i {
+  width: 40px;
+  height: 40px;
+}
+.et-et.sm svg {
+  width: 21px;
+  height: 21px;
+}
+.et-cad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 800;
+}
+.et-cad svg {
+  width: 28px;
+  height: 28px;
+}
+.et-ser {
+  font-weight: 700;
+}
+.et-r,
+.et-ob {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.et-r span,
+.et-ob span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 16px;
+  background: #1f2d63;
+  color: #fff;
+  font-weight: 700;
+}
+.et-r canvas,
+.et-ob canvas {
+  width: 40px;
+  height: 40px;
+}
+.et-r b,
+.et-ob b {
+  font-size: 22px;
+}
+.et-fus {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0 10px;
+}
+.et-fus i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 50px;
+  border-radius: 11px;
+  background: #ffffff24;
+  color: #ffffff80;
+}
+.et-fus i.on {
+  background: #ffcf1a;
+  color: #14204a;
+}
+.et-fus i.ko {
+  background: #00000045;
+  color: #ffb3a8;
+}
+.et-fus.sm i.ko {
+  background: var(--line);
+  color: var(--ink2);
+}
+.et-fus svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* la carte */
+.et-map {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #0b1230;
+  color: #fff;
+  font-family: Nunito, system-ui, sans-serif;
+}
+.et-map [hidden] {
+  display: none !important;
+}
+.et-mh {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(9px + env(safe-area-inset-top)) 12px 9px;
+  background: #0b1230;
+}
+.et-vie {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 15px;
+  background: #ffffff1a;
+  color: #fff;
+  font:
+    800 14.5px Nunito,
+    sans-serif;
+}
+.et-vie i {
+  color: #ffffff45;
+}
+.et-vie i.on {
+  color: #ffd23a;
+}
+.et-vie svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.et-vie small {
+  margin-left: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.et-zb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 15px;
+  background: #ffffff1a;
+  color: #fff;
+  font:
+    800 15px Nunito,
+    sans-serif;
+}
+.et-zb svg {
+  width: 21px;
+  height: 21px;
+}
+.et-sc {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.et-mt {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 26px 22px 30px;
+  text-align: center;
+}
+.et-mt h1 {
+  margin: 0;
+  color: #ffcf1a;
+  font-size: 46px;
+  line-height: 1;
+}
+.et-mt p {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+.et-tt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.et-tt svg {
+  width: 20px;
+  height: 20px;
+  color: #ffcf1a;
+  fill: currentColor;
+}
+.et-zo {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  aspect-ratio: 390 / 640;
+  content-visibility: auto;
+  contain-intrinsic-size: 390px 640px;
+}
+.et-zo > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.et-pn {
+  position: absolute;
+  bottom: 6px;
+  left: 14px;
+  right: 14px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: #050920b8;
+  text-align: center;
+}
+.et-pn b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.et-pn span {
+  font-size: 14px;
+  color: #d3dcf7;
+}
+.et-n {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: -25px 0 0 -25px;
+  padding: 0;
+  border: 3px solid #0a102a;
+  border-radius: 50%;
+  background: #48558c;
+  color: #fff;
+  font:
+    800 18px Nunito,
+    sans-serif;
+}
+.et-n:disabled {
+  background: #232e5c;
+  color: #8290c2;
+}
+.et-n.dur:not(:disabled) {
+  background: #b13a55;
+}
+.et-n.dur:disabled {
+  background: #45284d;
+}
+.et-n.ok {
+  background: #ffd23a !important;
+  color: #3c2900;
+  box-shadow: 0 0 22px 5px #ffd23a88;
+}
+.et-n.ici {
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  border-color: #fff;
+  background: #2f7bff;
+  font-size: 22px;
+}
+.et-n.ici.dur {
+  background: #d8456b;
+}
+.et-n.ici::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  animation: et-ici 1.6s infinite;
+}
+@keyframes et-ici {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.et-n span {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  transform: translateX(-50%);
+}
+.et-n span i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #0a102a;
+  border-radius: 50%;
+  background: #fff;
+}
+.et-bas {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: #0b1230;
+}
+.et-bas .btn {
+  flex: 1;
+  margin: 0;
+}
+.et-cd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 18px;
+  background: #d8456b;
+  color: #fff;
+  font:
+    800 15.5px/1.1 Nunito,
+    sans-serif;
+  text-align: left;
+}
+.et-cd svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.tool.et-t {
+  background: linear-gradient(100deg, #1b1550, #5a2a8f 60%, #ff8a3c);
+  border-color: #1b1550 !important;
+  color: #fff;
+}
+.tool.et-t small {
+  color: #f1dcff;
+}
+.tool.et-t svg {
+  color: #ffe14a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-n.ici::after,
+  .et-w .et-et i.on {
+    animation: none;
+  }
+}
+@media (max-height: 600px) {
+  .et-tip {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  .et-k button {
+    min-height: 46px;
+  }
+}
+.et .rn-help {
+  margin-top: 16px;
+}
+
 /* ==========================================================================
    L'habillage : des façades claires sur une plaque, comme l'appareillage.
    Une seule couleur vive pour agir (le jaune), des filets fins, aucune ombre dure.
@@ -45823,6 +46402,8 @@ const go = f => {
  * « Reprendre », « Surprends-moi » et les liens cours → pratique la lisent toutes.
  */
 
+IC.dali2 =
+  '<path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/><path d="M19 17v4M17 19h4"/>';
 IC.dots = '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>';
 IC.run = '<circle cx="15" cy="4" r="2"/><path d="M6 10l4-3 4 2-3 5 4 3v5M11 14l-3 3H4M14 9l2 3h3"/>';
 IC.drop = '<path d="M7 3v7a3 3 0 0 0 6 0V8M7 3h6v5"/><path d="M4 21h4v-4H4zM10 21h4v-4h-4zM16 21h4v-4h-4z"/>';
@@ -45846,7 +46427,7 @@ const TAB_TXT = {
   prat: 'Faire : câbler, voir en 3D, dépanner, travailler comme un pro',
   exo: 'S’entraîner : questions, jeux de mots, calculs, erreurs à revoir',
   exam: 'Se tester : sujets EP1, EP2, EP3, écrits, questions du jury',
-  relax: 'Jouer et souffler : la course, l’ampoule volante, les câbles, les anecdotes'
+  relax: 'Jouer et souffler : Étincelles, la course, l’ampoule volante, les câbles, les anecdotes'
 };
 const dNum = n => Number(n || 0).toLocaleString('fr-FR');
 
@@ -46257,6 +46838,21 @@ const TOOLS = {
     run: () => go(() => bilan(home))
   },
   // ---------- Détente ----------
+  't-et': {
+    t: 'relax',
+    g: 'Jeux sans fin',
+    i: 'dali2',
+    n: 'Étincelles',
+    d: () => {
+      const e = S.et;
+      return e && e.lv > 1
+        ? `rallume la ville · niveau ${e.lv}`
+        : 'aligne les pièces, fais tout exploser, rallume la ville';
+    },
+    c: 'et-t',
+    k: 'match 3 candy aligner trois ampoules puzzle jeu détente vies fusibles zen ville',
+    run: () => go(() => etHome(home))
+  },
   't-run': {
     t: 'relax',
     g: 'Jeux sans fin',
@@ -82872,7 +83468,7 @@ function carnetNotes(body, st) {
 /**
  * Son des jeux de l'espace Détente
  *
- * jxMus('survolte' | 'boss' | 'cables' | 'vol' | null) : musique enregistrée, en boucle, chargée à la demande ;
+ * jxMus('survolte' | 'boss' | 'cables' | 'vol' | 'etincelles' | null) : musique enregistrée, en boucle, chargée à la demande ;
  * jxFx(nom, n) : bruitages synthétisés (Web Audio). Réglage commun aux jeux : S.jxSon (activé par défaut, bouton dans chaque jeu).
  */
 
@@ -82943,7 +83539,8 @@ const JX_MUS = {
   survolte: [48, 124, 0.62],
   boss: [32, 152, 0.62],
   cables: [32, 98, 0.62],
-  vol: [40, 112, 0.6]
+  vol: [40, 112, 0.6],
+  etincelles: [32, 88, 0.55]
 };
 const JX_BUF = {}; // morceaux décodés
 let JX_SRC = null; // { s: source, g: volume, k: nom }
@@ -83071,6 +83668,22 @@ function jxFx(k, n = 0) {
     else if (k === 'defaut') {
       jxTone(900, t, 0.2, { w: 'square', to: 180, v: 0.08 });
       jxNoise(t, 0.12, { f: 3000, v: 0.12 });
+    } else if (k === 'pling') {
+      const f = jxHz(48 + JX_G[n % 7] + 12 * Math.floor(n / 7));
+      jxTone(f, t, 0.32, { w: 'sine', v: 0.13 });
+      jxTone(f * 2.76, t, 0.12, { w: 'sine', v: 0.04 });
+    } else if (k === 'cree') {
+      jxTone(jxHz(43), t, 0.16, { w: 'triangle', to: jxHz(60), v: 0.15 });
+      jxTone(jxHz(67), t + 0.1, 0.3, { w: 'sine', v: 0.09 });
+    } else if (k === 'zip') {
+      jxNoise(t, 0.26, { ty: 'bandpass', f: 900, to: 5200, v: 0.24 });
+      jxTone(180, t, 0.24, { w: 'sawtooth', to: 1400, v: 0.08 });
+    } else if (k === 'boum') {
+      jxNoise(t, 0.4, { ty: 'lowpass', f: 1800, to: 120, v: 0.5 });
+      jxTone(130, t, 0.42, { w: 'sine', to: 38, v: 0.42 });
+    } else if (k === 'luciole') {
+      for (let i = 0; i < 7; i++)
+        jxTone(520 + i * 70 + (i % 2) * 120, t + i * 0.055, 0.07, { w: 'triangle', v: 0.07 });
     } else if (k === 'oh') jxTone(jxHz(36), t, 0.4, { w: 'sine', to: jxHz(48), v: 0.12 });
   } catch (e) {}
 }
@@ -93236,7 +93849,7 @@ const ET_NIV = [
   'octo|xbas2||5|n',
   'h|1coeur2,xrang8||5|n',
   'maison|xcotes1||5|d',
-  'petit||0:30,3:30|5|f',
+  'petit||0:24,3:24|5|f',
   'croix|Xcoeur2||5|n',
   'grand|ybas1|2:25|5|n',
   'anneau|1milieu2,xcoins2||5|d',
@@ -93253,7 +93866,7 @@ const ET_NIV = [
   'croix|o2,ybas1||5|d',
   'ampoule|1tout||5|x',
   // Le port : les gaines
-  'carre|gcoeur1||5|f',
+  'carre|gcoeur1|0:20,2:20|5|f',
   'octo|gbas2|0:20|5|f',
   'grand|Gcoeur2||5|n',
   'sable|1tout||5|n',
@@ -93262,14 +93875,14 @@ const ET_NIV = [
   'haut|o2,grang4||5|n',
   'trefle|1coeur2,gcotes1||5|n',
   'grand|ycoeur2,1bas2||5|d',
-  'anneau|Gmilieu2||5|x',
+  'octo|Gmilieu2||5|x',
   // La gare
   'carre|2coeur1|3:25|5|f',
-  'haut|o3||5|n',
+  'grand|o3||5|n',
   'octo|2coeur2||5|n',
   'u|1cotes3||5|n',
   'grand|o2,xrang3,xrang6||5|d',
-  'croix||0:30,1:30,4:30|6|f',
+  'croix||0:22,1:22|5|f',
   'maison|1bas3,xrang5||5|n',
   'trous|1damier0||5|n',
   'tour|o2,grang3,grang5||5|d',
@@ -93278,11 +93891,11 @@ const ET_NIV = [
   'carre|rbas1||5|f',
   'octo|rcoeur1|2:25|5|n',
   'grand|1haut3,rbas1||5|n',
-  'h|rcoins2||5|n',
+  'grand|rcoins1,1milieu1||5|n',
   'grand|rcoeur1,xrang8||5|d',
   'petit|1tout||5|f',
   'marches|o2,rpieds1||5|n',
-  'anneau|1bord,rcoeur2||5|n',
+  'octo|1bas3,rcoeur1||5|n',
   'carre|rpieds2,2coeur1||5|d',
   'grand|Rrang8,xrang5||5|x',
   // Le stade
@@ -93293,7 +93906,7 @@ const ET_NIV = [
   'deux|2rang4,xbas1||5|d',
   'trefle|1tout||5|f',
   'grand|gdamier5,1haut2||5|n',
-  'yeux|o2,gcoeur2||5|n',
+  'grand|o2,gcoeur2||5|n',
   'croix|2coeur2,xcotes1||5|d',
   'grand|ypiliers2,1milieu1||5|x',
   // Le théâtre
@@ -93302,9 +93915,9 @@ const ET_NIV = [
   'maison|o2,grang4||5|n',
   'octo|Ycoeur2||5|n',
   'grand|1tout||6|d',
-  'carre||2:30,3:30,4:30|6|f',
+  'carre||2:24,3:24,4:24|6|f',
   'tour|1cotes2,ycoeur1||5|n',
-  'trous|rrang4,1bas2||5|n',
+  'trous|xrang4,1bas2||5|n',
   'grand|o4,xrang6||5|d',
   'anneau|2milieu2,gcotes1||5|x',
   // La montagne
@@ -93315,7 +93928,7 @@ const ET_NIV = [
   'octo|2plus1||5|d',
   'haut|xdamier5|1:30|5|f',
   'grand|Gbas2,o2||5|n',
-  'deux|1tout,rrang4||5|n',
+  'deux|1tout||5|n',
   'sable|2coeur3||5|d',
   'grand|zrang4,1haut3||5|x',
   // Le barrage
@@ -93324,14 +93937,19 @@ const ET_NIV = [
   'octo|o3,grang5||5|n',
   'croix|2milieu1,xbas2||5|n',
   'grand|1damier0,yrang4||5|d',
-  'carre||0:40,1:40,5:40|6|f',
+  'carre||0:30,1:30,5:30|6|f',
   'yeux|2coeur2,rpieds1||5|n',
   'maison|o2,ycoeur1,1bas1||5|n',
   'trefle|2tout||5|d',
   'grand|2coeur3,zcoeur1,rcoins1||5|x'
 ];
 // coups permis, un nombre par niveau (outils/etincelles.js)
-const ET_CO = [];
+const ET_CO = [
+  11, 12, 13, 14, 10, 11, 10, 21, 13, 11, 14, 18, 15, 19, 12, 26, 15, 25, 20, 15, 22, 30, 25, 25, 25, 24, 27,
+  26, 21, 18, 20, 20, 23, 29, 21, 15, 30, 11, 20, 36, 21, 29, 16, 27, 23, 21, 20, 26, 24, 22, 28, 19, 32, 24,
+  11, 27, 27, 17, 18, 18, 29, 24, 29, 24, 18, 33, 14, 28, 14, 16, 18, 26, 27, 21, 30, 34, 23, 24, 27, 21, 18,
+  28, 24, 25, 18, 24, 39, 31, 20, 23, 30, 29, 29, 19, 22, 40, 40, 23, 37, 22
+];
 /** Le plan d'un niveau. Après le dernier, les nuits suivantes reprennent les plans des quartiers, retournés. */
 function etNiveau(n) {
   const N = ET_NIV.length,
@@ -93387,6 +94005,2211 @@ const etPalette = n => {
     }
   return L;
 };
+
+// ─── src/50-modes/48e_etincelles_dessin.js ───
+/**
+ * Étincelles : les pièces, dessinées une fois par taille, et le décor de la grille.
+ *
+ * etSprites(s) → { n[6], h, v, b, f, l, x[4], r, o, g, lueur } : des canvas de s × s pixels.
+ * Six pièces ordinaires, reconnaissables à la forme autant qu'à la couleur.
+ */
+const ET_PI = [
+  { n: 'ampoules', c: '#ffc21a', e: '#ffe07a' },
+  { n: 'prises', c: '#2f86f6', e: '#9ccbff' },
+  { n: 'couronnes de câble', c: '#ff6b2c', e: '#ffb58f' },
+  { n: 'casques', c: '#25b35a', e: '#9df0bb' },
+  { n: 'piles', c: '#9b4dff', e: '#d7b8ff' },
+  { n: 'écrous', c: '#e63e6d', e: '#ffabc3' }
+];
+const ET_SPR = {};
+function etSprites(s) {
+  s = Math.round(s);
+  if (ET_SPR[s]) return ET_SPR[s];
+  for (const k in ET_SPR) if (Object.keys(ET_SPR).length > 3) delete ET_SPR[k];
+  const fais = f => {
+    const c = document.createElement('canvas');
+    c.width = c.height = s;
+    const x = c.getContext('2d');
+    x.scale(s / 100, s / 100);
+    x.lineJoin = x.lineCap = 'round';
+    f(x);
+    return c;
+  };
+  const gr = (x, y0, y1, ...C) => {
+    const g = x.createLinearGradient(0, y0, 0, y1);
+    C.forEach((c, i) => g.addColorStop(i / (C.length - 1), c));
+    return g;
+  };
+  const rr = (x, a, b, w, h, r) => (x.beginPath(), x.roundRect(a, b, w, h, r));
+  const el = (x, a, b, w, h, r = 0) => (x.beginPath(), x.ellipse(a, b, w, h, r, 0, 6.283));
+  /** Une forme : ombre portée, tranche foncée, dessus en dégradé, reflet. */
+  const corps = (x, trace, clair, plein, fonce, bord) => {
+    x.save();
+    x.translate(0, 5);
+    x.fillStyle = '#04081c55';
+    trace();
+    x.fill();
+    x.restore();
+    x.lineWidth = 6;
+    x.strokeStyle = bord;
+    trace();
+    x.stroke();
+    x.save();
+    x.translate(0, 3.5);
+    x.fillStyle = fonce;
+    trace();
+    x.fill();
+    x.restore();
+    x.save();
+    trace();
+    x.clip();
+    x.fillStyle = gr(x, 10, 90, clair, plein, plein);
+    x.fillRect(0, 0, 100, 93);
+    x.restore();
+  };
+  const reflet = (x, a, b, w, h, r = -0.5, o = 0.75) => {
+    x.fillStyle = `rgba(255,255,255,${o})`;
+    el(x, a, b, w, h, r);
+    x.fill();
+  };
+  const N = [];
+  // ampoule
+  N[0] = fais(x => {
+    const T = () => {
+      x.beginPath();
+      x.arc(50, 41, 31, 0.72 * Math.PI, 0.28 * Math.PI);
+      x.quadraticCurveTo(63, 74, 62, 78);
+      x.lineTo(38, 78);
+      x.quadraticCurveTo(37, 74, 31.8, 66);
+      x.closePath();
+    };
+    corps(x, T, '#fff3a6', '#ffc414', '#d98a00', '#8a5200');
+    x.fillStyle = gr(x, 74, 92, '#f3f6fc', '#8f9cbd');
+    rr(x, 36, 74, 28, 8, 4);
+    x.fill();
+    rr(x, 39, 83, 22, 8, 4);
+    x.fill();
+    x.strokeStyle = '#4a567a';
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(37, 82.5);
+    x.lineTo(63, 82.5);
+    x.stroke();
+    x.strokeStyle = '#b86a00';
+    x.lineWidth = 4.5;
+    x.beginPath();
+    x.moveTo(43, 70);
+    x.lineTo(40, 50);
+    x.lineTo(46, 56);
+    x.lineTo(50, 48);
+    x.lineTo(54, 56);
+    x.lineTo(60, 50);
+    x.lineTo(57, 70);
+    x.stroke();
+    reflet(x, 35, 29, 11, 6, -0.8, 0.9);
+  });
+  // prise
+  N[1] = fais(x => {
+    corps(x, () => rr(x, 15, 15, 70, 70, 19), '#8cc4ff', '#2f86f6', '#1650b8', '#0b2a6e');
+    x.fillStyle = '#1a5fd0';
+    el(x, 50, 51, 27, 27);
+    x.fill();
+    x.fillStyle = '#e9f3ff';
+    el(x, 50, 50, 24, 24);
+    x.fill();
+    x.fillStyle = '#123079';
+    el(x, 40, 52, 5, 5);
+    x.fill();
+    el(x, 60, 52, 5, 5);
+    x.fill();
+    x.fillStyle = '#ffcf1a';
+    el(x, 50, 37, 4, 4);
+    x.fill();
+    reflet(x, 30, 22, 11, 4, -0.2, 0.8);
+  });
+  // couronne de câble
+  N[2] = fais(x => {
+    const T = () => {
+      x.beginPath();
+      x.arc(50, 50, 37, 0, 6.283);
+      x.arc(50, 50, 13, 6.283, 0, true);
+    };
+    corps(x, T, '#ffa36b', '#ff6224', '#c43a05', '#7a1f00');
+    x.lineWidth = 2.6;
+    for (const r of [19, 25, 31]) {
+      x.strokeStyle = '#a83000';
+      x.beginPath();
+      x.arc(50, 50, r, 0, 6.283);
+      x.stroke();
+      x.strokeStyle = '#ffc7a3';
+      x.lineWidth = 1.8;
+      x.beginPath();
+      x.arc(50, 49, r + 2.4, 3.5, 5.6);
+      x.stroke();
+      x.lineWidth = 2.6;
+    }
+    // les colliers
+    for (const a of [0.6, 2.7, 4.8]) {
+      x.save();
+      x.translate(50, 50);
+      x.rotate(a);
+      x.fillStyle = '#fff4e8';
+      rr(x, 12, -4.5, 27, 9, 3);
+      x.fill();
+      x.strokeStyle = '#7a1f00';
+      x.lineWidth = 1.6;
+      x.stroke();
+      x.restore();
+    }
+  });
+  // casque
+  N[3] = fais(x => {
+    const T = () => {
+      x.beginPath();
+      x.moveTo(12, 70);
+      x.quadraticCurveTo(10, 62, 18, 61);
+      x.bezierCurveTo(18, 32, 32, 18, 50, 18);
+      x.bezierCurveTo(68, 18, 82, 32, 82, 61);
+      x.quadraticCurveTo(90, 62, 88, 70);
+      x.quadraticCurveTo(50, 84, 12, 70);
+      x.closePath();
+    };
+    corps(x, T, '#8df0ae', '#25b35a', '#0d7a37', '#06421d');
+    x.fillStyle = '#5fdc8b';
+    x.beginPath();
+    x.moveTo(42, 19);
+    x.quadraticCurveTo(38, 40, 40, 62);
+    x.lineTo(60, 62);
+    x.quadraticCurveTo(62, 40, 58, 19);
+    x.fill();
+    x.fillStyle = '#128f45';
+    x.beginPath();
+    x.moveTo(12, 68);
+    x.quadraticCurveTo(50, 80, 88, 68);
+    x.quadraticCurveTo(89, 62, 82, 61);
+    x.quadraticCurveTo(50, 70, 18, 61);
+    x.quadraticCurveTo(11, 62, 12, 68);
+    x.fill();
+    x.fillStyle = '#fff';
+    x.beginPath();
+    x.moveTo(53, 33);
+    x.lineTo(43, 48);
+    x.lineTo(49, 48);
+    x.lineTo(46, 58);
+    x.lineTo(58, 43);
+    x.lineTo(51, 43);
+    x.closePath();
+    x.fill();
+    reflet(x, 29, 36, 4.5, 10, 0.4, 0.75);
+  });
+  // pile
+  N[4] = fais(x => {
+    x.fillStyle = '#2b0d63';
+    rr(x, 38, 7, 24, 14, 5);
+    x.fill();
+    x.fillStyle = gr(x, 8, 20, '#ffffff', '#a6b0cc');
+    rr(x, 41, 10, 18, 10, 4);
+    x.fill();
+    corps(x, () => rr(x, 26, 18, 48, 72, 13), '#c79bff', '#9446ff', '#5e1cc4', '#2b0d63');
+    x.fillStyle = '#5b19c2';
+    x.fillRect(26, 62, 48, 7);
+    x.fillStyle = '#ffd23a';
+    x.fillRect(26, 22, 48, 13);
+    x.strokeStyle = '#fff';
+    x.lineWidth = 6;
+    x.beginPath();
+    x.moveTo(50, 41);
+    x.lineTo(50, 56);
+    x.moveTo(42.5, 48.5);
+    x.lineTo(57.5, 48.5);
+    x.moveTo(43, 78);
+    x.lineTo(57, 78);
+    x.stroke();
+    x.fillStyle = '#ffffff66';
+    rr(x, 30, 22, 7, 62, 3.5);
+    x.fill();
+  });
+  // écrou
+  N[5] = fais(x => {
+    const T = () => {
+      x.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + Math.PI / 6;
+        x.lineTo(50 + 39 * Math.cos(a), 50 + 39 * Math.sin(a));
+      }
+      x.closePath();
+      x.moveTo(64, 50);
+      x.arc(50, 50, 14, 0, 6.283, true);
+    };
+    corps(x, T, '#ff9ab8', '#ee3f70', '#a3123f', '#5c0522');
+    x.strokeStyle = '#ffd0de';
+    x.lineWidth = 3;
+    x.beginPath();
+    x.arc(50, 49, 26, 3.4, 5.9);
+    x.stroke();
+    x.strokeStyle = '#a3123f';
+    x.beginPath();
+    x.arc(50, 51, 26, 0.3, 2.8);
+    x.stroke();
+    x.strokeStyle = '#5c0522';
+    x.lineWidth = 2.4;
+    for (const r of [15.5, 18.5]) {
+      x.beginPath();
+      x.arc(50, 50, r, 0, 6.283);
+      x.stroke();
+    }
+  });
+
+  /** Un éclair, centré. */
+  const eclair = (x, k = 1, c = '#fff') => {
+    x.fillStyle = c;
+    x.beginPath();
+    [
+      [6, -34],
+      [-20, 6],
+      [-3, 6],
+      [-8, 34],
+      [21, -8],
+      [3, -8]
+    ].forEach(([a, b]) => x.lineTo(50 + a * k, 50 + b * k));
+    x.closePath();
+    x.fill();
+  };
+  // ligne : une fusée de courant, flèches des deux côtés
+  const ligne = (x, haut) => {
+    x.translate(50, 50);
+    if (haut) x.rotate(Math.PI / 2);
+    x.translate(-50, -50);
+    const T = () => {
+      x.beginPath();
+      x.moveTo(6, 50);
+      x.lineTo(26, 28);
+      x.lineTo(74, 28);
+      x.lineTo(94, 50);
+      x.lineTo(74, 72);
+      x.lineTo(26, 72);
+      x.closePath();
+    };
+    x.lineWidth = 7;
+    x.strokeStyle = '#07204d';
+    T();
+    x.stroke();
+    x.fillStyle = gr(x, 28, 72, '#e9fbff', '#35c3ff', '#0b6fd6');
+    T();
+    x.fill();
+    x.fillStyle = '#fff';
+    for (const s of [1, -1]) {
+      x.beginPath();
+      x.moveTo(50 + s * 38, 50);
+      x.lineTo(50 + s * 24, 37);
+      x.lineTo(50 + s * 24, 63);
+      x.closePath();
+      x.fill();
+    }
+    x.fillStyle = '#07204d';
+    el(x, 50, 50, 18, 18);
+    x.fill();
+    x.save();
+    x.translate(50, 50);
+    if (haut) x.rotate(-Math.PI / 2);
+    x.translate(-50, -50);
+    eclair(x, 0.4, '#ffe14a');
+    x.restore();
+  };
+  const SP = {
+    n: N,
+    h: fais(x => ligne(x, false)),
+    v: fais(x => ligne(x, true)),
+    // court-circuit : un disjoncteur qui va sauter
+    b: fais(x => {
+      x.fillStyle = '#ff5a1f';
+      x.beginPath();
+      for (let i = 0; i < 24; i++) {
+        const r = i % 2 ? 46 : 36,
+          a = (i * Math.PI) / 12;
+        x.lineTo(50 + r * Math.cos(a), 50 + r * Math.sin(a));
+      }
+      x.fill();
+      x.fillStyle = '#ffd23a';
+      x.beginPath();
+      for (let i = 0; i < 24; i++) {
+        const r = i % 2 ? 39 : 31,
+          a = (i * Math.PI) / 12 + 0.13;
+        x.lineTo(50 + r * Math.cos(a), 50 + r * Math.sin(a));
+      }
+      x.fill();
+      corps(x, () => rr(x, 30, 16, 40, 68, 9), '#4a567f', '#27315a', '#10183a', '#060b22');
+      x.fillStyle = '#e8edfa';
+      rr(x, 35, 22, 30, 15, 4);
+      x.fill();
+      x.fillStyle = '#e53935';
+      x.font = '800 13px Nunito, sans-serif';
+      x.textAlign = 'center';
+      x.fillText('C16', 50, 34);
+      x.fillStyle = '#060b22';
+      rr(x, 40, 42, 20, 26, 5);
+      x.fill();
+      x.fillStyle = gr(x, 52, 68, '#ff8a5c', '#d62a1c');
+      rr(x, 42, 53, 16, 13, 4);
+      x.fill();
+    }),
+    // foudre : une boule plasma
+    f: fais(x => {
+      const g = x.createRadialGradient(50, 50, 4, 50, 50, 46);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.28, '#ffb3ff');
+      g.addColorStop(0.62, '#8a3dff');
+      g.addColorStop(1, '#2a0a7a');
+      x.fillStyle = '#04081c66';
+      el(x, 50, 56, 41, 40);
+      x.fill();
+      x.fillStyle = g;
+      el(x, 50, 50, 42, 42);
+      x.fill();
+      x.lineWidth = 3;
+      x.strokeStyle = '#ffe9ff';
+      ['#ffe14a', '#7ad7ff', '#8dffae', '#ff9ab8', '#ffc08f', '#ffffff'].forEach((c, i) => {
+        x.save();
+        x.translate(50, 50);
+        x.rotate((i * Math.PI) / 3 + 0.2);
+        x.strokeStyle = c;
+        x.beginPath();
+        x.moveTo(6, 0);
+        x.lineTo(15, -5);
+        x.lineTo(21, 4);
+        x.lineTo(30, -3);
+        x.lineTo(37, 2);
+        x.stroke();
+        x.restore();
+      });
+      x.lineWidth = 4;
+      x.strokeStyle = '#1a0650';
+      el(x, 50, 50, 42, 42);
+      x.stroke();
+      eclair(x, 0.62, '#fff');
+      reflet(x, 32, 25, 12, 6, -0.7, 0.8);
+    }),
+    // luciole
+    l: fais(x => {
+      const g = x.createRadialGradient(50, 62, 2, 50, 62, 34);
+      g.addColorStop(0, '#f6ffb0');
+      g.addColorStop(1, '#c8ff3a00');
+      x.fillStyle = g;
+      x.fillRect(0, 0, 100, 100);
+      x.fillStyle = '#d9f3ffe0';
+      x.strokeStyle = '#5a86a8';
+      x.lineWidth = 2.5;
+      for (const s of [-1, 1]) {
+        el(x, 50 + s * 23, 40, 20, 11, s * -0.45);
+        x.fill();
+        x.stroke();
+      }
+      corps(x, () => el(x, 50, 64, 15, 20), '#fdffb8', '#cfff3f', '#8fc400', '#3f5a00');
+      x.strokeStyle = '#7da800';
+      x.lineWidth = 3;
+      for (const y of [61, 70]) {
+        x.beginPath();
+        x.moveTo(37, y);
+        x.quadraticCurveTo(50, y + 5, 63, y);
+        x.stroke();
+      }
+      x.fillStyle = '#2b2350';
+      el(x, 50, 36, 16, 14);
+      x.fill();
+      x.strokeStyle = '#2b2350';
+      x.lineWidth = 3;
+      x.beginPath();
+      x.moveTo(43, 25);
+      x.quadraticCurveTo(40, 14, 33, 13);
+      x.moveTo(57, 25);
+      x.quadraticCurveTo(60, 14, 67, 13);
+      x.stroke();
+      x.fillStyle = '#fff';
+      el(x, 44, 36, 5.5, 6);
+      x.fill();
+      el(x, 56, 36, 5.5, 6);
+      x.fill();
+      x.fillStyle = '#10143a';
+      el(x, 45, 37, 2.6, 3.2);
+      x.fill();
+      el(x, 55, 37, 2.6, 3.2);
+      x.fill();
+    }),
+    // plâtre, plus ou moins épais
+    x: [1, 2, 3].map(n =>
+      fais(x => {
+        x.fillStyle = '#04081c55';
+        rr(x, 5, 9, 90, 88, 12);
+        x.fill();
+        x.fillStyle = ['', '#b9ad98', '#a59a8c', '#8d8797'][n];
+        rr(x, 4, 6, 92, 88, 12);
+        x.fill();
+        x.fillStyle = gr(
+          x,
+          4,
+          88,
+          ...['', ['#fffdf6', '#e6dcc8'], ['#f1ece2', '#cfc4b2'], ['#dcdbe8', '#b3b0c6']][n]
+        );
+        rr(x, 4, 4, 92, 84, 12);
+        x.fill();
+        x.fillStyle = '#ffffff90';
+        rr(x, 10, 8, 80, 8, 4);
+        x.fill();
+        x.strokeStyle = '#8a7c66';
+        x.lineWidth = 3;
+        if (n === 1) {
+          x.beginPath();
+          x.moveTo(30, 6);
+          x.lineTo(42, 28);
+          x.lineTo(33, 44);
+          x.lineTo(52, 60);
+          x.lineTo(46, 86);
+          x.moveTo(52, 60);
+          x.lineTo(72, 52);
+          x.lineTo(94, 58);
+          x.moveTo(42, 28);
+          x.lineTo(64, 24);
+          x.stroke();
+        } else {
+          // les rangs de briques sous l'enduit
+          x.strokeStyle = n === 2 ? '#a8957a' : '#8f8ba8';
+          x.beginPath();
+          for (const y of n === 2 ? [46] : [32, 60]) (x.moveTo(6, y), x.lineTo(94, y));
+          if (n === 2)
+            (x.moveTo(50, 6),
+              x.lineTo(50, 46),
+              x.moveTo(28, 46),
+              x.lineTo(28, 86),
+              x.moveTo(72, 46),
+              x.lineTo(72, 86));
+          else
+            (x.moveTo(50, 6),
+              x.lineTo(50, 32),
+              x.moveTo(28, 32),
+              x.lineTo(28, 60),
+              x.moveTo(72, 32),
+              x.lineTo(72, 60),
+              x.moveTo(50, 60),
+              x.lineTo(50, 86));
+          x.stroke();
+        }
+      })
+    ),
+    // rouille
+    r: fais(x => {
+      const T = () => {
+        x.beginPath();
+        [
+          [10, 20],
+          [30, 6],
+          [54, 9],
+          [78, 5],
+          [94, 24],
+          [91, 50],
+          [96, 76],
+          [76, 94],
+          [50, 90],
+          [24, 95],
+          [6, 76],
+          [9, 48]
+        ].forEach(([a, b]) => x.lineTo(a, b));
+        x.closePath();
+      };
+      corps(x, T, '#d2743a', '#9c4a1f', '#5c2408', '#331205');
+      for (let i = 0; i < 26; i++) {
+        x.fillStyle = ['#e8995a', '#7a3512', '#c9652c', '#5c2408'][i % 4];
+        el(x, 14 + ((i * 37) % 74), 14 + ((i * 53) % 74), 2 + (i % 4) * 1.6, 2 + (i % 3) * 1.5);
+        x.fill();
+      }
+      x.fillStyle = '#fff';
+      el(x, 37, 46, 8, 9);
+      x.fill();
+      el(x, 63, 46, 8, 9);
+      x.fill();
+      x.fillStyle = '#2a0f04';
+      el(x, 39, 48, 3.8, 4.6);
+      x.fill();
+      el(x, 61, 48, 3.8, 4.6);
+      x.fill();
+      x.strokeStyle = '#2a0f04';
+      x.lineWidth = 4;
+      x.beginPath();
+      x.moveTo(27, 34);
+      x.lineTo(44, 38);
+      x.moveTo(73, 34);
+      x.lineTo(56, 38);
+      x.moveTo(38, 70);
+      x.quadraticCurveTo(50, 62, 62, 70);
+      x.stroke();
+    }),
+    // caisse à outils
+    o: fais(x => {
+      x.strokeStyle = '#4b0d10';
+      x.lineWidth = 9;
+      x.beginPath();
+      x.moveTo(34, 36);
+      x.lineTo(34, 20);
+      x.lineTo(66, 20);
+      x.lineTo(66, 36);
+      x.stroke();
+      x.strokeStyle = '#c3cce2';
+      x.lineWidth = 5;
+      x.stroke();
+      corps(x, () => rr(x, 9, 34, 82, 50, 10), '#ff8a7a', '#e2352c', '#9a1410', '#4b0d10');
+      x.fillStyle = '#b81f18';
+      x.fillRect(9, 51, 82, 6);
+      x.fillStyle = '#ffd23a';
+      rr(x, 41, 45, 18, 19, 4);
+      x.fill();
+      x.fillStyle = '#8a5200';
+      rr(x, 46, 51, 8, 7, 2);
+      x.fill();
+      x.fillStyle = '#ffffff70';
+      rr(x, 15, 38, 24, 5, 2.5);
+      x.fill();
+    }),
+    // gaine annelée, par-dessus la pièce
+    g: fais(x => {
+      x.lineWidth = 11;
+      x.strokeStyle = '#0a1230';
+      rr(x, 9, 9, 82, 82, 24);
+      x.stroke();
+      x.lineWidth = 7;
+      x.strokeStyle = '#8d9bbf';
+      x.stroke();
+      x.setLineDash([3, 6]);
+      x.strokeStyle = '#3a4668';
+      x.stroke();
+      x.setLineDash([]);
+      for (const y of [32, 68]) {
+        x.lineWidth = 12;
+        x.strokeStyle = '#0a1230';
+        x.beginPath();
+        x.moveTo(9, y);
+        x.lineTo(91, y);
+        x.stroke();
+        x.lineWidth = 8;
+        x.strokeStyle = '#8d9bbf';
+        x.stroke();
+        x.setLineDash([3, 6]);
+        x.lineCap = 'butt';
+        x.strokeStyle = '#3a4668';
+        x.stroke();
+        x.setLineDash([]);
+        x.lineCap = 'round';
+      }
+    }),
+    halo: fais(x => {
+      const g = x.createRadialGradient(50, 50, 0, 50, 50, 50);
+      g.addColorStop(0, '#ffffffff');
+      g.addColorStop(0.25, '#ffffffaa');
+      g.addColorStop(1, '#ffffff00');
+      x.fillStyle = g;
+      x.fillRect(0, 0, 100, 100);
+    })
+  };
+  ET_SPR[s] = SP;
+  return SP;
+}
+
+// ─── src/50-modes/48f_etincelles_jeu.js ───
+/**
+ * Étincelles : une partie. Les règles (48c) calculent tout le coup d'avance, l'écran rejoue les phases l'une après l'autre.
+ *
+ * Tout ce qui bouge suit l'horloge du jeu (G.t) : la pause arrête les explosions en vol.
+ * État enregistré : S.et = { lv niveau à jouer, et étoiles, vies, tv, out outils, ser victoires d'affilée, zen, cad }.
+ */
+const ET_VMAX = 5,
+  ET_VMIN = 15; // un fusible se remet tout seul toutes les 15 minutes
+const etS = () =>
+  S.et ||
+  (S.et = {
+    lv: 1,
+    et: {},
+    vies: ET_VMAX,
+    tv: 0,
+    out: { m: 2, g: 2, x: 1 },
+    ser: 0,
+    zen: { best: 0, g: null },
+    cad: ''
+  });
+/** Fusibles disponibles, avec ceux qui sont revenus depuis la dernière fois. */
+function etVies() {
+  const s = etS(),
+    d = ET_VMIN * 60000;
+  while (s.vies < ET_VMAX && s.tv && Date.now() - s.tv >= d) {
+    s.vies++;
+    s.tv += d;
+  }
+  if (s.vies >= ET_VMAX) s.tv = 0;
+  else if (!s.tv || s.tv > Date.now()) s.tv = Date.now();
+  return s.vies;
+}
+const etAttente = () => {
+  const s = Math.max(0, Math.ceil((etS().tv + ET_VMIN * 60000 - Date.now()) / 1000));
+  return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}`;
+};
+const ET_OUT = {
+  m: ['Marteau', 'casse une case de ton choix', '<path d="M14 4l6 6-3 3-6-6zM12 8L3 17l4 4 9-9"/>'],
+  g: [
+    'Gants',
+    'échange deux pièces voisines, sans compter de coup',
+    '<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>'
+  ],
+  x: [
+    'Mélange',
+    'mélange toute la grille',
+    '<path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/>'
+  ]
+};
+IC.etm = ET_OUT.m[2];
+IC.etg = ET_OUT.g[2];
+IC.etx = ET_OUT.x[2];
+IC.fusi =
+  '<rect x="7" y="3" width="10" height="4" rx="1"/><rect x="7" y="17" width="10" height="4" rx="1"/><path d="M9 7v10M15 7v10M12 7v3l-1.5 2 3 1.5L12 17"/>';
+const ET_TIPS = {
+  1: ['n0', 'Échange deux pièces voisines pour en aligner trois.'],
+  2: ['h', 'Quatre en ligne donnent une décharge. Touche-la : elle vide toute la rangée.'],
+  3: ['l', 'Quatre en carré donnent une luciole. Elle vole vers ce qui t’aide le plus.'],
+  4: ['b', 'En L ou en T : un court-circuit, qui fait sauter tout autour.'],
+  5: ['f', 'Cinq en ligne : la foudre. Échange-la avec une pièce, elle prend toute sa couleur.'],
+  6: ['j', 'Les cases sombres sont éteintes. Fais des alignements dessus pour les allumer.'],
+  8: ['f', 'Deux pièces spéciales côte à côte ? Échange-les, et regarde.'],
+  11: ['x0', 'Du plâtre. Aligne des pièces juste à côté pour le casser.'],
+  21: ['o', 'Fais descendre les caisses à outils jusqu’en bas : vide les cases dessous.'],
+  31: ['g', 'Cette pièce est coincée dans une gaine. Aligne-la sur place pour la libérer.'],
+  51: ['r', 'La rouille gagne une case à chaque coup. Casses-en une, elle s’arrête pour ce tour.']
+};
+const ET_MOTS = [
+  '',
+  '',
+  'Joli !',
+  'Superbe !',
+  'Électrisant !',
+  'Survolté !',
+  'Foudroyant !',
+  'Légendaire !'
+];
+
+let ET = null; // la partie en cours, pour les essais automatiques
+/** Question de cours, dans un panneau du jeu. suite(ok) après l'explication ; rate : le haut de la carte si c'est faux. */
+function etQuestion(ov, el, titre, sous, bouton, suite, rate) {
+  const it = pick(runPool('tout'));
+  ov(
+    `<div class="rn-card et-q"><h3>${titre}</h3><p>${sous}</p><div id="etx"></div><div id="etf"></div></div>`
+  );
+  const E = i => document.getElementById(i);
+  R[it.k](it, E('etx'), ok => {
+    rec(it, ok);
+    jxFx(ok ? 'juste' : 'faux');
+    E('etf').innerHTML =
+      `<div class="fb ${ok ? 'ok' : 'ko'}">${explainHTML(it, ok, '')}</div>${ok ? `<button class="btn y" id="etn">${bouton}</button>` : ''}`;
+    if (ok) {
+      E('etn').onclick = () => suite(true);
+      E('etn').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } else {
+      const c = el.querySelector('.et-q');
+      c.querySelector('h3').remove();
+      c.querySelector('p').outerHTML = rate;
+      suite(false);
+      el.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+/** n : numéro du niveau, ou 0 pour le mode zen. */
+function etGame(n, back) {
+  const sv = etS(),
+    zen = !n,
+    niv = zen ? { n: 0, plan: ET_FO.carre, nc: 5, d: 'f', but: {}, coups: Infinity, lieu: 0 } : etNiveau(n),
+    pal = zen ? [0, 1, 2, 3, 4, 5] : etPalette(n),
+    calme = matchMedia('(prefers-reduced-motion: reduce)').matches,
+    bonus = zen ? [] : ['h', 'b', 'f'].slice(0, Math.min(3, sv.ser || 0));
+  app.innerHTML = `<div class="cj-g et" id="eg"><div class="et-fd" id="efd"></div><canvas id="ec"></canvas>
+ <div class="et-top"><button class="cj-ib" id="ep" aria-label="Pause">${ic('pause2')}</button><div class="et-but" id="eb"></div><div class="et-mv" id="ev"><b id="em"></b><small></small></div></div>
+ <div class="et-b" id="ez"></div>
+ <div class="et-tip" id="et" hidden></div>
+ <div class="et-k" id="ek">${
+   zen
+     ? ''
+     : Object.entries(ET_OUT)
+         .map(
+           ([k, o]) =>
+             `<button data-o="${k}" aria-label="${o[0]} : ${o[1]}">${ic('et' + k)}<b></b><small>${o[0]}</small></button>`
+         )
+         .join('')
+ }</div>
+ <div class="rn-ov" id="eo" hidden></div></div>`;
+  const E = i => document.getElementById(i),
+    root = E('eg'),
+    cv = E('ec'),
+    x = cv.getContext('2d'),
+    zone = E('ez');
+  const B = etGrille(niv, (Date.now() ^ (n * 7919)) | 0, bonus);
+  if (zen && sv.zen.g && sv.zen.g.length === B.p.length) {
+    // on retrouve la grille laissée la dernière fois
+    sv.zen.g.forEach((q, i) => (B.p[i] = { id: B.id++, k: q[0], c: q[1], g: 0 }));
+    if (!etCoups(B).length || etTrouve(B).length) etRemplir(B);
+  }
+  const G = (ET = {
+    B,
+    n,
+    t: 0,
+    st: 'debut',
+    occ: true,
+    coups: niv.coups,
+    cd: niv.coups,
+    sc: zen ? sv.zen.sc || 0 : 0,
+    vu: zen ? sv.zen.sc || 0 : 0,
+    P: new Map(),
+    j: B.j.slice(),
+    j0: B.j.slice(),
+    lit: B.j.map(() => 9),
+    fx: [],
+    parts: [],
+    pops: [],
+    vols: [],
+    file: [],
+    shake: 0,
+    flash: 0,
+    sel: -1,
+    outil: '',
+    repos: 0,
+    aide: null,
+    plus: 0,
+    vite: 1,
+    but: JSON.parse(JSON.stringify(B.but)),
+    lieu: niv.lieu
+  });
+  const { w, h } = B;
+  let cs = 40, // case, en points d'écran
+    dp = 2,
+    ox = 0,
+    oy = 0,
+    SP = null,
+    fond = null;
+  const X = i => (i % w) + 0.5,
+    Y = i => Math.floor(i / w) + 0.5;
+
+  // ============================================================ taille et décor
+  const taille = () => {
+    const r = root.getBoundingClientRect(),
+      z = zone.getBoundingClientRect();
+    dp = Math.min(2.5, devicePixelRatio || 1);
+    cv.width = Math.round(r.width * dp);
+    cv.height = Math.round(r.height * dp);
+    cs = Math.min((z.width - 14) / w, (z.height - 14) / h, 58);
+    ox = z.left - r.left + (z.width - cs * w) / 2;
+    oy = z.top - r.top + (z.height - cs * h) / 2;
+    SP = etSprites(cs * dp);
+    decor();
+  };
+  const decor = () => {
+    const L = ET_LIEUX[G.lieu % 10],
+      c = document.createElement('canvas'),
+      m = 7;
+    root.style.background = L.c[1];
+    if (E('efd').dataset.z !== String(G.lieu)) {
+      // le quartier, derrière, avec ce qu'on y a déjà rallumé
+      const z = G.lieu % 10,
+        f = zen ? 1 : Array.from({ length: 10 }, (_, k) => sv.et[z * 10 + k + 1]).filter(Boolean).length / 10;
+      E('efd').dataset.z = G.lieu;
+      E('efd').innerHTML = etScene(z, f, true);
+    }
+    c.width = Math.ceil((cs * w + 2 * m) * dp);
+    c.height = Math.ceil((cs * h + 2 * m) * dp);
+    const f = c.getContext('2d');
+    f.scale(dp, dp);
+    f.translate(m, m);
+    const D = (i, e, col) => {
+      f.fillStyle = col;
+      const a = (i % w) * cs,
+        b = Math.floor(i / w) * cs;
+      f.fillRect(a - e, b - e, cs + 2 * e, cs + 2 * e);
+    };
+    // le bord suit la forme de la grille
+    f.lineJoin = 'round';
+    for (const [e, col] of [
+      [6, '#0a1230'],
+      [4.5, '#7f93c9'],
+      [2, '#141f4a']
+    ])
+      B.v.forEach((v, i) => v || D(i, e, col));
+    B.v.forEach((v, i) => {
+      if (v) return;
+      const a = (i % w) * cs,
+        b = Math.floor(i / w) * cs;
+      f.fillStyle = ((i % w) + Math.floor(i / w)) % 2 ? '#24346f' : '#1f2d63';
+      f.beginPath();
+      f.roundRect(a + 1, b + 1, cs - 2, cs - 2, cs * 0.17);
+      f.fill();
+    });
+    fond = { c, m };
+  };
+  const pose = i => {
+    const q = B.p[i];
+    if (!q) return;
+    G.P.set(q.id, {
+      id: q.id,
+      k: q.k,
+      c: q.c,
+      g: q.g || 0,
+      pv: q.pv || 0,
+      x: X(i),
+      y: Y(i),
+      s: 1,
+      a: 1,
+      sq: 0,
+      r: 0
+    });
+  };
+  /** Remet l'image exactement sur les règles. */
+  const cale = () => {
+    const V = new Set();
+    B.p.forEach((q, i) => {
+      if (!q) return;
+      V.add(q.id);
+      const o = G.P.get(q.id);
+      if (!o || o.k !== q.k || o.c !== q.c || Math.abs(o.x - X(i)) + Math.abs(o.y - Y(i)) > 0.02) pose(i);
+      else Object.assign(o, { g: q.g || 0, pv: q.pv || 0, s: 1, a: 1, x: X(i), y: Y(i) });
+    });
+    for (const id of [...G.P.keys()]) if (!V.has(id)) G.P.delete(id);
+    G.j = B.j.slice();
+  };
+
+  // ============================================================ horloge
+  const apres = (s, f) => G.file.push({ t: G.t + s, f });
+  const attends = s => new Promise(ok => apres(s, ok));
+  const va = () => {
+    for (let k = 0; k < G.file.length; k++)
+      if (G.file[k].t <= G.t) {
+        const f = G.file.splice(k--, 1)[0].f;
+        f();
+      }
+  };
+
+  // ============================================================ tableau de bord
+  const cibles = () => {
+    const L = [];
+    if (G.but.j || B.bute.j) L.push(['j', G.but.j]);
+    if (B.bute.x) L.push(['x', G.but.x]);
+    if (B.bute.o) L.push(['o', G.but.o]);
+    if (B.bute.r) L.push(['r', G.but.r]);
+    for (const c in B.bute.c) L.push(['c' + c, G.but.c[c]]);
+    return L;
+  };
+  const vig = k => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 72;
+    const f = c.getContext('2d'),
+      S1 = etSprites(72);
+    if (k === 'j') {
+      f.fillStyle = '#050920';
+      f.beginPath();
+      f.roundRect(6, 6, 60, 60, 13);
+      f.fill();
+      f.strokeStyle = '#7f93c9';
+      f.lineWidth = 5;
+      f.stroke();
+      f.globalAlpha = 0.5;
+      f.drawImage(S1.n[0], 14, 14, 44, 44);
+    } else f.drawImage(k[0] === 'c' ? S1.n[pal[+k.slice(1)]] : k === 'x' ? S1.x[0] : S1[k], 0, 0);
+    return c;
+  };
+  const hudNeuf = () => {
+    const H = E('eb');
+    H.innerHTML = zen
+      ? `<div class="et-z"><b id="ezs">0</b><small>record <span id="ezr">${dNum(sv.zen.best)}</span></small></div>`
+      : cibles()
+          .map(([k]) => `<div class="et-g" data-g="${k}"><b></b></div>`)
+          .join('');
+    if (!zen) H.querySelectorAll('.et-g').forEach(d => d.prepend(vig(d.dataset.g)));
+    E('ev').querySelector('small').textContent = zen ? 'zen' : 'coups';
+    hud();
+  };
+  const hud = () => {
+    if (zen) {
+      E('em').textContent = '∞';
+      E('ezs').textContent = dNum(G.vu);
+      return;
+    }
+    E('em').textContent = G.coups;
+    E('ev').classList.toggle('peu', G.coups <= 5);
+    cibles().forEach(([k, v]) => {
+      const d = root.querySelector(`[data-g="${k}"]`);
+      if (!d) return;
+      d.classList.toggle('ok', !v);
+      d.querySelector('b').textContent = v || '✓';
+    });
+    root.querySelectorAll('[data-o]').forEach(b => {
+      const q = sv.out[b.dataset.o];
+      b.querySelector('b').textContent = q || '+';
+      b.classList.toggle('vide', !q);
+      b.setAttribute('aria-pressed', G.outil === b.dataset.o);
+    });
+  };
+  /** Une pièce utile s'envole vers son objectif. */
+  const vole = (k, i, spr, d = 0) => {
+    const g = root.querySelector(`[data-g="${k}"]`);
+    if (!g) return false;
+    const r = root.getBoundingClientRect(),
+      q = g.getBoundingClientRect();
+    G.vols.push({
+      t: -d,
+      d: 0.55,
+      x0: ox + X(i) * cs,
+      y0: oy + Y(i) * cs,
+      x1: q.left - r.left + 20,
+      y1: q.top - r.top + 18,
+      cx: (Math.random() - 0.5) * 130,
+      spr,
+      fin: () => {
+        if (k[0] === 'c') G.but.c[k.slice(1)] = Math.max(0, G.but.c[k.slice(1)] - 1);
+        else G.but[k] = Math.max(0, G.but[k] - 1);
+        hud();
+        g.classList.remove('tic');
+        void g.offsetWidth;
+        g.classList.add('tic');
+        jxFx('tac');
+      }
+    });
+    return true;
+  };
+
+  // ============================================================ effets
+  const eclats = (cx, cy, col, m, v = 5) => {
+    if (calme) m = Math.ceil(m / 3);
+    for (let i = 0; i < m && G.parts.length < 320; i++) {
+      const a = Math.random() * 6.283,
+        q = v * (0.3 + Math.random() * 0.8);
+      G.parts.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * q,
+        vy: Math.sin(a) * q - 1.5,
+        t: 0,
+        d: 0.35 + Math.random() * 0.4,
+        r: 0.05 + Math.random() * 0.08,
+        c: Math.random() < 0.3 ? '#fff' : col
+      });
+    }
+  };
+  const mot = (t, c = '#ffe14a', y = h / 2, g = 1.15, d = 1.05) =>
+    G.pops.push({ x: w / 2, y, t: 0, d, s: t, g, c });
+
+  // ============================================================ rejouer un coup
+  const agir = e => {
+    const px = X(e.i),
+      py = Y(e.i);
+    if (e.e === 'pop') {
+      const o = G.P.get(e.id);
+      if (!o) return;
+      o.fin = 0;
+      if (e.o >= 0) o.vers = [X(e.o), Y(e.o)];
+      if (e.k === 'n') {
+        const c = ET_PI[pal[e.c]];
+        eclats(px, py, c.c, e.o >= 0 ? 3 : 6, 4.5);
+        if (G.but.c[e.c] > 0 && vole('c' + e.c, e.i, SP.n[pal[e.c]])) o.net = true;
+      } else eclats(px, py, '#bfe6ff', 12, 7);
+    } else if (e.e === 'cree') {
+      G.P.set(e.id, {
+        id: e.id,
+        k: e.k,
+        c: -1,
+        g: 0,
+        pv: 0,
+        x: px,
+        y: py,
+        s: 0,
+        a: 1,
+        sq: 0,
+        r: 0,
+        nait: -0.1
+      });
+      G.fx.push({ k: 'rond', x: px, y: py, t: 0, d: 0.45, R: 1.1, c: '#fff' });
+      jxFx('cree');
+    } else if (e.e === 'ligne') {
+      G.fx.push({ k: 'ligne', d0: e.d, x: px, y: py, t: 0, d: 0.42 });
+      G.shake = Math.max(G.shake, 0.16);
+      jxFx('zip');
+      fxBuzz(12);
+    } else if (e.e === 'boum') {
+      G.fx.push({ k: 'boum', x: px, y: py, t: 0, d: 0.5, R: e.R + 0.7 });
+      G.shake = Math.max(G.shake, 0.2 + e.R * 0.09);
+      G.flash = Math.max(G.flash, 0.16 + e.R * 0.05);
+      eclats(px, py, '#ff9a3c', 24, 10);
+      jxFx('boum');
+      fxBuzz(25);
+    } else if (e.e === 'foudre') {
+      jxFx('survolte');
+      e.L.forEach(([i, t], q) =>
+        apres(t - e.t, () => {
+          G.fx.push({ k: 'arc', x: px, y: py, x1: X(i), y1: Y(i), t: 0, d: 0.4, g: Math.random() * 99 });
+          eclats(X(i), Y(i), '#e2b8ff', 3, 3);
+          if (q % 2 === 0) jxFx('pling', Math.min(14, q >> 1));
+          if (e.en) {
+            const o = [...G.P.values()].find(
+              z => Math.abs(z.x - X(i)) + Math.abs(z.y - Y(i)) < 0.1 && z.k === 'n'
+            );
+            if (o)
+              ((o.k = e.en === 'h' || e.en === 'v' ? (q % 2 ? 'h' : 'v') : e.en), (o.c = -1), (o.sq = 1));
+          }
+        })
+      );
+    } else if (e.e === 'tout') {
+      G.fx.push({ k: 'boum', x: px, y: py, t: 0, d: 1.1, R: 9 });
+      G.flash = 0.7;
+      G.shake = 0.8;
+      jxFx('survolte');
+      jxFx('boum');
+    } else if (e.e === 'luciole') {
+      G.fx.push({
+        k: 'luciole',
+        x: px,
+        y: py,
+        x1: X(e.vers),
+        y1: Y(e.vers),
+        t: 0,
+        d: e.d,
+        s: e.porte || '',
+        q: Math.random() < 0.5 ? -1 : 1
+      });
+      jxFx('luciole');
+    } else if (e.e === 'platre') {
+      const o = G.P.get(e.id);
+      eclats(px, py, '#efe6d6', 10, 5);
+      jxFx('casse');
+      if (!o) return;
+      o.pv = e.pv;
+      o.sq = 1;
+      if (!e.pv) {
+        o.fin = 0;
+        vole('x', e.i, SP.x[0]);
+      }
+    } else if (e.e === 'rouille') {
+      const o = G.P.get(e.id);
+      if (o) o.fin = 0;
+      eclats(px, py, '#c9652c', 12, 5);
+      vole('r', e.i, SP.r);
+      jxFx('casse');
+    } else if (e.e === 'gaine') {
+      const o = G.P.get(e.id);
+      if (o) ((o.g = e.g), (o.sq = 1));
+      eclats(px, py, '#8d9bbf', 10, 5);
+      jxFx('casse');
+    } else if (e.e === 'lumiere') {
+      G.j[e.i] = e.j;
+      G.lit[e.i] = 0;
+      if (!e.j) vole('j', e.i, SP.halo);
+      jxFx('pling', 4 + (e.i % 6));
+    }
+  };
+  const joueEclate = async P => {
+    const t0 = G.t;
+    let fin = 0.16,
+      sx = 0,
+      sy = 0,
+      m = 0;
+    for (const e of P.ev) {
+      apres(e.t, () => agir(e));
+      fin = Math.max(
+        fin,
+        e.t + (e.e === 'luciole' ? e.d : e.e === 'pop' ? 0.15 : e.e === 'cree' ? 0.22 : 0.12)
+      );
+      if (e.e === 'pop') ((sx += X(e.i)), (sy += Y(e.i)), m++);
+    }
+    jxFx('coupe', Math.min(8, P.chaine - 1));
+    fxBuzz(P.n > 6 ? 22 : 10);
+    G.sc += P.pts;
+    if (m)
+      G.pops.push({
+        x: Math.min(w - 0.8, Math.max(0.8, sx / m)),
+        y: sy / m,
+        t: 0,
+        d: 0.9,
+        s: '+' + dNum(P.pts),
+        g: Math.min(1, 0.5 + P.pts / 1500),
+        c: '#fff'
+      });
+    const k = Math.max(P.chaine >= 3 ? P.chaine - 1 : 0, P.n >= 26 ? 5 : P.n >= 17 ? 3 : 0);
+    if (k) {
+      apres(0.12, () => mot(ET_MOTS[Math.min(7, k)], '#ffe14a', h / 2, 1.05 + k * 0.06));
+      G.flash = Math.max(G.flash, 0.05 * k);
+    }
+    await attends(fin);
+    void t0;
+  };
+  const joueChute = async P => {
+    for (const m of P.ch) {
+      let o = G.P.get(m.p.id);
+      if (!o) {
+        const [, i0] = m.ch[0];
+        G.P.set(
+          m.p.id,
+          (o = {
+            id: m.p.id,
+            k: m.p.k,
+            c: m.p.c,
+            g: 0,
+            pv: 0,
+            x: ((i0 + w) % w) + 0.5,
+            y: Math.floor(i0 / w) + 0.5,
+            s: 1,
+            a: 0,
+            sq: 0,
+            r: 0
+          })
+        );
+      }
+      o.ch = m.ch;
+      o.neuf = m.neuf;
+    }
+    const t0 = G.t,
+      fin = P.n;
+    // u : le temps en cases tombées, de plus en plus vite
+    const U = t => 6 * t + 34 * t * t;
+    G.chute = () => {
+      const u = U(G.t - t0);
+      for (const m of P.ch) {
+        const o = G.P.get(m.p.id);
+        if (!o || !o.ch) continue;
+        const L = o.ch;
+        let k = 0;
+        while (k < L.length - 2 && L[k + 1][0] <= u) k++;
+        const [ta, a] = L[k],
+          [tb, b] = L[k + 1],
+          q = aClamp((u - ta) / Math.max(1e-6, tb - ta)),
+          xa = ((a + w) % w) + 0.5,
+          ya = Math.floor(a / w) + 0.5;
+        o.x = xa + (X(b) - xa) * q;
+        o.y = ya + (Y(b) - ya) * q;
+        if (o.neuf) o.a = aClamp(k ? 1 : q * 1.6);
+        if (u >= tb && k >= L.length - 2) {
+          o.x = X(b);
+          o.y = Y(b);
+          o.a = 1;
+          o.ch = null;
+          o.sq = 1;
+        }
+      }
+      return u >= fin;
+    };
+    const dur = (-6 + Math.sqrt(36 + 136 * fin)) / 68;
+    for (const s of P.sorties)
+      apres((-6 + Math.sqrt(36 + 136 * s.t)) / 68, () => {
+        const o = G.P.get(s.id);
+        if (o) o.fin = 0;
+        vole('o', s.i, SP.o);
+        eclats(X(s.i), Y(s.i), '#ffd23a', 16, 6);
+        jxFx('cadeau');
+      });
+    await attends(dur + 0.03);
+    G.chute = null;
+    for (const o of G.P.values()) o.ch = null;
+    jxFx('atter');
+    await attends(0.05);
+  };
+  const rejoue = async L => {
+    for (const P of L) {
+      if (P.t === 'eclate') await joueEclate(P);
+      else if (P.t === 'chute') await joueChute(P);
+      else if (P.t === 'rouille') {
+        const o = G.P.get(P.ote);
+        if (o) o.fin = 0;
+        G.P.set(P.id, {
+          id: P.id,
+          k: 'r',
+          c: -1,
+          g: 0,
+          pv: 1,
+          x: X(P.i),
+          y: Y(P.i),
+          s: 0,
+          a: 1,
+          sq: 0,
+          r: 0,
+          nait: 0
+        });
+        G.but.r++;
+        hud();
+        jxFx('defaut');
+        await attends(0.22);
+      } else if (P.t === 'melange') {
+        mot('On mélange', '#bfe0ff', h / 2, 1.05);
+        jxFx('glisse');
+        const D = P.L.map(([id, i, c]) => [G.P.get(id), i, c]).filter(q => q[0]);
+        D.forEach(([o]) => (o.de = [o.x, o.y]));
+        const t0 = G.t;
+        G.chute = () => {
+          const u = aClamp((G.t - t0) / 0.62);
+          for (const [o, i, c] of D) {
+            const z = u < 0.5 ? u * 2 : 2 - u * 2,
+              e = z * z * (3 - 2 * z),
+              S0 = u < 0.5 ? o.de : [X(i), Y(i)];
+            o.x = S0[0] + (w / 2 - S0[0]) * e * 0.8;
+            o.y = S0[1] + (h / 2 - S0[1]) * e * 0.8;
+            o.r = u * 6.283;
+            if (u >= 0.5) o.c = c;
+          }
+        };
+        await attends(0.66);
+        G.chute = null;
+        D.forEach(([o]) => (o.r = 0));
+      }
+      if (!root.isConnected) return;
+    }
+    await attends(0.02);
+    cale();
+  };
+
+  // ============================================================ le coup du joueur
+  const joue = async (a, b, outil = '') => {
+    if (G.occ || G.st !== 'jeu') return;
+    G.occ = true;
+    G.aide = null;
+    G.sel = -1;
+    E('et').hidden = true;
+    const A = B.p[a],
+      C = B.p[b];
+    if (a !== b) {
+      // les deux pièces se croisent
+      const oa = G.P.get(A && A.id),
+        ob = G.P.get(C && C.id);
+      if (!oa || !ob) return void (G.occ = false);
+      const ok = outil === 'g' ? etLibre(A) && etLibre(C) : etBon(B, a, b),
+        glisse = (o, i, j, d) => (o.gl = { t: 0, d, x0: X(i), y0: Y(i), x1: X(j), y1: Y(j) });
+      if (!etLibre(A) || !etLibre(C)) {
+        oa.sec = 0.3;
+        jxFx('faux');
+        await attends(0.2);
+        return void (G.occ = false);
+      }
+      jxFx('tourne');
+      glisse(oa, a, b, 0.13);
+      glisse(ob, b, a, 0.13);
+      await attends(0.14);
+      if (!ok) {
+        glisse(oa, b, a, 0.13);
+        glisse(ob, a, b, 0.13);
+        jxFx('atter');
+        await attends(0.15);
+        cale();
+        return void (G.occ = false);
+      }
+    }
+    const L = etJoue(B, a, b, outil);
+    if (!L) return void (G.occ = false);
+    if (outil) {
+      sv.out[outil]--;
+      G.outil = '';
+      save();
+      if (outil === 'm') {
+        G.fx.push({ k: 'marteau', x: X(a), y: Y(a), t: 0, d: 0.34 });
+        await attends(0.26);
+        G.shake = 0.2;
+      }
+    } else if (!zen) G.coups--;
+    hud();
+    await rejoue(L);
+    if (!root.isConnected) return;
+    suite();
+  };
+  const suite = async () => {
+    if (zen) {
+      if (G.sc > sv.zen.best) ((sv.zen.best = G.sc), (E('ezr').textContent = dNum(G.sc)));
+      sv.zen.sc = G.sc;
+      sv.zen.g = B.p.map(q => [q.k, q.c]);
+      save();
+      const l = Math.floor(G.sc / 6000) % 10;
+      if (l !== G.lieu) {
+        G.lieu = l;
+        decor();
+        tip('n0', jeuSavoir(), 6);
+      }
+      return void (G.occ = false);
+    }
+    if (!etReste(B)) return gagne();
+    if (G.coups <= 0) {
+      // on laisse les dernières pièces arriver à destination
+      G.st = 'fin';
+      await attends(0.6);
+      return plusDeCoups();
+    }
+    if (G.coups === 5) mot('Plus que 5 coups', '#ffb0a0', h / 2, 0.95);
+    G.occ = false;
+    G.repos = 0;
+  };
+
+  // ============================================================ fin de niveau
+  const ov = t => {
+    E('eo').hidden = !t;
+    E('eo').innerHTML = t || '';
+    E('eo').scrollTop = 0;
+  };
+  const gagne = async () => {
+    G.st = 'fete';
+    const reste = G.coups,
+      et = reste >= niv.coups * 0.3 ? 3 : reste >= niv.coups * 0.12 ? 2 : 1;
+    jxMus(null);
+    await attends(0.45);
+    jxFx('record');
+    mot('Lumière !', '#ffe14a', h / 2, 1.7, 1.4);
+    G.flash = 0.4;
+    await attends(1);
+    // chaque coup gardé devient une décharge ; toucher l'écran accélère
+    const L = B.p.map((q, i) => i).filter(i => B.p[i] && B.p[i].k === 'n' && !B.p[i].g);
+    const pris = [];
+    for (let k = 0; k < Math.min(12, reste) && L.length; k++) {
+      const i = L.splice(ri(0, L.length - 1), 1)[0],
+        q = B.p[i],
+        o = G.P.get(q.id);
+      q.k = k % 4 === 3 ? 'b' : k % 2 ? 'h' : 'v';
+      q.c = -1;
+      if (o) ((o.k = q.k), (o.c = -1), (o.sq = 1));
+      eclats(X(i), Y(i), '#8fe0ff', 8, 5);
+      jxFx('pling', k);
+      G.coups = Math.max(0, G.coups - 1);
+      hud();
+      pris.push(q.id);
+      await attends(0.09);
+    }
+    for (let z = 0; z < 14 && root.isConnected; z++) {
+      const i = B.p.findIndex(q => q && etSpe(q));
+      if (i < 0) break;
+      const P = [],
+        m = B.p.map((q, k) => k).filter(k => B.p[k] && pris.includes(B.p[k].id));
+      P.push(
+        etEclate(B, { coups: (m.length ? m : [i]).map((k, u) => [k, u * 0.07]), groupes: [], chaine: 1 })
+      );
+      pris.length = 0;
+      etSuite(B, P, [], 1);
+      await rejoue(P);
+    }
+    if (!root.isConnected) return;
+    // enregistrer
+    const neuf = !sv.et[n],
+      mieux = et > (sv.et[n] || 0);
+    if (mieux) sv.et[n] = et;
+    if (n >= sv.lv) sv.lv = n + 1;
+    sv.ser = Math.min(9, (sv.ser || 0) + 1);
+    let cad = '';
+    if (neuf && n % 5 === 0) {
+      cad = pick(['m', 'g', 'x']);
+      sv.out[cad]++;
+    }
+    save();
+    bump(true, 6 + et * 3);
+    jxFx('juste');
+    const zf = neuf && n % 10 === 0 && n <= 100;
+    ov(
+      `<div class="rn-card jx-end et-w"><small>Niveau ${n}</small><h3>${zf ? `${esc(ET_LIEUX[n / 10 - 1].n)} : tout est allumé !` : pick(['Bien joué !', 'La lumière est revenue !', 'Du beau travail !', 'Propre et net !'])}</h3><div class="et-et">${[1, 2, 3].map(k => `<i class="${k <= et ? 'on' : ''}" style="animation-delay:${k * 0.22}s">${ic('bolt')}</i>`).join('')}</div><p>${dNum(G.sc)} points, ${reste} coup${reste > 1 ? 's' : ''} d’avance.${et < 3 ? ` Pour trois éclairs : ${Math.ceil(niv.coups * 0.3)} coups d’avance.` : ''}</p>${cad ? `<p class="et-cad">${ic('et' + cad)} Cadeau : un outil « ${ET_OUT[cad][0]} »</p>` : ''}${sv.ser > 1 ? `<p class="et-ser">${sv.ser} victoires d’affilée : ${sv.ser >= 3 ? 'trois pièces spéciales' : 'deux pièces spéciales'} offertes au prochain niveau.</p>` : ''}${jeuSavoir()}<button class="btn y rn-go" id="eok">Niveau ${n + 1}</button><button class="btn" id="eno">La carte</button></div>`
+    );
+    fxConfetti(E('eo').querySelector('h3'), zf ? 90 : 45);
+    E('eok').onclick = () => go(() => etHome(back, n + 1));
+    E('eno').onclick = () => go(() => etHome(back));
+  };
+  const resteTxt = () => {
+    const L = cibles().filter(q => q[1]);
+    return `<div class="et-r">${L.map(([k, v]) => `<span data-v="${k}"><b>${v}</b></span>`).join('')}</div>`;
+  };
+  const resteVig = () =>
+    E('eo')
+      .querySelectorAll('[data-v]')
+      .forEach(d => d.prepend(vig(d.dataset.v)));
+  const plusDeCoups = () => {
+    G.but = JSON.parse(JSON.stringify(B.but));
+    hud();
+    jxMuffle(true);
+    if (G.plus >= 2) return perdu('Plus de coups, et les deux coups de pouce sont pris.');
+    jxFx('alerte');
+    ov(
+      `<div class="rn-card"><h3>Plus de coups</h3><p>Il te restait :</p>${resteTxt()}<p>Une bonne réponse, et tu as <b>5 coups de plus</b>. ${G.plus ? 'C’est la dernière fois pour ce niveau.' : 'Deux fois au plus par niveau.'}</p><button class="btn y rn-go" id="eok">La question</button><button class="btn" id="eno">Abandonner</button></div>`
+    );
+    resteVig();
+    E('eno').onclick = () => perdu('Tu as rendu les clés du chantier.');
+    E('eok').onclick = () => {
+      G.plus++;
+      etQuestion(
+        ov,
+        E('eo'),
+        'Pour 5 coups de plus',
+        'Prends ton temps, rien ne bouge.',
+        'Reprendre, avec 5 coups',
+        ok => {
+          if (!ok) {
+            perte();
+            E('epr').onclick = () => go(() => etHome(back, n));
+            E('epm').onclick = () => go(() => etHome(back));
+            return;
+          }
+          ov('');
+          jxMuffle(false);
+          G.coups += 5;
+          G.st = 'jeu';
+          G.occ = false;
+          G.repos = 0;
+          hud();
+          mot('+5 coups', '#8dffae', h / 2, 1.4);
+          jxFx('cadeau');
+        },
+        verdict('Mauvaise réponse : pas de coups en plus.', sv.vies - 1)
+      );
+    };
+  };
+  let compte = false;
+  const perte = () => {
+    if (compte) return;
+    compte = true;
+    etVies();
+    sv.vies = Math.max(0, sv.vies - 1);
+    if (!sv.tv) sv.tv = Date.now();
+    sv.ser = 0;
+    save();
+    jxMus(null);
+    jxFx('mort');
+  };
+  const verdict = (quoi, v) =>
+    `<div class="jx-per"><h3>C’est perdu</h3><p>${quoi}</p><div class="et-fus">${Array.from({ length: ET_VMAX }, (_, i) => `<i class="${i < v ? 'on' : i === v ? 'ko' : ''}">${ic('fusi')}</i>`).join('')}</div><p class="jx-pd">Un fusible a grillé. ${v > 0 ? `Il t’en reste ${v}.` : 'C’était le dernier, mais ça se répare.'}</p><button class="btn y" id="epr">Réessayer</button><button class="btn" id="epm">La carte</button></div>`;
+  const perdu = quoi => {
+    perte();
+    ov(
+      `<div class="rn-card">${verdict(quoi, sv.vies)}<p>Il te restait :</p>${resteTxt()}<p class="muted">Niveau ${n}, ${dNum(G.sc)} points.</p></div>`
+    );
+    resteVig();
+    E('epr').onclick = () => go(() => etHome(back, n));
+    E('epm').onclick = () => go(() => etHome(back));
+  };
+  const pause = () => {
+    if (!E('eo').hidden || G.st === 'fete' || G.st === 'fin') return;
+    G.pz = true;
+    jxMuffle(true);
+    ov(
+      `<div class="rn-card"><h3>Pause</h3><p>${zen ? 'Mode zen : ta grille t’attend, même demain.' : `Niveau ${n}. Quitter maintenant grille un fusible${G.coups === niv.coups ? ', sauf si tu n’as encore rien joué' : ''}.`}</p><button class="btn y rn-go" id="eok">Reprendre</button><div class="sv-2"><button class="btn" id="eno">Quitter</button>${jxBtn('eso')}</div><ul class="rn-help"><li><b>Glisse</b> une pièce vers sa voisine pour les échanger.</li><li><b>Touche</b> une pièce spéciale pour la déclencher.</li><li>4 en ligne : décharge. 4 en carré : luciole. L ou T : court-circuit. 5 en ligne : foudre.</li></ul></div>`
+    );
+    E('eok').onclick = () => (ov(''), (G.pz = false), jxMuffle(false));
+    E('eno').onclick = () => {
+      if (!zen && G.coups < niv.coups) perte();
+      jxMus(null);
+      go(() => etHome(back));
+    };
+    jxBtnBind(E('eso'), () => 'etincelles');
+  };
+  E('ep').onclick = pause;
+
+  // ============================================================ outils
+  root.querySelectorAll('[data-o]').forEach(b => {
+    b.onclick = () => {
+      if (G.occ || G.st !== 'jeu' || G.pz) return;
+      const k = b.dataset.o;
+      if (!sv.out[k]) {
+        G.pz = true;
+        jxMuffle(true);
+        const fin = () => (ov(''), (G.pz = false), jxMuffle(false), hud());
+        ov(
+          `<div class="rn-card"><h3>${ET_OUT[k][0]}</h3><p>Il ${ET_OUT[k][1]}. Tu n’en as plus : une bonne réponse, et je t’en donne un.</p><button class="btn y" id="eok">La question</button><button class="btn" id="eno">Plus tard</button></div>`
+        );
+        E('eno').onclick = fin;
+        E('eok').onclick = () =>
+          etQuestion(
+            ov,
+            E('eo'),
+            'Pour un outil',
+            ET_OUT[k][0] + ' : ' + ET_OUT[k][1] + '.',
+            'Je le prends',
+            ok => {
+              if (ok) {
+                sv.out[k]++;
+                save();
+                return fin();
+              }
+              E('epr').onclick = fin;
+            },
+            `<div class="jx-per"><h3>Raté</h3><p>Pas d’outil cette fois. Ta partie continue, rien n’est perdu.</p><button class="btn y" id="epr">Reprendre</button></div>`
+          );
+        return;
+      }
+      if (k === 'x') {
+        sv.out.x--;
+        save();
+        G.occ = true;
+        const P = [];
+        etMelange(B, P, true);
+        rejoue(P).then(() => ((G.occ = false), hud()));
+        return hud();
+      }
+      G.outil = G.outil === k ? '' : k;
+      G.sel = -1;
+      if (G.outil)
+        tip(
+          '',
+          G.outil === 'm' ? 'Touche la case à casser.' : 'Échange deux pièces voisines, comme tu veux.',
+          5
+        );
+      else E('et').hidden = true;
+      jxFx('tac');
+      hud();
+    };
+  });
+  /** Un conseil, avec son dessin, au-dessus des outils. */
+  let tt = 0;
+  const tip = (k, t, s = 0) => {
+    const T = E('et');
+    clearTimeout(tt);
+    T.hidden = false;
+    T.innerHTML = `<span>${t}</span>`;
+    if (k) {
+      const c = k === 'j' ? vig('j') : document.createElement('canvas');
+      if (k !== 'j') {
+        c.width = c.height = 96;
+        const S1 = etSprites(96),
+          f = c.getContext('2d');
+        f.drawImage(k[0] === 'n' ? S1.n[0] : k[0] === 'x' ? S1.x[+k[1]] : k === 'g' ? S1.n[1] : S1[k], 0, 0);
+        if (k === 'g') f.drawImage(S1.g, 0, 0);
+      }
+      T.prepend(c);
+    }
+    if (s) tt = setTimeout(() => T.isConnected && (T.hidden = true), s * 1000);
+  };
+
+  // ============================================================ le doigt
+  let D = null;
+  const caseDe = e => {
+    const r = root.getBoundingClientRect(),
+      a = Math.floor((e.clientX - r.left - ox) / cs),
+      b = Math.floor((e.clientY - r.top - oy) / cs);
+    return a >= 0 && a < w && b >= 0 && b < h && !B.v[b * w + a] ? b * w + a : -1;
+  };
+  zone.addEventListener('pointerdown', e => {
+    if (G.st === 'fete') return void (G.vite = 3.5);
+    if (G.st !== 'jeu' || G.pz) return;
+    const i = caseDe(e);
+    if (i < 0) return;
+    D = { i, x: e.clientX, y: e.clientY, id: e.pointerId, neuf: G.sel !== i };
+    G.repos = 0;
+    if (G.occ) return;
+    if (G.outil === 'm') {
+      D = null;
+      return joue(i, i, 'm');
+    }
+    // toucher la voisine de la pièce choisie : échange
+    if (G.sel >= 0 && G.sel !== i) {
+      const d = Math.abs(i - G.sel),
+        v = d === w || (d === 1 && Math.floor(i / w) === Math.floor(G.sel / w));
+      if (v) {
+        const s = G.sel;
+        D = null;
+        return joue(s, i, G.outil);
+      }
+    }
+    G.sel = etLibre(B.p[i]) ? i : -1;
+  });
+  zone.addEventListener('pointermove', e => {
+    if (!D || e.pointerId !== D.id || G.occ || G.st !== 'jeu' || G.pz) return;
+    const dx = e.clientX - D.x,
+      dy = e.clientY - D.y,
+      m = Math.max(Math.abs(dx), Math.abs(dy));
+    if (m < cs * 0.36) return;
+    const i = D.i,
+      hz = Math.abs(dx) > Math.abs(dy),
+      c = (i % w) + (hz ? Math.sign(dx) : 0),
+      r = Math.floor(i / w) + (hz ? 0 : Math.sign(dy));
+    D = null;
+    G.sel = -1;
+    if (c < 0 || c >= w || r < 0 || r >= h || B.v[r * w + c] || !B.p[r * w + c]) return;
+    joue(i, r * w + c, G.outil);
+  });
+  const leve = e => {
+    if (!D || e.pointerId !== D.id) return;
+    const q = D;
+    D = null;
+    if (G.occ || G.st !== 'jeu' || G.pz) return;
+    const p = B.p[q.i];
+    if (etSpe(p) && !G.outil) {
+      if (p.k === 'f')
+        return tip('f', 'Fais-la glisser vers une pièce : la foudre prendra toute sa couleur.', 4);
+      return joue(q.i, q.i);
+    }
+    if (!q.neuf) G.sel = -1;
+  };
+  zone.addEventListener('pointerup', leve);
+  zone.addEventListener('pointercancel', () => (D = null));
+
+  // ============================================================ une image
+  const avance = dt => {
+    G.t += dt;
+    va();
+    if (G.chute) G.chute();
+    G.flash = Math.max(0, G.flash - dt * 1.8);
+    G.shake = Math.max(0, G.shake - dt * 1.6);
+    if (G.vu !== G.sc) {
+      G.vu = Math.min(G.sc, G.vu + Math.max(1, Math.ceil((G.sc - G.vu) * Math.min(1, dt * 8))));
+      if (zen) E('ezs').textContent = dNum(G.vu);
+    }
+    for (const [id, o] of G.P) {
+      if (o.fin != null) {
+        o.fin += dt;
+        const u = o.fin / 0.17;
+        if (u >= 1 || o.net) {
+          G.P.delete(id);
+          continue;
+        }
+        if (o.vers) {
+          o.x += (o.vers[0] - o.x) * Math.min(1, dt * 16);
+          o.y += (o.vers[1] - o.y) * Math.min(1, dt * 16);
+          o.a = 1 - u * u;
+        } else o.s = u < 0.3 ? 1 + u * 0.7 : 1.21 * (1 - (u - 0.3) / 0.7);
+      }
+      if (o.nait != null) {
+        o.nait += dt;
+        const u = aClamp(o.nait / 0.24);
+        o.s = u < 0.65 ? (u / 0.65) * 1.28 : 1.28 - 0.28 * ((u - 0.65) / 0.35);
+        if (u >= 1) ((o.nait = null), (o.s = 1));
+      }
+      if (o.sq) o.sq = Math.max(0, o.sq - dt * 5);
+      if (o.sec) o.sec = Math.max(0, o.sec - dt);
+      if (o.gl) {
+        const q = o.gl;
+        q.t += dt;
+        const u = aClamp(q.t / q.d),
+          e = u * u * (3 - 2 * u);
+        o.x = q.x0 + (q.x1 - q.x0) * e;
+        o.y = q.y0 + (q.y1 - q.y0) * e;
+        if (u >= 1) o.gl = null;
+      }
+    }
+    const viv = (L, f) => {
+      for (let i = L.length - 1; i >= 0; i--) if (!f(L[i])) L.splice(i, 1);
+    };
+    viv(G.parts, q => {
+      q.t += dt;
+      q.vy += 13 * dt;
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      return q.t < q.d;
+    });
+    viv(G.fx, q => (q.t += dt) < q.d);
+    viv(G.pops, q => (q.t += dt) < q.d);
+    viv(G.vols, q => {
+      q.t += dt;
+      if (q.t < q.d) return true;
+      q.fin();
+      return false;
+    });
+    G.lit = G.lit.map(v => v + dt);
+    // un indice après un long moment sans jouer
+    if (G.st === 'jeu' && !G.occ) {
+      G.repos += dt;
+      // les compteurs du haut, une fois tout arrivé
+      if (!zen && !G.vols.length && etReste({ but: G.but }) !== etReste(B)) {
+        G.but = JSON.parse(JSON.stringify(B.but));
+        hud();
+      }
+      if (G.repos > 7 && !G.aide) {
+        const L = etCoups(B);
+        G.aide = L.length ? pick(L) : null;
+      }
+      if (G.repos < 7) G.aide = null;
+    }
+  };
+  const hasard = a => {
+    const v = Math.sin(a * 127.1) * 43758.5;
+    return v - Math.floor(v);
+  };
+  const arc = (x0, y0, x1, y1, g, l) => {
+    const dx = x1 - x0,
+      dy = y1 - y0,
+      L = Math.hypot(dx, dy) || 1,
+      m = Math.max(4, Math.round(L * 1.7));
+    x.beginPath();
+    x.moveTo(x0 * cs, y0 * cs);
+    for (let k = 1; k < m; k++) {
+      const u = k / m,
+        z = (hasard(g + k * 7.3) - 0.5) * 0.62;
+      x.lineTo((x0 + dx * u - (dy / L) * z) * cs, (y0 + dy * u + (dx / L) * z) * cs);
+    }
+    x.lineTo(x1 * cs, y1 * cs);
+    x.lineWidth = l * cs;
+    x.stroke();
+  };
+  const dessine = () => {
+    x.setTransform(dp, 0, 0, dp, 0, 0);
+    x.clearRect(0, 0, cv.width / dp, cv.height / dp);
+    const s = calme ? 0 : G.shake * 9;
+    x.translate(ox + (hasard(G.t * 61) - 0.5) * s, oy + (hasard(G.t * 47) - 0.5) * s);
+    x.drawImage(fond.c, -fond.m, -fond.m, cs * w + 2 * fond.m, cs * h + 2 * fond.m);
+    // cases éteintes et allumées
+    for (let i = 0; i < w * h; i++) {
+      if (!G.j0[i]) continue;
+      const a = (i % w) * cs,
+        b = Math.floor(i / w) * cs;
+      x.beginPath();
+      x.roundRect(a + 1, b + 1, cs - 2, cs - 2, cs * 0.17);
+      if (G.j[i]) {
+        x.fillStyle = G.j[i] > 1 ? '#02040f' : '#070c22';
+        x.fill();
+        x.strokeStyle = G.j[i] > 1 ? '#5a6694' : '#3a4678';
+        x.lineWidth = 2;
+        x.setLineDash(G.j[i] > 1 ? [] : [4, 4]);
+        x.stroke();
+        x.setLineDash([]);
+        if (G.j[i] > 1) {
+          x.beginPath();
+          x.roundRect(a + 5, b + 5, cs - 10, cs - 10, cs * 0.12);
+          x.stroke();
+        }
+      } else {
+        const g = x.createRadialGradient(a + cs / 2, b + cs / 2, 2, a + cs / 2, b + cs / 2, cs * 0.72);
+        g.addColorStop(0, '#f0bf4c');
+        g.addColorStop(1, '#8a6420');
+        x.fillStyle = g;
+        x.fill();
+      }
+      if (G.lit[i] < 0.5) {
+        x.globalAlpha = 1 - G.lit[i] / 0.5;
+        x.fillStyle = '#ffe9a0';
+        x.fill();
+        x.globalAlpha = 1;
+      }
+    }
+    // pièce choisie
+    if (G.sel >= 0 && B.p[G.sel]) {
+      x.strokeStyle = '#ffe14a';
+      x.lineWidth = 3;
+      x.beginPath();
+      x.roundRect((G.sel % w) * cs + 1.5, Math.floor(G.sel / w) * cs + 1.5, cs - 3, cs - 3, cs * 0.2);
+      x.stroke();
+    }
+    // les pièces, sans déborder au-dessus de la grille
+    x.save();
+    x.beginPath();
+    x.rect(-20, -3, cs * w + 40, cs * h + cs);
+    x.clip();
+    const hint = G.aide && G.repos > 7 ? G.aide.map(i => B.p[i] && B.p[i].id) : null;
+    for (const o of G.P.values()) {
+      const im =
+        o.k === 'n' ? SP.n[pal[o.c]] : o.k === 'x' ? SP.x[Math.max(0, Math.min(2, o.pv - 1))] : SP[o.k];
+      if (!im) continue;
+      let sx = o.s,
+        sy = o.s,
+        dx = 0,
+        r = o.r || 0;
+      if (o.sq) {
+        const q = Math.sin(o.sq * Math.PI) * 0.13;
+        sx *= 1 + q;
+        sy *= 1 - q;
+      }
+      if (o.sec) dx = Math.sin(o.sec * 60) * 0.07;
+      if (hint && hint.includes(o.id)) {
+        const q = Math.sin(G.t * 9) * 0.07;
+        sx *= 1 + q;
+        sy *= 1 + q;
+      }
+      if (ET_SPE.includes(o.k) && !o.ch && o.fin == null) {
+        const q = 1 + Math.sin(G.t * 4 + o.id) * 0.035;
+        sx *= q;
+        sy *= q;
+        if (o.k === 'f') r += G.t * 0.7;
+      }
+      x.globalAlpha = o.a;
+      x.save();
+      x.translate((o.x + dx) * cs, o.y * cs + (sy < sx ? (cs * (sx - sy)) / 4 : 0));
+      if (r) x.rotate(r);
+      x.scale(sx, sy);
+      const c = o.k === 'x' || o.k === 'r' ? cs : cs * 0.96;
+      x.drawImage(im, -c / 2, -c / 2, c, c);
+      if (o.g) x.drawImage(SP.g, -cs / 2, -cs / 2, cs, cs);
+      x.restore();
+    }
+    x.globalAlpha = 1;
+    x.restore();
+    // effets
+    for (const q of G.fx) {
+      const u = q.t / q.d;
+      if (q.k === 'rond' || q.k === 'boum') {
+        x.globalAlpha = 1 - u;
+        const R0 = q.R * (0.25 + 0.75 * (1 - (1 - u) ** 3)) * cs;
+        if (q.k === 'boum') {
+          const g = x.createRadialGradient(q.x * cs, q.y * cs, 0, q.x * cs, q.y * cs, R0);
+          g.addColorStop(0, '#fff8d0');
+          g.addColorStop(0.5, '#ffb03c');
+          g.addColorStop(1, '#ff5a1f00');
+          x.fillStyle = g;
+          x.beginPath();
+          x.arc(q.x * cs, q.y * cs, R0, 0, 6.283);
+          x.fill();
+        }
+        x.strokeStyle = q.k === 'boum' ? '#fff' : q.c;
+        x.lineWidth = (1 - u) * cs * 0.16;
+        x.beginPath();
+        x.arc(q.x * cs, q.y * cs, R0, 0, 6.283);
+        x.stroke();
+      } else if (q.k === 'ligne') {
+        const H = q.d0 === 'h',
+          L = H ? w : h,
+          p0 = H ? q.x : q.y,
+          e = Math.min(1, u * 2.3),
+          a = p0 - (p0 + 0.3) * e,
+          b = p0 + (L - p0 + 0.3) * e,
+          ep = 0.62 * (1 - u) * cs,
+          ax = H ? a * cs : q.x * cs - ep / 2,
+          ay = H ? q.y * cs - ep / 2 : a * cs,
+          lw = H ? (b - a) * cs : ep,
+          lh = H ? ep : (b - a) * cs;
+        x.globalAlpha = 0.85 * (1 - u);
+        x.fillStyle = '#49c8ff';
+        x.fillRect(ax, ay, lw, lh);
+        x.fillStyle = '#fff';
+        x.fillRect(H ? ax : ax + ep * 0.3, H ? ay + ep * 0.3 : ay, H ? lw : ep * 0.4, H ? ep * 0.4 : lh);
+        x.globalAlpha = 1 - u;
+        x.strokeStyle = '#e6fbff';
+        const g = Math.floor(G.t * 24);
+        H ? arc(a, q.y, b, q.y, g, 0.06) : arc(q.x, a, q.x, b, g, 0.06);
+      } else if (q.k === 'arc') {
+        x.globalAlpha = 1 - u;
+        const g = q.g + Math.floor(G.t * 26);
+        x.strokeStyle = '#b06bff';
+        arc(q.x, q.y, q.x1, q.y1, g, 0.17);
+        x.strokeStyle = '#fff';
+        arc(q.x, q.y, q.x1, q.y1, g, 0.06);
+        x.drawImage(SP.halo, (q.x1 - 0.8) * cs, (q.y1 - 0.8) * cs, 1.6 * cs, 1.6 * cs);
+      } else if (q.k === 'luciole') {
+        const e = u * u * (3 - 2 * u),
+          dx = q.x1 - q.x,
+          dy = q.y1 - q.y,
+          L = Math.hypot(dx, dy) || 1,
+          z = Math.sin(u * Math.PI) * (0.9 + L * 0.18) * q.q,
+          a = q.x + dx * e - (dy / L) * z,
+          b = q.y + dy * e + (dx / L) * z,
+          k = 1 + Math.sin(u * Math.PI) * 0.5;
+        if (Math.random() < 0.6 && G.parts.length < 300)
+          G.parts.push({ x: a, y: b, vx: 0, vy: -0.6, t: 0, d: 0.4, r: 0.07, c: '#dcff6a' });
+        if (q.s) x.drawImage(SP[q.s], (a - 0.3) * cs, (b + 0.1) * cs, 0.7 * cs, 0.7 * cs);
+        x.save();
+        x.translate(a * cs, b * cs);
+        x.scale(k * (1 + Math.sin(G.t * 50) * 0.06), k);
+        x.drawImage(SP.l, -cs / 2, -cs / 2, cs, cs);
+        x.restore();
+      } else if (q.k === 'marteau') {
+        x.save();
+        x.translate((q.x + 0.55) * cs, (q.y + 0.35) * cs);
+        x.rotate(u < 0.55 ? 0.9 * (u / 0.55) : 0.9 - 1.7 * ((u - 0.55) / 0.45));
+        x.fillStyle = '#b06a32';
+        x.fillRect(-cs * 0.06, -cs * 0.1, cs * 0.13, cs * 0.85);
+        x.fillStyle = '#e3e9f6';
+        x.fillRect(-cs * 0.42, -cs * 0.3, cs * 0.62, cs * 0.28);
+        x.fillStyle = '#7d8bb0';
+        x.fillRect(-cs * 0.42, -cs * 0.1, cs * 0.62, cs * 0.08);
+        x.restore();
+      }
+      x.globalAlpha = 1;
+    }
+    for (const q of G.parts) {
+      x.globalAlpha = 1 - (q.t / q.d) ** 2;
+      x.fillStyle = q.c;
+      x.beginPath();
+      x.arc(q.x * cs, q.y * cs, q.r * cs * (1 - (q.t / q.d) * 0.5), 0, 6.283);
+      x.fill();
+    }
+    x.globalAlpha = 1;
+    x.textAlign = 'center';
+    x.lineJoin = 'round';
+    for (const q of G.pops) {
+      const u = q.t / q.d,
+        k = u < 0.18 ? 0.5 + (u / 0.18) * 0.62 : u < 0.3 ? 1.12 - ((u - 0.18) / 0.12) * 0.12 : 1;
+      x.globalAlpha = u > 0.72 ? (1 - u) / 0.28 : 1;
+      x.save();
+      x.translate(q.x * cs, (q.y - u * 0.7) * cs);
+      const f = Math.min(q.g * cs * 0.82, (cs * w * 1.55) / q.s.length);
+      x.scale(k, k);
+      x.font = `800 ${f}px 'Bricolage Grotesque', Nunito, sans-serif`;
+      x.lineWidth = f * 0.2;
+      x.strokeStyle = '#0a1230';
+      x.strokeText(q.s, 0, f * 0.34);
+      x.fillStyle = q.c;
+      x.fillText(q.s, 0, f * 0.34);
+      x.restore();
+    }
+    x.globalAlpha = 1;
+    if (G.flash > 0.01) {
+      x.globalAlpha = Math.min(0.6, G.flash);
+      x.fillStyle = '#fff';
+      B.v.forEach((v, i) => v || x.fillRect((i % w) * cs, Math.floor(i / w) * cs, cs + 0.5, cs + 0.5));
+      x.globalAlpha = 1;
+    }
+    // vers les objectifs, au-dessus de tout
+    x.setTransform(dp, 0, 0, dp, 0, 0);
+    for (const q of G.vols) {
+      if (q.t < 0) continue;
+      const u = q.t / q.d,
+        e = u * u,
+        a = q.x0 + (q.x1 - q.x0) * e + Math.sin(u * Math.PI) * q.cx,
+        b = q.y0 + (q.y1 - q.y0) * e,
+        z = cs * (1 + Math.sin(u * Math.PI) * 0.35) * (1 - u * 0.35);
+      x.drawImage(q.spr, a - z / 2, b - z / 2, z, z);
+    }
+  };
+  let last = 0;
+  const boucle = now => {
+    if (!cv.isConnected) {
+      ro.disconnect();
+      if (ET === G) ET = null;
+      return;
+    }
+    requestAnimationFrame(boucle);
+    const dt = Math.min(0.04, (now - (last || now)) / 1000);
+    last = now;
+    if (document.hidden) return;
+    if (!G.pz) avance(dt * G.vite);
+    dessine();
+  };
+  const ro = new ResizeObserver(() => (taille(), dessine()));
+  B.p.forEach((_, i) => pose(i));
+  hudNeuf();
+  taille();
+  ro.observe(zone);
+  jxMus('etincelles');
+  // entrée : la grille tombe en place, colonne après colonne
+  for (const o of G.P.values()) {
+    o.s = 0;
+    o.nait = -0.12 - ((o.x + (h - o.y)) / (w + h)) * 0.45;
+  }
+  requestAnimationFrame(boucle);
+  apres(0.75, () => {
+    G.st = 'jeu';
+    G.occ = false;
+    cale();
+    const T = !zen && ET_TIPS[n];
+    if (T) tip(T[0], T[1]);
+    else if (bonus.length) mot(bonus.length > 1 ? 'Série : cadeaux !' : 'Cadeau !', '#8dffae', h / 2, 1);
+  });
+}
+
+// ─── src/50-modes/48g_etincelles_carte.js ───
+/**
+ * Étincelles : la carte. Une guirlande qui traverse dix quartiers éteints ; chaque niveau réussi rallume une ampoule et des fenêtres.
+ */
+const ET_CH = 640, // hauteur d'un quartier
+  etPx = n => 195 + 112 * Math.sin(n * 0.86 + 0.4),
+  etPy = k => ET_CH - 100 - k * 56.5; // k : 0 à 9 dans le quartier, de bas en haut
+
+/** Décor d'un quartier. f : part allumée, de 0 à 1 ; nu : sans la guirlande (derrière la grille de jeu). */
+function etScene(z, f, nu) {
+  const L = ET_LIEUX[z],
+    r = etHasard(z * 991 + 7),
+    S0 = ET_CH - 96, // ligne du sol
+    j = L.h,
+    o = '#0a102a',
+    R = (x, y, w, h, c, q = 0, e = '') =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}" ${e}/>`,
+    C = (x, y, q, c, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`,
+    P = (d, c, e = '') => `<path d="${d}" fill="${c}" ${e}/>`,
+    T = (d, c, w, e = '') =>
+      `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+  // une fenêtre s'allume quand assez de niveaux sont gagnés
+  const F = (x, y, w, h) => {
+    const on = r() < f;
+    return R(x, y, w, h, on ? j : '#1a2450', 2, on ? 'opacity=".95"' : '');
+  };
+  const bat = (x, w, h, c, toit = 0) => {
+    let s = toit ? P(`M${x - 6} ${S0 - h}L${x + w / 2} ${S0 - h - toit}L${x + w + 6} ${S0 - h}z`, o) : '';
+    s += R(x, S0 - h, w, h, c);
+    const m = Math.max(1, Math.floor((w - 8) / 19));
+    for (let y = S0 - h + 12; y < S0 - 24; y += 25)
+      for (let i = 0; i < m; i++) s += F(x + (w - m * 19) / 2 + i * 19 + 4, y, 11, 14);
+    return s;
+  };
+  const lamp = (x, h = 92) =>
+    `${f >= 0.5 ? P(`M${x} ${S0 - h}l-34 ${h}h68z`, j, 'opacity=".13"') : ''}${R(x - 2, S0 - h, 4, h, '#2b3768')}${C(x, S0 - h, 7, f >= 0.5 ? j : '#33407a')}`;
+  const arbre = (x, h, c) =>
+    `${R(x - 3, S0 - h * 0.4, 6, h * 0.4, '#241c33')}${C(x, S0 - h * 0.66, h * 0.32, c)}`;
+  const etoiles = Array.from({ length: 34 }, () =>
+    C(
+      Math.round(r() * 390),
+      Math.round(r() * (ET_CH - 190)),
+      (0.7 + r() * 1.3).toFixed(1),
+      '#fff',
+      `opacity="${(0.15 + r() * 0.45).toFixed(2)}"`
+    )
+  ).join('');
+  let d = '';
+  if (z === 0)
+    d = `${bat(0, 78, 190, '#141d48', 46)}${bat(84, 62, 150, '#1b2658', 34)}${bat(236, 70, 170, '#182251', 40)}${bat(312, 82, 214, '#121a42', 50)}${lamp(168)}${lamp(222)}${P(`M340 ${S0 - 264}q4 -12 12 -4l8 -7l1 10q5 8 -2 14h-17z`, '#05081a')}`;
+  else if (z === 1)
+    d = `${bat(0, 390, 96, '#2a1238')}${[14, 110, 206, 302].map((x, i) => `${R(x, S0 - 58, 4, 58, '#160820')}${R(x + 70, S0 - 58, 4, 58, '#160820')}${R(x + 2, S0 - 26, 70, 26, '#3b1a4a')}${Array.from({ length: 6 }, (_, k) => P(`M${x - 3 + k * 13.4} ${S0 - 62}h13.4v14a6.7 7 0 0 1 -13.4 0z`, k % 2 ? '#f5e9ee' : ['#d8456b', '#e8883a', '#4a9be0', '#5bb36a'][i])).join('')}${[0, 1, 2, 3].map(k => C(x + 14 + k * 15, S0 - 30, 6, ['#ff9d3c', '#e0503c', '#8ec24a', '#f2c94a'][(k + i) % 4])).join('')}`).join('')}${T(`M0 ${S0 - 120}Q98 ${S0 - 82} 195 ${S0 - 120}T390 ${S0 - 120}`, '#160820', 2)}${Array.from({ length: 11 }, (_, k) => C(18 + k * 35, S0 - 116 + Math.abs(Math.sin((k * 35 + 18) / 62)) * 17, 5, k / 11 < f ? ['#ffd23a', '#ff8fb0', '#8fe0ff'][k % 3] : '#3b2450')).join('')}`;
+  else if (z === 2)
+    d = `${arbre(24, 150, '#0d3a36')}${arbre(74, 110, '#12494a')}${arbre(350, 164, '#0b3331')}${arbre(304, 104, '#114543')}${P(`M130 ${S0 - 74}L195 ${S0 - 122}L260 ${S0 - 74}z`, '#0a2a30')}${[140, 168, 218, 246].map(x => R(x, S0 - 74, 5, 62, '#1c5a58')).join('')}${R(130, S0 - 14, 130, 14, '#1c5a58', 3)}${f >= 0.4 ? P(`M146 ${S0 - 74}h98v60h-98z`, j, 'opacity=".22"') : ''}${P(`M0 ${S0 + 26}Q120 ${S0 + 6} 260 ${S0 + 26}T390 ${S0 + 22}V${ET_CH}H0z`, '#0a3a4a', 'opacity=".8"')}${Array.from({ length: 16 }, () => C(Math.round(r() * 390), Math.round(S0 - 20 - r() * 260), 2.6, r() < f ? '#d8ff7a' : '#2a5a4a')).join('')}`;
+  else if (z === 3)
+    d = `${P(`M318 ${S0 - 196}h34l8 196h-50z`, '#e8edf8')}${[0, 1, 2].map(k => P(`M${316 - k * 2} ${S0 - 160 + k * 58}h${39 + k * 4}l1 26h-${41 + k * 4}z`, '#d8453c')).join('')}${R(314, S0 - 226, 42, 30, '#0a1a34')}${R(320, S0 - 222, 30, 22, f >= 0.7 ? '#fff3a6' : '#24406a', 2)}${P(`M312 ${S0 - 226}l23 -18l23 18z`, '#d8453c')}${f >= 0.7 ? `${P(`M320 ${S0 - 212}L0 ${S0 - 300}V${S0 - 190}z`, '#fff3a6', 'opacity=".2"')}` : ''}${R(36, S0 - 150, 8, 150, '#d88a2c')}${R(10, S0 - 158, 116, 8, '#d88a2c')}${T(`M40 ${S0 - 190}L16 ${S0 - 154}M40 ${S0 - 190}L122 ${S0 - 154}M40 ${S0 - 190}V${S0 - 150}M112 ${S0 - 150}V${S0 - 92}`, '#d88a2c', 3)}${R(96, S0 - 92, 34, 22, '#3f8fd0', 2)}${P(`M150 ${S0 - 26}h132l-18 34h-96z`, '#7a2433')}${R(178, S0 - 56, 48, 30, '#e8edf8', 3)}${F(184, S0 - 50, 9, 9)}${F(198, S0 - 50, 9, 9)}${F(212, S0 - 50, 9, 9)}${T(`M250 ${S0 - 26}V${S0 - 84}`, '#e8edf8', 3)}${P(`M0 ${S0 + 2}q24 -9 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0V${ET_CH}H0z`, '#0b2c52')}`;
+  else if (z === 4)
+    d = `${R(40, S0 - 132, 310, 132, '#3a2218')}${P(`M28 ${S0 - 132}Q195 ${S0 - 226} 362 ${S0 - 132}z`, '#23130f')}${C(195, S0 - 158, 22, '#f5efe2')}${T(`M195 ${S0 - 158}V${S0 - 172}M195 ${S0 - 158}h10`, '#23130f', 3)}${[62, 112, 162, 212, 262, 312].map(x => P(`M${x - 12} ${S0 - 40}v-44a14 14 0 0 1 28 0v44z`, r() < f ? j : '#1a1020')).join('')}${R(0, S0 - 30, 390, 34, '#5c6a8c', 3)}${R(0, S0 - 30, 390, 7, '#d8453c')}${[20, 76, 132, 188, 244, 300, 356].map(x => F(x, S0 - 19, 26, 13)).join('')}${T(`M0 ${S0 + 14}H390M0 ${S0 + 24}H390`, '#8d9bbf', 2.5)}`;
+  else if (z === 5)
+    d = `${[30, 74].map((x, i) => `${P(`M${x} ${S0 - 230 + i * 34}h22l5 ${230 - i * 34}h-32z`, '#5b3f3c')}${R(x - 2, S0 - 214 + i * 34, 27, 10, '#d8453c')}${[0, 1, 2].map(k => C(x + 14 + k * 13, S0 - 246 + i * 34 - k * 17, 11 + k * 5, '#8d86a8', 'opacity=".3"')).join('')}`).join('')}${P(`M120 ${S0 - 90}l44 -34v34l44 -34v34l44 -34v34l44 -34v124H120z`, '#2c2444')}${[132, 164, 196, 228, 260].map(x => F(x, S0 - 66, 20, 22)).join('')}${R(312, S0 - 132, 62, 132, '#3f3560', 30)}${T(`M312 ${S0 - 96}h62M312 ${S0 - 60}h62`, '#241c3c', 4)}${T(`M296 ${S0 - 40}H312M343 ${S0 - 132}V${S0 - 160}H270V${S0 - 104}`, '#9c4a1f', 8)}`;
+  else if (z === 6)
+    d = `${P(`M20 ${S0}Q30 ${S0 - 96} 195 ${S0 - 108}Q360 ${S0 - 96} 370 ${S0}z`, '#15392a')}${P(`M44 ${S0}Q60 ${S0 - 64} 195 ${S0 - 72}Q330 ${S0 - 64} 346 ${S0}z`, '#0c2419')}${Array.from({ length: 26 }, (_, k) => C(50 + k * 11.6, S0 - 78 + Math.abs(k - 12.5) * 1.6, 3, ['#ffcf1a', '#ff8fb0', '#8fc0ff', '#fff'][k % 4], 'opacity=".55"')).join('')}${P(`M96 ${S0 + 40}L132 ${S0 - 24}H258L294 ${S0 + 40}z`, '#2f9d4f')}${T(`M195 ${S0 - 24}V${S0 + 40}M118 ${S0 + 6}H272`, '#fff', 2)}${[34, 356].map((x, i) => `${R(x - 3, S0 - 214, 6, 214, '#8d9bbf')}${R(x - 24, S0 - 240, 48, 30, '#28324f', 3)}${[0, 1, 2, 3, 4, 5].map(k => C(x - 15 + (k % 3) * 15, S0 - 232 + Math.floor(k / 3) * 14, 5, r() < f ? '#fff' : '#3d4a70')).join('')}${f >= 0.6 ? P(`M${x} ${S0 - 224}L${i ? 60 : 200} ${S0 + 30}H${i ? 200 : 330}z`, '#fff', 'opacity=".12"') : ''}`).join('')}`;
+  else if (z === 7)
+    d = `${R(30, S0 - 176, 330, 176, '#3a1020')}${P(`M18 ${S0 - 176}L195 ${S0 - 244}L372 ${S0 - 176}z`, '#250a16')}${[48, 102, 270, 324].map(x => `${R(x, S0 - 164, 18, 150, '#e6d6c4')}${R(x - 4, S0 - 170, 26, 8, '#c9b49c')}${R(x - 4, S0 - 16, 26, 8, '#c9b49c')}`).join('')}${P(`M134 ${S0 - 8}V${S0 - 150}Q195 ${S0 - 176} 256 ${S0 - 150}V${S0 - 8}z`, f >= 0.3 ? '#ffcf5c' : '#190812')}${P(`M134 ${S0 - 154}Q178 ${S0 - 140} 158 ${S0 - 74}Q150 ${S0 - 40} 134 ${S0 - 30}zM256 ${S0 - 154}Q212 ${S0 - 140} 232 ${S0 - 74}Q240 ${S0 - 40} 256 ${S0 - 30}z`, '#c22a3a')}${R(110, S0 - 200, 170, 22, '#120710', 4)}${Array.from({ length: 13 }, (_, k) => C(120 + k * 12.5, S0 - 189, 4, k / 13 < f ? '#ffe14a' : '#4a2a34')).join('')}${R(0, S0 - 8, 390, 12, '#5a2a36')}`;
+  else if (z === 8)
+    d = `${P(`M-20 ${S0}L96 ${S0 - 254}L150 ${S0 - 150}L230 ${S0 - 312}L410 ${S0}z`, '#3d567f')}${P(`M96 ${S0 - 254}l-29 64l20 -8l14 14l18 -10l-1 -16zM230 ${S0 - 312}l-40 80l24 -10l16 18l20 -16l22 8z`, '#f3f8ff')}${T(`M60 ${S0 - 60}L330 ${S0 - 226}`, '#101a34', 2.5)}${R(180, S0 - 130, 30, 24, '#d8453c', 5)}${F(185, S0 - 125, 9, 9)}${F(197, S0 - 125, 9, 9)}${[24, 268].map(x => `${R(x, S0 - 50, 88, 50, '#6b4630')}${P(`M${x - 14} ${S0 - 46}L${x + 44} ${S0 - 96}L${x + 102} ${S0 - 46}z`, '#f3f8ff')}${F(x + 12, S0 - 36, 18, 18)}${F(x + 56, S0 - 36, 18, 18)}`).join('')}${[132, 162, 236].map(x => P(`M${x} ${S0 - 74}l20 40h-10l14 34h-48l14 -34h-10z`, '#17384a')).join('')}${Array.from({ length: 22 }, () => C(Math.round(r() * 390), Math.round(r() * S0), 2.2, '#fff', 'opacity=".7"')).join('')}`;
+  else
+    d = `${P(`M0 ${S0 - 60}L70 ${S0 - 210}L70 ${S0}H0zM390 ${S0 - 60}L320 ${S0 - 210}L320 ${S0}H390z`, '#16303f')}${P(`M64 ${S0 - 178}Q195 ${S0 - 150} 326 ${S0 - 178}L306 ${S0}H84z`, '#8fa3b8')}${P(`M64 ${S0 - 178}Q195 ${S0 - 150} 326 ${S0 - 178}v14Q195 ${S0 - 134} 64 ${S0 - 164}z`, '#c9d6e4')}${[118, 176, 234].map(x => P(`M${x} ${S0 - 140}h38l-3 140h-32z`, f >= 0.3 ? '#7ae0f0' : '#5a7086', f >= 0.3 ? 'opacity=".8"' : '')).join('')}${R(100, S0 - 22, 190, 26, '#33485a', 3)}${[112, 140, 168, 196, 224, 252].map(x => F(x, S0 - 16, 18, 13)).join('')}${T(`M34 ${S0 - 214}V${S0 - 290}M14 ${S0 - 272}H54M20 ${S0 - 254}H48M34 ${S0 - 290}L18 ${S0 - 214}M34 ${S0 - 290}L50 ${S0 - 214}M354 ${S0 - 214}V${S0 - 290}M334 ${S0 - 272}H374M354 ${S0 - 290}L338 ${S0 - 214}M354 ${S0 - 290}L370 ${S0 - 214}`, '#5c7288', 3)}${T(`M54 ${S0 - 272}Q195 ${S0 - 236} 334 ${S0 - 272}`, f >= 0.9 ? '#ffe14a' : '#33485a', 2.5)}`;
+  // la guirlande
+  const pt = k => [etPx(z * 10 + k + 1), etPy(k)],
+    fil = (a, b) => {
+      let s = '';
+      for (let k = a; k <= b; k++) {
+        const [X, Y] = pt(k);
+        if (k === a) s = `M${X.toFixed(1)} ${Y}`;
+        else {
+          const [px, py] = pt(k - 1);
+          s += `Q${((px + X) / 2 + (X > px ? -16 : 16)).toFixed(1)} ${(py + Y) / 2 + 22} ${X.toFixed(1)} ${Y}`;
+        }
+      }
+      return s;
+    };
+  const fait = Math.round(f * 10);
+  return `<svg viewBox="0 0 390 ${ET_CH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="etg${z}${nu ? 'n' : ''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.c[1]}"/><stop offset=".55" stop-color="${L.c[0]}"/><stop offset="1" stop-color="${L.c[1]}"/></linearGradient></defs><rect width="390" height="${ET_CH}" fill="url(#etg${z}${nu ? 'n' : ''})"/>${etoiles}<g opacity=".92">${d}</g><rect y="${S0}" width="390" height="${ET_CH - S0}" fill="${z === 3 ? '#0b2c52' : L.c[1]}" ${z === 3 || z === 2 || z === 6 ? 'opacity="0"' : ''}/>${nu ? '' : `${T(fil(-1, 10), '#060a1e', 9, 'opacity=".55"')}${T(fil(-1, 10), '#33407a', 4.5)}${fait ? T(fil(-1, Math.min(9, fait - 1)), '#ffd23a', 4.5) : ''}`}</svg>`;
+}
+
+function etHome(back = home, but = 0) {
+  const s = etS(),
+    N = ET_NIV.length,
+    v = etVies(),
+    jour = s.cad !== today(),
+    tot = Object.values(s.et).reduce((a, b) => a + b, 0);
+  jxMus(null);
+  const zmax = 9;
+  app.innerHTML = `<div class="et-map" id="eg"><header class="et-mh"><button class="cj-ib" id="bk" aria-label="Retour">${ic('back')}</button><button class="et-vie" id="evi" aria-label="${v} fusibles sur ${ET_VMAX}">${Array.from({ length: ET_VMAX }, (_, i) => `<i class="${i < v ? 'on' : ''}">${ic('fusi')}</i>`).join('')}<small id="evt"></small></button><button class="et-zb" id="ezn">${ic('coffee')} Zen</button></header>
+ <div class="et-sc" id="esc"><div class="et-mt"><h1>Étincelles</h1><p>La ville est dans le noir. Rallume-la, un niveau à la fois.</p><p class="et-tt">${ic('bolt')} ${tot} / ${N * 3}</p></div>
+ ${Array.from({ length: zmax + 1 }, (_, i) => {
+   const z = zmax - i,
+     g = Array.from({ length: 10 }, (_, k) => z * 10 + k + 1),
+     f = g.filter(n => s.et[n]).length / 10;
+   return `<section class="et-zo" data-z="${z}">${etScene(z, f)}<div class="et-pn"><b>${ET_LIEUX[z].n}</b><span>${f === 1 ? 'Tout est allumé !' : f ? `${Math.round(f * 10)} sur 10 allumés` : ET_LIEUX[z].s}</span></div>${g
+     .map((n, k) => {
+       const e = s.et[n],
+         ouv = n <= s.lv,
+         d = ET_NIV[n - 1].slice(-1);
+       return `<button class="et-n ${e ? 'ok' : ''} ${n === s.lv ? 'ici' : ''} ${d === 'd' || d === 'x' ? 'dur' : ''}" data-n="${n}" style="left:${((etPx(n) / 390) * 100).toFixed(2)}%;top:${((etPy(k) / ET_CH) * 100).toFixed(2)}%" ${ouv ? '' : 'disabled'} aria-label="Niveau ${n}${e ? `, ${e} éclair${e > 1 ? 's' : ''}` : ouv ? '' : ', fermé'}"><b>${n}</b>${e ? `<span>${'<i></i>'.repeat(e)}</span>` : ''}</button>`;
+     })
+     .join('')}</section>`;
+ }).join('')}<div class="et-pied"></div></div>
+ <div class="et-bas">${jour ? `<button class="et-cd" id="ecd">${ic('gift')} Cadeau du jour</button>` : ''}<button class="btn y rn-go" id="ego">${ic('lire')} Niveau ${s.lv}</button></div>
+ <div class="rn-ov" id="eo" hidden></div></div>`;
+  const E = i => document.getElementById(i),
+    ov = t => {
+      E('eo').hidden = !t;
+      E('eo').innerHTML = t || '';
+      E('eo').scrollTop = 0;
+    };
+  E('bk').onclick = () => go(back);
+  // temps avant le prochain fusible
+  const tic = () => {
+    const el = E('evt');
+    if (!el) return;
+    const q = etVies();
+    root.querySelectorAll('.et-vie i').forEach((i, k) => i.classList.toggle('on', k < q));
+    el.textContent = q >= ET_VMAX ? 'plein' : etAttente();
+    setTimeout(tic, 1000);
+  };
+  const root = E('eg');
+  tic();
+  const carte = n => {
+    const niv = etNiveau(n),
+      B = etGrille(niv, n),
+      pal = etPalette(n),
+      e = s.et[n] || 0,
+      L = [];
+    if (B.but.j) L.push(['j', 'à allumer', B.but.j]);
+    if (B.but.x) L.push(['x', 'à casser', B.but.x]);
+    if (B.but.o) L.push(['o', 'à descendre', B.but.o]);
+    if (B.but.r) L.push(['r', 'à enlever', B.but.r]);
+    for (const c in B.but.c) L.push(['n' + pal[c], ET_PI[pal[c]].n, B.but.c[c]]);
+    if (!etVies()) return repare();
+    ov(
+      `<div class="rn-card et-ca"><small>${n <= N ? ET_LIEUX[niv.lieu].n : 'Nuit suivante'}${{ d: ' · niveau difficile', x: ' · niveau très difficile' }[niv.d] || ''}</small><h3>Niveau ${n}</h3><div class="et-et sm">${[1, 2, 3].map(k => `<i class="${k <= e ? 'on' : ''}">${ic('bolt')}</i>`).join('')}</div><div class="et-ob">${L.map(([k, t, q]) => `<span data-v="${k}"><b>${q}</b>${t}</span>`).join('')}</div><p>${niv.coups} coups.${s.ser ? ` Série de ${s.ser} : ${['', 'une pièce spéciale offerte', 'deux pièces spéciales offertes'][s.ser] || 'trois pièces spéciales offertes'}.` : ''}</p><button class="btn y rn-go" id="eok">${ic('lire')} Jouer</button><button class="btn" id="eno">Fermer</button></div>`
+    );
+    E('eo')
+      .querySelectorAll('[data-v]')
+      .forEach(d => {
+        const c = document.createElement('canvas'),
+          k = d.dataset.v,
+          S1 = etSprites(96),
+          f = c.getContext('2d');
+        c.width = c.height = 96;
+        if (k === 'j') {
+          f.fillStyle = '#070c22';
+          f.beginPath();
+          f.roundRect(8, 8, 80, 80, 17);
+          f.fill();
+          f.strokeStyle = '#7f93c9';
+          f.lineWidth = 6;
+          f.stroke();
+        } else f.drawImage(k[0] === 'n' ? S1.n[+k[1]] : k === 'x' ? S1.x[0] : S1[k], 0, 0);
+        d.prepend(c);
+      });
+    E('eno').onclick = () => ov('');
+    E('eok').onclick = () => {
+      jxWake();
+      go(() => etGame(n, back));
+    };
+  };
+  const repare = () => {
+    const q = etVies();
+    ov(
+      `<div class="rn-card"><h3>${q ? 'Tes fusibles' : 'Plus de fusibles'}</h3><div class="et-fus sm">${Array.from({ length: ET_VMAX }, (_, i) => `<i class="${i < q ? 'on' : 'ko'}">${ic('fusi')}</i>`).join('')}</div><p>${q >= ET_VMAX ? 'Tout est en état. Un niveau raté en grille un.' : `Une bonne réponse répare un fusible, autant de fois que tu veux. Sinon, il en revient un tout seul dans ${etAttente()}.`}</p>${q < ET_VMAX ? '<button class="btn y rn-go" id="eok">Réparer un fusible</button>' : ''}<button class="btn" id="ezz">Jouer en zen, sans fusible</button><button class="btn" id="eno">Fermer</button></div>`
+    );
+    E('eno').onclick = () => ov('');
+    E('ezz').onclick = () => (jxWake(), go(() => etGame(0, back)));
+    if (E('eok'))
+      E('eok').onclick = () =>
+        etQuestion(
+          ov,
+          E('eo'),
+          'Répare un fusible',
+          'Une seule bonne réponse suffit.',
+          'Fusible réparé',
+          ok => {
+            if (ok) {
+              s.vies = Math.min(ET_VMAX, etVies() + 1);
+              if (s.vies >= ET_VMAX) s.tv = 0;
+              save();
+              jxFx('cadeau');
+              return repare();
+            }
+            E('epr').onclick = () => E('eo').isConnected && repare();
+          },
+          `<div class="jx-per"><h3>Raté</h3><p>Le fusible n’est pas réparé. Lis la correction, et retente avec une autre question.</p><button class="btn y" id="epr">Une autre question</button></div>`
+        );
+  };
+  E('evi').onclick = repare;
+  E('ezn').onclick = () => (jxWake(), go(() => etGame(0, back)));
+  E('ego').onclick = () => carte(s.lv);
+  if (E('ecd'))
+    E('ecd').onclick = () => {
+      const k = pick(['m', 'g', 'x']);
+      s.cad = today();
+      s.out[k]++;
+      save();
+      jxFx('cadeau');
+      E('ecd').remove();
+      ov(
+        `<div class="rn-card jx-end"><h3>Un outil offert</h3><p class="et-cad">${ic('et' + k)} ${ET_OUT[k][0]} : ${ET_OUT[k][1]}.</p><p>Tu en as ${s.out[k]}. Reviens demain pour le suivant.</p><button class="btn y" id="eno">Merci</button></div>`
+      );
+      fxConfetti(E('eo').querySelector('h3'), 40);
+      E('eno').onclick = () => ov('');
+    };
+  root.querySelectorAll('[data-n]').forEach(b => (b.onclick = () => carte(+b.dataset.n)));
+  // la carte s'ouvre sur le niveau en cours
+  const n0 = Math.min(N, but || s.lv),
+    b0 = root.querySelector(`[data-n="${n0}"]`);
+  if (b0) {
+    const sc = E('esc');
+    sc.scrollTop += b0.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientHeight * 0.52;
+  }
+  if (but) carte(but);
+}
+IC.gift =
+  '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-4 0-6-1-6-2.6S8.5 2.5 12 7c3.5-4.5 6-4 6-2.6S16 7 12 7z"/>';
 
 // ─── src/50-modes/49_grosse_section.js ───
 /**

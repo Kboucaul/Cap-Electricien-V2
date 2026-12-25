@@ -600,7 +600,64 @@ def vol():
     finir('vol', mix, 1.25)
 
 
+# ================================================================ ÉTINCELLES : salon de nuit, ré majeur, tout en douceur
+def etincelles():
+    M = Morceau(88, 32, swing=0.16, graine=21)
+    D, Bm, Gm7, A, Em, Fm, Bb = (['F#3', 'A3', 'C#4', 'E4'], 'D2'), (['A3', 'B3', 'D4', 'F#4'], 'B1'), (['F#3', 'B3', 'D4', 'A4'], 'G1'), (['G3', 'B3', 'C#4', 'E4'], 'A1'), (['G3', 'B3', 'D4', 'F#4'], 'E2'), (['A3', 'C#4', 'E4', 'G#4'], 'F#1'), (['A3', 'Bb3', 'D4', 'F4'], 'Bb1')
+    P, Q, R_ = [D, Bm, Gm7, A], [Gm7, Fm, Em, A], [Bm, Gm7, D, A]
+    G = P * 2 + Q + [Bm, Gm7, Em, A] + R_ * 2 + Q + [Gm7, Bb, D, A]
+    plein = lambda b: 8 <= b < 16 or b >= 24
+    for b, (ch, ba) in enumerate(G):
+        r, c = nt(ba), [nt(n) for n in ch]
+        for s, d, v in ((0, 5, 74), (6, 3, 56), (10, 5, 64)):
+            M.note('epi', b, s, d, c, v, 0.008)
+        for i, s in enumerate((2, 4, 7, 9, 12, 14)):
+            M.note('gui', b, s, 2.4, c[(i * 2 + b) % 4] + 12, 58 if i % 2 else 72, 0.008)
+        for s, d, o, v in ((0, 5, 0, 92), (6, 2, 7, 66), (8, 4, 0, 80), (14, 1.6, 12, 60)):
+            M.note('bas', b, s, d, r + 12 + o, v, 0.006)
+        M.note('pad', b, 0, 15.8, [x + 12 for x in c[1:]], 58 if plein(b) else 40)
+        # étincelles : boîte à musique, au hasard du temps
+        if b % 2:
+            for s in (10, 11, 13, 15):
+                M.note('bmu', b, s, 3, c[int(M.rnd.integers(0, 4))] + 36 - (12 if s == 10 else 0), 44 if s % 2 else 58, 0.01)
+    T = [
+        [(2, 2, 'F#5'), (4, 3, 'A5'), (8, 2, 'E5'), (10, 5, 'F#5')], [(2, 2, 'D5'), (4, 3, 'F#5'), (8, 6, 'B4')],
+        [(2, 2, 'D5'), (4, 2, 'F#5'), (6, 4, 'A5'), (11, 4, 'B5')], [(0, 8, 'E5'), (12, 2, 'C#5'), (14, 2, 'E5')],
+        [(2, 2, 'F#5'), (4, 3, 'A5'), (8, 2, 'C#6'), (10, 5, 'B5')], [(0, 3, 'A5'), (4, 2, 'F#5'), (6, 7, 'D5')],
+        [(2, 2, 'E5'), (4, 2, 'F#5'), (6, 4, 'B5'), (11, 4, 'A5')], [(0, 10, 'E5')],
+    ]
+    U = [
+        [(0, 6, 'B5'), (6, 2, 'A5'), (8, 7, 'F#5')], [(0, 6, 'C#6'), (6, 2, 'B5'), (8, 7, 'A5')], [(0, 4, 'G5'), (4, 4, 'F#5'), (8, 4, 'E5'), (12, 4, 'D5')], [(0, 6, 'E5'), (8, 3, 'A5'), (11, 5, 'C#6')],
+        [(0, 6, 'D6'), (6, 2, 'C#6'), (8, 7, 'B5')], [(0, 6, 'A5'), (6, 2, 'F#5'), (8, 7, 'D5')], [(0, 4, 'G5'), (4, 4, 'B5'), (8, 8, 'F#5')], [(0, 10, 'E5')],
+    ]
+    for i in range(8):
+        M.ligne('vib', i, T[i], 82, 0, 0.012)
+        M.ligne('vib', 8 + i, U[i], 86, 0, 0.012)
+        M.ligne('flu', 8 + i, U[i], 60, 0, 0.012)
+        M.ligne('gui2', 16 + i, T[i], 84, -12, 0.012)
+        M.ligne('vib', 24 + i, U[i], 88, 0, 0.012)
+        M.ligne('bmu', 24 + i, U[i], 56, 12, 0.012)
+    K, C_ = [], []
+    for b in range(32):
+        K += [(M.t(b, s), v) for s, v in ((0, 0.9), (7, 0.45), (10, 0.7))]
+        C_ += [(M.t(b, s), 0.55) for s in (4, 12)]
+        for s in range(0, 16, 2 if not plein(b) else 1):
+            M.note('kit', b, s, 0.5, 42, 50 if s % 4 == 2 else 30, 0.006)
+        if plein(b):
+            for s in (3, 6, 11, 14):
+                M.note('kit', b, s, 0.6, 70, 40, 0.006)
+    M.kicks = K
+    g = pompe(M, 0.28, 0.26)
+    vib, epi, gui, bmu, flu = M.sf('vib', 11) * 1.7, pan(M.sf('epi', 4), -0.25) * 0.72, pan(M.sf('gui', 24), 0.4) * 0.62, pan(M.sf('bmu', 10), -0.45) * 0.62, pan(M.sf('flu', 73), 0.2) * 0.34
+    gui2, pad = M.sf('gui2', 26) * 1.05, M.synth('pad', supersaw(0.012, 1700, a=0.2, d=1.5, s=0.85, r=0.3, sub=0)) * 0.12
+    cl = M.pose(C_, snare(0.1, 170)) * 0.42
+    mix = (epi + gui + pad) * g + vib + bmu + flu + gui2 + M.sf('bas', 32) * 0.95
+    mix += reverb(vib * 0.5 + bmu * 0.9 + flu * 0.8 + epi * 0.25 + gui * 0.2 + gui2 * 0.4 + pad * 0.5 + cl * 0.35, 2.4, 5600) * 0.8 + echo(bmu * 0.7 + vib * 0.22, 3 * M.pas * 2) * 0.55
+    mix += M.pose(K, kick(48, 105, 0.16, 0.12)) * 0.6 + cl + M.sf('kit', 0, True) * 0.55
+    finir('etincelles', mix, 1.15)
+
+
 if __name__ == '__main__':
-    T = {'survolte': survolte, 'boss': boss, 'cables': cables, 'vol': vol}
+    T = {'survolte': survolte, 'boss': boss, 'cables': cables, 'vol': vol, 'etincelles': etincelles}
     for k in sys.argv[1:] or T:
         T[k]()
