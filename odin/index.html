@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entraîneur Odin</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0d3d42">
+<meta name="claude:search" content="Jeu de cartes jouable en français pour apprendre Odin, le jeu de défausse viking, contre des adversaires simulés. Trois niveaux, de 2 à 6 joueurs, avec un coach qui conseille et note chaque coup ou un mode sans aide avec bilan de fin de manche. Un onglet analyse une vraie main saisie à la main, un autre résume règles et stratégie. Décor de fjord, cartes colorées, aide de jeu, simulateur, tutoriel.">
+<link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--deep:#0d3d42;--sea:#17585c;--snow:#f7f4ec;--ink:#10292c;--red:#f0492e;--mist:#cfe3df;--c0:#d5342b;--c1:#f4bd22;--c2:#2f9b55;--c3:#2a74d1;--c4:#ea78ad;--c5:#3a3d49}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--snow);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Germania One",Figtree,sans-serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--mist);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}button.go{background:var(--red);color:#fff;font-weight:800}button.go:not(:disabled){box-shadow:0 3px 0 #a82a15}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:860px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-block:10px 8px}
+.top h1{font-size:27px;flex:1}.top .new{font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#082c30;border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{background:none;color:var(--mist);padding:6px 4px;font-size:15px}.tabs button[aria-selected=true]{background:var(--snow);color:var(--ink)}
+.card{position:relative;display:grid;place-items:center;align-content:center;gap:1px;padding:0;border-radius:8px;background:var(--k);color:#fff;border:2px solid #fff;min-height:0;box-shadow:0 2px 5px #0006;font:400 34px/1 "Germania One",Figtree,sans-serif}
+.card svg{width:46%;max-width:24px;display:block}.card.k1,.card.k4{color:#1d1606}
+</style>
+<header class="wrap"><div class="top"><h1>Entraîneur Odin</h1><button class="new" id="new">Réglages</button><p class="mode" id="modeline"></p></div>
+<div class="tabs" role="tablist"><button id="t-jeu" role="tab" aria-selected="true">Jouer</button><button id="t-main" role="tab" aria-selected="false">Ma main</button><button id="t-regles" role="tab" aria-selected="false">Astuces</button></div></header>
+
+<style>
+#jeu{display:flex;flex-direction:column}
+.scene{position:relative;background:linear-gradient(#f6b99a,#f9ddc0 56%,#2c7f83 56.2%,#17585c);overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.foes{position:relative;display:flex;justify-content:center;gap:4px;padding-top:8px}
+.foe{flex:1 1 0;max-width:150px;text-align:center;color:var(--ink);font-size:13px;line-height:1.25}
+.foe .av{width:52px;height:52px;margin:auto;display:block}.foe b{display:block;font-size:14px}
+.foe .tag{display:inline-block;background:var(--snow);border-radius:9px;padding:3px 7px;margin-top:-6px;position:relative;border:2px solid transparent}
+.foe.on .tag{border-color:var(--red)}.foe .low{color:#b8240e;font-weight:800}
+.foe .say{min-height:33px;margin-top:2px;color:var(--ink);font-weight:600;padding-inline:2px}
+.mid{position:relative;text-align:center;padding:6px 0 10px;min-height:116px}
+.mid .lab{font-weight:600;font-size:15px;min-height:23px}
+.row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.mid .card{width:54px;height:76px}.mid .empty{width:54px;height:76px;border:2px dashed #ffffff90;border-radius:8px}
+.mid .card.take{animation:p 1s infinite alternate;border-color:var(--red);border-width:4px;cursor:pointer}@keyframes p{to{transform:translateY(-6px)}}
+.coach{background:var(--snow);color:var(--ink);padding-block:10px 18px;flex:1}
+.coach h2{font-size:20px;margin-bottom:4px}.coach p+p,.coach .opt{margin-top:6px}
+.verd{border-bottom:2px solid #10292c22;padding-bottom:10px;margin-bottom:10px}.verd b{font-size:17px}
+.v0{color:#1b7a3d}.v1{color:#1b7a3d}.v2{color:#9a5b00}.v3{color:#c22d14}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:3px 10px;align-items:center;font-size:15px}
+.opt i{grid-column:1/-1;height:7px;border-radius:4px;background:#10292c1c;overflow:hidden}.opt i::before{content:"";display:block;height:100%;width:var(--w);background:var(--sea)}.opt.best i::before{background:var(--red)}
+.opt.best{font-weight:800}.opt span:nth-child(2){text-align:right}.fine{font-size:13px;opacity:.75}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dock{position:sticky;bottom:0;background:var(--deep);padding-block:9px 12px;box-shadow:0 -4px 14px #0005;z-index:3}
+.dock .inf{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.dock .inf button{background:none;color:var(--mist);text-decoration:underline;padding:4px;font-size:14px}
+.hand{display:flex;justify-content:center;gap:3px;padding-top:11px;min-height:79px}
+.hand .card{flex:1 1 0;max-width:62px;height:68px;transition:transform .12s}.hand .card.gap{margin-left:8px}
+.hand .card[aria-pressed=true]{transform:translateY(-11px);outline:3px solid var(--red);outline-offset:0}
+.dock .btns{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:8px}.dock .go:last-child{grid-column:2/4}.dock .btns button{padding-inline:12px}
+.over{background:var(--snow);color:var(--ink);padding-block:18px 28px}.over h2{font-size:32px;margin-bottom:6px}
+.res{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid #10292c22}
+.res .card{width:25px;height:34px;font-size:19px;border-width:1px;border-radius:4px}.res .card svg{display:none}.res .row{justify-content:flex-start;gap:3px}.res b:last-child{font:400 25px/1 "Germania One",sans-serif}
+</style>
+<main id="jeu"><section class="scene"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="610" cy="92" r="34" fill="#fff3d6"/><path d="M0 156V96l70-52 60 48 78-78 92 88 60-38 90 92z" fill="#c98f8c"/><path d="M208 14l34 33-20 8-14-10-18 12-14-11z" fill="#fff6ea"/><path d="M420 156l100-92 58 46 92-86 130 90v42z" fill="#a8737d"/><path d="M670 24l38 27-20 9-18-9-22 10-10-7z" fill="#fff6ea"/><path d="M0 156v-30q60-22 130-6t130 36zM800 156v-40q-90-10-160 12t-120 28z" fill="#3c5c5a"/>
+<path d="M20 214h150M600 206h150M40 256h130M610 260h150" stroke="#ffffff30" stroke-width="3" stroke-linecap="round"/></svg>
+<div class="wrap"><div class="foes" id="foes"></div><div class="mid" id="mid" aria-live="polite"></div></div></section>
+<section class="coach"><div class="wrap" id="coach"></div></section>
+<section class="over" id="over" hidden><div class="wrap" id="overin"></div></section>
+<section class="dock" id="dock"><div class="wrap" id="dockin"></div></section></main>
+
+<style>
+.paper{background:var(--snow);color:var(--ink);padding-block:18px 40px;min-height:80%}.paper h2{font-size:30px;margin-bottom:6px}.paper h3{font-size:22px;margin:22px 0 6px}
+.seg{display:flex;gap:4px;margin:12px 0 8px}.seg button{flex:1;padding:6px 4px;font-size:15px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.grid button{height:44px;padding:0;border-radius:6px;background:var(--k);color:#fff;font:400 22px/1 "Germania One",sans-serif;opacity:.42;border:3px solid transparent}
+.grid .k1,.grid .k4{color:#1d1606}.grid .m{opacity:1;border-color:var(--ink);box-shadow:0 0 0 2px var(--snow) inset}.grid .c{opacity:1;border:3px dashed var(--ink);border-radius:22px}.grid .x{opacity:.8;background:#d9d6cd;color:#8b8a84;text-decoration:line-through}
+.step{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:4px 0}.step button{width:44px;padding:0;font-size:22px}.step b{min-width:26px;text-align:center;font-size:19px;display:inline-block}
+.here .card{width:38px;height:52px;font-size:25px;border-radius:6px}.here .row{justify-content:flex-start;min-height:54px;align-items:center;gap:4px}.here{display:grid;gap:4px;margin-top:10px}
+#ans{margin-top:16px;scroll-margin-top:10px}
+.ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.ex .card{width:38px;height:52px;font-size:25px;border-radius:6px}.ex .row{gap:3px;flex-wrap:nowrap}.ex span{flex:1 1 150px}
+.tips{padding-left:20px;margin:0}.tips li{margin-bottom:10px;max-width:68ch}.paper p{max-width:68ch}
+dialog{border:0;border-radius:16px;background:var(--snow);color:var(--ink);width:min(420px,calc(100% - 32px));padding:20px}dialog::backdrop{background:#062124cc}dialog h2{font-size:28px}dialog fieldset{border:0;padding:0;margin:12px 0 0}dialog legend{font-weight:800;padding:0}dialog .fine{margin-top:2px}.mode{font-size:14px;color:var(--mist);flex-basis:100%;margin-top:-6px}.revs{margin-top:14px;display:grid;gap:12px}.revs>div{border-top:1px solid #10292c22;padding-top:10px}.revs .card{width:25px;height:34px;font-size:19px;border-width:1px;border-radius:4px}.revs .card svg{display:none}.revs .row{justify-content:flex-start;gap:3px;align-items:center;margin-bottom:4px}dialog .seg{margin:4px 0;flex-wrap:wrap}
+</style>
+<main id="main" class="paper" hidden><div class="wrap"><h2>Analyse ta vraie main</h2><p>Recopie la situation de ta table. Les couleurs n’ont pas besoin d’être les mêmes : associe chaque couleur de ton jeu à une ligne et garde-la toute la partie.</p>
+<div class="seg" id="mode"></div><div class="grid" id="grid"></div><div class="here" id="here"></div>
+<h3>Cartes en main des adversaires</h3><p class="fine">Dans l’ordre du tour, en commençant par la personne qui joue après toi.</p><div id="cnt"></div>
+<div class="acts"><button class="go" id="ana">Quel coup jouer ?</button><button id="clr">Tout effacer</button></div><div id="ans" aria-live="polite"></div></div></main>
+
+<main id="regles" class="paper" hidden><div class="wrap"><h2>Vide ta main avant les autres</h2><p>Chacun reçoit 9 cartes, de 1 à 9 en six couleurs. Quand quelqu’un n’a plus de cartes, la manche s’arrête et chaque carte restante vaut 1 point. À 15 points, la partie finit : le plus petit score gagne.</p>
+<div id="rul"></div>
+<h3>Les astuces qui font gagner</h3><ol class="tips">
+<li><b>Compte tes familles, pas tes cartes.</b> Une famille, c’est un groupe de même couleur ou de même chiffre. Trois cartes en trois familles sont plus lentes à vider que six cartes en une seule.</li>
+<li><b>Vise la main à une famille.</b> Si toutes tes cartes vont ensemble au moment où tu ouvres un tour, tu poses tout et la manche est finie, même avec sept cartes.</li>
+<li><b>Une carte contre une carte ne vide rien.</b> Tu en poses une, tu en reprends une. C’est utile pour améliorer ta main ou prendre l’ouverture, pas pour avancer.</li>
+<li><b>Ajoute une carte dès que ça t’arrange.</b> Poser une carte de plus que le centre bat toujours sa valeur : 21 bat 9. Tu écoules ainsi tes petits chiffres.</li>
+<li><b>Choisis la carte reprise pour ta main.</b> Prends celle qui rejoint une famille que tu gardes. Un 9 isolé est souvent moins utile qu’un 3 de ta couleur.</li>
+<li><b>Passer n’élimine pas.</b> Tu peux rejouer au tour suivant. Passe plutôt que de casser ta meilleure famille.</li>
+<li><b>Prends l’ouverture.</b> Si tous les autres passent, tu recommences avec une carte sans rien reprendre : ta main diminue vraiment.</li>
+<li><b>Surveille les petites mains.</b> Quand quelqu’un n’a plus que deux ou trois cartes, joue plus haut et vide-toi : chaque carte gardée coûte un point.</li></ol>
+<h3>À deux joueurs</h3><p>On retire deux des six couleurs. Le reste ne change pas.</p><p class="fine" style="margin-top:20px">Outil d’entraînement non officiel, d’après les règles publiées par l’éditeur Helvetiq. Les dessins sont originaux.</p></div></main>
+
+<dialog id="dlg" aria-labelledby="dlgt"><h2 id="dlgt">Réglages</h2><div id="cfg"></div><div class="acts"><button class="go" id="start">Nouvelle partie</button><button id="use">Appliquer</button><button id="cancel">Fermer</button></div></dialog>
+
+<script>
+/*ENGINE*/
+const PC=new Uint8Array(512);for(let i=1;i<512;i++)PC[i]=PC[i>>1]+(i&1);
+const col=c=>c/9|0,val=c=>c%9+1,W={g:3,n:1,low:.12,one:2.5,pass:.6};
+const OR=new Uint16Array(64),M=new Uint16Array(6);
+function fam(h){M.fill(0);for(const c of h)M[col(c)]|=1<<(c%9);OR[0]=0;for(let s=1;s<64;s++)OR[s]=OR[s&(s-1)]|M[31-Math.clz32(s&-s)];let b=99;for(let s=0;s<64;s++){const k=PC[s]+PC[OR[63^s]];if(k<b)b=k}return b}
+function cover(h){fam(h);let b=99,S=0;for(let s=0;s<64;s++){const k=PC[s]+PC[OR[63^s]];if(k<b||(k===b&&PC[s]>PC[S])){b=k;S=s}}
+ const g={};for(const c of h){const k=S>>col(c)&1?'c'+col(c):'v'+val(c);(g[k]=g[k]||[]).push(c)}
+ return Object.values(g).map(x=>x.sort((a,b)=>val(b)-val(a))).sort((a,b)=>b.length-a.length||val(b[0])-val(a[0]))}
+function cost(h){const n=h.length;if(!n)return -20;const g=fam(h);let l=0;for(const c of h)l+=8-c%9;return g*W.g+n*W.n+l*W.low-(g===1?W.one:0)}
+function value(p){return +p.map(val).sort((a,b)=>b-a).join('')||0}
+const same=p=>p.every(c=>col(c)===col(p[0]))||p.every(c=>val(c)===val(p[0]));
+function combos(a,k,out,min){const r=[];(function f(i){if(r.length===k){if(value(r)>min)out.push(r.slice());return}for(let j=i;j<=a.length-(k-r.length);j++){r.push(a[j]);f(j+1);r.pop()}})(0)}
+function plays(h,t){const out=[];if(!t.length){for(const c of h)out.push([c]);if(h.length>1&&same(h))out.push(h.slice());return out}
+ const tv=value(t),by=Array.from({length:15},()=>[]);for(const c of h){by[col(c)].push(c);by[5+val(c)].push(c)}
+ for(const k of [t.length,t.length+1]){if(k>h.length)continue;const m=k>t.length?0:tv;if(k===1){for(const c of h)if(val(c)>m)out.push([c])}else for(const a of by)if(a.length>=k)combos(a,k,out,m)}return out}
+const without=(h,p)=>h.filter(c=>!p.includes(c));
+function actions(h,t){const o=[];for(const p of plays(h,t)){const r=without(h,p);if(!r.length||!t.length)o.push({play:p,pick:-1,s:cost(r)});else for(const c of t){r.push(c);o.push({play:p,pick:c,s:cost(r)});r.pop()}}
+ if(t.length)o.push({play:[],pick:-1,s:cost(h)+W.pass});return o.sort((a,b)=>a.s-b.s)}
+const key=a=>a.play.slice().sort((x,y)=>x-y).join()+'|'+a.pick;
+function step(s,a){const p=s.turn;if(!a.play.length){s.pass++;s.turn=(p+1)%s.n;if(s.pass>=s.n-1){s.t=[];s.pass=0;s.turn=s.last}return -1}
+ const h=without(s.h[p],a.play);if(!h.length){s.h[p]=h;return p}if(a.pick>=0)h.push(a.pick);s.h[p]=h;s.t=a.play;s.last=p;s.pass=0;s.turn=(p+1)%s.n;return -1}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const deck=n=>Array.from({length:n===2?36:54},(_,i)=>i);
+/* vue : {n,hand,t,last,pass,counts:[adv],known:[[..]],out} ; moi = 0 */
+function deal(v,pool){const u=shuffle(pool.slice()),h=[v.hand.slice()];let i=0;for(let p=1;p<v.n;p++){const k=v.known[p-1].slice(0,v.counts[p-1]);while(k.length<v.counts[p-1]&&i<u.length)k.push(u[i++]);h.push(k)}return h}
+function playout(v,h,a){const s={n:v.n,h:h.map(x=>x.slice()),t:v.t,last:v.last,pass:v.pass,turn:0};let w=step(s,a),k=0;while(w<0&&k++<300)w=step(s,actions(s.h[s.turn],s.t)[0]);return[w,s.h[0].length]}
+async function analyse(v,{iters=700,ms=1500,force=[],alive=()=>true,max=10}={}){
+ let A=actions(v.hand,v.t);const win=A.find(a=>a.play.length===v.hand.length);
+ const f=new Set(force),ps=A.find(a=>!a.play.length);let C=A.filter((a,i)=>i<max||f.has(key(a))||a===ps).map(a=>({play:a.play,pick:a.pick,w:0,p:0,k:0}));
+ const seen=new Set([...v.hand,...v.t,...v.out,...v.known.flat()]),pool=deck(v.n).filter(c=>!seen.has(c));
+ const fin=()=>{for(const c of C){const done=c.play.length===v.hand.length;c.win=done?1:c.w/(c.k||1);c.pts=done?0:c.p/(c.k||1);c.u=done?9:c.win*5-c.pts}C.sort((a,b)=>b.u-a.u)};
+ if(win&&!force.length){C=C.filter(c=>c.play.length===v.hand.length);fin();return C}
+ if(C.length===1&&!force.length)iters=Math.min(iters,250);
+ const T=performance.now();let last=T,drop=[];
+ for(let i=0;i<iters;i++){const h=deal(v,pool);for(const c of C){const[w,p]=playout(v,h,c);c.k++;c.p+=p;if(w===0)c.w++}
+  const now=performance.now();if(now-T>ms&&i>30)break;
+  if(i===(iters/4|0)&&C.length>5){fin();const keep=C.filter((c,j)=>j<5||f.has(key(c))||!c.play.length);C=keep}
+  if(now-last>14){await new Promise(r=>setTimeout(r));if(!alive())return null;last=performance.now()}}
+ fin();return C}
+/*FIN*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),CN=['rouge','jaune','vert','bleu','rose','noir'],CP=['rouges','jaunes','verts','bleus','roses','noirs'];
+const SH=['<path d="M12 2l9 3v7c0 5-4 8-9 10-5-2-9-5-9-10V5z"/>','<circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3" stroke="currentColor" stroke-width="2.4"/>','<path d="M12 1l7 10h-4l5 7h-6v5h-4v-5H4l5-7H5z"/>','<path d="M1 15h22l-4 6H5zM11 2v11H4zM13 4l7 9h-7z"/>','<path d="M4 3h16v8h-6v11h-4V11H4z"/>','<path d="M1 21L9 5l4 7 3-4 7 13z"/>'];
+const ic=c=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SH[c]}</svg>`;
+const nm=c=>`${val(c)} ${CN[col(c)]}`;
+const card=(c,cls='',at='',tag='span')=>`<${tag} class="card k${col(c)} ${cls}" style="--k:var(--c${col(c)})" ${tag==='button'?'':'role="img"'} aria-label="${nm(c)}" ${at}>${val(c)}${ic(col(c))}</${tag}>`;
+const desc=p=>[...p].sort((a,b)=>val(b)-val(a));
+const said=p=>{p=desc(p);if(p.length===1)return'le '+nm(p[0]);return p.every(c=>col(c)===col(p[0]))?`${p.map(val).join('-')} ${CN[col(p[0])]}`:`${p.length} cartes « ${val(p[0])} » (${p.map(c=>CN[col(c)]).join(', ')})`};
+const famTxt=g=>g.length===1?'le '+nm(g[0]):g.every(c=>col(c)===col(g[0]))?`les ${CP[col(g[0])]} ${g.map(val).join('-')}`:`les ${val(g[0])} (${g.map(c=>CN[col(c)]).join(', ')})`;
+const pl=(n,w)=>`${n} ${w}${n>1?'s':''}`,pc=x=>Math.round(x*100)+' %';
+const act=a=>a.play.length?`Jouer ${said(a.play)}${a.pick>=0?`, reprendre le ${nm(a.pick)}`:''}`:'Passer';
+const NAMES=['Toi','Astrid','Bjorn','Freya','Leif','Sigrid'];
+const LOOK=[,['#e9a13b','#d5342b',0],['#8b4a24','#2a74d1',1],['#c9472b','#2f9b55',0],['#e6cf92','#3a3d49',1],['#4a3428','#c2578a',0]];
+const face=i=>{const[h,k,b]=LOOK[i];return`<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 64q2-17 24-17t24 17z" fill="${k}"/><path d="M14 57q18-14 36 0l-5-10H19z" fill="#e9e2d2"/>${b?'':`<path d="M15 30q-5 14 1 25l7-4V30zM49 30q5 14-1 25l-7-4V30z" fill="${h}"/>`}<ellipse cx="32" cy="34" rx="15" ry="16" fill="#f3c49f"/><path d="M36 20q13 5 10 20-3 8-12 10 6-14 2-30z" fill="#dc9f78"/>${b?`<path d="M17 34q3 5 9 4l6-2 6 2q6 1 9-4 1 16-7 21l-8 6-8-6q-8-5-8-21z" fill="${h}"/><path d="M27 43q5 3 10 0" stroke="#7a2b1c" stroke-width="2.5" fill="none"/>`:`<path d="M27 43q5 4 10 0" stroke="#a03a2c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}<circle cx="26" cy="33" r="2.2" fill="#10292c"/><circle cx="38" cy="33" r="2.2" fill="#10292c"/><path d="M15 27Q15 7 32 7t17 20z" fill="#8fa3a6"/><path d="M34 7q15 1 15 20H38z" fill="#6b8084"/><path d="M13 24h38v6H13z" fill="#d9b45a"/><path d="M30 24h5v13q-2.500 3-5 0z" fill="#d9b45a"/><circle cx="32" cy="7" r="3" fill="#d9b45a"/></svg>`};
+let S={},old=null;const LV=['Facile','Moyen','Difficile'],CO={avant:'coach avant',apres:'coach après',sans:'sans aide'};
+let cfg={opp:3,level:1,coach:'avant',goal:15},G=null,U=null,A=null,run=0,hint=false,busy=false,tab='jeu',sort='fam';
+let R={st:{},cnt:[9,9,9],mode:'m',ans:null,view:null};
+const LS='entraineur-odin-1';
+const state=()=>({cfg,G,S,sort,tab,R:{st:R.st,cnt:R.cnt,mode:R.mode}});
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(state()))}catch(e){}};
+const view=p=>{const n=G.n,r=q=>(q-p+n)%n,o=[...Array(n-1)].map((_,i)=>(p+1+i)%n);return{n,hand:G.h[p].slice(),t:G.t.slice(),last:r(G.last),pass:G.pass,counts:o.map(q=>G.h[q].length),known:o.map(q=>G.known[q].slice()),out:G.out.slice()}};
+function newHand(){const N=G.cfg.opp+1;if(N!==G.n){while(G.score.length<N)G.score.push(Math.round(G.score.reduce((a,b)=>a+b)/G.score.length));G.score.length=N;G.n=N;G.starter%=N}G.log=[];G.rev=null;const d=shuffle(deck(G.n));G.h=[...Array(G.n)].map((_,i)=>d.slice(i*9,i*9+9));G.t=[];G.pass=0;G.turn=G.last=G.starter;G.known=G.h.map(()=>[]);G.out=[];G.say=G.h.map(()=>'');G.sel=[];G.phase='play';G.verd=null;U=null;flow()}
+function newGame(){G={n:cfg.opp+1,cfg:{...cfg},score:Array(cfg.opp+1).fill(0),hand:1,starter:Math.random()*(cfg.opp+1)|0,ok:0,tot:0};newHand()}
+function apply(a){const p=G.turn,o=G.t;if(a.play.length){G.known[p]=without(G.known[p],a.play);if(a.pick>=0)G.known[p].push(a.pick);G.out.push(...o.filter(c=>c!==a.pick))}
+ const w=step(G,a);G.say[p]=a.play.length?`${p?'joue':'Tu joues'} ${value(a.play)}${a.pick>=0&&w<0?`, ${p?'prend':'tu prends'} ${nm(a.pick)}`:''}`:p?'passe':'Tu passes';
+ if(!a.play.length&&!G.t.length){G.out.push(...o);G.say=G.say.map(()=>'');G.say[G.turn]=G.turn?'ouvre le tour':'Tu ouvres'}
+ if(w>=0){G.t=a.play;G.win=w;G.gain=G.h.map(h=>h.length);G.score=G.score.map((s,i)=>s+G.gain[i]);G.phase=G.score.some(s=>s>=G.cfg.goal)?'fin':'over';
+ if(G.phase==='fin'&&G.cfg.coach==='sans'&&!G.cnt){G.cnt=1;const x=S[G.cfg.level]=S[G.cfg.level]||[0,0];x[1]++;if(G.score[0]===Math.min(...G.score))x[0]++}}}
+async function flow(){const id=++run,alive=()=>id===run;A=null;hint=false;busy=false;save();draw();
+ if(G.phase!=='play')return;
+ if(G.turn===0){if(G.cfg.coach==='sans')return;const r=await analyse(view(0),{alive});if(r&&alive()){A=r;drawCoach()}return}
+ const p=G.turn;await new Promise(r=>setTimeout(r,850));if(!alive())return;let a;const v=view(p),L=G.cfg.level;
+ if(L===2){const r=await analyse(v,{iters:220,ms:700,alive});if(!r||!alive())return;a=r[0]}
+ else{const o=actions(v.hand,v.t);a=o[0];if(L===0&&a.play.length!==v.hand.length&&Math.random()<.55)a=o[Math.random()*Math.min(o.length,8)|0]}
+ apply(a);flow()}
+async function mine(a){if(G.cfg.coach==='sans'){(G.log=G.log||[]).push({v:view(0),a});U=null;G.sel=[];G.verd=null;G.phase='play';apply(a);return flow()}
+ const id=++run,alive=()=>id===run,v=view(0),old=A;U=JSON.stringify(G);busy=true;G.sel=[];G.phase='play';draw();
+ let r=old&&old.some(x=>key(x)===key(a))?old:await analyse(v,{alive,iters:450,ms:1000,force:[key(a)]});if(!alive())return;
+ G.verd=judge(v,a,r);apply(a);flow()}
+function judge(v,a,r){const me=r.find(x=>key(x)===key(a)),b=r[0],gap=b.u-me.u,q=gap<.3?0:gap<.8?1:gap<1.6?2:3;
+ G.tot++;if(q<2)G.ok++;
+ return{q,did:act(a),txt:q===0?why(v,me):q===1?`Ça se défend. Un peu mieux : ${act(b).toLowerCase()}.`:`Mieux valait ${act(b).toLowerCase()} (${pc(b.win)} de chances de finir premier, contre ${pc(me.win)}). ${why(v,b)}`}}
+async function review(){const id=++run,g=G,L=G.log,o=[];for(let i=0;i<L.length;i++){const b=$('rev');if(b){b.disabled=true;b.textContent=`Analyse ${i+1} sur ${L.length}…`}
+  const{v,a}=L[i],r=await analyse(v,{iters:350,ms:900,force:[key(a)],alive:()=>id===run});if(!r||g!==G)return;o.push({...judge(v,a,r),v})}
+ G.rev=o;save();draw()}
+function why(v,a){if(a.play.length===v.hand.length)return'Tu poses toutes tes cartes : la manche est gagnée.';
+ const o=[],g0=cover(v.hand);if(!a.play.length){const alt=actions(v.hand,v.t).find(x=>x.play.length);if(!alt)return'Aucune de tes combinaisons ne bat le centre. Tu pourras rejouer si le tour revient à toi.';
+  const g=fam([...without(v.hand,alt.play),...(alt.pick>=0?[alt.pick]:[])]);o.push(g>g0.length?`Jouer maintenant casserait ta main : tu passerais de ${pl(g0.length,'famille')} à ${g}.`:`Jouer maintenant t’obligerait à reprendre une carte sans vraiment avancer.`,`Garde ${famTxt(g0[0])} et attends un meilleur moment : passer n’élimine pas.`);return o.join(' ')}
+ const rest=[...without(v.hand,a.play),...(a.pick>=0?[a.pick]:[])],g=cover(rest),k=a.play.length;
+ if(!v.t.length)o.push('Tu ouvres, donc tu ne reprends rien : une carte de moins.');else if(k===1)o.push('Une carte posée, une reprise : ta main ne diminue pas, mais elle s’organise mieux ou te garde dans la course à l’ouverture.');else o.push(`Tu poses ${k} cartes et n’en reprends qu’une : il t’en reste ${rest.length}.`);
+ if(a.pick>=0){const m=g.find(x=>x.includes(a.pick));if(m.length>1)o.push(`Le ${nm(a.pick)} rejoint ${famTxt(m)}.`)}
+ if(g.length===1&&rest.length>1)o.push(`Toute ta main forme alors une seule famille : si tu ouvres le prochain tour, tu poses tout et tu gagnes.`);
+ else if(g.length===1)o.push('Il ne te reste qu’une carte : si tu ouvres, c’est gagné.');
+ else o.push(`Il te reste ${pl(g.length,'famille')}${g.length<g0.length?` au lieu de ${g0.length}`:''}.`);
+ const lo=Math.min(...v.counts);if(lo<=2)o.push(`Attention, un adversaire n’a plus que ${pl(lo,'carte')}.`);return o.join(' ')}
+const opts=r=>r.slice(0,3).map((a,i)=>`<div class="opt ${i?'':'best'}" style="--w:${Math.round(a.win*100)}%"><span>${act(a)}</span><span>${pc(a.win)}</span><i></i></div>`).join('')+'<p class="fine">Chances estimées de finir la manche en premier, d’après des centaines de fins de manche simulées sans voir les mains cachées.</p>';
+function drawFoes(){$('foes').innerHTML=G.h.slice(1).map((h,i)=>`<div class="foe ${G.turn===i+1&&G.phase==='play'?'on':''}">${face(i+1)}<div class="tag"><b>${NAMES[i+1]}</b><span class="${h.length<4?'low':''}">${pl(h.length,'carte')}</span><br>${G.score[i+1]} pt${G.score[i+1]>1?'s':''}</div><div class="say">${G.say[i+1]}</div></div>`).join('')}
+function drawMid(){const pk=G.phase==='pick',t=desc(G.t);$('mid').innerHTML=`<div class="lab">${pk?'Touche la carte que tu veux reprendre':t.length?`${G.last?NAMES[G.last]+' a posé':'Tu as posé'} ${value(t)}`:G.turn?`${NAMES[G.turn]} ouvre le tour`:'Tu ouvres : pose une carte'}</div><div class="row">${t.length?t.map(c=>pk?card(c,'take',`data-take="${c}" id="tk${c}"`,'button'):card(c)).join(''):'<div class="empty"></div>'}</div>`}
+function drawCoach(){let h='';const v=G.verd;if(v)h+=`<div class="verd"><p><b class="v${v.q}">${['Très bon coup','Bon coup','Coup imprécis','Erreur à retenir'][v.q]}</b> : ${v.did.toLowerCase()}.</p><p>${v.txt}</p>${U&&v.q>1&&!busy?'<div class="acts"><button id="undo">Reprendre mon coup</button></div>':''}</div>`;
+ if(busy)h='<h2>Le coach regarde ton coup…</h2>';
+ else if(G.cfg.coach==='sans')h+=G.turn?`<h2>${NAMES[G.turn]} réfléchit…</h2><p>Mode sans aide : le bilan t’attend en fin de manche.</p>`:`<h2>À toi de jouer</h2><p>${G.t.length?`Bats ${value(G.t)} avec ${pl(G.t.length,'carte')} ou ${G.t.length+1}, ou passe.`:'Pose une carte, ou toute ta main si elle est d’une seule couleur ou d’un seul chiffre.'}</p>`;
+ else if(G.turn)h+=`<h2>${NAMES[G.turn]} réfléchit…</h2>${v?'':'<p>Regarde ce que les autres reprennent : ces cartes révèlent leurs familles.</p>'}`;
+ else if(G.cfg.coach==='apres'&&!hint)h+='<h2>À toi de jouer</h2><p>Cherche ton coup, je te dirai ensuite ce qu’il vaut.</p><div class="acts"><button id="hint">Voir le conseil</button></div>';
+ else if(!A)h+='<h2>À toi de jouer</h2><p>Je calcule le meilleur coup…</p>';
+ else h+=`<h2>Conseil : ${act(A[0]).replace(/^./,x=>x.toLowerCase())}</h2><p>${why(view(0),A[0])}</p>${G.phase==='play'?'<div class="acts"><button id="doit">Faire ce coup</button></div>':''}${opts(A)}`;
+ $('coach').innerHTML=h}
+const srt=()=>G.cfg.coach==='sans'&&sort==='fam'?'col':sort;
+function order(){const h=G.h[0],so=srt();if(so==='val')return[h.slice().sort((a,b)=>val(b)-val(a)||a-b)];const g={};if(so==='col'){for(const c of h)(g[col(c)]=g[col(c)]||[]).push(c);return Object.values(g).map(desc)}return cover(h)}
+function drawDock(){const my=G.turn===0&&!busy,s=G.sel,P=my?plays(G.h[0],G.t):[],k=s.slice().sort().join(),ok=P.some(p=>p.slice().sort().join()===k),t=G.t;
+ let m='';if(my&&s.length&&!ok)m=s.length>1&&!same(s)?'Il faut la même couleur ou le même chiffre':!t.length?'Pour ouvrir : une seule carte, ou toute ta main si elle forme une famille':s.length<t.length||s.length>t.length+1?`Il faut ${t.length} ou ${t.length+1} cartes`:`${value(s)} ne bat pas ${value(t)}`;
+ const nf=fam(G.h[0]),ls={fam:'familles',col:'couleurs',val:'chiffres'};
+ $('dockin').innerHTML=`<div class="inf"><span aria-live="polite">${m||`${pl(G.h[0].length,'carte')}${G.cfg.coach==='sans'?'':` en ${pl(nf,'famille')}`}, ${G.score[0]} pt${G.score[0]>1?'s':''}`}</span><button id="sort">Tri : ${ls[srt()]}</button></div><div class="hand">${order().map((g,j)=>g.map((c,i)=>card(c,j&&!i?'gap':'',`id="h${c}" data-h="${c}" aria-pressed="${s.includes(c)}" ${G.phase==='pick'?'disabled':''}`,'button')).join('')).join('')}</div><div class="btns">${G.phase==='pick'?'<button id="back">Annuler</button><span></span>':`<button id="pass" ${my&&t.length?'':'disabled'}>Passer</button><button class="go" id="play" ${ok?'':'disabled'}>${s.length?`Jouer ${value(s)}`:my?'Choisis':'Patiente…'}</button>`}${G.cfg.coach==='sans'?'':`<button id="undo2" ${U&&!busy?'':'disabled'}>Retour</button>`}</div>`}
+function drawOver(){const f=G.phase==='fin',mn=Math.min(...G.score),w=G.score.map((s,i)=>s===mn?i:-1).filter(i=>i>=0);
+ $('overin').innerHTML=`<h2>${f?(w.includes(0)?(w.length>1?'Victoire partagée !':'Tu gagnes la partie !'):`${w.map(i=>NAMES[i]).join(' et ')} ${w.length>1?'gagnent':'gagne'} la partie`):G.win?`${NAMES[G.win]} finit la manche`:'Tu finis la manche !'}</h2><p>${G.tot?`Le coach approuve ${G.ok} de tes ${pl(G.tot,'décision')} depuis le début de la partie.`:''}</p>${G.verd&&G.verd.q>1?`<p><b class="v${G.verd.q}">Dernier coup à revoir.</b> ${G.verd.txt}</p>`:''}
+ <div style="margin-top:12px">${G.score.map((s,i)=>[s,i]).sort((a,b)=>a[0]-b[0]).map(([s,i])=>`<div class="res"><b>${NAMES[i]}</b><div class="row">${G.h[i].length?desc(G.h[i]).map(c=>card(c)).join(''):'Main vide'}</div><b>${s} pt${s>1?'s':''}</b></div>`).join('')}</div>
+ <div class="acts"><button class="go" id="next">${f?'Nouvelle partie':'Manche suivante'}</button>${U?'<button id="undo">Reprendre mon dernier coup</button>':''}${G.log?.length&&!G.rev?'<button id="rev">Voir le bilan de mes coups</button>':''}<button id="set">Joueurs et réglages</button></div>${G.rev?revs():''}`}
+function revs(){const e=G.rev.filter(x=>x.q>1);return`<div class="revs"><h2>${e.length?`${pl(e.length,'coup')} à revoir`:'Aucune erreur notable !'}</h2><p>${G.rev.length-e.length} bons coups sur ${G.rev.length} dans cette manche.</p>${e.map(x=>`<div><div class="row"><b>Ta main&nbsp;</b>${cover(x.v.hand).flat().map(c=>card(c)).join('')}</div><div class="row"><b>Centre&nbsp;</b>${x.v.t.length?desc(x.v.t).map(c=>card(c)).join(''):'vide'}</div><p><b class="v${x.q}">${x.q===3?'Erreur':'Imprécis'}</b> : ${x.did.toLowerCase()}. ${x.txt}</p></div>`).join('')}</div>`}
+function draw(){$('modeline').textContent=`${pl(G.n,'joueur')}, niveau ${LV[G.cfg.level].toLowerCase()}, ${CO[G.cfg.coach]}`;const fo=document.activeElement?.id,ov=G.phase==='over'||G.phase==='fin';drawFoes();drawMid();$('over').hidden=!ov;$('dock').hidden=ov;document.querySelector('.coach').hidden=ov;if(ov)drawOver();else{drawCoach();drawDock()}if(fo)$(fo)?.focus({preventScroll:true})}
+const back=()=>{if(!U)return;G=JSON.parse(U);U=null;G.sel=[];G.phase='play';G.verd=null;flow()};
+$('jeu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=b.id;
+ if(b.dataset.h){const c=+b.dataset.h;G.sel=G.sel.includes(c)?G.sel.filter(x=>x!==c):[...G.sel,c];drawDock();$(i)?.focus({preventScroll:true})}
+ else if(b.dataset.take)mine({play:G.sel.slice(),pick:+b.dataset.take});
+ else if(i==='play'){if(!G.t.length||G.sel.length===G.h[0].length)mine({play:G.sel.slice(),pick:-1});else if(G.t.length===1)mine({play:G.sel.slice(),pick:G.t[0]});else{G.phase='pick';draw();$('mid').scrollIntoView({block:'center'})}}
+ else if(i==='pass')mine({play:[],pick:-1});else if(i==='back'){G.phase='play';draw()}
+ else if(i==='doit'&&A)mine(A[0]);else if(i==='hint'){hint=true;drawCoach()}
+ else if(i==='sort'){sort={fam:'col',col:'val',val:G.cfg.coach==='sans'?'col':'fam'}[srt()];save();drawDock()}
+ else if(i==='undo'||i==='undo2')back();
+ else if(i==='rev')review();else if(i==='set')openCfg();
+ else if(i==='next'){if(G.phase==='fin')openCfg();else{G.starter=(G.starter+1)%G.n;G.hand++;newHand()}}});
+const seg=(k,l,o)=>`<fieldset><legend>${l}</legend><div class="seg">${o.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(cfg[k])===String(v)}">${t}</button>`).join('')}</div></fieldset>`;
+const drawCfg=()=>{const n=cfg.opp+1,st=S[cfg.level];$('cfg').innerHTML=`<fieldset><legend>Joueurs</legend><div class="step"><span>${n} : toi et ${NAMES.slice(1,n).join(', ')}</span><span style="white-space:nowrap;flex:none"><button type="button" id="pm" data-p="-1" aria-label="Retirer un joueur" ${n<3?'disabled':''}>−</button> <b>${n}</b> <button type="button" id="pp" data-p="1" aria-label="Ajouter un joueur" ${n>5?'disabled':''}>+</button></span></div></fieldset>`
+ +seg('level','Difficulté',LV.map((t,i)=>[i,t]))+`<p class="fine">${['Les Vikings se trompent souvent. Parfait pour débuter.','Ils organisent bien leur main et ratent peu d’occasions.','Ils retiennent les cartes reprises et anticipent la fin de manche.'][cfg.level]}</p>`
+ +seg('coach','Aide',[['avant','Conseils'],['apres','Correction'],['sans','Sans aide']])+`<p class="fine">${{avant:'Le coach propose le meilleur coup avant que tu joues.',apres:'Tu joues d’abord, le coach corrige ensuite.',sans:'Ni conseil, ni retour en arrière. Un bilan est proposé en fin de manche.'}[cfg.coach]}${cfg.coach==='sans'&&st?` Ton record à ce niveau : ${pl(st[0],'victoire')} sur ${pl(st[1],'partie')}.`:''}</p>`
+ +seg('goal','Fin de partie',[[10,'10 pts'],[15,'15 pts'],[20,'20 pts']])+(G&&n!==G.n?'<p class="fine"><b>Avec « Appliquer », les joueurs changent à la prochaine manche.</b> Un nouveau venu part avec le score moyen.</p>':'')};
+const openCfg=()=>{old={...cfg};if(G)cfg={...G.cfg};drawCfg();$('dlg').showModal()};
+$('cfg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,i=b.id;if(b.dataset.p)cfg.opp+=+b.dataset.p;else cfg[k]=k==='coach'?b.dataset.v:+b.dataset.v;drawCfg();(i?$(i):document.querySelector(`[data-k="${k}"][aria-pressed=true]`))?.focus()};
+$('new').onclick=openCfg;$('dlg').oncancel=()=>{cfg=old};$('cancel').onclick=()=>{cfg=old;$('dlg').close()};
+$('start').onclick=()=>{$('dlg').close();show('jeu');newGame();scrollTo(0,0)};
+$('use').onclick=()=>{$('dlg').close();show('jeu');G.cfg={...cfg};if(cfg.coach==='sans'){U=null;G.verd=null}G.sel=[];if(G.phase==='pick')G.phase='play';flow()};
+function show(t){tab=t;for(const x of['jeu','main','regles']){$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)}save()}
+for(const x of['jeu','main','regles'])$('t-'+x).onclick=()=>{show(x);scrollTo(0,0)};
+/* vraie main */
+const of=k=>Object.keys(R.st).filter(c=>R.st[c]===k).map(Number);
+function drawR(){const n=R.cnt.length+1,mx=n===2?36:54;$('mode').innerHTML=[['m','Ma main'],['c','Au centre'],['x','Déjà défaussées']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${R.mode===k}">${t}</button>`).join('');
+ $('grid').innerHTML=[...Array(mx).keys()].map(c=>`<button id="g${c}" class="k${col(c)} ${R.st[c]||''}" style="--k:var(--c${col(c)})" data-c="${c}" aria-label="${nm(c)}${{m:', dans ma main',c:', au centre',x:', défaussée'}[R.st[c]]||''}">${val(c)}</button>`).join('');
+ const m=of('m'),c=of('c');$('here').innerHTML=`<div><b>Ma main (${m.length})</b><div class="row">${m.length?cover(m).flat().map(x=>card(x)).join(''):'Touche tes cartes dans la grille.'}</div></div><div><b>Au centre${c.length?` : ${value(c)}`:''}</b><div class="row">${c.length?desc(c).map(x=>card(x)).join(''):'Vide : c’est toi qui ouvres le tour.'}</div></div>`;
+ $('cnt').innerHTML=R.cnt.map((k,i)=>`<div class="step"><span>Adversaire ${i+1}</span><span><button data-i="${i}" data-d="-1" aria-label="Moins">−</button> <b>${k}</b> <button data-i="${i}" data-d="1" aria-label="Plus">+</button></span></div>`).join('')+`<div class="acts"><button id="add" ${n>5?'disabled':''}>Ajouter un joueur</button><button id="rem" ${n<3?'disabled':''}>Retirer un joueur</button></div>`;save()}
+const stale=()=>{R.ans=null;R.job=(R.job||0)+1;$('ans').innerHTML=''};
+$('main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,i=b.id;
+ if(d.m){R.mode=d.m;drawR()}
+ else if(d.c){const c=d.c;if(R.st[c]===R.mode)delete R.st[c];else{if(R.mode==='m'&&of('m').length>=9)return void($('ans').textContent='Ta main ne peut pas dépasser 9 cartes.');R.st[c]=R.mode}stale();drawR();$(i)?.focus({preventScroll:true})}
+ else if(d.d){R.cnt[d.i]=Math.max(1,Math.min(9,R.cnt[d.i]+ +d.d));stale();drawR()}
+ else if(i==='add'){R.cnt.push(9);stale();drawR()}
+ else if(i==='rem'){R.cnt.pop();if(R.cnt.length===1)for(const c in R.st)if(c>35)delete R.st[c];stale();drawR()}
+ else if(i==='clr'){R.st={};R.cnt=R.cnt.map(()=>9);stale();drawR()}
+ else if(i==='ana'){const h=of('m'),t=of('c'),n=R.cnt.length+1;if(!h.length||(t.length&&!same(t))){$('ans').innerHTML=`<p>${h.length?'Les cartes du centre doivent partager une couleur ou un chiffre.':'Indique d’abord les cartes de ta main.'}</p>`;return}
+  stale();const j=R.job;$('ans').innerHTML='<h2>Je calcule…</h2>';const v={n,hand:h,t,last:t.length?n-1:0,pass:0,counts:R.cnt.slice(),known:R.cnt.map(()=>[]),out:of('x')},r=await analyse(v,{iters:1000,ms:2200,alive:()=>j===R.job});if(!r||j!==R.job)return;R.ans=r[0];
+  $('ans').innerHTML=`<h2>${act(r[0])}</h2><p>${why(v,r[0])}</p>${r[0].play.length&&r[0].play.length<h.length?'<div class="acts"><button id="done">J’ai joué ce coup</button></div>':''}${opts(r)}`;$('ans').scrollIntoView({block:'nearest'})}
+ else if(i==='done'&&R.ans){for(const c of of('c'))R.st[c]='x';for(const c of R.ans.play)R.st[c]='x';if(R.ans.pick>=0)R.st[R.ans.pick]='m';R.mode='c';stale();drawR();$('ans').innerHTML='<p>Ta main est à jour. Au prochain tour, indique les nouvelles cartes du centre.</p>'}});
+const C=(c,v)=>c*9+v-1,ex=(a,t)=>`<div class="ex"><div class="row">${a.map(x=>card(x)).join('')}</div><span>${t}</span></div>`;
+$('rul').innerHTML='<h3>Former un nombre</h3>'+ex([C(3,8),C(3,4),C(3,2)],'Même couleur : les chiffres se rangent du plus grand au plus petit, donc 842.')+ex([C(0,6),C(2,6)],'Même chiffre : cela fait 66.')+'<h3>Ton tour</h3><p>Joue une valeur plus haute que le centre, avec autant de cartes ou une de plus. Puis reprends une carte de l’ancien centre ; les autres sont défaussées. Sinon, passe.</p>'+ex([C(1,9)],'Au centre : 9. Une seule carte ne peut plus le battre.')+ex([C(4,2),C(4,1)],'Deux cartes, 21 : ça passe ! Tu reprends le 9.')+'<h3>Fin du tour</h3><p>Quand tous les autres passent à la suite, le centre est vidé. La dernière personne à avoir joué ouvre avec une seule carte, ou pose toute sa main si elle forme une famille.</p>';
+const boot=d=>{try{if(!d||!d.G)d=JSON.parse(localStorage.getItem(LS))}catch(e){d=null}
+ if(d&&d.G){cfg=d.cfg;G=d.G;S=d.S||{};sort=d.sort||'fam';Object.assign(R,d.R);drawR();show(d.tab||'jeu');if(G.phase==='pick')G.phase='play';flow()}else{drawR();newGame()}};
+const hot=window.claude?.hot;hot?.snapshot?.(state);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

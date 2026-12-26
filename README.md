@@ -13,6 +13,7 @@ index.html               l'application prête à l'emploi (publiée par GitHub P
 sw.js                    service worker : fonctionnement hors ligne
 manifest.webmanifest     nom, couleurs et icônes pour l'écran d'accueil
 apple-touch-icon.png, icon-192.png, icon-512.png
+odin/                    jeu à part : entraîneur au jeu de cartes Odin (page autonome, hors build.py)
 audio/                   voix enregistrées des cours animés et du jury (faites par outils/voix.py)
 sons/                    musiques originales des jeux (faites par outils/musique.py)
 lib/                     three.js (licence MIT), chargé seulement par le labo 3D et la course Survolté
